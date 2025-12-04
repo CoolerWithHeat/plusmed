@@ -24,6 +24,7 @@ export default {
         "product-card-deep-orange": "hsl(var(--product-card-deep-orange))",
         "product-card-deep-orange-text-color":
           "hsl(var(--product-card-deep-orange-text-color))",
+        'text-color': 'hsl(var(--text-color))',
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

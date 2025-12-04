@@ -1,3 +1,14 @@
 {
-    "hi": "Hi"
+  "navigationLinks": {
+    "home": "Home", 
+    "doctors": "Doctors", 
+    "pharmacies": "Pharmacies", 
+    "clinics": "Clinics",
+    "medicines": "Medicines", 
+    "news": "News"
+  }, 
+  "actions": {
+    "login": "Log In",
+    "sign-up": "Sign up"
+  }
 }
