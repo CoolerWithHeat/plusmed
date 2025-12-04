@@ -1,9 +1,11 @@
-import AllComponents from "./pages/components";
+import { useTranslation } from "react-i18next";
+import Button from "./components/ui/button";
 
 export default function App() {
+  const { t } = useTranslation();
   return (
-    <div className="w-full min-h-screen items-center justify-center">
-      <AllComponents/>
+    <div className="w-[100wv] h-screen flex items-center justify-center gap-3">
+      <Button>Btn</Button>
     </div>
-  )
+  );
 }
