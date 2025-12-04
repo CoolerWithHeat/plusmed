@@ -1,125 +1,477 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui"
+import { AccordionItem, AccordionContent, AccordionTrigger, Accordion, AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from '@/components/ui';
+import { CircleFadingArrowUp, ExternalLink, OctagonAlert, Plus, Rocket, Trash, X, Zap } from 'lucide-react';
+import * as AccordionPrimitive from "@radix-ui/react-accordion"
+import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog"
+import { buttonVariants } from '@/lib/helpers/button-variants';
+import Button from '@/components/ui/button';
+import Badge from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 const AllComponents = () => {
-  return (
-    <div>
-          <section className="space-y-12 py-10">
+    const items = [
+        {
+            title: "Is it accessible?",
+            content: "Yes. It adheres to the WAI-ARIA design pattern.",
+            icon: Zap,
+            disabled: true,
+        },
+        {
+            title: "Is it styled?",
+            content:
+                "Yes. It comes with default styles that matches the other components' aesthetic.",
+            icon: Zap,
+            disabled: false,
+        },
+        {
+            title: "Is it animated?",
+            content:
+                "Yes. It's animated by default, but you can disable it if you prefer.",
+            icon: Zap,
+            disabled: false,
+        },
+    ];
+    return (
+        <div className='w-full min-h-screen flex flex-col gap-15'>
+            {/* ------------------------ Accordion ------------------------- */}
+            <div className="flex flex-col gap-10 justify-center items-center">
+                <h2 className='text-5xl font-semibold text-slate-900'>Accordion</h2>
+                <section className="w-full min-h-50 flex-wrap grid grid-cols-2 px-5">
+                    {/* ------------------------ 1) Default accordion ------------------------- */}
+                    <Accordion type="single" collapsible className="max-w-lg my-4 w-full">
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem key={index} value={`item-${index}`}>
+                                <AccordionTrigger>{title}</AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-              {/* ------------------------
-          1) ODDIY ACCORDION
-      ------------------------- */}
-              <div>
-                  <h2 className="text-xl font-semibold mb-4">Oddiy Accordion</h2>
+                    {/* ------------------------ 2) Outline accordion ------------------------- */}
+                    <Accordion
+                        type="single"
+                        collapsible
+                        className="max-w-lg my-4 w-full space-y-2"
+                    >
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem
+                                key={index}
+                                value={`item-${index}`}
+                                className="border last:border-b rounded-md px-4"
+                            >
+                                <AccordionTrigger>{title}</AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-                  <Accordion type="single" collapsible>
-                      <AccordionItem value="item-1">
-                          <AccordionTrigger>Bu nima?</AccordionTrigger>
-                          <AccordionContent>
-                              Bu Shadcn UI Accordion’ning oddiy varianti.
-                          </AccordionContent>
-                      </AccordionItem>
+                    {/* ------------------------ 3) Box accordion ------------------------- */}
+                    <Accordion type="single" collapsible className="max-w-lg my-4 w-full">
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem
+                                key={index}
+                                value={`item-${index}`}
+                                className="border border-b-0 last:border-b first:rounded-t-md last:rounded-b-md px-4"
+                            >
+                                <AccordionTrigger>{title}</AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-                      <AccordionItem value="item-2">
-                          <AccordionTrigger>Qanday ishlaydi?</AccordionTrigger>
-                          <AccordionContent>
-                              Triggerga bosilganda content pastga ochiladi.
-                          </AccordionContent>
-                      </AccordionItem>
-                  </Accordion>
-              </div>
+                    {/* ------------------------ 4) Contained accordion ------------------------- */}
+                    <Accordion
+                        type="single"
+                        collapsible
+                        className="max-w-lg my-4 w-full space-y-2"
+                    >
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem
+                                key={index}
+                                value={`item-${index}`}
+                                className="border-none rounded-md px-4 bg-secondary"
+                            >
+                                <AccordionTrigger>{title}</AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-              {/* ------------------------
-          2) MULTIPLE OPEN ACCORDION
-      ------------------------- */}
-              <div>
-                  <h2 className="text-xl font-semibold mb-4">Bir vaqtning o‘zida bir nechta ochiladigan variant</h2>
+                    {/* ------------------------ 5) Box Contained accordion ------------------------- */}
+                    <Accordion type="single" collapsible className="max-w-lg my-4 w-full">
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem
+                                key={index}
+                                value={`item-${index}`}
+                                className="last:border-none first:rounded-t-md last:rounded-b-md px-4 bg-muted"
+                            >
+                                <AccordionTrigger>{title}</AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-                  <Accordion type="multiple">
-                      <AccordionItem value="m1">
-                          <AccordionTrigger>1-savol</AccordionTrigger>
-                          <AccordionContent>
-                              Bu variantda bir nechta accordion birga ochiq tura oladi.
-                          </AccordionContent>
-                      </AccordionItem>
+                    {/* ------------------------ 6) Tabs accordion -----------------------  */}
+                    <Accordion
+                        type="single"
+                        collapsible
+                        defaultValue="item-0"
+                        className="max-w-lg my-4 w-full space-y-2"
+                    >
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem
+                                key={index}
+                                value={`item-${index}`}
+                                className="border-none rounded-md px-4 data-[state=open]:bg-secondary"
+                            >
+                                <AccordionTrigger className="data-[state=closed]:py-2">
+                                    {title}
+                                </AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-                      <AccordionItem value="m2">
-                          <AccordionTrigger>2-savol</AccordionTrigger>
-                          <AccordionContent>
-                              "type='multiple'" deb belgilansa, cheksiz ochiladi.
-                          </AccordionContent>
-                      </AccordionItem>
-                  </Accordion>
-              </div>
+                    {/* Highlight active item */}
+                    <Accordion
+                        defaultValue="item-0"
+                        type="single"
+                        collapsible
+                        className="max-w-lg my-4 w-full"
+                    >
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem
+                                key={index}
+                                value={`item-${index}`}
+                                className="data-[state=open]:border-b-2 data-[state=open]:border-indigo-600 dark:data-[state=open]:border-indigo-500"
+                            >
+                                <AccordionTrigger className="data-[state=open]:text-indigo-600 dark:data-[state=open]:text-indigo-500">
+                                    {title}
+                                </AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-              {/* ------------------------
-          3) ICON ROTATION (trigger icon aylanishi)
-      ------------------------- */}
-              <div>
-                  <h2 className="text-xl font-semibold mb-4">Icon rotation bilan Accordion</h2>
+                    {/* Multiple expanded at a time */}
+                    <Accordion
+                        defaultValue={["item-0", "item-1"]}
+                        type="multiple"
+                        className="max-w-lg my-4 w-full"
+                    >
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem key={index} value={`item-${index}`}>
+                                <AccordionTrigger>{title}</AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-                  <Accordion type="single" collapsible className="w-full">
-                      <AccordionItem value="rot1">
-                          <AccordionTrigger className="flex justify-between">
-                              Menyuni oching
-                          </AccordionTrigger>
-                          <AccordionContent>
-                              Trigger ichida SVG bo‘lsa, u avtomatik rotate bo‘ladi (shadcn stili).
-                          </AccordionContent>
-                      </AccordionItem>
-                  </Accordion>
-              </div>
+                    {/* Expand icon */}
+                    <Accordion
+                        defaultValue="item-0"
+                        type="single"
+                        collapsible
+                        className="max-w-lg my-4 w-full"
+                    >
+                        {items.map(({ title, content }, index) => (
+                            <AccordionItem key={index} value={`item-${index}`}>
+                                <AccordionPrimitive.Header className="flex">
+                                    <AccordionPrimitive.Trigger className="flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-45 text-sm">
+                                        {title}
+                                        <Plus className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200" />
+                                    </AccordionPrimitive.Trigger>
+                                </AccordionPrimitive.Header>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-              {/* ------------------------
-          4) BORDER VARIANT (FAQ ko‘rinish)
-      ------------------------- */}
-              <div>
-                  <h2 className="text-xl font-semibold mb-4">Border bilan Accordion (FAQ style)</h2>
+                    {/* Icons */}
+                    <Accordion
+                        defaultValue="item-0"
+                        type="single"
+                        collapsible
+                        className="max-w-lg my-4 w-full"
+                    >
+                        {items.map(({ title, content, icon: Icon }, index) => (
+                            <AccordionItem key={index} value={`item-${index}`}>
+                                <AccordionTrigger>
+                                    <div className="flex items-start gap-3">
+                                        <Icon />
+                                        {title}
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-                  <Accordion type="single" collapsible className="divide-y rounded-lg border">
-                      <AccordionItem value="faq1">
-                          <AccordionTrigger className="px-4">Sayt narxlari qanday?</AccordionTrigger>
-                          <AccordionContent className="px-4 pb-4">
-                              Narxlar loyihaga qarab kelishiladi.
-                          </AccordionContent>
-                      </AccordionItem>
+                    {/* Media Content */}
+                    <Accordion
+                        defaultValue="item-0"
+                        type="single"
+                        collapsible
+                        className="max-w-lg my-4 w-full"
+                    >
+                        {items.map(({ title, content, icon: Icon }, index) => (
+                            <AccordionItem key={index} value={`item-${index}`}>
+                                <AccordionTrigger>
+                                    <div className="flex items-start gap-3">
+                                        <Icon />
+                                        {title}
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent>
+                                    {content}
+                                    <div className="mt-4 w-full aspect-18/9 bg-muted rounded-xl" />
+                                </AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
 
-                      <AccordionItem value="faq2">
-                          <AccordionTrigger className="px-4">Qaysi texnologiyalar ishlatiladi?</AccordionTrigger>
-                          <AccordionContent className="px-4 pb-4">
-                              Frontend — React + Tailwind + Shadcn UI. Backend — Java Spring Boot.
-                          </AccordionContent>
-                      </AccordionItem>
-                  </Accordion>
-              </div>
+                    {/* Disabled Item */}
+                    <Accordion
+                        defaultValue="item-0"
+                        type="single"
+                        collapsible
+                        className="max-w-lg my-4 w-full"
+                    >
+                        {items.map(({ title, content, icon: Icon, disabled }, index) => (
+                            <AccordionItem key={index} value={`item-${index}`}>
+                                <AccordionTrigger
+                                    disabled={disabled}
+                                    className={cn({
+                                        "opacity-50": disabled,
+                                    })}
+                                >
+                                    <div className="flex items-start gap-3">
+                                        <Icon />
+                                        {title}
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent>{content}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
+                </section>
+            </div>
 
-              {/* ------------------------
-          5) CARD ichida Accordion (INSET VARIANT)
-      ------------------------- */}
-              <div>
-                  <h2 className="text-xl font-semibold mb-4">Card ichida (Inset) Accordion</h2>
+            {/* ------------------------ Alert Dialog ------------------------- */}
+            <div className="flex flex-col gap-10 justify-center items-center">
+                <h2 className='text-5xl font-semibold text-slate-900'>Alert Dialog</h2>
+                <section className="w-full min-h-50 flex px-5 gap-5 justify-around">
+                    {/* Default */}
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline">Show Dialog</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                                <AlertDialogDescription className="text-[15px]">
+                                    This action cannot be undone. This will permanently delete your
+                                    account and remove your data from our servers.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction>Continue</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
 
-                  <div className="rounded-xl border p-6 shadow-sm">
-                      <Accordion type="single" collapsible>
-                          <AccordionItem value="in1">
-                              <AccordionTrigger>Profil sozlamalari</AccordionTrigger>
-                              <AccordionContent>
-                                  Bu accordion card ichida juda chiroyli ko‘rinadi.
-                              </AccordionContent>
-                          </AccordionItem>
+                    {/* With Icon */}
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline">Show Dialog</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <AlertDialogTitle>
+                                    <div className="mx-auto sm:mx-0 mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-destructive/10">
+                                        <OctagonAlert className="h-5 w-5 text-destructive" />
+                                    </div>
+                                    Are you absolutely sure?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription className="text-[15px]">
+                                    This action cannot be undone. This will permanently delete your
+                                    account and remove your data from our servers.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction>Continue</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
 
-                          <AccordionItem value="in2">
-                              <AccordionTrigger>Xavfsizlik</AccordionTrigger>
-                              <AccordionContent>
-                                  Parollar, 2FA, email tekshirish va boshqalar.
-                              </AccordionContent>
-                          </AccordionItem>
-                      </Accordion>
-                  </div>
-              </div>
+                    {/* Destructive */}
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline">Show Dialog</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader className="items-center">
+                                <AlertDialogTitle>
+                                    <div className="mb-2 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-destructive/10">
+                                        <OctagonAlert className="h-7 w-7 text-destructive" />
+                                    </div>
+                                    Are you absolutely sure?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription className="text-[15px] text-center">
+                                    This action cannot be undone. This will permanently delete your
+                                    account and remove your data from our servers.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter className="mt-2 sm:justify-center">
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                    className={buttonVariants({ variant: "destructive" })}
+                                >
+                                    Continue
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
 
-          </section>
-    </div>
-  )
+                    {/* Info */}
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline">Show Dialog</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <AlertDialogHeader>
+                                <div className="mx-auto sm:mx-0 mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10">
+                                    <CircleFadingArrowUp className="h-[18px] w-[18px] text-primary" />
+                                </div>
+                                <AlertDialogTitle className="text-2xl font-bold tracking-tight">
+                                    New Software Update Available
+                                </AlertDialogTitle>
+                                <AlertDialogDescription className="mt-3! text-[15px]">
+                                    A new software update is available for your device. Please update to
+                                    the latest version to continue using the app.
+                                </AlertDialogDescription>
+                                <div className="mt-6! flex flex-wrap gap-2">
+                                    <Badge variant="outline" className="py-1">
+                                        Faster Performance
+                                    </Badge>
+                                    <Badge variant="outline" className="py-1">
+                                        Advanced Blocks
+                                    </Badge>
+                                    <Badge variant="outline" className="py-1">
+                                        Customized Components
+                                    </Badge>
+                                    <Badge variant="outline" className="py-1">
+                                        UI Revamp
+                                    </Badge>
+                                    <Badge variant="outline" className="py-1">
+                                        Security Improvements
+                                    </Badge>
+                                    <Badge variant="outline" className="py-1">
+                                        Other Improvements
+                                    </Badge>
+                                    <Badge variant="outline" className="py-1">
+                                        Bug Fixes
+                                    </Badge>
+                                    <Badge variant="outline" className="py-1">
+                                        + much more
+                                    </Badge>
+                                </div>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter className="mt-4">
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction>
+                                    <Rocket /> Update Now
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+
+                    {/* Customized Header */}
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline">Show Dialog</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                            <div className="-mt-3 -mx-6 border-b pb-3 px-6 flex justify-between items-center">
+                                <AlertDialogTitle>Delete Account</AlertDialogTitle>
+                                <AlertDialogPrimitive.Cancel
+                                    className={buttonVariants({
+                                        variant: "ghost",
+                                        size: "icon",
+                                        className: "h-7! w-7!",
+                                    })}
+                                >
+                                    <X />
+                                </AlertDialogPrimitive.Cancel>
+                            </div>
+                            <AlertDialogHeader className="pt-2">
+                                <AlertDialogTitle>
+                                    <div className="mx-auto sm:mx-0 mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-destructive/10">
+                                        <OctagonAlert className="h-5 w-5 text-destructive" />
+                                    </div>
+                                    Are you absolutely sure?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription className="text-[15px]">
+                                    This action cannot be undone. This will permanently delete your
+                                    account and remove your data from our servers.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter className="mt-2">
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction>Continue</AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+
+                    {/* Customized Footer */}
+                    <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                            <Button variant="outline">Show Dialog</Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent className="overflow-hidden">
+                            <AlertDialogHeader className="pb-4">
+                                <AlertDialogTitle>
+                                    <div className="mx-auto sm:mx-0 mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-destructive/10">
+                                        <OctagonAlert className="h-5 w-5 text-destructive" />
+                                    </div>
+                                    Are you absolutely sure?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription className="text-[15px]">
+                                    This action cannot be undone. This will permanently delete your
+                                    account and remove your data from our servers.
+                                </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter className="border-t -mx-6 -mb-6 px-6 py-5">
+                                <Button
+                                    variant="link"
+                                    className="-ml-3 mr-auto text-muted-foreground"
+                                >
+                                    Learn more <ExternalLink />
+                                </Button>
+                                <AlertDialogCancel>
+                                    <X /> Cancel
+                                </AlertDialogCancel>
+                                <AlertDialogAction
+                                    className={buttonVariants({ variant: "destructive" })}
+                                >
+                                    <Trash />
+                                    Continue
+                                </AlertDialogAction>
+                            </AlertDialogFooter>
+                        </AlertDialogContent>
+                    </AlertDialog>
+                </section>
+            </div>
+
+            <div className="flex flex-col gap-10 justify-center items-center">
+                <h2 className='text-5xl font-semibold text-slate-900'>Alert</h2>
+                <section className="w-full min-h-50 flex px-5 gap-5 justify-around">
+
+                </section>
+            </div>
+        </div>
+    )
 }
 
 export default AllComponents
