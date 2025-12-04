@@ -1,6 +1,11 @@
 @import 'tailwindcss'; 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Mont Sans';
+  src: url('../assets/fonts/Mont-Regular.ttf');
+}
+
 :root {
   --radius: 0.65rem;
   --background: hsl(0 0% 100%);
