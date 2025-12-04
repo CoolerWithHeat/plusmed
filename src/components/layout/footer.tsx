@@ -3,7 +3,7 @@ function Footer() {
     return (
         <div>
             <footer className="bg-[#CC1837]  text-white">
-                <div className="max-w-[1440px] mx-auto flex flex-col py-[70px]  px-[20px] md:px-4 lg:px-3 2xl:px-0 space-y-[22px]">
+                <div className="max-w-[1440px] mx-auto flex flex-col py-[70px] px-[20px] md:px-4 lg:px-3 2xl:px-0 space-y-[22px]">
                     <div className="border border-t border-[#FFFFFF33]"></div>
                     <img src="./logo/plusMedWhite.svg" className="w-[150px] h-[42px]" />
                     <div className="flex justify-between items-start w-full">
