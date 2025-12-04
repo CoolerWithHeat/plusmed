@@ -1,13 +1,12 @@
-import type { ReactNode } from "react"
+import { Outlet } from "react-router-dom"
+import Footer from "./footer"
 import { Navbar } from "./navbar"
 
-interface MainLayoutProps {
-    children: ReactNode
-}
 
-export default function MainLayout({ children }: MainLayoutProps) {
+export default function MainLayout() {
     return <>
         <Navbar />
-        {children}
+        <Outlet />
+        <Footer />
     </>
 }
