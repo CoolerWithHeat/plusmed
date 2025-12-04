@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "./components/ui";
+import Button from "./components/ui/button";
 
 export default function App() {
   const [count, setCount] = useState(0)
@@ -13,7 +13,7 @@ export default function App() {
     }
   }
   return (
-    <div className="w-[100wv] h-screen flex items-center justify-center gap-3">
+    <div className="w-[100wv] h-screen flex flex-col gap-10 items-center justify-center">
       <Button size={"default"} variant={"default"} className="border px-5 py-5 text-xl text-white border-gray-300 bg-red-600" onClick={() => handleClick("minus")}>
         -
       </Button>
