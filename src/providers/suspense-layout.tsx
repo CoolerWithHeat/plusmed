@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import { Suspense, type ReactNode } from 'react';
 import { Outlet } from 'react-router';
-import { Spinner } from '../ui';
+import { Spinner } from '../components/ui';
 
 interface Props {
 	readonly children?: ReactNode;

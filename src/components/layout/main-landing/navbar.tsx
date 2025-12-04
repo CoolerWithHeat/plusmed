@@ -14,8 +14,8 @@ import { useState } from "react";
 import { buttonVariants } from "@/lib/helpers/button-variants";
 import { Link } from "@radix-ui/react-navigation-menu";
 import { Menu } from "lucide-react";
-import { Logo } from "../common/logo";
-import Button from "../ui/button";
+import { Logo } from "../../common/logo";
+import Button from "../../ui/button";
 import { useTranslation } from "react-i18next";
 
 interface RouteProps {
