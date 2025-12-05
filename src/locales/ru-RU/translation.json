@@ -1,3 +1,14 @@
 {
-    "hi": "Salom RU"
+  "navigationLinks": {
+    "home": "Главная", 
+    "doctors": "Врачи", 
+    "pharmacies": "Аптеки", 
+    "clinics": "Клиники",
+    "medicines": "Лекарства", 
+    "news": "Новости"
+  }, 
+   "actions": {
+    "login": "Войти",
+    "sign-up": "Регистрация"
+  }
 }

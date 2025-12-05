@@ -1,3 +1,14 @@
 {
-    "hi": "Salom Uz"
+    "navigationLinks": {
+        "home": "Bosh sahifa",
+        "doctors": "Shifokorlar",
+        "pharmacies": "Dorixonalar",
+        "clinics": "Klinikalar",
+        "medicines": "Dorilar",
+        "news": "Yangiliklar"
+    },
+    "actions": {
+        "login": "Kirish",
+        "sign-up": "Roʻyxatdan oʻtish"
+    }
 }
