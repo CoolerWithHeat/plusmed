@@ -10,5 +10,34 @@
     "actions": {
         "login": "Kirish",
         "sign-up": "Roʻyxatdan oʻtish"
+    },
+    "layout": {
+        "footer": {
+            "mail": "Pochta",
+            "technical-support": "Texnik yordam",
+            "address": "Manzil",
+            "address-description": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A, Mo'jal: Mehmonxona GARNET",
+            "working-hours": "Ish vaqti",
+            "weekdays": "Dushanba-Juma",
+            "navigation-1-subtitle": "Navigatsiya",
+            "main-page": "Bosh sahifa",
+            "login": "Kirish",
+            "contacts": "Kontaktlar",
+            "company-registration": "Kompaniya ro'yxatdan o'tish",
+            "navigation-2-subtitle": "Bemorlar uchun",
+            "doctors": "Shifokorlar",
+            "pharmacies": "Dorixonalar",
+            "clinics": "Klinikalar",
+            "medicines": "Dorilar",
+            "symptoms": "Semptomlar",
+            "treatments": "Muolajalar",
+            "news": "Yangiliklar",
+            "navigation-3-subtitle": "Foydalanish qoidalari",
+            "privacy-policy": "Maxfiylik siyosati",
+            "doctors-public-offer": "Shifokor ommaviy ofertasi",
+            "patients-public-offer": "Bemor ommaviy ofertasi",
+            "description": "Saytga tagdim etilgan ma'lumotlar bemorga tashxis qo'yish va davolash uchun ishlatilishi mumkin emas va shifokorning o'rnini bosa olmaydi.",
+            "copyright": "Barcha huquqlar himoyalangan."
+        }
     }
 }

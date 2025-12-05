@@ -1,63 +1,65 @@
 import { LogoSecondary } from "@/components/common/logo"
 import { AppStore } from "@/components/icons/app-store"
 import { PlayMarket } from "@/components/icons/playmarket"
+import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 
 export default function Footer() {
+  const { t } = useTranslation();
   return (
     <footer className="bg-primary text-white">
       <div className="border-t border-red-500">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
             <div className="lg:col-span-1">
-             <LogoSecondary className="mb-1" />
+              <LogoSecondary className="mb-1" />
 
               <div className="mb-4">
-                <p className="text-sm font-semibold mb-1">Pochta:</p>
+                <p className="text-sm font-semibold mb-1">{t("layout.footer.mail")}:</p>
                 <a href="mailto:info@medplus.uz" className="text-sm hover:underline">
                   info@medplus.uz
                 </a>
               </div>
 
               <div className="mb-4">
-                <p className="text-sm font-semibold mb-1">Texnik yordam:</p>
+                <p className="text-sm font-semibold mb-1">{t("layout.footer.technical-support")}:</p>
                 <p className="text-sm">+998 99 895 03 03, +999 99 115 04 24</p>
               </div>
 
               <div className="mb-4">
-                <p className="text-sm font-semibold mb-1">Manzil:</p>
+                <p className="text-sm font-semibold mb-1">{t("layout.footer.address")}:</p>
                 <p className="text-sm">
-                  O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A, Mo'jal: Mehmonxona GARNET
+                  {t("layout.footer.address-description")}
                 </p>
               </div>
 
               <div>
-                <p className="text-sm font-semibold mb-1">Ish vaqti:</p>
-                <p className="text-sm">Dush-Juma, 09:00-18:00</p>
+                <p className="text-sm font-semibold mb-1">{t("layout.footer.working-hours")}:</p>
+                <p className="text-sm">{t("layout.footer.weekdays")}, 09:00-18:00</p>
               </div>
             </div>
 
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-extrabold mb-4 font-montserrat">Navigatsiya</h3>
+              <h3 className="text-lg font-extrabold mb-4 font-montserrat">{t("layout.footer.navigation-1-subtitle")}</h3>
               <ul className="space-y-2">
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Bosh sahifa
+                    {t("layout.footer.main-page")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Kirish
+                    {t("layout.footer.login")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Kontaktlar
+                    {t("layout.footer.contacts")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Kompaniyani ro'yxatdan o'tkazish
+                    {t("layout.footer.company-registration")}
                   </Link>
                 </li>
               </ul>
@@ -65,62 +67,62 @@ export default function Footer() {
 
             {/* Patient Services Column */}
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-bold mb-4 font-montserrat">Bemor uchun</h3>
+              <h3 className="text-lg font-bold mb-4 font-montserrat"> {t("layout.footer.navigation-2-subtitle")}</h3>
               <ul className="space-y-2">
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Shifokorlar
+                    {t("layout.footer.doctors")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Dorixonalar
+                    {t("layout.footer.pharmacies")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Klinikalar
+                    {t("layout.footer.clinics")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Dorilar
+                    {t("layout.footer.medicines")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Simptomlar
+                    {t("layout.footer.symptoms")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Muolajalar
+                    {t("layout.footer.treatments")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Yangilikllar
+                    {t("layout.footer.news")}
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-bold mb-4 font-montserrat">Foydalanish qoidalari</h3>
+              <h3 className="text-lg font-bold mb-4 font-montserrat">{t("layout.footer.navigation-3-subtitle")}</h3>
               <ul className="space-y-2">
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Maxfiylik siyosati
+                    {t("layout.footer.privacy-policy")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Shifokor ommaviy ofertasi
+                    {t("layout.footer.doctors-public-offer")}
                   </Link>
                 </li>
                 <li>
                   <Link to="#" className="text-sm hover:underline">
-                    Bemor ommaviy ofertasi
+                    {t("layout.footer.patients-public-offer")}
                   </Link>
                 </li>
               </ul>
@@ -203,15 +205,14 @@ export default function Footer() {
           {/* Disclaimer Text */}
           <div className="border-t border-red-500 pt-6">
             <p className="text-xs text-center text-red-100 mb-4">
-              Sayfa tagdim etilgan ma'lumotlar bemorga tasheis qo'yish va davolash uchun ishlatilinshi mumkin emas va
-              shifokoraning o'mni bosa olmaydi.
+              {t("layout.footer.description")}
             </p>
           </div>
         </div>
       </div>
 
       <div className="bg-red-700 py-4">
-        <p className="text-center text-xs text-red-100">© 2025 MCHJ «Tenzosoft». Barcha huquqlar himoyalangan.</p>
+        <p className="text-center text-xs text-red-100">© 2025 MCHJ «Tenzosoft». {t("layout.footer.copyright")}</p>
       </div>
     </footer>
   )
