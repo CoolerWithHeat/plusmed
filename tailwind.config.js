@@ -120,6 +120,7 @@ export default {
 
       fontFamily: {
         mono: ["IBM Plex Mono", ...fontFamily.mono],
+        montserrat: ['Montserrat', ...fontFamily.sans]
       },
 
       margin: {

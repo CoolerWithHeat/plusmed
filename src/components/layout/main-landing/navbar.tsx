@@ -13,10 +13,10 @@ import { useState } from "react";
 
 import { buttonVariants } from "@/lib/helpers/button-variants";
 import { Link } from "@radix-ui/react-navigation-menu";
-import { Menu } from "lucide-react";
+import { TextAlignJustify } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Logo } from "../../common/logo";
 import Button from "../../ui/button";
-import { useTranslation } from "react-i18next";
 
 interface RouteProps {
     href: string;
@@ -72,12 +72,12 @@ export const Navbar = () => {
                             onOpenChange={setIsOpen}
                         >
                             <SheetTrigger className="px-2">
-                                <Menu
+                                <TextAlignJustify
                                     className="flex md:hidden h-5 w-5"
                                     onClick={() => setIsOpen(true)}
                                 >
                                     <span className="sr-only">Menu Icon</span>
-                                </Menu>
+                                </TextAlignJustify>
                             </SheetTrigger>
 
                             <SheetContent side={"left"}>

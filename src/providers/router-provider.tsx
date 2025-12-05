@@ -18,7 +18,7 @@ export function RouterProvider() {
 							<Route path="/login" element={<LoginPage />} />
 						</Route>
 
-						<Route element={<PrivateRoute allowedRoles={['/']} />}>
+						<Route element={<PrivateRoute allowedRoles={[]} />}>
 							<Route element={<MainLayout />}>
 								<Route path="/" element={<h1>Salom</h1>} />
 							</Route>

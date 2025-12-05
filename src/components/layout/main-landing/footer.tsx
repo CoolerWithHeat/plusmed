@@ -1,20 +1,16 @@
+import { LogoSecondary } from "@/components/common/logo"
+import { AppStore } from "@/components/icons/app-store"
+import { PlayMarket } from "@/components/icons/playmarket"
 import { Link } from "react-router-dom"
 
 export default function Footer() {
   return (
-    <footer className="bg-red-600 text-white">
+    <footer className="bg-primary text-white">
       <div className="border-t border-red-500">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
             <div className="lg:col-span-1">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="bg-white rounded-full p-2">
-                  <svg className="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" />
-                  </svg>
-                </div>
-                <span className="text-xl font-bold">medplus</span>
-              </div>
+             <LogoSecondary className="mb-1" />
 
               <div className="mb-4">
                 <p className="text-sm font-semibold mb-1">Pochta:</p>
@@ -42,7 +38,7 @@ export default function Footer() {
             </div>
 
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-bold mb-4">Navigatsiya</h3>
+              <h3 className="text-lg font-extrabold mb-4 font-montserrat">Navigatsiya</h3>
               <ul className="space-y-2">
                 <li>
                   <Link to="#" className="text-sm hover:underline">
@@ -69,7 +65,7 @@ export default function Footer() {
 
             {/* Patient Services Column */}
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-bold mb-4">Bemor uchun</h3>
+              <h3 className="text-lg font-bold mb-4 font-montserrat">Bemor uchun</h3>
               <ul className="space-y-2">
                 <li>
                   <Link to="#" className="text-sm hover:underline">
@@ -110,7 +106,7 @@ export default function Footer() {
             </div>
 
             <div className="lg:col-span-1">
-              <h3 className="text-lg font-bold mb-4">Foydalanish qoidalari</h3>
+              <h3 className="text-lg font-bold mb-4 font-montserrat">Foydalanish qoidalari</h3>
               <ul className="space-y-2">
                 <li>
                   <Link to="#" className="text-sm hover:underline">
@@ -134,17 +130,12 @@ export default function Footer() {
               <h3 className="text-lg font-bold mb-4 invisible">Apps</h3>
               <div className="space-y-3 mb-6">
                 <button className="w-full border border-white rounded-lg px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition">
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M2 0h20v24H2z" fill="none" />
-                    <path d="M19 12c0-1.1-.9-2-2-2v-1.5c0-.83-.67-1.5-1.5-1.5S14 7.17 14 8v1c-1.1 0-2 .9-2 2s.9 2 2 2v1c0 .83.67 1.5 1.5 1.5S17 16.83 17 16v-1.5c1.1 0 2-.9 2-2zm-9-8C7.13 4 5.6 5.13 5.6 6.6v10.8C5.6 18.87 7.13 20 9 20h2V4H9zm4 0v16h2c1.87 0 3.4-1.13 3.4-2.6V6.6C19.4 5.13 17.87 4 16 4h-2z" />
-                  </svg>
+                  <PlayMarket />
                   <span className="text-sm font-semibold">PlayMarket</span>
                 </button>
 
                 <button className="w-full border border-white rounded-lg px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition">
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M17.05 13.5c-.91 0-1.82.55-2.25 1.51.5.72.81 1.58.81 2.49 0 2.49-1.84 4.5-4.1 4.5-1.23 0-2.32-.56-3.06-1.43-.37.57-.58 1.23-.58 1.93 0 2.97 2.16 5.5 5.25 5.5 2.67 0 5-1.87 5.55-4.49.24-1.14.23-2.84-.76-8.01zM3 13.5h8v2H3z" />
-                  </svg>
+                  <AppStore />
                   <span className="text-sm font-semibold">AppStore</span>
                 </button>
               </div>
