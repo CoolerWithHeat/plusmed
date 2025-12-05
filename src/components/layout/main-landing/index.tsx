@@ -3,7 +3,7 @@ import Footer from "./footer"
 import { Navbar } from "./navbar"
 
 
-export default function MainLayout() {
+export default function MainLandingLayout() {
     return <>
         <Navbar />
         <Outlet />
