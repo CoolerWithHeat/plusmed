@@ -1,14 +1,43 @@
 {
   "navigationLinks": {
-    "home": "Home", 
-    "doctors": "Doctors", 
-    "pharmacies": "Pharmacies", 
+    "home": "Home",
+    "doctors": "Doctors",
+    "pharmacies": "Pharmacies",
     "clinics": "Clinics",
-    "medicines": "Medicines", 
+    "medicines": "Medicines",
     "news": "News"
-  }, 
+  },
   "actions": {
     "login": "Log In",
     "sign-up": "Sign up"
+  },
+  "layout": {
+    "footer": {
+      "technical-support": "Technical Support",
+      "mail": "Mail",
+      "address": "Address",
+      "address-description": "Uzbekistan, Tashkent, Yashnobod district, Sarbon street 1A, landmark: Mehmonxona GARNET",
+      "working-hours": "Working hours",
+      "weekdays": "Monday-Friday",
+      "navigation-1-subtitle": "Navigation",
+      "main-page": "Main page",
+      "login": "Log In",
+      "contacts": "Contacts",
+      "company-registration": "Company registration",
+      "navigation-2-subtitle": "For patients",
+      "doctors": "Doctors",
+      "pharmacies": "Pharmacies",
+      "clinics": "Clinics",
+      "medicines": "Medicines",
+      "symptoms": "Symptoms",
+      "treatments": "Treatments",
+      "news": "News",
+      "navigation-3-subtitle": "Terms of Use",
+      "privacy-policy": "Privacy policy",
+      "doctors-public-offer": "Doctor's public offer",
+      "patients-public-offer": "Patient's public offer",
+      "description": "The information provided on this page cannot be used for patient diagnosis or treatment and cannot replace the advice of a physician.",
+      "copyright": "All rights reserved."
+    }
   }
 }

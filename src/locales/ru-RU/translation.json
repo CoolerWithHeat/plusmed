@@ -1,14 +1,43 @@
 {
   "navigationLinks": {
-    "home": "Главная", 
-    "doctors": "Врачи", 
-    "pharmacies": "Аптеки", 
+    "home": "Главная",
+    "doctors": "Врачи",
+    "pharmacies": "Аптеки",
     "clinics": "Клиники",
-    "medicines": "Лекарства", 
+    "medicines": "Лекарства",
     "news": "Новости"
-  }, 
-   "actions": {
+  },
+  "actions": {
     "login": "Войти",
     "sign-up": "Регистрация"
+  },
+  "layout": {
+    "footer": {
+      "technical-support": "Техническая поддержка",
+      "mail": "Почта",
+      "address": "Адрес",
+      "address-description": "Узбекистан, Ташкент, Яшнободский район, Сарбон улица 1А, ориентир: Мехмонхона ГАРНЕТ",
+      "working-hours": "Рабочие часы",
+      "weekdays": "Понедельник-Пятница",
+      "navigation-1-subtitle": "Навигация",
+      "main-page": "Главная страница",
+      "login": "Войти",
+      "contacts": "Контакты",
+      "company-registration": "Регистрация компании",
+      "navigation-2-subtitle": "Для пациентов",
+      "doctors": "Врачи",
+      "pharmacies": "Аптеки",
+      "clinics": "Клиники",
+      "medicines": "Лекарства",
+      "symptoms": "Симптомы",
+      "treatments": "Лечение",
+      "news": "Новости",
+      "navigation-3-subtitle": "Условия эксплуатации",
+      "privacy-policy": "Политика конфиденциальности",
+      "doctors-public-offer": "Публичная оферта врача",
+      "patients-public-offer": "Публичная оферта пациента",
+      "description": "Информация, представленная на этой странице, не может быть использована для диагностики или лечения пациента и не может заменить консультацию врача.",
+      "copyright": "Все права защищены."
+    }
   }
 }
