@@ -73,6 +73,8 @@ import {
     SheetDescription,
     SheetFooter,
     SheetClose,
+    RadioGroupItem,
+    RadioGroup,
 } from "@/components/ui";
 import { Slider as SliderPrimitive, Track as SliderTrack, Range as SliderRange, Thumb as SliderThumb } from "@radix-ui/react-slider";
 import * as SliderRadixPrimitive from "@radix-ui/react-slider";
@@ -129,6 +131,7 @@ import { buttonVariants } from "@/lib/helpers/button-variants";
 import { badgeVariants } from "@/lib/helpers/badge-variants";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
+import { Rating } from "./rating";
 
 const fruits = [
     { value: "apple", label: "Apple", icon: AppleIcon },
@@ -138,18 +141,18 @@ const fruits = [
     { value: "citrus", label: "Citrus", icon: CitrusIcon },
 ];
 const data = [
-    { goal: 400 }, 
-    { goal: 300 }, 
-    { goal: 200 }, 
-    { goal: 300 }, 
-    { goal: 200 }, 
-    { goal: 278 }, 
-    { goal: 189 }, 
-    { goal: 239 }, 
-    { goal: 300 }, 
-    { goal: 200 }, 
-    { goal: 278 }, 
-    { goal: 189 }, 
+    { goal: 400 },
+    { goal: 300 },
+    { goal: 200 },
+    { goal: 300 },
+    { goal: 200 },
+    { goal: 278 },
+    { goal: 189 },
+    { goal: 239 },
+    { goal: 300 },
+    { goal: 200 },
+    { goal: 278 },
+    { goal: 189 },
     { goal: 349 },
 ]
 
@@ -258,7 +261,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
     const [value2, setValue2] = React.useState([30, 80]);
     const [value3, setValue3] = React.useState([20, 40, 80]);
     const [value, setValue] = React.useState("apple");
-    const [goal, setGoal] = React.useState(350)
+    const [goal, setGoal] = React.useState(350);
 
     function onClick(adjustment: number) {
         setGoal(Math.max(200, Math.min(400, goal + adjustment)))
@@ -946,8 +949,8 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                 {/* ------------------------------ Badge ------------------------------ */}
                 <div className="h-full flex flex-wrap gap-10 justify-center">
                     <Showcase title="Buttons – With Full Width">
-                        <div className="flex gap-2">
-                            <Badge>Default</Badge>
+                        <div className="grid grid-cols-3 gap-1">
+                            <Badge variant="default">Default</Badge>
                             <Badge variant="secondary">Secondary</Badge>
                             <Badge variant="outline">Outline</Badge>
                             <Badge variant="destructive">Destructive</Badge>
@@ -1363,8 +1366,8 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                         </Card>
                     </Showcase>
                 </div>
-                <h2 className="text-4xl font-bold text-center">Card</h2>
-                {/* ------------------------------ Card ------------------------------ */}
+                <h2 className="text-4xl font-bold text-center">Slider</h2>
+                {/* ------------------------------ Slider ------------------------------ */}
                 <div className="h-full flex flex-wrap gap-10 justify-center">
                     <Showcase title="Buttons – With Full Width">
                         <Slider
@@ -2038,11 +2041,11 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                                 <div className="grid flex-1 auto-rows-min gap-6 px-4">
                                     <div className="grid gap-3">
                                         <Label htmlFor="sheet-demo-name">Name</Label>
-                                        <Input id="sheet-demo-name" defaultValue="Pedro Duarte" />
+                                        <Input id="sheet-demo-name" />
                                     </div>
                                     <div className="grid gap-3">
                                         <Label htmlFor="sheet-demo-username">Username</Label>
-                                        <Input id="sheet-demo-username" defaultValue="@peduarte" />
+                                        <Input id="sheet-demo-username" />
                                     </div>
                                 </div>
                                 <SheetFooter>
@@ -2050,6 +2053,137 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                                     <SheetClose asChild>
                                         <Button variant="outline">Close</Button>
                                     </SheetClose>
+                                </SheetFooter>
+                            </SheetContent>
+                        </Sheet>
+                    </Showcase>
+
+                    {/* Filters Sheet */}
+                    <Showcase title="Filters Sheet">
+                        <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" className="w-10 h-10 p-0 rounded-sm">
+                                    <img
+                                        src="src/assets/filter-06.svg"
+                                        alt="Filter"
+                                        className="w-5 h-5"
+                                    />
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle>Filterlar</SheetTitle>
+                                    <SheetDescription>
+                                    </SheetDescription>
+                                </SheetHeader>
+                                <div className="grid flex-1 auto-rows-min gap-6 px-4">
+                                    <div className="grid gap-3">
+                                        <Label htmlFor="select-area">Hududni tanlang</Label>
+                                        <Select>
+                                            <SelectTrigger className="w-full py-5 rounded-sm bg-input " id="select-area">
+                                                <SelectValue placeholder="Barchasi" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectGroup>
+                                                    <SelectItem value="value-1">Mirzo Ulug'bek tumani</SelectItem>
+                                                    <SelectItem value="value-2">Uchtepa tumani</SelectItem>
+                                                    <SelectItem value="value-3">Chilonzor tumani</SelectItem>
+                                                    <SelectItem value="value-4">Sergeli tumani</SelectItem>
+                                                    <SelectItem value="value-5">Mirobod tumani</SelectItem>
+                                                    <SelectItem value="value-6">Shayxontoxur tumani</SelectItem>
+                                                    <SelectItem value="value-7">Yunusobod tumani</SelectItem>
+                                                    <SelectItem value="value-8">Yakkasaroy tumani</SelectItem>
+                                                    <SelectItem value="value-9">Olmazor tumani</SelectItem>
+                                                </SelectGroup>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="grid gap-3">
+                                        <Label htmlFor="select-profession">Mutaxasislik turini tanlang</Label>
+                                        <Select>
+                                            <SelectTrigger className="w-full py-5 rounded-sm bg-input " id="select-profession">
+                                                <SelectValue placeholder="Barchasi" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectGroup>
+                                                    <SelectItem value="value-1">Jarroh</SelectItem>
+                                                    <SelectItem value="value-2">Kardiolog</SelectItem>
+                                                    <SelectItem value="value-3">Terapevt</SelectItem>
+                                                    <SelectItem value="value-4">Urolog</SelectItem>
+                                                    <SelectItem value="value-5">Pediatr</SelectItem>
+                                                    <SelectItem value="value-6">Ginekolog</SelectItem>
+                                                    <SelectItem value="value-7">Endokrinolog</SelectItem>
+                                                    <SelectItem value="value-8">Ankoginekolog</SelectItem>
+                                                    <SelectItem value="value-9">Dermatolog</SelectItem>
+                                                </SelectGroup>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="grid gap-3">
+                                        <Label htmlFor="select-experience">Tajriba</Label>
+                                        <Select>
+                                            <SelectTrigger className="w-full py-5 rounded-sm bg-input " id="select-experience">
+                                                <SelectValue placeholder="Barchasi" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectGroup>
+                                                    <SelectItem value="value-1">3 yil</SelectItem>
+                                                    <SelectItem value="value-2">5 yil</SelectItem>
+                                                    <SelectItem value="value-3">10 yil</SelectItem>
+                                                </SelectGroup>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="flex flex-col gap-3">
+                                        <Label htmlFor="select-sum">Konsultatsiya Narxi (1daqiqa/UZS)</Label>
+                                        <div className="flex gap-3">
+                                            <Select>
+                                                <SelectTrigger className="w-1/2 py-5 rounded-sm bg-input " id="select-sum">
+                                                    <SelectValue placeholder="0.00 UZS" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    <SelectGroup>
+                                                        <SelectItem value="value-1">0.00 UZS</SelectItem>
+                                                    </SelectGroup>
+                                                </SelectContent>
+                                            </Select>
+                                            <Select>
+                                                <SelectTrigger className="w-1/2 py-5 rounded-sm bg-input " id="select-sum">
+                                                    <SelectValue placeholder="0.00 UZS" />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    <SelectGroup>
+                                                        <SelectItem value="value-1">0.00 UZS</SelectItem>
+                                                    </SelectGroup>
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
+                                    </div>
+                                    <div className="grid gap-3">
+                                        <Label htmlFor="radio">Konsultatsiya turi</Label>
+                                        <RadioGroup defaultValue="ofline" id="radio">
+                                            <div className="flex items-center gap-3">
+                                                <RadioGroupItem value="ofline" id="r1" />
+                                                <Label htmlFor="r1">Offline</Label>
+                                            </div>
+                                            <div className="flex items-center gap-3">
+                                                <RadioGroupItem value="online" id="r2" />
+                                                <Label htmlFor="r2">Online</Label>
+                                            </div>
+                                        </RadioGroup>
+                                    </div>
+                                    <div className="grid gap-3">
+                                        <Label htmlFor="sheet-demo-username">Doctor reytingi</Label>
+                                        <Rating />
+                                    </div>
+                                </div>
+                                <SheetFooter>
+                                    <Button className="w-full py-6 text-primary bg-primary/20 hover:bg-primary/30">
+                                        Barchasini tozalash
+                                    </Button>
+                                    <Button className="w-full py-6 text-white bg-primary hover:bg-primary/80">
+                                        Qo'llash
+                                    </Button>
                                 </SheetFooter>
                             </SheetContent>
                         </Sheet>
