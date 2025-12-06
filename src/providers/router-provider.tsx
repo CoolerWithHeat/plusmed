@@ -1,12 +1,16 @@
 import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 
+import DashboardLayout from '@/components/layout/main-dashboard';
 import { SuspenseLayout } from '@/providers/suspense-layout';
-import LoginPage from '@/pages/auth/login';
 import { PrivateRoute } from '@/routes/private-route';
 import { PublicRoute } from '@/routes/public-route';
-import MainLayout from '../components/layout/main-landing';
+import { lazy } from 'react';
 import { ErrorBoundaryLayout } from './error-boundary-layout';
 
+
+const DashboardPage = lazy(() => import('@/pages/dashboard'));
+const LoginPage = lazy(() => import('@/pages/auth/login'));
+const MainLanding = lazy(() => import('@/pages/main-landing'));
 
 export function RouterProvider() {
 	return (
@@ -17,10 +21,16 @@ export function RouterProvider() {
 						<Route element={<PublicRoute />}>
 							<Route path="/login" element={<LoginPage />} />
 						</Route>
+						<Route 
+							element={<DashboardLayout/>}
+						>
+							<Route path="/" element={<MainLanding />} />
+						</Route>
+						
 
 						<Route element={<PrivateRoute allowedRoles={[]} />}>
-							<Route element={<MainLayout />}>
-								<Route path="/" element={<h1>Salom</h1>} />
+							<Route element={<DashboardLayout />}>
+								<Route path="/dashboard" element={<DashboardPage />} />
 							</Route>
 						</Route>
 					</Route>
