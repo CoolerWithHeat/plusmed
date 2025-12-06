@@ -26,7 +26,7 @@ interface LogoSecondaryProps {
 
 export function LogoSecondary({className}: LogoSecondaryProps) {
     return <svg width="150" height="32" className={cn(className)} viewBox="0 0 150 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_415_12066)">
+<g clipPath="url(#clip0_415_12066)">
 <mask id="mask0_415_12066"  maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
 <path d="M0.000144958 32L31.915 32L31.915 0L0.000144958 0L0.000144958 32Z" fill="white"/>
 </mask>
