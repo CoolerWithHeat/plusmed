@@ -2,7 +2,7 @@ import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 
 import DashboardLayout from "@/components/layout/main-dashboard";
 import { SuspenseLayout } from "@/providers/suspense-layout";
-import { PrivateRoute } from "@/routes/private-route";
+// import { PrivateRoute } from "@/routes/private-route";
 import { PublicRoute } from "@/routes/public-route";
 import { lazy } from "react";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
@@ -25,11 +25,11 @@ export function RouterProvider() {
               <Route path="/" element={<MainLanding />} />
             </Route>
 
-            <Route element={<PrivateRoute allowedRoles={[]} />}>
+            {/* <Route element={<PrivateRoute allowedRoles={[]} />}> */}
               <Route element={<DashboardLayout />}>
                 <Route path="/dashboard" element={<DashboardPage />} />
               </Route>
-            </Route>
+            {/* </Route> */}
           </Route>
         </Route>
       </Routes>
