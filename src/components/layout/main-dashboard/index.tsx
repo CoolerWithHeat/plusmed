@@ -1,8 +1,14 @@
+import { LayoutProvider } from "@/contexts/layout-provider";
 import { Outlet } from "react-router-dom";
+import { AppSidebar } from "./app-sidebar";
 
 export default function DashboardLayout() {
-    return <>
-        Dashboard layout
+  return (
+    <>
+      <LayoutProvider>
+        <AppSidebar />
         <Outlet />
+      </LayoutProvider>
     </>
+  );
 }

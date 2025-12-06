@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { Button } from '../ui'
+import { Button } from '@/components/ui/button'
 
 type DataTablePaginationProps<TData> = {
   table: Table<TData>

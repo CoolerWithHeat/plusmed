@@ -15,8 +15,10 @@ import { buttonVariants } from "@/lib/helpers/button-variants";
 import { Link } from "@radix-ui/react-navigation-menu";
 import { TextAlignJustify } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Logo } from "@/components/common/logo";
-import { Button } from "@/components/ui";
+import { Logo } from "../../common/logo";
+import { Button } from "../../ui/button";
+import { LanguageSelector } from "../language-selector";
+
 
 interface RouteProps {
     href: string;
@@ -117,6 +119,7 @@ export const Navbar = () => {
                     </nav>
 
                     <div className="hidden md:flex gap-2">
+                        <LanguageSelector />
                         <Button variant='ghost'>
                             {t("actions.sign-up")}
                         </Button>

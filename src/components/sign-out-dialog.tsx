@@ -14,7 +14,7 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
   const handleSignOut = () => {
     auth.reset()
     // Preserve current location for redirect after sign-in
-    navigate('/sign-in', {replace: true})
+    navigate('/auth/login', {replace: true})
   }
 
   return (
