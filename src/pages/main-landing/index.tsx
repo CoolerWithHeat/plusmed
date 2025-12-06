@@ -1,10 +1,11 @@
-import Specialists from "./_components/specialists-component";
+import SymptomsAndSpecialistsSection from "./_components/symptoms-and-specialists-section";
+
 
 export default function MainLanding() {
     return <div>
         <h1>
             MainLanding
-            < Specialists />
         </h1>
+            <SymptomsAndSpecialistsSection />
     </div>
 }
