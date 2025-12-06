@@ -6,6 +6,7 @@ import { PrivateRoute } from '@/routes/private-route';
 import { PublicRoute } from '@/routes/public-route';
 import { lazy } from 'react';
 import { ErrorBoundaryLayout } from './error-boundary-layout';
+import MainLandingLayout from '@/components/layout/main-landing';
 
 
 const DashboardPage = lazy(() => import('@/pages/dashboard'));
@@ -22,7 +23,7 @@ export function RouterProvider() {
 							<Route path="/login" element={<LoginPage />} />
 						</Route>
 						<Route 
-							element={<DashboardLayout/>}
+							element={<MainLandingLayout/>}
 						>
 							<Route path="/" element={<MainLanding />} />
 						</Route>
