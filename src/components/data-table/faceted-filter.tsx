@@ -17,8 +17,8 @@ import { cn } from '@/lib/utils'
 import { type Column } from '@tanstack/react-table'
 import { CheckIcon, PlusCircle } from 'lucide-react'
 import * as React from 'react'
-import Badge from '../ui/badge'
-import Button from '../ui/button'
+import { Button } from '../ui'
+import { Badge } from '../ui/badge'
 
 type DataTableFacetedFilterProps<TData, TValue> = {
   column?: Column<TData, TValue>

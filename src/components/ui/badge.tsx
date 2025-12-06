@@ -5,9 +5,7 @@ import { type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { badgeVariants } from "@/lib/helpers/badge-variants"
 
-
-
-function Badge({
+export  function Badge({
   className,
   variant,
   asChild = false,
@@ -25,4 +23,3 @@ function Badge({
   )
 }
 
-export default Badge

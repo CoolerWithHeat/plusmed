@@ -8,7 +8,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
 } from '@/components/ui/dropdown-menu'
-import Button from '../ui/button'
+import { Button } from '../ui'
 
 type DataTableViewOptionsProps<TData> = {
   table: Table<TData>

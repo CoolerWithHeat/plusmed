@@ -3,7 +3,7 @@ import { type Table } from '@tanstack/react-table'
 import { Input } from '@/components/ui/input'
 import { DataTableFacetedFilter } from './faceted-filter'
 import { DataTableViewOptions } from './view-options'
-import Button from '../ui/button'
+import { Button } from '../ui'
 
 type DataTableToolbarProps<TData> = {
   table: Table<TData>

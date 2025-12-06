@@ -8,8 +8,8 @@ import { cn } from '@/lib/utils'
 import { type Table } from '@tanstack/react-table'
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import Badge from '../ui/badge'
-import Button from '../ui/button'
+import {Badge} from '@/components/ui/badge'
+import { Button } from '../ui'
 
 type DataTableBulkActionsProps<TData> = {
   table: Table<TData>

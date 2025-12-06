@@ -3,7 +3,6 @@ export * from "./alert"
 export * from "./alert-dialog"
 export * from "./aspect-ratio"
 export * from "./avatar"
-export * from "./badge"
 export * from "./breadcrumb"
 export * from "./button"
 export * from "./button-group";
@@ -45,5 +44,6 @@ export * from "./tabs"
 export * from "./textarea"
 export * from "./toggle-group"
 export * from "./toggle"
-export * from "./tooltip"
+export * from "./tooltip";
 export * from './spinner';
+export * from './sidebar';

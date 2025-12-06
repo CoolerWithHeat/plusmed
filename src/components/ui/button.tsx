@@ -5,7 +5,7 @@ import { type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-function Button({
+export function Button({
   className,
   variant,
   size,
@@ -26,4 +26,3 @@ function Button({
   )
 }
 
-export default Button 

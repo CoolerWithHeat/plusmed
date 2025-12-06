@@ -8,7 +8,7 @@ import {
 import { cn } from '@/lib/utils'
 import { type Column } from '@tanstack/react-table'
 import { ArrowDownIcon, ArrowUpDown, ArrowUpIcon, EyeOff } from 'lucide-react'
-import Button from '../ui/button'
+import { Button } from '../ui'
 
 type DataTableColumnHeaderProps<TData, TValue> =
   React.HTMLAttributes<HTMLDivElement> & {
