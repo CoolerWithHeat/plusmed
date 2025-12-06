@@ -1,4 +1,4 @@
-import Button from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { t } from 'i18next';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
@@ -58,3 +58,4 @@ class ErrorBoundaryLayout extends Component<Props, State> {
 }
 
 export { ErrorBoundaryLayout };
+
