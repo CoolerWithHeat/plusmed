@@ -39,5 +39,34 @@
       "description": "The information provided on this page cannot be used for patient diagnosis or treatment and cannot replace the advice of a physician.",
       "copyright": "All rights reserved."
     }
+  },
+  "landing-parts": {
+    "specialists": {
+      "title": "CHOOSE A SPECIALIST",
+      "gynecologist": "Gynecologist",
+      "pediatrician": "Pediatrician",
+      "urologist": "Urologist",
+      "otorhinolaryngology": "ENT (Otorhinolaryngology)",
+      "endocrinologist": "Endocrinologist",
+      "dermatovenerologist": "Dermatovenerologist",
+      "allergist": "Allergist",
+      "neurologist": "Neurologist",
+      "psychologist": "Psychologist",
+      "gastroenterologist": "Gastroenterologist",
+      "therapist": "Therapist",
+      "otolaryngologist": "Otolaryngologist",
+      "gynecologist-description": "A specialist who monitors a woman's health",
+      "pediatrician-description": "A specialist who monitors a child's health",
+      "urologist-description": "Genitourinary specialist",
+      "otorhinolaryngology-description": "Consultation and treatment with otorhinolaryngologists.",
+      "endocrinologist-description": "Hormonal diseases specialist",
+      "dermatovenerologist-description": "Skin disease specialist",
+      "allergist-description": "An allergist is a doctor who specializes in the diagnosis and treatment of allergic diseases.",
+      "neurologist-description": "Child protection and care specialist",
+      "psychologist-description": "Mental health professional",
+      "gastroenterologist-description": "Heart specialist",
+      "therapist-description": "Specialist in dealing with movement system disorders",
+      "otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists."
+    }
   }
 }
