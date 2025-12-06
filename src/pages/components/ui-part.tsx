@@ -132,6 +132,7 @@ import { badgeVariants } from "@/lib/helpers/badge-variants";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
 import { Rating } from "./rating";
+import { Showcase } from "./showcase";
 
 const fruits = [
     { value: "apple", label: "Apple", icon: AppleIcon },
@@ -156,13 +157,6 @@ const data = [
     { goal: 349 },
 ]
 
-
-
-interface ShowCaseProps {
-    title: string,
-    children: React.ReactNode,
-}
-
 const sliderTrackVariants = cva(
     "relative w-full grow overflow-hidden rounded-full bg-primary/20",
     {
@@ -178,6 +172,7 @@ const sliderTrackVariants = cva(
         },
     }
 );
+
 const sliderThumbVariants = cva(
     "block rounded-full border border-primary/50 bg-background shadow-sm transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
     {
@@ -220,14 +215,6 @@ const Slider = React.forwardRef<
     </SliderPrimitive>
 ));
 Slider.displayName = SliderPrimitive.displayName;
-
-// UNIVERSAL CARD WRAPPER
-const Showcase = ({ title, children }: ShowCaseProps) => (
-    <div className={`border ${title === "Buttons – With Full Width1" ? "w-[62%]" : "w-[30%]"} rounded-xl bg-card shadow-sm p-8 flex flex-col gap-5 items-center justify-center text-center`}>
-        <h3 className="text-xl font-semibold">{title}</h3>
-        <div className={`flex justify-center ${title === "Buttons – With Full Width" ? "w-full" : ""}`}>{children}</div>
-    </div>
-);
 
 // COPY TO CLIPBOARD
 function useCopyToClipboard() {
@@ -839,7 +826,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
                         </Button>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <Button className="w-full">
                             <StarIcon /> Star
                         </Button>
@@ -1369,7 +1356,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                 <h2 className="text-4xl font-bold text-center">Slider</h2>
                 {/* ------------------------------ Slider ------------------------------ */}
                 <div className="h-full flex flex-wrap gap-10 justify-center">
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <Slider
                             defaultValue={[50]}
                             max={100}
@@ -1378,7 +1365,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             {...props}
                         />
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <Slider
                             defaultValue={[50]}
                             max={100}
@@ -1387,7 +1374,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             disabled
                         />
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="grid gap-6 max-w-sm w-full mx-auto">
                             <Slider defaultValue={[50]} max={100} step={1} size="base" />
                             <Slider defaultValue={[50]} max={100} step={1} size="medium" />
@@ -1395,7 +1382,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                         </div>
                     </Showcase>
 
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="grid gap-6 max-w-sm w-full mx-auto">
                             <Slider
                                 defaultValue={[50]}
@@ -1420,7 +1407,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             />
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="grid gap-6 max-w-sm w-full mx-auto">
                             <Slider
                                 defaultValue={[50]}
@@ -1448,13 +1435,13 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             />
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="w-full max-w-sm flex items-center gap-2">
                             <Slider value={progress} onValueChange={setProgress} max={100} step={1} />
                             <span className="w-[5ch]">{progress[0]}%</span>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="relative w-full flex flex-col items-center max-w-sm">
                             <SliderRadixPrimitive.Root
                                 defaultValue={progress}
@@ -1473,7 +1460,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             </SliderRadixPrimitive.Root>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="max-w-sm w-full">
                             <Slider
                                 defaultValue={playbackTime}
@@ -1487,7 +1474,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             </div>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="w-full max-w-sm">
                             <Slider defaultValue={[1]} max={2} step={1} />
                             <div className="mt-2 -mx-1.5 flex items-center justify-between text-muted-foreground text-xs">
@@ -1497,7 +1484,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             </div>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full"> 
                         <div className="relative w-full flex flex-col items-center max-w-sm">
                             <SliderRadixPrimitive.Root
                                 defaultValue={progress}
@@ -1519,7 +1506,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             </SliderRadixPrimitive.Root>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="relative w-full flex flex-col items-center max-w-sm">
                             <SliderRadixPrimitive.Root
                                 defaultValue={progress}
@@ -1541,7 +1528,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             </SliderRadixPrimitive.Root>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="relative w-full flex flex-col items-center max-w-sm">
                             <SliderRadixPrimitive.Root
                                 defaultValue={progress}
@@ -1565,7 +1552,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             </SliderRadixPrimitive.Root>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <Slider
                             defaultValue={[50]}
                             max={100}
@@ -1576,19 +1563,19 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                             className="w-fit mx-auto h-40"
                         />
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="w-full max-w-sm mx-auto">
                             <div className="w-full flex items-center justify-between gap-2">
                                 <span className="text-sm text-muted-foreground">0</span>
                                 <Slider value={value2} onValueChange={setValue2} max={100} step={1} />
                                 <span className="text-sm text-muted-foreground">100</span>
                             </div>
-                            <p className="mt-2 text-center text-sm text-muted-foreground">
+                            <p className="mt-2 text-center text-smF text-muted-foreground">
                                 {from} - {to}
                             </p>
                         </div>
                     </Showcase>
-                    <Showcase title="Buttons – With Full Width">
+                    <Showcase title="Buttons – With Full Width" elementClassName="w-full">
                         <div className="w-full max-w-sm mx-auto">
                             <div className="w-full flex items-center justify-between gap-2">
                                 <span className="text-sm text-muted-foreground">0</span>
@@ -1607,7 +1594,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                 <div className="h-full flex flex-wrap gap-10 justify-center">
                     <Showcase title="Buttons – With Full Width">
                         <Select>
-                            <SelectTrigger className="w-[180px]">
+                            <SelectTrigger className="w-44">
                                 <SelectValue placeholder="Select a fruit" />
                             </SelectTrigger>
                             <SelectContent>

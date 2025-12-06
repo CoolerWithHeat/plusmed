@@ -6,6 +6,8 @@ import { PrivateRoute } from '@/routes/private-route';
 import { PublicRoute } from '@/routes/public-route';
 import { lazy } from 'react';
 import { ErrorBoundaryLayout } from './error-boundary-layout';
+import UiPart from '../pages/components/ui-part';
+import FormPart from '../pages/components/form-part';
 
 
 const DashboardPage = lazy(() => import('@/pages/dashboard'));
@@ -25,6 +27,8 @@ export function RouterProvider() {
 							element={<DashboardLayout/>}
 						>
 							<Route path="/" element={<MainLanding />} />
+							<Route path="/ui-components" element={<UiPart />} />
+							<Route path="/form-components" element={<FormPart />} />
 						</Route>
 						
 

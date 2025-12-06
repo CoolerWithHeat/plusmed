@@ -9,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, type ChangeEventHandler, type InputHTMLAttributes } from "react";
 import { useForm, useFormContext } from "react-hook-form";
 import { cn } from "@/lib/utils";
+import { Showcase } from "./showcase";
 
 const schema = z.object({
   email: z.string().email("Invalid email address"),
@@ -54,13 +55,6 @@ export function InputWithForm<K>({
     />
   );
 }
-
-const Showcase = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="border w-[30%] rounded-xl bg-card shadow-sm p-8 flex flex-col gap-5 items-center justify-center text-center">
-    <h3 className="text-xl font-semibold">{title}</h3>
-    <div className={`flex justify-center ${title === "Buttons – With Full Width" ? "w-full" : ""}`}>{children}</div>
-  </div>
-);
 
 const Switch = React.forwardRef<
   React.ElementRef<typeof SwitchPrimitive.Root>,
