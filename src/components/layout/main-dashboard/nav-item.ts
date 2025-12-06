@@ -1,4 +1,3 @@
-import type { UserInfo } from "@/types/auth-user"
 import type { LinkProps } from "react-router-dom"
 
 type BaseNavItem = {
@@ -25,8 +24,8 @@ type NavGroup = {
 }
 
 type SidebarData = {
-  user: UserInfo
   navGroups: NavGroup[]
 }
 
 export type { NavCollapsible, NavGroup, NavItem, NavLink, SidebarData }
+

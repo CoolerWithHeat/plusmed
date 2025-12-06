@@ -8,4 +8,4 @@ export const LANGUAGES = [
 	{ value: 'uz-UZ', label: 'UZ', countryCode: 'UZ', flag: '🇺🇿' },
 	{ value: 'en-US', label: 'EN', countryCode: 'GB', flag: '🇬🇧' },
 	{ value: 'ru-RU', label: 'RU', countryCode: 'RU', flag: '🇷🇺' },
-] as const;
+] as const;   
