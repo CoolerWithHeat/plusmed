@@ -23,15 +23,14 @@ export function RouterProvider() {
 					<Route element={<SuspenseLayout />}>
 						<Route element={<PublicRoute />}>
 							<Route path="/login" element={<LoginPage />} />
+							<Route path="/ui-components" element={<UiPart />} />
+							<Route path="/form-components" element={<FormPart />} />
 						</Route>
 						<Route 
 							element={<MainLandingLayout/>}
 						>
 							<Route path="/" element={<MainLanding />} />
-							<Route path="/ui-components" element={<UiPart />} />
-							<Route path="/form-components" element={<FormPart />} />
 						</Route>
-						
 
 						<Route element={<PrivateRoute allowedRoles={[]} />}>
 							<Route element={<DashboardLayout />}>

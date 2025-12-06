@@ -1,8 +1,9 @@
-import Button from '@/components/ui/button';
+
 import { cn } from '@/lib/utils';
 import { t } from 'i18next';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { Outlet } from 'react-router';
+import { Button } from '@/components/ui';
 
 interface Props {
 	readonly children?: ReactNode;

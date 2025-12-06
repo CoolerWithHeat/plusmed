@@ -131,9 +131,8 @@ import { buttonVariants } from "@/lib/helpers/button-variants";
 import { badgeVariants } from "@/lib/helpers/badge-variants";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
-import { Rating } from "./rating";
 import { Showcase } from "./showcase";
-import { Badge } from "../../components/ui/badge";
+import { Badge } from "@/components/ui/badge";
 
 const fruits = [
     { value: "apple", label: "Apple", icon: AppleIcon },
@@ -2162,7 +2161,6 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                                     </div>
                                     <div className="grid gap-3">
                                         <Label htmlFor="sheet-demo-username">Doctor reytingi</Label>
-                                        <Rating />
                                     </div>
                                 </div>
                                 <SheetFooter>

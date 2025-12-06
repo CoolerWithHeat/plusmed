@@ -15,8 +15,8 @@ import { buttonVariants } from "@/lib/helpers/button-variants";
 import { Link } from "@radix-ui/react-navigation-menu";
 import { TextAlignJustify } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Logo } from "../../common/logo";
-import Button from "../../ui/button";
+import { Logo } from "@/components/common/logo";
+import { Button } from "@/components/ui";
 
 interface RouteProps {
     href: string;
@@ -26,30 +26,30 @@ interface RouteProps {
 export const Navbar = () => {
     const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    
+
     const routeList: RouteProps[] = [
         {
-            href: '/', 
+            href: '/',
             label: t("navigationLinks.home")
         },
         {
-            href: '/doctors', 
+            href: '/doctors',
             label: t("navigationLinks.doctors")
         },
         {
-            href: '/pharmacies', 
+            href: '/pharmacies',
             label: t("navigationLinks.pharmacies")
         },
         {
-            href: '/clinics', 
+            href: '/clinics',
             label: t("navigationLinks.clinics")
         },
         {
-            href: '/medicines', 
+            href: '/medicines',
             label: t("navigationLinks.medicines")
         },
         {
-            href: '/news', 
+            href: '/news',
             label: t("navigationLinks.news")
         }
     ]

@@ -39,5 +39,34 @@
       "description": "Информация, представленная на этой странице, не может быть использована для диагностики или лечения пациента и не может заменить консультацию врача.",
       "copyright": "Все права защищены."
     }
+  },
+  "landing-parts": {
+    "specialists": {
+      "title": "ВЫБЕРИТЕ СПЕЦИАЛИСТА",
+      "gynecologist": "Гинеколог",
+      "pediatrician": "Педиатр",
+      "urologist": "Уролог",
+      "otorhinolaryngology": "ЛОР (Оториноларингология)",
+      "endocrinologist": "Эндокринолог",
+      "dermatovenerologist": "Дерматовенеролог",
+      "allergist": "Аллерголог",
+      "neurologist": "Невролог",
+      "psychologist": "Психолог",
+      "gastroenterologist": "Гастроэнтеролог",
+      "therapist": "Терапевт",
+      "otolaryngologist": "Оториноларинголог",
+      "gynecologist-description": "Специалист, контролирующий здоровье женщин",
+      "pediatrician-description": "Специалист, работающий с детьми и обеспечивающий их защиту",
+      "urologist-description": "Специалист по заболеваниям мочеполовой системы",
+      "otorhinolaryngology-description": "Консультация и лечение у оториноларингологов",
+      "endocrinologist-description": "Специалист по гормональным заболеваниям",
+      "dermatovenerologist-description": "Специалист по лечению кожных заболеваний",
+      "allergist-description": "Аллерголог — врач, занимающийся диагностикой и лечением аллергических заболеваний",
+      "neurologist-description": "Специалист, работающий с детьми и обеспечивающий их защиту",
+      "psychologist-description": "Специалист по психическому здоровью",
+      "gastroenterologist-description": "Специалист по заболеваниям желудочно-кишечного тракта",
+      "therapist-description": "Специалист по заболеваниям опорно-двигательного аппарата",
+      "otolaryngologist-description": "Консультация и лечение у оториноларингологов"
+    }
   }
 }
