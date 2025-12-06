@@ -12,7 +12,7 @@ export function PrivateRoute(props: Props) {
 	const isAllowedRole =
 		allowedRoles.length === 0 || allowedRoles.includes(user.role);
 
-	if (!token) return <Navigate to="/login" replace />;
+	if (!token) return <Navigate to="/" replace />;
 
 	if (!user || !isAllowedRole) {
 		return <Navigate to="*" replace />;

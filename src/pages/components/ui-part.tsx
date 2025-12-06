@@ -75,12 +75,12 @@ import {
     SheetClose,
     RadioGroupItem,
     RadioGroup,
+    Button,
 } from "@/components/ui";
 import { Slider as SliderPrimitive, Track as SliderTrack, Range as SliderRange, Thumb as SliderThumb } from "@radix-ui/react-slider";
 import * as SliderRadixPrimitive from "@radix-ui/react-slider";
 import * as motion from "framer-motion/client";
-import Button from "@/components/ui/button";
-import Badge from "@/components/ui/badge";
+
 import {
     AppleIcon,
     ArrowBigDown,
@@ -133,6 +133,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
 import { Rating } from "./rating";
 import { Showcase } from "./showcase";
+import { Badge } from "../../components/ui/badge";
 
 const fruits = [
     { value: "apple", label: "Apple", icon: AppleIcon },

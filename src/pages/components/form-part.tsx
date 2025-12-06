@@ -1,6 +1,5 @@
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, Input, InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, Label, Popover, PopoverContent, PopoverTrigger, Textarea } from "@/components/ui";
+import { Button, Form, FormControl, FormField, FormItem, FormLabel, FormMessage, Input, InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, Label, Popover, PopoverContent, PopoverTrigger, Textarea } from "@/components/ui";
 import Calendar from "@/components/ui/calendar";
-import Button from "@/components/ui/button";
 import { ChevronDownIcon, Dot, EyeIcon, EyeOffIcon, LockIcon, MailIcon } from "lucide-react";
 import { z } from "zod";
 import * as React from "react";

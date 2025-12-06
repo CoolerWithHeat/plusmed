@@ -6,6 +6,7 @@ import { PrivateRoute } from '@/routes/private-route';
 import { PublicRoute } from '@/routes/public-route';
 import { lazy } from 'react';
 import { ErrorBoundaryLayout } from './error-boundary-layout';
+import MainLandingLayout from '@/components/layout/main-landing';
 import UiPart from '../pages/components/ui-part';
 import FormPart from '../pages/components/form-part';
 
@@ -24,7 +25,7 @@ export function RouterProvider() {
 							<Route path="/login" element={<LoginPage />} />
 						</Route>
 						<Route 
-							element={<DashboardLayout/>}
+							element={<MainLandingLayout/>}
 						>
 							<Route path="/" element={<MainLanding />} />
 							<Route path="/ui-components" element={<UiPart />} />
