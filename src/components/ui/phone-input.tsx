@@ -1,30 +1,30 @@
-import en from 'react-phone-number-input/locale/en.json';
-import ru from 'react-phone-number-input/locale/ru.json';
+import en from "react-phone-number-input/locale/en.json";
+import ru from "react-phone-number-input/locale/ru.json";
 
-import { type VariantProps, cva } from 'class-variance-authority';
-import { ChevronDown } from 'lucide-react';
-import * as React from 'react';
-import { useTranslation } from 'react-i18next';
-import * as RPNInput from 'react-phone-number-input';
-import flags from 'react-phone-number-input/flags';
-import { cn } from '../../lib/utils';
-import { Command, CommandGroup, CommandItem, CommandList } from './command';
-import { Input } from './input';
-import { Popover, PopoverContent, PopoverTrigger } from './popover';
-import { Button } from './button';
+import { type VariantProps, cva } from "class-variance-authority";
+import { ChevronDown } from "lucide-react";
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import * as RPNInput from "react-phone-number-input";
+import flags from "react-phone-number-input/flags";
+import { cn } from "../../lib/utils";
+import { Command, CommandGroup, CommandItem, CommandList } from "./command";
+import { Input } from "./input";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { Button } from "./button";
 
 const phoneInputVariants = cva(
-	'flex items-center h-10 rounded-xl text-sm font-normal w-full',
+	"flex items-center h-10 rounded-xl text-sm font-normal w-full",
 	{
 		variants: {
 			variant: {
-				default: 'bg-background disabled:bg-accent',
+				default: "bg-background disabled:bg-accent",
 				outline:
-					'bg-background border border-accent focus-visible:border-accent/50 dark:bg-background dark:border-input dark:hover:bg-background/50',
+					"bg-background border border-accent focus-visible:border-accent/50 dark:bg-background dark:border-input dark:hover:bg-background/50",
 			},
 		},
 		defaultVariants: {
-			variant: 'default',
+			variant: "default",
 		},
 	},
 );
@@ -32,13 +32,13 @@ const phoneInputVariants = cva(
 type PhoneVariantProps = VariantProps<typeof phoneInputVariants>;
 
 type PhoneInputProps = Omit<
-	React.ComponentProps<'input'>,
-	'onChange' | 'value' | 'ref'
+	React.ComponentProps<"input">,
+	"onChange" | "value" | "ref"
 > &
-	Omit<RPNInput.Props<typeof RPNInput.default>, 'onChange'> & {
+	Omit<RPNInput.Props<typeof RPNInput.default>, "onChange"> & {
 		onChange?: (value: string) => void;
 		containerClassName?: string;
-		variant?: PhoneVariantProps['variant'];
+		variant?: PhoneVariantProps["variant"];
 	};
 
 const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
@@ -48,7 +48,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 				className,
 				onChange,
 				containerClassName,
-				defaultCountry = 'UZ',
+				defaultCountry = "UZ",
 				variant,
 				...props
 			},
@@ -58,7 +58,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 
 			const [activeSeparator, setActiveSeparator] = React.useState<boolean>(false);
 			const locale = React.useMemo(
-				() => (i18n.language === 'ru' ? ru : en),
+				() => (i18n.language === "ru" ? ru : en),
 				[i18n.language],
 			);
 
@@ -79,7 +79,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					numberInputProps={{
 						className: cn(
 							phoneInputVariants({ variant }),
-							'rounded-s-none rounded-e-lg w-full',
+							"rounded-s-none rounded-e-lg w-full",
 							className,
 						),
 						activeSeparator,
@@ -88,7 +88,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					countrySelectProps={{
 						className: cn(
 							phoneInputVariants({ variant }),
-							'flex gap-x-2 border-ac items-center h-10 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed',
+							"flex gap-x-2 border-ac items-center h-10 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed",
 						),
 					}}
 					onChange={(value) => onChange?.(value as string)}
@@ -97,17 +97,17 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 			);
 		},
 	);
-PhoneInput.displayName = 'PhoneInput';
+PhoneInput.displayName = "PhoneInput";
 
 const InputComponent = React.forwardRef<
 	HTMLInputElement,
-	React.ComponentProps<'input'> & {
+	React.ComponentProps<"input"> & {
 		activeSeparator: boolean;
-		size?: 'sm' | 'md' | 'lg';
+		size?: "sm" | "md" | "lg";
 	}
->(({ className, activeSeparator, size = 'md', ...props }, ref) => {
+>(({ className, activeSeparator, size = "md", ...props }, ref) => {
 	return (
-		<div className={cn('flex items-center gap-1 w-full')}>
+		<div className={cn("flex items-center gap-1 w-full")}>
 			<Input className={className} ref={ref} {...props} />
 		</div>
 	);
@@ -137,7 +137,7 @@ const CountrySelect = ({
 					variant="outline"
 					type="button"
 					className={cn(
-						'flex justify-between border border-accent max-w-20 gap-1 rounded-none rounded-l-sm hover:bg-background focus:ring-1',
+						"flex justify-between border border-accent max-w-20 gap-1 rounded-none rounded-l-sm hover:bg-background focus:ring-1",
 						className,
 					)}
 					disabled={disabled}
@@ -218,7 +218,7 @@ const FlagComponent = ({
 	return (
 		<span
 			className={cn(
-				'flex h-4 w-4 overflow-hidden mt-0.5 [&_svg]:size-full',
+				"flex h-4 w-4 overflow-hidden mt-0.5 [&_svg]:size-full",
 				className,
 			)}
 		>

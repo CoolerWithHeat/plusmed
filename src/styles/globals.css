@@ -1,51 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @font-face {
-	font-family: 'Mont Sans';
-	src: url('../assets/fonts/Mont-SemiBold.ttf');
+	font-family: "Mont Sans";
+	src: url("../assets/fonts/Mont-SemiBold.ttf");
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
 }
 
 font-face {
-	font-family: 'Mont Sans';
-	src: url('../assets/fonts/Mont-Black.ttf');
+	font-family: "Mont Sans";
+	src: url("../assets/fonts/Mont-Black.ttf");
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'Mont Sans';
-	src: url('../assets/fonts/Mont-Bold.ttf');
+	font-family: "Mont Sans";
+	src: url("../assets/fonts/Mont-Bold.ttf");
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'Mont Sans';
-	src: url('../assets/fonts/Mont-Regular.ttf');
+	font-family: "Mont Sans";
+	src: url("../assets/fonts/Mont-Regular.ttf");
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'Mont Sans';
-	src: url('../assets/fonts/Mont-Italic.ttf');
+	font-family: "Mont Sans";
+	src: url("../assets/fonts/Mont-Italic.ttf");
 	font-weight: 100 900;
 	font-style: italic;
 	font-display: swap;
 }
-
 
 @layer base {
 	:root {
@@ -140,7 +138,6 @@ font-face {
 		padding: 0;
 	}
 
-
 	* {
 		@apply border-border;
 		outline: none;
@@ -148,19 +145,26 @@ font-face {
 	}
 
 	* {
-		font-family: 'Mont Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-		font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+		font-family:
+			"Mont Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+			"Helvetica Neue", Arial, sans-serif;
+		font-feature-settings:
+			"kern" 1,
+			"liga" 1,
+			"calt" 1;
 		font-variation-settings: "wght" 400;
 		font-smooth: antialiased;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 	}
 
-
 	*,
 	*::before,
 	*::after {
-		transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+		transition:
+			background-color 0.3s ease,
+			border-color 0.3s ease,
+			color 0.3s ease;
 	}
 
 	body {
@@ -210,7 +214,6 @@ font-face {
 	}
 }
 
-
 @theme inline {
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
@@ -228,7 +231,6 @@ code {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
 	*,
 	*::before,
 	*::after {

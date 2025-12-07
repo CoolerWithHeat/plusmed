@@ -170,7 +170,7 @@
     "@babel/helper-string-parser" "^7.27.1"
     "@babel/helper-validator-identifier" "^7.28.5"
 
-"@biomejs/biome@^2.2.5":
+"@biomejs/biome@^2.3.8":
   version "2.3.8"
   resolved "https://registry.yarnpkg.com/@biomejs/biome/-/biome-2.3.8.tgz#03f66a19ba7b287bc12ce493f69382f24f3076fa"
   integrity sha512-Qjsgoe6FEBxWAUzwFGFrB+1+M8y/y5kwmg5CHac+GSVOdmOIqsAiXM5QMVGZJ1eCUCLlPZtq4aFAQ0eawEUuUA==
@@ -449,6 +449,11 @@
   version "0.97.0"
   resolved "https://registry.npmjs.org/@oxc-project/types/-/types-0.97.0.tgz"
   integrity sha512-lxmZK4xFrdvU0yZiDwgVQTCvh2gHWBJCBk5ALsrtsBWhs0uDIi+FTOnXRQeQfs304imdvTdaakT/lqwQ8hkOXQ==
+
+"@pbr1111/vite-plugin-biome@^1.1.3":
+  version "1.1.3"
+  resolved "https://registry.yarnpkg.com/@pbr1111/vite-plugin-biome/-/vite-plugin-biome-1.1.3.tgz#e27540bdd1efcb7fedcb72405e65bcaaf0467c25"
+  integrity sha512-0oZcMs3w57hWUgMAnqYh7wXtbSEg2N5umMwqqUynoKLvV5fk4QVdFpkF4fktdbxj13OzyZDSaw2U8fMgoeO/nA==
 
 "@radix-ui/number@1.1.1":
   version "1.1.1"

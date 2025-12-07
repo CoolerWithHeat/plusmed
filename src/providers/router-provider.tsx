@@ -11,32 +11,32 @@ import MainLandingLayout from "@/components/layout/main-landing";
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
-import UiPart from '@/pages/components/ui-part';
-import FormPart from '@/pages/components/form-part';
+import UiPart from "@/pages/components/ui-part";
+import FormPart from "@/pages/components/form-part";
 
 export function RouterProvider() {
-  return (
-    <Router>
-      <Routes>
-        <Route element={<ErrorBoundaryLayout />}>
-          <Route element={<SuspenseLayout />}>
-            <Route element={<PublicRoute />}>
-              <Route path="/auth/login" element={<LoginPage />} />
-			  <Route path="/ui-components" element={<UiPart />}></Route>
-			  <Route path="/form-components" element={<FormPart />}></Route>
-            </Route>
-            <Route element={<MainLandingLayout />}>
-              <Route path="/" element={<MainLanding />} />
-            </Route>
+	return (
+		<Router>
+			<Routes>
+				<Route element={<ErrorBoundaryLayout />}>
+					<Route element={<SuspenseLayout />}>
+						<Route element={<PublicRoute />}>
+							<Route path="/auth/login" element={<LoginPage />} />
+							<Route path="/ui-components" element={<UiPart />}></Route>
+							<Route path="/form-components" element={<FormPart />}></Route>
+						</Route>
+						<Route element={<MainLandingLayout />}>
+							<Route path="/" element={<MainLanding />} />
+						</Route>
 
-            {/* <Route element={<PrivateRoute allowedRoles={[]} />}> */}
-              <Route element={<DashboardLayout />}>
-                <Route path="/dashboard" element={<DashboardPage />} />
-              </Route>
-            {/* </Route> */}
-          </Route>
-        </Route>
-      </Routes>
-    </Router>
-  );
+						{/* <Route element={<PrivateRoute allowedRoles={[]} />}> */}
+						<Route element={<DashboardLayout />}>
+							<Route path="/dashboard" element={<DashboardPage />} />
+						</Route>
+						{/* </Route> */}
+					</Route>
+				</Route>
+			</Routes>
+		</Router>
+	);
 }

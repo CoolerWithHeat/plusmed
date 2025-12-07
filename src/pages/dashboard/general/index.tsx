@@ -1,3 +1,3 @@
-export default function GeneralDashboardStats () {
-    return <div></div>
+export default function GeneralDashboardStats() {
+	return <div></div>;
 }

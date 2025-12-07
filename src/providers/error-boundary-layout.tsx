@@ -1,8 +1,8 @@
-import { cn } from '@/lib/utils';
-import { t } from 'i18next';
-import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { Outlet } from 'react-router';
-import { Button } from '@/components/ui';
+import { cn } from "@/lib/utils";
+import { t } from "i18next";
+import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Outlet } from "react-router";
+import { Button } from "@/components/ui";
 
 interface Props {
 	readonly children?: ReactNode;
@@ -25,7 +25,7 @@ class ErrorBoundaryLayout extends Component<Props, State> {
 
 	componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
 		// Log to error reporting service here
-		console.error('Error caught by boundary:', error, errorInfo);
+		console.error("Error caught by boundary:", error, errorInfo);
 	}
 
 	private resetErrorBoundary = () => {
@@ -38,16 +38,16 @@ class ErrorBoundaryLayout extends Component<Props, State> {
 			return (
 				<div
 					className={cn(
-						'p-5 flex flex-col items-center justify-center min-h-screen',
-						this.props.children && 'min-h-full',
+						"p-5 flex flex-col items-center justify-center min-h-screen",
+						this.props.children && "min-h-full",
 					)}
 				>
 					<h1 className="text-2xl font-bold text-destructive">
-						{t('Nimadir noto‘g‘ri ketdi')}
+						{t("Nimadir noto‘g‘ri ketdi")}
 					</h1>
 					<p className="mt-2 text-gray-600">{this.state.error?.message}</p>
 					<Button type="button" onClick={this.resetErrorBoundary}>
-						{t('Qayta urinish')}
+						{t("Qayta urinish")}
 					</Button>
 				</div>
 			);
@@ -58,4 +58,3 @@ class ErrorBoundaryLayout extends Component<Props, State> {
 }
 
 export { ErrorBoundaryLayout };
-

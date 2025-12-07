@@ -1,5 +1,5 @@
-import { Navigate, Outlet } from 'react-router-dom';
-import { getAuthToken } from '../utils/token-service';
+import { Navigate, Outlet } from "react-router-dom";
+import { getAuthToken } from "../utils/token-service";
 
 interface Props {
 	readonly allowedRoles: ReadonlyArray<string>;
@@ -8,7 +8,7 @@ interface Props {
 export function PrivateRoute(props: Props) {
 	const { allowedRoles } = props;
 	const token = getAuthToken();
-	const user = token ? JSON.parse(localStorage.getItem('user') || '{}') : {};
+	const user = token ? JSON.parse(localStorage.getItem("user") || "{}") : {};
 	const isAllowedRole =
 		allowedRoles.length === 0 || allowedRoles.includes(user.role);
 

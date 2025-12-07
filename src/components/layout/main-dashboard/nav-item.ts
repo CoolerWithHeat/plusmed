@@ -1,31 +1,30 @@
-import type { LinkProps } from "react-router-dom"
+import type { LinkProps } from "react-router-dom";
 
 type BaseNavItem = {
-  title: string
-  badge?: string
-  icon?: React.ElementType
-}
+	title: string;
+	badge?: string;
+	icon?: React.ElementType;
+};
 
 type NavLink = BaseNavItem & {
-  url: LinkProps['to'] | (string & {})
-  items?: never
-}
+	url: LinkProps["to"] | (string & {});
+	items?: never;
+};
 
 type NavCollapsible = BaseNavItem & {
-  items: (BaseNavItem & { url: LinkProps['to'] | (string & {}) })[]
-  url?: never
-}
+	items: (BaseNavItem & { url: LinkProps["to"] | (string & {}) })[];
+	url?: never;
+};
 
-type NavItem = NavCollapsible | NavLink
+type NavItem = NavCollapsible | NavLink;
 
 type NavGroup = {
-  title: string
-  items: NavItem[]
-}
+	title: string;
+	items: NavItem[];
+};
 
 type SidebarData = {
-  navGroups: NavGroup[]
-}
+	navGroups: NavGroup[];
+};
 
-export type { NavCollapsible, NavGroup, NavItem, NavLink, SidebarData }
-
+export type { NavCollapsible, NavGroup, NavItem, NavLink, SidebarData };

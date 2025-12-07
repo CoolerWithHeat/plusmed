@@ -3,12 +3,12 @@ import { Outlet } from "react-router-dom";
 import { AppSidebar } from "./app-sidebar";
 
 export default function DashboardLayout() {
-  return (
-    <>
-      <LayoutProvider>
-        <AppSidebar />
-        <Outlet />
-      </LayoutProvider>
-    </>
-  );
+	return (
+		<>
+			<LayoutProvider>
+				<AppSidebar />
+				<Outlet />
+			</LayoutProvider>
+		</>
+	);
 }
