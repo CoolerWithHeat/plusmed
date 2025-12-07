@@ -4,10 +4,10 @@ import { Navbar } from "./navbar";
 
 export default function MainLandingLayout() {
 	return (
-		<>
+		<div>
 			<Navbar />
 			<Outlet />
 			<Footer />
-		</>
+		</div>
 	);
 }

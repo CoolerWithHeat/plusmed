@@ -1,8 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 
-import { Toaster } from "@/components/ui/sonner.tsx";
-import { TooltipProvider } from "@/components/ui/tooltip.tsx";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "../config/i18n";
 
 const queryClient = new QueryClient({

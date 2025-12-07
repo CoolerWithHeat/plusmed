@@ -41,6 +41,10 @@
 		}
 	},
 	"landing-parts": {
+		"specialists-carousel": {
+			"title": "Что вас беспокоит?"
+		},
+
 		"specialists": {
 			"title": "ВЫБЕРИТЕ СПЕЦИАЛИСТА",
 			"gynecologist": "Гинеколог",

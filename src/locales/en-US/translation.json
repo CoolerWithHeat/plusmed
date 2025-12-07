@@ -41,6 +41,9 @@
 		}
 	},
 	"landing-parts": {
+		"specialists-carousel": {
+			"title": "What bothers you?"
+		},
 		"specialists": {
 			"title": "CHOOSE A SPECIALIST",
 			"gynecologist": "Gynecologist",

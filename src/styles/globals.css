@@ -1,22 +1,18 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("./prefers-reduced-motion.css");
+
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap");
+
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+
 @font-face {
 	font-family: "Mont Sans";
-	src: url("../assets/fonts/Mont-SemiBold.ttf");
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
-}
-
-font-face {
-	font-family: "Mont Sans";
 	src: url("../assets/fonts/Mont-Black.ttf");
-	font-weight: 100 900;
+	font-weight: 900;
+	/* Black weight */
 	font-style: normal;
 	font-display: swap;
 }
@@ -24,7 +20,17 @@ font-face {
 @font-face {
 	font-family: "Mont Sans";
 	src: url("../assets/fonts/Mont-Bold.ttf");
-	font-weight: 100 900;
+	font-weight: 700;
+	/* Bold weight */
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Mont Sans";
+	src: url("../assets/fonts/Mont-SemiBold.ttf");
+	font-weight: 600;
+	/* Semibold weight */
 	font-style: normal;
 	font-display: swap;
 }
@@ -32,7 +38,8 @@ font-face {
 @font-face {
 	font-family: "Mont Sans";
 	src: url("../assets/fonts/Mont-Regular.ttf");
-	font-weight: 100 900;
+	font-weight: 400;
+	/* Regular/Medium weight */
 	font-style: normal;
 	font-display: swap;
 }
@@ -40,95 +47,95 @@ font-face {
 @font-face {
 	font-family: "Mont Sans";
 	src: url("../assets/fonts/Mont-Italic.ttf");
-	font-weight: 100 900;
+	font-weight: 400;
 	font-style: italic;
 	font-display: swap;
 }
 
+:root {
+	/* Core theme colors */
+	--background: 0 0% 100%;
+	--foreground: 224 71.4% 4.1%;
+	--card: 0 0% 100%;
+	--card-foreground: 224 71.4% 4.1%;
+	--popover: 0 0% 100%;
+	--popover-foreground: 224 71.4% 4.1%;
+	--primary: 350 89% 48%;
+	--primary-foreground: 210 20% 98%;
+	--secondary: 0 0% 93%, 1;
+	--secondary-foreground: 220.9 39.3% 11%;
+	--muted: 220 14.3% 95.9%;
+	--muted-foreground: 220 8.9% 46.1%;
+	--accent: 220 14.3% 95.9%;
+	--accent-foreground: 220.9 39.3% 11%;
+	--destructive: 0 84.2% 60.2%;
+	--destructive-foreground: 210 20% 98%;
+	--border: 220 13% 91%;
+	--input: 220 13% 91%;
+	--ring: 262.1 83.3% 57.8%;
+	--text-color: 218 100% 7% 1;
+
+	/* Chart colors */
+	--chart-1: 12 76% 61%;
+	--chart-2: 173 58% 39%;
+	--chart-3: 197 37% 24%;
+	--chart-4: 43 74% 66%;
+	--chart-5: 27 87% 67%;
+
+	/* Additional UI colors */
+	--veil: 348, 81%, 94%, 1;
+	--vibrant-orange: 34 94% 30%;
+	--levender: 267.69 95.12% 91.96%;
+	--breadcrumb-inactive: 216 23.81% 95.88%;
+
+	/* Sidebar colors */
+	--sidebar: var(--background);
+	--sidebar-foreground: var(--foreground);
+	--sidebar-primary: var(--primary);
+	--sidebar-primary-foreground: var(--primary-foreground);
+	--sidebar-accent: var(--accent);
+	--sidebar-accent-foreground: var(--accent-foreground);
+	--sidebar-border: var(--border);
+	--sidebar-ring: var(--ring);
+
+	--radius: 0.9rem;
+}
+
+.dark {
+	--background: 220 45% 7%;
+	--foreground: 210 20% 98%;
+	--card: 224 71.4% 4.1%;
+	--card-foreground: 210 20% 98%;
+	--popover: 224 71.4% 4.1%;
+	--popover-foreground: 210 20% 98%;
+	--primary: 263.4 70% 50.4%;
+	--primary-foreground: 210 20% 98%;
+	--secondary: 215 27.9% 20%;
+	--secondary-foreground: 210 20% 98%;
+	--muted: 215 25% 16.9%;
+	--muted-foreground: 217.9 10.6% 64.9%;
+	--accent: 215 30% 24%;
+	--accent-foreground: 210 20% 98%;
+	--destructive: 0 62.8% 30.6%;
+	--destructive-foreground: 210 20% 98%;
+	--input: 215 27.9% 16.9%;
+	--border: 215 27.9% 16.9%;
+	--ring: 263.4 70% 50.4%;
+
+	--chart-1: 220 70% 50%;
+	--chart-2: 160 60% 45%;
+	--chart-3: 30 80% 55%;
+	--chart-4: 280 65% 60%;
+	--chart-5: 340 75% 55%;
+
+	--veil: 348, 81%, 94%, 1;
+	--levender: 267.69 95.12% 91.96%;
+	--vibrant-orange: 34 94% 30%;
+	--breadcrumb-inactive: 216 23.81% 95.88%;
+}
+
+
 @layer base {
-	:root {
-		/* Core theme */
-		--background: 0 0% 100%;
-		--foreground: 224 71.4% 4.1%;
-		--card: 0 0% 100%;
-		--card-foreground: 224 71.4% 4.1%;
-		--popover: 0 0% 100%;
-		--popover-foreground: 224 71.4% 4.1%;
-		--primary: 350 89% 48%;
-		--primary-foreground: 210 20% 98%;
-		--secondary: 0 0% 93%, 1;
-		--secondary-foreground: 220.9 39.3% 11%;
-		--muted: 220 14.3% 95.9%;
-		--muted-foreground: 220 8.9% 46.1%;
-		--accent: 220 14.3% 95.9%;
-		--accent-foreground: 220.9 39.3% 11%;
-		--destructive: 0 84.2% 60.2%;
-		--destructive-foreground: 210 20% 98%;
-		--border: 220 13% 91%;
-		--input: 220 13% 91%;
-		--ring: 262.1 83.3% 57.8%;
-		--radius: 0.9rem;
-		--text-color: 218 100% 7% 1;
-
-		/* Charts & layout */
-		--chart-1: 12 76% 61%;
-		--chart-2: 173 58% 39%;
-		--chart-3: 197 37% 24%;
-		--chart-4: 43 74% 66%;
-		--chart-5: 27 87% 67%;
-		--layout-background: 150 0% 97%;
-
-		/* Extras */
-		--veil: 210 14% 98%;
-		--vibrant-orange: 34 94% 30%;
-		--levender: 267.69 95.12% 91.96%;
-		--breadcrumb-inactive: 216 23.81% 95.88%;
-		--product-card-deep-orange: 42 97% 76%;
-		--product-card-deep-orange-text-color: 25 90% 37%;
-
-		--sidebar: var(--background);
-		--sidebar-foreground: var(--foreground);
-		--sidebar-primary: var(--primary);
-		--sidebar-primary-foreground: var(--primary-foreground);
-		--sidebar-accent: var(--accent);
-		--sidebar-accent-foreground: var(--accent-foreground);
-		--sidebar-border: var(--border);
-		--sidebar-ring: var(--ring);
-	}
-
-	.dark {
-		--product-card-deep-orange: 42 97% 76%;
-		--product-card-deep-orange-text-color: 25 90% 37%;
-		--breadcrumb-inactive: 216 23.81% 95.88%;
-		--layout-background: 230 40% 10%;
-		--background: 220 45% 7%;
-		--foreground: 210 20% 98%;
-		--levender: 267.69 95.12% 91.96%;
-		--veil: 220 30% 18%;
-		--card: 224 71.4% 4.1%;
-		--vibrant-orange: 34 94% 30%;
-		--card-foreground: 210 20% 98%;
-		--popover: 224 71.4% 4.1%;
-		--popover-foreground: 210 20% 98%;
-		--primary: 263.4 70% 50.4%;
-		--primary-foreground: 210 20% 98%;
-		--secondary: 215 27.9% 20%;
-		--secondary-foreground: 210 20% 98%;
-		--muted: 215 25% 16.9%;
-		--muted-foreground: 217.9 10.6% 64.9%;
-		--accent: 215 30% 24%;
-		--accent-foreground: 210 20% 98%;
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 210 20% 98%;
-		--input: 215 27.9% 16.9%;
-		--border: 215 27.9% 16.9%;
-		--ring: 263.4 70% 50.4%;
-		--chart-1: 220 70% 50%;
-		--chart-2: 160 60% 45%;
-		--chart-3: 30 80% 55%;
-		--chart-4: 280 65% 60%;
-		--chart-5: 340 75% 55%;
-	}
 
 	*,
 	*::before,
@@ -145,16 +152,6 @@ font-face {
 	}
 
 	* {
-		font-family:
-			"Mont Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-			"Helvetica Neue", Arial, sans-serif;
-		font-feature-settings:
-			"kern" 1,
-			"liga" 1,
-			"calt" 1;
-		font-variation-settings: "wght" 400;
-		font-smooth: antialiased;
-		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 	}
 
@@ -228,14 +225,4 @@ font-face {
 pre,
 code {
 	@apply font-mono;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-	}
 }

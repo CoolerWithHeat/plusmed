@@ -3,7 +3,7 @@ import SymptomsCarousel from "./symptoms-carousel";
 
 const SymptomsSection = () => {
 	return (
-		<div className="w-full min-h-300">
+		<div className="w-full flex flex-col gap-5">
 			<SymptomsCarousel />
 			<Specialists />
 		</div>

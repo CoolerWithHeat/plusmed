@@ -1,3 +1,8 @@
+import { Link } from "@radix-ui/react-navigation-menu";
+import { TextAlignJustify } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+
 import {
 	NavigationMenu,
 	NavigationMenuItem,
@@ -9,12 +14,8 @@ import {
 	SheetHeader,
 	SheetTrigger,
 } from "@/components/ui/sheet";
-import { useState } from "react";
-
 import { buttonVariants } from "@/lib/helpers/button-variants";
-import { Link } from "@radix-ui/react-navigation-menu";
-import { TextAlignJustify } from "lucide-react";
-import { useTranslation } from "react-i18next";
+
 import { Logo } from "../../common/logo";
 import { Button } from "../../ui/button";
 import { LanguageSelector } from "../language-selector";
@@ -65,11 +66,11 @@ export const Navbar = () => {
 						</Link>
 					</NavigationMenuItem>
 
-					<span className="flex md:hidden">
+					<span className="flex xl:hidden">
 						<Sheet open={isOpen} onOpenChange={setIsOpen}>
 							<SheetTrigger className="px-2">
 								<TextAlignJustify
-									className="flex md:hidden h-5 w-5"
+									className="flex xl:hidden h-5 w-5"
 									onClick={() => setIsOpen(true)}
 								>
 									<span className="sr-only">Menu Icon</span>
@@ -80,39 +81,40 @@ export const Navbar = () => {
 								<SheetHeader>
 									<Logo />
 								</SheetHeader>
-								<nav className="flex flex-col justify-center items-center gap-2 mt-4">
-									{routeList.map(({ href, label }: RouteProps) => (
-										<a
+								<nav className="flex flex-col justify-center items-center gap-10 mt-4">
+									{routeList.map(({ href, label }: RouteProps, i) => (
+										<Link
 											rel="noreferrer noopener"
-											key={label}
 											href={href}
-											onClick={() => setIsOpen(false)}
-											className={buttonVariants({ variant: "secondary" })}
+											key={i}
+											className={`text-xl ${buttonVariants({
+												variant: "ghost",
+											})}`}
 										>
 											{label}
-										</a>
+										</Link>
 									))}
 								</nav>
 							</SheetContent>
 						</Sheet>
 					</span>
 
-					<nav className="hidden md:flex gap-2">
+					<nav className="hidden xl:flex gap-2">
 						{routeList.map((route: RouteProps, i) => (
-							<a
+							<Link
 								rel="noreferrer noopener"
 								href={route.href}
 								key={i}
-								className={`text-[17px] ${buttonVariants({
+								className={`text-base ${buttonVariants({
 									variant: "ghost",
 								})}`}
 							>
 								{route.label}
-							</a>
+							</Link>
 						))}
 					</nav>
 
-					<div className="hidden md:flex gap-2">
+					<div className="hidden xl:flex gap-2">
 						<LanguageSelector />
 						<Button variant="ghost">{t("actions.sign-up")}</Button>
 						<Button>{t("actions.login")}</Button>

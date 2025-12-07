@@ -31,12 +31,9 @@ export default {
         "layout-background": "hsl(var(--layout-background))",
         active: "hsl(var(--active))",
         "vibrant-orange": "hsl(var(--vibrant-orange))",
-        veil: "hsl(var(--veil))",
+        veil: "hsla(var(--veil))",
         "breadcrumb-inactive": "hsl(var(--breadcrumb-inactive))",
         lavender: "hsl(var(--lavender))",
-        "product-card-deep-orange": "hsl(var(--product-card-deep-orange))",
-        "product-card-deep-orange-text-color":
-          "hsl(var(--product-card-deep-orange-text-color))",
         'text-color': 'hsl(var(--text-color))',
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -132,6 +129,7 @@ export default {
       },
 
       fontFamily: {
+        sans: ['Mont Sans', ...fontFamily.sans],
         mono: ["IBM Plex Mono", ...fontFamily.mono],
         montserrat: ['Montserrat', ...fontFamily.sans]
       },

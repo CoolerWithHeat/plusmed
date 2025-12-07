@@ -75,9 +75,9 @@ const Specialists = () => {
 	];
 
 	return (
-		<div className="flex flex-col gap-y-9 items-center">
+		<div className="flex flex-col gap-y-9 items-center py-2">
 			<div className="mx-auto container flex flex-col gap-3">
-				<H3 className="font-montserrat">{t("landing-parts.specialists.title")}</H3>
+				<H3 className="font-montserrat uppercase leading-10">{t("landing-parts.specialists.title")}</H3>
 
 				<div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 					{cards.map((card, index) => (
@@ -93,7 +93,7 @@ const Specialists = () => {
 								/>
 
 								<div className="flex flex-col gap-y-1">
-									<h2 className="text-text-color font-bold text-lg font-montserrat">
+									<h2 className="text-text-color font-semibold text-base font-montserrat">
 										{card.specialist}
 									</h2>
 									<p className="text-text-color text-sm leading-snug font-montserrat">

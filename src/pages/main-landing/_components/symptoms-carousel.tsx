@@ -31,7 +31,7 @@ const SymptomsCarousel = () => {
 	return (
 		<section className="w-full px-4 py-10 md:px-6 lg:px-8">
 			<div className="container mx-auto flex flex-col gap-3">
-				<H3 className="font-montserrat">
+				<H3 className="font-montserrat uppercase leading-10">
 					{t("landing-parts.specialists-carousel.title")}
 				</H3>
 
@@ -46,8 +46,8 @@ const SymptomsCarousel = () => {
 					>
 						<CarouselContent className="-ml-2 md:-ml-4">
 							{symptoms.map((symptom) => (
-								<CarouselItem key={symptom.id} className="pl-2 md:pl-4 basis-auto">
-									<Card className="w-40 h-44 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+								<CarouselItem key={symptom.id} className="pl-2 md:pl-4 basis-auto my-2">
+									<Card className="w-44 h-44 rounded-3xl border border-gray-100 drop-shadow-[0_1px_2px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group">
 										<CardContent className="p-6 flex flex-col items-center justify-center h-full">
 											<div className="w-16 h-16 flex items-center justify-center mb-4 rounded-full transition-colors duration-300">
 												<img
@@ -57,7 +57,7 @@ const SymptomsCarousel = () => {
 													loading="lazy"
 												/>
 											</div>
-											<p className="text-center text-sm text-text-color leading-tight transition-colors duration-300 font-semibold">
+											<p className="text-center text-base text-text-color leading-tight transition-colors duration-300 font-medium font-montserrat">
 												{symptom.disease}
 											</p>
 										</CardContent>
@@ -66,8 +66,8 @@ const SymptomsCarousel = () => {
 							))}
 						</CarouselContent>
 
-						<CarouselPrevious className="left-0 md:-left-12 bg-white shadow-lg hover:bg-gray-50 border border-gray-200" />
-						<CarouselNext className="right-0 md:-right-12 bg-white shadow-lg hover:bg-gray-50 border border-gray-200" />
+						<CarouselPrevious size='icon-lg' className="left-0 md:-left-12 bg-veil hover:bg-primary/10 shadow-none hover:shadow-none" />
+						<CarouselNext size='icon-lg' className="right-0 md:-right-12 bg-veil hover:bg-primary/10 shadow-none hover:shadow-none" />
 					</Carousel>
 				</div>
 			</div>

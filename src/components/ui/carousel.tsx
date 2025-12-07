@@ -169,12 +169,18 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 	);
 }
 
+
+interface CarouselControlButtonProps extends React.ComponentProps<typeof Button> {
+	iconSize?: number;
+}
+
 function CarouselPrevious({
 	className,
 	variant = "outline",
 	size = "icon",
+	iconSize = 20,
 	...props
-}: React.ComponentProps<typeof Button>) {
+}: CarouselControlButtonProps) {
 	const { orientation, scrollPrev, canScrollPrev } = useCarousel();
 
 	return (
@@ -183,7 +189,7 @@ function CarouselPrevious({
 			variant={variant}
 			size={size}
 			className={cn(
-				"absolute size-8 rounded-full",
+				"absolute rounded-full border-none",
 				orientation === "horizontal"
 					? "top-1/2 -left-12 -translate-y-1/2"
 					: "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -193,7 +199,7 @@ function CarouselPrevious({
 			onClick={scrollPrev}
 			{...props}
 		>
-			<ChevronLeft />
+			<ChevronLeft size={iconSize} className="text-primary" />
 			<span className="sr-only">Previous slide</span>
 		</Button>
 	);
@@ -203,8 +209,9 @@ function CarouselNext({
 	className,
 	variant = "outline",
 	size = "icon",
+	iconSize = 20,
 	...props
-}: React.ComponentProps<typeof Button>) {
+}: CarouselControlButtonProps) {
 	const { orientation, scrollNext, canScrollNext } = useCarousel();
 
 	return (
@@ -213,7 +220,7 @@ function CarouselNext({
 			variant={variant}
 			size={size}
 			className={cn(
-				"absolute size-8 rounded-full",
+				"absolute rounded-full border-none",
 				orientation === "horizontal"
 					? "top-1/2 -right-12 -translate-y-1/2"
 					: "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -223,7 +230,7 @@ function CarouselNext({
 			onClick={scrollNext}
 			{...props}
 		>
-			<ChevronRight />
+			<ChevronRight size={iconSize} className="text-primary" />
 			<span className="sr-only">Next slide</span>
 		</Button>
 	);
@@ -235,5 +242,6 @@ export {
 	CarouselItem,
 	CarouselNext,
 	CarouselPrevious,
-	type CarouselApi,
+	type CarouselApi
 };
+
