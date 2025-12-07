@@ -20,7 +20,7 @@ const phoneInputVariants = cva(
 			variant: {
 				default: 'bg-background disabled:bg-accent',
 				outline:
-					'bg-white border border-accent focus-visible:border-accent/50 dark:bg-background dark:border-input dark:hover:bg-background/50',
+					'bg-background border border-accent focus-visible:border-accent/50 dark:bg-background dark:border-input dark:hover:bg-background/50',
 			},
 		},
 		defaultVariants: {

@@ -8,8 +8,8 @@ export default function Footer() {
   const { t } = useTranslation();
   return (
     <footer className="bg-primary text-white">
-      <div className="border-t border-red-500">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
+      <div className="border-t border-primary">
+        <div className="container py-12 md:py-16 mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
             <div className="lg:col-span-1">
               <LogoSecondary className="mb-1" />
@@ -145,7 +145,7 @@ export default function Footer() {
               <div className="flex gap-3 flex-wrap">
                 <a
                   href="#"
-                  className="bg-white text-red-600 rounded-full p-2 hover:bg-red-100 transition"
+                  className="bg-background text-red-600 rounded-full p-2 hover:bg-red-100 transition"
                   aria-label="Chat"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -154,7 +154,7 @@ export default function Footer() {
                 </a>
                 <a
                   href="#"
-                  className="bg-white text-red-600 rounded-full p-2 hover:bg-red-100 transition"
+                  className="bg-background text-red-600 rounded-full p-2 hover:bg-red-100 transition"
                   aria-label="X"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -163,7 +163,7 @@ export default function Footer() {
                 </a>
                 <a
                   href="#"
-                  className="bg-white text-red-600 rounded-full p-2 hover:bg-red-100 transition"
+                  className="bg-background text-red-600 rounded-full p-2 hover:bg-red-100 transition"
                   aria-label="Facebook"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -172,7 +172,7 @@ export default function Footer() {
                 </a>
                 <a
                   href="#"
-                  className="bg-white text-red-600 rounded-full p-2 hover:bg-red-100 transition"
+                  className="bg-background text-red-600 rounded-full p-2 hover:bg-red-100 transition"
                   aria-label="Instagram"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -182,7 +182,7 @@ export default function Footer() {
                 </a>
                 <a
                   href="#"
-                  className="bg-white text-red-600 rounded-full p-2 hover:bg-red-100 transition"
+                  className="bg-background text-red-600 rounded-full p-2 hover:bg-red-100 transition"
                   aria-label="YouTube"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -191,7 +191,7 @@ export default function Footer() {
                 </a>
                 <a
                   href="#"
-                  className="bg-white text-red-600 rounded-full p-2 hover:bg-red-100 transition"
+                  className="bg-background text-red-600 rounded-full p-2 hover:bg-red-100 transition"
                   aria-label="LinkedIn"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">

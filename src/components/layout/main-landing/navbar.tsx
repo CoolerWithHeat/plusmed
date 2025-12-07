@@ -57,9 +57,9 @@ export const Navbar = () => {
     ]
 
     return (
-        <header className="sticky top-0 z-40 w-full bg-white dark:border-b-slate-700 dark:bg-background">
+        <header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
             <NavigationMenu className="mx-auto">
-                <NavigationMenuList className="container h-14 px-4 w-screen flex justify-between ">
+                <NavigationMenuList className="container h-14 w-screen flex justify-between mx-auto">
                     <NavigationMenuItem className="font-bold flex">
                         <Link
                             href="/"

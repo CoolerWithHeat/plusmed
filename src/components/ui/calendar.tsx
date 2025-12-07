@@ -22,7 +22,7 @@ function Select({ value, onValueChange, children }: { value: string; onValueChan
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between gap-2 px-3 py-2 border border-gray-300 rounded-md bg-white text-sm hover:bg-gray-50"
+        className="flex items-center justify-between gap-2 px-3 py-2 border border-gray-300 rounded-md bg-background text-sm hover:bg-gray-50"
       >
         <span>{value}</span>
         <ChevronDown className="size-4" />
@@ -30,7 +30,7 @@ function Select({ value, onValueChange, children }: { value: string; onValueChan
 
       {open && (
         <div
-          className="absolute top-full left-0 right-0 mt-2 bg-white border border-gray-300 rounded-md shadow-lg z-50 
+          className="absolute top-full left-0 right-0 mt-2 bg-background border border-gray-300 rounded-md shadow-lg z-50 
                max-h-60 overflow-y-auto"
         >
           {React.Children.map(children, (child) =>
@@ -106,7 +106,7 @@ function Calendar({ className = "" }) {
   const yearOptions = Array.from({ length: 10 }, (_, i) => year - 5 + i)
 
   return (
-    <div className={`bg-white p-6 rounded-lg border border-gray-300 shadow-sm ${className}`}>
+    <div className={`bg-background p-6 rounded-lg border border-gray-300 shadow-sm ${className}`}>
       <div className="flex items-center justify-between mb-4 gap-2">
         <button
           onClick={handlePrevMonth}

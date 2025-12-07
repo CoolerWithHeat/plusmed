@@ -1389,21 +1389,21 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                                 max={100}
                                 step={1}
                                 rangeClassName="bg-green-500"
-                                thumbClassName="bg-white"
+                                thumbClassName="bg-background"
                             />
                             <Slider
                                 defaultValue={[50]}
                                 max={100}
                                 step={1}
                                 rangeClassName="bg-indigo-500"
-                                thumbClassName="bg-white"
+                                thumbClassName="bg-background"
                             />
                             <Slider
                                 defaultValue={[50]}
                                 max={100}
                                 step={1}
                                 rangeClassName="bg-rose-500"
-                                thumbClassName="bg-white"
+                                thumbClassName="bg-background"
                             />
                         </div>
                     </Showcase>
@@ -1415,7 +1415,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                                 step={1}
                                 rangeClassName="bg-green-500"
                                 trackClassName="h-2 rounded-none"
-                                thumbClassName="rounded-none bg-white"
+                                thumbClassName="rounded-none bg-background"
                             />
                             <Slider
                                 defaultValue={[50]}
@@ -1423,7 +1423,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                                 step={1}
                                 rangeClassName="bg-indigo-500"
                                 trackClassName="h-2 rounded-[2px]"
-                                thumbClassName="rounded-[2px] bg-white"
+                                thumbClassName="rounded-[2px] bg-background"
                             />
                             <Slider
                                 defaultValue={[50]}
@@ -1431,7 +1431,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
                                 step={1}
                                 rangeClassName="bg-rose-500"
                                 trackClassName="h-2"
-                                thumbClassName="bg-white"
+                                thumbClassName="bg-background"
                             />
                         </div>
                     </Showcase>

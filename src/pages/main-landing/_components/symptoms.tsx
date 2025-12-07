@@ -1,13 +1,13 @@
 import Specialists from "./specialists"
 import SymptomsCarousel from "./symptoms-carousel"
 
-const SymptomsAndSpecialistsSection = () => {
+const SymptomsSection = () => {
     return (
         <div className="w-full min-h-300">
             <SymptomsCarousel />
-            < Specialists />
+            <Specialists />
         </div>
     )
 }
 
-export default SymptomsAndSpecialistsSection
+export default SymptomsSection

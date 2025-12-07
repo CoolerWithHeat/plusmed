@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import {
     Card,
     CardContent,
@@ -9,60 +8,75 @@ import {
     CarouselPrevious
 } from "@/components/ui";
 
-interface SpecialistProps {
+interface SymptomCardProps {
     disease: string;
     icon: string;
+    id: number;
 }
 
 const SymptomsCarousel = () => {
-    const { t } = useTranslation();
-
-    const cards: SpecialistProps[] = [
-        { disease: "Qandli diabet", icon: "public/icons/Frame (1).svg" },
-        { disease: "Yurakdagi muammolar", icon: "public/icons/Frame (2).svg" },
-        { disease: "Teri kasalliklari", icon: "public/icons/Frame (3).svg" },
-        { disease: "Ginekologik muammolar", icon: "public/icons/Frame (4).svg" },
-        { disease: "Bosh og‘rig‘i", icon: "public/icons/Frame (5).svg" },
-        { disease: "Qandli diabet", icon: "public/icons/Frame (6).svg" },
-        { disease: "O‘pka kasalligi", icon: "public/icons/Frame (7).svg" },
-        { disease: "Gormonal kasalliklar", icon: "public/icons/Frame (8).svg" },
-        { disease: "Qandli diabet", icon: "public/icons/Frame (1).svg" },
-        { disease: "Yurakdagi muammolar", icon: "public/icons/Frame (2).svg" },
-        { disease: "Teri kasalliklari", icon: "public/icons/Frame (3).svg" },
-        { disease: "Ginekologik muammolar", icon: "public/icons/Frame (4).svg" },
-        { disease: "Bosh og‘rig‘i", icon: "public/icons/Frame (5).svg" },
-        { disease: "Qandli diabet", icon: "public/icons/Frame (6).svg" },
-        { disease: "O‘pka kasalligi", icon: "public/icons/Frame (7).svg" },
-        { disease: "Gormonal kasalliklar", icon: "public/icons/Frame (8).svg" }
+    const symptoms: SymptomCardProps[] = [
+        { id: 1, disease: "Qandli diabet", icon: "/icons/Frame (1).svg" },
+        { id: 2, disease: "Yurakdagi muammolar", icon: "/icons/Frame (2).svg" },
+        { id: 3, disease: "Teri kasalliklari", icon: "/icons/Frame (3).svg" },
+        { id: 4, disease: "Ginekologik muammolar", icon: "/icons/Frame (4).svg" },
+        { id: 5, disease: "Bosh og'rig'i", icon: "/icons/Frame (5).svg" },
+        { id: 6, disease: "O'pka kasalligi", icon: "/icons/Frame (7).svg" },
+        { id: 7, disease: "Gormonal kasalliklar", icon: "/icons/Frame (8).svg" }
     ];
 
-    return (
-        <div className="w-full flex justify-center mb-20">
-            <div className="w-full max-w-[1400px]">
-                <Carousel className="w-full">
-                    <CarouselContent className="flex gap-x-1">
-                        {cards.map((card, index) => (
-                            <CarouselItem
-                                key={index}
-                                className="basis-auto"
-                            >
-                                <Card className="w-40 h-48 flex flex-col items-center justify-center rounded-xl shadow-sm  bg-white cursor-pointer hover:shadow-md transition">
-                                    <CardContent className="flex flex-col items-center justify-center p-4 gap-3">
-                                        <img src={card.icon} alt={card.disease} className="w-12 h-12" />
-                                        <p className="text-center text-sm font-medium text-gray-700">
-                                            {card.disease}
-                                        </p>
-                                    </CardContent>
-                                </Card>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
 
-                    <CarouselPrevious />
-                    <CarouselNext />
-                </Carousel>
+    return (
+        <section className="w-full px-4 py-10 md:px-6 lg:px-8">
+            <div className="container xl:max-w-7xl">
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center">
+                    Tez-tez uchraydigan alomatlar
+                </h2>
+                
+                <div className="relative">
+                    <Carousel 
+                        className="w-full"
+                        opts={{
+                            align: "start",
+                            loop: true,
+                            slidesToScroll: "auto"
+                        }}
+                    >
+                        <CarouselContent className="-ml-2 md:-ml-4">
+                            {symptoms.map((symptom) => (
+                                <CarouselItem
+                                    key={symptom.id}
+                                    className="pl-2 md:pl-4 basis-auto"
+                                >
+                                    <Card className="w-40 h-44 rounded-2xl border border-gray-100 bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer group">
+                                        <CardContent className="p-6 flex flex-col items-center justify-center h-full">
+                                            <div className="w-16 h-16 flex items-center justify-center mb-4 rounded-full transition-colors duration-300">
+                                                <img 
+                                                    src={symptom.icon} 
+                                                    alt={symptom.disease} 
+                                                    className="w-10 h-10 object-contain" 
+                                                    loading="lazy"
+                                                />
+                                            </div>
+                                            <p className="text-center text-sm text-text-color leading-tight transition-colors duration-300 font-semibold">
+                                                {symptom.disease}
+                                            </p>
+                                        </CardContent>
+                                    </Card>
+                                </CarouselItem>
+                            ))}
+                        </CarouselContent>
+
+                        <CarouselPrevious 
+                            className="left-0 md:-left-12 bg-white shadow-lg hover:bg-gray-50 border border-gray-200" 
+                        />
+                        <CarouselNext 
+                            className="right-0 md:-right-12 bg-white shadow-lg hover:bg-gray-50 border border-gray-200" 
+                        />
+                    </Carousel>
+                </div>
             </div>
-        </div>
+        </section>
     );
 };
 
