@@ -31,9 +31,9 @@ const SymptomsCarousel = () => {
 
     return (
         <section className="w-full px-4 py-10 md:px-6 lg:px-8">
-            <div className="container mx-auto">
+            <div className="container mx-auto flex flex-col gap-3">
                 <H3 className="font-montserrat">
-                    {}
+                    {t("landing-parts.specialists-carousel.title")}
                 </H3>
                 
                 <div className="relative">

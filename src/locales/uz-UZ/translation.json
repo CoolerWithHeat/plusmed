@@ -41,6 +41,9 @@
         }
     },
     "landing-parts": {
+        "specialists-carousel": {
+            "title": "Sizni nima bezovta qiladi?"
+        },
         "specialists": {
             "title": "Mutaxassisni tanlang",
             "gynecologist": "Ginekolog",
