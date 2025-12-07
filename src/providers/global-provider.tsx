@@ -1,9 +1,9 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ReactNode } from "react";
 
-import { Toaster } from '@/components/ui/sonner.tsx';
-import { TooltipProvider } from '@/components/ui/tooltip.tsx';
-import '../config/i18n';
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import "../config/i18n";
 
 const queryClient = new QueryClient({
 	defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
@@ -18,7 +18,7 @@ function GlobalProvider(props: Props) {
 	return (
 		<QueryClientProvider client={queryClient}>
 			<Toaster />
-				<TooltipProvider>{children}</TooltipProvider>
+			<TooltipProvider>{children}</TooltipProvider>
 		</QueryClientProvider>
 	);
 }

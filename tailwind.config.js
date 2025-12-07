@@ -2,13 +2,26 @@
 
 import { fontFamily, screens } from "tailwindcss/defaultTheme";
 const {
-	default: flattenColorPalette,
+  default: flattenColorPalette,
 } = require('tailwindcss/lib/util/flattenColorPalette');
 
 export default {
   content: ["index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
+
     extend: {
+      container: {
+        center: true,
+        padding: {
+          DEFAULT: '1rem',
+          sm: '2rem',
+          lg: '4rem',
+          xl: '5rem',
+          '2xl': '6rem',
+        },
+      },
+
+
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -18,12 +31,9 @@ export default {
         "layout-background": "hsl(var(--layout-background))",
         active: "hsl(var(--active))",
         "vibrant-orange": "hsl(var(--vibrant-orange))",
-        veil: "hsl(var(--veil))",
+        veil: "hsla(var(--veil))",
         "breadcrumb-inactive": "hsl(var(--breadcrumb-inactive))",
         lavender: "hsl(var(--lavender))",
-        "product-card-deep-orange": "hsl(var(--product-card-deep-orange))",
-        "product-card-deep-orange-text-color":
-          "hsl(var(--product-card-deep-orange-text-color))",
         'text-color': 'hsl(var(--text-color))',
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -119,6 +129,7 @@ export default {
       },
 
       fontFamily: {
+        sans: ['Mont Sans', ...fontFamily.sans],
         mono: ["IBM Plex Mono", ...fontFamily.mono],
         montserrat: ['Montserrat', ...fontFamily.sans]
       },
