@@ -1,3 +1,4 @@
+import { H3 } from "@/components/typography";
 import {
     Card,
     CardContent,
@@ -7,6 +8,7 @@ import {
     CarouselNext,
     CarouselPrevious
 } from "@/components/ui";
+import { useTranslation } from "react-i18next";
 
 interface SymptomCardProps {
     disease: string;
@@ -15,6 +17,7 @@ interface SymptomCardProps {
 }
 
 const SymptomsCarousel = () => {
+    const {t} = useTranslation();
     const symptoms: SymptomCardProps[] = [
         { id: 1, disease: "Qandli diabet", icon: "/icons/Frame (1).svg" },
         { id: 2, disease: "Yurakdagi muammolar", icon: "/icons/Frame (2).svg" },
@@ -28,10 +31,10 @@ const SymptomsCarousel = () => {
 
     return (
         <section className="w-full px-4 py-10 md:px-6 lg:px-8">
-            <div className="container xl:max-w-7xl">
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center">
-                    Tez-tez uchraydigan alomatlar
-                </h2>
+            <div className="container mx-auto">
+                <H3 className="font-montserrat">
+                    {}
+                </H3>
                 
                 <div className="relative">
                     <Carousel 

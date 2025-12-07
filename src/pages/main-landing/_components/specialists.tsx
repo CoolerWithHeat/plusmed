@@ -1,3 +1,4 @@
+import { H3 } from "@/components/typography";
 import { Card, CardContent } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 
@@ -26,22 +27,23 @@ const Specialists = () => {
 
     return (
         <div className="flex flex-col gap-y-9 items-center">
-            <h2 className="text-2xl font-semibold font-montserrat text-center">
+           <div className="mx-auto container flex flex-col gap-3">  
+             <H3 className="font-montserrat">
                 {t("landing-parts.specialists.title")}
-            </h2>
+            </H3>
 
             <div
-                className=" w-full px-4 md:px-10 lg:px-72 pb-20 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+                className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
             >
                 {cards.map((card, index) => (
                     <Card
                         key={index}
-                        className="border border-gray-300 w-full lg:max-h-28 md:max-h-32 h-full flex items-center rounded-2xl"
+                        className="border w-full h-full flex items-center rounded-2xl"
                     >
                         <CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
                             <img
                                 src={card.imageUrl}
-                                alt="Specialist"
+                                alt="specialist"
                                 className="w-16 h-16 sm:w-20 sm:h-20 object-cover"
                             />
 
@@ -57,6 +59,7 @@ const Specialists = () => {
                     </Card>
                 ))}
             </div>
+           </div>
         </div>
     );
 };
