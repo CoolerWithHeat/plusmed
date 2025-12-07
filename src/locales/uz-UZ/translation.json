@@ -39,5 +39,34 @@
             "description": "Saytga tagdim etilgan ma'lumotlar bemorga tashxis qo'yish va davolash uchun ishlatilishi mumkin emas va shifokorning o'rnini bosa olmaydi.",
             "copyright": "Barcha huquqlar himoyalangan."
         }
+    },
+    "landing-parts": {
+        "specialists": {
+            "title": "MUTAXASISNI TANLANG",
+            "gynecologist": "Ginekolog",
+            "pediatrician": "Pediatr",
+            "urologist": "Urolog",
+            "otorhinolaryngology": "ENT (Otorinolaringologiya)",
+            "endocrinologist": "Endokrinolog",
+            "dermatovenerologist": "Dermatovenerolog",
+            "allergist": "Allergolog",
+            "neurologist": "Nevrolog",
+            "psychologist": "Psixolog",
+            "gastroenterologist": "Gastroenterolog",
+            "therapist": "Terapevt",
+            "otolaryngologist": "Otorinolaringolog",
+            "gynecologist-description": "Ayolning salomatligini nazorat qiluvchi mutaxassis",
+            "pediatrician-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
+            "urologist-description": "Genitourinar mutaxassisi",
+            "otorhinolaryngology-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
+            "endocrinologist-description": "Gormonal kasalliklar mutaxassisi",
+            "dermatovenerologist-description": "Terining kasalliklarini davolash mutaxassisi",
+            "allergist-description": "Allergolog - allergik kasalliklarni aniqlash va davolashga ixtisoslashgan shifokor.",
+            "neurologist-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
+            "psychologist-description": "Ruhiy salomatlik mutaxassisi",
+            "gastroenterologist-description": "Yurak mutaxassisi",
+            "therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
+            "otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash."
+        }
     }
 }
