@@ -5,7 +5,7 @@ export const LOCALE_MAPPING = {
 } as const;
 
 export const LANGUAGES = [
-	{ value: "uz-UZ", label: "UZ", countryCode: "UZ", flag: "🇺🇿" },
-	{ value: "en-US", label: "EN", countryCode: "GB", flag: "🇬🇧" },
-	{ value: "ru-RU", label: "RU", countryCode: "RU", flag: "🇷🇺" },
+	{ value: "uz-UZ", label: "O'zbek", countryCode: "UZ", flag: "🇺🇿" },
+	{ value: "en-US", label: "English", countryCode: "GB", flag: "🇬🇧" },
+	{ value: "ru-RU", label: "Русский", countryCode: "RU", flag: "🇷🇺" },
 ] as const;

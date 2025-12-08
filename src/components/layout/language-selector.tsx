@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LANGUAGES, LOCALE_MAPPING } from "@/constants/locale";
-import { cn } from "../../lib/utils";
-import { FlagComponent } from "../ui/phone-input";
+import { cn } from "@/lib/utils";
 import {
-	Select,
-	SelectContent,
-	SelectItem,
-	SelectTrigger,
-	SelectValue,
-} from "../ui/select";
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuGroup,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "../ui";
+import { FlagComponent } from "../ui/phone-input";
 
 const languageChangeListeners = new Set<() => void>();
 
@@ -30,22 +30,15 @@ export const LanguageSelector = ({
 	handleChangeLanguageFunc?: (value: string) => void;
 }) => {
 	const { i18n, t } = useTranslation();
-	const [currentLanguage, setCurrentLanguage] = useState(i18n.language || "en");
+	const [currentLanguage, setCurrentLanguage] = useState(() => {
+		const storedLanguage = localStorage.getItem("language");
+		return storedLanguage || i18n.language || "en";
+	});
 
 	useEffect(() => {
-		const storedLanguage =
-			typeof window !== "undefined" ? localStorage.getItem("language") : null;
-		const language = storedLanguage || i18n.language || "en";
-		setCurrentLanguage(language);
-
-		if (!storedLanguage) {
-			localStorage.setItem("language", language);
-		}
-
-		const localeCode =
-			LOCALE_MAPPING[language as keyof typeof LOCALE_MAPPING] || "en-US";
-		localStorage.setItem("languageLocale", localeCode);
-	}, [i18n.language]);
+		localStorage.setItem("language", currentLanguage);
+		i18n.changeLanguage(currentLanguage);
+	}, [currentLanguage, i18n]);
 
 	const handleChangeLanguage = useCallback(
 		(value: string) => {
@@ -73,47 +66,51 @@ export const LanguageSelector = ({
 		);
 	}, [currentLanguage]);
 
+	console.log("re-render");
+
 	return (
-		<Select onValueChange={handleChangeLanguage} value={selectedLanguage.value}>
-			<SelectTrigger
+		<DropdownMenu onOpenChange={() => handleChangeLanguage(currentLanguage)}>
+			<DropdownMenuTrigger
+				asChild
 				className={cn(
-					"flex h-8 w-max gap-1 rounded-full border p-2 pl-3 focus:ring-0 focus:ring-offset-0",
+					"flex h-10 w-10 gap-1 rounded-full cursor-pointer border focus:ring-0 focus:ring-offset-0 items-center justify-center hover:shadow-[0px_0px_5px_5px_hsla(0,0%,0%,0.03)] transition-shadow",
 					className,
 				)}
 			>
-				<SelectValue className="w-max font-normal">
-					<div className="flex items-center gap-px">
-						<FlagComponent
-							className="mr-1"
-							country={selectedLanguage?.countryCode}
-							countryName={selectedLanguage?.label}
-						/>
-					</div>
-				</SelectValue>
-			</SelectTrigger>
-			<SelectContent className="min-w-10" position="popper">
-				{LANGUAGES.map((lang) => (
-					<SelectItem
-						key={lang.value}
-						value={lang.value}
-						className={cn(
-							"flex w-full cursor-pointer items-center justify-start pl-2 outline-none",
-							currentLanguage === lang.value
-								? "text-primary"
-								: "text-black dark:text-white",
-						)}
-					>
-						<div className="flex w-full items-center justify-between gap-1 py-1">
-							<FlagComponent
-								className="mr-1"
-								country={lang.countryCode}
-								countryName={lang.label}
-							/>
-							<p className="text-sm">{t(lang.label)}</p>
-						</div>
-					</SelectItem>
-				))}
-			</SelectContent>
-		</Select>
+				<div className="flex items-center justify-center">
+					<FlagComponent
+						className="mt-0"
+						country={selectedLanguage?.countryCode}
+						countryName={selectedLanguage?.label}
+					/>
+				</div>
+			</DropdownMenuTrigger>
+			<DropdownMenuContent
+				className="min-w-10 rounded-sm border-gray-100"
+				align="start"
+			>
+				<DropdownMenuGroup>
+					{LANGUAGES.map((lang) => (
+						<DropdownMenuItem
+							key={lang.countryCode}
+							className={cn(
+								"flex w-full focus:text-primary cursor-pointer rounded-sm items-center justify-start outline-none",
+								currentLanguage === lang.value ? "text-primary" : "text-black",
+							)}
+							onClick={() => handleChangeLanguage(lang.value)}
+						>
+							<div className="flex w-full items-center justify-start gap-2">
+								<FlagComponent
+									// className="mr-1"
+									country={lang.countryCode}
+									countryName={lang.label}
+								/>
+								<p className="text-sm">{t(lang.label)}</p>
+							</div>
+						</DropdownMenuItem>
+					))}
+				</DropdownMenuGroup>
+			</DropdownMenuContent>
+		</DropdownMenu>
 	);
 };
