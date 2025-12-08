@@ -59,4 +59,4 @@ export const sidebarData = (t: TFunction): SidebarData => {
 			},
 		],
 	};
-};
+}

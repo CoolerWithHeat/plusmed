@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { H3 } from "@/components/typography";
 import {
 	Card,
@@ -8,7 +9,6 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui";
-import { useTranslation } from "react-i18next";
 
 interface SymptomCardProps {
 	disease: string;
@@ -66,8 +66,14 @@ const SymptomsCarousel = () => {
 							))}
 						</CarouselContent>
 
-						<CarouselPrevious size='icon-lg' className="left-0 md:-left-12 bg-veil hover:bg-primary/10 shadow-none hover:shadow-none" />
-						<CarouselNext size='icon-lg' className="right-0 md:-right-12 bg-veil hover:bg-primary/10 shadow-none hover:shadow-none" />
+						<CarouselPrevious
+							size="icon-lg"
+							className="left-0 md:-left-12 bg-veil hover:bg-primary/10 shadow-none hover:shadow-none"
+						/>
+						<CarouselNext
+							size="icon-lg"
+							className="right-0 md:-right-12 bg-veil hover:bg-primary/10 shadow-none hover:shadow-none"
+						/>
 					</Carousel>
 				</div>
 			</div>

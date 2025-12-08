@@ -17,7 +17,11 @@ export function AppSidebar() {
 	const navigationItems = sidebarData(t);
 	return (
 		<SidebarProvider className="bg-[#F5F6F8]">
-			<Sidebar collapsible={collapsible} variant={variant} className="bg-white m-3 rounded-xl border border-[#000D240D]">
+			<Sidebar
+				collapsible={collapsible}
+				variant={variant}
+				className="bg-white m-3 rounded-xl border border-[#000D240D]"
+			>
 				<SidebarHeader>
 					<AppTitle />
 				</SidebarHeader>

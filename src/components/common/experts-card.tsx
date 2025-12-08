@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils";
 import * as Separator from "@radix-ui/react-separator";
 import { MessageCircleMore, PhoneIcon, Star } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Button, Card } from "../ui";
 
 interface ExpertCardActions {

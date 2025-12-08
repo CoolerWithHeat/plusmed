@@ -5,9 +5,7 @@ import { AppSidebar } from "./app-sidebar";
 export default function DashboardLayout() {
 	return (
 		<LayoutProvider>
-			<div className="flex">
-				
-			</div>
+			<div className="flex"></div>
 			<AppSidebar />
 			<Outlet />
 		</LayoutProvider>

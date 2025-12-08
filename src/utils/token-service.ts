@@ -1,11 +1,11 @@
 const TOKEN_KEY = "auth_token";
 const REFRESH_TOKEN_KEY = "refresh_token";
 
-const ACCSESS_TOKEN = 'JDKSFH73266REFJSDFGSHD'
+const ACCSESS_TOKEN = "JDKSFH73266REFJSDFGSHD";
 
 export const getAuthToken = (): string | null => {
 	// return window.localStorage.getItem(TOKEN_KEY);
-	return ACCSESS_TOKEN
+	return ACCSESS_TOKEN;
 };
 
 export const setAuthToken = (token: string): void => {

@@ -1,17 +1,16 @@
-import en from "react-phone-number-input/locale/en.json";
-import ru from "react-phone-number-input/locale/ru.json";
-
-import { type VariantProps, cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronDown } from "lucide-react";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 import * as RPNInput from "react-phone-number-input";
 import flags from "react-phone-number-input/flags";
+import en from "react-phone-number-input/locale/en.json";
+import ru from "react-phone-number-input/locale/ru.json";
 import { cn } from "../../lib/utils";
+import { Button } from "./button";
 import { Command, CommandGroup, CommandItem, CommandList } from "./command";
 import { Input } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
-import { Button } from "./button";
 
 const phoneInputVariants = cva(
 	"flex items-center h-10 rounded-xl text-sm font-normal w-full",

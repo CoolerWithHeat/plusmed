@@ -1,7 +1,7 @@
-import { H3 } from "@/components/typography";
-import { Card, CardContent } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import specialistsImage from "@/assets/specialist-image.svg";
+import { H3 } from "@/components/typography";
+import { Card, CardContent } from "@/components/ui";
 
 interface SpecialistProps {
 	specialist: string;
@@ -75,9 +75,11 @@ const Specialists = () => {
 	];
 
 	return (
-		<div className="flex flex-col gap-y-9 items-center py-2">
+		<div className="flex flex-col gap-y-9 px-72 items-center py-2">
 			<div className="mx-auto container flex flex-col gap-3">
-				<H3 className="font-montserrat uppercase leading-10">{t("landing-parts.specialists.title")}</H3>
+				<H3 className="font-montserrat uppercase leading-10">
+					{t("landing-parts.specialists.title")}
+				</H3>
 
 				<div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 					{cards.map((card, index) => (
