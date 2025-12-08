@@ -53,7 +53,6 @@ import {
 	Zap,
 } from "lucide-react";
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
 import {
 	Accordion,
@@ -138,6 +137,7 @@ import { badgeVariants } from "@/lib/helpers/badge-variants";
 import { buttonVariants } from "@/lib/helpers/button-variants";
 import { cn } from "@/lib/utils";
 import { Showcase } from "./showcase";
+import { Link } from "react-router-dom";
 
 const fruits = [
 	{ value: "apple", label: "Apple", icon: AppleIcon },
@@ -692,6 +692,9 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							<Button variant="secondary">Secondary</Button>
 							<Button variant="destructive">Destructive</Button>
 							<Button variant="outline">Outline</Button>
+							<Button variant="customizable" className="bg-blue-500">
+								Custom color
+							</Button>
 						</div>
 					</Showcase>
 
@@ -1050,14 +1053,14 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</div>
 					</Showcase>
 					<Showcase title="Buttons – With Full Width">
-						<button
+						<Button
 							type="button"
 							className={badgeVariants({
 								className: "cursor-pointer select-none focus:ring-offset-1",
 							})}
 						>
 							Clickable
-						</button>
+						</Button>
 					</Showcase>
 					<Showcase title="Buttons – With Full Width">
 						<Link
@@ -1068,6 +1071,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 								}),
 								"rounded-full pl-[3px]",
 							)}
+							rel="noopener"
 						>
 							<img
 								src="https://github.com/shadcn.png"

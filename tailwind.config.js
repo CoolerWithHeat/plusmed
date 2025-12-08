@@ -1,26 +1,25 @@
 /** @type {import('tailwindcss').Config} */
 
 import { fontFamily, screens } from "tailwindcss/defaultTheme";
+
 const {
   default: flattenColorPalette,
-} = require('tailwindcss/lib/util/flattenColorPalette');
+} = require("tailwindcss/lib/util/flattenColorPalette");
 
 export default {
   content: ["index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
-
     extend: {
       container: {
         center: true,
         padding: {
-          DEFAULT: '1rem',
-          sm: '2rem',
-          lg: '4rem',
-          xl: '5rem',
-          '2xl': '6rem',
+          DEFAULT: "1rem",
+          sm: "2rem",
+          lg: "4rem",
+          xl: "5rem",
+          "2xl": "6rem",
         },
       },
-
 
       colors: {
         border: "hsl(var(--border))",
@@ -34,7 +33,8 @@ export default {
         veil: "hsla(var(--veil))",
         "breadcrumb-inactive": "hsl(var(--breadcrumb-inactive))",
         lavender: "hsl(var(--lavender))",
-        'text-color': 'hsl(var(--text-color))',
+        "text-color": "hsl(var(--text-color))",
+        "vibe-pure-pink": "hsl(var(--vibe-pure-pink))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -70,13 +70,16 @@ export default {
         400: "400px",
         350: "350px",
         300: "300px",
-        px: "1px",
+        px: "1px", 800: '800px',  
       },
       height: {
         500: "500px",
         400: "400px",
         350: "350px",
         300: "300px",
+        250: "250px",
+        200: "200px",
+        800: '800px',
         px: "1px",
       },
       maxWidth: {
@@ -111,9 +114,11 @@ export default {
 
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        xs: "calc(var(--radius) - 8px)",
+        sm: "calc(var(--radius) - 6px)",
+        md: "calc(var(--radius) - 4px)",
         px: "1px",
+        half: "50%",
       },
 
       spacing: {
@@ -129,9 +134,9 @@ export default {
       },
 
       fontFamily: {
-        sans: ['Mont Sans', ...fontFamily.sans],
+        sans: ["Mont Sans", ...fontFamily.sans],
         mono: ["IBM Plex Mono", ...fontFamily.mono],
-        montserrat: ['Montserrat', ...fontFamily.sans]
+        montserrat: ["Montserrat", ...fontFamily.sans],
       },
 
       margin: {
@@ -178,13 +183,13 @@ export default {
       ...screens,
     },
   },
-  plugins: [require("tailwindcss-animate"), addVariablesForColors],
+  plugins: [require("tailwindcss-animate"), require("@tailwindcss/line-clamp"), addVariablesForColors],
 };
 
 function addVariablesForColors({ addBase, theme }) {
   const allColors = flattenColorPalette(theme("colors"));
   const newVars = Object.fromEntries(
-    Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
+    Object.entries(allColors).map(([key, val]) => [`--${key}`, val]),
   );
 
   addBase({
