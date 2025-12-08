@@ -51,7 +51,7 @@ const SymptomsCarousel = () => {
 								"(min-width: 768px)": {
 									slidesToScroll: 1,
 								},
-							}
+							},
 						}}
 					>
 						<CarouselContent className="-ml-2 md:-ml-4">
@@ -67,7 +67,10 @@ const SymptomsCarousel = () => {
 													loading="lazy"
 												/>
 											</div>
-											<p className="text-center text-base text-text-color leading-tight transition-colors duration-300 font-medium font-montserrat">
+											<p
+												title={symptom.disease}
+												className="text-center w-full line-clamp-2 text-base text-text-color leading-tight transition-colors duration-300 font-medium font-montserrat"
+											>
 												{symptom.disease}
 											</p>
 										</CardContent>
