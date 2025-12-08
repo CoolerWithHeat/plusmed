@@ -13,12 +13,12 @@ import { NavGroup } from "./nav-group";
 export function AppSidebar() {
 	const { collapsible, variant } = useLayout();
 	return (
-		<SidebarProvider>
-			<Sidebar collapsible={collapsible} variant={variant}>
+		<SidebarProvider className="bg-[#F5F6F8]">
+			<Sidebar collapsible={collapsible} variant={variant} className="bg-white m-3 rounded-xl border border-[#000D240D]">
 				<SidebarHeader>
 					<AppTitle />
 				</SidebarHeader>
-				<SidebarContent>
+				<SidebarContent className="">
 					{sidebarData.navGroups.map((props) => (
 						<NavGroup key={props.title} {...props} />
 					))}
