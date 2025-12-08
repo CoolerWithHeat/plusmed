@@ -5,7 +5,15 @@
 		"pharmacies": "Pharmacies",
 		"clinics": "Clinics",
 		"medicines": "Medicines",
-		"news": "News"
+		"news": "News", 
+		"general-page": "General",
+    	"credits-cards": "My Cards",
+	    "appointment": "My Appointments",
+		"schedule-appointment": "Schedule Appointment",
+		"documents": "My Documents",
+		"payment-history": "Payment History",
+		"prescriptions": "My Prescriptions",
+		"settings": "Settings"
 	},
 	"actions": {
 		"login": "Log In",
