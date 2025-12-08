@@ -10,7 +10,7 @@ const Hero = () => {
 					<img
 						src={vector}
 						alt="vector"
-						className="w-full h-full object-contain object-left"
+						className="w-full h-full object-contaixn object-left"
 					/>
 				</div>
 

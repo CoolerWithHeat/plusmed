@@ -1,6 +1,6 @@
+import { create } from "zustand";
 import type { UserInfo } from "@/types/auth-user";
 import { getAuthToken, removeAuthToken } from "@/utils/token-service";
-import { create } from "zustand";
 
 interface AuthState {
 	auth: {

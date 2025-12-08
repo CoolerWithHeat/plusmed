@@ -1,3 +1,5 @@
+import type { Column } from "@tanstack/react-table";
+import { ArrowDownIcon, ArrowUpDown, ArrowUpIcon, EyeOff } from "lucide-react";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -6,8 +8,6 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { type Column } from "@tanstack/react-table";
-import { ArrowDownIcon, ArrowUpDown, ArrowUpIcon, EyeOff } from "lucide-react";
 import { Button } from "../ui";
 
 type DataTableColumnHeaderProps<TData, TValue> =

@@ -5,7 +5,20 @@
 		"pharmacies": "Аптеки",
 		"clinics": "Клиники",
 		"medicines": "Лекарства",
-		"news": "Новости"
+		"news": "Новости",
+
+
+
+		
+        "general-page": "Главная страница",
+    	"credits-cards": "Мои карты",
+	    "appointment": "Мои приемы",
+		"schedule-appointment": "Записаться на прием",
+		"documents": "Мои документы",
+		"payment-history": "История платежей",
+		"prescriptions": "Мои рецепты",
+		"settings": "Настройки"
+
 	},
 	"actions": {
 		"login": "Войти",

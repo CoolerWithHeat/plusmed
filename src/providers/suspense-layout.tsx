@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils";
-import { Suspense, type ReactNode } from "react";
+import { type ReactNode, Suspense } from "react";
 import { Outlet } from "react-router";
+import { cn } from "@/lib/utils";
 import { Spinner } from "../components/ui";
 
 interface Props {

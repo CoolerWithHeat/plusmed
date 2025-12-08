@@ -1,7 +1,6 @@
-import * as React from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import * as React from "react";
 
-// Simplified Select Component
 function Select({
 	value,
 	onValueChange,
@@ -14,7 +13,6 @@ function Select({
 	const [open, setOpen] = React.useState(false);
 	const ref = React.useRef<HTMLDivElement>(null);
 
-	// === 🔥 NEW: tashqariga bosilganda yopiladi ===
 	React.useEffect(() => {
 		function handleOutsideClick(e: MouseEvent) {
 			if (ref.current && !ref.current.contains(e.target as Node)) {
@@ -24,12 +22,12 @@ function Select({
 		document.addEventListener("mousedown", handleOutsideClick);
 		return () => document.removeEventListener("mousedown", handleOutsideClick);
 	}, []);
-	// =================================================
 
 	return (
 		<div className="relative" ref={ref}>
 			<button
 				onClick={() => setOpen(!open)}
+				type="button"
 				className="flex items-center justify-between gap-2 px-3 py-2 border border-gray-300 rounded-md bg-background text-sm hover:bg-gray-50"
 			>
 				<span>{value}</span>
@@ -68,6 +66,7 @@ function SelectItem({
 }) {
 	return (
 		<button
+			type="button"
 			onClick={() => onClick(value)}
 			className="w-full text-left px-3 py-2 hover:bg-blue-50 text-sm"
 		>
@@ -76,8 +75,7 @@ function SelectItem({
 	);
 }
 
-// Calendar Component with Select
-function Calendar({ className = "" }) {
+export function Calendar() {
 	const [month, setMonth] = React.useState(new Date().getMonth());
 	const [year, setYear] = React.useState(new Date().getFullYear());
 	const [selectedDate, setSelectedDate] = React.useState<Date | null>(null);
@@ -121,11 +119,10 @@ function Calendar({ className = "" }) {
 	const yearOptions = Array.from({ length: 10 }, (_, i) => year - 5 + i);
 
 	return (
-		<div
-			className={`bg-background p-6 rounded-lg border border-gray-300 shadow-sm ${className}`}
-		>
+		<div className="bg-background p-6 rounded-lg border border-gray-300 shadow-sm">
 			<div className="flex items-center justify-between mb-4 gap-2">
 				<button
+					type="button"
 					onClick={handlePrevMonth}
 					className="p-2 hover:bg-gray-100 rounded-md"
 				>
@@ -159,6 +156,7 @@ function Calendar({ className = "" }) {
 				</div>
 
 				<button
+					type="button"
 					onClick={handleNextMonth}
 					className="p-2 hover:bg-gray-100 rounded-md"
 				>
@@ -187,6 +185,7 @@ function Calendar({ className = "" }) {
 
 					return (
 						<button
+							type="button"
 							key={day}
 							onClick={() => handleDayClick(day)}
 							className={`p-2 text-sm rounded-md transition-colors ${
@@ -198,15 +197,6 @@ function Calendar({ className = "" }) {
 					);
 				})}
 			</div>
-		</div>
-	);
-}
-
-export default function CalendarPage() {
-	return (
-		<div className="w-full max-w-md mx-auto p-8">
-			<h1 className="text-2xl font-bold mb-6">Calendar with Select</h1>
-			<Calendar />
 		</div>
 	);
 }

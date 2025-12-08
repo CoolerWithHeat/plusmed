@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { LANGUAGES, LOCALE_MAPPING } from "@/constants/locale";
 import { cn } from "../../lib/utils";
+import { FlagComponent } from "../ui/phone-input";
 import {
 	Select,
 	SelectContent,
@@ -8,8 +10,6 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "../ui/select";
-import { FlagComponent } from "../ui/phone-input";
-import { LANGUAGES, LOCALE_MAPPING } from "@/constants/locale";
 
 const languageChangeListeners = new Set<() => void>();
 

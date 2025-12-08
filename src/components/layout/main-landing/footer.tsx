@@ -1,8 +1,8 @@
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { LogoSecondary } from "@/components/common/logo";
 import { AppStore } from "@/components/icons/app-store";
 import { PlayMarket } from "@/components/icons/playmarket";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 
 export default function Footer() {
 	const { t } = useTranslation();
@@ -142,12 +142,18 @@ export default function Footer() {
 						<div className="lg:col-span-1">
 							<h3 className="text-lg font-bold mb-4 invisible">Apps</h3>
 							<div className="space-y-3 mb-6">
-								<button type="button" className="w-full border border-white rounded-lg px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition">
+								<button
+									type="button"
+									className="w-full border border-white rounded-lg px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition"
+								>
 									<PlayMarket />
 									<span className="text-sm font-semibold">PlayMarket</span>
 								</button>
 
-								<button type="button" className="w-full border border-white rounded-lg px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition">
+								<button
+									type="button"
+									className="w-full border border-white rounded-lg px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition"
+								>
 									<AppStore />
 									<span className="text-sm font-semibold">AppStore</span>
 								</button>
