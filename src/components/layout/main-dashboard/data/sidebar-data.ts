@@ -10,31 +10,46 @@ import { type SidebarData } from "../nav-item";
 export const sidebarData: SidebarData = {
 	navGroups: [
 		{
-			title: "General",
+			title: ".",
 			items: [
 				{
-					title: "Dashboard",
+					title: "Bosh sahifa",
 					url: "/",
 					icon: LayoutDashboard,
 				},
 				{
-					title: "Tasks",
+					title: "Qabulga yozilish",
 					url: "/tasks",
 					icon: ListTodo,
 				},
 				{
-					title: "Apps",
-					url: "/apps",
+					title: "Mening kartalarim",
+				url: "/credit-cards",
 					icon: Package,
 				},
 				{
-					title: "Chats",
+					title: "Mening qabullarim",
 					url: "/chats",
 					badge: "3",
 					icon: MessagesSquare,
 				},
 				{
-					title: "Users",
+					title: "To'lovlar tarixi",
+					url: "/users",
+					icon: Users,
+				},
+					{
+					title: "Mening hujjatlarim",
+					url: "/users",
+					icon: Users,
+				},
+					{
+					title: "Mening retseptlarim",
+					url: "/users",
+					icon: Users,
+				},
+					{
+					title: "Sozlamalar",
 					url: "/users",
 					icon: Users,
 				},

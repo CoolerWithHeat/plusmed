@@ -21,14 +21,10 @@ export function AppTitle() {
 					asChild
 				>
 					<div>
-						<Link
-							to="/"
-							onClick={() => setOpenMobile(false)}
-							className="grid flex-1 text-start text-sm leading-tight"
-						>
+						<Link to="/" onClick={() => setOpenMobile(false)} className="grid flex-1 text-start text-sm leading-tight bg-red-700" >
 							<Logo />
 						</Link>
-						<ToggleSidebar />
+						
 					</div>
 				</SidebarMenuButton>
 			</SidebarMenuItem>
@@ -49,7 +45,7 @@ function ToggleSidebar({
 			data-slot="sidebar-trigger"
 			variant="ghost"
 			size="icon"
-			className={cn("aspect-square size-8 max-md:scale-125", className)}
+			className={cn("aspect-square size-8 max-md:scale-125 ", className)}
 			onClick={(event) => {
 				onClick?.(event);
 				toggleSidebar();
@@ -58,7 +54,7 @@ function ToggleSidebar({
 		>
 			<X className="md:hidden" />
 			<Menu className="max-md:hidden" />
-			<span className="sr-only">Toggle Sidebar</span>
+			<span className="sr-only ">Toggle Sidebar</span>
 		</Button>
 	);
 }
