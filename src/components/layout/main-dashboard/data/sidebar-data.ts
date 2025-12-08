@@ -14,7 +14,7 @@ export const sidebarData: SidebarData = {
 			items: [
 				{
 					title: "Bosh sahifa",
-					url: "/",
+					url: "/home-page",
 					icon: LayoutDashboard,
 				},
 				{
@@ -24,7 +24,7 @@ export const sidebarData: SidebarData = {
 				},
 				{
 					title: "Mening kartalarim",
-				url: "/credit-cards",
+				    url: "/credit-cards",
 					icon: Package,
 				},
 				{
@@ -45,12 +45,12 @@ export const sidebarData: SidebarData = {
 				},
 					{
 					title: "Mening retseptlarim",
-					url: "/users",
+					url: "/prescriptions",
 					icon: Users,
 				},
 					{
 					title: "Sozlamalar",
-					url: "/users",
+					url: "/settings-sidebar",
 					icon: Users,
 				},
 			],
