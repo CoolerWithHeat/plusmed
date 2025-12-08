@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils";
-import React, { forwardRef } from "react";
 import type { JSX } from "react";
+import React, { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
 const createComponent = <T extends HTMLElement>(
 	tag: keyof JSX.IntrinsicElements,

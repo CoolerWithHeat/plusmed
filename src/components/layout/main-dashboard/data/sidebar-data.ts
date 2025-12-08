@@ -5,7 +5,7 @@ import {
 	Package,
 	Users,
 } from "lucide-react";
-import { type SidebarData } from "../nav-item";
+import type { SidebarData } from "../nav-item";
 
 export const sidebarData: SidebarData = {
 	navGroups: [
@@ -24,7 +24,7 @@ export const sidebarData: SidebarData = {
 				},
 				{
 					title: "Mening kartalarim",
-				url: "/credit-cards",
+					url: "/credit-cards",
 					icon: Package,
 				},
 				{
@@ -38,17 +38,17 @@ export const sidebarData: SidebarData = {
 					url: "/users",
 					icon: Users,
 				},
-					{
+				{
 					title: "Mening hujjatlarim",
 					url: "/users",
 					icon: Users,
 				},
-					{
+				{
 					title: "Mening retseptlarim",
 					url: "/users",
 					icon: Users,
 				},
-					{
+				{
 					title: "Sozlamalar",
 					url: "/users",
 					icon: Users,
