@@ -97,7 +97,7 @@
 	--sidebar-border: var(--border);
 	--sidebar-ring: var(--ring);
 
-	--radius: 0.9rem;
+	--radius: 0.9rem; 
 }
 
 .dark {

@@ -5,18 +5,16 @@
 		"pharmacies": "Dorixonalar",
 		"clinics": "Klinikalar",
 		"medicines": "Dorilar",
-		"news": "Yangiliklar", 
-
-
+		"news": "Yangiliklar",
+		"users": "Foydalanuvchilar",
 		"general-page": "Bosh sahifa",
-    	"credits-cards": "Mening kartalarim",
-	    "appointment": "Mening qabullarim",
+		"credits-cards": "Mening kartalarim",
+		"appointment": "Mening qabullarim",
 		"schedule-appointment": "Qabulga yozilish",
 		"documents": "Mening hujjatlarim",
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
 		"settings": "Sozlamalar"
-
 	},
 	"actions": {
 		"login": "Kirish",
@@ -59,6 +57,24 @@
 		},
 		"specialists-carousel": {
 			"title": "Sizni nima bezovta qiladi?"
+		},
+		"onlineAdvice": {
+			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
+			"cta": "Shifokor qabuliga yozilish",
+			"slides": {
+				"slide1": {
+					"title": "Ilova ichida tezkor xabar almashish",
+					"description": "Savollarni yuboring, yangilanishlarni ulashing yoki shifokoringizdan xavfsiz chat orqali ko‘rsatmalar oling."
+				},
+				"slide2": {
+					"title": "24/7 Shifokor bilan bog‘lanish",
+					"description": "Xavfsiz telemeditsina platformasi orqali uyingizdan istalgan vaqtda professional shifokorlar bilan bog‘laning."
+				},
+				"slide3": {
+					"title": "Tibbiy tarixni kuzatish",
+					"description": "Barcha tibbiy ma'lumotlaringiz saqlanadi va har doim bir joydan kirish mumkin bo‘ladi."
+				}
+			}
 		},
 		"specialists": {
 			"title": "Mutaxassisni tanlang",
