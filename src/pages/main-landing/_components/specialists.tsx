@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import specialistsImage from "@/assets/specialist-image.svg";
 import { H3 } from "@/components/typography";
@@ -67,23 +68,20 @@ const Specialists = () => {
 			imageUrl: specialistsImage,
 			description: t("landing-parts.specialists.gynecologist-description"),
 		},
-		{
-			specialist: t("landing-parts.specialists.otolaryngologist"),
-			imageUrl: specialistsImage,
-			description: t("landing-parts.specialists.gynecologist-description"),
-		},
 	];
 
 	return (
 		<div className="flex flex-col gap-y-9 items-center py-2">
 			<div className="mx-auto container flex flex-col gap-7">
-				<H3 className="font-montserrat uppercase leading-10">{t("landing-parts.specialists.title")}</H3>
+				<H3 className="font-montserrat uppercase leading-10">
+					{t("landing-parts.specialists.title")}
+				</H3>
 
 				<div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 					{cards.map((card, index) => (
 						<Card
 							key={index}
-							className="border w-full h-full flex items-center rounded-2xl"
+							className="border w-full h-full flex items-center rounded-2xl p-2"
 						>
 							<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
 								<img
@@ -103,6 +101,21 @@ const Specialists = () => {
 							</CardContent>
 						</Card>
 					))}
+
+					<Card className="border w-full h-full flex items-center rounded-2xl hover:bg-gray-50 transition-colors cursor-pointer lg:p-2 p-4">
+						<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
+							<img src="/icons/users.svg" alt="users" />
+
+							<div className="flex flex-col gap-y-1 flex-1">
+								<h2 className="text-text-color font-semibold text-base font-montserrat">
+									{t("landing-parts.specialists.all-specialists") ||
+										"Barcha mutaxassislar"}
+								</h2>
+							</div>
+
+							<ChevronRight className="w-5 h-5 text-gray-400" />
+						</CardContent>
+					</Card>
 				</div>
 			</div>
 		</div>

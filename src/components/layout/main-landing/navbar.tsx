@@ -1,8 +1,9 @@
 import { Link } from "@radix-ui/react-navigation-menu";
+import { motion } from "framer-motion";
 import { TextAlignJustify } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-
+import { useNavigate } from "react-router-dom";
 import {
 	NavigationMenu,
 	NavigationMenuItem,
@@ -15,7 +16,6 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { buttonVariants } from "@/lib/helpers/button-variants";
-
 import { Logo } from "../../common/logo";
 import { Button } from "../../ui/button";
 import { LanguageSelector } from "../language-selector";
@@ -26,7 +26,9 @@ interface RouteProps {
 }
 
 export const Navbar = () => {
+	const navigate = useNavigate();
 	const { t } = useTranslation();
+	const [activeIndex, setActiveIndex] = useState<number | null>(null);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	const routeList: RouteProps[] = [
@@ -99,25 +101,38 @@ export const Navbar = () => {
 						</Sheet>
 					</span>
 
-					<nav className="hidden xl:flex gap-2">
-						{routeList.map((route: RouteProps, i) => (
-							<Link
-								rel="noreferrer noopener"
-								href={route.href}
-								key={i}
-								className={`text-base ${buttonVariants({
-									variant: "ghost",
-								})}`}
-							>
-								{route.label}
-							</Link>
+					<nav
+						className="hidden md:flex gap-2"
+						onPointerLeave={() => setActiveIndex(null)}
+					>
+						{routeList.map((route: RouteProps, idx) => (
+							<motion.div key={route.label}>
+								<a
+									href={route.href}
+									onPointerEnter={() => setActiveIndex(idx)}
+									onClick={() => setActiveIndex(idx)}
+									className="relative px-4 py-3 text-sm z-20 text-foreground"
+								>
+									{activeIndex === idx && (
+										<motion.div
+											layoutId="active"
+											className="absolute inset-0 -z-10 rounded-lg bg-[hsl(0,0%,93%)]"
+											transition={{
+												type: "spring",
+												stiffness: 153,
+												damping: 28,
+											}}
+										/>
+									)}
+									<span className=" z-20">{route.label}</span>
+								</a>
+							</motion.div>
 						))}
 					</nav>
-
 					<div className="hidden xl:flex gap-2">
 						<LanguageSelector />
 						<Button variant="ghost">{t("actions.sign-up")}</Button>
-						<Button>{t("actions.login")}</Button>
+						<Button onClick={() => navigate('/auth/login')}>{t("actions.login")}</Button>
 					</div>
 				</NavigationMenuList>
 			</NavigationMenu>

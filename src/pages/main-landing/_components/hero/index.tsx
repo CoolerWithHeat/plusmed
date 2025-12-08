@@ -9,7 +9,7 @@ const Hero = () => {
 
 	return (
 		<>
-			<div style={{ backgroundImage: `url(${vectorHalf})` }} className="min-h-screen flex flex-col justify-center overflow-hidden relative">
+			<div style={{ backgroundImage: `url(${vectorHalf})` }} className="min-h-[calc(100vh-100px)] flex flex-col justify-center overflow-hidden relative">
 				<div className="flex items-center justify-between container mx-auto">
 					<div className="flex flex-col items-start text-left w-2/3 gap-5 max-w-2xl">
 						<h1 className="text-primary text-6xl leading-tight font-bold min-w-400">
@@ -31,7 +31,9 @@ const Hero = () => {
 					</div>
 				</div>
 			</div>
+			<div className="my-3">
 			<HeroStats />
+			</div>
 		</>
 	);
 };
