@@ -1,3 +1,5 @@
+import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Logo } from "@/components/common/logo";
 import { Button } from "@/components/ui";
 import {
@@ -7,8 +9,6 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
 
 export function AppTitle() {
 	const { setOpenMobile } = useSidebar();
@@ -24,11 +24,10 @@ export function AppTitle() {
 						<Link
 							to="/"
 							onClick={() => setOpenMobile(false)}
-							className="grid flex-1 text-start text-sm leading-tight"
+							className="grid flex-1 text-start text-sm leading-tight bg-red-700"
 						>
 							<Logo />
 						</Link>
-						<ToggleSidebar />
 					</div>
 				</SidebarMenuButton>
 			</SidebarMenuItem>
@@ -36,7 +35,7 @@ export function AppTitle() {
 	);
 }
 
-function ToggleSidebar({
+export function ToggleSidebar({
 	className,
 	onClick,
 	...props
@@ -49,7 +48,7 @@ function ToggleSidebar({
 			data-slot="sidebar-trigger"
 			variant="ghost"
 			size="icon"
-			className={cn("aspect-square size-8 max-md:scale-125", className)}
+			className={cn("aspect-square size-8 max-md:scale-125 ", className)}
 			onClick={(event) => {
 				onClick?.(event);
 				toggleSidebar();
@@ -58,7 +57,7 @@ function ToggleSidebar({
 		>
 			<X className="md:hidden" />
 			<Menu className="max-md:hidden" />
-			<span className="sr-only">Toggle Sidebar</span>
+			<span className="sr-only ">Toggle Sidebar</span>
 		</Button>
 	);
 }

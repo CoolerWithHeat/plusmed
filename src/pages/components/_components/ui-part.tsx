@@ -1053,6 +1053,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 					</Showcase>
 					<Showcase title="Buttons – With Full Width">
 						<Button
+							type="button"
 							className={badgeVariants({
 								className: "cursor-pointer select-none focus:ring-offset-1",
 							})}
@@ -1061,9 +1062,8 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</Button>
 					</Showcase>
 					<Showcase title="Buttons – With Full Width">
-						<a
-							href="https://github.com/shadcn"
-							target="_blank"
+						<Link
+							to="https://github.com/shadcn"
 							className={cn(
 								badgeVariants({
 									variant: "outline",
@@ -1080,7 +1080,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 								width={20}
 							/>
 							shadcn
-						</a>
+						</Link>
 					</Showcase>
 				</div>
 				<h2 className="text-4xl font-bold text-center">Card</h2>

@@ -1,10 +1,20 @@
-import { type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Badge } from "@/components/ui/badge";
 import {
 	Collapsible,
 	CollapsibleContent,
 	CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
 	SidebarGroup,
 	SidebarGroupLabel,
@@ -16,22 +26,12 @@ import {
 	SidebarMenuSubItem,
 	useSidebar,
 } from "@/components/ui/sidebar";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuLabel,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-	type NavCollapsible,
-	type NavItem,
-	type NavLink,
-	type NavGroup as NavGroupProps,
+import type {
+	NavCollapsible,
+	NavGroup as NavGroupProps,
+	NavItem,
+	NavLink,
 } from "./nav-item";
-import { Link, useLocation } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
 
 export function NavGroup({ title, items }: NavGroupProps) {
 	const { state, isMobile } = useSidebar();
@@ -148,7 +148,7 @@ function SidebarMenuCollapsedDropdown({
 						{item.icon && <item.icon />}
 						<span>{item.title}</span>
 						{item.badge && <NavBadge>{item.badge}</NavBadge>}
-						<ChevronRight className="ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+						<ChevronRight className="ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 bg-red-600" />
 					</SidebarMenuButton>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent side="right" align="start" sideOffset={4}>

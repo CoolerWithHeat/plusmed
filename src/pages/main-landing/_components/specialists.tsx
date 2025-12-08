@@ -1,7 +1,7 @@
-import { H3 } from "@/components/typography";
-import { Card, CardContent } from "@/components/ui";
 import { useTranslation } from "react-i18next";
 import specialistsImage from "@/assets/specialist-image.svg";
+import { H3 } from "@/components/typography";
+import { Card, CardContent } from "@/components/ui";
 
 interface SpecialistProps {
 	specialist: string;

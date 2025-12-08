@@ -1,3 +1,6 @@
+import type { Column } from "@tanstack/react-table";
+import { CheckIcon, PlusCircle } from "lucide-react";
+import type * as React from "react";
 import {
 	Command,
 	CommandEmpty,
@@ -14,9 +17,6 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { type Column } from "@tanstack/react-table";
-import { CheckIcon, PlusCircle } from "lucide-react";
-import * as React from "react";
 import { Button } from "../ui";
 import { Badge } from "../ui/badge";
 

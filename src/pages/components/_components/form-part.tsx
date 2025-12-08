@@ -1,3 +1,21 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as SwitchPrimitive from "@radix-ui/react-switch";
+import {
+	ChevronDownIcon,
+	Dot,
+	EyeIcon,
+	EyeOffIcon,
+	LockIcon,
+	MailIcon,
+} from "lucide-react";
+import * as React from "react";
+import {
+	type ChangeEventHandler,
+	type InputHTMLAttributes,
+	useState,
+} from "react";
+import { useForm, useFormContext } from "react-hook-form";
+import { z } from "zod";
 import {
 	Button,
 	Form,
@@ -17,25 +35,7 @@ import {
 	PopoverTrigger,
 	Textarea,
 } from "@/components/ui";
-import Calendar from "@/components/ui/calendar";
-import {
-	ChevronDownIcon,
-	Dot,
-	EyeIcon,
-	EyeOffIcon,
-	LockIcon,
-	MailIcon,
-} from "lucide-react";
-import { z } from "zod";
-import * as React from "react";
-import * as SwitchPrimitive from "@radix-ui/react-switch";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-	useState,
-	type ChangeEventHandler,
-	type InputHTMLAttributes,
-} from "react";
-import { useForm, useFormContext } from "react-hook-form";
+import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { Showcase } from "./showcase";
 
@@ -192,7 +192,7 @@ const FormPart = () => {
 									placeholder="Password"
 									className="border-0 focus-visible:ring-0 shadow-none"
 								/>
-								<button onClick={togglePasswordVisibility}>
+								<button type="button" onClick={togglePasswordVisibility}>
 									{showPassword ? (
 										<EyeOffIcon className="h-5 w-5 text-muted-foreground" />
 									) : (
@@ -327,7 +327,7 @@ const FormPart = () => {
 								<InputOTPSlot index={1} />
 								<InputOTPSlot index={2} />
 							</InputOTPGroup>
-							<div role="separator" className="text-muted-foreground">
+							<div className="text-muted-foreground">
 								<Dot />
 							</div>
 							<InputOTPGroup>
