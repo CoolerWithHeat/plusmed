@@ -70,7 +70,7 @@ export default {
         400: "400px",
         350: "350px",
         300: "300px",
-        px: "1px",
+        px: "1px", 800: '800px',  
       },
       height: {
         500: "500px",
@@ -79,6 +79,7 @@ export default {
         300: "300px",
         250: "250px",
         200: "200px",
+        800: '800px',
         px: "1px",
       },
       maxWidth: {
