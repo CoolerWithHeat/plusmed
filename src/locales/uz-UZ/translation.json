@@ -41,6 +41,11 @@
 		}
 	},
 	"landing-parts": {
+		"hero": {
+			"title": "Zamonaviy Tibbiyot Sizning Qo'lingizda",
+			"description": "Mutaxassislar bilan Internet orqali videoqo'ng'iroq formatida to'g'ridan-to'g'ri bog'lanish imkoniyati. Xuddi an'anaviy qabuldagidek, yuzma-yuz muloqot qiling.",
+			"cta": "Shifokor qabuliga yozilish"
+		},
 		"specialists-carousel": {
 			"title": "Sizni nima bezovta qiladi?"
 		},

@@ -41,6 +41,11 @@
 		}
 	},
 	"landing-parts": {
+		"hero": {
+			"title": "Modern Medicine at Your Fingertips",
+			"description": "Connect directly with specialists via online video calls. Communicate face to face just like a traditional appointment.",
+			"cta": "Book a Doctor Appointment"
+		},
 		"specialists-carousel": {
 			"title": "What bothers you?"
 		},
