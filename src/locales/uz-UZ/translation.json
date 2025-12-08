@@ -5,7 +5,18 @@
 		"pharmacies": "Dorixonalar",
 		"clinics": "Klinikalar",
 		"medicines": "Dorilar",
-		"news": "Yangiliklar"
+		"news": "Yangiliklar", 
+
+
+		"general-page": "Bosh sahifa",
+    	"credits-cards": "Mening kartalarim",
+	    "appointment": "Mening qabullarim",
+		"schedule-appointment": "Qabulga yozilish",
+		"documents": "Mening hujjatlarim",
+		"payment-history": "To'lovlar tarixi",
+		"prescriptions": "Mening retseptlarim",
+		"settings": "Sozlamalar"
+
 	},
 	"actions": {
 		"login": "Kirish",
