@@ -1,91 +1,14 @@
-import React, { useState } from "react";
-import {
-	Accordion,
-	AccordionItem,
-	AccordionContent,
-	AccordionTrigger,
-	AlertDialog,
-	AlertDialogTrigger,
-	AlertDialogContent,
-	AlertDialogHeader,
-	AlertDialogTitle,
-	AlertDialogDescription,
-	AlertDialogFooter,
-	AlertDialogCancel,
-	AlertDialogAction,
-	DropdownMenu,
-	DropdownMenuTrigger,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuLabel,
-	DropdownMenuSeparator,
-	ButtonGroup,
-	ButtonGroupSeparator,
-	Tooltip,
-	TooltipTrigger,
-	TooltipContent,
-	Card,
-	CardHeader,
-	CardTitle,
-	CardDescription,
-	CardContent,
-	Label,
-	Input,
-	Select,
-	SelectTrigger,
-	SelectValue,
-	SelectContent,
-	SelectItem,
-	CardFooter,
-	Separator,
-	Item,
-	ItemMedia,
-	ItemContent,
-	ItemTitle,
-	ItemDescription,
-	ItemActions,
-	Avatar,
-	AvatarImage,
-	AvatarFallback,
-	SelectGroup,
-	SelectLabel,
-	Dialog,
-	DialogTrigger,
-	DialogContent,
-	DialogHeader,
-	DialogTitle,
-	DialogDescription,
-	DialogFooter,
-	DialogClose,
-	Drawer,
-	DrawerTrigger,
-	DrawerContent,
-	DrawerHeader,
-	DrawerTitle,
-	DrawerDescription,
-	DrawerFooter,
-	DrawerClose,
-	Sheet,
-	SheetTrigger,
-	SheetContent,
-	SheetHeader,
-	SheetTitle,
-	SheetDescription,
-	SheetFooter,
-	SheetClose,
-	RadioGroupItem,
-	RadioGroup,
-	Button,
-} from "@/components/ui";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
+import * as SliderRadixPrimitive from "@radix-ui/react-slider";
 import {
 	Slider as SliderPrimitive,
-	Track as SliderTrack,
 	Range as SliderRange,
 	Thumb as SliderThumb,
+	Track as SliderTrack,
 } from "@radix-ui/react-slider";
-import * as SliderRadixPrimitive from "@radix-ui/react-slider";
+import { cva, type VariantProps } from "class-variance-authority";
 import * as motion from "framer-motion/client";
-
 import {
 	AppleIcon,
 	ArrowBigDown,
@@ -129,15 +52,91 @@ import {
 	XIcon,
 	Zap,
 } from "lucide-react";
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
-import { cn } from "@/lib/utils";
-import { buttonVariants } from "@/lib/helpers/button-variants";
-import { badgeVariants } from "@/lib/helpers/badge-variants";
-import { cva, type VariantProps } from "class-variance-authority";
+import React, { useState } from "react";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
-import { Showcase } from "./showcase";
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+	AlertDialogTrigger,
+	Avatar,
+	AvatarFallback,
+	AvatarImage,
+	Button,
+	ButtonGroup,
+	ButtonGroupSeparator,
+	Card,
+	CardContent,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+	Dialog,
+	DialogClose,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+	Drawer,
+	DrawerClose,
+	DrawerContent,
+	DrawerDescription,
+	DrawerFooter,
+	DrawerHeader,
+	DrawerTitle,
+	DrawerTrigger,
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger,
+	Input,
+	Item,
+	ItemActions,
+	ItemContent,
+	ItemDescription,
+	ItemMedia,
+	ItemTitle,
+	Label,
+	RadioGroup,
+	RadioGroupItem,
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+	Separator,
+	Sheet,
+	SheetClose,
+	SheetContent,
+	SheetDescription,
+	SheetFooter,
+	SheetHeader,
+	SheetTitle,
+	SheetTrigger,
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui";
 import { Badge } from "@/components/ui/badge";
+import { badgeVariants } from "@/lib/helpers/badge-variants";
+import { buttonVariants } from "@/lib/helpers/button-variants";
+import { cn } from "@/lib/utils";
+import { Showcase } from "./showcase";
 
 const fruits = [
 	{ value: "apple", label: "Apple", icon: AppleIcon },
@@ -692,6 +691,9 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							<Button variant="secondary">Secondary</Button>
 							<Button variant="destructive">Destructive</Button>
 							<Button variant="outline">Outline</Button>
+							<Button variant="customizable" className="bg-blue-500">
+								Custom color
+							</Button>
 						</div>
 					</Showcase>
 
@@ -1050,13 +1052,13 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</div>
 					</Showcase>
 					<Showcase title="Buttons – With Full Width">
-						<button
+						<Button
 							className={badgeVariants({
 								className: "cursor-pointer select-none focus:ring-offset-1",
 							})}
 						>
 							Clickable
-						</button>
+						</Button>
 					</Showcase>
 					<Showcase title="Buttons – With Full Width">
 						<a
@@ -1068,6 +1070,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 								}),
 								"rounded-full pl-[3px]",
 							)}
+							rel="noopener"
 						>
 							<img
 								src="https://github.com/shadcn.png"
