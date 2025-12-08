@@ -169,8 +169,8 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
 	);
 }
 
-
-interface CarouselControlButtonProps extends React.ComponentProps<typeof Button> {
+interface CarouselControlButtonProps
+	extends React.ComponentProps<typeof Button> {
 	iconSize?: number;
 }
 
@@ -242,6 +242,5 @@ export {
 	CarouselItem,
 	CarouselNext,
 	CarouselPrevious,
-	type CarouselApi
+	type CarouselApi,
 };
-

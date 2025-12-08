@@ -1,3 +1,5 @@
+import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Logo } from "@/components/common/logo";
 import { Button } from "@/components/ui";
 import {
@@ -7,8 +9,6 @@ import {
 	useSidebar,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
 
 export function AppTitle() {
 	const { setOpenMobile } = useSidebar();
@@ -21,10 +21,13 @@ export function AppTitle() {
 					asChild
 				>
 					<div>
-						<Link to="/" onClick={() => setOpenMobile(false)} className="grid flex-1 text-start text-sm leading-tight bg-red-700" >
+						<Link
+							to="/"
+							onClick={() => setOpenMobile(false)}
+							className="grid flex-1 text-start text-sm leading-tight bg-red-700"
+						>
 							<Logo />
 						</Link>
-						
 					</div>
 				</SidebarMenuButton>
 			</SidebarMenuItem>
@@ -32,7 +35,7 @@ export function AppTitle() {
 	);
 }
 
-function ToggleSidebar({
+export function ToggleSidebar({
 	className,
 	onClick,
 	...props

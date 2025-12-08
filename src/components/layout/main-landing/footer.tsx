@@ -1,8 +1,8 @@
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { LogoSecondary } from "@/components/common/logo";
 import { AppStore } from "@/components/icons/app-store";
 import { PlayMarket } from "@/components/icons/playmarket";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 
 export default function Footer() {
 	const { t } = useTranslation();

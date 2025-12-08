@@ -1,11 +1,10 @@
+import { lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import GeneralDashboardStats from "@/pages/dashboard/general";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PublicRoute } from "@/routes/public-route";
-import { lazy } from "react";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
