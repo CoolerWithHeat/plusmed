@@ -5,10 +5,10 @@
 		"pharmacies": "Pharmacies",
 		"clinics": "Clinics",
 		"medicines": "Medicines",
-		"news": "News", 
+		"news": "News",
 		"general-page": "General",
-    	"credits-cards": "My Cards",
-	    "appointment": "My Appointments",
+		"credits-cards": "My Cards",
+		"appointment": "My Appointments",
 		"schedule-appointment": "Schedule Appointment",
 		"documents": "My Documents",
 		"payment-history": "Payment History",
@@ -49,9 +49,34 @@
 		}
 	},
 	"landing-parts": {
+		"hero": {
+			"title": "Modern Medicine at Your Fingertips",
+			"description": "Connect directly with specialists via online video calls. Communicate face to face just like a traditional appointment.",
+			"cta": "Book a Doctor Appointment"
+		},
 		"specialists-carousel": {
 			"title": "What bothers you?"
 		},
+
+		"onlineAdvice": {
+			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
+			"cta": "Shifokor qabuliga yozilish",
+			"slides": {
+				"slide1": {
+					"title": "Easy In-App Messaging",
+					"description": "Send questions, share updates, or receive instructions directly from your doctor in a secure chat environment."
+				},
+				"slide2": {
+					"title": "24/7 Doctor Access",
+					"description": "Connect with professional doctors anytime from your home using our secure telemedicine platform."
+				},
+				"slide3": {
+					"title": "Medical History Tracking",
+					"description": "All your medical records are saved and accessible anytime in one secure location."
+				}
+			}
+		},
+		
 		"specialists": {
 			"title": "CHOOSE A SPECIALIST",
 			"gynecologist": "Gynecologist",
