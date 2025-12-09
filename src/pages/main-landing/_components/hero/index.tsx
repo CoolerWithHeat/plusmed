@@ -30,7 +30,7 @@ const Hero = () => {
   };
 
   return (
-    <div className={cn(styles.container, "xl:h-900")}>
+    <div className={cn(styles.container, "xl:h-[850px]")}>
       <img
         src={vector}
         alt="Decorative vector background"

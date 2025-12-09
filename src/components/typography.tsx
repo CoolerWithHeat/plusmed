@@ -32,7 +32,7 @@ export const H2 = createComponent<HTMLHeadingElement>(
 
 export const H3 = createComponent<HTMLHeadingElement>(
 	"h3",
-	"scroll-m-20 text-2xl font-semibold tracking-tight text-center",
+	"scroll-m-20 lg:text-2xl text-xl font-semibold tracking-tight text-center px-1",
 	"H3",
 );
 

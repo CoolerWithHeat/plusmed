@@ -53,7 +53,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Description text - only visible on mobile */}
           <div className="sm:hidden text-center px-4 mb-4">
             <p className="text-xs leading-relaxed">
               {t("layout.footer.description")}
