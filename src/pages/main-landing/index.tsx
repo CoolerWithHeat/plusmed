@@ -4,7 +4,7 @@ import SymptomsSection from "./_components/symptoms";
 
 export default function MainLanding() {
   return (
-    <div className='flex flex-col gap-20'>
+    <div className='flex flex-col gap-20 overflow-hidden'>
       <Hero />
       <SymptomsSection />
       <OnlineAdvice />

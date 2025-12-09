@@ -57,7 +57,7 @@ const SymptomsCarousel = () => {
 						<CarouselContent className="-ml-2 md:-ml-4">
 							{symptoms.map((symptom, idx) => (
 								<CarouselItem key={idx} className="pl-2 md:pl-4 basis-auto my-2">
-									<Card className="w-[152px] h-[188px] rounded-3xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group">
+									<Card className="w-[152px] h-[188px] rounded-3xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4">
 										<CardContent className="flex flex-col items-center justify-center h-full">
 											<div className="w-16 h-16 flex items-center justify-center rounded-full transition-colors duration-300">
 												<img
@@ -69,7 +69,7 @@ const SymptomsCarousel = () => {
 											</div>
 											<p
 												title={symptom.disease}
-												className="text-center w-full line-clamp-2 text-base text-text-color leading-tight transition-colors duration-300 font-medium font-montserrat"
+												className="text-center w-full line-clamp-2 text-base text-text-color leading-tight transition-colors duration-300 font-medium font-montserrat mt-1"
 											>
 												{symptom.disease}
 											</p>

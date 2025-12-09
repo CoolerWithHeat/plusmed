@@ -4,7 +4,7 @@ import { Navbar } from "./navbar";
 
 export default function MainLandingLayout() {
 	return (
-		<div>
+		<div className="overflow-hidden">
 			<Navbar />
 			<Outlet />
 			<Footer />

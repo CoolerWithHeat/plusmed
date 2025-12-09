@@ -1,8 +1,9 @@
 import { useTranslation } from "react-i18next";
-import heroStat from "@/assets/hero-stat.svg";
+import heroStat from "@/assets/hero-stat-2.svg";
 import vector from "@/assets/vector-half.svg";
 import { Button } from "@/components/ui";
 import HeroStats from "./hero-stats";
+
 
 const Hero = () => {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ const Hero = () => {
         <img
           src={heroStat}
           alt=""
-          className="absolute -right-[50px] top-[360px] xl:top-[67px]  xl:w-[590px] 2xl:w-[790px] xl:h-[580px] hidden  xl:block"
+          className="absolute -right-[50px] top-[360px] xl:top-[7px]  xl:w-[590px] 2xl:w-[790px] xl:h-[580px] hidden  xl:block"
         />
 
         <div className="flex items-center justify-between container mx-auto ">

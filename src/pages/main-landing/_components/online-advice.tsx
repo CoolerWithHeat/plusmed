@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import inAppMesssageImg from "@/assets/online-advice/online-advice-slide1.svg";
+import inAppMesssageImg from "@/assets/online-advice/Frame 2085662961.png";
 import twentyforSupport from "@/assets/online-advice/online-advice-slide2.svg";
 import { H3 } from "@/components/typography";
 import { Button } from "@/components/ui";
@@ -40,10 +40,10 @@ const OnlineAdvice = () => {
 				Onlayn maslahat xizmatidan foydalanish usullari
 			</H3>
 			<div className="container mx-auto">
-				<div className="flex flex-col lg:flex-row items-center gap-5">
-					<div className="flex flex-col justify-center items-center lg:items-start w-full max-w-md text-center lg:text-left min-h-[420px] lg:min-h-[500px]">
+				<div className="flex flex-col lg:flex-row items-center">
+					<div className="flex flex-col justify-center items-center lg:items-start w-full lg:w-2/5 xl:w-2/3 text-center lg:text-left min-h-[420px] lg:min-h-[500px] px-4 lg:px-8">
 						<h1 className="text-lg sm:text-xl font-bold mb-3 md:mb-4">{title}</h1>
-						<p className="mb-6 md:mb-8 text-sm sm:text-base text-gray-600 leading-relaxed">
+						<p className="mb-6 md:mb-8 text-sm sm:text-base text-gray-600 leading-relaxed w-[350px]">
 							{description}
 						</p>
 
@@ -74,10 +74,10 @@ const OnlineAdvice = () => {
 							Shifokor qabuliga yozilish
 						</Link>
 					</div>
-					<div className="relative w-full flex justify-center lg:justify-end">
+					
+					<div className="relative w-full lg:w-3/5 xl:w-2/3 flex justify-center lg:justify-end">
 						<div
-							className="relative w-full max-w-[400px] sm:max-w-[460px] md:max-w-[520px] lg:max-w-[580px] xl:max-w-[640px]
-                  h-[480px] sm:h-[540px] md:h-[600px] lg:h-[660px]	
+							className="relative w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] xl:h-[700px]
                   overflow-hidden z-10 flex items-center justify-center"
 						>
 							<img
@@ -87,7 +87,6 @@ const OnlineAdvice = () => {
 								alt="phone"
 								draggable={false}
 							/>
-
 							<div className="absolute inset-x-0 bottom-0 h-48 sm:h-56 bg-gradient-to-t from-white via-white/90 to-transparent z-20" />
 						</div>
 					</div>
