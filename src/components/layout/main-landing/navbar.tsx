@@ -67,52 +67,53 @@ export const Navbar = () => {
 						</Link>
 					</NavigationMenuItem>
 
-				<span className="flex xl:hidden gap-4 items-center">
-					<LanguageSelector />
-					<Sheet open={isOpen} onOpenChange={setIsOpen}>
-						<SheetTrigger className="px-2">
-							<MenuIcon />
-					</SheetTrigger>							<SheetContent side={"left"}>
-							<SheetHeader>
-								<Logo />
-							</SheetHeader>
-							<nav className="flex flex-col justify-center items-center gap-6 mt-4">
-								{routeList.map(({ href, label }: RouteProps, i) => (
-									<Link
-										rel="noreferrer noopener"
-										to={href}
-										key={i}
-										className={`text-xl font-sans font-semibold ${buttonVariants({
-											variant: "ghost",
-										})}`}
-									>
-										{label}
-									</Link>
-								))}
-								<div className="flex flex-col gap-4 w-full px-4 mt-6">
-									<Button 
-										variant="ghost" 
-										className="font-semibold w-max-content mx-auto font-sans text-xl" 
-										onClick={() => {
-											setIsOpen(false);
-											navigate('/auth/sign-up');
-										}}
-									>
-										{t("actions.sign-up")}
-									</Button>
-									<Button 
-										className="w-max-content mx-auto font-semibold font-sans text-xl" 
-										onClick={() => {
-											setIsOpen(false);
-											navigate('/auth/login');
-										}}
-									>
-										{t("actions.login")}
-									</Button>
-								</div>
-							</nav>
-						</SheetContent>
-					</Sheet>
+					<span className="flex xl:hidden gap-4 items-center">
+						<LanguageSelector />
+						<Sheet open={isOpen} onOpenChange={setIsOpen}>
+							<SheetTrigger className="px-2">
+								<MenuIcon />
+							</SheetTrigger>
+							<SheetContent side={"left"}>
+								<SheetHeader>
+									<Logo />
+								</SheetHeader>
+								<nav className="flex flex-col justify-center items-center gap-6 mt-4">
+									{routeList.map(({ href, label }: RouteProps, i) => (
+										<Link
+											rel="noreferrer noopener"
+											to={href}
+											key={i}
+											className={`text-xl font-sans font-medium ${buttonVariants({
+												variant: "ghost",
+											})}`}
+										>
+											{label}
+										</Link>
+									))}
+									<div className="flex flex-col gap-4 w-full px-4 mt-6">
+										<Button
+											variant="ghost"
+											className="font-semibold w-max-content mx-auto font-sans text-lg"
+											onClick={() => {
+												setIsOpen(false);
+												navigate("/auth/sign-up");
+											}}
+										>
+											{t("actions.sign-up")}
+										</Button>
+										<Button
+											className="w-max-content mx-auto font-sans text-lg"
+											onClick={() => {
+												setIsOpen(false);
+												navigate("/auth/login");
+											}}
+										>
+											{t("actions.login")}
+										</Button>
+									</div>
+								</nav>
+							</SheetContent>
+						</Sheet>
 					</span>
 
 					<nav
@@ -143,11 +144,19 @@ export const Navbar = () => {
 							</motion.div>
 						))}
 					</nav>
-				<div className="hidden xl:flex gap-2">
-					<LanguageSelector />
-					<Button variant="ghost" className="font-semibold" onClick={() => navigate('/auth/sign-up')}>{t("actions.sign-up")}</Button>
-					<Button onClick={() => navigate('/auth/login')}>{t("actions.login")}</Button>
-				</div>
+					<div className="hidden xl:flex gap-2">
+						<LanguageSelector />
+						<Button
+							variant="ghost"
+							className="font-semibold"
+							onClick={() => navigate("/auth/sign-up")}
+						>
+							{t("actions.sign-up")}
+						</Button>
+						<Button onClick={() => navigate("/auth/login")}>
+							{t("actions.login")}
+						</Button>
+					</div>
 				</NavigationMenuList>
 			</NavigationMenu>
 		</header>
