@@ -20,7 +20,7 @@ const createComponent = <T extends HTMLElement>(
 
 export const H1 = createComponent<HTMLHeadingElement>(
 	"h1",
-	"scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl",
+	"scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-6xl",
 	"H1",
 );
 
@@ -32,7 +32,7 @@ export const H2 = createComponent<HTMLHeadingElement>(
 
 export const H3 = createComponent<HTMLHeadingElement>(
 	"h3",
-	"scroll-m-20 text-2xl font-semibold tracking-tight text-center",
+	"scroll-m-20 lg:text-2xl text-xl font-semibold tracking-tight text-center px-1",
 	"H3",
 );
 

@@ -1,28 +1,28 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import twentyforSupport from "@/assets/online-advice/phone-employer.png";
 import inAppMesssageImg from "@/assets/online-advice/phone-monitoring.png";
-import twentyforSupport from "@/assets/online-advice/phone-monitoring.png";
 import { Button } from "@/components";
 import { H3 } from "@/components/typography";
 
-const slides = [
-	{
-		title: "Easy In-App Messaging",
-		description:
-			"Send questions, share updates, or receive instructions directly from your doctor in a secure chat environment.",
-		phone: inAppMesssageImg,
-	},
-	{
-		title: "24/7 Doctor Access",
-		description:
-			"Connect with professional doctors anytime from your home using our secure telemedicine platform.",
-		phone: twentyforSupport,
-	},
-];
-
 const OnlineAdvice = () => {
 	const [active, setActive] = useState(0);
+	const { t } = useTranslation();
+	
+	
+	const slides = [
+		{
+			title: t("landing-parts.onlineAdvice.slides.slide1.title"),
+			description: t("landing-parts.onlineAdvice.slides.slide1.description"),
+			phone: inAppMesssageImg,
+		},
+		{
+			title: t("landing-parts.onlineAdvice.slides.slide2.title"),
+			description: t("landing-parts.onlineAdvice.slides.slide2.description"),
+			phone: twentyforSupport,
+		},
+	];
 
 	const prev = () => {
 		setActive((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -35,15 +35,24 @@ const OnlineAdvice = () => {
 	const { title, description, phone } = slides[active];
 
 	return (
-		<div className="overflow-hidden flex flex-col relative gap-5 justify-center items-center mb-20">
+		<div className="overflow-hidden flex flex-col relative gap-5 justify-center items-center xl:h-900 h-full py-6">
 			<H3 className="font-montserrat uppercase leading-10">
-				Onlayn maslahat xizmatidan foydalanish usullari
+				{t("landing-parts.online-consulution.ways-to-use-online-consultation")}
 			</H3>
 			<div className="container mx-auto">
-				<div className="flex flex-col lg:flex-row items-center">
-					<div className="flex flex-col justify-center items-center lg:items-start w-full lg:w-2/5 xl:w-2/3 text-center lg:text-left min-h-[420px] lg:min-h-[500px] px-4 lg:px-8">
+				<div className="flex flex-col-reverse lg:flex-row items-center">
+					<div
+						className="
+  flex flex-col justify-center 
+  items-start
+  w-full lg:w-2/5 xl:w-2/3
+  text-left
+  min-h-[420px] lg:min-h-[500px] 
+  px-4 lg:px-8
+"
+					>
 						<h1 className="text-lg sm:text-xl font-bold mb-3 md:mb-4">{title}</h1>
-						<p className="mb-6 md:mb-8 text-sm sm:text-base text-gray-600 leading-relaxed w-[350px]">
+						<p className="mb-6 md:mb-8 text-sm sm:text-base text-gray-600 leading-relaxed xl:w-400 w-full">
 							{description}
 						</p>
 
@@ -65,19 +74,14 @@ const OnlineAdvice = () => {
 							</Button>
 						</div>
 
-						<Link
-							to="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="mx-auto lg:mx-0 bg-primary text-white font-medium px-6 sm:px-8 py-3 rounded-full inline-block w-max uppercase text-xs sm:text-sm tracking-wide transition-colors text-center"
-						>
-							Shifokor qabuliga yozilish
-						</Link>
+						<Button className="border border-primary rounded-full bg-primary uppercase h-16 font-montserrat px-10 font-medium">
+							{t("landing-parts.hero.cta")}
+						</Button>
 					</div>
 
 					<div className="relative w-full lg:w-3/5 xl:w-3/4 flex justify-center lg:justify-end">
 						<div
-							className="relative w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] xl:h-[700px]
+							className="relative w-full h-500 sm:h-600 md:h-700 lg:h-800 xl:h-700
                   overflow-hidden z-10 flex items-center justify-center"
 						>
 							<img
