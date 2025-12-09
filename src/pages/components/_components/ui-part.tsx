@@ -53,6 +53,7 @@ import {
 	Zap,
 } from "lucide-react";
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
 import {
 	Accordion,
@@ -131,13 +132,12 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@/components/ui";
+} from "@/components";
 import { Badge } from "@/components/ui/badge";
 import { badgeVariants } from "@/lib/helpers/badge-variants";
 import { buttonVariants } from "@/lib/helpers/button-variants";
 import { cn } from "@/lib/utils";
 import { Showcase } from "./showcase";
-import { Link } from "react-router-dom";
 
 const fruits = [
 	{ value: "apple", label: "Apple", icon: AppleIcon },

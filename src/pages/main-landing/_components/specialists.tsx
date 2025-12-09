@@ -1,8 +1,11 @@
+/** @format */
+
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import specialistsImage from "@/assets/specialist-image.svg";
+import { Card, CardContent } from "@/components";
 import { H3 } from "@/components/typography";
-import { Card, CardContent } from "@/components/ui";
 
 interface SpecialistProps {
 	specialist: string;
@@ -102,17 +105,19 @@ const Specialists = () => {
 						</Card>
 					))}
 
-					<Card className="border w-full h-full flex items-center rounded-2xl transition-colors cursor-pointer lg:p-2 p-4">
-						<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
-							<div className="flex flex-col gap-y-1 flex-1">
-								<h2 className="text-text-color font-semibold text-base font-montserrat">
-									{t("landing-parts.specialists.all-specialists") ||
-										"Barcha mutaxassislar"}
-								</h2>
-							</div>
-							<ChevronRight className="w-5 h-5 text-gray-400" />
-						</CardContent>
-					</Card>
+					<Link to={"/all-specialists"}>
+						<Card className="border w-full h-full flex items-center rounded-2xl transition-colors cursor-pointer lg:p-2 p-4">
+							<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
+								<div className="flex flex-col gap-y-1 flex-1">
+									<h2 className="text-text-color font-semibold text-base font-montserrat">
+										{t("landing-parts.specialists.all-specialists") ||
+											"Barcha mutaxassislar"}
+									</h2>
+								</div>
+								<ChevronRight className="w-5 h-5 text-gray-400" />
+							</CardContent>
+						</Card>
+					</Link>
 				</div>
 			</div>
 		</div>

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
-import { Button } from "../ui";
+import { Button } from "..";
 import { Badge } from "../ui/badge";
 
 type DataTableFacetedFilterProps<TData, TValue> = {

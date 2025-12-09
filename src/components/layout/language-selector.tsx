@@ -8,7 +8,7 @@ import {
 	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuTrigger,
-} from "../ui";
+} from "..";
 import { FlagComponent } from "../ui/phone-input";
 
 const languageChangeListeners = new Set<() => void>();
