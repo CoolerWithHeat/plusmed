@@ -1,8 +1,9 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import twentyforSupport from "@/assets/online-advice/phone-employer.png";
 import inAppMesssageImg from "@/assets/online-advice/phone-monitoring.png";
-import twentyforSupport from "@/assets/online-advice/phone-monitoring.png";
 import { Button } from "@/components";
 import { H3 } from "@/components/typography";
 
@@ -23,6 +24,7 @@ const slides = [
 
 const OnlineAdvice = () => {
 	const [active, setActive] = useState(0);
+	const { t } = useTranslation();
 
 	const prev = () => {
 		setActive((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
@@ -37,7 +39,7 @@ const OnlineAdvice = () => {
 	return (
 		<div className="overflow-hidden flex flex-col relative gap-5 justify-center items-center mb-20">
 			<H3 className="font-montserrat uppercase leading-10">
-				Onlayn maslahat xizmatidan foydalanish usullari
+				{t("landing-parts.online-consulution.ways-to-use-online-consultation")}
 			</H3>
 			<div className="container mx-auto">
 				<div className="flex flex-col lg:flex-row items-center">

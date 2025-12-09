@@ -73,6 +73,9 @@
 				}
 			}
 		},
+		"online-consulution": {
+			"ways-to-use-online-consultation": "Способы использования сервиса онлайн-консультаций"
+		},
 		"specialists-carousel": {
 			"title": "Что вас беспокоит?"
 		},
@@ -102,7 +105,7 @@
 			"gastroenterologist-description": "Специалист по заболеваниям желудочно-кишечного тракта",
 			"therapist-description": "Специалист по заболеваниям опорно-двигательного аппарата",
 			"otolaryngologist-description": "Консультация и лечение у оториноларингологов", 
-			"all-specialists": "Barcha mutaxassislar"
+			"all-specialists": "Все эксперты"
 		}
 	}
 }

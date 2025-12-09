@@ -57,6 +57,16 @@ export const Navbar = () => {
 		},
 	];
 
+	function handleSignUp() {
+		setIsOpen(false);
+		navigate("/auth/sign-up");
+	}
+
+	function handleSignIn() {
+		setIsOpen(false);
+		navigate("/auth/login");
+	}
+
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
 			<NavigationMenu className="mx-auto">
@@ -94,19 +104,13 @@ export const Navbar = () => {
 										<Button
 											variant="ghost"
 											className="font-semibold w-max-content mx-auto font-sans text-lg"
-											onClick={() => {
-												setIsOpen(false);
-												navigate("/auth/sign-up");
-											}}
+											onClick={handleSignUp}
 										>
 											{t("actions.sign-up")}
 										</Button>
 										<Button
 											className="w-max-content mx-auto font-sans text-lg"
-											onClick={() => {
-												setIsOpen(false);
-												navigate("/auth/login");
-											}}
+											onClick={handleSignIn}
 										>
 											{t("actions.login")}
 										</Button>

@@ -14,7 +14,7 @@
 		"payment-history": "Payment History",
 		"prescriptions": "My Prescriptions",
 		"settings": "Settings", 
-		"users": "Doctors"
+		"users": "Users"
 	},
 	"actions": {
 		"login": "Log In",
@@ -77,7 +77,9 @@
 				}
 			}
 		},
-		
+		"online-consulution": {
+			"ways-to-use-online-consultation": "Ways to use the online consultation service"
+		},
 		"specialists": {
 			"title": "CHOOSE A SPECIALIST",
 			"gynecologist": "Gynecologist",
@@ -104,7 +106,7 @@
 			"gastroenterologist-description": "Heart specialist",
 			"therapist-description": "Specialist in dealing with movement system disorders",
 			"otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.", 
-			"all-specialists": "Barcha mutaxassislar"
+			"all-specialists": "Все эксперты"
 		}
 	}
 }

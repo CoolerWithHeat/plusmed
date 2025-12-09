@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { LANGUAGES, LOCALE_MAPPING } from "@/constants/locale";
+import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
 import {
 	DropdownMenu,
@@ -52,10 +52,6 @@ export const LanguageSelector = ({
 			}
 
 			setCurrentLanguage(language);
-
-			const localeCode =
-				LOCALE_MAPPING[language as keyof typeof LOCALE_MAPPING] || "en-US";
-			localStorage.setItem("languageLocale", localeCode);
 		},
 		[i18n, handleChangeLanguageFunc],
 	);
@@ -66,20 +62,22 @@ export const LanguageSelector = ({
 		);
 	}, [currentLanguage]);
 
-	console.log("re-render");
-
 	return (
 		<DropdownMenu onOpenChange={() => handleChangeLanguage(currentLanguage)}>
 			<DropdownMenuTrigger
 				asChild
 				className={cn(
-					"flex h-9 w-9 gap-1 rounded-full cursor-pointer focus:ring-0 focus:ring-offset-0 items-center justify-center hover:shadow-[0px_0px_5px_5px_hsla(0,0%,0%,0.03)] transition-shadow",
+					`flex gap-1 w-12 h-8 rounded-md cursor-pointer focus:ring-0 focus:ring-offset-0 
+     items-center justify-center border border-gray-50
+     transition-all duration-200 ease-in-out
+     hover:bg-primary/50`,
 					className,
 				)}
+
 			>
 				<div className="flex items-center justify-center">
 					<FlagComponent
-						className="mt-0"
+						className="w-7 h-7 rounded-lg"
 						country={selectedLanguage?.countryCode}
 						countryName={selectedLanguage?.label}
 					/>
@@ -101,7 +99,6 @@ export const LanguageSelector = ({
 						>
 							<div className="flex w-full items-center justify-start gap-2">
 								<FlagComponent
-									// className="mr-1"
 									country={lang.countryCode}
 									countryName={lang.label}
 								/>
