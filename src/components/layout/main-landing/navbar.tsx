@@ -96,6 +96,7 @@ export const Navbar = () => {
 											className={`text-xl font-sans font-medium ${buttonVariants({
 												variant: "ghost",
 											})}`}
+											onClick={() => setIsOpen(false)}
 										>
 											{label}
 										</Link>
@@ -125,26 +126,27 @@ export const Navbar = () => {
 						onPointerLeave={() => setActiveIndex(null)}
 					>
 						{routeList.map((route: RouteProps, idx) => (
-							<motion.div key={route.label}>
+							<motion.div key={route.label} className="relative">
 								<Link
 									to={route.href}
 									onPointerEnter={() => setActiveIndex(idx)}
 									onClick={() => setActiveIndex(idx)}
-									className="relative px-4 py-3 text-sm z-20 text-foreground font-semibold"
+									className="relative px-4 py-3 text-sm text-foreground font-semibold"
 								>
-									{activeIndex === idx && (
-										<motion.div
-											layoutId="active"
-											className="absolute inset-0 -z-10 rounded-lg bg-[hsl(0,0%,93%)]"
-											transition={{
-												type: "spring",
-												stiffness: 153,
-												damping: 28,
-											}}
-										/>
-									)}
-									<span className=" z-20">{route.label}</span>
+									<span className="relative z-20">{route.label}</span>
 								</Link>
+								{activeIndex === idx && (
+									<motion.div
+										layoutId="active"
+										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)]"
+										style={{ zIndex: 10 }}
+										transition={{
+											type: "spring",
+											stiffness: 153,
+											damping: 28,
+										}}
+									/>
+								)}
 							</motion.div>
 						))}
 					</nav>

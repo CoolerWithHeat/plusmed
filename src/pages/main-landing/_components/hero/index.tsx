@@ -57,7 +57,9 @@ const Hero = () => {
             />
 
             <div className="mt-3" />
-            <Button className={styles.button}>{translations.cta}</Button>
+            <div className="flex justify-center md:justify-start w-full">
+              <Button className={styles.button}>{translations.cta}</Button>
+            </div>
           </div>
         </div>
         <HeroStats />
