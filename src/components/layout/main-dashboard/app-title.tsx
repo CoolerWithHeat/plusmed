@@ -24,7 +24,7 @@ export function AppTitle() {
 						<Link
 							to="/"
 							onClick={() => setOpenMobile(false)}
-							className="grid flex-1 text-start text-sm leading-tight bg-red-700"
+							className="grid flex-1 text-start text-sm leading-tight"
 						>
 							<Logo />
 						</Link>

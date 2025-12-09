@@ -7,7 +7,9 @@ const {
 } = require("tailwindcss/lib/util/flattenColorPalette");
 
 export default {
-  content: ["index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx}",],
   theme: {
     extend: {
       container: {
@@ -70,7 +72,7 @@ export default {
         400: "400px",
         350: "350px",
         300: "300px",
-        px: "1px", 800: '800px',  
+        px: "1px", 800: '800px',
       },
       height: {
         500: "500px",

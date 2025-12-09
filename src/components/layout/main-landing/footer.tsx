@@ -138,25 +138,25 @@ export default function Footer() {
 							</li>
 						</ul>
 
-					<div className="pt-2">
+						<div className="pt-2">
 							<div className="space-y-3  ">
-							<button
-								type="button"
-								className="w-300 h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition "
-							>
-								<PlayMarket fill="white" />
-								<span className="text-sm font-semibold">PlayMarket</span>
-							</button>
+								<button
+									type="button"
+									className="w-300 h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition "
+								>
+									<PlayMarket fill="white" />
+									<span className="text-sm font-semibold">PlayMarket</span>
+								</button>
 
-							<button
-								type="button"
-								className="w-300 h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition"
-							>
-								<AppStore fill="white" />
-								<span className="text-sm font-semibold">AppStore</span>
-							</button>
+								<button
+									type="button"
+									className="w-300 h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition"
+								>
+									<AppStore fill="white" />
+									<span className="text-sm font-semibold">AppStore</span>
+								</button>
+							</div>
 						</div>
-					</div>
 					</div>
 				</div>
 

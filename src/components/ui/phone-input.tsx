@@ -87,7 +87,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					countrySelectProps={{
 						className: cn(
 							phoneInputVariants({ variant }),
-							"flex gap-x-2 border-ac items-center h-10 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed",
+							"flex gap-x-2 border-ac items-center h-11 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed",
 						),
 					}}
 					onChange={(value) => onChange?.(value as string)}

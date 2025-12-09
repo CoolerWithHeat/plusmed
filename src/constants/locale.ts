@@ -9,3 +9,4 @@ export const LANGUAGES = [
 	{ value: "en-US", label: "English", countryCode: "GB", flag: "🇬🇧" },
 	{ value: "ru-RU", label: "Русский", countryCode: "RU", flag: "🇷🇺" },
 ] as const;
+
