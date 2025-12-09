@@ -17,7 +17,7 @@ export default function HeroStats() {
 	];
 
 	return (
-		<div className="flex items-center rounded-xs justify-between container">
+		<div className="flex md:flex-row flex-col items-center rounded-xs justify-between container space-y-8 h-full">
 			<div className="flex items-center gap-16">
 				{stats?.map((stat, index) => {
 					return (
@@ -29,18 +29,15 @@ export default function HeroStats() {
 				})}
 			</div>
 
-			<div className="flex items-center gap-4">
-				<button
-					type="button"
-					className="h-12 border border-black rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 transition "
-				>
+			<div className="flex flex-row  items-center gap-4">
+				<button type="button" className="h-12  w-full  border border-black px-2 py-2 rounded-xl flex items-center justify-center gap-2 transition " >
 					<PlayMarket width={34} height={34} fill="black" />
 					<span className="text-sm font-semibold">PlayMarket</span>
 				</button>
 
 				<button
 					type="button"
-					className="h-12 border border-black rounded-xl px-4 py-2.5 flex items-center justify-center gap-2 transition"
+					className="h-12  w-full  border border-black rounded-xl px-4 py-2 flex items-center justify-center gap-2 transition"
 				>
 					<AppStore width={34} height={34} fill="black" />
 					<span className="text-sm font-semibold">AppStore</span>
