@@ -1,128 +1,103 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { memo, useCallback, useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
-import upMockupPhone from "@/assets/online-advice/online-advice-adverting.svg";
-import upMockupVector from "@/assets/online-advice/online-advice-vector.svg";
-import { H3 } from "@/components/typography";
+/** @format */
+import { useState } from "react";
 import { Button } from "@/components/ui";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import inAppMesssageImg from "@/assets/inAppMessage.svg";
+import twentyforSupport from "@/assets/24to7Support.svg";
 
-interface SlideConfig {
-	id: string;
-	image?: string;
-}
-
-const SLIDES: SlideConfig[] = [
-	{ id: "slide1" },
-	{ id: "slide2" },
-	{ id: "slide3" },
-] as const;
-
-const AUTO_ADVANCE_DELAY = 9000;
-
-const SlideContent = memo(({ slideId }: { slideId: string }) => {
-	const { t } = useTranslation();
-
-	return (
-		<>
-			<h1 className="text-xl font-bold ">
-				{t(`landing-parts.onlineAdvice.slides.${slideId}.title`)}
-			</h1>
-			<p className="text-sm sm:text-base text-gray-600 leading-relaxed w-96">
-				{t(`landing-parts.onlineAdvice.slides.${slideId}.description`)}
-			</p>
-		</>
-	);
-});
-
-SlideContent.displayName = "SlideContent";
+const slides = [
+  {
+    title: "Easy In-App Messaging",
+    description:
+      "Send questions, share updates, or receive instructions directly from your doctor in a secure chat environment.",
+    phone: inAppMesssageImg,
+  },
+  {
+    title: "24/7 Doctor Access",
+    description:
+      "Connect with professional doctors anytime from your home using our secure telemedicine platform.",
+    phone: twentyforSupport,
+  },
+];
 
 const OnlineAdvice = () => {
-	const { t } = useTranslation();
-	const [activeIndex, setActiveIndex] = useState(0);
+  const [active, setActive] = useState(0);
 
-	const goToSlide = useCallback((index: number) => {
-		setActiveIndex((index + SLIDES.length) % SLIDES.length);
-	}, []);
+  const prev = () => {
+    setActive((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
+  };
 
-	const goToPrev = useCallback(() => {
-		goToSlide(activeIndex - 1);
-	}, [activeIndex, goToSlide]);
+  const next = () => {
+    setActive((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  };
 
-	const goToNext = useCallback(() => {
-		goToSlide(activeIndex + 1);
-	}, [activeIndex, goToSlide]);
+  const { title, description, phone } = slides[active];
 
-	useEffect(() => {
-		if (SLIDES.length <= 1) return;
+  return (
+    <div className='py-8 md:py-6 px-4 overflow-hidden'>
+      <div className='container mx-auto'>
+        <div className='text-center mb-8 md:mb-16'>
+          <h1 className='text-xl sm:text-2xl md:text-3xl font-bold tracking-tight uppercase leading-tight'>
+            Onlayn maslahat xizmatidan foydalanish usullari
+          </h1>
+        </div>
 
-		const interval = setInterval(goToNext, AUTO_ADVANCE_DELAY);
-		return () => clearInterval(interval);
-	}, [goToNext]);
+        <div className='flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:gap-15 max-w-7xl  mx-auto '>
+          <div className='flex flex-col justify-center items-center lg:items-start w-full max-w-md text-center lg:text-left min-h-[420px] lg:min-h-[500px]'>
+            <h1 className='text-lg sm:text-xl font-bold mb-3 md:mb-4'>
+              {title}
+            </h1>
 
-	const currentSlide = SLIDES[activeIndex];
+            <p className='mb-6 md:mb-8 text-sm sm:text-base text-gray-600 leading-relaxed'>
+              {description}
+            </p>
 
-	return (
-		<div className="py-8 overflow-hidden container mx-auto">
-			<H3 className="font-montserrat uppercase leading-10 ">
-				{t("landing-parts.onlineAdvice.title")}
-			</H3>
+            <div className='flex items-center justify-center lg:justify-start gap-3 mb-6 md:mb-8'>
+              <Button
+                onClick={prev}
+                variant='customizable'
+                className='rounded-full w-10 h-10 p-0 text-primary bg-[hsl(348,81%,94%)]'>
+                <ChevronLeft className='w-5 h-5' />
+              </Button>
 
-			<div className="flex items-center justify-between w-full">
-				<div className="flex flex-col justify-start space-y-6 items-start">
-					<SlideContent slideId={currentSlide.id} />
+              <Button
+                onClick={next}
+                variant='customizable'
+                className='rounded-full w-10 h-10 p-0 text-primary bg-[hsl(348,81%,94%)]'>
+                <ChevronRight className='w-5 h-5' />
+              </Button>
+            </div>
 
-					<div className="flex flex-col ">
-						<div className="flex items-center justify-center lg:justify-start gap-3">
-							<Button
-								onClick={goToPrev}
-								variant="customizable"
-								aria-label="Previous slide"
-								className="rounded-full w-10 h-10 p-0 text-primary bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,88%)] transition-colors"
-							>
-								<ChevronLeft className="w-5 h-5" />
-							</Button>
+            <a
+              href='#'
+              target='_blank'
+              rel='noopener noreferrer'
+              className='mx-auto lg:mx-0 bg-primary text-white font-medium px-6 sm:px-8 py-3 rounded-full inline-block w-max uppercase text-xs sm:text-sm tracking-wide transition-colors text-center'>
+              Shifokor qabuliga yozilish
+            </a>
+          </div>
+          <div className='relative w-full flex justify-center lg:justify-end'>
+            <div
+              className='relative w-full max-w-[300px] sm:max-w-[360px] md:max-w-[420px] lg:max-w-[480px] xl:max-w-[520px]
+                  h-[360px] sm:h-[420px] md:h-[480px] 	
+                  overflow-hidden z-10 flex items-center justify-center'>
+              <img
+                key={phone}
+                className='absolute inset-0 m-auto 
+                 w-[320px] sm:w-[360px] md:w-[400px] lg:w-[440px] xl:w-[460px]
+                 h-auto object-contain transition-all duration-500'
+                src={phone}
+                alt='phone'
+                draggable={false}
+              />
 
-							<Button
-								onClick={goToNext}
-								variant="customizable"
-								aria-label="Next slide"
-								className="rounded-full w-10 h-10 p-0 text-primary bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,88%)] transition-colors"
-							>
-								<ChevronRight className="w-5 h-5" />
-							</Button>
-						</div>
-					</div>
-
-					<Link
-						to="#"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="mx-auto lg:mx-0 bg-primary text-white font-medium px-6 sm:px-8 py-3 rounded-full inline-block w-max uppercase text-xs sm:text-sm tracking-wide hover:bg-primary/90 transition-colors text-center"
-					>
-						{t("landing-parts.onlineAdvice.cta")}
-					</Link>
-				</div>
-
-				<div className="relative w-800 h-800">
-					<img
-						className="absolute left-32 -top-20 inset-0 w-full h-full object-cover z-0 pointer-events-none"
-						src={upMockupVector}
-						alt="Vector background"
-					/>
-
-					<img
-						className="relative  left-60 z-10  h-[600px] mt-32 pointer-events-none"
-						src={upMockupPhone}
-						alt=""
-					/>
-					<div className="absolute inset-x-0 bottom-0 left-60 h-72 bg-gradient-to-t from-white via-white/90 to-transparent z-20" />
-
-				</div>
-			</div>
-		</div>
-	);
+              <div className='absolute inset-x-0 bottom-0 h-48 sm:h-56 bg-gradient-to-t from-white via-white/90 to-transparent z-20' />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default OnlineAdvice;
-
