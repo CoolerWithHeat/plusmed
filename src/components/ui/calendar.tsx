@@ -1,3 +1,5 @@
+"use client";
+
 import {
 	ChevronDownIcon,
 	ChevronLeftIcon,
@@ -9,9 +11,9 @@ import {
 	DayPicker,
 	getDefaultClassNames,
 } from "react-day-picker";
+import { Button } from "@/components/ui/button";
 import { buttonVariants } from "@/lib/helpers/button-variants";
 import { cn } from "@/lib/utils";
-import { Button } from "./button";
 
 function Calendar({
 	className,
