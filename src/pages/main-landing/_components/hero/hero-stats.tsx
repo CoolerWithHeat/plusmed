@@ -19,7 +19,7 @@ export default function HeroStats() {
 	];
 
 	return (
-		<div className="flex md:flex-row flex-col items-center rounded-xs justify-between container mx-auto h-full">
+		<div className="flex md:flex-row flex-col items-center gap-5 rounded-xs justify-between container mx-auto h-full">
 			<div className="flex items-center gap-16">
 				{stats?.map((stat, index) => {
 					return (
@@ -35,23 +35,23 @@ export default function HeroStats() {
 				})}
 			</div>
 
-			<div className="flex flex-row items-center gap-4">
+			<div className="flex sm:flex-row items-center sm:gap-10 gap-5 flex-col w-full sm:w-max">
 				<button
 					onClick={() => openLink(PLAYSTORE_URL)}
 					type="button"
-					className="h-12 w-full border border-foreground px-2 py-2 rounded-xl flex items-center justify-center gap-2 transition"
+					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
-					<PlayMarket width={30} height={30} fill="black" />
-					<span className="text-sm font-semibold">PlayMarket</span>
+					<PlayMarket width={27} height={27} fill="black" />
+					<span className="sm:text-sm text-base font-semibold font-montserrat">PlayMarket</span>
 				</button>
 
 				<button
 					onClick={() => openLink(APPSTORE_URL)}
 					type="button"
-					className="h-12 w-full border border-foreground rounded-xl px-4 py-2 flex items-center justify-center gap-2 transition"
+					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
-					<AppStore width={30} height={30} fill="black" />
-					<span className="text-sm font-semibold">AppStore</span>
+					<AppStore width={27} height={27} fill="black" />
+					<span className="sm:text-sm text-base font-semibold font-montserrat">AppStore</span>
 				</button>
 			</div>
 		</div>
