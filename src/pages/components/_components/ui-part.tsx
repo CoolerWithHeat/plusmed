@@ -132,7 +132,7 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@/components/ui";
+} from "@/components";
 import { Badge } from "@/components/ui/badge";
 import { badgeVariants } from "@/lib/helpers/badge-variants";
 import { buttonVariants } from "@/lib/helpers/button-variants";

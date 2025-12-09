@@ -34,7 +34,7 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 	Textarea,
-} from "@/components/ui";
+} from "@/components";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { Showcase } from "./showcase";
@@ -479,9 +479,6 @@ const FormPart = () => {
 							</Popover>
 						</div>
 					</Showcase>
-					{/* <Showcase title="Buttons – With Full Width">
-                        dwqwdqwdqwdq
-                    </Showcase> */}
 				</div>
 			</div>
 		</div>

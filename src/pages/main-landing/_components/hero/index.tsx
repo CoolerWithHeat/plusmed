@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import heroStat from "@/assets/hero-stat.png";
 import vector from "@/assets/vector-half.svg";
-import { Button } from "@/components/ui";
+import { Button } from "@/components";
 import HeroStats from "./hero-stats";
 
 const Hero = () => {

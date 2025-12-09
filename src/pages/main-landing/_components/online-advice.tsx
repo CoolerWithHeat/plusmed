@@ -3,8 +3,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import inAppMesssageImg from "@/assets/online-advice/phone-monitoring.png";
 import twentyforSupport from "@/assets/online-advice/phone-monitoring.png";
+import { Button } from "@/components";
 import { H3 } from "@/components/typography";
-import { Button } from "@/components/ui";
 
 const slides = [
 	{
@@ -74,7 +74,7 @@ const OnlineAdvice = () => {
 							Shifokor qabuliga yozilish
 						</Link>
 					</div>
-					
+
 					<div className="relative w-full lg:w-3/5 xl:w-3/4 flex justify-center lg:justify-end">
 						<div
 							className="relative w-full h-[500px] sm:h-[600px] md:h-[700px] lg:h-[800px] xl:h-[700px]
