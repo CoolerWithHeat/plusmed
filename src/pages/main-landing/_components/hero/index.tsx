@@ -9,7 +9,7 @@ const Hero = () => {
 
   return (
     <>
-      <div className="min-h-[calc(70vh-50px)] xl:min-h-[calc(100vh-100px)] flex flex-col justify-center overflow-hidden relative " >
+      <div className="min-h-[calc(70vh-50px)] xl:min-h-[calc(100vh-100px)] flex flex-col justify-center overflow-hidden relative">
         <img
           src={vector}
           alt=""
