@@ -104,7 +104,7 @@ const InputComponent = React.forwardRef<
 		activeSeparator: boolean;
 		size?: "sm" | "md" | "lg";
 	}
->(({ className, activeSeparator, size = "md", ...props }, ref) => {
+>(({ className,  ...props }, ref) => {
 	return (
 		<div className={cn("flex items-center gap-1 w-full")}>
 			<Input className={className} ref={ref} {...props} />

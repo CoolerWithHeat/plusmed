@@ -1,13 +1,12 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
 import { Logo } from "@/components/common/logo";
 import AppleIcon from "@/components/icons/apple-icon";
 import GoogleIcon from "@/components/icons/google";
 import { LanguageSelector } from "@/components/layout/language-selector";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import loginImage from "../../../public/images/login-image1.png";
 
 export default function LoginPage() {
@@ -39,21 +38,20 @@ export default function LoginPage() {
 						placeholder="Parolni kiriting"
 						className="w-full h-11"
 					/>
-					<Input placeholder="xxxx" type="password" className="border-brand-blue" />
 					<Button
 						size={"xl"}
-						className="w-full rounded-[12px] text-base font-semibold  !mt-6 "
+						className="w-full rounded-xl text-base font-semibold  !mt-6 "
 					>
 						Login
 					</Button>
 					<Button
 						variant={"outline"}
 						size={"xl"}
-						className=" rounded-[12px] text-[#000D24] text-[16px] font-medium"
+						className="rounded-xl text-foreground text-base font-medium"
 					>
 						Create an account
 					</Button>
-					<div className="flex justify-between items-center text-[#000D24B2] text-[16px] font-normal">
+					<div className="flex justify-between items-center text-[#000D24B2] text-base font-normal">
 						<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
 						or
 						<span className="block h-[1px] rounded-lg w-[45%] bg-[#000D2414]"></span>
@@ -61,14 +59,14 @@ export default function LoginPage() {
 					<Button
 						variant={"outline"}
 						size={"xl"}
-						className="!bg-white rounded-[12px] text-[#000D24] text-[16px] font-medium"
+						className="!bg-white rounded-xl text-foreground text-base font-medium"
 					>
-						<GoogleIcon width={50} height={50} /> Continue with Google
+						<GoogleIcon width={24} height={24} /> Continue with Google
 					</Button>
 					<Button
 						variant={"outline"}
 						size={"xl"}
-						className="!bg-background rounded-[12px] text-[#000D24] text-[16px] font-medium"
+						className="!bg-background rounded-xl text-foreground text-base font-medium"
 					>
 						<AppleIcon width={29} height={29} /> Continue with Apple
 					</Button>

@@ -27,7 +27,7 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
+        background: "var(--background)",
         foreground: "hsl(var(--foreground))",
         "layout-background": "hsl(var(--layout-background))",
         active: "hsl(var(--active))",
