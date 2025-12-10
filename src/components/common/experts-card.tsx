@@ -1,5 +1,3 @@
-/** @format */
-
 import * as Separator from "@radix-ui/react-separator";
 import { MessageCircleMore, Phone, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,7 +36,7 @@ export function ExpertCard({
 		<div
 			{...rest}
 			className={cn(
-				"w-full max-w-[440px] min-h-[167px] rounded-xl bg-white p-2 sm:p-4 shadow-sm",
+				"w-full rounded-xl bg-background cursor-pointer p-2 sm:p-4 shadow-sm",
 				className,
 			)}
 		>
@@ -46,7 +44,7 @@ export function ExpertCard({
 				<img
 					src={avatar}
 					alt={name}
-					className="w-[79px] h-[79px] rounded-2xl object-cover"
+					className="w-20 h-20 rounded-2xl object-cover"
 				/>
 				<div className="flex-1 flex flex-col justify-center">
 					<div className="flex items-center justify-between">
@@ -79,14 +77,14 @@ export function ExpertCard({
 					onClick={() => actions?.onChat?.(id)}
 					className="flex items-center justify-center hover:text-primary  hover:bg-background h-10 gap-2 bg-background rounded-xl border border-[rgba(0, 13, 36, 0.1)] text-primary py-2"
 				>
-					<MessageCircleMore size={12} /> <span>Chat</span>
+					<MessageCircleMore size={16} /> <span>Chat</span>
 				</Button>
 				<Button
 					variant="outline"
 					onClick={() => actions?.onCall?.(id)}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-10 bg-background border border-[rgba(0, 13, 36, 0.1)] gap-2 rounded-xl py-2 text-primary"
 				>
-					<Phone size={12} className="text-primary fill-primary" />
+					<Phone size={16} className="text-primary fill-primary" />
 					<span>Call</span>
 				</Button>
 			</div>
