@@ -5,7 +5,7 @@ interface AppStoreProps extends SVGProps<SVGSVGElement> {
 	height?: number;
 }
 
-export function AppStore({width = 36, height = 36, ...props}: AppStoreProps) {
+export function AppStore({ width = 36, height = 36, ...props }: AppStoreProps) {
 	return (
 		<svg
 			width={width}
