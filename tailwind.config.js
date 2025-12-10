@@ -140,6 +140,7 @@ export default {
 
       spacing: {
         px: "1px",
+        10: "10px",
       },
 
       borderWidth: {
