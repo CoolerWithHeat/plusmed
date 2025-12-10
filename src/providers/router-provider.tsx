@@ -27,6 +27,7 @@ const SettingsSidebarPage = lazy(
   () => import("@/pages/dashboard/settings-sidebar")
 );
 const ComponentsView = lazy(() => import("@/pages/components/view"));
+const UserProfile = lazy(() => import("@/pages/user-profile"));
 
 export function RouterProvider() {
   return (
@@ -37,6 +38,7 @@ export function RouterProvider() {
             <Route path='/auth/login' element={<LoginPage />} />
             <Route element={<MainLandingLayout />}>
               <Route path='/' element={<MainLanding />} />
+              <Route path='/profile' element={<UserProfile />} />
             </Route>
             <Route path='/components-view' element={<ComponentsView />} />
             <Route path='/all-specialists' element={<AllSpecialists />} />

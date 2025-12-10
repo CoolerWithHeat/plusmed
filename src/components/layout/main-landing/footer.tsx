@@ -186,7 +186,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-3 md:gap-3 lg:gap-3 flex-wrap justify-center sm:justify-start md:justify-start">
             <Link
-              to="#"
+              to="https://t.me/plusmed_uz"
               className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
               aria-label="Chat"
             >
@@ -213,7 +213,7 @@ export default function Footer() {
               </svg>
             </Link>
             <Link
-              to="#"
+              to="https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr"
               className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
               aria-label="Instagram"
             >
