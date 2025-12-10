@@ -56,7 +56,15 @@
 			"cta": "Book a Doctor Appointment"
 		},
 		"specialists-carousel": {
-			"title": "What bothers you?"
+			"title": "What bothers you?",
+			"diabetes": "Disorders",
+			"heart": "Heart problems",
+			"skin": "Skin diseases",
+			"gynecological": "Gynecological problems",
+			"headache": "Headache",
+			"lung": "Lung disease",
+			"hormonal": "Hormonal disorders"
+
 		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
