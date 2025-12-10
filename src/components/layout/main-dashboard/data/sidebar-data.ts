@@ -25,18 +25,18 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						icon: ListTodo,
 					},
 					{
-						title:  t("navigationLinks.credits-cards"),
+						title: t("navigationLinks.credits-cards"),
 						url: "/credit-cards",
 						icon: Package,
 					},
 					{
-						title:  t("navigationLinks.appointment"),
+						title: t("navigationLinks.appointment"),
 						url: "/appointment",
 						badge: "3",
 						icon: MessagesSquare,
 					},
 					{
-						title:  t("navigationLinks.payment-history"),
+						title: t("navigationLinks.payment-history"),
 						url: "/payment-history",
 						icon: Users,
 					},
@@ -51,7 +51,7 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						icon: Users,
 					},
 					{
-						title:t("navigationLinks.settings"),
+						title: t("navigationLinks.settings"),
 						url: "/settings",
 						icon: Users,
 					},
@@ -59,4 +59,4 @@ export const sidebarData = (t: TFunction): SidebarData => {
 			},
 		],
 	};
-}
+};

@@ -13,7 +13,7 @@
 		"documents": "Мои документы",
 		"payment-history": "История платежей",
 		"prescriptions": "Мои рецепты",
-		"settings": "Настройки", 
+		"settings": "Настройки",
 		"users": "Пользователи"
 	},
 	"actions": {
@@ -100,7 +100,7 @@
 			"psychologist-description": "Специалист по психическому здоровью",
 			"gastroenterologist-description": "Специалист по заболеваниям желудочно-кишечного тракта",
 			"therapist-description": "Специалист по заболеваниям опорно-двигательного аппарата",
-			"otolaryngologist-description": "Консультация и лечение у оториноларингологов", 
+			"otolaryngologist-description": "Консультация и лечение у оториноларингологов",
 			"all-specialists": "Все эксперты"
 		}
 	}

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { toast } from 'sonner';
+import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 export const MAIN_COPY_HOOK_DURATION = 5000;
 
@@ -17,7 +17,7 @@ export function useClipboard() {
 	}, [isCopied]);
 
 	const copyToClipboard = useCallback(
-		async (text: string, message = 'Text copied to clipboard!') => {
+		async (text: string, message = "Text copied to clipboard!") => {
 			if (navigator.clipboard && window.isSecureContext) {
 				// Modern Clipboard API
 				try {
@@ -25,30 +25,30 @@ export function useClipboard() {
 					setIsCopied(true);
 					toast.success(t(message));
 				} catch (err) {
-					console.error('Clipboard write error:', err);
-					toast.error(t('Failed to copy text. Please try again.'));
+					console.error("Clipboard write error:", err);
+					toast.error(t("Failed to copy text. Please try again."));
 					setIsCopied(false);
 				}
 			} else {
 				// Fallback for browsers not supporting Clipboard API
-				const textArea = document.createElement('textarea');
+				const textArea = document.createElement("textarea");
 				textArea.value = text;
-				textArea.style.position = 'fixed'; // Prevent scrolling to the bottom
-				textArea.style.opacity = '0';
+				textArea.style.position = "fixed"; // Prevent scrolling to the bottom
+				textArea.style.opacity = "0";
 				document.body.appendChild(textArea);
 				textArea.focus();
 				textArea.select();
 
 				try {
-					const successful: boolean = document.execCommand('copy');
+					const successful: boolean = document.execCommand("copy");
 					if (successful) {
 						setIsCopied(true);
 					} else {
-						throw new Error('execCommand failed');
+						throw new Error("execCommand failed");
 					}
 				} catch (err) {
-					console.error('Fallback copy error:', err);
-					toast.error('Failed to copy text. Please try again.');
+					console.error("Fallback copy error:", err);
+					toast.error("Failed to copy text. Please try again.");
 					setIsCopied(false);
 				} finally {
 					document.body.removeChild(textArea);

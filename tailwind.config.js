@@ -7,7 +7,9 @@ const {
 } = require("tailwindcss/lib/util/flattenColorPalette");
 
 export default {
-  content: ["index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx}",],
   theme: {
     extend: {
       container: {
@@ -25,7 +27,7 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
+        background: "var(--background)",
         foreground: "hsl(var(--foreground))",
         "layout-background": "hsl(var(--layout-background))",
         active: "hsl(var(--active))",
@@ -63,6 +65,9 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        brand: {
+          blue: "hsl(var(--brand-blue))",
+        }
       },
 
       width: {
@@ -85,7 +90,7 @@ export default {
         250: "250px",
         200: "200px",
         800: '800px',
-                700: '700px',
+        700: '700px',
         580: '580px',
         600: '600px',
         900: '900px',
