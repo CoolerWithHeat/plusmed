@@ -199,7 +199,7 @@ function CarouselPrevious({
 			onClick={scrollPrev}
 			{...props}
 		>
-			<ChevronLeft size={iconSize} className="text-primary" />
+			<ChevronLeft size={iconSize} className="!text-primary" />
 			<span className="sr-only">Previous slide</span>
 		</Button>
 	);

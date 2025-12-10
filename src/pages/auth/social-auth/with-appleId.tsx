@@ -1,0 +1,18 @@
+import { useTranslation } from "react-i18next";
+import AppleIcon from "@/components/icons/apple-icon";
+import { Button } from "@/components/ui/button";
+
+const WithAppleId = () => {
+	const { t } = useTranslation();
+	return (
+		<Button
+			variant={"outline"}
+			size={"xl"}
+			className="!bg-background rounded-xl text-foreground text-base font-medium"
+		>
+			<AppleIcon width={29} height={29} /> {t("auth.login.loginWithApple")}
+		</Button>
+	);
+};
+
+export default WithAppleId;

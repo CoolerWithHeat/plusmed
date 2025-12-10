@@ -103,5 +103,37 @@
 			"otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
 			"all-specialists": "Barcha mutaxassislar"
 		}
+	},
+	"auth": {
+		"login": {
+			"title": "Kirish",
+			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"inputPhone": "Telefon raqam",
+			"inputPassword": "Parol yarating",
+			"inputPlaceholder": "Parolni kiriting",
+			"loginButton": "Kirish",
+			"createAccaunt": "Akkaunt yaratish",
+			"or": "yoki",
+			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
+			"loginWithApple": "Apple bilan ro'yxatdan o'tish"
+		},
+		"register": {
+			"title": "Kirish",
+			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"inputPhone": "Telefon raqam",
+			"inputPassword": "Parol yarating",
+			"inputPlaceholder": "Parolni kiriting",
+			"loginButton": "Kirish",
+			"createAccaunt": "Akkaunt yaratish",
+			"or": "yoki",
+			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
+			"loginWithApple": "Apple bilan ro'yxatdan o'tish"
+		},
+		"verfy_otp": {
+			"title": "Kodni kiriting",
+			"text": "Tasdiqlash kodi **6556 raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.",
+			"expatriateTime": "Amal qilish vaqti: ",
+			"submit_Button": "Tasdiqlash"
+		}
 	}
 }

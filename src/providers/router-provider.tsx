@@ -8,7 +8,9 @@ import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
-const LoginPage = lazy(() => import("@/pages/auth/login"));
+const VerfyOtp = lazy(() => import("@/pages/auth/register/verfy-otp"));
+const SignUpPage = lazy(() => import("@/pages/auth/register/sign-up"));
+const LoginPage = lazy(() => import("@/pages/auth/login/login"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
 const MakeAppointmentPage = lazy(
@@ -17,6 +19,10 @@ const MakeAppointmentPage = lazy(
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
+const LoginLayout = lazy(
+	() => import("@/components/layout/login/login-layout"),
+);
+const LoginSMS = lazy(() => import("@/pages/auth/register/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
@@ -35,10 +41,17 @@ export function RouterProvider() {
 			<Routes>
 				<Route element={<ErrorBoundaryLayout />}>
 					<Route element={<SuspenseLayout />}>
-						<Route path="/auth/login" element={<LoginPage />} />
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
 						</Route>
+						{/* Register layout */}
+						<Route element={<LoginLayout />}>
+							<Route path="/auth/login" element={<LoginPage />} />
+							<Route path="/auth/login-sms" element={<LoginSMS />} />
+							<Route path="/auth/sign-up" element={<SignUpPage />} />
+							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+						</Route>
+
 						<Route path="/components-view" element={<ComponentsView />} />
 						<Route path="/all-specialists" element={<Specialists />} />
 
