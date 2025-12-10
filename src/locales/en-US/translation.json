@@ -58,7 +58,6 @@
 		"specialists-carousel": {
 			"title": "What bothers you?"
 		},
-
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
 			"cta": "Shifokor qabuliga yozilish",
@@ -103,6 +102,11 @@
 			"therapist-description": "Specialist in dealing with movement system disorders",
 			"otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
 			"all-specialists": "All experts"
+		},
+		"pharmacies": {
+			"title": "All pharmacies", 
+			"work-hours": "Work Hours", 
+			"address": "Address"
 		}
 	}
 }

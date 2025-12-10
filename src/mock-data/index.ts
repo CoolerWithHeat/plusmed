@@ -40,3 +40,72 @@ export const experts = [
 		priceLabel: "5 daq/ 15000 UZS",
 	},
 ];
+
+export const pharmacies = [
+	{
+		name: "Gloriamed",
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Medicenter",
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday",
+	},
+	{
+		name: "Gloriamed",
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Medicenter",
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday", 
+	},
+	{
+		name: "Medicenter",
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday",
+	},
+	{
+		name: "Medicenter",
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday",
+	},
+	{
+		name: "Medicenter",
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday",
+	},
+	{
+		name: "Medicenter",
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday",
+	},
+];

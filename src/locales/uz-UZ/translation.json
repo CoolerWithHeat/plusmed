@@ -102,6 +102,11 @@
 			"therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
 			"otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
 			"all-specialists": "Barcha mutaxassislar"
+		},
+		"pharmacies": {
+			"title": "Barcha dorixonalar", 
+			"work-hours": "Ish vaqti", 
+			"address": "Manzil"
 		}
 	}
 }
