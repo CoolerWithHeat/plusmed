@@ -87,7 +87,7 @@ export default {
         250: "250px",
         200: "200px",
         800: '800px',
-                700: '700px',
+        700: '700px',
         580: '580px',
         600: '600px',
         900: '900px',
@@ -136,6 +136,7 @@ export default {
 
       spacing: {
         px: "1px",
+        10: "10px",
       },
 
       borderWidth: {
