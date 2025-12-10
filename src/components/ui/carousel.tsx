@@ -187,7 +187,7 @@ function CarouselPrevious({
 		<Button
 			data-slot="carousel-previous"
 			variant={variant}
-			size='icon-sm'
+			size="icon-sm"
 			className={cn(
 				"absolute rounded-full border-none",
 				orientation === "horizontal"
@@ -199,7 +199,7 @@ function CarouselPrevious({
 			onClick={scrollPrev}
 			{...props}
 		>
-			<ChevronLeft size={iconSize} className="text-primary" />
+			<ChevronLeft size={iconSize} className="!text-primary" />
 			<span className="sr-only">Previous slide</span>
 		</Button>
 	);

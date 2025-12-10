@@ -7,8 +7,9 @@ import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
+const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
+const SignUpPage = lazy(() => import("@/pages/auth/register"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
-const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
 const MakeAppointmentPage = lazy(
@@ -17,6 +18,10 @@ const MakeAppointmentPage = lazy(
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
+const LoginLayout = lazy(
+	() => import("@/components/layout/login/login-layout"),
+);
+const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
@@ -26,6 +31,7 @@ const ComponentsView = lazy(() => import("@/pages/components/view"));
 const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
 );
+const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
 const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
@@ -48,13 +54,20 @@ export function RouterProvider() {
 						<Route path="/error/401" element={<Unauthorized />} />
 						<Route path="/error/maintenance" element={<Maintenance />} />
 
-						<Route path="/auth/login" element={<LoginPage />} />
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
 							<Route path="/specialists" element={<Specialists />} />
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 						</Route>
+						{/* Register layout */}
+						<Route element={<LoginLayout />}>
+							<Route path="/auth/login" element={<LoginPage />} />
+							<Route path="/auth/login-sms" element={<LoginSMS />} />
+							<Route path="/auth/sign-up" element={<SignUpPage />} />
+							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+						</Route>
+
 						<Route path="/components-view" element={<ComponentsView />} />
 
 						<Route element={<PrivateRoute allowedRoles={[]} />}>

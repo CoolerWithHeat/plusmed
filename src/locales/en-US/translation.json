@@ -64,7 +64,6 @@
 			"headache": "Headache",
 			"lung": "Lung disease",
 			"hormonal": "Hormonal disorders"
-
 		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
@@ -112,9 +111,41 @@
 			"all-specialists": "All experts"
 		},
 		"pharmacies": {
-			"title": "All pharmacies", 
-			"work-hours": "Work Hours", 
+			"title": "All pharmacies",
+			"work-hours": "Work Hours",
 			"address": "Address"
+		}
+	},
+	"auth": {
+		"login": {
+			"title": "Login",
+			"text": "Enter your phone number and password to sign in",
+			"inputPhone": "Phone number",
+			"inputPassword": "Enter password",
+			"loginButton": "Login",
+			"inputPlaceholder": "Enter password",
+			"createAccaunt": "Create an account",
+			"or": "or",
+			"loginWithGoogle": "Continue with Google",
+			"loginWithApple": "Continue with Apple"
+		},
+		"register": {
+			"title": "Register",
+			"text": "Enter your phone number and create a password to register",
+			"inputPhone": "Phone number",
+			"inputPassword": "Create a password",
+			"inputPlaceholder": "Enter password",
+			"loginButton": "Login",
+			"createAccaunt": "Already have an account?",
+			"or": "or",
+			"loginWithGoogle": "Sign up with Google",
+			"loginWithApple": "Sign up with Apple"
+		},
+		"verfy_otp": {
+			"title": "Enter Code",
+			"text": "A verification code has been sent to your number **6556. Please enter the code below.",
+			"expatriateTime": "Expiration time: ",
+			"submit_Button": "Verify"
 		}
 	}
 }

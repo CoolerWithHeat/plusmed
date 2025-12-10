@@ -1,5 +1,5 @@
-import { Separator, Spinner } from "@/components";
 import { useTranslation } from "react-i18next";
+import { Separator, Spinner } from "@/components";
 
 type Pharmacy = {
 	name: string;
@@ -17,11 +17,14 @@ export default function PharmacyList({
 	pharmacies,
 	isLoading,
 }: PharmacyListProps) {
-	const {t} = useTranslation()
+	const { t } = useTranslation();
 	return (
 		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 			{pharmacies.map((pharmacy, index) => (
-				<div key={index} className="relative w-full  px-4 py-4 border border-[#000D241A] rounded-2xl space-y-2" >
+				<div
+					key={index}
+					className="relative w-full  px-4 py-4 border border-[#000D241A] rounded-2xl space-y-2"
+				>
 					{/* Контент карточки */}
 					<h2 className="text-foreground text-base font-semibold font-montserrat">
 						{pharmacy.name}
@@ -31,12 +34,16 @@ export default function PharmacyList({
 
 					<div className="space-y-1.5">
 						<div className="flex flex-row gap-7">
-							<h3 className="text-[#000D2480] text-sm">{t("landing-parts.pharmacies.address")}:</h3>
+							<h3 className="text-[#000D2480] text-sm">
+								{t("landing-parts.pharmacies.address")}:
+							</h3>
 							<h3 className="text-foreground text-sm">{pharmacy?.address}</h3>
 						</div>
 
 						<div className="flex flex-row gap-4">
-							<h3 className="text-[#000D2480] text-sm">{t("landing-parts.pharmacies.work-hours")}:</h3>
+							<h3 className="text-[#000D2480] text-sm">
+								{t("landing-parts.pharmacies.work-hours")}:
+							</h3>
 							<h3 className="text-foreground text-sm">{pharmacy?.workingHours}</h3>
 							<h3 className="text-foreground text-sm">{pharmacy?.days}</h3>
 						</div>
