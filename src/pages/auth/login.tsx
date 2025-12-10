@@ -13,7 +13,7 @@ export default function LoginPage() {
 	const [password, setPassword] = useState("");
 
 	return (
-		<div className="w-full min-h-screen bg-[#FFFFFF] flex justify-between ">
+		<div className="w-full min-h-screen bg-background flex justify-between ">
 			<img
 				src={loginImage}
 				alt=""
@@ -40,33 +40,33 @@ export default function LoginPage() {
 					/>
 					<Button
 						size={"xl"}
-						className="w-full rounded-[12px] text-[16px] font-semibold  !mt-6 "
+						className="w-full rounded-xl text-base font-semibold  !mt-6 "
 					>
 						Login
 					</Button>
 					<Button
 						variant={"outline"}
 						size={"xl"}
-						className="!bg-white rounded-[12px]text-[#000D24] text-[16px] font-medium"
+						className="rounded-xl text-foreground text-base font-medium"
 					>
 						Create an account
 					</Button>
-					<div className="flex justify-between items-center text-[#000D24B2] text-[16px] font-normal">
-						<span className="block h-[1px] rounded-lg w-[45%] bg-[#000D2414]"></span>
+					<div className="flex justify-between items-center text-[#000D24B2] text-base font-normal">
+						<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
 						or
 						<span className="block h-[1px] rounded-lg w-[45%] bg-[#000D2414]"></span>
 					</div>
 					<Button
 						variant={"outline"}
 						size={"xl"}
-						className="!bg-white rounded-[12px] text-[#000D24] text-[16px] font-medium"
+						className="!bg-white rounded-xl text-foreground text-base font-medium"
 					>
-						<GoogleIcon width={50} height={50} /> Continue with Google
+						<GoogleIcon width={24} height={24} /> Continue with Google
 					</Button>
 					<Button
 						variant={"outline"}
 						size={"xl"}
-						className="!bg-white rounded-[12px] text-[#000D24] text-[16px] font-medium"
+						className="!bg-background rounded-xl text-foreground text-base font-medium"
 					>
 						<AppleIcon width={29} height={29} /> Continue with Apple
 					</Button>

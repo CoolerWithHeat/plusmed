@@ -39,7 +39,7 @@ import {
 } from "@/components";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import { Showcase } from "./showcase";
+import { Showcase } from "./card-overview";
 
 const schema = z.object({
 	email: z.string().email("Invalid email address"),

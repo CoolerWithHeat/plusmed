@@ -21,7 +21,7 @@ const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
 const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const SettingsSidebarPage = lazy(
+const SettingsPage = lazy(
 	() => import("@/pages/dashboard/settings-sidebar"),
 );
 const ComponentsView = lazy(() => import("@/pages/components/view"));
@@ -57,7 +57,7 @@ export function RouterProvider() {
 								<Route path="/documents" element={<Documents />} />
 								<Route path="/visits" element={<VisitsPage />} />
 								<Route path="/prescriptions" element={<PrescriptionsPage />} />
-								<Route path="/settings-sidebar" element={<SettingsSidebarPage />} />
+								<Route path="/settings" element={<SettingsPage />} />
 							</Route>
 						</Route>
 					</Route>
