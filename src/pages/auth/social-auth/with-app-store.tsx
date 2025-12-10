@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import AppleIcon from "@/components/icons/apple-icon";
 import { Button } from "@/components/ui/button";
 
-const WithAppleId = () => {
+const WithAppStore = () => {
 	const { t } = useTranslation();
 	return (
 		<Button
@@ -15,4 +15,4 @@ const WithAppleId = () => {
 	);
 };
 
-export default WithAppleId;
+export default WithAppStore;

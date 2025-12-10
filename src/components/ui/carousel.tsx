@@ -187,7 +187,7 @@ function CarouselPrevious({
 		<Button
 			data-slot="carousel-previous"
 			variant={variant}
-			size={size}
+			size='icon-sm'
 			className={cn(
 				"absolute rounded-full border-none",
 				orientation === "horizontal"

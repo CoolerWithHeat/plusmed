@@ -15,11 +15,11 @@ export default {
       container: {
         center: true,
         padding: {
-          DEFAULT: "1rem",
-          sm: "2rem",
-          lg: "4rem",
-          xl: "5rem",
-          "2xl": "6rem",
+          DEFAULT: "0.5rem",
+          sm: "1rem",
+          lg: "2rem",
+          xl: "3rem",
+          "2xl": "4rem",
         },
       },
 
@@ -27,7 +27,7 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        background: "var(--background)",
+        background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         "layout-background": "hsl(var(--layout-background))",
         active: "hsl(var(--active))",
@@ -37,8 +37,9 @@ export default {
         lavender: "hsl(var(--lavender))",
         "text-color": "hsl(var(--text-color))",
         "vibe-pure-pink": "hsl(var(--vibe-pure-pink))",
+        "line": "var(--line)",
         primary: {
-          DEFAULT: "var(--primary)",
+          DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {

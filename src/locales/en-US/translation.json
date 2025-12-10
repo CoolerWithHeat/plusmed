@@ -56,9 +56,16 @@
 			"cta": "Book a Doctor Appointment"
 		},
 		"specialists-carousel": {
-			"title": "What bothers you?"
-		},
+			"title": "What bothers you?",
+			"diabetes": "Disorders",
+			"heart": "Heart problems",
+			"skin": "Skin diseases",
+			"gynecological": "Gynecological problems",
+			"headache": "Headache",
+			"lung": "Lung disease",
+			"hormonal": "Hormonal disorders"
 
+		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
 			"cta": "Shifokor qabuliga yozilish",
@@ -103,6 +110,11 @@
 			"therapist-description": "Specialist in dealing with movement system disorders",
 			"otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
 			"all-specialists": "All experts"
+		},
+		"pharmacies": {
+			"title": "All pharmacies", 
+			"work-hours": "Work Hours", 
+			"address": "Address"
 		}
 	},
 	"auth": {

@@ -56,8 +56,16 @@
 			"cta": "Shifokor qabuliga yozilish"
 		},
 		"specialists-carousel": {
-			"title": "Sizni nima bezovta qiladi?"
+			"title": "Sizni nima bezovta qiladi?",
+			"diabetes": "Qandli diabet",
+			"heart": "Yurakdagi muammolar",
+			"skin": "Teri kasalliklari",
+			"gynecological": "Ginekologik muammolar",
+			"headache": "Bosh og'rig'i",
+			"lung": "O'pka kasalligi",
+			"hormonal": " Gormonal kasalliklar"
 		},
+	
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
 			"cta": "Shifokor qabuliga yozilish",
@@ -102,6 +110,11 @@
 			"therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
 			"otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
 			"all-specialists": "Barcha mutaxassislar"
+		},
+		"pharmacies": {
+			"title": "Barcha dorixonalar", 
+			"work-hours": "Ish vaqti", 
+			"address": "Manzil"
 		}
 	},
 	"auth": {
