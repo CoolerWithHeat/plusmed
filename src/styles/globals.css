@@ -73,6 +73,7 @@
 	--ring: 262.1 83.3% 57.8%;
 	--text-color: 218 100% 7% 1;
 	--vibe-pure-pink: 345 80% 98%;
+	--line: hsla(218, 100%, 7%, 0.08);
 
 	/* Chart colors */
 	--chart-1: 12 76% 61%;

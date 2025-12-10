@@ -1,7 +1,3 @@
-
-
 export default function PaymentHistoryPage() {
-  return (
-    <div>payment-history</div>
-  )
+	return <div>payment-history</div>;
 }

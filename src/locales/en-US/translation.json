@@ -13,7 +13,7 @@
 		"documents": "My Documents",
 		"payment-history": "Payment History",
 		"prescriptions": "My Prescriptions",
-		"settings": "Settings", 
+		"settings": "Settings",
 		"users": "Users"
 	},
 	"actions": {
@@ -101,8 +101,11 @@
 			"psychologist-description": "Mental health professional",
 			"gastroenterologist-description": "Heart specialist",
 			"therapist-description": "Specialist in dealing with movement system disorders",
-			"otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.", 
+			"otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
 			"all-specialists": "All experts"
+		},
+		"pharmacies": {
+			"title": "All pharmacies"
 		}
 	}
 }

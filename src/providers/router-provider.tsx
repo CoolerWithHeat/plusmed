@@ -2,13 +2,13 @@ import { lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
-import GeneralDashboardStats from "@/pages/dashboard/general";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
+const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
 const MakeAppointmentPage = lazy(
@@ -25,7 +25,12 @@ const SettingsSidebarPage = lazy(
 	() => import("@/pages/dashboard/settings-sidebar"),
 );
 const ComponentsView = lazy(() => import("@/pages/components/view"));
-const Specialists = lazy(() => import("@/pages/main-landing/pages/specialists"));
+const Specialists = lazy(
+	() => import("@/pages/main-landing/pages/specialists"),
+);
+const PharmaciesPage = lazy(
+	() => import("@/pages/main-landing/pages/pharmacies"),
+);
 
 export function RouterProvider() {
 	return (
@@ -36,9 +41,10 @@ export function RouterProvider() {
 						<Route path="/auth/login" element={<LoginPage />} />
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
+							<Route path="/pharmacies" element={<PharmaciesPage />} />
 						</Route>
 						<Route path="/components-view" element={<ComponentsView />} />
-						<Route path="/all-specialists" element={<Specialists />} />
+						<Route path="/specialists" element={<Specialists />} />
 
 						<Route element={<PrivateRoute allowedRoles={[]} />}>
 							<Route element={<DashboardLayout />}>

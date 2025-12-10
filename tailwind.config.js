@@ -37,6 +37,7 @@ export default {
         lavender: "hsl(var(--lavender))",
         "text-color": "hsl(var(--text-color))",
         "vibe-pure-pink": "hsl(var(--vibe-pure-pink))",
+        "line": "var(--line)",
         primary: {
           DEFAULT: "var(--primary)",
           foreground: "hsl(var(--primary-foreground))",
