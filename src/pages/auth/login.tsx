@@ -7,7 +7,7 @@ import { LanguageSelector } from "@/components/layout/language-selector";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import loginImage from "../../../public/images/login-image1.png";
+import loginImage from "/public/images/login-image1.png";
 
 export default function LoginPage() {
 	const [password, setPassword] = useState("");
@@ -24,7 +24,9 @@ export default function LoginPage() {
 					<Link to={"/"}>
 						<Logo />
 					</Link>
-					<LanguageSelector />
+					<div className="w-28 flex justify-center ">
+						<LanguageSelector />
+					</div>
 				</div>
 				<div className="max-w-[360px] mx-auto p-0 flex flex-col space-y-3">
 					<h3 className="text-[20px] font-bold">Kirish</h3>
