@@ -58,7 +58,9 @@ const Hero = () => {
 
             <div className="mt-3" />
             <div className="flex justify-center md:justify-start w-full">
-              <Button className={styles.button}>{translations.cta}</Button>
+              <Button className="border border-primary rounded-full bg-primary uppercase h-[60px] max-h-[60px] font-montserrat font-semibold text-base px-8">
+							{t("landing-parts.hero.cta")}
+						</Button>
             </div>
           </div>
         </div>

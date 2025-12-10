@@ -7,7 +7,7 @@ import { PlayMarket } from "@/components/icons/playmarket";
 export default function Footer() {
   const { t } = useTranslation();
   return (
-    <footer className="bg-primary text-white">
+    <footer className="bg-[hsl(350,79%,45%)] text-white">
       <div className="container py-10 md:py-12 lg:py-16 mx-auto space-y-6 sm:space-y-4">
         <div className="border-t border-red-500 hidden sm:block"></div>
         <div className="pb-2">

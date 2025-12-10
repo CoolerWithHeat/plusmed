@@ -36,7 +36,7 @@ export default {
         "text-color": "hsl(var(--text-color))",
         "vibe-pure-pink": "hsl(var(--vibe-pure-pink))",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
+          DEFAULT: "var(--primary)",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
