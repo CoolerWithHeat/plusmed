@@ -1,7 +1,3 @@
-
-
 export default function MakeAppointmentPage() {
-  return (
-    <div>MakeAppointment</div>
-  )
+	return <div>MakeAppointment</div>;
 }

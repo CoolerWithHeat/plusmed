@@ -78,7 +78,7 @@ export const Navbar = () => {
 					</NavigationMenuItem>
 
 					<span className="flex xl:hidden gap-4 items-center">
-						<LanguageSelector />
+						<LanguageSelector className="justify-end" />
 						<Sheet open={isOpen} onOpenChange={setIsOpen}>
 							<SheetTrigger className="px-2">
 								<MenuIcon />
@@ -151,7 +151,7 @@ export const Navbar = () => {
 						))}
 					</nav>
 					<div className="hidden xl:flex gap-2">
-						<LanguageSelector />
+						<LanguageSelector className="justify-end" />
 						<Button
 							variant="ghost"
 							className="font-semibold"

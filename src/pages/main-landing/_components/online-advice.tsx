@@ -9,8 +9,7 @@ import { H3 } from "@/components/typography";
 const OnlineAdvice = () => {
 	const [active, setActive] = useState(0);
 	const { t } = useTranslation();
-	
-	
+
 	const slides = [
 		{
 			title: t("landing-parts.onlineAdvice.slides.slide1.title"),
@@ -74,7 +73,7 @@ const OnlineAdvice = () => {
 							</Button>
 						</div>
 
-						<Button className="border border-primary rounded-full bg-primary uppercase h-16 font-montserrat px-10 font-medium">
+						<Button className="border border-primary rounded-full bg-primary uppercase h-[60px] max-h-[60px] font-montserrat font-semibold text-base px-8">
 							{t("landing-parts.hero.cta")}
 						</Button>
 					</div>

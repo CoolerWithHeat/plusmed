@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
 	Sidebar,
 	SidebarContent,
@@ -9,11 +10,10 @@ import { useLayout } from "@/contexts/layout-provider";
 import { AppTitle } from "./app-title";
 import { sidebarData } from "./data/sidebar-data";
 import { NavGroup } from "./nav-group";
-import { useTranslation } from "react-i18next";
 
 export function AppSidebar() {
 	const { collapsible, variant } = useLayout();
-	const {t} = useTranslation();
+	const { t } = useTranslation();
 	const navigationItems = sidebarData(t);
 	return (
 		<SidebarProvider className="bg-[#F5F6F8]">
@@ -25,7 +25,8 @@ export function AppSidebar() {
 				<SidebarHeader>
 					<AppTitle />
 				</SidebarHeader>
-				<SidebarContent className="">
+
+				<SidebarContent>
 					{navigationItems.navGroups.map((props) => (
 						<NavGroup key={props.title} {...props} />
 					))}

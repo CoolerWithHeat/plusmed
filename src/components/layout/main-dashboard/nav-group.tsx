@@ -179,7 +179,7 @@ function checkIsActive(href: string, item: NavItem, mainNav = false) {
 	return (
 		href === itemUrl || // /endpint?search=param
 		href.split("?")[0] === itemUrl || // endpoint
-		!!item?.items?.filter((i) => i.url === href).length || // if child nav is active
+		!!item?.items?.filter((i) => i.url === href).length ||
 		(mainNav &&
 			href.split("/")[1] !== "" &&
 			href.split("/")[1] === itemUrl?.split("/")[1])

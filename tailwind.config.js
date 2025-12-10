@@ -7,17 +7,19 @@ const {
 } = require("tailwindcss/lib/util/flattenColorPalette");
 
 export default {
-  content: ["index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./src/**/*.{js,ts,jsx,tsx}",
+    "./components/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx}",],
   theme: {
     extend: {
       container: {
         center: true,
         padding: {
-          DEFAULT: "1rem",
-          sm: "2rem",
-          lg: "4rem",
-          xl: "5rem",
-          "2xl": "6rem",
+          DEFAULT: "0.5rem",
+          sm: "1rem",
+          lg: "2rem",
+          xl: "3rem",
+          "2xl": "4rem",
         },
       },
 
@@ -35,6 +37,7 @@ export default {
         lavender: "hsl(var(--lavender))",
         "text-color": "hsl(var(--text-color))",
         "vibe-pure-pink": "hsl(var(--vibe-pure-pink))",
+        "line": "var(--line)",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -63,6 +66,9 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        brand: {
+          blue: "hsl(var(--brand-blue))",
+        }
       },
 
       width: {
@@ -85,7 +91,7 @@ export default {
         250: "250px",
         200: "200px",
         800: '800px',
-                700: '700px',
+        700: '700px',
         580: '580px',
         600: '600px',
         900: '900px',

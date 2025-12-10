@@ -85,7 +85,7 @@ export const LanguageSelector = ({
 			</DropdownMenuTrigger>
 			<DropdownMenuContent
 				className="min-w-10 rounded-sm border-gray-100"
-				align="start"
+				align="center"
 			>
 				<DropdownMenuGroup>
 					{LANGUAGES.map((lang) => (
@@ -98,10 +98,6 @@ export const LanguageSelector = ({
 							onClick={() => handleChangeLanguage(lang.value)}
 						>
 							<div className="flex w-full items-center justify-start gap-2">
-								<FlagComponent
-									country={lang.countryCode}
-									countryName={lang.label}
-								/>
 								<p className="text-sm">{t(lang.label)}</p>
 							</div>
 						</DropdownMenuItem>

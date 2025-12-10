@@ -2,12 +2,13 @@ import { lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
-import GeneralDashboardStats from "@/pages/dashboard/general";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
+const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
+const SignUpPage = lazy(() => import("@/pages/auth/register"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
@@ -17,15 +18,31 @@ const MakeAppointmentPage = lazy(
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
+const AuthLayout = lazy(
+	() => import("@/components/layout/auth"),
+);
+const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
 const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const SettingsSidebarPage = lazy(
-	() => import("@/pages/dashboard/settings-sidebar"),
-);
+const SettingsPage = lazy(() => import("@/pages/dashboard/settings-sidebar"));
 const ComponentsView = lazy(() => import("@/pages/components/view"));
-const Specialists = lazy(() => import("@/pages/main-landing/pages/specialists"));
+const Specialists = lazy(
+	() => import("@/pages/main-landing/pages/specialists"),
+);
+const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
+const PharmaciesPage = lazy(
+	() => import("@/pages/main-landing/pages/pharmacies"),
+);
+
+const SpecialistsAccountPage = lazy(
+	() => import("@/pages/main-landing/pages/specialist-profile"),
+);
+
+const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
+const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
+const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
 
 export function RouterProvider() {
 	return (
@@ -33,12 +50,25 @@ export function RouterProvider() {
 			<Routes>
 				<Route element={<ErrorBoundaryLayout />}>
 					<Route element={<SuspenseLayout />}>
-						<Route path="/auth/login" element={<LoginPage />} />
+						<Route path="/error/404" element={<NotFound />} />
+						<Route path="/error/401" element={<Unauthorized />} />
+						<Route path="/error/maintenance" element={<Maintenance />} />
+
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
+							<Route path="/pharmacies" element={<PharmaciesPage />} />
+							<Route path="/specialists" element={<Specialists />} />
+							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 						</Route>
+						{/* Register layout */}
+						<Route element={<AuthLayout />}>
+							<Route path="/auth/login" element={<LoginPage />} />
+							<Route path="/auth/login-sms" element={<LoginSMS />} />
+							<Route path="/auth/sign-up" element={<SignUpPage />} />
+							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+						</Route>
+
 						<Route path="/components-view" element={<ComponentsView />} />
-						<Route path="/all-specialists" element={<Specialists />} />
 
 						<Route element={<PrivateRoute allowedRoles={[]} />}>
 							<Route element={<DashboardLayout />}>
@@ -51,9 +81,11 @@ export function RouterProvider() {
 								<Route path="/documents" element={<Documents />} />
 								<Route path="/visits" element={<VisitsPage />} />
 								<Route path="/prescriptions" element={<PrescriptionsPage />} />
-								<Route path="/settings-sidebar" element={<SettingsSidebarPage />} />
+								<Route path="/settings" element={<SettingsPage />} />
 							</Route>
 						</Route>
+
+						<Route path="*" element={<NotFound />} />
 					</Route>
 				</Route>
 			</Routes>
