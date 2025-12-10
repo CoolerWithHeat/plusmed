@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-export function NotFoundError() {
+export default function NotFoundError() {
 	const navigate = useNavigate();
 	return (
 		<div className="h-svh">

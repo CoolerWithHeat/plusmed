@@ -27,7 +27,7 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
-        background: "var(--background)",
+        background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         "layout-background": "hsl(var(--layout-background))",
         active: "hsl(var(--active))",
@@ -39,7 +39,7 @@ export default {
         "vibe-pure-pink": "hsl(var(--vibe-pure-pink))",
         "line": "var(--line)",
         primary: {
-          DEFAULT: "var(--primary)",
+          DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {

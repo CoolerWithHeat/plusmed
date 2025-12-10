@@ -80,14 +80,14 @@ const SymptomsCarousel = () => {
 						</CarouselContent>
 
 						<CarouselPrevious
-							iconSize={40}
+							iconSize={24}
 							variant={"customizable"}
-							className="left-0 md:-left-6 h-10 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5 has-[>svg]:px-5"
+							className="left-0 md:-left-6 w-10 h-10 p-0  bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
 						/>
 						<CarouselNext
-							iconSize={40}
+							iconSize={24}
 							variant={"customizable"}
-							className="right-0 h-10 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5 has-[>svg]:px-5"
+							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
 						/>
 					</Carousel>
 				</div>

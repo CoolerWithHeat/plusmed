@@ -21,9 +21,7 @@ const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
 const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const SettingsPage = lazy(
-	() => import("@/pages/dashboard/settings-sidebar"),
-);
+const SettingsPage = lazy(() => import("@/pages/dashboard/settings-sidebar"));
 const ComponentsView = lazy(() => import("@/pages/components/view"));
 const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
@@ -32,12 +30,20 @@ const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
 
+const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
+const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
+const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
+
 export function RouterProvider() {
 	return (
 		<Router>
 			<Routes>
 				<Route element={<ErrorBoundaryLayout />}>
 					<Route element={<SuspenseLayout />}>
+						<Route path="/error/404" element={<NotFound />} />
+						<Route path="/error/401" element={<Unauthorized />} />
+						<Route path="/error/maintenance" element={<Maintenance />} />
+
 						<Route path="/auth/login" element={<LoginPage />} />
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
@@ -60,6 +66,8 @@ export function RouterProvider() {
 								<Route path="/settings" element={<SettingsPage />} />
 							</Route>
 						</Route>
+
+						<Route path="*" element={<NotFound />} />
 					</Route>
 				</Route>
 			</Routes>
