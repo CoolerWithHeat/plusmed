@@ -38,7 +38,7 @@ export default {
         "text-color": "hsl(var(--text-color))",
         "vibe-pure-pink": "hsl(var(--vibe-pure-pink))",
         primary: {
-          DEFAULT: "hsl(var(--primary))",
+          DEFAULT: "var(--primary)",
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
@@ -72,7 +72,12 @@ export default {
         400: "400px",
         350: "350px",
         300: "300px",
-        px: "1px", 800: '800px',
+        px: "1px",
+        800: '800px',
+        580: '580px',
+        600: '600px',
+        700: '700px',
+        900: '900px'
       },
       height: {
         500: "500px",
@@ -82,6 +87,10 @@ export default {
         250: "250px",
         200: "200px",
         800: '800px',
+                700: '700px',
+        580: '580px',
+        600: '600px',
+        900: '900px',
         px: "1px",
       },
       maxWidth: {
@@ -89,6 +98,8 @@ export default {
         400: "400px",
         300: "300px",
         350: "350px",
+        600: '600px',
+        900: '900px',
         px: "1px",
       },
       minWidth: {

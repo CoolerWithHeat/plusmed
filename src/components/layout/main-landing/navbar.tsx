@@ -1,9 +1,8 @@
-import { Link } from "@radix-ui/react-navigation-menu";
 import { motion } from "framer-motion";
-import { TextAlignJustify } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import MenuIcon from "@/components/icons/menu";
 import {
 	NavigationMenu,
 	NavigationMenuItem,
@@ -58,81 +57,111 @@ export const Navbar = () => {
 		},
 	];
 
+	function handleSignUp() {
+		setIsOpen(false);
+		navigate("/auth/sign-up");
+	}
+
+	function handleSignIn() {
+		setIsOpen(false);
+		navigate("/auth/login");
+	}
+
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
 			<NavigationMenu className="mx-auto">
 				<NavigationMenuList className="container h-14 w-screen flex justify-between mx-auto">
 					<NavigationMenuItem className="font-bold flex">
-						<Link href="/">
+						<Link to="/">
 							<Logo />
 						</Link>
 					</NavigationMenuItem>
 
-					<span className="flex xl:hidden">
+					<span className="flex xl:hidden gap-4 items-center">
+						<LanguageSelector />
 						<Sheet open={isOpen} onOpenChange={setIsOpen}>
 							<SheetTrigger className="px-2">
-								<TextAlignJustify
-									className="flex xl:hidden h-5 w-5"
-									onClick={() => setIsOpen(true)}
-								>
-									<span className="sr-only">Menu Icon</span>
-								</TextAlignJustify>
+								<MenuIcon />
 							</SheetTrigger>
-
 							<SheetContent side={"left"}>
 								<SheetHeader>
 									<Logo />
 								</SheetHeader>
-								<nav className="flex flex-col justify-center items-center gap-10 mt-4">
+								<nav className="flex flex-col justify-center items-center gap-6 mt-4">
 									{routeList.map(({ href, label }: RouteProps, i) => (
 										<Link
 											rel="noreferrer noopener"
-											href={href}
+											to={href}
 											key={i}
-											className={`text-xl ${buttonVariants({
+											className={`text-xl font-sans font-medium ${buttonVariants({
 												variant: "ghost",
 											})}`}
+											onClick={() => setIsOpen(false)}
 										>
 											{label}
 										</Link>
 									))}
+									<div className="flex flex-col gap-4 w-full px-4 mt-6">
+										<Button
+											variant="ghost"
+											className="font-semibold w-max-content mx-auto font-sans text-lg"
+											onClick={handleSignUp}
+										>
+											{t("actions.sign-up")}
+										</Button>
+										<Button
+											className="w-max-content mx-auto font-sans text-lg"
+											onClick={handleSignIn}
+										>
+											{t("actions.login")}
+										</Button>
+									</div>
 								</nav>
 							</SheetContent>
 						</Sheet>
 					</span>
 
 					<nav
-						className="hidden md:flex gap-2"
+						className="hidden xl:flex gap-2"
 						onPointerLeave={() => setActiveIndex(null)}
 					>
 						{routeList.map((route: RouteProps, idx) => (
-							<motion.div key={route.label}>
-								<a
-									href={route.href}
+							<motion.div key={route.label} className="relative">
+								<Link
+									to={route.href}
 									onPointerEnter={() => setActiveIndex(idx)}
 									onClick={() => setActiveIndex(idx)}
-									className="relative px-4 py-3 text-sm z-20 text-foreground"
+									className="relative px-4 py-3 text-sm text-foreground font-semibold"
 								>
-									{activeIndex === idx && (
-										<motion.div
-											layoutId="active"
-											className="absolute inset-0 -z-10 rounded-lg bg-[hsl(0,0%,93%)]"
-											transition={{
-												type: "spring",
-												stiffness: 153,
-												damping: 28,
-											}}
-										/>
-									)}
-									<span className=" z-20">{route.label}</span>
-								</a>
+									<span className="relative z-20">{route.label}</span>
+								</Link>
+								{activeIndex === idx && (
+									<motion.div
+										layoutId="active"
+										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)]"
+										style={{ zIndex: 10 }}
+										transition={{
+											type: "spring",
+											stiffness: 153,
+											damping: 28,
+										}}
+									/>
+								)}
 							</motion.div>
 						))}
 					</nav>
 					<div className="hidden xl:flex gap-2">
 						<LanguageSelector />
-						<Button variant="ghost">{t("actions.sign-up")}</Button>
-						<Button onClick={() => navigate('/auth/login')}>{t("actions.login")}</Button>
+						<Button
+							variant="ghost"
+							className="font-semibold"
+							onClick={() => navigate("/auth/sign-up")}
+						>
+							{t("actions.sign-up")}
+						</Button>
+						<Button onClick={() => navigate("/auth/login")}>
+							{t("actions.login")}
+						</Button>
 					</div>
 				</NavigationMenuList>
 			</NavigationMenu>

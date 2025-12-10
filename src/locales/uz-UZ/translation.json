@@ -69,12 +69,11 @@
 				"slide2": {
 					"title": "24/7 Shifokor bilan bog‘lanish",
 					"description": "Xavfsiz telemeditsina platformasi orqali uyingizdan istalgan vaqtda professional shifokorlar bilan bog‘laning."
-				},
-				"slide3": {
-					"title": "Tibbiy tarixni kuzatish",
-					"description": "Barcha tibbiy ma'lumotlaringiz saqlanadi va har doim bir joydan kirish mumkin bo‘ladi."
 				}
 			}
+		},
+		"online-consulution": {
+			"ways-to-use-online-consultation": "Onlayn maslahat xizmatidan foydalanish usullari"
 		},
 		"specialists": {
 			"title": "Mutaxassisni tanlang",

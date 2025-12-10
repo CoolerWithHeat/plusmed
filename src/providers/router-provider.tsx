@@ -4,6 +4,7 @@ import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import GeneralDashboardStats from "@/pages/dashboard/general";
 import { SuspenseLayout } from "@/providers/suspense-layout";
+import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const DashboardPage = lazy(() => import("@/pages/dashboard"));
@@ -24,6 +25,7 @@ const SettingsSidebarPage = lazy(
 	() => import("@/pages/dashboard/settings-sidebar"),
 );
 const ComponentsView = lazy(() => import("@/pages/components/view"));
+const Specialists = lazy(() => import("@/pages/main-landing/pages/specialists"));
 
 export function RouterProvider() {
 	return (
@@ -36,20 +38,21 @@ export function RouterProvider() {
 							<Route path="/" element={<MainLanding />} />
 						</Route>
 						<Route path="/components-view" element={<ComponentsView />} />
+						<Route path="/all-specialists" element={<Specialists />} />
 
-						{/* <Route element={<PrivateRoute allowedRoles={[]} />}> */}
-						<Route element={<DashboardLayout />}>
-							<Route path="/dashboard" element={<DashboardPage />} />
-							<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
-							<Route path="/credits-cards" element={<CreditsCardsPage />} />
-							<Route path="/make-appointment" element={<MakeAppointmentPage />} />
-							<Route path="/payment-history" element={<PaymentHistoryPage />} />
-							<Route path="/records" element={<RecordsPage />} />
-							<Route path="/documents" element={<Documents />} />
-							<Route path="/visits" element={<VisitsPage />} />
-							<Route path="/prescriptions" element={<PrescriptionsPage />} />
-							<Route path="/settings-sidebar" element={<SettingsSidebarPage />} />
-							{/* </Route> */}
+						<Route element={<PrivateRoute allowedRoles={[]} />}>
+							<Route element={<DashboardLayout />}>
+								<Route path="/dashboard" element={<DashboardPage />} />
+								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
+								<Route path="/credits-cards" element={<CreditsCardsPage />} />
+								<Route path="/make-appointment" element={<MakeAppointmentPage />} />
+								<Route path="/payment-history" element={<PaymentHistoryPage />} />
+								<Route path="/records" element={<RecordsPage />} />
+								<Route path="/documents" element={<Documents />} />
+								<Route path="/visits" element={<VisitsPage />} />
+								<Route path="/prescriptions" element={<PrescriptionsPage />} />
+								<Route path="/settings-sidebar" element={<SettingsSidebarPage />} />
+							</Route>
 						</Route>
 					</Route>
 				</Route>
