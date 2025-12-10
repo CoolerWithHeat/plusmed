@@ -12,12 +12,12 @@ import { Command, CommandGroup, CommandItem, CommandList } from "./command";
 import { Input } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
-const phoneInputVariants = cva(
+export const phoneVariants = cva(
 	"flex items-center h-10 rounded-xl text-sm font-normal w-full",
 	{
 		variants: {
 			variant: {
-				default: "bg-background disabled:bg-accent",
+				default: "bg-accent disabled:bg-accent",
 				outline:
 					"bg-background border border-accent focus-visible:border-accent/50 dark:bg-background dark:border-input dark:hover:bg-background/50",
 			},
@@ -28,7 +28,7 @@ const phoneInputVariants = cva(
 	},
 );
 
-type PhoneVariantProps = VariantProps<typeof phoneInputVariants>;
+type PhoneVariantProps = VariantProps<typeof phoneVariants>;
 
 type PhoneInputProps = Omit<
 	React.ComponentProps<"input">,
@@ -66,7 +66,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					ref={ref}
 					defaultCountry={defaultCountry}
 					limitMaxLength
-					className={cn(phoneInputVariants({ variant }), containerClassName)}
+					className={cn(phoneVariants({ variant }), containerClassName)}
 					flagComponent={FlagComponent}
 					labels={locale}
 					addInternationalOption={false}
@@ -77,7 +77,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					inputComponent={InputComponent}
 					numberInputProps={{
 						className: cn(
-							phoneInputVariants({ variant }),
+							phoneVariants({ variant }),
 							"rounded-s-none rounded-e-lg w-full",
 							className,
 						),
@@ -86,7 +86,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					initialValueFormat="national"
 					countrySelectProps={{
 						className: cn(
-							phoneInputVariants({ variant }),
+							phoneVariants({ variant }),
 							"flex gap-x-2 border-ac items-center h-11 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed",
 						),
 					}}
@@ -104,7 +104,7 @@ const InputComponent = React.forwardRef<
 		activeSeparator: boolean;
 		size?: "sm" | "md" | "lg";
 	}
->(({ className, activeSeparator, size = "md", ...props }, ref) => {
+>(({ className, ...props }, ref) => {
 	return (
 		<div className={cn("flex items-center gap-1 w-full")}>
 			<Input className={className} ref={ref} {...props} />
@@ -133,7 +133,7 @@ const CountrySelect = ({
 		<Popover modal={true}>
 			<PopoverTrigger asChild>
 				<Button
-					variant="outline"
+					variant="ghost"
 					type="button"
 					className={cn(
 						"flex justify-between border border-accent max-w-20 gap-1 rounded-none rounded-l-sm hover:bg-background focus:ring-1",
@@ -142,7 +142,7 @@ const CountrySelect = ({
 					disabled={disabled}
 				>
 					{selectedCountry && (
-						<span className="text-sm text-pale-green-1000">
+						<span className="text-base text-pale-green-1000">
 							{`+${RPNInput.getCountryCallingCode(selectedCountry)}`}
 						</span>
 					)}

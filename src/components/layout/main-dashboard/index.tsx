@@ -1,8 +1,4 @@
-import {
-	SidebarInset,
-	SidebarProvider,
-	SidebarTrigger,
-} from "@/components/ui/sidebar"
+import { Outlet } from "react-router-dom";
 
 import {
 	Breadcrumb,
@@ -10,11 +6,15 @@ import {
 	BreadcrumbLink,
 	BreadcrumbList,
 	BreadcrumbPage,
-	BreadcrumbSeparator
-} from "@/components/ui/breadcrumb"
+	BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 
-import { Separator } from "@/components/ui/separator"
-import { Outlet } from "react-router-dom"
+import { Separator } from "@/components/ui/separator";
+import {
+	SidebarInset,
+	SidebarProvider,
+	SidebarTrigger,
+} from "@/components/ui/sidebar";
 
 export default function Page() {
 	return (
@@ -28,9 +28,7 @@ export default function Page() {
 						<Breadcrumb>
 							<BreadcrumbList>
 								<BreadcrumbItem>
-									<BreadcrumbLink href="#">
-										Building Your Application
-									</BreadcrumbLink>
+									<BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
 								</BreadcrumbItem>
 								<BreadcrumbSeparator />
 								<BreadcrumbItem>
@@ -43,5 +41,5 @@ export default function Page() {
 				<Outlet />
 			</SidebarInset>
 		</SidebarProvider>
-	)
+	);
 }

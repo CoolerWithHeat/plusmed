@@ -141,28 +141,28 @@ export default function UserProfile({
                   className="bg-primary hover:bg-primary/90 rounded-xl h-12 w-14"
                   onClick={onShare}
                 >
-                  <Share2 className="w-7 h-7" />
+                  <Share2 className="w-6 h-6" />
                 </Button>
                 <Button
                   size="icon"
                   className="bg-primary hover:bg-primary/90 rounded-xl h-12 w-14"
                   onClick={onMessage}
                 >
-                  <MessageCircleMore className="w-7 h-7" />
+                  <MessageCircleMore className="w-6 h-6" />
                 </Button>
                 <Button
                   size="icon"
                   className="bg-primary hover:bg-primary/90 rounded-xl h-12 w-14"
                   onClick={onCall}
                 >
-                  <Phone className="w-7 h-7" />
+                  <Phone className="w-6 h-6" />
                 </Button>
                 <Button
                   size="icon"
-                  className="bg-vibe-pure-pink hover:bg-vibe-pure-pink text-primary rounded-xl h-12 w-full"
+                  className="bg-vibe-pure-pink hover:bg-vibe-pure-pink text-primary rounded-xl h-12 w-14"
                   onClick={onBookAppointment}
                 >
-                  <CalendarDays className="w-7 h-7" />
+                  <CalendarDays className="w-9 h-9" />
                 </Button>
               </div>
             </div>
