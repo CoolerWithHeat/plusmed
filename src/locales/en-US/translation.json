@@ -64,7 +64,6 @@
 			"headache": "Headache",
 			"lung": "Lung disease",
 			"hormonal": "Hormonal disorders"
-
 		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
@@ -112,8 +111,8 @@
 			"all-specialists": "All experts"
 		},
 		"pharmacies": {
-			"title": "All pharmacies", 
-			"work-hours": "Work Hours", 
+			"title": "All pharmacies",
+			"work-hours": "Work Hours",
 			"address": "Address"
 		}
 	},

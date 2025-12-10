@@ -111,8 +111,8 @@
 			"all-specialists": "Все эксперты"
 		},
 		"pharmacies": {
-			"title": "Все аптеки", 
-			"work-hours": "Рабочие время", 
+			"title": "Все аптеки",
+			"work-hours": "Рабочие время",
 			"address": "Адрес"
 		}
 	},

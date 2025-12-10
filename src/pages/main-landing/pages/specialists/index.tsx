@@ -32,7 +32,9 @@ const Specialists = () => {
 					</BreadcrumbList>
 				</Breadcrumb>
 
-				<H2 className="border-none font-montserrat lg:text-xl py-0">Barcha mutaxasislar</H2>
+				<H2 className="border-none font-montserrat lg:text-xl py-0">
+					Barcha mutaxasislar
+				</H2>
 			</div>
 			<div className="flex flex-col gap-2">
 				<div className="max-w-400">

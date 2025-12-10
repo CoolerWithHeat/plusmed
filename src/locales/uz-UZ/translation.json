@@ -65,7 +65,7 @@
 			"lung": "O'pka kasalligi",
 			"hormonal": " Gormonal kasalliklar"
 		},
-	
+
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
 			"cta": "Shifokor qabuliga yozilish",
@@ -112,8 +112,8 @@
 			"all-specialists": "Barcha mutaxassislar"
 		},
 		"pharmacies": {
-			"title": "Barcha dorixonalar", 
-			"work-hours": "Ish vaqti", 
+			"title": "Barcha dorixonalar",
+			"work-hours": "Ish vaqti",
 			"address": "Manzil"
 		}
 	},
