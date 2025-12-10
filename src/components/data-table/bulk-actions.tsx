@@ -9,7 +9,7 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { Button } from "../ui";
+import { Button } from "..";
 
 type DataTableBulkActionsProps<TData> = {
 	table: Table<TData>;

@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import { H3 } from "@/components/typography";
 import {
 	Card,
 	CardContent,
@@ -8,7 +7,8 @@ import {
 	CarouselItem,
 	CarouselNext,
 	CarouselPrevious,
-} from "@/components/ui";
+} from "@/components";
+import { H3 } from "@/components/typography";
 
 interface SymptomCardProps {
 	disease: string;

@@ -1,7 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components";
 import { Logo } from "@/components/common/logo";
-import { Button } from "@/components/ui";
 import {
 	SidebarMenu,
 	SidebarMenuButton,
@@ -24,7 +24,7 @@ export function AppTitle() {
 						<Link
 							to="/"
 							onClick={() => setOpenMobile(false)}
-							className="grid flex-1 text-start text-sm leading-tight bg-red-700"
+							className="grid flex-1 text-start text-sm leading-tight"
 						>
 							<Logo />
 						</Link>

@@ -14,7 +14,7 @@
 		"payment-history": "Payment History",
 		"prescriptions": "My Prescriptions",
 		"settings": "Settings", 
-		"users": "Doctors"
+		"users": "Users"
 	},
 	"actions": {
 		"login": "Log In",
@@ -70,14 +70,12 @@
 				"slide2": {
 					"title": "24/7 Doctor Access",
 					"description": "Connect with professional doctors anytime from your home using our secure telemedicine platform."
-				},
-				"slide3": {
-					"title": "Medical History Tracking",
-					"description": "All your medical records are saved and accessible anytime in one secure location."
 				}
 			}
 		},
-		
+		"online-consulution": {
+			"ways-to-use-online-consultation": "Ways to use the online consultation service"
+		},
 		"specialists": {
 			"title": "CHOOSE A SPECIALIST",
 			"gynecologist": "Gynecologist",
@@ -104,7 +102,7 @@
 			"gastroenterologist-description": "Heart specialist",
 			"therapist-description": "Specialist in dealing with movement system disorders",
 			"otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.", 
-			"all-specialists": "Barcha mutaxassislar"
+			"all-specialists": "All experts"
 		}
 	}
 }
