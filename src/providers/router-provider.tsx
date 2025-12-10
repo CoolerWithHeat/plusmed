@@ -26,7 +26,6 @@ const ComponentsView = lazy(() => import("@/pages/components/view"));
 const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
 );
-const UserProfile = lazy(() => import("@/pages/main-landing/pages/user-account"));
 const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
@@ -48,7 +47,6 @@ export function RouterProvider() {
 						<Route path="/auth/login" element={<LoginPage />} />
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
-							<Route path="/profile/:slug" element={<UserProfile />} />
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
 						</Route>
 						<Route path="/components-view" element={<ComponentsView />} />
