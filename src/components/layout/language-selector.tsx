@@ -73,7 +73,6 @@ export const LanguageSelector = ({
      hover:bg-primary/50`,
 					className,
 				)}
-
 			>
 				<div className="flex items-center justify-center">
 					<FlagComponent
@@ -98,10 +97,7 @@ export const LanguageSelector = ({
 							onClick={() => handleChangeLanguage(lang.value)}
 						>
 							<div className="flex w-full items-center justify-start gap-2">
-								<FlagComponent
-									country={lang.countryCode}
-									countryName={lang.label}
-								/>
+								<FlagComponent country={lang.countryCode} countryName={lang.label} />
 								<p className="text-sm">{t(lang.label)}</p>
 							</div>
 						</DropdownMenuItem>

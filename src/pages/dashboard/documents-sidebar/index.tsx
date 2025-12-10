@@ -1,9 +1,3 @@
-
-
 export default function Documents() {
-  return (
-    <div>documents
-    
-    </div>
-  )
+	return <div>documents</div>;
 }

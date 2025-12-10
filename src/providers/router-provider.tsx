@@ -25,7 +25,9 @@ const SettingsSidebarPage = lazy(
 	() => import("@/pages/dashboard/settings-sidebar"),
 );
 const ComponentsView = lazy(() => import("@/pages/components/view"));
-const Specialists = lazy(() => import("@/pages/main-landing/pages/specialists"));
+const Specialists = lazy(
+	() => import("@/pages/main-landing/pages/specialists"),
+);
 
 export function RouterProvider() {
 	return (

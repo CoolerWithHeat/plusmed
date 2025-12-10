@@ -42,7 +42,9 @@ export default function HeroStats() {
 					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
 					<PlayMarket width={27} height={27} fill="black" />
-					<span className="sm:text-sm text-base font-semibold font-montserrat">PlayMarket</span>
+					<span className="sm:text-sm text-base font-semibold font-montserrat">
+						PlayMarket
+					</span>
 				</button>
 
 				<button
@@ -51,7 +53,9 @@ export default function HeroStats() {
 					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
 					<AppStore width={27} height={27} fill="black" />
-					<span className="sm:text-sm text-base font-semibold font-montserrat">AppStore</span>
+					<span className="sm:text-sm text-base font-semibold font-montserrat">
+						AppStore
+					</span>
 				</button>
 			</div>
 		</div>

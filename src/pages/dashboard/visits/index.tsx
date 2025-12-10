@@ -1,6 +1,3 @@
-
 export default function VisitsPage() {
-  return (
-    <div>visits</div>
-  )
+	return <div>visits</div>;
 }

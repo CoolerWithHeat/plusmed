@@ -1,6 +1,3 @@
-
 export default function SettingsSidebarPage() {
-  return (
-    <div>SettingsSidebar</div>
-  )
+	return <div>SettingsSidebar</div>;
 }
