@@ -1,6 +1,3 @@
-
 export default function RecordsPage() {
-  return (
-    <div>records</div>
-  )
+	return <div>records</div>;
 }

@@ -69,7 +69,6 @@ export function LayoutProvider({ children }: LayoutProviderProps) {
 		defaultVariant: DEFAULT_VARIANT,
 		variant,
 		setVariant,
-
 	};
 
 	return <LayoutContext value={contextValue}>{children}</LayoutContext>;

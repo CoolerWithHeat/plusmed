@@ -56,7 +56,6 @@ export function getPageNumbers(currentPage: number, totalPages: number) {
 	return rangeWithDots;
 }
 
-
 export const openLink = (url: string) => {
-  window.open(url, "_blank", "noopener,noreferrer");
+	window.open(url, "_blank", "noopener,noreferrer");
 };

@@ -1,7 +1,3 @@
-
-
 export default function PrescriptionsPage() {
-  return (
-    <div>prescriptions</div>
-  )
+	return <div>prescriptions</div>;
 }

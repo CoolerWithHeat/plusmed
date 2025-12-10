@@ -9,8 +9,7 @@ import { H3 } from "@/components/typography";
 const OnlineAdvice = () => {
 	const [active, setActive] = useState(0);
 	const { t } = useTranslation();
-	
-	
+
 	const slides = [
 		{
 			title: t("landing-parts.onlineAdvice.slides.slide1.title"),

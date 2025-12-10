@@ -1,16 +1,15 @@
+import { useTranslation } from "react-i18next";
 import {
 	Sidebar,
-	SidebarRail,
 	SidebarContent,
 	SidebarHeader,
 	SidebarProvider,
+	SidebarRail,
 } from "@/components/ui/sidebar";
-
 import { useLayout } from "@/contexts/layout-provider";
 import { AppTitle } from "./app-title";
 import { sidebarData } from "./data/sidebar-data";
 import { NavGroup } from "./nav-group";
-import { useTranslation } from "react-i18next";
 
 export function AppSidebar() {
 	const { collapsible, variant } = useLayout();

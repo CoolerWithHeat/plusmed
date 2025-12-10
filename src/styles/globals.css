@@ -86,6 +86,8 @@
 	--vibrant-orange: 34 94% 30%;
 	--levender: 267.69 95.12% 91.96%;
 	--breadcrumb-inactive: 216 23.81% 95.88%;
+	--brand-blue: 219 96% 36%;
+	--brand-blue-foreground: 0 0% 100%;
 
 	/* Sidebar colors */
 	--sidebar: var(--background);
