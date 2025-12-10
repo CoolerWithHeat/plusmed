@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Logo } from "@/components/common/logo";
 import AppleIcon from "@/components/icons/apple-icon";
 import GoogleIcon from "@/components/icons/google";
@@ -5,8 +7,6 @@ import { LanguageSelector } from "@/components/layout/language-selector";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { useState } from "react";
-import { Link } from "react-router-dom";
 import loginImage from "../../../public/images/login-image1.png";
 
 export default function LoginPage() {

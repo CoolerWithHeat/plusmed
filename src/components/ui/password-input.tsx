@@ -1,5 +1,3 @@
-"use client";
-
 import { Eye, EyeOff } from "lucide-react";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
@@ -28,15 +26,11 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
 					<Button
 						type="button"
 						variant="ghost"
-						size="icon"
+						size="icon-xl"
 						className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
 						onClick={togglePasswordVisibility}
 					>
-						{showPassword ? (
-							<EyeOff className="h-4 w-4" />
-						) : (
-							<Eye className="h-4 w-4" />
-						)}
+						{showPassword ? <EyeOff /> : <Eye />}
 						<span className="sr-only">
 							{showPassword ? "Parolni yashirish" : "Parolni ko'rsatish"}
 						</span>
