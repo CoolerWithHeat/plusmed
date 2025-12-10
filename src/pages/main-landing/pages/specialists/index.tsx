@@ -20,7 +20,7 @@ const Specialists = () => {
 	return (
 		<section className="overflow-hidden py-6">
 			<div className="container mx-auto">
-				<div className="*:my-6">
+				<div className="*:my-3">
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">
@@ -37,12 +37,12 @@ const Specialists = () => {
 						Barcha mutaxasislar
 					</H2>
 				</div>
-				<div className="flex flex-col gap-2">
+				<div className="flex flex-col gap-3">
 					<div className="max-w-400">
-						<InputGroup>
+						<InputGroup>   
 							<InputGroupInput placeholder="Search..." />
 							<InputGroupAddon>
-								<Search />
+								<Search size={20} />
 							</InputGroupAddon>
 						</InputGroup>
 					</div>

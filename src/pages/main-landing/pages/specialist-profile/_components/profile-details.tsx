@@ -54,7 +54,7 @@ export default function UserProfile({
 			<div className="mx-auto">
 				<div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-8">
 					<div>
-						<div className="bg-white rounded-2xl">
+						<div className="bg-background rounded-2xl">
 							<h1 className="text-[24px] font-bold font-montserrat leading-[29px] mb-6">
 								{name}
 							</h1>
