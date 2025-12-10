@@ -18,8 +18,8 @@ const MakeAppointmentPage = lazy(
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
-const LoginLayout = lazy(
-	() => import("@/components/layout/login/login-layout"),
+const AuthLayout = lazy(
+	() => import("@/components/layout/auth"),
 );
 const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
@@ -61,7 +61,7 @@ export function RouterProvider() {
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 						</Route>
 						{/* Register layout */}
-						<Route element={<LoginLayout />}>
+						<Route element={<AuthLayout />}>
 							<Route path="/auth/login" element={<LoginPage />} />
 							<Route path="/auth/login-sms" element={<LoginSMS />} />
 							<Route path="/auth/sign-up" element={<SignUpPage />} />
