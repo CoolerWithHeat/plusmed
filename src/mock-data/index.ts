@@ -82,7 +82,7 @@ export const pharmacies = [
 		name: "Medicenter",
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
-		days: "Monday-Friday",
+		days: "Monday-Friday", 
 	},
 	{
 		name: "Medicenter",

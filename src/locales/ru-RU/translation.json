@@ -104,7 +104,9 @@
 			"all-specialists": "Все эксперты"
 		},
 		"pharmacies": {
-			"title": "Все аптеки"
+			"title": "Все аптеки", 
+			"work-hours": "Рабочие время", 
+			"address": "Адрес"
 		}
 	}
 }

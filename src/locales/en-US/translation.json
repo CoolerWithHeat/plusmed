@@ -58,7 +58,6 @@
 		"specialists-carousel": {
 			"title": "What bothers you?"
 		},
-
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
 			"cta": "Shifokor qabuliga yozilish",
@@ -105,7 +104,9 @@
 			"all-specialists": "All experts"
 		},
 		"pharmacies": {
-			"title": "All pharmacies"
+			"title": "All pharmacies", 
+			"work-hours": "Work Hours", 
+			"address": "Address"
 		}
 	}
 }

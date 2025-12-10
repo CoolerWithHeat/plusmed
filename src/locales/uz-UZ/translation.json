@@ -104,7 +104,9 @@
 			"all-specialists": "Barcha mutaxassislar"
 		},
 		"pharmacies": {
-			"title": "Barcha dorixonalar"
+			"title": "Barcha dorixonalar", 
+			"work-hours": "Ish vaqti", 
+			"address": "Manzil"
 		}
 	}
 }
