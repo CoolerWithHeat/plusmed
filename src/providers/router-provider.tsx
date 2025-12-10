@@ -30,6 +30,10 @@ const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
 
+const SpecialistsAccountPage = lazy(
+	() => import("@/pages/main-landing/pages/specialist-profile"),
+);
+
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
@@ -48,9 +52,10 @@ export function RouterProvider() {
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
+							<Route path="/specialists" element={<Specialists />} />
+							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 						</Route>
 						<Route path="/components-view" element={<ComponentsView />} />
-						<Route path="/specialists" element={<Specialists />} />
 
 						<Route element={<PrivateRoute allowedRoles={[]} />}>
 							<Route element={<DashboardLayout />}>

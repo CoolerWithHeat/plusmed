@@ -28,7 +28,7 @@ export default function LoginPage() {
 				</div>
 				<div className="max-w-[360px] mx-auto p-0 flex flex-col space-y-3">
 					<h3 className="text-[20px] font-bold">Kirish</h3>
-					<p className="text-[14px] font-semibold text-[#000D24B2]">
+					<p className="text-sm font-semibold text-[#000D24B2]">
 						Tadiqlash uchun telefon raqamingiz va parolni kiriting
 					</p>
 					<PhoneInput className="h-11" />
