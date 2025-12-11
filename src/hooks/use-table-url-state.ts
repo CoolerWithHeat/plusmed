@@ -4,20 +4,11 @@ import type {
 	PaginationState,
 } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
 type SearchRecord = Record<string, unknown>;
 
-export type NavigateFn = (opts: {
-	search:
-		| true
-		| SearchRecord
-		| ((prev: SearchRecord) => Partial<SearchRecord> | SearchRecord);
-	replace?: boolean;
-}) => void;
-
 type UseTableUrlStateParams = {
-	search: SearchRecord;
-	navigate: NavigateFn;
 	pagination?: {
 		pageKey?: string;
 		pageSizeKey?: string;
@@ -65,12 +56,65 @@ type UseTableUrlStateReturn = {
 	) => void;
 };
 
+// Helper function to parse URL search params into an object
+function parseSearchParams(searchString: string): SearchRecord {
+	const params = new URLSearchParams(searchString);
+	const result: SearchRecord = {};
+	
+	params.forEach((value, key) => {
+		// Try to parse numbers
+		if (!isNaN(Number(value)) && value.trim() !== '') {
+			result[key] = Number(value);
+		} 
+		// Try to parse arrays (assuming comma-separated values)
+		else if (value.includes(',')) {
+			const arrayValue = value.split(',').map(v => v.trim()).filter(v => v !== '');
+			result[key] = arrayValue;
+		}
+		// Keep as string
+		else {
+			result[key] = value;
+		}
+	});
+	
+	return result;
+}
+
+// Helper function to convert object to URL search params
+function toSearchParams(obj: SearchRecord): string {
+	const params = new URLSearchParams();
+	
+	Object.entries(obj).forEach(([key, value]) => {
+		if (value === undefined || value === null || value === '') {
+			return;
+		}
+		
+		if (Array.isArray(value)) {
+			if (value.length > 0) {
+				params.set(key, value.join(','));
+			}
+		} else if (typeof value === 'number' || typeof value === 'string') {
+			params.set(key, String(value));
+		}
+		// Add support for boolean if needed
+		else if (typeof value === 'boolean') {
+			params.set(key, String(value));
+		}
+	});
+	
+	return params.toString();
+}
+
 export function useTableUrlState(
 	params: UseTableUrlStateParams,
 ): UseTableUrlStateReturn {
+	const navigate = useNavigate();
+	const { search: searchString } = useLocation();
+	
+	// Parse search params once
+	const searchParams = useMemo(() => parseSearchParams(searchString), [searchString]);
+	
 	const {
-		search,
-		navigate,
 		pagination: paginationCfg,
 		globalFilter: globalFilterCfg,
 		columnFilters: columnFiltersCfg = [],
@@ -89,7 +133,7 @@ export function useTableUrlState(
 	const initialColumnFilters: ColumnFiltersState = useMemo(() => {
 		const collected: ColumnFiltersState = [];
 		for (const cfg of columnFiltersCfg) {
-			const raw = (search as SearchRecord)[cfg.searchKey];
+			const raw = searchParams[cfg.searchKey];
 			const deserialize = cfg.deserialize ?? ((v: unknown) => v);
 			if (cfg.type === "string") {
 				const value = (deserialize(raw) as string) ?? "";
@@ -105,36 +149,35 @@ export function useTableUrlState(
 			}
 		}
 		return collected;
-	}, [columnFiltersCfg, search]);
+	}, [columnFiltersCfg, searchParams]);
 
 	const [columnFilters, setColumnFilters] =
 		useState<ColumnFiltersState>(initialColumnFilters);
 
 	const pagination: PaginationState = useMemo(() => {
-		const rawPage = (search as SearchRecord)[pageKey];
-		const rawPageSize = (search as SearchRecord)[pageSizeKey];
+		const rawPage = searchParams[pageKey];
+		const rawPageSize = searchParams[pageSizeKey];
 		const pageNum = typeof rawPage === "number" ? rawPage : defaultPage;
 		const pageSizeNum =
 			typeof rawPageSize === "number" ? rawPageSize : defaultPageSize;
 		return { pageIndex: Math.max(0, pageNum - 1), pageSize: pageSizeNum };
-	}, [search, pageKey, pageSizeKey, defaultPage, defaultPageSize]);
+	}, [searchParams, pageKey, pageSizeKey, defaultPage, defaultPageSize]);
 
 	const onPaginationChange: OnChangeFn<PaginationState> = (updater) => {
 		const next = typeof updater === "function" ? updater(pagination) : updater;
 		const nextPage = next.pageIndex + 1;
 		const nextPageSize = next.pageSize;
-		navigate({
-			search: (prev) => ({
-				...(prev as SearchRecord),
-				[pageKey]: nextPage <= defaultPage ? undefined : nextPage,
-				[pageSizeKey]: nextPageSize === defaultPageSize ? undefined : nextPageSize,
-			}),
-		});
+		
+		const newParams = { ...searchParams };
+		newParams[pageKey] = nextPage <= defaultPage ? undefined : nextPage;
+		newParams[pageSizeKey] = nextPageSize === defaultPageSize ? undefined : nextPageSize;
+		
+		navigate({ search: toSearchParams(newParams) }, { replace: false });
 	};
 
 	const [globalFilter, setGlobalFilter] = useState<string | undefined>(() => {
 		if (!globalFilterEnabled) return undefined;
-		const raw = (search as SearchRecord)[globalFilterKey];
+		const raw = searchParams[globalFilterKey];
 		return typeof raw === "string" ? raw : "";
 	});
 
@@ -145,13 +188,12 @@ export function useTableUrlState(
 						typeof updater === "function" ? updater(globalFilter ?? "") : updater;
 					const value = trimGlobal ? next.trim() : next;
 					setGlobalFilter(value);
-					navigate({
-						search: (prev) => ({
-							...(prev as SearchRecord),
-							[pageKey]: undefined,
-							[globalFilterKey]: value ? value : undefined,
-						}),
-					});
+					
+					const newParams = { ...searchParams };
+					newParams[pageKey] = undefined;
+					newParams[globalFilterKey] = value ? value : undefined;
+					
+					navigate({ search: toSearchParams(newParams) }, { replace: false });
 				}
 			: undefined;
 
@@ -159,7 +201,8 @@ export function useTableUrlState(
 		const next = typeof updater === "function" ? updater(columnFilters) : updater;
 		setColumnFilters(next);
 
-		const patch: Record<string, unknown> = {};
+		const newParams = { ...searchParams };
+		newParams[pageKey] = undefined;
 
 		for (const cfg of columnFiltersCfg) {
 			const found = next.find((f) => f.id === cfg.columnId);
@@ -167,38 +210,29 @@ export function useTableUrlState(
 			if (cfg.type === "string") {
 				const value =
 					typeof found?.value === "string" ? (found.value as string) : "";
-				patch[cfg.searchKey] = value.trim() !== "" ? serialize(value) : undefined;
+				newParams[cfg.searchKey] = value.trim() !== "" ? serialize(value) : undefined;
 			} else {
 				const value = Array.isArray(found?.value)
 					? (found!.value as unknown[])
 					: [];
-				patch[cfg.searchKey] = value.length > 0 ? serialize(value) : undefined;
+				newParams[cfg.searchKey] = value.length > 0 ? serialize(value) : undefined;
 			}
 		}
 
-		navigate({
-			search: (prev) => ({
-				...(prev as SearchRecord),
-				[pageKey]: undefined,
-				...patch,
-			}),
-		});
+		navigate({ search: toSearchParams(newParams) }, { replace: false });
 	};
 
 	const ensurePageInRange = (
 		pageCount: number,
 		opts: { resetTo?: "first" | "last" } = { resetTo: "first" },
 	) => {
-		const currentPage = (search as SearchRecord)[pageKey];
+		const currentPage = searchParams[pageKey];
 		const pageNum = typeof currentPage === "number" ? currentPage : defaultPage;
 		if (pageCount > 0 && pageNum > pageCount) {
-			navigate({
-				replace: true,
-				search: (prev) => ({
-					...(prev as SearchRecord),
-					[pageKey]: opts.resetTo === "last" ? pageCount : undefined,
-				}),
-			});
+			const newParams = { ...searchParams };
+			newParams[pageKey] = opts.resetTo === "last" ? pageCount : undefined;
+			
+			navigate({ search: toSearchParams(newParams) }, { replace: true });
 		}
 	};
 

@@ -79,7 +79,9 @@ export default function UserProfile({
 								<Badge className="flex items-center gap-2 w-40 bg-vibe-pure-pink text-primary hover:bg-vibe-pure-pink px-6 py-2 rounded-lg border-0 [&>svg]:size-6">
 									{gender === "male" ? <Mars size={20} /> : <Venus size={20} />}
 									<p className="font-semibold font-montserrat text-base">
-										{gender === "male" ? t("landing-parts.doctor-profile.male") : t("landing-parts.doctor-profile.female")}
+										{gender === "male"
+											? t("landing-parts.doctor-profile.male")
+											: t("landing-parts.doctor-profile.female")}
 									</p>
 								</Badge>
 							</div>
@@ -156,9 +158,7 @@ export default function UserProfile({
 								</div>
 							</div>
 
-							
 							<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-6">
-								
 								<div className="flex justify-start flex-shrink-0">
 									<Calendar
 										mode="single"
@@ -168,7 +168,6 @@ export default function UserProfile({
 									/>
 								</div>
 
-								
 								<div className="flex-1 w-full">
 									<div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-2">
 										{timeSlots.map((slot) => {

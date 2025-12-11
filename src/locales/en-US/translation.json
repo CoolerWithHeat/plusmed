@@ -57,13 +57,15 @@
 		},
 		"specialists-carousel": {
 			"title": "What bothers you?",
-			"diabetes": "Disorders",
+			"diabetes": "Hereditary disease",
 			"heart": "Heart problems",
 			"skin": "Skin diseases",
 			"gynecological": "Gynecological problems",
 			"headache": "Headache",
 			"lung": "Lung disease",
-			"hormonal": "Hormonal disorders"
+			"hormonal": "Hormonal disorders",
+			"tooth": "Toothache",
+			"sugary-diabetes": "Disorders"
 		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
@@ -131,6 +133,81 @@
 			"filter-by-rating": "Filter by ratings",
 			"rate-doctor": "Rate the doctor",
 			"submit-feedback": "Submit feedback"
+		},
+		"terms-of-use": {
+			"doctors-offer": {
+				"offer": {
+					"intro": {
+						"readCarefully": "You are strongly advised to carefully read the text of this offer...",
+						"disagreeAdvice": "If you disagree, you must refrain from using PLUSMED system services.",
+						"title": "OFFER for medical professionals of Uzbekistan",
+						"purpose": "For processing personal data to conclude a cooperation agreement...",
+						"legalStatus": "This document is an offer made by the PLUSMED system...",
+						"companyInfo": "TeleDoctor LLC...",
+						"publicationInfo": "Familiarization is done by publishing on the website www.plusmed.uz",
+						"lawReference": "The agreement is developed according to the Law of the Republic of Uzbekistan 'On Personal Data'.",
+						"acceptanceDefinition": "Registration and provision of data is considered full and unconditional acceptance."
+					},
+					"applicantConfirmations": {
+						"dataAccuracy": "The Applicant confirms the accuracy of personal data...",
+						"riskAcceptance": "Accepts all commercial risks associated with errors..."
+					},
+					"definitions": {
+						"serviceXmed": "PLUSMED Service — a software-hardware complex...",
+						"applicant": "Applicant — a medical professional with a workplace and relevant documents."
+					},
+					"subject": {
+						"title": "SUBJECT OF THE AGREEMENT",
+						"obligation": "The Applicant provides personal data, the Company — reviews and offers cooperation."
+					},
+					"rightsAndDuties": {
+						"applicant": {
+							"title": "Rights and Duties of the Applicant",
+							"readOffer": "Read the terms before concluding the agreement.",
+							"accurateInfo": "Provide accurate and true information.",
+							"consentToProcessing": "Consent to the processing of personal data.",
+							"uploadDocuments": "Provide color scans of original documents.",
+							"dismissalNotice": "Notify PLUSMED of dismissal within 3 days.",
+							"workplaceUpdate": "Upload workplace certificate every 6 months.",
+							"specialistStatus": "Obtaining 'Specialist' status grants the right to use the service for consultations."
+						},
+						"company": {
+							"title": "Rights and Duties of the Company",
+							"processData": "Process data within 10 working days.",
+							"notifyDecision": "Inform via PLUSMED/SMS/Email.",
+							"rightToRefuse": "The Company has the right to refuse without explanation.",
+							"notResponsible": "The Company is not responsible for the quality of the specialist's services.",
+							"approveApplicant": "Upon approval, provide an electronic agreement."
+						}
+					},
+					"confidentiality": {
+						"title": "CONFIDENTIALITY",
+						"keepSecret": "The Company undertakes to keep data confidential.",
+						"thirdPartyTransfer": "Transfer to third parties — only with the applicant's consent.",
+						"mutualConfidentiality": "Both parties undertake to maintain confidentiality."
+					},
+					"liability": {
+						"title": "LIABILITY OF THE PARTIES",
+						"lawReference": "Liability is determined by the legislation of the Republic of Uzbekistan."
+					},
+					"forceMajeure": {
+						"title": "FORCE MAJEURE",
+						"definition": "The parties are not liable under circumstances of force majeure.",
+						"delay": "Performance deadlines are extended for the duration of such circumstances.",
+						"notice": "A party must notify the other within 3 days."
+					},
+					"otherConditions": {
+						"title": "OTHER CONDITIONS",
+						"publicContract": "The agreement is public and published on the website.",
+						"conclusionProcedure": "Concluded in the manner described in the preamble.",
+						"duration": "The agreement is indefinite, termination with 3 working days notice.",
+						"attachments": "Additional agreements are an integral part.",
+						"disputeNegotiation": "Disputes are resolved through negotiations.",
+						"courtProcedure": "If not settled — court proceedings.",
+						"claimPeriod": "Claim review period — 15 working days."
+					}
+				}
+			}
 		}
 	},
 	"auth": {
@@ -157,6 +234,17 @@
 			"or": "or",
 			"loginWithGoogle": "Sign up with Google",
 			"loginWithApple": "Sign up with Apple"
+		},
+		"register_by_doctor": {
+			"fullname": "Full name",
+			"birhtDay": "Date of birth",
+			"gender": "Gender",
+			"gender_male": "Male",
+			"gender_famely": "Female",
+			"expert": "Specialization",
+			"experens": "Work experience",
+			"password": "Password",
+			"password_reset": "Confirm password"
 		},
 		"verfy_otp": {
 			"title": "Enter Code",
