@@ -2462,7 +2462,11 @@ react-is@^18.3.1:
 
 react-number-format@^5.4.4:
   version "5.4.4"
+<<<<<<< HEAD
   resolved "https://registry.npmjs.org/react-number-format/-/react-number-format-5.4.4.tgz"
+=======
+  resolved "https://registry.yarnpkg.com/react-number-format/-/react-number-format-5.4.4.tgz#d31f0e260609431500c8d3f81bbd3ae1fb7cacad"
+>>>>>>> 296fba0eb6d7632809d8fc4464681e774da054e7
   integrity sha512-wOmoNZoOpvMminhifQYiYSTCLUDOiUbBunrMrMjA+dV52sY+vck1S4UhR6PkgnoCquvvMSeJjErXZ4qSaWCliA==
 
 react-phone-number-input@^3.4.14:
