@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/button";
-import { Rating } from "@/components/ui/raiting";
 import { Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import { Rating } from "@/components/ui/raiting";
 
 interface RatingCategory {
 	label: string;
@@ -39,40 +39,37 @@ export default function DoctorRating({
 			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
 				{/* Rating Summary */}
 				<div className="flex flex-col">
-					<h3 className="text-[14px] sm:text-[16px] font-semibold font-montserrat text-sp-text mb-4">
+					<h3 className="text-sm sm:text-base font-semibold font-montserrat text-sp-text mb-4">
 						{t("landing-parts.doctor-profile.rating-title", "Reyting")}
 					</h3>
 					<div className="text-[48px] font-bold font-montserrat text-sp-text leading-none mb-2">
 						{rating.toFixed(1)}
 					</div>
 					<div className="mb-3">
-						<Rating
-							value={4}
-							readOnly
-							size={24}
-							variant="yellow"
-							Icon={<Star />}
-						/>
+						<Rating value={4} readOnly size={24} variant="yellow" Icon={<Star />} />
 					</div>
-					<p className="text-[14px] text-sp-text font-montserrat">
+					<p className="text-sm text-sp-text font-montserrat">
 						{totalReviews} {t("landing-parts.doctor-profile.reviews", "sharhlar")}
 					</p>
-					<p className="text-[14px] text-sp-text font-montserrat">
+					<p className="text-sm text-sp-text font-montserrat">
 						{totalRatings} {t("landing-parts.doctor-profile.ratings", "reytinglar")}
 					</p>
 				</div>
 
 				{/* Rating Breakdown - Filter by ratings */}
 				<div className="flex flex-col">
-					<h3 className="text-[14px] sm:text-[16px] font-semibold font-montserrat text-sp-text mb-4">
-						{t("landing-parts.doctor-profile.filter-by-rating", "Baholar bo'yicha filterlash")}
+					<h3 className="text-sm sm:text-base font-semibold font-montserrat text-sp-text mb-4">
+						{t(
+							"landing-parts.doctor-profile.filter-by-rating",
+							"Baholar bo'yicha filterlash",
+						)}
 					</h3>
 					<div className="space-y-2">
 						{categories.map((category) => (
 							<div key={category.label} className="flex items-center gap-3">
 								<div className="flex items-center gap-2 min-w-[90px]">
 									<div className="w-3.5 h-3.5 rounded-full border-2 border-primary flex-shrink-0" />
-									<span className="text-[14px] font-montserrat text-sp-text">
+									<span className="text-sm font-montserrat text-sp-text">
 										{category.label}
 									</span>
 								</div>
@@ -82,7 +79,7 @@ export default function DoctorRating({
 										style={{ width: `${category.percentage}%` }}
 									/>
 								</div>
-								<span className="text-[14px] font-montserrat text-sp-text min-w-[24px] text-right">
+								<span className="text-sm font-montserrat text-sp-text min-w-[24px] text-right">
 									{category.count}
 								</span>
 							</div>
@@ -92,7 +89,7 @@ export default function DoctorRating({
 
 				{/* Rate Doctor - Two cards side by side */}
 				<div className="flex flex-col">
-					<h3 className="text-[14px] sm:text-[16px] font-semibold font-montserrat text-sp-text mb-4">
+					<h3 className="text-sm sm:text-base font-semibold font-montserrat text-sp-text mb-4">
 						{t("landing-parts.doctor-profile.rate-doctor", "Shifokorga baho bering")}
 					</h3>
 					<div className="flex gap-4">
@@ -104,9 +101,7 @@ export default function DoctorRating({
 								Icon={<Star />}
 								onValueChange={setUserRating}
 							/>
-							<Button
-								className="mt-4 w-full bg-primary hover:bg-sp-primary-hover text-white rounded-xl h-9 font-montserrat font-medium text-[13px]"
-							>
+							<Button className="mt-4 w-full bg-primary hover:bg-sp-primary-hover text-white rounded-xl h-9 font-montserrat font-medium text-[13px]">
 								{t("landing-parts.doctor-profile.submit-feedback", "Fikr bildirish")}
 							</Button>
 						</div>
