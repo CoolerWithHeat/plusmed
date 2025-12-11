@@ -9,7 +9,7 @@ export type ChatSize = "sm" | "md" | "lg" | "xl" | "full";
 
 const chatConfig = {
 	dimensions: {
-		sm: "sm:max-w-sm sm:max-h-[500px]",
+		sm: "sm:max-w-sm sm:max-h-[780px]",
 		md: "sm:max-w-md sm:max-h-[600px]",
 		lg: "sm:max-w-lg sm:max-h-[700px]",
 		xl: "sm:max-w-xl sm:max-h-[800px]",
@@ -56,7 +56,7 @@ const ExpandableChat: React.FC<ExpandableChatProps> = ({
 			<div
 				ref={chatRef}
 				className={cn(
-					"flex flex-col bg-background border sm:rounded-lg shadow-md overflow-hidden transition-all duration-250 ease-out sm:absolute sm:w-[90vw] sm:h-[80vh] fixed inset-0 w-full h-full sm:inset-auto",
+					"flex flex-col bg-background border-none sm:rounded-lg shadow-md overflow-hidden transition-all duration-250 ease-out sm:absolute sm:w-[90vw] sm:h-[80vh] fixed inset-0 w-full h-full sm:inset-auto",
 					chatConfig.chatPositions[position],
 					chatConfig.dimensions[size],
 					isOpen ? chatConfig.states.open : chatConfig.states.closed,
@@ -85,7 +85,7 @@ const ExpandableChatHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 	...props
 }) => (
 	<div
-		className={cn("flex items-center justify-between p-4 border-b", className)}
+		className={cn("flex items-center justify-between p-2 border-b border-primary", className)}
 		{...props}
 	/>
 );
@@ -102,7 +102,7 @@ ExpandableChatBody.displayName = "ExpandableChatBody";
 const ExpandableChatFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 	className,
 	...props
-}) => <div className={cn("border-t p-4", className)} {...props} />;
+}) => <div className={cn("border-t p-3", className)} {...props} />;
 
 ExpandableChatFooter.displayName = "ExpandableChatFooter";
 
@@ -123,8 +123,9 @@ const ExpandableChatToggle: React.FC<ExpandableChatToggleProps> = ({
 	<Button
 		variant="default"
 		onClick={toggleChat}
+		size="icon"
 		className={cn(
-			"w-14 h-14 rounded-full flex items-center justify-center hover:shadow-lg transition-all duration-300",
+			"w-14 h-14 rounded-full flex items-center justify-center hover:shadow-lg border transition-all border-primary duration-300",
 			className,
 		)}
 		{...props}
