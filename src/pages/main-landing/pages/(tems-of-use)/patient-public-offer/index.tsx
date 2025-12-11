@@ -1,3 +1,3 @@
 export default function PatientPublicOffer() {
-    return <div></div>
+	return <div></div>;
 }

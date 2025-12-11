@@ -38,7 +38,10 @@ import {
 	Textarea,
 } from "@/components";
 import { Calendar } from "@/components/ui/calendar";
+import { MultiSelect } from "@/components/ui/multi-select";
+import { NumberInput } from "@/components/ui/number-input";
 import { cn } from "@/lib/utils";
+import { doctorType } from "@/mock-data";
 import { Showcase } from "./card-overview";
 
 const schema = z.object({
@@ -473,6 +476,71 @@ const FormPart = () => {
 									<Calendar />
 								</PopoverContent>
 							</Popover>
+						</div>
+					</Showcase>
+				</div>
+				{/* ------------------------------ Multi select ------------------------------ */}
+				<h2 className="text-4xl font-bold text-center">Multi Select</h2>
+				<div className="h-full flex flex-wrap gap-10 justify-center">
+					<Showcase title="Multi Select">
+						<div className="flex flex-col gap-3">
+							<div>
+								<label className="text-sm font-medium mb-2 block">Mutaxassisligi</label>
+								<MultiSelect
+									options={doctorType}
+									placeholder="Select frameworks..."
+									className="w-full sm:w-auto"
+									maxCount={2}
+									onValueChange={(value) => console.log(value)}
+								/>
+							</div>
+						</div>
+					</Showcase>
+				</div>
+				<h2 className="text-4xl font-bold text-center">Number input</h2>
+				<div className="h-full flex flex-wrap gap-10 justify-center">
+					<Showcase title="Number input">
+						<div className="flex flex-col gap-4 rounded-md border border-border w-full p-6">
+							<Label htmlFor="minMaxInput">With min = 10 and max = 100</Label>
+							<NumberInput
+								id="minMaxInput"
+								placeholder="Enter number"
+								min={10}
+								max={100}
+								defaultValue={10}
+							/>
+
+							<Label htmlFor="suffixPreffixInput">With suffix and preffix</Label>
+
+							<NumberInput
+								id="suffixPreffixInput"
+								placeholder="Amount"
+								prefix="$"
+								suffix=" USD"
+								defaultValue={100}
+							/>
+
+							<Label htmlFor="decimalInput">With decimals (decimalScale = 2)</Label>
+
+							<NumberInput
+								id="decimalInput"
+								placeholder="Enter decimal number"
+								decimalScale={2}
+							/>
+
+							<Label htmlFor="stepper"> With stepper = 5</Label>
+
+							<NumberInput id="stepper" placeholder="Step by 5" stepper={5} />
+
+							<Label htmlFor="formatting">
+								With formatting for thousand separator
+							</Label>
+
+							<NumberInput
+								id="formatting"
+								placeholder="Formatting"
+								thousandSeparator={","}
+							/>
 						</div>
 					</Showcase>
 				</div>

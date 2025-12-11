@@ -73,7 +73,6 @@ export const LanguageSelector = ({
      hover:bg-primary/50`,
 					className,
 				)}
-
 			>
 				<div className="flex items-center justify-center">
 					<FlagComponent
