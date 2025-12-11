@@ -170,3 +170,130 @@ export const defaultDoctorProfile = {
 	},
 	lastUpdated: "12.03.2025",
 };
+
+export const doctorAboutInfo = {
+	about: {
+		title: "Shifokor haqida",
+		subtitle:
+			"Психолог. Психотерапевт. Аккредитованный гештальт терапевт МГИ. Член Ассоциации психологов Узбекистана.Опыт работы 27 лет.",
+		description: `Врачи лечат симптом ( болезнь), а на моих консультациях, Вы узнаете причины: Как и Зачем появилась " болезнь " в вашем теле и способы их трансформации. Не бывает отдельно болезней тела и болезней души. Болезнь и страдание ,последствия неправильного мышления и восприятия, которые вызывают эмоции и реакции тела ( болезнь).Поэтому, если врач не нашёл никакого диагноза и говорит что вы" здоровы", но Вы чувствуете боль, обращайтесь ко мне:`,
+		services: [
+			"# панические атаки, тревожные состояния, страхи, бессоница, депрессия",
+			"# расстройство пищевого поведения, СРК.",
+			"# проблемы в семье ( с супругом(ой), детьми, родителями, коллегами и т.д",
+			"# заниженная самооценка, проблемы с самореализацией, потеря смысла жизни .",
+		],
+		callToAction: "Жду Вашего звонка!",
+	},
+	education: {
+		title: "Ta'lim",
+		items: ["ТашГПУ. МГИ. И международные школ"],
+	},
+	workHistory: {
+		title: "Ish tarixi",
+		items: ['Клиника "Здоровье всем "'],
+	},
+};
+
+export const consultationPlans = [
+	{
+		id: "minute",
+		label: "Daqida",
+		sublabel: "Har daqiqasi",
+		price: 5000,
+		currency: "so'm",
+	},
+	{
+		id: "1day",
+		label: "1 kunlik",
+		sublabel: "24 soat",
+		price: 105000,
+		currency: "so'm",
+	},
+	{
+		id: "3day",
+		label: "3 kunlik",
+		sublabel: "Har daqiqasi",
+		price: 210000,
+		currency: "so'm",
+	},
+	{
+		id: "1week",
+		label: "1 haftalik",
+		sublabel: "7 kun",
+		price: 450000,
+		currency: "so'm",
+	},
+	{
+		id: "2week",
+		label: "2 haftalik",
+		sublabel: "14 kun",
+		price: 800000,
+		currency: "so'm",
+	},
+	{
+		id: "1month",
+		label: "1 oylik",
+		sublabel: "30 kun",
+		price: 1500000,
+		currency: "so'm",
+	},
+];
+
+export const userCards = [
+	{
+		id: "1",
+		cardNumber: "1111 3984 3965 9219",
+		holderName: "Sherzod Rajabov",
+		balance: 485595,
+		currency: "so'm",
+		type: "plusmed",
+	},
+];
+
+export const doctorType = [
+	{ value: "afaziolog", label: "Afaziolog" },
+	{ value: "akusher-ginekolog", label: "Akusher-ginekolog" },
+	{ value: "akusher-vrach", label: "Akusher vrach" },
+	{ value: "allergolog", label: "Allergolog" },
+	{ value: "androlog", label: "Androlog" },
+	{ value: "anesteziolog-reanimatolog", label: "Anesteziolog-reanimatolog" },
+	{ value: "angiolog", label: "Angiolog" },
+	{ value: "aritmolog", label: "Aritmolog" },
+	{ value: "asab-jarrohi", label: "Asab jarrohi" },
+	{ value: "asab-kassaliklari", label: "Asab kassaliklari" },
+	{ value: "bolalar-asab-shifokori", label: "Bolalar asab shifokori" },
+	{ value: "bolalar-endokrinologi", label: "Bolalar endokrinologi" },
+	{ value: "bolalar-ginekologi", label: "Bolalar ginekologi" },
+	{ value: "bolalar-jarrohi", label: "Bolalar jarrohi" },
+	{ value: "bolalar-onkologi", label: "Bolalar onkologi" },
+	{ value: "bolalar-ortoped-shifokori", label: "Bolalar ortoped shifokori" },
+	{ value: "bolalar-psixologi", label: "Bolalar psixologi" },
+	{ value: "bolalar-reanimatologi", label: "Bolalar reanimatologi" },
+	{ value: "bolalar-shifokori", label: "Bolalar shifokori" },
+	{ value: "bolalar-yuqimli-kasaligi", label: "Bolalar yuqumli kasaligi" },
+	{ value: "covid-shifokori", label: "COVID shifokori" },
+	{ value: "davolovchi-massajchi", label: "Davolovchi Massajchi" },
+	{ value: "defektolog", label: "Defektolog" },
+	{ value: "dermato-onkolog", label: "Dermato-onkolog" },
+	{ value: "embriolog", label: "Embriolog" },
+	{ value: "endokrinolog", label: "Endokrinolog" },
+	{ value: "endoskopchi-shifokor", label: "Endoskopchi shifokor" },
+	{ value: "endovaskular-hirurg", label: "Endovaskular hirurg" },
+	{ value: "epidemiolog", label: "Epidemiolog" },
+	{ value: "epileptolog", label: "Epileptolog" },
+	{ value: "farmakolog", label: "Farmakolog" },
+	{ value: "fizioterapevt", label: "Fizioterapevt" },
+	{ value: "foniatr", label: "Foniatr" },
+	{ value: "ftiziatr-pulmonolog", label: "Ftiziatr-pulmonolog" },
+	{
+		value: "funksional-tashhis-shifokori",
+		label: "Funksional-tashhis shifokori",
+	},
+	{ value: "gelmintolog", label: "Gelmintolog" },
+	{ value: "genetik", label: "Genetik" },
+	{ value: "ginekolog", label: "Ginekolog" },
+	{ value: "ginekolog-endokrinolog", label: "Ginekolog-endokrinolog" },
+	{ value: "girudoterapevt", label: "Girudoterapevt" },
+	{ value: "hamshira", label: "Hamshira" },
+];

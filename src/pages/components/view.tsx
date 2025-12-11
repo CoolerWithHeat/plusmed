@@ -1,5 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import UIBlocks from "./_components/blocks";
 import { MaskInputDemo } from "./_components/external-sources";
 import FormPart from "./_components/form-part";
 import UiPart from "./_components/ui-part";
@@ -19,6 +20,7 @@ export default function ComponentsView() {
 				<TabsTrigger value="ui-part">Ui Part</TabsTrigger>
 				<TabsTrigger value="form-part">Form Part</TabsTrigger>
 				<TabsTrigger value="external-sources">External Sources</TabsTrigger>
+				<TabsTrigger value="blocks">Blocks</TabsTrigger>
 			</TabsList>
 			<TabsContent value="ui-part">
 				<UiPart />
@@ -28,6 +30,9 @@ export default function ComponentsView() {
 			</TabsContent>
 			<TabsContent value="external-sources">
 				<MaskInputDemo />
+			</TabsContent>
+			<TabsContent value="blocks">
+				<UIBlocks />
 			</TabsContent>
 		</Tabs>
 	);

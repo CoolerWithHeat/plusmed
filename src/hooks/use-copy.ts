@@ -19,7 +19,6 @@ export function useClipboard() {
 	const copyToClipboard = useCallback(
 		async (text: string, message = "Text copied to clipboard!") => {
 			if (navigator.clipboard && window.isSecureContext) {
-				// Modern Clipboard API
 				try {
 					await navigator.clipboard.writeText(text);
 					setIsCopied(true);
@@ -30,10 +29,9 @@ export function useClipboard() {
 					setIsCopied(false);
 				}
 			} else {
-				// Fallback for browsers not supporting Clipboard API
 				const textArea = document.createElement("textarea");
 				textArea.value = text;
-				textArea.style.position = "fixed"; // Prevent scrolling to the bottom
+				textArea.style.position = "fixed"; 
 				textArea.style.opacity = "0";
 				document.body.appendChild(textArea);
 				textArea.focus();
@@ -55,7 +53,7 @@ export function useClipboard() {
 				}
 			}
 		},
-		[],
+		[t],
 	);
 
 	return { isCopied, copyToClipboard };

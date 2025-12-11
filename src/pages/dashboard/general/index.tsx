@@ -1,11 +1,11 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Carousels from "@/pages/main-landing/_components/Carousels";
-import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { experts } from "@/mock-data";
+import Carousels from "@/pages/main-landing/_components/carousels";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import GeneralStats from "./_components/general-stats";
 import UserDialogram from "./_components/user-diogram";
-import { useTranslation } from "react-i18next";
 
 export default function GeneralDashboardStats() {
    const { t } = useTranslation();
@@ -47,7 +47,7 @@ export default function GeneralDashboardStats() {
           <div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">
             <p className="text-sm text-[#FFFFFFB2]">{t("dashboard.general.balans")}</p>
             <span className="text-3xl">450,000 UZS</span>
-            <button className="w-100 rounded-sm bg-white h-8 text-black text-sm font-semibold">
+            <button type="button" className="w-100 rounded-sm bg-white h-8 text-black text-sm font-semibold">
               {t("dashboard.general.recharge")}
             </button>
           </div>

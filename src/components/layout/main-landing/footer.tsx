@@ -171,7 +171,7 @@ export default function Footer() {
 						<ul className="space-y-2 sm:space-y-3 md:space-y-2 lg:space-y-3">
 							<li>
 								<Link
-									to="#"
+									to="/terms-of-use/privacy-policy"
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.privacy-policy")}
@@ -179,7 +179,7 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
-									to="#"
+									to="/terms-of-use/docstors-public-offer"
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.doctors-public-offer")}
@@ -187,7 +187,7 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
-									to="#"
+									to="/terms-of-use/patient-public-offer"
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.patients-public-offer")}
@@ -197,7 +197,8 @@ export default function Footer() {
 
 						<div className="pt-2 sm:pt-2 md:pt-3 lg:pt-2">
 							<div className="space-y-3 md:space-y-2 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start">
-								<button
+								<Link
+									to={"https://apps.apple.com/uz/app/plusmed/id6753886166"}
 									type="button"
 									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
@@ -205,9 +206,10 @@ export default function Footer() {
 									<span className="text-sm sm:text-sm md:text-sm lg:text-base font-semibold">
 										AppStore
 									</span>
-								</button>
+								</Link>
 
-								<button
+								<Link
+									to={"https://play.google.com/store/apps/details?id=com.xmed_2"}
 									type="button"
 									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
@@ -215,7 +217,7 @@ export default function Footer() {
 									<span className="text-sm sm:text-sm md:text-sm lg:text-base font-semibold">
 										PlayMarket
 									</span>
-								</button>
+								</Link>
 							</div>
 						</div>
 					</div>
