@@ -3,13 +3,16 @@ import { cn } from "@/lib/utils";
 interface LogoProps {
 	readonly width?: number;
 	readonly height?: number;
+	readonly className?: string;
 }
-export function Logo({ width = 150, height = 32 }: LogoProps) {
+
+export function Logo({ width = 150, height = 32, className }: LogoProps) {
 	return (
 		<svg
 			width={width}
 			height={height}
 			viewBox="0 0 150 32"
+			className={cn("", className)}
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg"
 		>

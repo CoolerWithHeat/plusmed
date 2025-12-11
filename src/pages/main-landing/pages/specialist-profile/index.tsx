@@ -1,8 +1,6 @@
 import doctorImage from "@/assets/specialist-image.svg";
 import { bookedSlots, timeSlots } from "@/mock-data";
-import UserProfile from "./_components/user-profile";
-import DoctorAbout from "./_components/doctor-about";
-import SpecialistBreadcrumb from "./_components/specialist-breadcrumb";
+import UserProfile from "./_components/profile-details";
 
 const SpecialistsAccountPage = () => {
 	const mockTimeSlots = timeSlots.map((time) => ({
@@ -12,7 +10,6 @@ const SpecialistsAccountPage = () => {
 
 	return (
 		<div>
-			<SpecialistBreadcrumb />
 			<UserProfile
 				name="Dr. Azamat Kadir"
 				imageUrl={doctorImage}
@@ -27,7 +24,6 @@ const SpecialistsAccountPage = () => {
 				timeSlots={mockTimeSlots}
 				lastUpdated="12.03.2025"
 			/>
-			<DoctorAbout />
 		</div>
 	);
 };

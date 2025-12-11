@@ -111,8 +111,8 @@
 			"all-specialists": "Все эксперты"
 		},
 		"pharmacies": {
-			"title": "Все аптеки", 
-			"work-hours": "Рабочие время", 
+			"title": "Все аптеки",
+			"work-hours": "Рабочие время",
 			"address": "Адрес"
 		},
 		"doctor-profile": {
@@ -124,6 +124,38 @@
 			"consultation-price": "Стоимость консультации",
 			"appointment-times": "Время приёма",
 			"updated": "Обновлено:"
+		}
+	},
+	"auth": {
+		"login": {
+			"title": "Вход",
+			"text": "Введите номер телефона и пароль для авторизации",
+			"inputPhone": "Номер телефона",
+			"inputPassword": "Введите пароль",
+			"loginButton": "Войти",
+			"inputPlaceholder": "Введите пароль",
+			"createAccaunt": "Создать аккаунт",
+			"or": "или",
+			"loginWithGoogle": "Войти через Google",
+			"loginWithApple": "Войти через Apple"
+		},
+		"register": {
+			"title": "Регистрация",
+			"text": "Введите номер телефона и создайте пароль для регистрации",
+			"inputPhone": "Номер телефона",
+			"inputPassword": "Создайте пароль",
+			"loginButton": "Войти",
+			"inputPlaceholder": "Введите пароль",
+			"createAccaunt": "Уже есть аккаунт?",
+			"or": "или",
+			"loginWithGoogle": "Зарегистрироваться через Google",
+			"loginWithApple": "Зарегистрироваться через Apple"
+		},
+		"verfy_otp": {
+			"title": "Введите код",
+			"text": "Код подтверждения отправлен на номер **6556. Пожалуйста, введите этот код ниже.",
+			"expatriateTime": "Срок действия: ",
+			"submit_Button": "Подтвердить"
 		}
 	}
 }

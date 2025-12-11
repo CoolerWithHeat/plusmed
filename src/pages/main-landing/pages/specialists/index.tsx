@@ -18,48 +18,52 @@ import { experts } from "@/mock-data";
 const Specialists = () => {
 	const navigate = useNavigate();
 	return (
-		<div className="container mx-auto">
-			<div className="*:my-6">
-				<Breadcrumb>
-					<BreadcrumbList>
-						<BreadcrumbItem className="text-sm text-foreground">
-							<BreadcrumbLink href="/">Bosh sahifa</BreadcrumbLink>
-						</BreadcrumbItem>
-						<MoveRight size={12} />
-						<BreadcrumbItem className="text-sm text-foreground">
-							<BreadcrumbLink href="/specialists">Shifokorlar</BreadcrumbLink>
-						</BreadcrumbItem>
-					</BreadcrumbList>
-				</Breadcrumb>
+		<section className="overflow-hidden py-6">
+			<div className="container mx-auto">
+				<div className="*:my-3">
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/">Bosh sahifa</BreadcrumbLink>
+							</BreadcrumbItem>
+							<MoveRight size={12} />
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/specialists">Shifokorlar</BreadcrumbLink>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
 
-				<H2 className="border-none font-montserrat lg:text-xl py-0">Barcha mutaxasislar</H2>
-			</div>
-			<div className="flex flex-col gap-2">
-				<div className="max-w-400">
-					<InputGroup>
-						<InputGroupInput placeholder="Search..." />
-						<InputGroupAddon>
-							<Search />
-						</InputGroupAddon>
-					</InputGroup>
+					<H2 className="border-none font-montserrat lg:text-xl py-0">
+						Barcha mutaxasislar
+					</H2>
 				</div>
+				<div className="flex flex-col gap-3">
+					<div className="max-w-400">
+						<InputGroup>   
+							<InputGroupInput placeholder="Search..." />
+							<InputGroupAddon>
+								<Search size={20} />
+							</InputGroupAddon>
+						</InputGroup>
+					</div>
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-					{experts.map((expert) => (
-						<ExpertCard
-							className="border border-[rgba(0, 13, 36, 0.1)]"
-							key={expert.id}
-							{...expert}
-							onClick={() => navigate(`/specialists/${expert.id}`)}
-							actions={{
-								onChat: (id) => console.log("Chat:", id),
-								onCall: (id) => console.log("Call:", id),
-							}}
-						/>
-					))}
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+						{experts.map((expert) => (
+							<ExpertCard
+								className="border border-[rgba(0, 13, 36, 0.1)]"
+								key={expert.id}
+								{...expert}
+								onClick={() => navigate(`/specialists/${expert.id}`)}
+								actions={{
+									onChat: (id) => console.log("Chat:", id),
+									onCall: (id) => console.log("Call:", id),
+								}}
+							/>
+						))}
+					</div>
 				</div>
 			</div>
-		</div>
+		</section>
 	);
 };
 

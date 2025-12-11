@@ -19,15 +19,46 @@ interface SymptomCardProps {
 const SymptomsCarousel = () => {
 	const { t } = useTranslation();
 	const symptoms: SymptomCardProps[] = [
-		{ id: 1, disease: t("landing-parts.specialists-carousel.diabetes"), icon: "/icons/Frame (1).svg" },
-		{ id: 2, disease: t("landing-parts.specialists-carousel.heart"), icon: "/icons/Frame (2).svg" },
-		{ id: 3, disease: t("landing-parts.specialists-carousel.skin"), icon: "/icons/Frame (3).svg" },
-		{ id: 4, disease: t("landing-parts.specialists-carousel.headache"), icon: "/icons/Frame (4).svg" },
-		{ id: 5, disease: t("landing-parts.specialists-carousel.diabetes"), icon: "/icons/Frame (5).svg" },
-		{ id: 6, disease: t("landing-parts.specialists-carousel.lung"), icon: "/icons/Frame (7).svg" },
-		{ id: 7, disease: t("landing-parts.specialists-carousel.hormonal"), icon: "/icons/Frame (8).svg" },
-		{ id: 8, disease: t("landing-parts.specialists-carousel.gynecological"), icon: "/icons/Frame.svg" },
-
+		{
+			id: 1,
+			disease: t("landing-parts.specialists-carousel.diabetes"),
+			icon: "/icons/Frame (1).svg",
+		},
+		{
+			id: 2,
+			disease: t("landing-parts.specialists-carousel.heart"),
+			icon: "/icons/Frame (2).svg",
+		},
+		{
+			id: 3,
+			disease: t("landing-parts.specialists-carousel.skin"),
+			icon: "/icons/Frame (3).svg",
+		},
+		{
+			id: 4,
+			disease: t("landing-parts.specialists-carousel.headache"),
+			icon: "/icons/Frame (4).svg",
+		},
+		{
+			id: 5,
+			disease: t("landing-parts.specialists-carousel.diabetes"),
+			icon: "/icons/Frame (5).svg",
+		},
+		{
+			id: 6,
+			disease: t("landing-parts.specialists-carousel.lung"),
+			icon: "/icons/Frame (7).svg",
+		},
+		{
+			id: 7,
+			disease: t("landing-parts.specialists-carousel.hormonal"),
+			icon: "/icons/Frame (8).svg",
+		},
+		{
+			id: 8,
+			disease: t("landing-parts.specialists-carousel.gynecological"),
+			icon: "/icons/Frame.svg",
+		},
 	];
 
 	return (
