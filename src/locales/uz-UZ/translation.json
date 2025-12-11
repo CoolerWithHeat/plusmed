@@ -124,7 +124,14 @@
 			"consultation-language": "Qabul tili",
 			"consultation-price": "Konsultatsiya narxi",
 			"appointment-times": "Qabul vaqtlari",
-			"updated": "Yangilangan:"
+			"updated": "Yangilangan:",
+			"link-copied": "Havola nusxalandi!",
+			"rating-title": "Reyting",
+			"reviews": "sharhlar",
+			"ratings": "reytinglar",
+			"filter-by-rating": "Baholar bo'yicha filterlash",
+			"rate-doctor": "Shifokorga baho bering",
+			"submit-feedback": "Fikr bildirish"
 		}
 	},
 	"auth": {

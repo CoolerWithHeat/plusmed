@@ -123,7 +123,14 @@
 			"consultation-language": "Язык консультации",
 			"consultation-price": "Стоимость консультации",
 			"appointment-times": "Время приёма",
-			"updated": "Обновлено:"
+			"updated": "Обновлено:",
+			"link-copied": "Ссылка скопирована!",
+			"rating-title": "Рейтинг",
+			"reviews": "отзывов",
+			"ratings": "оценок",
+			"filter-by-rating": "Фильтр по оценкам",
+			"rate-doctor": "Оцените врача",
+			"submit-feedback": "Оставить отзыв"
 		}
 	},
 	"auth": {
