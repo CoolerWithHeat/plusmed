@@ -39,14 +39,19 @@ const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),
 );
 
-const PatientPublicOffer = lazy(() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"));
-const DoctorPublicOffer = lazy(() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"));
-const PrivacyPolicy = lazy(() => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"));
+const PatientPublicOffer = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"),
+);
+const DoctorPublicOffer = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"),
+);
+const PrivacyPolicy = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"),
+);
 
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
-
 
 export function RouterProvider() {
 	return (
@@ -71,10 +76,7 @@ export function RouterProvider() {
 								path="/terms-of-use/patient-public-offer"
 								element={<PatientPublicOffer />}
 							/>
-							<Route
-								path="/terms-of-use/privacy-policy"
-								element={<PrivacyPolicy />}
-							/>
+							<Route path="/terms-of-use/privacy-policy" element={<PrivacyPolicy />} />
 						</Route>
 						{/* Register layout */}
 						<Route element={<AuthLayout />}>

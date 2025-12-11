@@ -38,11 +38,11 @@ import {
 	Textarea,
 } from "@/components";
 import { Calendar } from "@/components/ui/calendar";
-import { cn } from "@/lib/utils";
-import { Showcase } from "./card-overview";
 import { MultiSelect } from "@/components/ui/multi-select";
-import { doctorType } from "@/mock-data";
 import { NumberInput } from "@/components/ui/number-input";
+import { cn } from "@/lib/utils";
+import { doctorType } from "@/mock-data";
+import { Showcase } from "./card-overview";
 
 const schema = z.object({
 	email: z.string().email("Invalid email address"),

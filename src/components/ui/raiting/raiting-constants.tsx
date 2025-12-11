@@ -20,7 +20,6 @@ export const DEFAULT_MAX_STARS = 5;
 export const DEFAULT_STAR_SIZE = 20;
 export const DEFAULT_ICON = <Star className="px-0.5" />;
 
-
 export const checkPrecision = (precision: number) => {
 	if (precision <= 0 || precision > 1) {
 		console.error("Precision must be greater than 0 and less than 1");

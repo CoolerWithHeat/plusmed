@@ -5,6 +5,8 @@ import { useNavigate } from "react-router-dom";
 import { Calendar, Input } from "@/components";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { MultiSelect } from "@/components/ui/multi-select";
+import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
 import {
@@ -13,9 +15,7 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { MultiSelect } from "@/components/ui/multi-select";
 import { doctorType } from "@/mock-data";
-import { NumberInput } from "@/components/ui/number-input";
 
 const ByDoctor = () => {
 	const [password, setPassword] = useState("");
