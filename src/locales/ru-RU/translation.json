@@ -209,6 +209,19 @@
 			}
 		}
 	},
+	"dashboard": {
+		"general": {
+			"hello": "Здравствуйте",
+			"height": "Рост",
+			"weight": "Вес",
+			"heart": "Пульс",
+			"blood-pressure": "Артериальное давление",
+			"balans": "Баланс",
+			"recharge": "Пополнить счёт",
+			"quick": "Быстрый переход",
+			"doctors": "Мои врачи"
+		}
+	},
 	"auth": {
 		"login": {
 			"title": "Вход",
