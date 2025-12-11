@@ -63,7 +63,8 @@
 			"gynecological": "Gynecological problems",
 			"headache": "Headache",
 			"lung": "Lung disease",
-			"hormonal": "Hormonal disorders"
+			"hormonal": "Hormonal disorders", 
+			"tooth": "Toothache"
 		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",

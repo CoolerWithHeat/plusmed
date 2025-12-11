@@ -57,13 +57,15 @@
 		},
 		"specialists-carousel": {
 			"title": "Sizni nima bezovta qiladi?",
-			"diabetes": "Qandli diabet",
+			"diabetes": "Irsiy kasallik",
 			"heart": "Yurakdagi muammolar",
 			"skin": "Teri kasalliklari",
 			"gynecological": "Ginekologik muammolar",
 			"headache": "Bosh og'rig'i",
 			"lung": "O'pka kasalligi",
-			"hormonal": " Gormonal kasalliklar"
+			"hormonal": " Gormonal kasalliklar", 
+			"tooth": "Tish og'rig'i", 
+			"sugary-diabetes": "Qandli diabet"
 		},
 
 		"onlineAdvice": {

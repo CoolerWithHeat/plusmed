@@ -22,42 +22,42 @@ const SymptomsCarousel = () => {
 		{
 			id: 1,
 			disease: t("landing-parts.specialists-carousel.diabetes"),
-			icon: "/icons/Frame (1).svg",
+			icon: "/icons/diseases/dis-oreders.svg",
 		},
 		{
 			id: 2,
 			disease: t("landing-parts.specialists-carousel.heart"),
-			icon: "/icons/Frame (2).svg",
+			icon: "/icons/diseases/heart-issues.svg",
 		},
 		{
 			id: 3,
 			disease: t("landing-parts.specialists-carousel.skin"),
-			icon: "/icons/Frame (3).svg",
+			icon: "/icons/diseases/skin-diseases.svg",
 		},
 		{
 			id: 4,
 			disease: t("landing-parts.specialists-carousel.headache"),
-			icon: "/icons/Frame (4).svg",
+			icon: "/icons/diseases/headache.svg",
 		},
 		{
 			id: 5,
-			disease: t("landing-parts.specialists-carousel.diabetes"),
-			icon: "/icons/Frame (5).svg",
+			disease: t("landing-parts.specialists-carousel.tooth"),
+			icon: "/icons/diseases/tooth.svg",
 		},
 		{
 			id: 6,
 			disease: t("landing-parts.specialists-carousel.lung"),
-			icon: "/icons/Frame (7).svg",
+			icon: "/icons/diseases/lung-disease.svg",
 		},
 		{
 			id: 7,
 			disease: t("landing-parts.specialists-carousel.hormonal"),
-			icon: "/icons/Frame (8).svg",
+			icon: "/icons/diseases/hormonal-disorders.svg",
 		},
 		{
 			id: 8,
 			disease: t("landing-parts.specialists-carousel.gynecological"),
-			icon: "/icons/Frame.svg",
+			icon: "/icons/diseases/gynecological-problems.svg",
 		},
 	];
 
