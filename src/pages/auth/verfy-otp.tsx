@@ -19,7 +19,6 @@ const VerfyOtp = () => {
 						<InputOTPSlot
 							key={i}
 							index={i}
-							
 							className="!rounded-xl bg-accent w-10 h-12 border"
 						/>
 					))}

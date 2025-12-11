@@ -1,7 +1,4 @@
-import {
-	Mars,
-	Venus,
-} from "lucide-react";
+import { Mars, Venus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -46,7 +43,7 @@ export default function UserProfile({
 	onBookAppointment,
 }: DoctorProfileProps) {
 	const { t } = useTranslation();
-	
+
 	return (
 		<div className="container pb-4 px-4 lg:px-6">
 			<div className="mx-auto">
@@ -69,7 +66,9 @@ export default function UserProfile({
 								<Badge className="flex items-center gap-2 w-40 bg-vibe-pure-pink text-primary hover:bg-vibe-pure-pink px-6 py-2 rounded-lg border-0 [&>svg]:size-6">
 									{gender === "male" ? <Mars size={20} /> : <Venus size={20} />}
 									<p className="font-semibold font-montserrat text-base">
-										{gender === "male" ? t("landing-parts.doctor-profile.male") : t("landing-parts.doctor-profile.female")}
+										{gender === "male"
+											? t("landing-parts.doctor-profile.male")
+											: t("landing-parts.doctor-profile.female")}
 									</p>
 								</Badge>
 							</div>
@@ -132,41 +131,42 @@ export default function UserProfile({
 							/>
 						</div>
 					</div>
-				<div className="w-full">
-					<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
-						<div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
-							<h2 className="text-[20px] font-bold font-montserrat leading-[24px] text-center lg:text-left">
-								{t("landing-parts.doctor-profile.appointment-times")}
-							</h2>
-							<span className="text-sm font-semibold text-[#000D2480] font-montserrat text-center lg:text-right mt-2 lg:mt-0">
-								{t("landing-parts.doctor-profile.updated")} {lastUpdated}
-							</span>
-						</div>
-
-						<div className="flex flex-col lg:flex-row gap-8">
-							{/* Calendar placeholder */}
-							<div className="hidden lg:block w-[280px] flex-shrink-0">
-								{/* Calendar will be placed here */}
+					<div className="w-full">
+						<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
+							<div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
+								<h2 className="text-[20px] font-bold font-montserrat leading-[24px] text-center lg:text-left">
+									{t("landing-parts.doctor-profile.appointment-times")}
+								</h2>
+								<span className="text-sm font-semibold text-[#000D2480] font-montserrat text-center lg:text-right mt-2 lg:mt-0">
+									{t("landing-parts.doctor-profile.updated")} {lastUpdated}
+								</span>
 							</div>
 
-							<div className="flex-1 w-full">
-								<div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2">
-									{timeSlots.map((slot) => {
-										return (
-											<Button
-												key={slot.time}
-												variant="outline"
-												className={`text-[14px] sm:text-[16px] font-montserrat leading-[17px] h-11 rounded-full ${
-													slot.isBooked
-														? "!bg-[#FFD6E4] !text-white !border-[#FFD6E4] hover:!bg-[#FFD6E4] cursor-not-allowed"
-														: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
-												}`}
-												disabled={slot.isBooked}
-											>
-												{slot.time}
-											</Button>
-										);
-									})}
+							<div className="flex flex-col lg:flex-row gap-8">
+								{/* Calendar placeholder */}
+								<div className="hidden lg:block w-[280px] flex-shrink-0">
+									{/* Calendar will be placed here */}
+								</div>
+
+								<div className="flex-1 w-full">
+									<div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2">
+										{timeSlots.map((slot) => {
+											return (
+												<Button
+													key={slot.time}
+													variant="outline"
+													className={`text-[14px] sm:text-[16px] font-montserrat leading-[17px] h-11 rounded-full ${
+														slot.isBooked
+															? "!bg-[#FFD6E4] !text-white !border-[#FFD6E4] hover:!bg-[#FFD6E4] cursor-not-allowed"
+															: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
+													}`}
+													disabled={slot.isBooked}
+												>
+													{slot.time}
+												</Button>
+											);
+										})}
+									</div>
 								</div>
 							</div>
 						</div>
@@ -174,6 +174,5 @@ export default function UserProfile({
 				</div>
 			</div>
 		</div>
-	 </div>
 	);
 }

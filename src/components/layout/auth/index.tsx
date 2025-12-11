@@ -6,7 +6,7 @@ const AuthLayout = () => {
 	return (
 		<div className="w-full min-h-screen bg-background flex justify-between">
 			<img
-				src={'/images/login-thumbnail.png'}
+				src={"/images/login-thumbnail.png"}
 				alt="login-thumbnail"
 				className="hidden xl:block w-full h-screen object-cover"
 			/>

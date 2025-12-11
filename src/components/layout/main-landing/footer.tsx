@@ -198,7 +198,7 @@ export default function Footer() {
 						<div className="pt-2 sm:pt-2 md:pt-3 lg:pt-2">
 							<div className="space-y-3 md:space-y-2 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start">
 								<Link
-								    to={"https://apps.apple.com/uz/app/plusmed/id6753886166"}
+									to={"https://apps.apple.com/uz/app/plusmed/id6753886166"}
 									type="button"
 									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
@@ -209,7 +209,7 @@ export default function Footer() {
 								</Link>
 
 								<Link
-								    to={"https://play.google.com/store/apps/details?id=com.xmed_2"}
+									to={"https://play.google.com/store/apps/details?id=com.xmed_2"}
 									type="button"
 									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
