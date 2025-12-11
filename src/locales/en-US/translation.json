@@ -114,6 +114,16 @@
 			"title": "All pharmacies",
 			"work-hours": "Work Hours",
 			"address": "Address"
+		},
+		"doctor-profile": {
+			"male": "Male",
+			"female": "Female",
+			"specialization": "Specialization:",
+			"experience": "Experience:",
+			"consultation-language": "Consultation language",
+			"consultation-price": "Consultation price",
+			"appointment-times": "Appointment times",
+			"updated": "Updated:"
 		}
 	},
 	"auth": {

@@ -1,3 +1,4 @@
+import { ExpandableChatUsage } from "@/components/expendable-chat/expendable-chat-usage";
 import Hero from "./_components/hero";
 import OnlineAdvice from "./_components/online-advice";
 import SymptomsSection from "./_components/symptoms";
@@ -8,6 +9,7 @@ export default function MainLanding() {
 			<Hero />
 			<SymptomsSection />
 			<OnlineAdvice />
+			<ExpandableChatUsage />
 		</div>
 	);
 }
