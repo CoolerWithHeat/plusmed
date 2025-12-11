@@ -45,7 +45,7 @@ export function ChatBubbleMessage({
 	return (
 		<div
 			className={cn(
-				"rounded-lg p-3 font-montserrat",
+				"rounded-lg p-3 font-sans text-sm font-semibold",
 				variant === "sent" ? "bg-primary text-primary-foreground" : "bg-muted",
 				className,
 			)}
