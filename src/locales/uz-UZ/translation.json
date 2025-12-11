@@ -115,6 +115,16 @@
 			"title": "Barcha dorixonalar", 
 			"work-hours": "Ish vaqti", 
 			"address": "Manzil"
+		},
+		"doctor-profile": {
+			"male": "Erkak",
+			"female": "Ayol",
+			"specialization": "Yo'nalishi:",
+			"experience": "Tajriba:",
+			"consultation-language": "Qabul tili",
+			"consultation-price": "Konsultatsiya narxi",
+			"appointment-times": "Qabul vaqtlari",
+			"updated": "Yangilangan:"
 		}
 	}
 }
