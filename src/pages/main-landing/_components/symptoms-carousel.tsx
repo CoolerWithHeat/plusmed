@@ -59,6 +59,11 @@ const SymptomsCarousel = () => {
 			disease: t("landing-parts.specialists-carousel.gynecological"),
 			icon: "/icons/diseases/gynecological-problems.svg",
 		},
+		{
+			id: 9,
+			disease: t("landing-parts.specialists-carousel.sugary-diabetes"),
+			icon: "/icons/diseases/diabetes-mellitus.svg",
+		}
 	];
 
 	return (

@@ -57,14 +57,15 @@
 		},
 		"specialists-carousel": {
 			"title": "What bothers you?",
-			"diabetes": "Disorders",
+			"diabetes": "Hereditary disease",
 			"heart": "Heart problems",
 			"skin": "Skin diseases",
 			"gynecological": "Gynecological problems",
 			"headache": "Headache",
 			"lung": "Lung disease",
-			"hormonal": "Hormonal disorders", 
-			"tooth": "Toothache"
+			"hormonal": "Hormonal disorders",
+			"tooth": "Toothache",
+			"sugary-diabetes": "Disorders"
 		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
