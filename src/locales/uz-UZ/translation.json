@@ -63,11 +63,85 @@
 			"gynecological": "Ginekologik muammolar",
 			"headache": "Bosh og'rig'i",
 			"lung": "O'pka kasalligi",
-			"hormonal": " Gormonal kasalliklar", 
-			"tooth": "Tish og'rig'i", 
+			"hormonal": " Gormonal kasalliklar",
+			"tooth": "Tish og'rig'i",
 			"sugary-diabetes": "Qandli diabet"
 		},
-
+		"terms-of-use": {
+			"doctors-offer": {
+				"offer": {
+					"intro": {
+						"readCarefully": "Ushbu ofertaning matnini diqqat bilan o‘qishingizga qat'iyan iltimos qilamiz...",
+						"disagreeAdvice": "Rozilik bildirmasangiz, PLUSMED tizimi xizmatlaridan foydalanishdan voz kechishingiz shart.",
+						"title": "O'zbekiston tibbiyot xodimlari uchun OFERTA",
+						"purpose": "Hamkorlik shartnomasini tuzish maqsadida shaxsiy ma'lumotlarni qayta ishlashga...",
+						"legalStatus": "Ushbu hujjat PLUSMED tizimi tomonidan berilgan ofertadir...",
+						"companyInfo": "«TeleDoctor» MChJ...",
+						"publicationInfo": "Tanishish www.plusmed.uz veb-saytida joylashtirish orqali amalga oshiriladi.",
+						"lawReference": "Shartnoma O'zbekiston Respublikasining «Shaxsiy ma'lumotlar to‘g‘risida»gi Qonuniga muvofiq ishlab chiqilgan.",
+						"acceptanceDefinition": "Ro'yxatdan o'tish va ma'lumotlarni taqdim etish to'liq va shartsiz qabul qilish hisoblanadi."
+					},
+					"applicantConfirmations": {
+						"dataAccuracy": "Arizachi shaxsiy ma'lumotlarning to'g'riligini tasdiqlaydi...",
+						"riskAcceptance": "Xatolar bilan bog'liq barcha tijorat xavflarini o'z zimmasiga oladi..."
+					},
+					"definitions": {
+						"serviceXmed": "PLUSMED Xizmati — dasturiy-apparat majmuasi...",
+						"applicant": "Arizachi — ish joyi va tegishli hujjatlarga ega bo'lgan tibbiyot xodimi."
+					},
+					"subject": {
+						"title": "SHARTNOMA MAVZUSI",
+						"obligation": "Arizachi shaxsiy ma'lumotlarni taqdim etadi, Kompaniya — ko'rib chiqadi va hamkorlikni taklif qiladi."
+					},
+					"rightsAndDuties": {
+						"applicant": {
+							"title": "Arizachining huquq va majburiyatlari",
+							"readOffer": "Shartnoma tuzishdan oldin shartlarni o'qish.",
+							"accurateInfo": "To'g'ri va haqiqiy ma'lumotlarni ko'rsatish.",
+							"consentToProcessing": "Shaxsiy ma'lumotlarni qayta ishlashga rozilik berish.",
+							"uploadDocuments": "Hujjatlarning asl nusxalarining rangli skanerlarini taqdim etish.",
+							"dismissalNotice": "Ishdan bo'shatilganda PLUSMED ga 3 kun ichida xabar berish.",
+							"workplaceUpdate": "Har 6 oyda ish joyidan olingan ma'lumotnomani yuklash.",
+							"specialistStatus": "«Mutaxassis» maqomini olish maslahat berish uchun xizmatdan foydalanish huquqini beradi."
+						},
+						"company": {
+							"title": "Kompaniyaning huquq va majburiyatlari",
+							"processData": "Ma'lumotlarni 10 ish kuni ichida qayta ishlash.",
+							"notifyDecision": "PLUSMED/SMS/Email orqali xabar berish.",
+							"rightToRefuse": "Kompaniya izohsiz rad etish huquqiga ega.",
+							"notResponsible": "Kompaniya mutaxassis xizmatlarining sifatiga javobgar emas.",
+							"approveApplicant": "Tasdiqlanganda elektron shartnoma taqdim etish."
+						}
+					},
+					"confidentiality": {
+						"title": "MAXFIYLIK",
+						"keepSecret": "Kompaniya ma'lumotlarni maxfiy saqlashni majburiyatini oladi.",
+						"thirdPartyTransfer": "Uchinchi shaxslarga o'tkazish — faqat arizachining roziligi bilan.",
+						"mutualConfidentiality": "Ikkala tomon ham maxfiylikni saqlashni majburiyatini oladi."
+					},
+					"liability": {
+						"title": "TOMONLARNING JAVOBGARLIGI",
+						"lawReference": "Javobgarlik O'zbekiston Respublikasi qonunchiligi bilan belgilanadi."
+					},
+					"forceMajeure": {
+						"title": "KUCH-MAYOR (FORCE-MAJEURE)",
+						"definition": "Tomonlar kuch mayor holatlari yuzaga kelganda javobgar bo'lmaydi.",
+						"delay": "Bajarish muddatlari bunday holatlar davomida uzaytiriladi.",
+						"notice": "Tomon ikkinchi tomonga 3 kun ichida xabar berishi shart."
+					},
+					"otherConditions": {
+						"title": "BOSHQA SHARTLAR",
+						"publicContract": "Shartnoma ochiq va veb-saytda joylashgan.",
+						"conclusionProcedure": "Kirish qismida tavsiflangan tartibda tuziladi.",
+						"duration": "Shartnoma muddatsiz, 3 ish kuni oldindan ogohlantirish bilan bekor qilinadi.",
+						"attachments": "Qo'shimcha bitimlar ajralmas qism hisoblanadi.",
+						"disputeNegotiation": "Nizolar muzokaralar orqali hal qilinadi.",
+						"courtProcedure": "Hal qilinmasa — sud tartibida ko'rib chiqiladi.",
+						"claimPeriod": "Da'volarni ko'rib chiqish muddati — 15 ish kuni."
+					}
+				}
+			}
+		},
 		"onlineAdvice": {
 			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
 			"cta": "Shifokor qabuliga yozilish",
