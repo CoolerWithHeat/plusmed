@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
@@ -12,9 +12,9 @@ export default function SignUpPage() {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 	return (
-		<div className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
+		<div className="max-w-350 xl:w-full mx-auto p-0 flex flex-col space-y-3 mt-20">
 			<h3 className="text-[20px] font-bold">{t("auth.register.title")}</h3>
-			<p className="text-sm font-semibold text-[hsla(218,100%,7%,1)]">
+			<p className="text-sm font-semibold text-foreground">
 				{t("auth.register.text")}
 			</p>
 			<label className="space-y-1">
@@ -52,6 +52,13 @@ export default function SignUpPage() {
 			</div>
 			<WithGoogle />
 			<WithAppleId />
+
+			<Link
+				to={"/auth/by-doctor"}
+				className="text-center hover:underline transition-all "
+			>
+				Shifakor sifatida
+			</Link>
 		</div>
 	);
 }

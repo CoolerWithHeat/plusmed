@@ -141,7 +141,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
 		// Default components
 		const defaultComponents = {
-			Chevron: (props: any) => {
+			Chevron: (props) => {
 				if (props.orientation === "left") {
 					return <ChevronLeft size={16} {...props} aria-hidden="true" />;
 				}
@@ -192,7 +192,6 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				ref={ref}
 				mode={mode}
 				selected={selected as DateRange}
-				// @ts-expect-error
 				onSelect={isDateRangeHandler(props.onSelect) ? props.onSelect : undefined}
 				month={month}
 				onMonthChange={setMonth}

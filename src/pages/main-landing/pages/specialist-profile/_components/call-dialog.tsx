@@ -95,7 +95,7 @@ export default function CallDialog({
 						/>
 						<div className="flex-1">
 							<div className="flex items-center justify-between pb-2 border-b">
-								<h3 className="font-bold font-montserrat text-[18px] text-[#000D24]">
+								<h3 className="font-bold font-montserrat text-lg text-[#000D24]">
 									{doctorName}
 								</h3>
 								<div className="flex items-center gap-1">
@@ -131,7 +131,7 @@ export default function CallDialog({
 								/>
 							))}
 						</div>
-						<p className="font-semibold font-montserrat text-[16px] text-[#000D24]">
+						<p className="font-semibold font-montserrat text-base text-[#000D24]">
 							{consultationPrice}
 						</p>
 					</div>
@@ -146,6 +146,7 @@ export default function CallDialog({
 							{consultationPlans.map((plan, index) => (
 								<CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
 									<button
+										type="button"
 										onClick={() => {
 											setSelectedPlan(plan.id);
 											if (
@@ -158,7 +159,6 @@ export default function CallDialog({
 												plansCarouselApi?.scrollPrev();
 											}
 										}}
-										type="button"
 										className={cn(
 											"w-full py-3 px-1 rounded-xl text-center transition-all",
 											selectedPlan === plan.id
@@ -166,7 +166,7 @@ export default function CallDialog({
 												: "bg-[#FFE4EA] text-primary",
 										)}
 									>
-										<p className="font-bold font-montserrat text-[14px]">{plan.label}</p>
+										<p className="font-bold font-montserrat text-sm">{plan.label}</p>
 										<p className="text-[11px] font-montserrat opacity-80 mt-1">
 											{plan.sublabel}
 										</p>
@@ -246,7 +246,7 @@ export default function CallDialog({
 					</div>
 				</div>
 				<div className="p-5 pt-2">
-					<Button className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-medium text-[16px]">
+					<Button className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-medium text-base">
 						<Phone className="w-5 h-5 mr-2" />
 						Chaqiruv
 					</Button>

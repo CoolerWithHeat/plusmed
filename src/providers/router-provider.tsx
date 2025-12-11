@@ -12,6 +12,7 @@ const SignUpPage = lazy(() => import("@/pages/auth/register"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
+const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
 );
@@ -38,6 +39,16 @@ const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),
 );
 
+const PatientPublicOffer = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"),
+);
+const DoctorPublicOffer = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"),
+);
+const PrivacyPolicy = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"),
+);
+
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
@@ -57,6 +68,15 @@ export function RouterProvider() {
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
 							<Route path="/specialists" element={<Specialists />} />
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
+							<Route
+								path="/terms-of-use/docstors-public-offer"
+								element={<DoctorPublicOffer />}
+							/>
+							<Route
+								path="/terms-of-use/patient-public-offer"
+								element={<PatientPublicOffer />}
+							/>
+							<Route path="/terms-of-use/privacy-policy" element={<PrivacyPolicy />} />
 						</Route>
 						{/* Register layout */}
 						<Route element={<AuthLayout />}>
@@ -64,6 +84,7 @@ export function RouterProvider() {
 							<Route path="/auth/login-sms" element={<LoginSMS />} />
 							<Route path="/auth/sign-up" element={<SignUpPage />} />
 							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+							<Route path="/auth/by-doctor" element={<ByDoctor />} />
 						</Route>
 
 						<Route path="/components-view" element={<ComponentsView />} />

@@ -15,7 +15,7 @@ const VerfyOtp = () => {
 
 			<InputOTP maxLength={6} autoFocus>
 				<InputOTPGroup className="gap-x-3 mx-auto">
-					{[0, 1, 2, 3].map((i) => (
+					{[0, 1, 2, 3, 4, 5].map((i) => (
 						<InputOTPSlot
 							key={i}
 							index={i}

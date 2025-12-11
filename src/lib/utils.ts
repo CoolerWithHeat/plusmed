@@ -59,3 +59,7 @@ export function getPageNumbers(currentPage: number, totalPages: number) {
 export const openLink = (url: string) => {
 	window.open(url, "_blank", "noopener,noreferrer");
 };
+
+export function sleep(ms: number = 1000) {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
