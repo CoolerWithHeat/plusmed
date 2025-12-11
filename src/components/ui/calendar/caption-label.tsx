@@ -1,5 +1,5 @@
-import { ChevronDown } from 'lucide-react';
-import { Button } from '../button';
+import { ChevronDown } from "lucide-react";
+import { Button } from "../button";
 
 export function CaptionLabel({
 	children,
@@ -15,7 +15,7 @@ export function CaptionLabel({
 			variant="ghost"
 			size="lg"
 			onClick={() => setIsYearView((prev) => !prev)}
-			data-state={isYearView ? 'open' : 'closed'}
+			data-state={isYearView ? "open" : "closed"}
 		>
 			{children}
 			<ChevronDown

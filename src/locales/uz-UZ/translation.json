@@ -142,6 +142,17 @@
 			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
 			"loginWithApple": "Apple bilan ro'yxatdan o'tish"
 		},
+		"register_by_doctor": {
+			"fullname": "To'liq ism sharif",
+			"birhtDay": "Tug'ilgan kun",
+			"gender": "Jinsi",
+			"gender_male": "Erkak",
+			"gender_famely": "Ayol",
+			"expert": "Mutaxassisligi",
+			"experens": "Tajriba",
+			"password": "Parol",
+			"password_reset": "Parolni tasdiqlang"
+		},
 		"verfy_otp": {
 			"title": "Kodni kiriting",
 			"text": "Tasdiqlash kodi **6556 raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.",

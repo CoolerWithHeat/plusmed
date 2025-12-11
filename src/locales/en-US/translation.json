@@ -141,6 +141,17 @@
 			"loginWithGoogle": "Sign up with Google",
 			"loginWithApple": "Sign up with Apple"
 		},
+		"register_by_doctor": {
+			"fullname": "Full name",
+			"birhtDay": "Date of birth",
+			"gender": "Gender",
+			"gender_male": "Male",
+			"gender_famely": "Female",
+			"expert": "Specialization",
+			"experens": "Work experience",
+			"password": "Password",
+			"password_reset": "Confirm password"
+		},
 		"verfy_otp": {
 			"title": "Enter Code",
 			"text": "A verification code has been sent to your number **6556. Please enter the code below.",

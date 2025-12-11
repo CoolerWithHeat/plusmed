@@ -12,15 +12,14 @@ const SignUpPage = lazy(() => import("@/pages/auth/register"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
+const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
 );
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
-const AuthLayout = lazy(
-	() => import("@/components/layout/auth"),
-);
+const AuthLayout = lazy(() => import("@/components/layout/auth"));
 const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
@@ -66,6 +65,7 @@ export function RouterProvider() {
 							<Route path="/auth/login-sms" element={<LoginSMS />} />
 							<Route path="/auth/sign-up" element={<SignUpPage />} />
 							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+							<Route path="/auth/by-doctor" element={<ByDoctor />} />
 						</Route>
 
 						<Route path="/components-view" element={<ComponentsView />} />
