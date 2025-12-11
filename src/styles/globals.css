@@ -98,6 +98,18 @@
 	--sidebar-border: var(--border);
 	--sidebar-ring: var(--ring);
 
+	/* Specialist profile colors */
+	--sp-text: 218 100% 7%;
+	--sp-text-muted: 218 100% 7% / 0.5;
+	--sp-primary-hover: 352 71% 40%;
+	--sp-primary-light: 350 89% 48% / 0.15;
+	--sp-primary-light-hover: 350 65% 45% / 0.15;
+	--sp-gray-bg: 0 0% 93%;
+	--sp-pink: 340 100% 92%;
+	--sp-pink-light: 345 100% 94%;
+	--sp-red-dark: 350 69% 31%;
+	--sp-btn-hover: 352 82% 41%;
+
 	--radius: 0.65rem;
 
 	--spacing-1: 0.25rem;

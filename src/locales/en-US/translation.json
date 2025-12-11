@@ -125,7 +125,14 @@
 			"consultation-language": "Consultation language",
 			"consultation-price": "Consultation price",
 			"appointment-times": "Appointment times",
-			"updated": "Updated:"
+			"updated": "Updated:",
+			"link-copied": "Link copied to clipboard!",
+			"rating-title": "Rating",
+			"reviews": "reviews",
+			"ratings": "ratings",
+			"filter-by-rating": "Filter by ratings",
+			"rate-doctor": "Rate the doctor",
+			"submit-feedback": "Submit feedback"
 		},
 		"terms-of-use": {
 			"doctors-offer": {

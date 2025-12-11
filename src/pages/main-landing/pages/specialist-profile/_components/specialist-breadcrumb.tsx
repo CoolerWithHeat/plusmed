@@ -27,17 +27,17 @@ export default function SpecialistBreadcrumb({
 						{item.href ? (
 							<Link
 								to={item.href}
-								className="text-[#000D24] font-montserrat text-sm font-medium hover:underline"
+								className="text-sp-text font-montserrat text-sm font-medium hover:underline"
 							>
 								{item.label}
 							</Link>
 						) : (
-							<span className="text-[#000D24] font-montserrat text-sm font-medium">
+							<span className="text-sp-text font-montserrat text-sm font-medium">
 								{item.label}
 							</span>
 						)}
 						{index < items.length - 1 && (
-							<MoveRight className="w-4 h-4 text-[#000D24]" />
+							<MoveRight className="w-4 h-4 text-sp-text" />
 						)}
 					</li>
 				))}
