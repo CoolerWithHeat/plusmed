@@ -1,10 +1,5 @@
+import { CalendarDays, MessageCircleMore, Phone, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-	CalendarDays,
-	MessageCircleMore,
-	Phone,
-	Share2
-} from "lucide-react";
 import CallDialog from "./call-dialog";
 
 interface UserProfileActionsProps {

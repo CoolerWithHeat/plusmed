@@ -13,7 +13,6 @@ interface ChatBubbleProps {
 
 export function ChatBubble({
 	variant = "received",
-	layout = "default",
 	className,
 	children,
 }: ChatBubbleProps) {
@@ -46,7 +45,7 @@ export function ChatBubbleMessage({
 	return (
 		<div
 			className={cn(
-				"rounded-lg p-3",
+				"rounded-lg p-3 font-montserrat",
 				variant === "sent" ? "bg-primary text-primary-foreground" : "bg-muted",
 				className,
 			)}

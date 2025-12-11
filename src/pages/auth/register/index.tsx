@@ -18,9 +18,7 @@ export default function SignUpPage() {
 				{t("auth.register.text")}
 			</p>
 			<label className="space-y-1">
-				<span className="text-sm w-full my-2">
-					{t("auth.register.inputPhone")}
-				</span>
+				<span className="text-sm w-full my-2">{t("auth.register.inputPhone")}</span>
 				<PhoneInput className="h-11" />
 			</label>
 			<label className="w-full space-y-1">

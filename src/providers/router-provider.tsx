@@ -18,9 +18,7 @@ const MakeAppointmentPage = lazy(
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
-const AuthLayout = lazy(
-	() => import("@/components/layout/auth"),
-);
+const AuthLayout = lazy(() => import("@/components/layout/auth"));
 const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));

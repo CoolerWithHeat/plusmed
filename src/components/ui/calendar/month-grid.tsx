@@ -1,18 +1,18 @@
 import {
-    eachMonthOfInterval,
-    endOfYear,
-    format,
-    isAfter,
-    isBefore,
-    startOfYear,
-} from 'date-fns';
-import { useEffect, useRef } from 'react';
+	eachMonthOfInterval,
+	endOfYear,
+	format,
+	isAfter,
+	isBefore,
+	startOfYear,
+} from "date-fns";
+import { useEffect, useRef } from "react";
 
-import { useLocale } from '@/hooks/use-locale';
-import { cn } from '../../../lib/utils';
-import { Button } from '../button';
-import { ScrollArea } from '../scroll-area';
-import { CollapsibleYear } from './collapsible-year';
+import { useLocale } from "@/hooks/use-locale";
+import { cn } from "../../../lib/utils";
+import { Button } from "../button";
+import { ScrollArea } from "../scroll-area";
+import { CollapsibleYear } from "./collapsible-year";
 
 export function MonthGrid({
 	className,
@@ -40,12 +40,12 @@ export function MonthGrid({
 	const currentMonthButtonRef = useRef<HTMLButtonElement>(null);
 	const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-    const {currentLocale} = useLocale();
+	const { currentLocale } = useLocale();
 
 	useEffect(() => {
 		if (isYearView && currentYearRef.current && scrollAreaRef.current) {
 			const viewport = scrollAreaRef.current.querySelector(
-				'[data-radix-scroll-area-viewport]',
+				"[data-radix-scroll-area-viewport]",
 			) as HTMLElement;
 			if (viewport) {
 				const yearTop = currentYearRef.current.offsetTop;
@@ -59,7 +59,7 @@ export function MonthGrid({
 
 	return (
 		<div className="relative w-full mb-2">
-			<table className={cn('w-full', className)}>{children}</table>
+			<table className={cn("w-full", className)}>{children}</table>
 			{isYearView && (
 				<div className="absolute inset-0 z-20 -mb-2 bg-background border rounded-md">
 					<ScrollArea ref={scrollAreaRef} className="h-full">
@@ -91,13 +91,13 @@ export function MonthGrid({
 													<Button
 														key={month.getTime()}
 														ref={isCurrentMonth ? currentMonthButtonRef : undefined}
-														variant={isCurrentMonth ? 'default' : 'outline'}
+														variant={isCurrentMonth ? "default" : "outline"}
 														size="lg"
 														className="h-7"
 														disabled={isdisabled}
 														onClick={() => onMonthSelect(month)}
 													>
-														{format(month, 'MMM', { locale: currentLocale })}
+														{format(month, "MMM", { locale: currentLocale })}
 													</Button>
 												);
 											})}
