@@ -29,6 +29,7 @@ export * from "./ui/pagination";
 export * from "./ui/popover";
 export * from "./ui/progress";
 export * from "./ui/radio-group";
+export * from "./ui/raiting";
 export * from "./ui/scroll-area";
 export * from "./ui/select";
 export * from "./ui/separator";
