@@ -114,6 +114,16 @@
 			"title": "Все аптеки",
 			"work-hours": "Рабочие время",
 			"address": "Адрес"
+		},
+		"doctor-profile": {
+			"male": "Мужчина",
+			"female": "Женщина",
+			"specialization": "Специализация:",
+			"experience": "Опыт:",
+			"consultation-language": "Язык консультации",
+			"consultation-price": "Стоимость консультации",
+			"appointment-times": "Время приёма",
+			"updated": "Обновлено:"
 		}
 	},
 	"auth": {
