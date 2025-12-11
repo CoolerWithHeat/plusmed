@@ -63,7 +63,7 @@ function parseSearchParams(searchString: string): SearchRecord {
 	
 	params.forEach((value, key) => {
 		// Try to parse numbers
-		if (!isNaN(Number(value)) && value.trim() !== '') {
+		if (!Number.isNaN(Number(value)) && value.trim() !== '') {
 			result[key] = Number(value);
 		} 
 		// Try to parse arrays (assuming comma-separated values)
