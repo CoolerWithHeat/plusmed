@@ -1,7 +1,12 @@
-import { Mars, Venus } from "lucide-react";
+import {
+	Mars,
+	Venus,
+} from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import { LANGUAGES } from "@/constants/locale";
 import { defaultDoctorProfile } from "@/mock-data";
 import UserProfileActions from "./user-profile-actions";
@@ -43,17 +48,25 @@ export default function UserProfile({
 	onBookAppointment,
 }: DoctorProfileProps) {
 	const { t } = useTranslation();
-
+	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+	
 	return (
-		<div className="container pb-4 px-4 lg:px-6">
+		<div className="container pb-4 px-4 xl:px-6">
 			<div className="mx-auto">
-				<div className="flex flex-col lg:grid lg:grid-cols-[300px_1fr] gap-8">
-					<div className="w-full flex flex-col items-center lg:items-start">
+				{/* 
+					Responsive breakpoints:
+					- xl+: 3 columns (doctor card | calendar | time slots)
+					- lg-xl: 2 columns (doctor card | calendar+times stacked)
+					- md-lg: doctor card on top, calendar and time slots side by side below
+					- <md: everything stacked vertically
+				*/}
+				<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-8">
+					<div className="w-full flex flex-col items-start">
 						<div className="bg-white rounded-2xl w-full max-w-[300px] p-6">
-							<h1 className="text-[24px] font-bold font-montserrat leading-[29px] mb-6 text-center lg:text-left">
+							<h1 className="text-[18px] sm:text-[20px] md:text-[24px] font-bold font-montserrat leading-tight mb-6 text-left">
 								{name}
 							</h1>
-							<div className="mb-[10px] flex justify-center lg:justify-start">
+							<div className="mb-[10px] flex justify-start">
 								<img
 									width={160}
 									height={160}
@@ -62,7 +75,7 @@ export default function UserProfile({
 									className="rounded-xl object-cover"
 								/>
 							</div>
-							<div className="flex mb-8 gap-2 justify-center lg:justify-start">
+							<div className="flex mb-8 gap-2 justify-start">
 								<Badge className="flex items-center gap-2 w-40 bg-vibe-pure-pink text-primary hover:bg-vibe-pure-pink px-6 py-2 rounded-lg border-0 [&>svg]:size-6">
 									{gender === "male" ? <Mars size={20} /> : <Venus size={20} />}
 									<p className="font-semibold font-montserrat text-base">
@@ -72,12 +85,12 @@ export default function UserProfile({
 									</p>
 								</Badge>
 							</div>
-							<div className="space-y-6 text-center lg:text-left">
+							<div className="space-y-6 text-left">
 								<div>
-									<p className="text-foreground text-xs font-montserrat leading-3 mb-1">
+									<p className="text-gray-500 text-sm font-montserrat leading-4 mb-1">
 										{t("landing-parts.doctor-profile.specialization")}
 									</p>
-									<p className="text-[#000D24] font-montserrat text-[16px] font-medium leading-4">
+									<p className="text-sp-text font-montserrat text-[16px] font-medium leading-4">
 										{specializations.join(", ")}
 									</p>
 								</div>
@@ -95,14 +108,14 @@ export default function UserProfile({
 									<p className="text-gray-500 text-sm font-montserrat leading-4 mb-2">
 										{t("landing-parts.doctor-profile.consultation-language")}
 									</p>
-									<div className="flex gap-2 justify-center lg:justify-start">
+									<div className="flex gap-2 justify-start">
 										{LANGUAGES.map((lang) => {
 											return (
 												<img
 													key={lang.value}
 													src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
 													alt={lang.label}
-													className="w-8 h-8 rounded-full object-cover p-1 bg-[#EDEDED]"
+													className="w-8 h-8 rounded-full object-cover p-1 bg-sp-gray-bg"
 												/>
 											);
 										})}
@@ -131,25 +144,32 @@ export default function UserProfile({
 							/>
 						</div>
 					</div>
+
 					<div className="w-full">
 						<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
-							<div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-6">
-								<h2 className="text-[20px] font-bold font-montserrat leading-[24px] text-center lg:text-left">
-									{t("landing-parts.doctor-profile.appointment-times")}
-								</h2>
-								<span className="text-sm font-semibold text-[#000D2480] font-montserrat text-center lg:text-right mt-2 lg:mt-0">
-									{t("landing-parts.doctor-profile.updated")} {lastUpdated}
-								</span>
+							<div className="flex flex-col mb-6">
+								<div className="flex flex-col md:flex-row md:items-center md:justify-between">
+									<h2 className="text-[16px] sm:text-[18px] md:text-[20px] font-bold font-montserrat leading-tight text-left">
+										{t("landing-parts.doctor-profile.appointment-times")}
+									</h2>
+									<span className="text-sm font-semibold text-sp-text-muted font-montserrat mt-2 md:mt-0">
+										{t("landing-parts.doctor-profile.updated")} {lastUpdated}
+									</span>
+								</div>
 							</div>
 
-							<div className="flex flex-col lg:flex-row gap-8">
-								{/* Calendar placeholder */}
-								<div className="hidden lg:block w-[280px] flex-shrink-0">
-									{/* Calendar will be placed here */}
+							<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-6">
+								<div className="flex justify-start flex-shrink-0">
+									<Calendar
+										mode="single"
+										selected={selectedDate}
+										onSelect={setSelectedDate}
+										className="rounded-lg border border-gray-200 p-3"
+									/>
 								</div>
 
 								<div className="flex-1 w-full">
-									<div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-2">
+									<div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-2">
 										{timeSlots.map((slot) => {
 											return (
 												<Button
@@ -157,7 +177,7 @@ export default function UserProfile({
 													variant="outline"
 													className={`text-[14px] sm:text-[16px] font-montserrat leading-[17px] h-11 rounded-full ${
 														slot.isBooked
-															? "!bg-[#FFD6E4] !text-white !border-[#FFD6E4] hover:!bg-[#FFD6E4] cursor-not-allowed"
+															? "!bg-sp-pink !text-white !border-sp-pink hover:!bg-sp-pink cursor-not-allowed"
 															: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
 													}`}
 													disabled={slot.isBooked}

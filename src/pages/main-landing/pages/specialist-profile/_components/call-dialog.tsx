@@ -1,45 +1,41 @@
-import { Phone, RefreshCw, Star, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { Phone, Star, RefreshCw, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+	Dialog,
+	DialogContent,
+	DialogTrigger,
+	DialogClose,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
 	Carousel,
-	type CarouselApi,
 	CarouselContent,
 	CarouselItem,
+	type CarouselApi,
 } from "@/components/ui/carousel";
-import {
-	Dialog,
-	DialogClose,
-	DialogContent,
-	DialogTrigger,
-} from "@/components/ui/dialog";
 import { LANGUAGES } from "@/constants/locale";
+import { defaultDoctorProfile, consultationPlans, userCards } from "@/mock-data";
 import { cn } from "@/lib/utils";
-import {
-	consultationPlans,
-	defaultDoctorProfile,
-	userCards,
-} from "@/mock-data";
 
 interface CallDialogProps {
-	doctorName?: string;
-	doctorImage?: string;
-	specializations?: string[];
-	experience?: string;
-	consultationPrice?: string;
-	rating?: number;
-	children: React.ReactNode;
+  doctorName?: string;
+  doctorImage?: string;
+  specializations?: string[];
+  experience?: string;
+  consultationPrice?: string;
+  rating?: number;
+  children: React.ReactNode;
 }
 
 export default function CallDialog({
-	doctorName = defaultDoctorProfile.name,
-	doctorImage = "/placeholder-doctor.png",
-	specializations = defaultDoctorProfile.specializations,
-	experience = defaultDoctorProfile.experience,
-	consultationPrice = `1 daq/ ${defaultDoctorProfile.consultationPrice.amount} ${defaultDoctorProfile.consultationPrice.currency}`,
-	rating = 4.5,
-	children,
+  doctorName = defaultDoctorProfile.name,
+  doctorImage = "/placeholder-doctor.png",
+  specializations = defaultDoctorProfile.specializations,
+  experience = defaultDoctorProfile.experience,
+  consultationPrice = `1 daq/ ${defaultDoctorProfile.consultationPrice.amount} ${defaultDoctorProfile.consultationPrice.currency}`,
+  rating = 4.5,
+  children,
 }: CallDialogProps) {
 	const { t } = useTranslation();
 	const [selectedPlan, setSelectedPlan] = useState(consultationPlans[0].id);
@@ -48,13 +44,14 @@ export default function CallDialog({
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
 	const [currentPlanSlide, setCurrentPlanSlide] = useState(0);
 
+	
 	useEffect(() => {
 		if (!plansCarouselApi) return;
-
+		
 		const onSelect = () => {
 			setCurrentPlanSlide(plansCarouselApi.selectedScrollSnap());
 		};
-
+		
 		plansCarouselApi.on("select", onSelect);
 		return () => {
 			plansCarouselApi.off("select", onSelect);
@@ -63,11 +60,11 @@ export default function CallDialog({
 
 	useEffect(() => {
 		if (!cardsCarouselApi) return;
-
+		
 		const onSelect = () => {
 			setCurrentCardSlide(cardsCarouselApi.selectedScrollSnap());
 		};
-
+		
 		cardsCarouselApi.on("select", onSelect);
 		return () => {
 			cardsCarouselApi.off("select", onSelect);
@@ -77,10 +74,7 @@ export default function CallDialog({
 	return (
 		<Dialog>
 			<DialogTrigger asChild>{children}</DialogTrigger>
-			<DialogContent
-				showCloseButton={false}
-				className="sm:max-w-[420px] p-0 gap-0 rounded-2xl overflow-hidden"
-			>
+			<DialogContent showCloseButton={false} className="sm:max-w-[420px] p-0 gap-0 rounded-2xl overflow-hidden">
 				<div className="flex justify-end p-3 pb-0">
 					<DialogClose className="rounded-full p-1 hover:bg-gray-100 transition-colors">
 						<X className="w-5 h-5 text-gray-500" />
@@ -148,28 +142,22 @@ export default function CallDialog({
 									<button
 										onClick={() => {
 											setSelectedPlan(plan.id);
-											if (
-												index >= currentPlanSlide + 2 &&
-												index < consultationPlans.length - 1
-											) {
+											if (index >= currentPlanSlide + 2 && index < consultationPlans.length - 1) {
 												plansCarouselApi?.scrollNext();
 											}
 											if (index <= currentPlanSlide && currentPlanSlide > 0) {
 												plansCarouselApi?.scrollPrev();
 											}
 										}}
-										type="button"
 										className={cn(
 											"w-full py-3 px-1 rounded-xl text-center transition-all",
 											selectedPlan === plan.id
 												? "bg-primary text-white"
-												: "bg-[#FFE4EA] text-primary",
+												: "bg-[#FFE4EA] text-primary"
 										)}
 									>
 										<p className="font-bold font-montserrat text-[14px]">{plan.label}</p>
-										<p className="text-[11px] font-montserrat opacity-80 mt-1">
-											{plan.sublabel}
-										</p>
+										<p className="text-[11px] font-montserrat opacity-80 mt-1">{plan.sublabel}</p>
 										<p className="font-bold font-montserrat text-[13px] mt-1">
 											{plan.price.toLocaleString()} {plan.currency}
 										</p>
@@ -214,9 +202,7 @@ export default function CallDialog({
 										</div>
 										<p className="text-[12px] opacity-70 mb-2">{card.holderName}</p>
 										<div className="flex items-center gap-2">
-											<p className="font-mono text-[15px] tracking-wider">
-												{card.cardNumber}
-											</p>
+											<p className="font-mono text-[15px] tracking-wider">{card.cardNumber}</p>
 											<RefreshCw className="w-4 h-4 opacity-70" />
 										</div>
 									</div>
@@ -234,12 +220,11 @@ export default function CallDialog({
 					<div className="flex justify-center gap-2 mt-4">
 						{[...Array(userCards.length + 1)].map((_, index) => (
 							<button
-								type="button"
 								key={index}
 								onClick={() => cardsCarouselApi?.scrollTo(index)}
 								className={cn(
 									"w-2.5 h-2.5 rounded-full transition-all",
-									currentCardSlide === index ? "bg-primary w-5" : "bg-gray-300",
+									currentCardSlide === index ? "bg-primary w-5" : "bg-gray-300"
 								)}
 							/>
 						))}
