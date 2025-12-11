@@ -12,15 +12,14 @@ const SignUpPage = lazy(() => import("@/pages/auth/register"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
+const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
 );
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
-const AuthLayout = lazy(
-	() => import("@/components/layout/auth"),
-);
+const AuthLayout = lazy(() => import("@/components/layout/auth"));
 const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
@@ -40,14 +39,19 @@ const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),
 );
 
-const PatientPublicOffer = lazy(() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"));
-const DoctorPublicOffer = lazy(() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"));
-const PrivacyPolicy = lazy(() => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"));
+const PatientPublicOffer = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"),
+);
+const DoctorPublicOffer = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"),
+);
+const PrivacyPolicy = lazy(
+	() => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"),
+);
 
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
-
 
 export function RouterProvider() {
 	return (
@@ -72,10 +76,7 @@ export function RouterProvider() {
 								path="/terms-of-use/patient-public-offer"
 								element={<PatientPublicOffer />}
 							/>
-							<Route
-								path="/terms-of-use/privacy-policy"
-								element={<PrivacyPolicy />}
-							/>
+							<Route path="/terms-of-use/privacy-policy" element={<PrivacyPolicy />} />
 						</Route>
 						{/* Register layout */}
 						<Route element={<AuthLayout />}>
@@ -83,6 +84,7 @@ export function RouterProvider() {
 							<Route path="/auth/login-sms" element={<LoginSMS />} />
 							<Route path="/auth/sign-up" element={<SignUpPage />} />
 							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+							<Route path="/auth/by-doctor" element={<ByDoctor />} />
 						</Route>
 
 						<Route path="/components-view" element={<ComponentsView />} />

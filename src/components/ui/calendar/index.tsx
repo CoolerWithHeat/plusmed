@@ -141,7 +141,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
 		// Default components
 		const defaultComponents = {
-			Chevron: (props: any) => {
+			Chevron: (props) => {
 				if (props.orientation === "left") {
 					return <ChevronLeft size={16} {...props} aria-hidden="true" />;
 				}

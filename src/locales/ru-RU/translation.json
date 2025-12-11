@@ -227,6 +227,17 @@
 			"loginWithGoogle": "Зарегистрироваться через Google",
 			"loginWithApple": "Зарегистрироваться через Apple"
 		},
+		"register_by_doctor": {
+			"fullname": "Полное имя",
+			"birhtDay": "Дата рождения",
+			"gender": "Пол",
+			"gender_male": "Мужчина",
+			"gender_famely": "Женщина",
+			"expert": "Специализация",
+			"experens": "Опыт работы",
+			"password": "Пароль",
+			"password_reset": "Подтвердите пароль"
+		},
 		"verfy_otp": {
 			"title": "Введите код",
 			"text": "Код подтверждения отправлен на номер **6556. Пожалуйста, введите этот код ниже.",
