@@ -31,7 +31,7 @@ export function useClipboard() {
 			} else {
 				const textArea = document.createElement("textarea");
 				textArea.value = text;
-				textArea.style.position = "fixed"; 
+				textArea.style.position = "fixed";
 				textArea.style.opacity = "0";
 				document.body.appendChild(textArea);
 				textArea.focus();

@@ -1,5 +1,16 @@
+ 
+
 import { MoveRight, Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import {
+	Select,
+	SelectContent,
+	SelectGroup,
+	SelectItem,
+	SelectLabel,
+	SelectTrigger,
+	SelectValue,
+} from "@/components";
 import { ExpertCard } from "@/components/common/experts-card";
 import { H2 } from "@/components/typography";
 import {
@@ -14,6 +25,7 @@ import {
 	InputGroupInput,
 } from "@/components/ui/input-group";
 import { experts } from "@/mock-data";
+import { RefinerDrawer } from "./_components/refiner";
 
 const Specialists = () => {
 	const navigate = useNavigate();
@@ -38,13 +50,56 @@ const Specialists = () => {
 					</H2>
 				</div>
 				<div className="flex flex-col gap-3">
-					<div className="max-w-400">
-						<InputGroup>
-							<InputGroupInput placeholder="Search..." />
-							<InputGroupAddon>
-								<Search size={20} />
-							</InputGroupAddon>
-						</InputGroup>
+					<div className="flex flex-col md:flex-row justify-between items-center ">
+						<div>
+							<InputGroup className="w-fit h-[34px]">
+								<InputGroupInput placeholder="Shifokor qidirish" />
+								<InputGroupAddon>
+									<Search />
+								</InputGroupAddon>
+							</InputGroup>
+						</div>
+						<div className="flex flex-col md:flex-row gap-3 ">
+							<Select>
+								<SelectTrigger className="w-auto ">
+									<SelectValue placeholder="Mutaxasislik turini tanlang" />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectGroup>
+										<SelectLabel>Mutaxasislik</SelectLabel>
+										<SelectItem value="Nefrolog">Nefrolog</SelectItem>
+										<SelectItem value="Terapevt">Terapevt</SelectItem>
+										<SelectItem value="Urolog">Urolog</SelectItem>
+										<SelectItem value="Reabilitolog">Reabilitolog</SelectItem>
+										<SelectItem value="Psixolog">Psixolog</SelectItem>
+									</SelectGroup>
+								</SelectContent>
+							</Select>
+							<Select>
+								<SelectTrigger className="w-auto">
+									<SelectValue placeholder="Hududni tanlang" />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectGroup>
+										<SelectLabel>Hudud</SelectLabel>
+										<SelectItem value="Toshkent">Toshkent</SelectItem>
+										<SelectItem value="Toshkent vil">Toshkent vil</SelectItem>
+										<SelectItem value="Andijon">Andijon</SelectItem>
+										<SelectItem value="Buhoro">Buhoro</SelectItem>
+										<SelectItem value="Farg'ona">Farg'ona</SelectItem>
+										<SelectItem value="Jizzah">Jizzah</SelectItem>
+										<SelectItem value="Namangan">Namangan</SelectItem>
+										<SelectItem value="Navoiy">Navoiy</SelectItem>
+										<SelectItem value="Qashqadaryo">Qashqadaryo</SelectItem>
+										<SelectItem value="Samarqand">Samarqand</SelectItem>
+										<SelectItem value="Sirdaryo">Sirdaryo</SelectItem>
+										<SelectItem value="Surxondaryo">Surxondaryo</SelectItem>
+										<SelectItem value="Xorazm">Xorazm</SelectItem>
+									</SelectGroup>
+								</SelectContent>
+							</Select>
+							<RefinerDrawer />
+						</div>
 					</div>
 
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">

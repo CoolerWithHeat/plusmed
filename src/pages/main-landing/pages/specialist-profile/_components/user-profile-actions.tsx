@@ -68,7 +68,7 @@ export default function UserProfileActions({
 				className="bg-sp-primary-light hover:bg-sp-primary-light-hover text-primary rounded-xl"
 				onClick={onBookAppointment}
 			>
-				<CalendarDays className="w-5 h-5" />
+				<CalendarDays className="w-6 h-6" />
 			</Button>
 		</div>
 	);

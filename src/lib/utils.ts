@@ -61,5 +61,5 @@ export const openLink = (url: string) => {
 };
 
 export function sleep(ms: number = 1000) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
+	return new Promise((resolve) => setTimeout(resolve, ms));
 }

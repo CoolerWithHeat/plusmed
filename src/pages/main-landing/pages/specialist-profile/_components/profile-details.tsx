@@ -1,7 +1,4 @@
-import {
-	Mars,
-	Venus,
-} from "lucide-react";
+import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
@@ -49,7 +46,7 @@ export default function UserProfile({
 }: DoctorProfileProps) {
 	const { t } = useTranslation();
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
-	
+
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
 			<div className="mx-auto">

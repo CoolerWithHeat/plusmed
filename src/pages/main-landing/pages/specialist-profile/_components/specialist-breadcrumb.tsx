@@ -20,8 +20,8 @@ export default function SpecialistBreadcrumb({
 	items = defaultItems,
 }: SpecialistBreadcrumbProps) {
 	return (
-		<nav aria-label="breadcrumb" className="p-6">
-			<ol className="container flex items-center gap-3 flex-wrap">
+		<nav aria-label="breadcrumb" className="container py-6">
+			<ol className="flex gap-3 flex-wrap">
 				{items.map((item, index) => (
 					<li key={index} className="flex items-center gap-3">
 						{item.href ? (
