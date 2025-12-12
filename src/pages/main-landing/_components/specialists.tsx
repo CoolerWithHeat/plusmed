@@ -1,16 +1,18 @@
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components";
 import { H3 } from "@/components/typography";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
 import { SpecialitiesAPI } from "@/services/specialities";
+import type { ISpecialities } from "@/types/specialities";
 import SpecialistsLoading from "./specialists-loading";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
 
 const Specialists = () => {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 
 	const { data, isLoading } = useGetTopSpecialities({
 		platform: ClientFetcherEnum.web,
@@ -18,6 +20,10 @@ const Specialists = () => {
 
 	if (isLoading) {
 		return <SpecialistsLoading />;
+	}
+
+	function onCardClick(card: ISpecialities) {
+		navigate(`/specialists?profession=${card?.code}`);
 	}
 
 	return (
@@ -31,7 +37,8 @@ const Specialists = () => {
 					{data?.data?.map((card, index) => (
 						<Card
 							key={index}
-							className="border w-full h-full flex items-center rounded-2xl px-3 py-3.5"
+							onClick={() => onCardClick(card)}
+							className="border w-full h-full cursor-pointer flex items-center rounded-2xl px-3 py-3.5"
 						>
 							<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
 								<img
