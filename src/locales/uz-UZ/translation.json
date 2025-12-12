@@ -243,6 +243,21 @@
 			}
 		}
 	},
+
+	"dashboard" : {
+   	    "general": {
+		  "hello": "Salom",
+		  "height": "Bo‘y",
+		  "weight": "Vazn",
+		  "heart": "Yurak urishi",
+		  "blood-pressure": "Qon bosimi",
+		  "balans": "Balans",
+		  "recharge": "Hisobni to‘ldirish",
+		  "quick": "Tezkor o‘tish",
+		  "doctors": "Mening shifokorlarim"
+		}
+    },
+	
 	"auth": {
 		"login": {
 			"title": "Kirish",

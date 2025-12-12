@@ -57,7 +57,7 @@ export function ExpertCard({
 					</div>
 					<Separator.Root
 						orientation="horizontal"
-						className="h-[1px] bg-gray-200 w-full my-1"
+						className="h-px bg-gray-200 w-full my-1"
 					/>
 					<div className="flex gap-1.5 text-xs">
 						<span className="text-gray-500 shrink-0">{t("landing-parts.expert-card.direction")}</span>
