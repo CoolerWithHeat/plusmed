@@ -36,55 +36,61 @@ export function ExpertCard({
 		<div
 			{...rest}
 			className={cn(
-				"w-full rounded-xl bg-background cursor-pointer p-2 sm:p-4 shadow-sm",
+				"w-full min-w-[280px] rounded-xl bg-background cursor-pointer p-3 sm:p-4 shadow-sm",
 				className,
 			)}
 		>
-			<div className="flex gap-5">
+			<div className="flex gap-3">
 				<img
 					src={avatar}
 					alt={name}
-					className="w-20 h-20 rounded-2xl object-cover"
+					className="w-16 h-16 rounded-2xl object-cover shrink-0"
 				/>
-				<div className="flex-1 flex flex-col justify-center">
-					<div className="flex items-center justify-between">
-						<h3 className="text-lg font-semibold text-gray-900">{name}</h3>
-						<div className="flex items-center gap-1 text-red-500 font-semibold">
-							<span>{rating}</span> <Star fill="red" size={16} />
+				<div className="flex-1 flex flex-col justify-center min-w-0">
+					<div className="flex items-center justify-between gap-2">
+						<h3 className="text-base font-semibold text-gray-900 truncate">{name}</h3>
+						<div className="flex items-center gap-1 text-red-500 font-semibold shrink-0">
+							<span>{rating}</span> <Star fill="red" size={14} />
 						</div>
 					</div>
 					<Separator.Root
 						orientation="horizontal"
 						className="h-[1px] bg-gray-200 w-full my-1"
 					/>
-					<div className="flex gap-2 text-sm">
-						<span className="text-gray-500">Yo'nalish:</span>
-						<span className="font-medium text-gray-800">{direction}</span>
+					<div className="flex gap-1.5 text-xs">
+						<span className="text-gray-500 shrink-0">Yo'nalish:</span>
+						<span className="font-medium text-gray-800 truncate">{direction}</span>
 					</div>
-					<div className="flex items-center justify-between mt-0.5 text-sm">
-						<div className="flex gap-2">
+					<div className="flex items-center justify-between mt-0.5 text-xs">
+						<div className="flex gap-1.5">
 							<span className="text-gray-500">Tajriba:</span>
 							<span className="font-medium">{experience}</span>
 						</div>
-						<div className="font-semibold text-gray-900">{priceLabel}</div>
+						<div className="font-semibold text-gray-900 shrink-0">{priceLabel}</div>
 					</div>
 				</div>
 			</div>
 
-			<div className="grid grid-cols-2 gap-4 mt-5">
+			<div className="grid grid-cols-2 gap-3 mt-4">
 				<Button
 					variant="outline"
-					onClick={() => actions?.onChat?.(id)}
-					className="flex items-center justify-center hover:text-primary  hover:bg-background h-10 gap-2 bg-background rounded-xl border border-[rgba(0, 13, 36, 0.1)] text-primary py-2"
+					onClick={(e) => {
+						e.stopPropagation();
+						actions?.onChat?.(id);
+					}}
+					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-xl border border-border/50 text-primary text-sm"
 				>
-					<MessageCircleMore size={16} /> <span>Chat</span>
+					<MessageCircleMore size={14} /> <span>Chat</span>
 				</Button>
 				<Button
 					variant="outline"
-					onClick={() => actions?.onCall?.(id)}
-					className="flex items-center justify-center hover:text-primary hover:bg-background h-10 bg-background border border-[rgba(0, 13, 36, 0.1)] gap-2 rounded-xl py-2 text-primary"
+					onClick={(e) => {
+						e.stopPropagation();
+						actions?.onCall?.(id);
+					}}
+					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border border-border/50 gap-2 rounded-xl text-primary text-sm"
 				>
-					<Phone size={16} className="text-primary fill-primary" />
+					<Phone size={14} className="text-primary fill-primary" />
 					<span>Call</span>
 				</Button>
 			</div>

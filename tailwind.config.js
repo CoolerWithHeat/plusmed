@@ -78,7 +78,11 @@ export default {
         },
         brand: {
           blue: "hsl(var(--brand-blue))",
-        }
+        },
+        "brand-red": "#E90D33",
+        "brand-red-dark": "#82182a",
+        "gray-light": "#EEEEEE80",
+        "text-muted-light": "#000D2480",
       },
 
       width: {

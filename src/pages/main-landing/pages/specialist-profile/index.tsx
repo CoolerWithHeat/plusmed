@@ -1,15 +1,27 @@
 import doctorImage from "@/assets/specialist-image.svg";
-import { bookedSlots, timeSlots } from "@/mock-data";
+import {
+	bookedSlots,
+	timeSlots,
+	doctorReviews,
+	relatedSpecialists,
+} from "@/mock-data";
 import UserProfile from "./_components/profile-details";
 import DoctorAbout from "./_components/doctor-about";
-import DoctorRating from "./_components/doctor-rating";
 import SpecialistBreadcrumb from "./_components/specialist-breadcrumb";
+import { DoctorRating } from "./_components/doctor-rating";
+import { DoctorReviews } from "./_components/doctor-reviews";
+import { RelatedSpecialists } from "./_components/related-specialists";
 
 const SpecialistsAccountPage = () => {
 	const mockTimeSlots = timeSlots.map((time) => ({
 		time,
 		isBooked: bookedSlots.includes(time),
 	}));
+
+	const handleShowMore = () => {
+		// Navigate to specialists page or expand view
+		console.log("Show more clicked");
+	};
 
 	return (
 		<div>
@@ -30,6 +42,11 @@ const SpecialistsAccountPage = () => {
 			/>
 			<DoctorAbout />
 			<DoctorRating />
+			<DoctorReviews reviews={doctorReviews} />
+			<RelatedSpecialists
+				specialists={relatedSpecialists}
+				onShowMore={handleShowMore}
+			/>
 		</div>
 	);
 };
