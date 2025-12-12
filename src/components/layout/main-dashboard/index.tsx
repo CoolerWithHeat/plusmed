@@ -1,44 +1,25 @@
 import { Outlet } from "react-router-dom";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { LayoutProvider } from "@/contexts/layout-provider";
+import { AppSidebar } from "./app-sidebar";
+import { SiteHeader } from "./header";
 
-import {
-	Breadcrumb,
-	BreadcrumbItem,
-	BreadcrumbLink,
-	BreadcrumbList,
-	BreadcrumbPage,
-	BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-
-import { Separator } from "@/components/ui/separator";
-import {
-	SidebarInset,
-	SidebarProvider,
-	SidebarTrigger,
-} from "@/components/ui/sidebar";
-
-export default function Page() {
+export default function DashboardLayout() {
 	return (
-		<SidebarProvider>
-			<SidebarInset>
-				<header className="flex h-16 shrink-0 items-center gap-2 border-b bg-background">
-					<div className="flex items-center gap-2 px-4">
-						<SidebarTrigger />
-						<Separator orientation="vertical" className="h-4" />
-						<Breadcrumb>
-							<BreadcrumbList>
-								<BreadcrumbItem>
-									<BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
-								</BreadcrumbItem>
-								<BreadcrumbSeparator />
-								<BreadcrumbItem>
-									<BreadcrumbPage>Data Fetching</BreadcrumbPage>
-								</BreadcrumbItem>
-							</BreadcrumbList>
-						</Breadcrumb>
+		<LayoutProvider>
+			<SidebarProvider>
+				<AppSidebar collapsible="offcanvas" variant="inset" />
+				<SidebarInset>
+					<SiteHeader />
+					<div className="flex flex-1 flex-col">
+						<div className="@container/main flex flex-1 flex-col gap-2">
+							<div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+								<Outlet />
+							</div>
+						</div>
 					</div>
-				</header>
-				<Outlet />
-			</SidebarInset>
-		</SidebarProvider>
+				</SidebarInset>
+			</SidebarProvider>
+		</LayoutProvider>
 	);
 }

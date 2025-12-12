@@ -12,7 +12,7 @@ export default function GeneralDashboardStats() {
 	const navigate = useNavigate();
 	return (
 		<div className=" py-2 px-4 container mx-auto space-y-8">
-			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[#0C1526] relative">
+			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
 				<div className="absolute inset-0 flex justify-between items-start">
 					<div className="w-64 h-6 rounded-half bg-gradient-to-b from-white/20 to-white blur-2xl"></div>
 					<div className="w-full h-6 rounded-half bg-gradient-to-b from-white to-white/50 blur-2xl"></div>
@@ -21,7 +21,7 @@ export default function GeneralDashboardStats() {
 						<img
 							src="/images/stat-vector.svg"
 							alt=""
-							className="relative w-[80px] h-[160px]"
+							className="relative w-20 h-40"
 						/>
 					</div>
 				</div>
@@ -59,7 +59,7 @@ export default function GeneralDashboardStats() {
 				</div>
 			</div>
 
-			<div className=" space-y-2">
+			<div className="space-y-2">
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.quick")}
 				</h2>
