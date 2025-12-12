@@ -85,7 +85,10 @@ const ExpandableChatHeader: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
 	...props
 }) => (
 	<div
-		className={cn("flex items-center justify-between p-2 border-b border-primary", className)}
+		className={cn(
+			"flex items-center justify-between p-2 border-b border-primary",
+			className,
+		)}
 		{...props}
 	/>
 );

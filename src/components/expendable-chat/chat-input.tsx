@@ -2,8 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Input } from "../ui/input";
 
-interface ChatInputProps
-	extends React.InputHTMLAttributes<HTMLInputElement> {}
+interface ChatInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
 
 const ChatInput = React.forwardRef<HTMLInputElement, ChatInputProps>(
 	({ className, ...props }, ref) => (

@@ -60,15 +60,18 @@ type UseTableUrlStateReturn = {
 function parseSearchParams(searchString: string): SearchRecord {
 	const params = new URLSearchParams(searchString);
 	const result: SearchRecord = {};
-	
+
 	params.forEach((value, key) => {
 		// Try to parse numbers
-		if (!Number.isNaN(Number(value)) && value.trim() !== '') {
+		if (!Number.isNaN(Number(value)) && value.trim() !== "") {
 			result[key] = Number(value);
-		} 
+		}
 		// Try to parse arrays (assuming comma-separated values)
-		else if (value.includes(',')) {
-			const arrayValue = value.split(',').map(v => v.trim()).filter(v => v !== '');
+		else if (value.includes(",")) {
+			const arrayValue = value
+				.split(",")
+				.map((v) => v.trim())
+				.filter((v) => v !== "");
 			result[key] = arrayValue;
 		}
 		// Keep as string
@@ -76,32 +79,32 @@ function parseSearchParams(searchString: string): SearchRecord {
 			result[key] = value;
 		}
 	});
-	
+
 	return result;
 }
 
 // Helper function to convert object to URL search params
 function toSearchParams(obj: SearchRecord): string {
 	const params = new URLSearchParams();
-	
+
 	Object.entries(obj).forEach(([key, value]) => {
-		if (value === undefined || value === null || value === '') {
+		if (value === undefined || value === null || value === "") {
 			return;
 		}
-		
+
 		if (Array.isArray(value)) {
 			if (value.length > 0) {
-				params.set(key, value.join(','));
+				params.set(key, value.join(","));
 			}
-		} else if (typeof value === 'number' || typeof value === 'string') {
+		} else if (typeof value === "number" || typeof value === "string") {
 			params.set(key, String(value));
 		}
 		// Add support for boolean if needed
-		else if (typeof value === 'boolean') {
+		else if (typeof value === "boolean") {
 			params.set(key, String(value));
 		}
 	});
-	
+
 	return params.toString();
 }
 
@@ -110,10 +113,13 @@ export function useTableUrlState(
 ): UseTableUrlStateReturn {
 	const navigate = useNavigate();
 	const { search: searchString } = useLocation();
-	
+
 	// Parse search params once
-	const searchParams = useMemo(() => parseSearchParams(searchString), [searchString]);
-	
+	const searchParams = useMemo(
+		() => parseSearchParams(searchString),
+		[searchString],
+	);
+
 	const {
 		pagination: paginationCfg,
 		globalFilter: globalFilterCfg,
@@ -167,11 +173,12 @@ export function useTableUrlState(
 		const next = typeof updater === "function" ? updater(pagination) : updater;
 		const nextPage = next.pageIndex + 1;
 		const nextPageSize = next.pageSize;
-		
+
 		const newParams = { ...searchParams };
 		newParams[pageKey] = nextPage <= defaultPage ? undefined : nextPage;
-		newParams[pageSizeKey] = nextPageSize === defaultPageSize ? undefined : nextPageSize;
-		
+		newParams[pageSizeKey] =
+			nextPageSize === defaultPageSize ? undefined : nextPageSize;
+
 		navigate({ search: toSearchParams(newParams) }, { replace: false });
 	};
 
@@ -188,11 +195,11 @@ export function useTableUrlState(
 						typeof updater === "function" ? updater(globalFilter ?? "") : updater;
 					const value = trimGlobal ? next.trim() : next;
 					setGlobalFilter(value);
-					
+
 					const newParams = { ...searchParams };
 					newParams[pageKey] = undefined;
 					newParams[globalFilterKey] = value ? value : undefined;
-					
+
 					navigate({ search: toSearchParams(newParams) }, { replace: false });
 				}
 			: undefined;
@@ -210,7 +217,8 @@ export function useTableUrlState(
 			if (cfg.type === "string") {
 				const value =
 					typeof found?.value === "string" ? (found.value as string) : "";
-				newParams[cfg.searchKey] = value.trim() !== "" ? serialize(value) : undefined;
+				newParams[cfg.searchKey] =
+					value.trim() !== "" ? serialize(value) : undefined;
 			} else {
 				const value = Array.isArray(found?.value)
 					? (found!.value as unknown[])
@@ -231,7 +239,7 @@ export function useTableUrlState(
 		if (pageCount > 0 && pageNum > pageCount) {
 			const newParams = { ...searchParams };
 			newParams[pageKey] = opts.resetTo === "last" ? pageCount : undefined;
-			
+
 			navigate({ search: toSearchParams(newParams) }, { replace: true });
 		}
 	};

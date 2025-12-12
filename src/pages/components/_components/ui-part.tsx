@@ -57,6 +57,7 @@ import {
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
+import { Toaster, toast } from "sonner";
 import {
 	Accordion,
 	AccordionContent,
@@ -113,8 +114,6 @@ import {
 	ItemMedia,
 	ItemTitle,
 	Label,
-	RadioGroup,
-	RadioGroupItem,
 	Select,
 	SelectContent,
 	SelectGroup,
@@ -897,7 +896,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</Button>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Icons">
+					<Showcase title="Copy Button">
 						<div className="flex items-center border rounded-full overflow-hidden p-1">
 							<p className="pl-4 pr-2 max-w-[25ch] text-ellipsis overflow-hidden whitespace-nowrap text-sm">
 								{link}
@@ -911,7 +910,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</Button>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Icons">
+					<Showcase title="With badge">
 						<div className="flex items-center gap-2">
 							<div className="relative">
 								<Button variant="outline" size="icon">
@@ -923,7 +922,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</div>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Icons">
+					<Showcase title="With tooltip">
 						<div className="flex items-center gap-2 flex-wrap">
 							<Tooltip>
 								<TooltipTrigger asChild>
@@ -954,7 +953,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</Tooltip>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Icons">
+					<Showcase title="With tap animation">
 						<div className="flex items-center gap-2 flex-wrap">
 							<Button asChild>
 								<motion.button whileTap={{ scale: 0.85 }}>Tap</motion.button>
@@ -975,7 +974,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<h2 className="text-4xl font-bold text-center">Badges</h2>
 				{/* ------------------------------ Badge ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="">
 						<div className="grid grid-cols-3 gap-1">
 							<Badge variant="default">Default</Badge>
 							<Badge variant="secondary">Secondary</Badge>
@@ -988,7 +987,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</div>
 					</Showcase>
 
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Soft">
 						<div className="flex items-center gap-3 flex-wrap">
 							<Badge className="bg-amber-600/10 dark:bg-amber-600/20 hover:bg-amber-600/10 text-amber-500 shadow-none rounded-full">
 								<div className="h-1.5 w-1.5 rounded-full bg-amber-500 mr-2" /> In
@@ -1002,7 +1001,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</Badge>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Status">
 						<div className="flex items-center gap-3 flex-wrap">
 							<Badge className="bg-amber-600/10 dark:bg-amber-600/20 hover:bg-amber-600/10 text-amber-500 border-amber-600/60 shadow-none rounded-full">
 								<div className="h-1.5 w-1.5 rounded-full bg-amber-500 mr-2" /> In
@@ -1016,7 +1015,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</Badge>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="With image">
 						<div className="flex items-center gap-3 flex-wrap">
 							<Badge className="rounded-full pl-[3px]" variant="outline">
 								<img
@@ -1040,7 +1039,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</Badge>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="With icon">
 						<div className="flex items-center gap-3 flex-wrap">
 							<Badge className="rounded-full pl-1 gap-1.5">
 								<ArrowLeftIcon className="h-4 w-4" />
@@ -1056,7 +1055,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</Badge>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Clickable">
 						<Button
 							type="button"
 							className={badgeVariants({
@@ -1066,7 +1065,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							Clickable
 						</Button>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Clickable link">
 						<Link
 							to="https://github.com/shadcn"
 							className={cn(
@@ -1091,7 +1090,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<h2 className="text-4xl font-bold text-center">Card</h2>
 				{/* ------------------------------ Card ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Default">
 						<Card className="w-[350px]">
 							<CardHeader>
 								<CardTitle>Create Task</CardTitle>
@@ -1128,7 +1127,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</CardFooter>
 						</Card>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="With background">
 						<Card className="w-[350px] bg-secondary/50 shadow-none">
 							<CardHeader>
 								<CardTitle>Create Task</CardTitle>
@@ -1165,7 +1164,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</CardFooter>
 						</Card>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Sign Up">
 						<Card className="w-[350px]">
 							<CardHeader>
 								<CardTitle className="text-">Create an account</CardTitle>
@@ -1236,7 +1235,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</CardContent>
 						</Card>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Pricing">
 						<Card className="max-w-xs w-full shadow-md shadow-border/70">
 							<CardHeader>
 								<CardTitle className="text-2xl font-bold tracking-tight">
@@ -1273,7 +1272,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</CardFooter>
 						</Card>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width1">
+					<Showcase title="Banner">
 						<Card className="w-full max-w-3xl shadow-none bg-muted py-10">
 							<CardHeader className="px-8">
 								<CardTitle className="mb-1 text-4xl font-semibold tracking-tighter">
@@ -1290,7 +1289,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</CardContent>
 						</Card>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Post">
 						<Card className="w-full max-w-xs shadow-none py-0 gap-0">
 							<CardHeader className="flex flex-row items-center justify-between py-2.5 -mr-1">
 								<Item className="w-full p-0 gap-2.5">
@@ -1340,7 +1339,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</CardFooter>
 						</Card>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Product">
 						<Card className="max-w-xs shadow-none gap-0 pt-0">
 							<CardHeader className="py-4 px-5 flex flex-row items-center gap-3 font-semibold">
 								<div className="h-8 w-8 flex items-center justify-center bg-primary text-primary-foreground rounded-full">
@@ -1364,7 +1363,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</CardFooter>
 						</Card>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Testimonial">
 						<Card className="relative w-full max-w-sm bg-muted/70 shadow-none border-none gap-0 pt-0 pb-4">
 							<Quote className="absolute top-3 right-2 h-16 w-16 text-foreground/10 stroke-[1.5px]" />
 							<CardHeader className="py-5">
@@ -1395,7 +1394,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<h2 className="text-4xl font-bold text-center">Slider</h2>
 				{/* ------------------------------ Slider ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Default" elementClassName="w-full">
 						<Slider
 							defaultValue={[50]}
 							max={100}
@@ -1404,7 +1403,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							{...props}
 						/>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Disabled" elementClassName="w-full">
 						<Slider
 							defaultValue={[50]}
 							max={100}
@@ -1413,7 +1412,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							disabled
 						/>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Size" elementClassName="w-full">
 						<div className="grid gap-6 max-w-sm w-full mx-auto">
 							<Slider defaultValue={[50]} max={100} step={1} size="base" />
 							<Slider defaultValue={[50]} max={100} step={1} size="medium" />
@@ -1421,7 +1420,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</div>
 					</Showcase>
 
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Color" elementClassName="w-full">
 						<div className="grid gap-6 max-w-sm w-full mx-auto">
 							<Slider
 								defaultValue={[50]}
@@ -1446,7 +1445,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							/>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Shape" elementClassName="w-full">
 						<div className="grid gap-6 max-w-sm w-full mx-auto">
 							<Slider
 								defaultValue={[50]}
@@ -1474,7 +1473,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							/>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="With label" elementClassName="w-full">
 						<div className="w-full max-w-sm flex items-center gap-2">
 							<Slider
 								value={progress}
@@ -1485,7 +1484,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							<span className="w-[5ch]">{progress[0]}%</span>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Thumb Icon" elementClassName="w-full">
 						<div className="relative w-full flex flex-col items-center max-w-sm">
 							<SliderRadixPrimitive.Root
 								defaultValue={progress}
@@ -1504,7 +1503,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SliderRadixPrimitive.Root>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Audio Slider" elementClassName="w-full">
 						<div className="max-w-sm w-full">
 							<Slider
 								defaultValue={playbackTime}
@@ -1523,7 +1522,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</div>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Marks" elementClassName="w-full">
 						<div className="w-full max-w-sm">
 							<Slider defaultValue={[1]} max={2} step={1} />
 							<div className="mt-2 -mx-1.5 flex items-center justify-between text-muted-foreground text-xs">
@@ -1533,7 +1532,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</div>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Sticky label" elementClassName="w-full">
 						<div className="relative w-full flex flex-col items-center max-w-sm">
 							<SliderRadixPrimitive.Root
 								defaultValue={progress}
@@ -1555,7 +1554,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SliderRadixPrimitive.Root>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Sticky Label on Hover" elementClassName="w-full">
 						<div className="relative w-full flex flex-col items-center max-w-sm">
 							<SliderRadixPrimitive.Root
 								defaultValue={progress}
@@ -1577,7 +1576,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SliderRadixPrimitive.Root>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Sticky Label with Arrow" elementClassName="w-full">
 						<div className="relative w-full flex flex-col items-center max-w-sm">
 							<SliderRadixPrimitive.Root
 								defaultValue={progress}
@@ -1601,7 +1600,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SliderRadixPrimitive.Root>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Vertical" elementClassName="w-full">
 						<Slider
 							defaultValue={[50]}
 							max={100}
@@ -1612,7 +1611,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							className="w-fit mx-auto h-40"
 						/>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Range" elementClassName="w-full">
 						<div className="w-full max-w-sm mx-auto">
 							<div className="w-full flex items-center justify-between gap-2">
 								<span className="text-sm text-muted-foreground">0</span>
@@ -1624,7 +1623,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</p>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width" elementClassName="w-full">
+					<Showcase title="Multiple Thumbs" elementClassName="w-full">
 						<div className="w-full max-w-sm mx-auto">
 							<div className="w-full flex items-center justify-between gap-2">
 								<span className="text-sm text-muted-foreground">0</span>
@@ -1641,7 +1640,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<h2 className="text-4xl font-bold text-center">Select</h2>
 				{/* ------------------------------ Select ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Default">
 						<Select>
 							<SelectTrigger className="w-44">
 								<SelectValue placeholder="Select a fruit" />
@@ -1658,7 +1657,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SelectContent>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Background Color">
 						<Select defaultValue="apple">
 							<SelectTrigger className="w-44 bg-indigo-600/25 dark:text-white text-indigo-600 border-none shadow-none">
 								<SelectValue placeholder="Select a fruit" />
@@ -1675,7 +1674,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SelectContent>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Ghost">
 						<Select defaultValue="apple">
 							<SelectTrigger className="w-44 border-none hover:bg-accent shadow-none">
 								<SelectValue placeholder="Select a fruit" />
@@ -1692,7 +1691,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SelectContent>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Custom dropdown icon">
 						<Select>
 							<SelectTrigger
 								className={cn(
@@ -1714,7 +1713,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SelectContent>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Shape">
 						<div className="flex items-center justify-center gap-5">
 							<div className="w-28">
 								<Label className="mb-2 block">Rectangular</Label>
@@ -1754,7 +1753,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</div>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="With an icon">
 						<Select value={value} onValueChange={setValue}>
 							<SelectTrigger className="w-[180px]">
 								<div className="flex items-center gap-2 [&_svg]:h-4 [&_svg]:w-4">
@@ -1775,7 +1774,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SelectContent>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="With form">
 						<Select>
 							<SelectTrigger
 								className={cn(
@@ -1795,7 +1794,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							<Button type="submit">Submit</Button>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Theme Selector">
 						<Select value={theme} onValueChange={setTheme}>
 							<SelectTrigger className="w-[180px]">
 								<SelectValue placeholder="Select a theme" />
@@ -1819,7 +1818,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SelectContent>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Select menu position">
 						<div className="grid sm:grid-cols-2 gap-3 w-full">
 							<div className="grow">
 								<Label className="mb-2 block">Popper (Default)</Label>
@@ -1859,7 +1858,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</div>
 						</div>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Scrollable">
 						<Select>
 							<SelectTrigger className="w-[280px]">
 								<SelectValue placeholder="Select a timezone" />
@@ -1920,7 +1919,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SelectContent>
 						</Select>
 					</Showcase>
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Controlled">
 						<Select value={value} onValueChange={setValue}>
 							<SelectTrigger className="w-[180px]">
 								<SelectValue placeholder="Select a fruit" />
@@ -1941,7 +1940,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<h2 className="text-4xl font-bold text-center">Dialog</h2>
 				{/* ------------------------------ Dialog ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Dialog">
 						<Dialog>
 							<DialogTrigger asChild>
 								<Button variant="outline">Share</Button>
@@ -1979,7 +1978,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<h2 className="text-4xl font-bold text-center">Drawer</h2>
 				{/* ------------------------------ Drawer ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Drawer">
 						<Drawer>
 							<DrawerTrigger asChild>
 								<Button variant="outline">Open Drawer</Button>
@@ -2050,7 +2049,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<h2 className="text-4xl font-bold text-center">Sheet</h2>
 				{/* ------------------------------ Sheet ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
-					<Showcase title="Buttons – With Full Width">
+					<Showcase title="Default sheet">
 						<Sheet>
 							<SheetTrigger asChild>
 								<Button variant="outline">Open</Button>
@@ -2081,145 +2080,41 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							</SheetContent>
 						</Sheet>
 					</Showcase>
+				</div>
+				{/* ------------------------------ Toast ------------------------------ */}
 
-					{/* Filters Sheet */}
-					<Showcase title="Filters Sheet">
-						<Sheet>
-							<SheetTrigger asChild>
-								<Button variant="outline" className="w-10 h-10 p-0 rounded-sm">
-									<img src="src/assets/filter-06.svg" alt="Filter" className="w-5 h-5" />
-								</Button>
-							</SheetTrigger>
-							<SheetContent>
-								<SheetHeader>
-									<SheetTitle>Filterlar</SheetTitle>
-									<SheetDescription></SheetDescription>
-								</SheetHeader>
-								<div className="grid flex-1 auto-rows-min gap-6 px-4">
-									<div className="grid gap-3">
-										<Label htmlFor="select-area">Hududni tanlang</Label>
-										<Select>
-											<SelectTrigger
-												className="w-full py-5 rounded-sm bg-input "
-												id="select-area"
-											>
-												<SelectValue placeholder="Barchasi" />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectGroup>
-													<SelectItem value="value-1">Mirzo Ulug'bek tumani</SelectItem>
-													<SelectItem value="value-2">Uchtepa tumani</SelectItem>
-													<SelectItem value="value-3">Chilonzor tumani</SelectItem>
-													<SelectItem value="value-4">Sergeli tumani</SelectItem>
-													<SelectItem value="value-5">Mirobod tumani</SelectItem>
-													<SelectItem value="value-6">Shayxontoxur tumani</SelectItem>
-													<SelectItem value="value-7">Yunusobod tumani</SelectItem>
-													<SelectItem value="value-8">Yakkasaroy tumani</SelectItem>
-													<SelectItem value="value-9">Olmazor tumani</SelectItem>
-												</SelectGroup>
-											</SelectContent>
-										</Select>
-									</div>
-									<div className="grid gap-3">
-										<Label htmlFor="select-profession">Mutaxasislik turini tanlang</Label>
-										<Select>
-											<SelectTrigger
-												className="w-full py-5 rounded-sm bg-input "
-												id="select-profession"
-											>
-												<SelectValue placeholder="Barchasi" />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectGroup>
-													<SelectItem value="value-1">Jarroh</SelectItem>
-													<SelectItem value="value-2">Kardiolog</SelectItem>
-													<SelectItem value="value-3">Terapevt</SelectItem>
-													<SelectItem value="value-4">Urolog</SelectItem>
-													<SelectItem value="value-5">Pediatr</SelectItem>
-													<SelectItem value="value-6">Ginekolog</SelectItem>
-													<SelectItem value="value-7">Endokrinolog</SelectItem>
-													<SelectItem value="value-8">Ankoginekolog</SelectItem>
-													<SelectItem value="value-9">Dermatolog</SelectItem>
-												</SelectGroup>
-											</SelectContent>
-										</Select>
-									</div>
-									<div className="grid gap-3">
-										<Label htmlFor="select-experience">Tajriba</Label>
-										<Select>
-											<SelectTrigger
-												className="w-full py-5 rounded-sm bg-input "
-												id="select-experience"
-											>
-												<SelectValue placeholder="Barchasi" />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectGroup>
-													<SelectItem value="value-1">3 yil</SelectItem>
-													<SelectItem value="value-2">5 yil</SelectItem>
-													<SelectItem value="value-3">10 yil</SelectItem>
-												</SelectGroup>
-											</SelectContent>
-										</Select>
-									</div>
-									<div className="flex flex-col gap-3">
-										<Label htmlFor="select-sum">Konsultatsiya Narxi (1daqiqa/UZS)</Label>
-										<div className="flex gap-3">
-											<Select>
-												<SelectTrigger
-													className="w-1/2 py-5 rounded-sm bg-input "
-													id="select-sum"
-												>
-													<SelectValue placeholder="0.00 UZS" />
-												</SelectTrigger>
-												<SelectContent>
-													<SelectGroup>
-														<SelectItem value="value-1">0.00 UZS</SelectItem>
-													</SelectGroup>
-												</SelectContent>
-											</Select>
-											<Select>
-												<SelectTrigger
-													className="w-1/2 py-5 rounded-sm bg-input "
-													id="select-sum"
-												>
-													<SelectValue placeholder="0.00 UZS" />
-												</SelectTrigger>
-												<SelectContent>
-													<SelectGroup>
-														<SelectItem value="value-1">0.00 UZS</SelectItem>
-													</SelectGroup>
-												</SelectContent>
-											</Select>
-										</div>
-									</div>
-									<div className="grid gap-3">
-										<Label htmlFor="radio">Konsultatsiya turi</Label>
-										<RadioGroup defaultValue="ofline" id="radio">
-											<div className="flex items-center gap-3">
-												<RadioGroupItem value="ofline" id="r1" />
-												<Label htmlFor="r1">Offline</Label>
-											</div>
-											<div className="flex items-center gap-3">
-												<RadioGroupItem value="online" id="r2" />
-												<Label htmlFor="r2">Online</Label>
-											</div>
-										</RadioGroup>
-									</div>
-									<div className="grid gap-3">
-										<Label htmlFor="sheet-demo-username">Doctor reytingi</Label>
-									</div>
-								</div>
-								<SheetFooter>
-									<Button className="w-full py-6 text-primary bg-primary/20 hover:bg-primary/30">
-										Barchasini tozalash
-									</Button>
-									<Button className="w-full py-6 text-white bg-primary hover:bg-primary/80">
-										Qo'llash
-									</Button>
-								</SheetFooter>
-							</SheetContent>
-						</Sheet>
+				<div className="h-full flex flex-wrap gap-10 justify-center">
+					<Showcase title="Toast">
+						<div className="flex flex-col gap-3">
+							<Toaster richColors />
+							<Button
+								className="bg-white text-black border"
+								onClick={() => toast("My first toast")}
+							>
+								Default toast
+							</Button>
+
+							<Button
+								className="bg-white text-black border"
+								onClick={() => toast.warning("My first toast")}
+							>
+								Warning toast
+							</Button>
+
+							<Button
+								className="bg-white text-black border"
+								onClick={() => toast.error("My first toast")}
+							>
+								Error toast
+							</Button>
+
+							<Button
+								className="bg-white text-black border"
+								onClick={() => toast.info("My first toast")}
+							>
+								Info toast
+							</Button>
+						</div>
 					</Showcase>
 				</div>
 			</div>
