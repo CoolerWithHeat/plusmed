@@ -8,7 +8,7 @@ import "../config/i18n";
 const queryClient = new QueryClient({
 	defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
 });
-
+	
 interface Props {
 	readonly children: ReactNode;
 }
