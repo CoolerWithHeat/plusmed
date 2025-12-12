@@ -44,7 +44,7 @@ const Specialists = () => {
 									<h2 className="text-text-color font-semibold text-base font-montserrat">
 										{card.name}
 									</h2>
-									<p className="text-text-color text-sm leading-snug font-montserrat">
+									<p className="text-text-color text-sm leading-snug font-montserrat line-clamp-2">
 										{card.definition}
 									</p>
 								</div>
