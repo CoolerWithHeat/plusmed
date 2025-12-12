@@ -21,8 +21,8 @@ const ByDoctor = () => {
 
 	return (
 		<div className="max-w-350 xl:max-w-600 xl:w-full mx-auto p-0 flex flex-col space-y-3 xl:gap-[7px] h-auto mt-20">
-			<div className="">
-				<h3 className="text-[20px] font-bold">{t("auth.register.title")}</h3>
+			<div className="space-y-2">
+				<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
 				<p className="text-sm font-semibold text-foreground">
 					{t("auth.register.text")}
 				</p>

@@ -46,16 +46,16 @@ export default function SignUpPage() {
 				{t("auth.register.loginButton")}
 			</Button>
 			<div className="flex justify-between items-center text-[#000D24B2] text-base font-normal">
-				<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
+				<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 				{t("auth.register.or")}
-				<span className="block h-[1px] rounded-lg w-[45%] bg-[#000D2414]"></span>
+				<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
 			</div>
 			<WithGoogle />
 			<WithAppleId />
 
 			<Link
 				to={"/auth/by-doctor"}
-				className="text-center hover:underline transition-all "
+				className="text-center hover:underline transition-all mt-1"
 			>
 				Shifakor sifatida
 			</Link>

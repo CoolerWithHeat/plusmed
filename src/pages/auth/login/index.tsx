@@ -41,7 +41,7 @@ export default function LoginPage() {
 			<div className="flex justify-between items-center text-[#000D24B2] text-base font-normal">
 				<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
 				{t("auth.login.or")}
-				<span className="block h-[1px] rounded-lg w-[45%] bg-[#000D2414]"></span>
+				<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
 			</div>
 			<WithGoogle />
 			<WithAppleId />

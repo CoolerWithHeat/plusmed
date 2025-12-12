@@ -136,7 +136,7 @@ const CountrySelect = ({
 					variant="ghost"
 					type="button"
 					className={cn(
-						"flex justify-between border border-accent max-w-20 gap-1 rounded-none rounded-l-sm hover:bg-background focus:ring-1",
+						"flex justify-between !h-10 border border-accent max-w-20 gap-1 rounded-none rounded-l-sm ocus:ring-1",
 						className,
 					)}
 					disabled={disabled}
