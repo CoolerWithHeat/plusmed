@@ -100,15 +100,15 @@ export default function CallDialog({
 								</h3>
 								<div className="flex items-center gap-1">
 									<span className="text-sm font-medium">{rating}</span>
-									<Star className="w-4 h-4 fill-[#E90D33] text-[#E90D33]" />
+									<Star className="w-4 h-4 fill-brand-red text-brand-red" />
 								</div>
 							</div>
 							<div className="flex flex-col mt-2">
-								<p className="text-[12px] text-[#000D2480] font-montserrat font-semibold mt-1">
+								<p className="text-[12px] text-text-muted-light font-montserrat font-semibold mt-1">
 									{t("landing-parts.doctor-profile.specialization")}{" "}
 									<span className="text-[#000D24]">{specializations.join(", ")}</span>
 								</p>
-								<p className="text-[12px] mt-2 text-[#000D2480] font-montserrat font-semibold">
+								<p className="text-[12px] mt-2 text-text-muted-light font-montserrat font-semibold">
 									{t("landing-parts.doctor-profile.experience")}{" "}
 									<span className="text-[#000D24]">{experience}</span>
 								</p>
@@ -199,7 +199,7 @@ export default function CallDialog({
 						<CarouselContent className="-ml-2">
 							{userCards.map((card) => (
 								<CarouselItem key={card.id} className="pl-2 basis-full">
-									<div className="bg-gradient-to-br from-[#E90D33] to-[#82182a] rounded-2xl p-5 text-white min-h-[180px]">
+									<div className="bg-gradient-to-br from-brand-red to-brand-red-dark rounded-2xl p-5 text-white min-h-[180px]">
 										<div className="flex justify-between items-start mb-5">
 											<div>
 												<p className="text-[11px] opacity-70">Umumiy balans</p>

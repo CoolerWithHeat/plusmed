@@ -41,6 +41,89 @@ export const experts = [
 	},
 ];
 
+export const relatedSpecialists = [
+	{
+		id: "r1",
+		name: "Dr. Dilshod Rahmonov",
+		avatar:
+			"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400",
+		rating: 7.4,
+		direction: "Neurolog, Miyada jarohatlar",
+		experience: "20 yil",
+		priceLabel: "3 daq/ 10000 UZS",
+	},
+	{
+		id: "r2",
+		name: "Azizbek Nizamov",
+		avatar:
+			"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
+		rating: 4.9,
+		direction: "Urolog, Erkaklar sog'ligi",
+		experience: "14 yil",
+		priceLabel: "1 daq/ 9000 UZS",
+	},
+	{
+		id: "r3",
+		name: "Farhod Abdullayev",
+		avatar:
+			"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+		rating: 3.8,
+		direction: "Reabilitolog, Jismoniy terapya",
+		experience: "11 yil",
+		priceLabel: "3 daq/ 5000 UZS",
+	},
+	{
+		id: "r4",
+		name: "Farhod Abdullayev",
+		avatar:
+			"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
+		rating: 3.8,
+		direction: "Reabilitolog, Jismoniy terapya",
+		experience: "11 yil",
+		priceLabel: "3 daq/ 5000 UZS",
+	},
+	{
+		id: "r5",
+		name: "Dr. Dilshod Rahmonov",
+		avatar:
+			"https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400",
+		rating: 7.4,
+		direction: "Neurolog, Miyada jarohatlar",
+		experience: "20 yil",
+		priceLabel: "3 daq/ 10000 UZS",
+	},
+	{
+		id: "r6",
+		name: "Azizbek Nizamov",
+		avatar:
+			"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",
+		rating: 4.9,
+		direction: "Urolog, Erkaklar sog'ligi",
+		experience: "14 yil",
+		priceLabel: "1 daq/ 9000 UZS",
+	},
+	{
+		id: "r7",
+		name: "Farhod Abdullayev",
+		avatar:
+			"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
+		rating: 3.8,
+		direction: "Reabilitolog, Jismoniy terapya",
+		experience: "11 yil",
+		priceLabel: "3 daq/ 5000 UZS",
+	},
+	{
+		id: "r8",
+		name: "Farhod Abdullayev",
+		avatar:
+			"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
+		rating: 3.8,
+		direction: "Reabilitolog, Jismoniy terapya",
+		experience: "11 yil",
+		priceLabel: "3 daq/ 5000 UZS",
+	},
+];
+
 export const pharmacies = [
 	{
 		name: "Gloriamed",
@@ -296,4 +379,79 @@ export const doctorType = [
 	{ value: "ginekolog-endokrinolog", label: "Ginekolog-endokrinolog" },
 	{ value: "girudoterapevt", label: "Girudoterapevt" },
 	{ value: "hamshira", label: "Hamshira" },
+];
+
+export const doctorReviews = [
+	{
+		id: "1",
+		name: "Kianna Dorwart",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "2",
+		name: "Jordyn Stanton",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "3",
+		name: "Lindsey Bergson",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "4",
+		name: "Marilyn Mango",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "5",
+		name: "Ryan Kenter",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "6",
+		name: "Kaylynn Torff",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "7",
+		name: "Marley Dorwart",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "8",
+		name: "Carla Gouse",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "9",
+		name: "Ryan Kenter",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "10",
+		name: "Kaylynn Torff",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "11",
+		name: "Marley Dorwart",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "12",
+		name: "Carla Gouse",
+		rating: 4.5,
+		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
 ];
