@@ -16,16 +16,9 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { experts } from "@/mock-data";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components";
 import { RefinerDrawer } from "./_components/refiner";
+import { SelectProfession } from "./_components/select-profesion";
+import { SelectArea } from "./_components/select-area";
 
 const Specialists = () => {
   const navigate = useNavigate();
@@ -60,44 +53,8 @@ const Specialists = () => {
               </InputGroup>
             </div>
             <div className='flex flex-col md:flex-row gap-3 '>
-              <Select>
-                <SelectTrigger className='w-auto '>
-                  <SelectValue placeholder='Mutaxasislik turini tanlang' />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Mutaxasislik</SelectLabel>
-                    <SelectItem value='Nefrolog'>Nefrolog</SelectItem>
-                    <SelectItem value='Terapevt'>Terapevt</SelectItem>
-                    <SelectItem value='Urolog'>Urolog</SelectItem>
-                    <SelectItem value='Reabilitolog'>Reabilitolog</SelectItem>
-                    <SelectItem value='Psixolog'>Psixolog</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              <Select>
-                <SelectTrigger className='w-auto'>
-                  <SelectValue placeholder='Hududni tanlang' />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Hudud</SelectLabel>
-                    <SelectItem value='Toshkent'>Toshkent</SelectItem>
-                    <SelectItem value='Toshkent vil'>Toshkent vil</SelectItem>
-                    <SelectItem value='Andijon'>Andijon</SelectItem>
-                    <SelectItem value='Buhoro'>Buhoro</SelectItem>
-                    <SelectItem value="Farg'ona">Farg'ona</SelectItem>
-                    <SelectItem value='Jizzah'>Jizzah</SelectItem>
-                    <SelectItem value='Namangan'>Namangan</SelectItem>
-                    <SelectItem value='Navoiy'>Navoiy</SelectItem>
-                    <SelectItem value='Qashqadaryo'>Qashqadaryo</SelectItem>
-                    <SelectItem value='Samarqand'>Samarqand</SelectItem>
-                    <SelectItem value='Sirdaryo'>Sirdaryo</SelectItem>
-                    <SelectItem value='Surxondaryo'>Surxondaryo</SelectItem>
-                    <SelectItem value='Xorazm'>Xorazm</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
+              <SelectProfession />
+              <SelectArea />
               <RefinerDrawer />
             </div>
           </div>

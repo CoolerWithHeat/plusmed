@@ -31,11 +31,43 @@ import { SlidersHorizontal, Star } from "lucide-react";
 import { useForm } from "react-hook-form";
 
 export function RefinerDrawer() {
-  const form = useForm({
+  const form = useForm<FilterFormValues>({
     defaultValues: {
+      area: "",
+      profession: "",
+      experience: "",
+      priceFrom: "",
+      priceTo: "",
+      consultation: "offline",
       rating: 0,
     },
   });
+
+  interface FilterFormValues {
+    area: string;
+    profession: string;
+    experience: string;
+    priceFrom: string;
+    priceTo: string;
+    consultation: string;
+    rating: number;
+  }
+
+  function onApply(values: FilterFormValues): void {
+    console.log(JSON.stringify(values));
+  }
+
+  function onClear() {
+    form.reset({
+      area: "",
+      profession: "",
+      experience: "",
+      priceFrom: "",
+      priceTo: "",
+      consultation: "offline",
+      rating: 0,
+    });
+  }
 
   return (
     <div>
@@ -50,156 +82,269 @@ export function RefinerDrawer() {
             <SheetTitle>Filterlar</SheetTitle>
             <SheetDescription></SheetDescription>
           </SheetHeader>
-          <div className='grid flex-1 auto-rows-min gap-3 px-4'>
-            <div className='grid gap-3'>
-              <Label htmlFor='select-area'>Hududni tanlang</Label>
-              <Select>
-                <SelectTrigger
-                  className='w-full py-5 rounded-sm bg-input '
-                  id='select-area'>
-                  <SelectValue placeholder='Barchasi' />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value='value-1'>
-                      Mirzo Ulug'bek tumani
-                    </SelectItem>
-                    <SelectItem value='value-2'>Uchtepa tumani</SelectItem>
-                    <SelectItem value='value-3'>Chilonzor tumani</SelectItem>
-                    <SelectItem value='value-4'>Sergeli tumani</SelectItem>
-                    <SelectItem value='value-5'>Mirobod tumani</SelectItem>
-                    <SelectItem value='value-6'>Shayxontoxur tumani</SelectItem>
-                    <SelectItem value='value-7'>Yunusobod tumani</SelectItem>
-                    <SelectItem value='value-8'>Yakkasaroy tumani</SelectItem>
-                    <SelectItem value='value-9'>Olmazor tumani</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className='grid gap-3'>
-              <Label htmlFor='select-profession'>
-                Mutaxasislik turini tanlang
-              </Label>
-              <Select>
-                <SelectTrigger
-                  className='w-full py-5 rounded-sm bg-input '
-                  id='select-profession'>
-                  <SelectValue placeholder='Barchasi' />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value='value-1'>Jarroh</SelectItem>
-                    <SelectItem value='value-2'>Kardiolog</SelectItem>
-                    <SelectItem value='value-3'>Terapevt</SelectItem>
-                    <SelectItem value='value-4'>Urolog</SelectItem>
-                    <SelectItem value='value-5'>Pediatr</SelectItem>
-                    <SelectItem value='value-6'>Ginekolog</SelectItem>
-                    <SelectItem value='value-7'>Endokrinolog</SelectItem>
-                    <SelectItem value='value-8'>Ankoginekolog</SelectItem>
-                    <SelectItem value='value-9'>Dermatolog</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className='grid gap-3'>
-              <Label htmlFor='select-experience'>Tajriba</Label>
-              <Select>
-                <SelectTrigger
-                  className='w-full py-5 rounded-sm bg-input '
-                  id='select-experience'>
-                  <SelectValue placeholder='Barchasi' />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectItem value='value-1'>3 yil</SelectItem>
-                    <SelectItem value='value-2'>5 yil</SelectItem>
-                    <SelectItem value='value-3'>10 yil</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className='flex flex-col gap-3 py-2'>
-              <Label htmlFor='select-sum'>
-                Konsultatsiya Narxi (1daqiqa/UZS)
-              </Label>
-              <div className='flex gap-3'>
-                <Select>
-                  <SelectTrigger
-                    className='w-1/2 py-5 rounded-sm bg-input '
-                    id='select-sum'>
-                    <SelectValue placeholder='0.00 UZS' />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value='value-1'>0.00 UZS</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-                <Select>
-                  <SelectTrigger
-                    className='w-1/2 py-5 rounded-sm bg-input '
-                    id='select-sum'>
-                    <SelectValue placeholder='0.00 UZS' />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value='value-1'>0.00 UZS</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+          <Form {...form}>
+            <form
+              onSubmit={form.handleSubmit(onApply)}
+              id='filter-form'
+              className='grid flex-1 auto-rows-min gap-3 px-4'>
+              <div className='grid gap-3'>
+                <Label htmlFor='select-area'>Hududni tanlang</Label>
+                <FormField
+                  control={form.control}
+                  name='area'
+                  render={({ field }) => (
+                    <FormItem>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}>
+                        <FormControl>
+                          <SelectTrigger
+                            className='w-full py-5 rounded-sm bg-input '
+                            id='select-area'>
+                            <SelectValue placeholder='Hudud boyicha' />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectGroup>
+                            <SelectItem value="Mirzo Ulug'bek tumani">
+                              Mirzo Ulug'bek tumani
+                            </SelectItem>
+                            <SelectItem value='Uchtepa tumani'>
+                              Uchtepa tumani
+                            </SelectItem>
+                            <SelectItem value='Chilonzor tumani'>
+                              Chilonzor tumani
+                            </SelectItem>
+                            <SelectItem value='Sergeli tumani'>
+                              Sergeli tumani
+                            </SelectItem>
+                            <SelectItem value='Mirobod tumani'>
+                              Mirobod tumani
+                            </SelectItem>
+                            <SelectItem value='Shayxontoxur tumani'>
+                              Shayxontoxur tumani
+                            </SelectItem>
+                            <SelectItem value='Yunusobod tumani'>
+                              Yunusobod tumani
+                            </SelectItem>
+                            <SelectItem value='Yakkasaroy tumani'>
+                              Yakkasaroy tumani
+                            </SelectItem>
+                            <SelectItem value='Olmazor tumani'>
+                              Olmazor tumani
+                            </SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
-            </div>
-            <div className='grid gap-3 p-2'>
-              <Label htmlFor='radio'>Konsultatsiya turi</Label>
-              <RadioGroup defaultValue='ofline' id='radio'>
-                <div className='flex items-center gap-3'>
-                  <RadioGroupItem value='ofline' id='r1' />
-                  <Label htmlFor='r1'>Offline</Label>
-                </div>
-                <div className='flex items-center gap-3'>
-                  <RadioGroupItem value='online' id='r2' />
-                  <Label htmlFor='r2'>Online</Label>
-                </div>
-              </RadioGroup>
-            </div>
-            <div className='grid gap-2'>
-              <Label htmlFor='sheet-demo-username'>Doctor reytingi</Label>
-              <Form {...form}>
-                <form
-                  id='ratingStar'
-                  className='flex justify-center  items-center flex-col w-fit h-fit rounded-[8px] '
-                  onSubmit={form.handleSubmit((data) =>
-                    console.log(JSON.stringify(data))
-                  )}>
+              <div className='grid gap-3'>
+                <Label htmlFor='select-profession'>
+                  Mutaxasislik turini tanlang
+                </Label>
+                <FormField
+                  control={form.control}
+                  name='profession'
+                  render={({ field }) => (
+                    <FormItem>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}>
+                        <FormControl>
+                          <SelectTrigger
+                            className='w-full py-5 rounded-sm bg-input '
+                            id='select-profession'>
+                            <SelectValue placeholder='Mutaxasislik boyicha' />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectGroup>
+                            <SelectItem value='Jarroh'>Jarroh</SelectItem>
+                            <SelectItem value='Kardiolog'>Kardiolog</SelectItem>
+                            <SelectItem value='Terapevt'>Terapevt</SelectItem>
+                            <SelectItem value='Urolog'>Urolog</SelectItem>
+                            <SelectItem value='Pediatr'>Pediatr</SelectItem>
+                            <SelectItem value='Ginekolog'>Ginekolog</SelectItem>
+                            <SelectItem value='Endokrinolog'>
+                              Endokrinolog
+                            </SelectItem>
+                            <SelectItem value='Ankoginekolog'>
+                              Ankoginekolog
+                            </SelectItem>
+                            <SelectItem value='Dermatolog'>
+                              Dermatolog
+                            </SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className='grid gap-3'>
+                <Label htmlFor='select-experience'>Tajriba</Label>
+                <FormField
+                  control={form.control}
+                  name='experience'
+                  render={({ field }) => (
+                    <FormItem>
+                      <Select
+                        onValueChange={field.onChange}
+                        value={field.value}>
+                        <FormControl>
+                          <SelectTrigger
+                            className='w-full py-5 rounded-sm bg-input '
+                            id='select-experience'>
+                            <SelectValue placeholder='Tajriba tanlang' />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectGroup>
+                            <SelectItem value='3'>3 yil</SelectItem>
+                            <SelectItem value='5'>5 yil</SelectItem>
+                            <SelectItem value='10'>10 yil</SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className='flex flex-col gap-3 py-2'>
+                <Label htmlFor='select-sum'>
+                  Konsultatsiya Narxi (1daqiqa/UZS)
+                </Label>
+                <div className='flex gap-3'>
                   <FormField
                     control={form.control}
-                    name='rating'
+                    name='priceFrom'
                     render={({ field }) => (
-                      <FormItem className=''>
-                        <FormControl>
-                          <Rating
-                            value={field.value}
-                            onValueChange={field.onChange}
-                            Icon={
-                              <Star className='px-0.5 w-[40px] h-[40px] text-primary' />
-                            }
-                          />
-                        </FormControl>
+                      <FormItem className='w-1/2'>
+                        <Select
+                          onValueChange={field.onChange}
+                          value={field.value}>
+                          <FormControl>
+                            <SelectTrigger
+                              className='w-full py-5 rounded-sm bg-input '
+                              id='select-sum'>
+                              <SelectValue placeholder='0.00 UZS' />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectGroup>
+                              <SelectItem value='50,000'>50,000 UZS</SelectItem>
+                              <SelectItem value='100,000'>
+                                100,000 UZS
+                              </SelectItem>
+                              <SelectItem value='150,000'>
+                                150,000 UZS
+                              </SelectItem>
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
-                </form>
-              </Form>
-            </div>
-          </div>
+                  <FormField
+                    control={form.control}
+                    name='priceTo'
+                    render={({ field }) => (
+                      <FormItem className='w-1/2'>
+                        <Select
+                          onValueChange={field.onChange}
+                          value={field.value}>
+                          <FormControl>
+                            <SelectTrigger
+                              className='w-full py-5 rounded-sm bg-input '
+                              id='select-sum'>
+                              <SelectValue placeholder='0.00 UZS' />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            <SelectGroup>
+                              <SelectItem value='500,000'>
+                                500,000 UZS
+                              </SelectItem>
+                              <SelectItem value='1,000,000'>
+                                1,000,000 UZS
+                              </SelectItem>
+                              <SelectItem value='1,500,000'>
+                                1,500,000 UZS
+                              </SelectItem>
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+              </div>
+              <div className='grid gap-3 p-2'>
+                <Label htmlFor='radio'>Konsultatsiya turi</Label>
+                <FormField
+                  control={form.control}
+                  name='consultation'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormControl>
+                        <RadioGroup
+                          onValueChange={field.onChange}
+                          value={field.value}
+                          id='radio'>
+                          <div className='flex items-center gap-3'>
+                            <RadioGroupItem value='offline' id='r1' />
+                            <Label htmlFor='r1'>Offline</Label>
+                          </div>
+                          <div className='flex items-center gap-3'>
+                            <RadioGroupItem value='online' id='r2' />
+                            <Label htmlFor='r2'>Online</Label>
+                          </div>
+                        </RadioGroup>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className='grid gap-2'>
+                <Label htmlFor='sheet-demo-username'>Doctor reytingi</Label>
+                <FormField
+                  control={form.control}
+                  name='rating'
+                  render={({ field }) => (
+                    <FormItem className=''>
+                      <FormControl>
+                        <Rating
+                          value={field.value}
+                          onValueChange={field.onChange}
+                          Icon={
+                            <Star className='px-0.5 w-[30px] h-[30px] text-primary' />
+                          }
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </form>
+          </Form>
           <SheetFooter>
-            <Button className='w-full text-primary bg-primary/20 hover:bg-primary/30'>
+            <Button
+              onClick={onClear}
+              className='w-full text-primary bg-primary/20 hover:bg-primary/30'>
               Barchasini tozalash
             </Button>
             <Button
               type='submit'
-              form='ratingStar'
+              form='filter-form'
               className='w-full  text-white bg-primary '>
               Qo'llash
             </Button>
