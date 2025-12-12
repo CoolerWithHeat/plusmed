@@ -233,7 +233,9 @@ export default function Footer() {
 					</p>
 					<div className="flex gap-3 md:gap-3 lg:gap-3 flex-wrap justify-center sm:justify-start md:justify-start">
 						<Link
-							to="https://t.me/plusmed_uz"
+							to="https://t.me/plusmed_uz"						
+							target="_blank"
+						    rel="noopener noreferrer"							
 							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 							aria-label="Chat"
 						>
@@ -243,6 +245,8 @@ export default function Footer() {
 						</Link>
 						<Link
 							to="#"
+							target="_blank"
+							rel="noopener noreferrer"
 							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 							aria-label="X"
 						>
@@ -252,6 +256,8 @@ export default function Footer() {
 						</Link>
 						<Link
 							to="#"
+							target="_blank"
+							rel="noopener noreferrer"
 							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 							aria-label="Facebook"
 						>
@@ -260,8 +266,10 @@ export default function Footer() {
 							</svg>
 						</Link>
 						<Link
-							to="https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr"
-							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+						to="https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr"
+						target="_blank"
+						rel="noopener noreferrer"
+						className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 							aria-label="Instagram"
 						>
 							<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -271,6 +279,8 @@ export default function Footer() {
 						</Link>
 						<Link
 							to="#"
+							target="_blank"
+							rel="noopener noreferrer"
 							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 							aria-label="YouTube"
 						>
@@ -280,6 +290,8 @@ export default function Footer() {
 						</Link>
 						<Link
 							to="#"
+							target="_blank"
+							rel="noopener noreferrer"
 							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 							aria-label="LinkedIn"
 						>
