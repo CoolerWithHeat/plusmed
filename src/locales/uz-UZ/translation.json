@@ -234,16 +234,15 @@
 			},
 			"related-specialists": {
 				"title": "Eng tajribali urologik hastaliklar shifokorlari"
-			},
-			"expert-card": {
-				"direction": "Yo'nalish:",
-				"experience": "Tajriba:",
-				"chat": "Chat",
-				"call": "Qo'ng'iroq"
 			}
+		},
+		"expert-card": {
+			"direction": "Yo'nalish:",
+			"experience": "Tajriba:",
+			"chat": "Chat",
+			"call": "Qo'ng'iroq"
 		}
 	},
-
 	"dashboard" : {
    	    "general": {
 		  "hello": "Salom",
