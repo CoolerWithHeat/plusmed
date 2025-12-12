@@ -1,6 +1,6 @@
+import { Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
@@ -68,8 +68,8 @@ export function DoctorRating({
 								className={cn(
 									"size-5",
 									index < Math.floor(averageRating)
-								? "fill-transparent text-brand-red"
-								: "fill-brand-red/20 text-brand-red/20"
+										? "fill-transparent text-brand-red"
+										: "fill-brand-red/20 text-brand-red/20",
 								)}
 							/>
 						))}
@@ -121,7 +121,7 @@ export function DoctorRating({
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.rate-doctor")}
 				</h3>
-			<div className="bg-gray-light rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
+				<div className="bg-gray-light rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
 					<div className="w-full flex justify-between items-center px-4">
 						<Rating
 							value={userRating}

@@ -45,8 +45,7 @@ export const relatedSpecialists = [
 	{
 		id: "r1",
 		name: "Dr. Dilshod Rahmonov",
-		avatar:
-			"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400",
+		avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400",
 		rating: 7.4,
 		direction: "Neurolog, Miyada jarohatlar",
 		experience: "20 yil",
@@ -55,8 +54,7 @@ export const relatedSpecialists = [
 	{
 		id: "r2",
 		name: "Azizbek Nizamov",
-		avatar:
-			"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
+		avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
 		rating: 4.9,
 		direction: "Urolog, Erkaklar sog'ligi",
 		experience: "14 yil",
@@ -65,8 +63,7 @@ export const relatedSpecialists = [
 	{
 		id: "r3",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+		avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",
@@ -75,8 +72,7 @@ export const relatedSpecialists = [
 	{
 		id: "r4",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
+		avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",
@@ -85,8 +81,7 @@ export const relatedSpecialists = [
 	{
 		id: "r5",
 		name: "Dr. Dilshod Rahmonov",
-		avatar:
-			"https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400",
+		avatar: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400",
 		rating: 7.4,
 		direction: "Neurolog, Miyada jarohatlar",
 		experience: "20 yil",
@@ -95,8 +90,7 @@ export const relatedSpecialists = [
 	{
 		id: "r6",
 		name: "Azizbek Nizamov",
-		avatar:
-			"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",
+		avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",
 		rating: 4.9,
 		direction: "Urolog, Erkaklar sog'ligi",
 		experience: "14 yil",
@@ -105,8 +99,7 @@ export const relatedSpecialists = [
 	{
 		id: "r7",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
+		avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",
@@ -115,8 +108,7 @@ export const relatedSpecialists = [
 	{
 		id: "r8",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
+		avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",

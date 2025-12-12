@@ -40,10 +40,7 @@ export default function DoctorAbout({
 				</p>
 				<div className="space-y-1 mb-2">
 					{about.services.map((service, index) => (
-						<p
-							key={index}
-							className="text-sp-text font-montserrat text-sm leading-5"
-						>
+						<p key={index} className="text-sp-text font-montserrat text-sm leading-5">
 							{service}
 						</p>
 					))}
@@ -57,10 +54,7 @@ export default function DoctorAbout({
 					{t("landing-parts.doctor-profile.about-doctor.education")}
 				</h2>
 				{education.items.map((item, index) => (
-					<p
-						key={index}
-						className="text-sp-text font-montserrat text-sm leading-5"
-					>
+					<p key={index} className="text-sp-text font-montserrat text-sm leading-5">
 						{item}
 					</p>
 				))}
@@ -72,10 +66,7 @@ export default function DoctorAbout({
 					{t("landing-parts.doctor-profile.about-doctor.work-history")}
 				</h2>
 				{workHistory.items.map((item, index) => (
-					<p
-						key={index}
-						className="text-sp-text font-montserrat text-sm leading-5"
-					>
+					<p key={index} className="text-sp-text font-montserrat text-sm leading-5">
 						{item}
 					</p>
 				))}

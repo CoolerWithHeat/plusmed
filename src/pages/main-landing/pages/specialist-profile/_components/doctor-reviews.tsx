@@ -37,9 +37,7 @@ export function DoctorReviews({ reviews, initialDisplayCount = 8 }: DoctorReview
 						<div className="flex items-center justify-between pb-3">
 							<h4 className="font-semibold text-lg text-foreground">{review.name}</h4>
 							<div className="flex items-center gap-1">
-								<span className="text-base text-muted-foreground">
-									{review.rating}
-								</span>
+								<span className="text-base text-muted-foreground">{review.rating}</span>
 								<Star className="size-5 fill-destructive text-destructive" />
 							</div>
 						</div>
