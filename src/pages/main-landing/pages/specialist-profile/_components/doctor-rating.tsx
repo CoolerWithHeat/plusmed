@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
@@ -20,24 +21,27 @@ interface DoctorRatingProps {
 	onRatingSubmit?: (rating: number) => void;
 }
 
-const defaultFilters: RatingFilter[] = [
-	{ label: "A'lo", value: "excellent", count: 15, percentage: 75 },
-	{ label: "Yaxshi", value: "good", count: 5, percentage: 25 },
-	{ label: "O'rta", value: "average", count: 0, percentage: 0 },
-	{ label: "Qoniqarsiz", value: "unsatisfied", count: 0, percentage: 0 },
-	{ label: "Yomon", value: "bad", count: 0, percentage: 0 },
-];
-
 export function DoctorRating({
 	averageRating = 5.0,
 	totalComments = 15,
 	totalRatings = 52,
-	ratingFilters = defaultFilters,
+	ratingFilters,
 	onFilterChange,
 	onRatingSubmit,
 }: DoctorRatingProps) {
+	const { t } = useTranslation();
 	const [selectedFilter, setSelectedFilter] = useState<string>("excellent");
 	const [userRating, setUserRating] = useState<number>(4);
+
+	const defaultFilters: RatingFilter[] = [
+		{ label: t("landing-parts.doctor-profile.rating-filter.excellent"), value: "excellent", count: 15, percentage: 75 },
+		{ label: t("landing-parts.doctor-profile.rating-filter.good"), value: "good", count: 5, percentage: 25 },
+		{ label: t("landing-parts.doctor-profile.rating-filter.average"), value: "average", count: 0, percentage: 0 },
+		{ label: t("landing-parts.doctor-profile.rating-filter.unsatisfied"), value: "unsatisfied", count: 0, percentage: 0 },
+		{ label: t("landing-parts.doctor-profile.rating-filter.bad"), value: "bad", count: 0, percentage: 0 },
+	];
+
+	const filters = ratingFilters || defaultFilters;
 
 	const handleFilterChange = (value: string) => {
 		setSelectedFilter(value);
@@ -52,7 +56,7 @@ export function DoctorRating({
 		<div className="container grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6">
 			{/* Rating Summary Section */}
 			<div className="flex flex-col justify-start h-full">
-				<h3 className="text-lg font-semibold text-foreground mb-4">Reyting</h3>
+				<h3 className="text-lg font-semibold text-foreground mb-4">{t("landing-parts.doctor-profile.rating")}</h3>
 				<div className="space-y-2">
 					<span className="text-5xl font-semibold text-foreground block">
 						{averageRating.toFixed(1)}
@@ -71,9 +75,9 @@ export function DoctorRating({
 						))}
 					</div>
 					<p className="text-sm text-muted-foreground pt-2">
-						{totalComments} sharhlar
+						{totalComments} {t("landing-parts.doctor-profile.comments")}
 						<br />
-						{totalRatings} reytinglar
+						{totalRatings} {t("landing-parts.doctor-profile.ratings")}
 					</p>
 				</div>
 			</div>
@@ -81,10 +85,10 @@ export function DoctorRating({
 			{/* Filter by Ratings Section */}
 			<div className="flex flex-col h-full">
 				<h3 className="text-lg font-semibold text-foreground mb-4">
-					Baholar bo'yicha filterlash
+					{t("landing-parts.doctor-profile.filter-by-ratings")}
 				</h3>
 				<div className="space-y-2.5">
-					{ratingFilters.map((filter) => (
+					{filters.map((filter) => (
 						<div key={filter.value} className="flex items-center gap-2">
 							<button
 								type="button"
@@ -115,7 +119,7 @@ export function DoctorRating({
 			{/* Rate the Doctor Section */}
 			<div className="flex flex-col h-full">
 				<h3 className="text-lg font-semibold text-foreground mb-4">
-					Shifokorga baho bering
+					{t("landing-parts.doctor-profile.rate-doctor")}
 				</h3>
 				<div className="bg-gray-light rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
 					<div className="w-full flex justify-between items-center px-4">
@@ -133,7 +137,7 @@ export function DoctorRating({
 						className="w-full rounded-xl py-2.5 text-base font-medium bg-brand-red hover:bg-brand-red/90 text-white"
 						size="lg"
 					>
-						Fikr bildirish
+						{t("landing-parts.doctor-profile.submit-feedback")}
 					</Button>
 				</div>
 			</div>

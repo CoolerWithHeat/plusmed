@@ -126,12 +126,45 @@
 			"appointment-times": "Время приёма",
 			"updated": "Обновлено:",
 			"link-copied": "Ссылка скопирована!",
-			"rating-title": "Рейтинг",
-			"reviews": "отзывов",
+			"rating": "Рейтинг",
+			"comments": "отзывов",
 			"ratings": "оценок",
-			"filter-by-rating": "Фильтр по оценкам",
+			"filter-by-ratings": "Фильтр по оценкам",
 			"rate-doctor": "Оцените врача",
-			"submit-feedback": "Оставить отзыв"
+			"submit-feedback": "Оставить отзыв",
+			"rating-filter": {
+				"excellent": "Отлично",
+				"good": "Хорошо",
+				"average": "Средне",
+				"unsatisfied": "Неудовлетворительно",
+				"bad": "Плохо"
+			},
+			"call-dialog": {
+				"consultation-rate": "Стоимость 1-минутной медицинской консультации: 7,000 UZS",
+				"charge-per-minute": "С вашего счёта будет списываться 7,000 UZS за каждую минуту.",
+				"average-call-cost": "Средняя стоимость видеозвонка с врачом: 70,000 UZS",
+				"total-balance": "Общий баланс",
+				"add-new-card": "Добавить новую карту",
+				"call-button": "Позвонить"
+			},
+			"about-doctor": {
+				"title": "О враче",
+				"education": "Образование",
+				"work-history": "История работы"
+			},
+			"reviews": {
+				"show-more": "Показать больше",
+				"show-less": "Показать меньше"
+			},
+			"related-specialists": {
+				"title": "Самые опытные специалисты по урологическим заболеваниям"
+			},
+			"expert-card": {
+				"direction": "Специализация:",
+				"experience": "Опыт:",
+				"chat": "Чат",
+				"call": "Позвонить"
+			}
 		},
 		"terms-of-use": {
 			"doctors-offer": {

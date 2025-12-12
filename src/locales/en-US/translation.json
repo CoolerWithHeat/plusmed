@@ -127,12 +127,45 @@
 			"appointment-times": "Appointment times",
 			"updated": "Updated:",
 			"link-copied": "Link copied to clipboard!",
-			"rating-title": "Rating",
-			"reviews": "reviews",
+			"rating": "Rating",
+			"comments": "comments",
 			"ratings": "ratings",
-			"filter-by-rating": "Filter by ratings",
+			"filter-by-ratings": "Filter by ratings",
 			"rate-doctor": "Rate the doctor",
-			"submit-feedback": "Submit feedback"
+			"submit-feedback": "Submit feedback",
+			"rating-filter": {
+				"excellent": "Excellent",
+				"good": "Good",
+				"average": "Average",
+				"unsatisfied": "Unsatisfactory",
+				"bad": "Bad"
+			},
+			"call-dialog": {
+				"consultation-rate": "1 minute medical consultation rate: 7,000 UZS",
+				"charge-per-minute": "7,000 UZS will be charged from your account per minute.",
+				"average-call-cost": "Average video call cost with doctor: 70,000 UZS",
+				"total-balance": "Total balance",
+				"add-new-card": "Add new card",
+				"call-button": "Call"
+			},
+			"about-doctor": {
+				"title": "About the doctor",
+				"education": "Education",
+				"work-history": "Work history"
+			},
+			"reviews": {
+				"show-more": "Show more",
+				"show-less": "Show less"
+			},
+			"related-specialists": {
+				"title": "Most experienced urological disease specialists"
+			},
+			"expert-card": {
+				"direction": "Specialization:",
+				"experience": "Experience:",
+				"chat": "Chat",
+				"call": "Call"
+			}
 		},
 		"terms-of-use": {
 			"doctors-offer": {
