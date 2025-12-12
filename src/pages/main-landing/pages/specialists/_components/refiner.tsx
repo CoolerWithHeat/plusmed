@@ -1,4 +1,4 @@
-/** @format */
+ 
 
 import { SlidersHorizontal, Star } from "lucide-react";
 import { useForm } from "react-hook-form";

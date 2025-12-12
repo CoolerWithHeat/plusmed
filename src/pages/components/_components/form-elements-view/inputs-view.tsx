@@ -1,9 +1,10 @@
 import { EyeIcon, EyeOffIcon, LockIcon, MailIcon } from "lucide-react";
-import { useState } from "react";
+import { type ChangeEventHandler, useState } from "react";
 import type { UseFormReturn } from "react-hook-form";
-import { Button, Form, Input, Label } from "@/components";
+import { Button, Form, Input, Label, Textarea } from "@/components";
 import { Showcase } from "../card-overview";
 import type { schemaType } from "./schema";
+
 import { InputWithForm } from "./usege-with-hook-form";
 
 interface InputShowcasesProps {
@@ -141,3 +142,72 @@ const InputShowcases = ({ form, onSubmit }: InputShowcasesProps) => {
 };
 
 export default InputShowcases;
+
+export const TextareaShowcases = () => {
+	const [message, setMessage] = useState<string>();
+
+	const handleChange: ChangeEventHandler<HTMLTextAreaElement> = (e) => {
+		setMessage(e.target.value);
+	};
+
+	return (
+		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 justify-items-center">
+			<Showcase title="Default" size="sm">
+				<Textarea placeholder="Type your message here." className="min-w-[250px]" />
+			</Showcase>
+
+			<Showcase title="With background" size="sm">
+				<Textarea
+					placeholder="Type your message here."
+					className="bg-muted shadow-none min-w-[250px]"
+				/>
+			</Showcase>
+
+			<Showcase title="Disabled" size="sm">
+				<Textarea
+					placeholder="Type your message here."
+					disabled
+					className="min-w-[250px]"
+				/>
+			</Showcase>
+
+			<Showcase title="With label" size="sm">
+				<div className="w-full flex flex-col gap-2 min-w-[250px]">
+					<Label htmlFor="message" className="text-sm md:text-base">
+						Message
+					</Label>
+					<Textarea id="message" placeholder="Type your message here." />
+				</div>
+			</Showcase>
+
+			<Showcase title="Rows" size="sm">
+				<Textarea
+					placeholder="Type your message here."
+					rows={8}
+					className="min-w-[250px]"
+				/>
+			</Showcase>
+
+			<Showcase title="With helper text" size="sm">
+				<div className="w-full flex flex-col gap-2 min-w-[250px]">
+					<Label htmlFor="message" className="text-sm md:text-base">
+						Message
+					</Label>
+					<Textarea id="message" placeholder="Type your message here." />
+					<p className="text-xs md:text-sm text-muted-foreground">
+						Your message will be copied to the support team.
+					</p>
+				</div>
+			</Showcase>
+
+			<Showcase title="Controlled" size="sm">
+				<Textarea
+					value={message}
+					onChange={handleChange}
+					placeholder="Type your message here."
+					className="min-w-[250px]"
+				/>
+			</Showcase>
+		</div>
+	);
+};
