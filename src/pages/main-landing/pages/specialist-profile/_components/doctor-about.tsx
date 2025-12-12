@@ -25,7 +25,7 @@ export default function DoctorAbout({
 	workHistory = doctorAboutInfo.workHistory,
 }: DoctorAboutProps) {
 	const { t } = useTranslation();
-	
+
 	return (
 		<div className="container px-12 py-6">
 			<div className="mb-8">
@@ -59,7 +59,6 @@ export default function DoctorAbout({
 					</p>
 				))}
 			</div>
-
 
 			<div>
 				<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight mb-4 text-sp-text">

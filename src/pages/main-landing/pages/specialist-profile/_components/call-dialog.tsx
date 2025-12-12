@@ -1,6 +1,7 @@
 import { Phone, RefreshCw, Star, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import CardIcon from "@/components/icons/card-icon";
 import { Button } from "@/components/ui/button";
 import {
 	Carousel,
@@ -23,7 +24,6 @@ import {
 	defaultDoctorProfile,
 	userCards,
 } from "@/mock-data";
-import CardIcon from "@/components/icons/card-icon";
 
 interface CallDialogProps {
 	doctorName?: string;
@@ -49,8 +49,6 @@ export default function CallDialog({
 	const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
 
-
-
 	useEffect(() => {
 		if (!cardsCarouselApi) return;
 
@@ -69,7 +67,7 @@ export default function CallDialog({
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent
 				showCloseButton={false}
-				className="sm:max-w-[500px]  p-0 gap-0 rounded-2xl overflow-hidden"
+				className="sm:max-w-[480px]  p-0 gap-0 rounded-2xl overflow-hidden"
 			>
 				<div className="flex justify-end p-3 pb-0">
 					<DialogClose className="rounded-full p-1 hover:bg-gray-100 transition-colors">
@@ -127,10 +125,7 @@ export default function CallDialog({
 					</div>
 				</div>
 				<div className="px-5 pb-6 overflow-hidden">
-					<Carousel
-						className="w-full"
-						opts={{ align: "start", slidesToScroll: 1 }}
-					>
+					<Carousel className="w-full" opts={{ align: "start", slidesToScroll: 1 }}>
 						<CarouselPrevious
 							iconSize={24}
 							variant={"customizable"}
@@ -192,7 +187,9 @@ export default function CallDialog({
 										<div className="relative z-10">
 											<div className="flex justify-between items-start mb-5">
 												<div>
-													<p className="text-[11px] opacity-70">{t("landing-parts.doctor-profile.call-dialog.total-balance")}</p>
+													<p className="text-[11px] opacity-70">
+														{t("landing-parts.doctor-profile.call-dialog.total-balance")}
+													</p>
 													<p className="text-2xl font-bold font-montserrat mt-1">
 														{card.balance.toLocaleString()} {card.currency}
 													</p>

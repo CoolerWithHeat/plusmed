@@ -20,7 +20,7 @@ const SpecialistsAccountPage = () => {
 
 	return (
 		<div>
-		    <BreadcrumbDoctors />
+			<BreadcrumbDoctors />
 			<UserProfile
 				name="Dr. Azamat Kadir"
 				imageUrl={doctorImage}
@@ -35,12 +35,10 @@ const SpecialistsAccountPage = () => {
 				timeSlots={mockTimeSlots}
 				lastUpdated="12.03.2025"
 			/>
-			<DoctorAbout/>
+			<DoctorAbout />
 			<DoctorRating />
 			<DoctorReviews reviews={doctorReviews} />
-			<RelatedSpecialists
-				specialists={relatedSpecialists}
-			/>
+			<RelatedSpecialists specialists={relatedSpecialists} />
 		</div>
 	);
 };

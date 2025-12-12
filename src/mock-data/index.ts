@@ -1,3 +1,5 @@
+import { nanoid } from "nanoid";
+
 export const experts = [
 	{
 		id: "1",
@@ -118,7 +120,43 @@ export const relatedSpecialists = [
 
 export const pharmacies = [
 	{
+		id: nanoid(),
 		name: "Gloriamed",
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Medicenter",
+		id: nanoid(),
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
 		address: "Buxoro shahri.",
 		workingHours: "8:00 - 22:00",
 		days: "Monday-Sunday",
@@ -128,34 +166,12 @@ export const pharmacies = [
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
+		id: nanoid(),
 	},
 	{
 		name: "Medicenter",
 		address: "Toshkent shahri.",
+		id: nanoid(),
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
 	},
@@ -163,6 +179,7 @@ export const pharmacies = [
 		name: "Medicenter",
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
+		id: nanoid(),
 		days: "Monday-Friday",
 	},
 	{
@@ -170,18 +187,14 @@ export const pharmacies = [
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
+		id: nanoid(),
 	},
 	{
 		name: "Medicenter",
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
-	},
-	{
-		name: "Medicenter",
-		address: "Toshkent shahri.",
-		workingHours: "9:00 - 18:00",
-		days: "Monday-Friday",
+		id: nanoid(),
 	},
 ];
 

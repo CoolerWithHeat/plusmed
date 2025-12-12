@@ -1,6 +1,5 @@
-
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import {
 	Carousel,
@@ -31,7 +30,9 @@ export function RelatedSpecialists({
 }: RelatedSpecialistsProps) {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const defaultTitle = t("landing-parts.doctor-profile.related-specialists.title");
+	const defaultTitle = t(
+		"landing-parts.doctor-profile.related-specialists.title",
+	);
 
 	return (
 		<div className="bg-muted/30 py-8">
@@ -45,7 +46,9 @@ export function RelatedSpecialists({
 				>
 					{/* Title and Navigation */}
 					<div className="flex items-center justify-between mb-6">
-						<h2 className="text-lg font-semibold text-foreground">{title || defaultTitle}</h2>
+						<h2 className="text-lg font-semibold text-foreground">
+							{title || defaultTitle}
+						</h2>
 						<div className="flex gap-2">
 							<CarouselPrevious
 								iconSize={24}

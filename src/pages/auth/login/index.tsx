@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import GenderSelect from "@/components/common/gender-select";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
@@ -45,6 +46,7 @@ export default function LoginPage() {
 			</div>
 			<WithGoogle />
 			<WithAppleId />
+			<GenderSelect />
 		</div>
 	);
 }

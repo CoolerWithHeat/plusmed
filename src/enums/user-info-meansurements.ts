@@ -1,7 +1,6 @@
 export enum UserEnumMensurements {
-    
-    height = 'm', 
-    weight = 'kg', 
-    heartRate = '', 
-    bloodPressure = ''
+	height = "m",
+	weight = "kg",
+	heartRate = "",
+	bloodPressure = "",
 }
