@@ -18,7 +18,6 @@ import {
 import { experts } from "@/mock-data";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
-import { SelectArea } from "./_components/select-area";
 
 const Specialists = () => {
   const navigate = useNavigate();
@@ -38,12 +37,12 @@ const Specialists = () => {
             </BreadcrumbList>
           </Breadcrumb>
 
-          <H2 className='border-none font-montserrat lg:text-xl py-0'>
+          <H2 className='border-none font-montserrat lg:text-xl md:text-[18px] text-[16px] py-0'>
             Barcha mutaxasislar
           </H2>
         </div>
         <div className='flex flex-col gap-3'>
-          <div className='flex flex-col md:flex-row justify-between items-center '>
+          <div className='flex flex-col *:my-4  md:flex-row items-start md:justify-between md:items-center '>
             <div>
               <InputGroup className='w-fit h-[34px]'>
                 <InputGroupInput placeholder='Shifokor qidirish' />
@@ -54,7 +53,7 @@ const Specialists = () => {
             </div>
             <div className='flex flex-col md:flex-row gap-3 '>
               <SelectProfession />
-              <SelectArea />
+              {/* <SelectArea /> */}
               <RefinerDrawer />
             </div>
           </div>

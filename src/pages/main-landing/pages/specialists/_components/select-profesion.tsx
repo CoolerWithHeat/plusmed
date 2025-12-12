@@ -13,8 +13,11 @@ import {
 export const SelectProfession = () => {
   return (
     <Select>
-      <SelectTrigger className='w-auto '>
-        <SelectValue placeholder='Mutaxasislik turini tanlang' />
+      <SelectTrigger className='min-w-52 '>
+        <SelectValue
+          className='min-w-52'
+          placeholder='Mutaxasislik turini tanlang'
+        />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

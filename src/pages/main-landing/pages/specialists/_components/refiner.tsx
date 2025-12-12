@@ -1,5 +1,7 @@
 /** @format */
 
+import { SlidersHorizontal, Star } from "lucide-react";
+import { useForm } from "react-hook-form";
 import {
   Form,
   FormControl,
@@ -27,23 +29,23 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { SlidersHorizontal, Star } from "lucide-react";
-import { useForm } from "react-hook-form";
+// import { SlidersHorizontal, Star } from "lucide-react";
+// import { useForm } from "react-hook-form";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RefinerDrawerSchema } from "./zod-scheme";
 import type { RefinerDrawerValues } from "./zod-scheme";
 
-interface FilterFormValues {
-  area: string;
-  profession: string;
-  experience: string;
-  priceFrom: string;
-  priceTo: string;
-  consultation: string;
-  rating: number;
-}
+// interface FilterFormValues {
+//   area: string;
+//   profession: string;
+//   experience: string;
+//   priceFrom: string;
+//   priceTo: string;
+//   consultation: string;
+//   rating: number;
+// }
 
 export function RefinerDrawer() {
   const { queryParams, addQueryParams, clearQueryParams } =
@@ -348,7 +350,7 @@ export function RefinerDrawer() {
                     <FormItem className=''>
                       <FormControl>
                         <Rating
-                          value={field.value}
+                          value={field.value ?? 0}
                           onValueChange={field.onChange}
                           Icon={
                             <Star className='px-0.5 w-[30px] h-[30px] text-primary' />

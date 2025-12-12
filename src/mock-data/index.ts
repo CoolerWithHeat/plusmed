@@ -45,8 +45,7 @@ export const relatedSpecialists = [
 	{
 		id: "r1",
 		name: "Dr. Dilshod Rahmonov",
-		avatar:
-			"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400",
+		avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400",
 		rating: 7.4,
 		direction: "Neurolog, Miyada jarohatlar",
 		experience: "20 yil",
@@ -55,8 +54,7 @@ export const relatedSpecialists = [
 	{
 		id: "r2",
 		name: "Azizbek Nizamov",
-		avatar:
-			"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
+		avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
 		rating: 4.9,
 		direction: "Urolog, Erkaklar sog'ligi",
 		experience: "14 yil",
@@ -65,8 +63,7 @@ export const relatedSpecialists = [
 	{
 		id: "r3",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+		avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",
@@ -75,8 +72,7 @@ export const relatedSpecialists = [
 	{
 		id: "r4",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
+		avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",
@@ -85,8 +81,7 @@ export const relatedSpecialists = [
 	{
 		id: "r5",
 		name: "Dr. Dilshod Rahmonov",
-		avatar:
-			"https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400",
+		avatar: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400",
 		rating: 7.4,
 		direction: "Neurolog, Miyada jarohatlar",
 		experience: "20 yil",
@@ -95,8 +90,7 @@ export const relatedSpecialists = [
 	{
 		id: "r6",
 		name: "Azizbek Nizamov",
-		avatar:
-			"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",
+		avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",
 		rating: 4.9,
 		direction: "Urolog, Erkaklar sog'ligi",
 		experience: "14 yil",
@@ -105,8 +99,7 @@ export const relatedSpecialists = [
 	{
 		id: "r7",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
+		avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",
@@ -115,8 +108,7 @@ export const relatedSpecialists = [
 	{
 		id: "r8",
 		name: "Farhod Abdullayev",
-		avatar:
-			"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
+		avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
 		rating: 3.8,
 		direction: "Reabilitolog, Jismoniy terapya",
 		experience: "11 yil",
@@ -453,5 +445,53 @@ export const doctorReviews = [
 		name: "Carla Gouse",
 		rating: 4.5,
 		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "13",
+		name: "Alex Johnson",
+		rating: 4.7,
+		comment: "Professional yondashuv va qulay muhit. Rahmat!",
+	},
+	{
+		id: "14",
+		name: "Sarah Williams",
+		rating: 4.9,
+		comment: "Shifokor juda samimiy va malakali. Ko'p rahmat!",
+	},
+	{
+		id: "15",
+		name: "Michael Brown",
+		rating: 4.6,
+		comment: "Yaxshi xizmat va professional maslahatlar.",
+	},
+	{
+		id: "16",
+		name: "Emily Davis",
+		rating: 5.0,
+		comment: "A'lo darajada xizmat! Juda mamnunman.",
+	},
+	{
+		id: "17",
+		name: "David Martinez",
+		rating: 4.4,
+		comment: "Yaxshi tajriba, shifokor juda e'tiborli.",
+	},
+	{
+		id: "18",
+		name: "Jessica Garcia",
+		rating: 4.8,
+		comment: "Professional va tez xizmat. Tavsiya qilaman!",
+	},
+	{
+		id: "19",
+		name: "James Anderson",
+		rating: 4.5,
+		comment: "Yaxshi natijalar va samimiy munosabat.",
+	},
+	{
+		id: "20",
+		name: "Lisa Taylor",
+		rating: 5.0,
+		comment: "Eng yaxshi shifokor! Har doim shu yerga kelaman.",
 	},
 ];
