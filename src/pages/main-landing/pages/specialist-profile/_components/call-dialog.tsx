@@ -23,6 +23,7 @@ import {
 	defaultDoctorProfile,
 	userCards,
 } from "@/mock-data";
+import CardIcon from "@/components/icons/card-icon";
 
 interface CallDialogProps {
 	doctorName?: string;
@@ -186,32 +187,31 @@ export default function CallDialog({
 						<CarouselContent className="-ml-2">
 							{userCards.map((card) => (
 								<CarouselItem key={card.id} className="pl-2 basis-full">
-									<div className="bg-gradient-to-br from-brand-red to-brand-red-dark rounded-2xl p-5 text-white min-h-[180px]">
-										<div className="flex justify-between items-start mb-5">
-											<div>
-												<p className="text-[11px] opacity-70">{t("landing-parts.doctor-profile.call-dialog.total-balance")}</p>
-												<p className="text-2xl font-bold font-montserrat mt-1">
-													{card.balance.toLocaleString()} {card.currency}
+									<div className="relative rounded-2xl p-5 text-white min-h-[180px] overflow-hidden">
+										<CardIcon />
+										<div className="relative z-10">
+											<div className="flex justify-between items-start mb-5">
+												<div>
+													<p className="text-[11px] opacity-70">{t("landing-parts.doctor-profile.call-dialog.total-balance")}</p>
+													<p className="text-2xl font-bold font-montserrat mt-1">
+														{card.balance.toLocaleString()} {card.currency}
+													</p>
+												</div>
+											</div>
+											<p className="text-[12px] opacity-70 mb-2">{card.holderName}</p>
+											<div className="flex items-center gap-2">
+												<p className="font-mono text-[15px] tracking-wider">
+													{card.cardNumber}
 												</p>
+												<RefreshCw className="w-4 h-4 opacity-70" />
 											</div>
-											<div className="flex items-center gap-1">
-												<span className="text-white font-bold text-lg">+</span>
-												<span className="font-bold text-sm">plusmed</span>
-											</div>
-										</div>
-										<p className="text-[12px] opacity-70 mb-2">{card.holderName}</p>
-										<div className="flex items-center gap-2">
-											<p className="font-mono text-[15px] tracking-wider">
-												{card.cardNumber}
-											</p>
-											<RefreshCw className="w-4 h-4 opacity-70" />
 										</div>
 									</div>
 								</CarouselItem>
 							))}
 							<CarouselItem className="pl-2 basis-full">
 								<div className="bg-gray-100 rounded-2xl p-5 min-h-[180px] flex items-center justify-center border-2 border-dashed border-gray-300">
-									<p className="text-primary font-medium font-montserrat text-[15px]">
+									<p className="text-primary font-medium font-montserrat text-2xl">
 										{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
 									</p>
 								</div>
