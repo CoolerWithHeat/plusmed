@@ -3,15 +3,14 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components";
+import SpecialitySelector from "@/components/common/speciality-select";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Label } from "@/components/ui/label";
-import { MultiSelect } from "@/components/ui/multi-select";
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { doctorType } from "@/mock-data";
 
 const ByDoctor = () => {
 	const [password, setPassword] = useState("");
@@ -86,13 +85,7 @@ const ByDoctor = () => {
 					<label className="text-sm font-medium mb-2 block">
 						{t("auth.register_by_doctor.expert")}
 					</label>
-					<MultiSelect
-						options={doctorType}
-						placeholder="Select frameworks..."
-						className="w-full sm:w-auto min- bg-[#F5F6F8]"
-						maxCount={2}
-						onValueChange={(value) => console.log(value)}
-					/>
+					<SpecialitySelector />
 				</div>
 				<div className="w-full space-y-1">
 					<Label htmlFor="formatting">{t("auth.register_by_doctor.experens")}</Label>
