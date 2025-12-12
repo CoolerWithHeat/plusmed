@@ -192,6 +192,14 @@
 			"work-hours": "Ish vaqti",
 			"address": "Manzil"
 		},
+		"pharmacies-details": {
+			"updated": "Yangilandi",
+			"description": "Tavsif",
+			"landmark": "Mo’ljal",
+			"work-hours": "Ish vaqti",
+			"address": "Manzil",
+			"phone-number": "Telefon raqami"
+		},
 		"doctor-profile": {
 			"male": "Erkak",
 			"female": "Ayol",

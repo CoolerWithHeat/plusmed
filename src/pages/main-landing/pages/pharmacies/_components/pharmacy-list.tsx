@@ -1,12 +1,7 @@
-import { useTranslation } from "react-i18next";
 import { Separator, Spinner } from "@/components";
-
-type Pharmacy = {
-	name: string;
-	address: string;
-	workingHours: string;
-	days: string;
-};
+import type { Pharmacy } from "@/types/pharmacy";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 type PharmacyListProps = {
 	pharmacies: Pharmacy[];
@@ -18,11 +13,13 @@ export default function PharmacyList({
 	isLoading,
 }: PharmacyListProps) {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 	return (
 		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 			{pharmacies.map((pharmacy, index) => (
 				<div
 					key={index}
+					onClick={() => navigate(`/pharmacies/${pharmacy.id}`)}
 					className="relative w-full  px-4 py-4 border border-[#000D241A] rounded-2xl space-y-2"
 				>
 					{/* Контент карточки */}

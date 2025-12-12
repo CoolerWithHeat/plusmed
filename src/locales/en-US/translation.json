@@ -117,6 +117,15 @@
 			"work-hours": "Work Hours",
 			"address": "Address"
 		},
+			"pharmacies-details": {
+			"address": "Address",
+			"updated": "Updated",
+			"description": "Description",
+			"landmark": "Landmark",
+			"work-hours": "Work Hours",
+			"phone-number": "Phone Number"
+		},
+		
 		"doctor-profile": {
 			"male": "Male",
 			"female": "Female",

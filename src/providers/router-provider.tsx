@@ -34,6 +34,8 @@ const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
 const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
+const PharmacyPage = lazy(() => import("@/pages/main-landing/pages/pharmacies/pharmacy-details"), );
+
 
 const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),
@@ -66,6 +68,7 @@ export function RouterProvider() {
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
+							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
 							<Route path="/specialists" element={<Specialists />} />
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 							<Route
