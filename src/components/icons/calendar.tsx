@@ -1,4 +1,4 @@
-const Calendar = ({ width = 28, height = 28 }) => {
+const CalendarIcon = ({ width = 28, height = 28 }) => {
 	return (
 		<div>
 			<svg
@@ -17,4 +17,4 @@ const Calendar = ({ width = 28, height = 28 }) => {
 	);
 };
 
-export default Calendar;
+export default CalendarIcon;
