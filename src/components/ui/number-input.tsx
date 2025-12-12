@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { forwardRef, useCallback, useEffect, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useState } from "react";
 import { NumericFormat, type NumericFormatProps } from "react-number-format";
+import { cn } from "../../lib/utils";
 import { Button } from "./button";
 import { Input } from "./input";
 
@@ -12,73 +13,50 @@ export interface NumberInputProps
 	defaultValue?: number;
 	min?: number;
 	max?: number;
-	value?: number; // Controlled value
+	value?: number;
 	suffix?: string;
 	prefix?: string;
 	onValueChange?: (value: number | undefined) => void;
 	fixedDecimalScale?: boolean;
 	decimalScale?: number;
+	disabled?: boolean;
 }
 
 export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 	(
 		{
-			stepper,
+			stepper = 1,
 			thousandSeparator,
 			placeholder,
 			defaultValue,
-			min = -Infinity,
-			max = Infinity,
+			min = 0,
+			max = Number.POSITIVE_INFINITY,
 			onValueChange,
 			fixedDecimalScale = false,
 			decimalScale = 0,
 			suffix,
 			prefix,
+			disabled,
 			value: controlledValue,
 			...props
 		},
 		ref,
 	) => {
-		const internalRef = useRef<HTMLInputElement>(null); // Create an internal ref
-
-		const combinedRef = ref || internalRef; // Use provided ref or internal ref
-
 		const [value, setValue] = useState<number | undefined>(
 			controlledValue ?? defaultValue,
 		);
 
 		const handleIncrement = useCallback(() => {
 			setValue((prev) =>
-				prev === undefined ? (stepper ?? 1) : Math.min(prev + (stepper ?? 1), max),
+				prev === undefined ? stepper : Math.min(prev + stepper, max),
 			);
 		}, [stepper, max]);
 
 		const handleDecrement = useCallback(() => {
 			setValue((prev) =>
-				prev === undefined ? -(stepper ?? 1) : Math.max(prev - (stepper ?? 1), min),
+				prev === undefined ? -stepper : Math.max(prev - stepper, min),
 			);
 		}, [stepper, min]);
-
-		useEffect(() => {
-			const handleKeyDown = (e: KeyboardEvent) => {
-				if (
-					document.activeElement ===
-					(combinedRef as React.RefObject<HTMLInputElement>).current
-				) {
-					if (e.key === "ArrowUp") {
-						handleIncrement();
-					} else if (e.key === "ArrowDown") {
-						handleDecrement();
-					}
-				}
-			};
-
-			window.addEventListener("keydown", handleKeyDown);
-
-			return () => {
-				window.removeEventListener("keydown", handleKeyDown);
-			};
-		}, [handleIncrement, handleDecrement, combinedRef]);
 
 		useEffect(() => {
 			if (controlledValue !== undefined) {
@@ -90,28 +68,20 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 			value: string;
 			floatValue: number | undefined;
 		}) => {
-			const newValue =
-				values.floatValue === undefined ? undefined : values.floatValue;
+			const newValue = values.floatValue ?? undefined;
 			setValue(newValue);
-			if (onValueChange) {
-				onValueChange(newValue);
-			}
+			onValueChange?.(newValue);
 		};
 
 		const handleBlur = () => {
 			if (value !== undefined) {
-				if (value < min) {
-					setValue(min);
-					(ref as React.RefObject<HTMLInputElement>).current!.value = String(min);
-				} else if (value > max) {
-					setValue(max);
-					(ref as React.RefObject<HTMLInputElement>).current!.value = String(max);
-				}
+				if (value < min) setValue(min);
+				if (value > max) setValue(max);
 			}
 		};
 
 		return (
-			<div className="flex items-center">
+			<div className={cn("relative flex items-center", disabled && "opacity-50")}>
 				<NumericFormat
 					value={value}
 					onValueChange={handleChange}
@@ -121,33 +91,54 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 					allowNegative={min < 0}
 					valueIsNumericString
 					onBlur={handleBlur}
+					disabled={disabled}
 					max={max}
 					min={min}
-					suffix={suffix}
 					prefix={prefix}
 					customInput={Input}
 					placeholder={placeholder}
-					className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-r-none relative"
-					getInputRef={combinedRef} // Use combined ref
+					className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-none relative [input:textfield]:rounded-none"
+					getInputRef={ref}
+					style={{
+						borderTopRightRadius: "0",
+						borderBottomRightRadius: "0",
+					}}
+					onKeyDown={(e) => {
+						if (e.key === "ArrowUp") {
+							e.preventDefault();
+							handleIncrement();
+						} else if (e.key === "ArrowDown") {
+							e.preventDefault();
+							handleDecrement();
+						}
+					}}
 					{...props}
 				/>
+
+				{suffix && (
+					<div className="-translate-y-1/2 absolute top-1/2 right-16 transform text-card-foreground text-sm">
+						{suffix}
+					</div>
+				)}
 
 				<div className="flex flex-col">
 					<Button
 						aria-label="Increase value"
-						className="px-2 h-5 rounded-l-none rounded-br-none border-input border-l-0 border-b-[0.5px] focus-visible:relative"
-						variant="outline"
+						className="h-5 rounded-l-none rounded-br-none border-accent border-b-[0.5px] border-l-0 px-2 focus-visible:relative"
+						variant="ghost"
+						type="button"
 						onClick={handleIncrement}
-						disabled={value === max}
+						disabled={value === max || disabled}
 					>
 						<ChevronUp size={15} />
 					</Button>
 					<Button
 						aria-label="Decrease value"
-						className="px-2 h-5 rounded-l-none rounded-tr-none border-input border-l-0 border-t-[0.5px] focus-visible:relative"
-						variant="outline"
+						className="h-5 rounded-l-none rounded-tr-none border-accent border-t-[0.5px] border-l-0 px-2 focus-visible:relative"
+						variant="ghost"
+						type="button"
 						onClick={handleDecrement}
-						disabled={value === min}
+						disabled={value === min || disabled}
 					>
 						<ChevronDown size={15} />
 					</Button>

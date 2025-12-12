@@ -17,7 +17,7 @@ function GlobalProvider(props: Props) {
 	const { children } = props;
 	return (
 		<QueryClientProvider client={queryClient}>
-			<Toaster />
+			<Toaster richColors={true} theme="light" />
 			<TooltipProvider>{children}</TooltipProvider>
 		</QueryClientProvider>
 	);

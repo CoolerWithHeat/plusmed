@@ -3,8 +3,8 @@ import type * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-export type Side = 'top' | 'right' | 'bottom' | 'left';
-export type Alignment = 'start' | 'center' | 'end';
+export type Side = "top" | "right" | "bottom" | "left";
+export type Alignment = "start" | "center" | "end";
 
 function Popover({
 	...props

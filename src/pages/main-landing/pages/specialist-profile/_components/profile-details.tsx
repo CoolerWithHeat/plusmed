@@ -1,7 +1,4 @@
-import {
-	Mars,
-	Venus,
-} from "lucide-react";
+import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
@@ -49,21 +46,15 @@ export default function UserProfile({
 }: DoctorProfileProps) {
 	const { t } = useTranslation();
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
-	
+	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
+
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
 			<div className="mx-auto">
-				{/* 
-					Responsive breakpoints:
-					- xl+: 3 columns (doctor card | calendar | time slots)
-					- lg-xl: 2 columns (doctor card | calendar+times stacked)
-					- md-lg: doctor card on top, calendar and time slots side by side below
-					- <md: everything stacked vertically
-				*/}
 				<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-8">
 					<div className="w-full flex flex-col items-start">
 						<div className="bg-white rounded-2xl w-full max-w-[300px] p-6">
-							<h1 className="text-lg sm:text-[20px] md:text-[24px] font-bold font-montserrat leading-tight mb-6 text-left">
+							<h1 className="text-lg sm:text-lg md:text-[24px] font-bold font-montserrat leading-tight mb-6 text-left">
 								{name}
 							</h1>
 							<div className="mb-[10px] flex justify-start">
@@ -126,7 +117,7 @@ export default function UserProfile({
 									<p className="text-gray-500 text-sm font-montserrat leading-[17px] mb-1">
 										{t("landing-parts.doctor-profile.consultation-price")}
 									</p>
-									<p className="text-primary text-[20px] font-bold font-montserrat leading-5">
+									<p className="text-primary text-lg font-bold font-montserrat leading-5">
 										{consultationPrice.duration}/ {consultationPrice.amount}{" "}
 										{consultationPrice.currency}
 									</p>
@@ -149,7 +140,7 @@ export default function UserProfile({
 						<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
 							<div className="flex flex-col mb-6">
 								<div className="flex flex-col md:flex-row md:items-center md:justify-between">
-									<h2 className="text-base sm:text-lg md:text-[20px] font-bold font-montserrat leading-tight text-left">
+									<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
 										{t("landing-parts.doctor-profile.appointment-times")}
 									</h2>
 									<span className="text-sm font-semibold text-sp-text-muted font-montserrat mt-2 md:mt-0">
@@ -171,16 +162,19 @@ export default function UserProfile({
 								<div className="flex-1 w-full">
 									<div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-2">
 										{timeSlots.map((slot) => {
+											const isSelected = selectedTimeSlot === slot.time;
 											return (
 												<Button
 													key={slot.time}
 													variant="outline"
+													onClick={() => setSelectedTimeSlot(isSelected ? null : slot.time)}
 													className={`text-sm sm:text-base font-montserrat leading-[17px] h-11 rounded-full ${
 														slot.isBooked
-															? "!bg-sp-pink !text-white !border-sp-pink hover:!bg-sp-pink cursor-not-allowed"
-															: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
+															? "!bg-[hsla(350,89%,48%,0.2)] !text-white !border-[hsla(350,89%,48%,0.2)] hover:!bg-[hsla(350,89%,48%,0.2)]"
+															: isSelected
+																? "!bg-primary !text-white !border-primary hover:!bg-primary"
+																: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
 													}`}
-													disabled={slot.isBooked}
 												>
 													{slot.time}
 												</Button>

@@ -1,32 +1,28 @@
-import { ChevronDownIcon, Mars, Venus } from "lucide-react";
+import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Calendar, Input } from "@/components";
+import { Input } from "@/components";
+import SpecialitySelector from "@/components/common/speciality-select";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Label } from "@/components/ui/label";
-import { MultiSelect } from "@/components/ui/multi-select";
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import {
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
-} from "@/components/ui/popover";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { doctorType } from "@/mock-data";
 
 const ByDoctor = () => {
 	const [password, setPassword] = useState("");
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-	const date = new Date();
-	const [open, setOpen] = useState(false);
+
+	const [date, setDate] = useState<Date | undefined>(new Date());
+
 	return (
-		<div className="max-w-350 xl:max-w-[600px] xl:w-full mx-auto p-0 flex flex-col space-y-3 xl:gap-[7px] h-auto mt-20">
-			<div className="">
-				<h3 className="text-[20px] font-bold">{t("auth.register.title")}</h3>
+		<div className="max-w-350 xl:max-w-600 xl:w-full mx-auto p-0 flex flex-col space-y-3 xl:gap-[7px] h-auto mt-20">
+			<div className="space-y-2">
+				<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
 				<p className="text-sm font-semibold text-foreground">
 					{t("auth.register.text")}
 				</p>
@@ -36,7 +32,7 @@ const ByDoctor = () => {
 					<span className="text-sm w-full space-y-1">
 						{t("auth.register.inputPhone")}
 					</span>
-					<PhoneInput className="h-11" />
+					<PhoneInput />
 				</label>
 				<label className="w-full space-y-1">
 					<span className="text-sm w-full">
@@ -44,7 +40,7 @@ const ByDoctor = () => {
 					</span>
 					<Input
 						placeholder={t("auth.register_by_doctor.fullname")}
-						className="w-full h-11"
+						className="w-full "
 					/>
 				</label>
 			</div>
@@ -53,22 +49,7 @@ const ByDoctor = () => {
 					<Label htmlFor="date" className="px-1 w-full">
 						{t("auth.register_by_doctor.birhtDay")}
 					</Label>
-					<Popover open={open} onOpenChange={setOpen}>
-						<PopoverTrigger asChild className="!w-full ">
-							<Button
-								variant="outline"
-								id="date"
-								size={"xl"}
-								className="w-48 justify-between font-normal !bg-[#F5F6F8]"
-							>
-								{date ? date.toLocaleDateString() : "Select date"}
-								<ChevronDownIcon />
-							</Button>
-						</PopoverTrigger>
-						<PopoverContent className="w-full overflow-hidden p-0" align="start">
-							<Calendar />
-						</PopoverContent>
-					</Popover>
+					<DatePicker selected={date} onSelect={(selected) => setDate(selected)} />
 				</div>
 				<div className="w-full">
 					<h4 className="xl:hidden">{t("auth.register_by_doctor.gender")}</h4>
@@ -104,13 +85,7 @@ const ByDoctor = () => {
 					<label className="text-sm font-medium mb-2 block">
 						{t("auth.register_by_doctor.expert")}
 					</label>
-					<MultiSelect
-						options={doctorType}
-						placeholder="Select frameworks..."
-						className="w-full sm:w-auto min-h-11 bg-[#F5F6F8]"
-						maxCount={2}
-						onValueChange={(value) => console.log(value)}
-					/>
+					<SpecialitySelector />
 				</div>
 				<div className="w-full space-y-1">
 					<Label htmlFor="formatting">{t("auth.register_by_doctor.experens")}</Label>
@@ -119,7 +94,7 @@ const ByDoctor = () => {
 						id="formatting"
 						placeholder="3"
 						thousandSeparator={","}
-						className="h-11"
+						className=""
 					/>
 				</div>
 			</div>
@@ -130,7 +105,7 @@ const ByDoctor = () => {
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						placeholder={t("auth.login.inputPlaceholder")}
-						className="w-full h-11"
+						className="w-full "
 					/>
 				</div>
 				<div className="w-full space-y-1">
@@ -141,7 +116,7 @@ const ByDoctor = () => {
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						placeholder={t("auth.register_by_doctor.password_reset")}
-						className="w-full h-11"
+						className="w-full "
 					/>
 				</div>
 			</div>

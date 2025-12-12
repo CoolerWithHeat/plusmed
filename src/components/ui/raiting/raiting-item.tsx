@@ -1,3 +1,5 @@
+/** @format */
+
 import type { LucideProps } from "lucide-react";
 import {
 	cloneElement,

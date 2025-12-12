@@ -1,16 +1,16 @@
 import doctorImage from "@/assets/specialist-image.svg";
 import {
 	bookedSlots,
-	timeSlots,
 	doctorReviews,
 	relatedSpecialists,
+	timeSlots,
 } from "@/mock-data";
-import UserProfile from "./_components/profile-details";
 import DoctorAbout from "./_components/doctor-about";
-import SpecialistBreadcrumb from "./_components/specialist-breadcrumb";
 import { DoctorRating } from "./_components/doctor-rating";
 import { DoctorReviews } from "./_components/doctor-reviews";
+import UserProfile from "./_components/profile-details";
 import { RelatedSpecialists } from "./_components/related-specialists";
+import BreadcrumbDoctors from "./_components/specialist-breadcrumb";
 
 const SpecialistsAccountPage = () => {
 	const mockTimeSlots = timeSlots.map((time) => ({
@@ -18,14 +18,9 @@ const SpecialistsAccountPage = () => {
 		isBooked: bookedSlots.includes(time),
 	}));
 
-	const handleShowMore = () => {
-		// Navigate to specialists page or expand view
-		console.log("Show more clicked");
-	};
-
 	return (
 		<div>
-			<SpecialistBreadcrumb />
+			<BreadcrumbDoctors />
 			<UserProfile
 				name="Dr. Azamat Kadir"
 				imageUrl={doctorImage}
@@ -43,10 +38,7 @@ const SpecialistsAccountPage = () => {
 			<DoctorAbout />
 			<DoctorRating />
 			<DoctorReviews reviews={doctorReviews} />
-			<RelatedSpecialists
-				specialists={relatedSpecialists}
-				onShowMore={handleShowMore}
-			/>
+			<RelatedSpecialists specialists={relatedSpecialists} />
 		</div>
 	);
 };

@@ -34,8 +34,9 @@ const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
 const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
-const PharmacyPage = lazy(() => import("@/pages/main-landing/pages/pharmacies/pharmacy-details"), );
-
+const PharmacyPage = lazy(
+	() => import("@/pages/main-landing/pages/pharmacies/pharmacy-details"),
+);
 
 const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),

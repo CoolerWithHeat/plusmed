@@ -1,7 +1,7 @@
-import { Separator, Spinner } from "@/components";
-import type { Pharmacy } from "@/types/pharmacy";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { Separator, Spinner } from "@/components";
+import type { Pharmacy } from "@/types/pharmacy";
 
 type PharmacyListProps = {
 	pharmacies: Pharmacy[];
