@@ -6,7 +6,7 @@ export const apiConfig = axios.create({
 	baseURL: getBaseUrl(),
 });
 
-function getBaseUrl() {
+export function getBaseUrl() {
 	const environment = import.meta.env.MODE || import.meta.env.NODE_ENV;
 
 	if (environment === "development")
