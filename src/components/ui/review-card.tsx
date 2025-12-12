@@ -20,7 +20,7 @@ export function ReviewCard({
 		>
 			{/* Header with name and rating */}
 			<div className="flex items-center justify-between mb-4">
-				<h3 className="text-[20px] font-bold font-montserrat text-sp-text">
+				<h3 className="text-lg font-bold font-montserrat text-sp-text">
 					{authorName}
 				</h3>
 				<div className="flex items-center gap-1.5">

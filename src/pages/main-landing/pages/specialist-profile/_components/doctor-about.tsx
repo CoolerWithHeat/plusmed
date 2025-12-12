@@ -59,7 +59,7 @@ export default function DoctorAbout({
 
 			{/* Work History Section */}
 			<div>
-				<h2 className="text-base sm:text-lg md:text-[20px] font-bold font-montserrat leading-tight mb-4 text-sp-text">
+				<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight mb-4 text-sp-text">
 					{workHistory.title}
 				</h2>
 				{workHistory.items.map((item, index) => (
