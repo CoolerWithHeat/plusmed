@@ -69,7 +69,7 @@ export default function CallDialog({
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent
 				showCloseButton={false}
-				className="sm:max-w-[500px]  p-0 gap-0 rounded-2xl overflow-hidden"
+				className="sm:max-w-[480px]  p-0 gap-0 rounded-2xl overflow-hidden"
 			>
 				<div className="flex justify-end p-3 pb-0">
 					<DialogClose className="rounded-full p-1 hover:bg-gray-100 transition-colors">
