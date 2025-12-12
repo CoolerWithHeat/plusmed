@@ -454,4 +454,52 @@ export const doctorReviews = [
 		rating: 4.5,
 		comment: "Yaxshi a'lo darjada rahmat kottokon",
 	},
+	{
+		id: "13",
+		name: "Alex Johnson",
+		rating: 4.7,
+		comment: "Professional yondashuv va qulay muhit. Rahmat!",
+	},
+	{
+		id: "14",
+		name: "Sarah Williams",
+		rating: 4.9,
+		comment: "Shifokor juda samimiy va malakali. Ko'p rahmat!",
+	},
+	{
+		id: "15",
+		name: "Michael Brown",
+		rating: 4.6,
+		comment: "Yaxshi xizmat va professional maslahatlar.",
+	},
+	{
+		id: "16",
+		name: "Emily Davis",
+		rating: 5.0,
+		comment: "A'lo darajada xizmat! Juda mamnunman.",
+	},
+	{
+		id: "17",
+		name: "David Martinez",
+		rating: 4.4,
+		comment: "Yaxshi tajriba, shifokor juda e'tiborli.",
+	},
+	{
+		id: "18",
+		name: "Jessica Garcia",
+		rating: 4.8,
+		comment: "Professional va tez xizmat. Tavsiya qilaman!",
+	},
+	{
+		id: "19",
+		name: "James Anderson",
+		rating: 4.5,
+		comment: "Yaxshi natijalar va samimiy munosabat.",
+	},
+	{
+		id: "20",
+		name: "Lisa Taylor",
+		rating: 5.0,
+		comment: "Eng yaxshi shifokor! Har doim shu yerga kelaman.",
+	},
 ];

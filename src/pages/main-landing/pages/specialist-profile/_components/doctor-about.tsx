@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { doctorAboutInfo } from "@/mock-data";
 
 interface DoctorAboutProps {
@@ -23,11 +24,13 @@ export default function DoctorAbout({
 	education = doctorAboutInfo.education,
 	workHistory = doctorAboutInfo.workHistory,
 }: DoctorAboutProps) {
+	const { t } = useTranslation();
+	
 	return (
 		<div className="container px-12 py-6">
 			<div className="mb-8">
 				<h2 className="text-base sm:text-base md:text-lg font-bold font-montserrat leading-tight mb-4 text-sp-text">
-					{about.title}
+					{t("landing-parts.doctor-profile.about-doctor.title")}
 				</h2>
 				<p className="text-sp-text font-montserrat text-sm leading-5 mb-4">
 					{about.subtitle}
@@ -51,7 +54,7 @@ export default function DoctorAbout({
 			</div>
 			<div className="mb-8">
 				<h2 className="text-base sm:text-base md:text-lg font-bold font-montserrat leading-tight mb-4 text-sp-text">
-					{education.title}
+					{t("landing-parts.doctor-profile.about-doctor.education")}
 				</h2>
 				{education.items.map((item, index) => (
 					<p
@@ -63,10 +66,10 @@ export default function DoctorAbout({
 				))}
 			</div>
 
-			{/* Work History Section */}
+
 			<div>
 				<h2 className="text-base sm:text-lg md:text-[20px] font-bold font-montserrat leading-tight mb-4 text-sp-text">
-					{workHistory.title}
+					{t("landing-parts.doctor-profile.about-doctor.work-history")}
 				</h2>
 				{workHistory.items.map((item, index) => (
 					<p

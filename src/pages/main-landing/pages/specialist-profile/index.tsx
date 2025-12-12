@@ -18,11 +18,6 @@ const SpecialistsAccountPage = () => {
 		isBooked: bookedSlots.includes(time),
 	}));
 
-	const handleShowMore = () => {
-		// Navigate to specialists page or expand view
-		console.log("Show more clicked");
-	};
-
 	return (
 		<div>
 			<SpecialistBreadcrumb />
@@ -40,12 +35,11 @@ const SpecialistsAccountPage = () => {
 				timeSlots={mockTimeSlots}
 				lastUpdated="12.03.2025"
 			/>
-			<DoctorAbout />
+			<DoctorAbout/>
 			<DoctorRating />
 			<DoctorReviews reviews={doctorReviews} />
 			<RelatedSpecialists
 				specialists={relatedSpecialists}
-				onShowMore={handleShowMore}
 			/>
 		</div>
 	);
