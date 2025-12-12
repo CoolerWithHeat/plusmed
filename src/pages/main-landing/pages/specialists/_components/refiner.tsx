@@ -29,31 +29,63 @@ import {
 } from "@/components/ui/sheet";
 import { SlidersHorizontal, Star } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { useEffect } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { RefinerDrawerSchema } from "./zod-scheme";
+import type { RefinerDrawerValues } from "./zod-scheme";
+
+interface FilterFormValues {
+  area: string;
+  profession: string;
+  experience: string;
+  priceFrom: string;
+  priceTo: string;
+  consultation: string;
+  rating: number;
+}
 
 export function RefinerDrawer() {
-  const form = useForm<FilterFormValues>({
+  const { queryParams, addQueryParams, clearQueryParams } =
+    useQueryParamUtils();
+
+  const form = useForm<RefinerDrawerValues>({
+    resolver: zodResolver(RefinerDrawerSchema),
     defaultValues: {
-      area: "",
-      profession: "",
-      experience: "",
-      priceFrom: "",
-      priceTo: "",
-      consultation: "offline",
-      rating: 0,
+      area: queryParams.area || "",
+      profession: queryParams.profession || "",
+      experience: queryParams.experience || "",
+      priceFrom: queryParams.priceFrom || "",
+      priceTo: queryParams.priceTo || "",
+      consultation: queryParams.consultation || "offline",
+      rating: queryParams.rating ? Number(queryParams.rating) : 0,
     },
   });
 
-  interface FilterFormValues {
-    area: string;
-    profession: string;
-    experience: string;
-    priceFrom: string;
-    priceTo: string;
-    consultation: string;
-    rating: number;
-  }
+  useEffect(() => {
+    form.reset({
+      area: queryParams.area || "",
+      profession: queryParams.profession || "",
+      experience: queryParams.experience || "",
+      priceFrom: queryParams.priceFrom || "",
+      priceTo: queryParams.priceTo || "",
+      consultation: queryParams.consultation || "offline",
+      rating: queryParams.rating ? Number(queryParams.rating) : 0,
+    });
+  }, [queryParams, form]);
 
-  function onApply(values: FilterFormValues): void {
+  function onApply(values: RefinerDrawerValues): void {
+    const filteredValues = Object.entries(values).reduce(
+      (acc, [key, value]) => {
+        if (value !== "" && value !== 0) {
+          acc[key] = value;
+        }
+        return acc;
+      },
+      {} as Record<string, string | number>
+    );
+
+    addQueryParams(filteredValues);
     console.log(JSON.stringify(values));
   }
 
@@ -67,6 +99,7 @@ export function RefinerDrawer() {
       consultation: "offline",
       rating: 0,
     });
+    clearQueryParams();
   }
 
   return (
@@ -83,10 +116,7 @@ export function RefinerDrawer() {
             <SheetDescription></SheetDescription>
           </SheetHeader>
           <Form {...form}>
-            <form
-              onSubmit={form.handleSubmit(onApply)}
-              id='filter-form'
-              className='grid flex-1 auto-rows-min gap-3 px-4'>
+            <div className='grid flex-1 auto-rows-min gap-3 px-4'>
               <div className='grid gap-3'>
                 <Label htmlFor='select-area'>Hududni tanlang</Label>
                 <FormField
@@ -229,9 +259,7 @@ export function RefinerDrawer() {
                           onValueChange={field.onChange}
                           value={field.value}>
                           <FormControl>
-                            <SelectTrigger
-                              className='w-full py-5 rounded-sm bg-input '
-                              id='select-sum'>
+                            <SelectTrigger className='w-full py-5 rounded-sm bg-input '>
                               <SelectValue placeholder='0.00 UZS' />
                             </SelectTrigger>
                           </FormControl>
@@ -260,9 +288,7 @@ export function RefinerDrawer() {
                           onValueChange={field.onChange}
                           value={field.value}>
                           <FormControl>
-                            <SelectTrigger
-                              className='w-full py-5 rounded-sm bg-input '
-                              id='select-sum'>
+                            <SelectTrigger className='w-full py-5 rounded-sm bg-input '>
                               <SelectValue placeholder='0.00 UZS' />
                             </SelectTrigger>
                           </FormControl>
@@ -334,7 +360,7 @@ export function RefinerDrawer() {
                   )}
                 />
               </div>
-            </form>
+            </div>
           </Form>
           <SheetFooter>
             <Button
@@ -343,8 +369,7 @@ export function RefinerDrawer() {
               Barchasini tozalash
             </Button>
             <Button
-              type='submit'
-              form='filter-form'
+              onClick={form.handleSubmit(onApply)}
               className='w-full  text-white bg-primary '>
               Qo'llash
             </Button>
