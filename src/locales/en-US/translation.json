@@ -117,6 +117,15 @@
 			"work-hours": "Work Hours",
 			"address": "Address"
 		},
+		"pharmacies-details": {
+			"address": "Address",
+			"updated": "Updated",
+			"description": "Description",
+			"landmark": "Landmark",
+			"work-hours": "Work Hours",
+			"phone-number": "Phone Number"
+		},
+
 		"doctor-profile": {
 			"male": "Male",
 			"female": "Female",
@@ -243,19 +252,19 @@
 			}
 		}
 	},
-    "dashboard" : {
-      "general" : {
-		"hello" :"Hello",
-		"height" :"Height",
-		"weight" :"Weight",
-		"heart" : "Heart rate",
-		"blood-pressure" : "Blood pressure",
-		"balans" : "Balans",
-		"recharge" : "Recharge the account",
-		"quick" : "Quick Access",
-		"doctors" : "My doctors"
-	  }
-    },
+	"dashboard": {
+		"general": {
+			"hello": "Hello",
+			"height": "Height",
+			"weight": "Weight",
+			"heart": "Heart rate",
+			"blood-pressure": "Blood pressure",
+			"balans": "Balans",
+			"recharge": "Recharge the account",
+			"quick": "Quick Access",
+			"doctors": "My doctors"
+		}
+	},
 
 	"auth": {
 		"login": {

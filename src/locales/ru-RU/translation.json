@@ -116,6 +116,15 @@
 			"work-hours": "Рабочие время",
 			"address": "Адрес"
 		},
+		"pharmacies-details": {
+			"updated": "Обновлено",
+			"address": "Адрес",
+			"description": "Описание",
+			"landmark": "Ориентир",
+			"work-hours": "Часы работы",
+			"phone-number": "Номер телефона",
+			"edit-information": "пом"
+		},
 		"doctor-profile": {
 			"male": "Мужчина",
 			"female": "Женщина",

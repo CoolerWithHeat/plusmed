@@ -34,11 +34,36 @@ export function DoctorRating({
 	const [userRating, setUserRating] = useState<number>(4);
 
 	const defaultFilters: RatingFilter[] = [
-		{ label: t("landing-parts.doctor-profile.rating-filter.excellent"), value: "excellent", count: 15, percentage: 75 },
-		{ label: t("landing-parts.doctor-profile.rating-filter.good"), value: "good", count: 5, percentage: 25 },
-		{ label: t("landing-parts.doctor-profile.rating-filter.average"), value: "average", count: 0, percentage: 0 },
-		{ label: t("landing-parts.doctor-profile.rating-filter.unsatisfied"), value: "unsatisfied", count: 0, percentage: 0 },
-		{ label: t("landing-parts.doctor-profile.rating-filter.bad"), value: "bad", count: 0, percentage: 0 },
+		{
+			label: t("landing-parts.doctor-profile.rating-filter.excellent"),
+			value: "excellent",
+			count: 15,
+			percentage: 75,
+		},
+		{
+			label: t("landing-parts.doctor-profile.rating-filter.good"),
+			value: "good",
+			count: 5,
+			percentage: 25,
+		},
+		{
+			label: t("landing-parts.doctor-profile.rating-filter.average"),
+			value: "average",
+			count: 0,
+			percentage: 0,
+		},
+		{
+			label: t("landing-parts.doctor-profile.rating-filter.unsatisfied"),
+			value: "unsatisfied",
+			count: 0,
+			percentage: 0,
+		},
+		{
+			label: t("landing-parts.doctor-profile.rating-filter.bad"),
+			value: "bad",
+			count: 0,
+			percentage: 0,
+		},
 	];
 
 	const filters = ratingFilters || defaultFilters;
@@ -56,7 +81,9 @@ export function DoctorRating({
 		<div className="container grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6">
 			{/* Rating Summary Section */}
 			<div className="flex flex-col justify-start h-full">
-				<h3 className="text-lg font-semibold text-foreground mb-4">{t("landing-parts.doctor-profile.rating")}</h3>
+				<h3 className="text-lg font-semibold text-foreground mb-4">
+					{t("landing-parts.doctor-profile.rating")}
+				</h3>
 				<div className="space-y-2">
 					<span className="text-5xl font-semibold text-foreground block">
 						{averageRating.toFixed(1)}

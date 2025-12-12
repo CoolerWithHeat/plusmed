@@ -3,7 +3,7 @@ const REFRESH_TOKEN_KEY = "refresh_token";
 
 export const getAuthToken = (): string | null => {
 	// return window.localStorage.getItem(TOKEN_KEY);
-	return 'salom'
+	return "salom";
 };
 
 export const setAuthToken = (token: string): void => {

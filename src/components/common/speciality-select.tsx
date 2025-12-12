@@ -9,7 +9,7 @@ import {
 
 export default function SpecialitySelector() {
 	return (
-		<MultiSelect >
+		<MultiSelect>
 			<MultiSelectTrigger className="w-full">
 				<MultiSelectValue placeholder="Select frameworks..." />
 			</MultiSelectTrigger>
