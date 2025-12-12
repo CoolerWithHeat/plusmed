@@ -49,17 +49,11 @@ export default function UserProfile({
 }: DoctorProfileProps) {
 	const { t } = useTranslation();
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
 	
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
 			<div className="mx-auto">
-				{/* 
-					Responsive breakpoints:
-					- xl+: 3 columns (doctor card | calendar | time slots)
-					- lg-xl: 2 columns (doctor card | calendar+times stacked)
-					- md-lg: doctor card on top, calendar and time slots side by side below
-					- <md: everything stacked vertically
-				*/}
 				<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-8">
 					<div className="w-full flex flex-col items-start">
 						<div className="bg-white rounded-2xl w-full max-w-[300px] p-6">
@@ -171,16 +165,19 @@ export default function UserProfile({
 								<div className="flex-1 w-full">
 									<div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-2">
 										{timeSlots.map((slot) => {
+											const isSelected = selectedTimeSlot === slot.time;
 											return (
 												<Button
 													key={slot.time}
 													variant="outline"
+													onClick={() => setSelectedTimeSlot(isSelected ? null : slot.time)}
 													className={`text-sm sm:text-base font-montserrat leading-[17px] h-11 rounded-full ${
 														slot.isBooked
-															? "!bg-sp-pink !text-white !border-sp-pink hover:!bg-sp-pink cursor-not-allowed"
+															? "!bg-[hsla(350,89%,48%,0.2)] !text-white !border-[hsla(350,89%,48%,0.2)] hover:!bg-[hsla(350,89%,48%,0.2)]"
+															: isSelected
+															? "!bg-primary !text-white !border-primary hover:!bg-primary"
 															: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
 													}`}
-													disabled={slot.isBooked}
 												>
 													{slot.time}
 												</Button>
