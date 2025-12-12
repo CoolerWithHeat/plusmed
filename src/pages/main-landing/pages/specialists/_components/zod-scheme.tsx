@@ -11,7 +11,7 @@ export const RefinerDrawerSchema = z.object({
     .string()
     .optional()
     .refine(
-      (val) => !val || !isNaN(Number(val)),
+      (val) => !val || !isNaN(Number(val.replace(/,/g, ""))),
       "price from insert valid number"
     ),
 
@@ -19,7 +19,7 @@ export const RefinerDrawerSchema = z.object({
     .string()
     .optional()
     .refine(
-      (val) => !val || !isNaN(Number(val)),
+      (val) => !val || !isNaN(Number(val.replace(/,/g, ""))),
       "price to insert valid number"
     ),
 

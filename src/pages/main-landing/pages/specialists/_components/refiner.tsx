@@ -1,6 +1,6 @@
 /** @format */
 
-import { SlidersHorizontal, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { useForm } from "react-hook-form";
 import {
   Form,
@@ -24,28 +24,16 @@ import {
   Sheet,
   SheetContent,
   SheetDescription,
-  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-// import { SlidersHorizontal, Star } from "lucide-react";
-// import { useForm } from "react-hook-form";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RefinerDrawerSchema } from "./zod-scheme";
 import type { RefinerDrawerValues } from "./zod-scheme";
-
-// interface FilterFormValues {
-//   area: string;
-//   profession: string;
-//   experience: string;
-//   priceFrom: string;
-//   priceTo: string;
-//   consultation: string;
-//   rating: number;
-// }
+import filterSvg from "@/assets/filter.svg";
 
 export function RefinerDrawer() {
   const { queryParams, addQueryParams, clearQueryParams } =
@@ -109,7 +97,7 @@ export function RefinerDrawer() {
       <Sheet>
         <SheetTrigger asChild>
           <Button variant='outline' className='w-10 h-9 p-0 rounded-sm'>
-            <SlidersHorizontal />
+            <img src={filterSvg} alt='filterSvg' />
           </Button>
         </SheetTrigger>
         <SheetContent>
@@ -119,60 +107,6 @@ export function RefinerDrawer() {
           </SheetHeader>
           <Form {...form}>
             <div className='grid flex-1 auto-rows-min gap-3 px-4'>
-              <div className='grid gap-3'>
-                <Label htmlFor='select-area'>Hududni tanlang</Label>
-                <FormField
-                  control={form.control}
-                  name='area'
-                  render={({ field }) => (
-                    <FormItem>
-                      <Select
-                        onValueChange={field.onChange}
-                        value={field.value}>
-                        <FormControl>
-                          <SelectTrigger
-                            className='w-full py-5 rounded-sm bg-input '
-                            id='select-area'>
-                            <SelectValue placeholder='Hudud boyicha' />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectGroup>
-                            <SelectItem value="Mirzo Ulug'bek tumani">
-                              Mirzo Ulug'bek tumani
-                            </SelectItem>
-                            <SelectItem value='Uchtepa tumani'>
-                              Uchtepa tumani
-                            </SelectItem>
-                            <SelectItem value='Chilonzor tumani'>
-                              Chilonzor tumani
-                            </SelectItem>
-                            <SelectItem value='Sergeli tumani'>
-                              Sergeli tumani
-                            </SelectItem>
-                            <SelectItem value='Mirobod tumani'>
-                              Mirobod tumani
-                            </SelectItem>
-                            <SelectItem value='Shayxontoxur tumani'>
-                              Shayxontoxur tumani
-                            </SelectItem>
-                            <SelectItem value='Yunusobod tumani'>
-                              Yunusobod tumani
-                            </SelectItem>
-                            <SelectItem value='Yakkasaroy tumani'>
-                              Yakkasaroy tumani
-                            </SelectItem>
-                            <SelectItem value='Olmazor tumani'>
-                              Olmazor tumani
-                            </SelectItem>
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
               <div className='grid gap-3'>
                 <Label htmlFor='select-profession'>
                   Mutaxasislik turini tanlang
@@ -361,21 +295,21 @@ export function RefinerDrawer() {
                     </FormItem>
                   )}
                 />
+                <div className='py-5'>
+                  <Button
+                    onClick={onClear}
+                    className='w-full text-primary bg-primary/20 hover:bg-primary/30'>
+                    Barchasini tozalash
+                  </Button>
+                  <Button
+                    onClick={form.handleSubmit(onApply)}
+                    className='w-full  text-white bg-primary '>
+                    Qo'llash
+                  </Button>
+                </div>
               </div>
             </div>
           </Form>
-          <SheetFooter>
-            <Button
-              onClick={onClear}
-              className='w-full text-primary bg-primary/20 hover:bg-primary/30'>
-              Barchasini tozalash
-            </Button>
-            <Button
-              onClick={form.handleSubmit(onApply)}
-              className='w-full  text-white bg-primary '>
-              Qo'llash
-            </Button>
-          </SheetFooter>
         </SheetContent>
       </Sheet>
     </div>
