@@ -5,6 +5,7 @@ interface ShowCaseProps {
 	children: React.ReactNode;
 	elementClassName?: string;
 	titleClassName?: string;
+	size?: 'sm' | 'md' | 'lg' 
 }
 
 export const Showcase = ({

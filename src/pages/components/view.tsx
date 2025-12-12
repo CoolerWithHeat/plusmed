@@ -1,10 +1,8 @@
-/** @format */
-
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import UIBlocks from "./_components/blocks";
 import { MaskInputDemo } from "./_components/external-sources";
-import FormPart from "./_components/form-part";
+import FormPart from "./_components/form-elements-view";
 import UiPart from "./_components/ui-part";
 import { UsageWithForm } from "./_components/usage-with-form";
 import SurveyRadio from "./_components/usage-with-form/ratio-group";

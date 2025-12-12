@@ -1,9 +1,7 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as SwitchPrimitive from "@radix-ui/react-switch";
 import { Dot, EyeIcon, EyeOffIcon, LockIcon, MailIcon } from "lucide-react";
-import * as React from "react";
 import {
 	type ChangeEventHandler,
 	type InputHTMLAttributes,
@@ -25,6 +23,7 @@ import {
 	InputOTPSeparator,
 	InputOTPSlot,
 	Label,
+	Switch,
 	Textarea,
 } from "@/components";
 import { Calendar } from "@/components/ui/calendar";
@@ -39,7 +38,7 @@ import {
 } from "@/components/ui/multi-select";
 import { NumberInput } from "@/components/ui/number-input";
 import { cn } from "@/lib/utils";
-import { Showcase } from "./card-overview";
+import { Showcase } from "../card-overview";
 
 const schema = z.object({
 	email: z.string().email("Invalid email address"),
@@ -86,30 +85,6 @@ export function InputWithForm<K>({
 	);
 }
 
-const Switch = React.forwardRef<
-	React.ElementRef<typeof SwitchPrimitive.Root>,
-	React.ComponentPropsWithoutRef<typeof SwitchPrimitive.Root> & {
-		thumbClassName?: string;
-	}
->(({ className, thumbClassName, ...props }, ref) => (
-	<SwitchPrimitive.Root
-		className={cn(
-			"peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-xs transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=unchecked]:bg-input",
-			className,
-		)}
-		{...props}
-		ref={ref}
-	>
-		<SwitchPrimitive.Thumb
-			className={cn(
-				"pointer-events-none block h-4 w-4 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4 data-[state=unchecked]:translate-x-0",
-				thumbClassName,
-			)}
-		/>
-	</SwitchPrimitive.Root>
-));
-Switch.displayName = SwitchPrimitive.Root.displayName;
-
 // ------------------------------ Form Part ------------------------------
 const FormPart = () => {
 	const [showPassword, setShowPassword] = useState(false);
@@ -146,13 +121,6 @@ const FormPart = () => {
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Default">
 						<Input type="email" placeholder="Email" className="max-w-xs" />
-					</Showcase>
-					<Showcase title="With ring">
-						<Input
-							type="email"
-							placeholder="Email"
-							className="max-w-xs focus-visible:ring-[3px] focus-visible:ring-blue-500/20 focus-visible:border-blue-500"
-						/>
 					</Showcase>
 
 					<Showcase title="Disabled">
