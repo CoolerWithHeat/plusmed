@@ -60,7 +60,7 @@ export default function UserProfile({
 				<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-8">
 					<div className="w-full flex flex-col items-start">
 						<div className="bg-white rounded-2xl w-full max-w-[300px] p-6">
-							<h1 className="text-lg sm:text-[20px] md:text-[24px] font-bold font-montserrat leading-tight mb-6 text-left">
+							<h1 className="text-lg sm:text-lg md:text-[24px] font-bold font-montserrat leading-tight mb-6 text-left">
 								{name}
 							</h1>
 							<div className="mb-[10px] flex justify-start">
@@ -123,7 +123,7 @@ export default function UserProfile({
 									<p className="text-gray-500 text-sm font-montserrat leading-[17px] mb-1">
 										{t("landing-parts.doctor-profile.consultation-price")}
 									</p>
-									<p className="text-primary text-[20px] font-bold font-montserrat leading-5">
+									<p className="text-primary text-lg font-bold font-montserrat leading-5">
 										{consultationPrice.duration}/ {consultationPrice.amount}{" "}
 										{consultationPrice.currency}
 									</p>
@@ -146,7 +146,7 @@ export default function UserProfile({
 						<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
 							<div className="flex flex-col mb-6">
 								<div className="flex flex-col md:flex-row md:items-center md:justify-between">
-									<h2 className="text-base sm:text-lg md:text-[20px] font-bold font-montserrat leading-tight text-left">
+									<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
 										{t("landing-parts.doctor-profile.appointment-times")}
 									</h2>
 									<span className="text-sm font-semibold text-sp-text-muted font-montserrat mt-2 md:mt-0">

@@ -13,7 +13,7 @@ export default function SignUpPage() {
 	const { t } = useTranslation();
 	return (
 		<div className="max-w-350 xl:w-full mx-auto p-0 flex flex-col space-y-3 mt-20">
-			<h3 className="text-[20px] font-bold">{t("auth.register.title")}</h3>
+			<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
 			<p className="text-sm font-semibold text-foreground">
 				{t("auth.register.text")}
 			</p>
