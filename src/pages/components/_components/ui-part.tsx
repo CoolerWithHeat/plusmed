@@ -57,7 +57,7 @@ import {
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
-import { Toaster, toast } from "sonner";
+import { toast } from "sonner";
 import {
 	Accordion,
 	AccordionContent,
@@ -2086,7 +2086,6 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Toast">
 						<div className="flex flex-col gap-3">
-							<Toaster richColors />
 							<Button
 								className="bg-white text-black border"
 								onClick={() => toast("My first toast")}
@@ -2113,6 +2112,21 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 								onClick={() => toast.info("My first toast")}
 							>
 								Info toast
+							</Button>
+
+							<Button
+								variant="outline"
+								onClick={() =>
+									toast("Event has been created", {
+										description: "Sunday, December 03, 2023 at 9:00 AM",
+										action: {
+											label: "Undo",
+											onClick: () => alert("Undo"),
+										},
+									})
+								}
+							>
+								Toast With Action
 							</Button>
 						</div>
 					</Showcase>

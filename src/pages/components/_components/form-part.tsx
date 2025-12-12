@@ -2,14 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as SwitchPrimitive from "@radix-ui/react-switch";
-import {
-	ChevronDownIcon,
-	Dot,
-	EyeIcon,
-	EyeOffIcon,
-	LockIcon,
-	MailIcon,
-} from "lucide-react";
+import { Dot, EyeIcon, EyeOffIcon, LockIcon, MailIcon } from "lucide-react";
 import * as React from "react";
 import {
 	type ChangeEventHandler,
@@ -32,16 +25,20 @@ import {
 	InputOTPSeparator,
 	InputOTPSlot,
 	Label,
-	Popover,
-	PopoverContent,
-	PopoverTrigger,
 	Textarea,
 } from "@/components";
 import { Calendar } from "@/components/ui/calendar";
-import { MultiSelect } from "@/components/ui/multi-select";
+import { DatePicker } from "@/components/ui/date-picker/date-picker";
+import {
+	MultiSelect,
+	MultiSelectContent,
+	MultiSelectGroup,
+	MultiSelectItem,
+	MultiSelectTrigger,
+	MultiSelectValue,
+} from "@/components/ui/multi-select";
 import { NumberInput } from "@/components/ui/number-input";
 import { cn } from "@/lib/utils";
-import { doctorType } from "@/mock-data";
 import { Showcase } from "./card-overview";
 
 const schema = z.object({
@@ -118,8 +115,7 @@ const FormPart = () => {
 	const [showPassword, setShowPassword] = useState(false);
 	const [checked, setChecked] = useState<boolean>();
 	const [message, setMessage] = useState<string>();
-	const date = new Date();
-	const [open, setOpen] = React.useState(false);
+	const [selectedDate, setSelectedDate] = useState<Date | undefined>();
 
 	const handleChange: ChangeEventHandler<HTMLTextAreaElement> = (e) => {
 		setMessage(e.target.value);
@@ -457,26 +453,10 @@ const FormPart = () => {
 				{/* ------------------------------ Date Picker ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Date Picker">
-						<div className="flex flex-col gap-3">
-							<Label htmlFor="date" className="px-1">
-								Date of birth
-							</Label>
-							<Popover open={open} onOpenChange={setOpen}>
-								<PopoverTrigger asChild className="">
-									<Button
-										variant="outline"
-										id="date"
-										className="w-48 justify-between font-normal"
-									>
-										{date ? date.toLocaleDateString() : "Select date"}
-										<ChevronDownIcon />
-									</Button>
-								</PopoverTrigger>
-								<PopoverContent className="w-full overflow-hidden p-0" align="start">
-									<Calendar />
-								</PopoverContent>
-							</Popover>
-						</div>
+						<DatePicker
+							selected={selectedDate}
+							onSelect={(selected) => setSelectedDate(selected)}
+						/>
 					</Showcase>
 				</div>
 				{/* ------------------------------ Multi select ------------------------------ */}
@@ -484,16 +464,19 @@ const FormPart = () => {
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Multi Select">
 						<div className="flex flex-col gap-3">
-							<div>
-								<label className="text-sm font-medium mb-2 block">Mutaxassisligi</label>
-								<MultiSelect
-									options={doctorType}
-									placeholder="Select frameworks..."
-									className="w-full sm:w-auto"
-									maxCount={2}
-									onValueChange={(value) => console.log(value)}
-								/>
-							</div>
+							<MultiSelect>
+								<MultiSelectTrigger className="w-full max-w-[400px]">
+									<MultiSelectValue placeholder="Select frameworks..." />
+								</MultiSelectTrigger>
+								<MultiSelectContent>
+									<MultiSelectGroup>
+										<MultiSelectItem value="next.js">Next.js</MultiSelectItem>
+										<MultiSelectItem value="sveltekit">SvelteKit</MultiSelectItem>
+										<MultiSelectItem value="astro">Astro</MultiSelectItem>
+										<MultiSelectItem value="vue">Vue.js</MultiSelectItem>
+									</MultiSelectGroup>
+								</MultiSelectContent>
+							</MultiSelect>
 						</div>
 					</Showcase>
 				</div>
