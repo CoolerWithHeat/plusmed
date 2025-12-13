@@ -24,13 +24,13 @@ const usePagination = () => {
 		[searchParams, navigate],
 	);
 
-	const page = queryParams.page || '0';
-	const take = queryParams.take || '10';
+	const page = queryParams.page || '1';
+	const take = queryParams.take || '20';
 
 	const setPage = (value: string) => addQueryParams({ page: value });
 
 	const setRowsPerPage = (value: string) => {
-		addQueryParams({ take: value, page: '0' });
+		addQueryParams({ take: value, page: '1' });
 	};
 
 	return {

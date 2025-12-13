@@ -17,10 +17,15 @@ import {
 	InputGroupAddon,
 	InputGroupInput,
 } from "@/components/ui/input-group";
+import { usePagination } from "@/hooks/pagination/use-pagination";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { experts } from "@/mock-data";
+import { DoctorsAPI } from "@/services/docstors";
+import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
+
+const { useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const Specialists = () => {
 	const navigate = useNavigate();
@@ -29,6 +34,30 @@ const Specialists = () => {
 	const [selectedProfession, setSelectedProfession] = useState<string>(
 		queryParams.profesion,
 	);
+
+	const { page, take } = usePagination();
+
+	const today = new Date();
+
+	const { mutateAsync, data } = useFetchDoctorsByFilter();
+
+	useEffect(() => {
+		mutateAsync({
+			name: "",
+			pageSize: Number(take),
+			isOnline: null,
+			minFee: 0,
+			maxFee: null,
+			experience: queryParams.experience ? Number(queryParams.experience) : 0,
+			rating: queryParams.rating ? Number(queryParams.rating) : 0,
+			sort: 1,
+			date: formatDateDDMMYYYY(today),
+			page: Number(page),
+			speciality: queryParams.profession ? [queryParams.profession] : [] 
+		});
+	}, [queryParams]);
+
+	console.log('data', data)
 
 	useEffect(() => {
 		setSelectedProfession(queryParams.profession);
@@ -39,6 +68,7 @@ const Specialists = () => {
 		setSelectedProfession(value);
 	}
 
+	
 	return (
 		<section className="overflow-hidden py-2">
 			<div className="container mx-auto">
