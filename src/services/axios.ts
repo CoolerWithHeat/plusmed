@@ -1,5 +1,5 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
-import { getAcceptLangHeader } from "@/utils/get-accept-language";
+import { getAcceptLangHeader, getHeaderLanguage } from "@/utils/get-accept-language";
 import { getAuthToken, getRefreshToken } from "@/utils/token-service";
 
 export const apiConfig = axios.create({
@@ -21,10 +21,11 @@ export function getBaseUrl() {
 apiConfig.interceptors.request.use((config): InternalAxiosRequestConfig => {
 	const access_token = getAuthToken();
 	const accept_lang = getAcceptLangHeader();
+	const lang = getHeaderLanguage();
 
 	config.headers["Accept-Language"] = accept_lang;
 	config.headers["Content-Language"] = accept_lang;
-	config.headers.Language = accept_lang;
+	config.headers.Language = lang;
 
 	if (access_token) {
 		config.headers.Authorization = `Bearer ${access_token}`;

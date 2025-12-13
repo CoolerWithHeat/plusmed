@@ -91,7 +91,7 @@ export default function Carousels() {
 										</div>
 										<p
 											title={symptom.disease}
-											className="text-center w-full line-clamp-2 text-base text-text-color leading-tight transition-colors duration-300 font-medium font-montserrat mt-1"
+											className="text-center w-full line-clamp-2 text-base text-text-saturation leading-tight transition-colors duration-300 font-medium font-montserrat mt-1"
 										>
 											{symptom.disease}
 										</p>

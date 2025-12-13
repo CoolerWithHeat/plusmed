@@ -57,6 +57,7 @@
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.23.25",
     "i18next": "^25.7.1",
+    "immer": "^11.0.1",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.555.0",
     "nanoid": "^5.1.6",

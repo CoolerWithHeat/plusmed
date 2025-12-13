@@ -7,11 +7,19 @@ import {
 	BreadcrumbList,
 } from "@/components";
 import { pharmacies } from "@/mock-data";
+import { ClinicsAPI } from "@/services/clinics";
 import PharmaciesRefiner from "./_components/pharmacies-refiner";
 import PharmacyList from "./_components/pharmacy-list";
 
+const { useFetchClincsSlugs } = new ClinicsAPI();
+
 export default function Pharmacies() {
 	const { t } = useTranslation();
+
+	const { data } = useFetchClincsSlugs();
+
+	console.log(data);
+
 	return (
 		<div className="py-8">
 			<div className="container mx-auto space-y-4">
@@ -19,7 +27,9 @@ export default function Pharmacies() {
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">Bosh sahifa</BreadcrumbLink>
+								<BreadcrumbLink href="/">
+									{t("navigationLinks.pharmacies")}
+								</BreadcrumbLink>
 							</BreadcrumbItem>
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">

@@ -43,14 +43,14 @@ export default function UserProfileActions({
 		<div className="grid grid-cols-4 gap-2 mt-10">
 			<Button
 				size="icon-xl"
-				className="bg-primary hover:bg-sp-primary-hover rounded-xl"
+			className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
 				onClick={handleShare}
 			>
 				<ShareIcon />
 			</Button>
 			<Button
 				size="icon-xl"
-				className="bg-primary hover:bg-sp-primary-hover rounded-xl"
+			className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
 				onClick={onMessage}
 			>
 				<MessageIcon />
@@ -63,14 +63,14 @@ export default function UserProfileActions({
 			>
 				<Button
 					size="icon-xl"
-					className="bg-primary hover:bg-sp-primary-hover rounded-xl"
+					className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
 				>
 					<CollIcon />
 				</Button>
 			</CallDialog>
 			<Button
 				size="icon-xl"
-				className="bg-sp-primary-light hover:bg-sp-primary-light-hover text-primary rounded-xl"
+			className="bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
 				onClick={onBookAppointment}
 			>
 				<CalendarIcon />

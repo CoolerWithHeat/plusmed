@@ -1,9 +1,13 @@
 import type { LinkProps } from "react-router-dom";
 
-type BaseNavItem = {
+export type BaseNavItem = {
 	title: string;
 	badge?: string;
 	icon?: React.ElementType;
+	disabled?: boolean;
+	children?: BaseNavItem[];
+	id: string;
+	url: string
 };
 
 type NavLink = BaseNavItem & {
@@ -22,6 +26,7 @@ type NavGroup = {
 	title: string;
 	items: NavItem[];
 	url?: string;
+		id: string;
 };
 
 type SidebarData = {

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Star } from "lucide-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import filterSvg from "@/assets/filter.svg";
 import {
 	Form,
@@ -34,14 +35,15 @@ import {
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import type { RefinerDrawerValues } from "./scheme";
 import { RefinerDrawerSchema } from "./scheme";
+import { SelectProfession } from "./select-profesion";
 
 export function RefinerDrawer() {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
+	const { t } = useTranslation();
 
 	const form = useForm<RefinerDrawerValues>({
 		resolver: zodResolver(RefinerDrawerSchema),
 		defaultValues: {
-			area: queryParams.area || "",
 			profession: queryParams.profession || "",
 			experience: queryParams.experience || "",
 			priceFrom: queryParams.priceFrom || "",
@@ -53,7 +55,6 @@ export function RefinerDrawer() {
 
 	useEffect(() => {
 		form.reset({
-			area: queryParams.area || "",
 			profession: queryParams.profession || "",
 			experience: queryParams.experience || "",
 			priceFrom: queryParams.priceFrom || "",
@@ -101,35 +102,22 @@ export function RefinerDrawer() {
 					<Form {...form}>
 						<div className="grid flex-1 auto-rows-min gap-3 px-4">
 							<div className="grid gap-3">
-								<Label htmlFor="select-profession">Mutaxasislik turini tanlang</Label>
+								<Label htmlFor="select-profession">
+									{t("landing-parts.specialists.profession-selector")}
+								</Label>
 								<FormField
 									control={form.control}
 									name="profession"
 									render={({ field }) => (
 										<FormItem>
-											<Select onValueChange={field.onChange} value={field.value}>
-												<FormControl>
-													<SelectTrigger
-														className="w-full py-5 rounded-sm bg-input "
-														id="select-profession"
-													>
-														<SelectValue placeholder="Mutaxasislik boyicha" />
-													</SelectTrigger>
-												</FormControl>
-												<SelectContent>
-													<SelectGroup>
-														<SelectItem value="Jarroh">Jarroh</SelectItem>
-														<SelectItem value="Kardiolog">Kardiolog</SelectItem>
-														<SelectItem value="Terapevt">Terapevt</SelectItem>
-														<SelectItem value="Urolog">Urolog</SelectItem>
-														<SelectItem value="Pediatr">Pediatr</SelectItem>
-														<SelectItem value="Ginekolog">Ginekolog</SelectItem>
-														<SelectItem value="Endokrinolog">Endokrinolog</SelectItem>
-														<SelectItem value="Ankoginekolog">Ankoginekolog</SelectItem>
-														<SelectItem value="Dermatolog">Dermatolog</SelectItem>
-													</SelectGroup>
-												</SelectContent>
-											</Select>
+											<SelectProfession
+												value={field.value as string}
+												onValueChange={(selected) => {
+													field.onChange(selected as string);
+													addQueryParams({ profession: selected });
+												}}
+												defaultValue={field.value as string}
+											/>
 											<FormMessage />
 										</FormItem>
 									)}
