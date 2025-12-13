@@ -31,8 +31,8 @@ const Specialists = () => {
 	);
 
 	useEffect(() => {
-		setSelectedProfession(queryParams.profession)
-	}, [queryParams.profession])
+		setSelectedProfession(queryParams.profession);
+	}, [queryParams.profession]);
 
 	function onValueChange(value: string) {
 		addQueryParams({ profession: value });
@@ -55,21 +55,21 @@ const Specialists = () => {
 						</BreadcrumbList>
 					</Breadcrumb>
 
-					<H2 className="border-none font-montserrat lg:text-xl md:text-[18px] text-[16px] py-0">
+					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 						{t("landing-parts.specialists.all-specialists")}
 					</H2>
 				</div>
 				<div className="flex flex-col gap-3">
 					<div className="flex flex-col *:my-4  md:flex-row items-start md:justify-between md:items-center ">
 						<div>
-							<InputGroup className="w-fit h-[34px]">
-								<InputGroupInput placeholder="Shifokor qidirish" />
+							<InputGroup variant="filled" className="w-fit">
+								<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
 								<InputGroupAddon>
 									<Search />
 								</InputGroupAddon>
 							</InputGroup>
 						</div>
-						<div className="flex flex-col md:flex-row gap-3 ">
+						<div className="flex flex-col md:flex-row gap-3">
 							<SelectProfession
 								value={selectedProfession}
 								defaultValue={queryParams.profession}

@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
+import ScrollToTop from "../scroll-to-top";
 import Footer from "./footer";
 import { Navbar } from "./navbar";
-import ScrollToTop from "../slowly-animation";
 
 export default function MainLandingLayout() {
 	return (

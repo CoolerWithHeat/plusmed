@@ -36,7 +36,7 @@ export const Navbar = () => {
 			label: t("navigationLinks.home"),
 		},
 		{
-			href: "/doctors",
+			href: "/specialists",
 			label: t("navigationLinks.doctors"),
 		},
 		{
