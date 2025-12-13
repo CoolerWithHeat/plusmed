@@ -42,9 +42,14 @@ const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),
 );
 
+const Clinics = lazy(
+	() => import("@/pages/main-landing/pages/clinics"),
+);
+
 const PatientPublicOffer = lazy(
 	() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"),
 );
+
 const DoctorPublicOffer = lazy(
 	() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"),
 );
@@ -71,6 +76,7 @@ export function RouterProvider() {
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
 							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
 							<Route path="/specialists" element={<Specialists />} />
+							<Route path="/clinics" element={<Clinics />} />
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 							<Route
 								path="/terms-of-use/docstors-public-offer"
