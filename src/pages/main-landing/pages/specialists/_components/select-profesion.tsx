@@ -9,8 +9,18 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { SpecialitiesAPI } from "@/services/specialities";
+
+const { useGetDoctorSpecialities  }  = new SpecialitiesAPI()
 
 export const SelectProfession = () => {
+	const {addQueryParams, queryParams} = useQueryParamUtils();
+
+	const {data, isLoading} = useGetDoctorSpecialities();
+
+	console.log('specialities', data)
+
 	return (
 		<Select>
 			<SelectTrigger className="min-w-52 ">

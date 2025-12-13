@@ -25,4 +25,16 @@ export class SpecialitiesAPI {
 			enabled: !!params.platform,
 		});
 	}
+
+	public static async fetchSpecialities(): Promise<ApiResponse<Array<ISpecialities>>> {
+		const response = await apiConfig.get(`/doctor/getDoctorSpecialities`);
+		return response.data;
+	}
+
+	public useGetDoctorSpecialities() {
+	return useQuery({
+			queryKey: ['doctor-specialities'],
+			queryFn: () => SpecialitiesAPI.fetchSpecialities(),
+		})
+	}	
 }
