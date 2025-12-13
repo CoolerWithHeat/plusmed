@@ -257,7 +257,7 @@ export default function Footer() {
 							<TelegramIcon />
 						</Link>
 						<Link
-							to="#"
+							to="https://www.facebook.com/xmedonline/?ref=pages_you_manage"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
