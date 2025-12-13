@@ -1,5 +1,4 @@
-/** @format */
-
+import { useTranslation } from "react-i18next";
 import {
 	Select,
 	SelectContent,
@@ -9,34 +8,45 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { SpecialitiesAPI } from "@/services/specialities";
 
-const { useGetDoctorSpecialities  }  = new SpecialitiesAPI()
+const { useGetDoctorSpecialities } = new SpecialitiesAPI();
 
-export const SelectProfession = () => {
-	const {addQueryParams, queryParams} = useQueryParamUtils();
+interface SelectProfessionProps {
+	value: string;
+	defaultValue: string;
+	onValueChange: (value: string) => void;
+}
 
-	const {data, isLoading} = useGetDoctorSpecialities();
+export const SelectProfession = ({
+	value,
+	defaultValue,
+	onValueChange,
+}: SelectProfessionProps) => {
+	const { t } = useTranslation();
 
-	console.log('specialities', data)
+	const { data: doctorSpecialities, isLoading } = useGetDoctorSpecialities();
 
 	return (
-		<Select>
-			<SelectTrigger className="min-w-52 ">
+		<Select
+			onValueChange={onValueChange}
+			defaultValue={defaultValue}
+			value={value}
+		>
+			<SelectTrigger disabled={isLoading} className="min-w-52 ">
 				<SelectValue
 					className="min-w-52"
-					placeholder="Mutaxasislik turini tanlang"
+					placeholder={t("landing-parts.specialists.profession-selector")}
 				/>
 			</SelectTrigger>
-			<SelectContent>
+			<SelectContent align="center" position="popper" className="max-h-72">
 				<SelectGroup>
-					<SelectLabel>Mutaxasislik</SelectLabel>
-					<SelectItem value="Nefrolog">Nefrolog</SelectItem>
-					<SelectItem value="Terapevt">Terapevt</SelectItem>
-					<SelectItem value="Urolog">Urolog</SelectItem>
-					<SelectItem value="Reabilitolog">Reabilitolog</SelectItem>
-					<SelectItem value="Psixolog">Psixolog</SelectItem>
+					<SelectLabel>{t("landing-parts.specialists.profession")}</SelectLabel>
+					{doctorSpecialities?.data?.map((speciality) => (
+						<SelectItem key={speciality.value} value={speciality.value}>
+							{speciality.label}
+						</SelectItem>
+					))}
 				</SelectGroup>
 			</SelectContent>
 		</Select>

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
-import type { ISpecialities } from "@/types/specialities";
+import type { IDoctorSpecialities, ISpecialities } from "@/types/specialities";
 import { apiConfig } from "../axios";
 
 interface IGetTopSpecialitiesParams {
@@ -26,15 +26,17 @@ export class SpecialitiesAPI {
 		});
 	}
 
-	public static async fetchSpecialities(): Promise<ApiResponse<Array<ISpecialities>>> {
+	public static async fetchSpecialities(): Promise<
+		ApiResponse<Array<IDoctorSpecialities>>
+	> {
 		const response = await apiConfig.get(`/doctor/getDoctorSpecialities`);
 		return response.data;
 	}
 
 	public useGetDoctorSpecialities() {
-	return useQuery({
-			queryKey: ['doctor-specialities'],
+		return useQuery<ApiResponse<Array<IDoctorSpecialities>>>({
+			queryKey: ["doctor-specialities"],
 			queryFn: () => SpecialitiesAPI.fetchSpecialities(),
-		})
-	}	
+		});
+	}
 }

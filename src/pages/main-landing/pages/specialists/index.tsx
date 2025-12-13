@@ -1,6 +1,7 @@
 /** @format */
 
 import { MoveRight, Search } from "lucide-react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import { H2 } from "@/components/typography";
@@ -15,12 +16,23 @@ import {
 	InputGroupAddon,
 	InputGroupInput,
 } from "@/components/ui/input-group";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { experts } from "@/mock-data";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
 
 const Specialists = () => {
 	const navigate = useNavigate();
+	const { addQueryParams, queryParams } = useQueryParamUtils();
+	const [selectedProfession, setSelectedProfession] = useState<string>(
+		queryParams.profesion,
+	);
+
+	function onValueChange(value: string) {
+		addQueryParams({ profession: value });
+		setSelectedProfession(value);
+	}
+
 	return (
 		<section className="overflow-hidden py-6">
 			<div className="container mx-auto">
@@ -52,7 +64,11 @@ const Specialists = () => {
 							</InputGroup>
 						</div>
 						<div className="flex flex-col md:flex-row gap-3 ">
-							<SelectProfession />
+							<SelectProfession
+								value={selectedProfession}
+								defaultValue={queryParams.profession}
+								onValueChange={(value) => onValueChange(value)}
+							/>
 							<RefinerDrawer />
 						</div>
 					</div>
