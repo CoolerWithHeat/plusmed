@@ -1,25 +1,26 @@
 import { Outlet } from "react-router-dom";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
-import { LayoutProvider } from "@/contexts/layout-provider";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
-import { SiteHeader } from "./header";
 
-export default function DashboardLayout() {
+const AuthenticatedLayout = () => {
 	return (
-		<LayoutProvider>
+		<div className="flex min-h-dvh w-full">
 			<SidebarProvider>
-				<AppSidebar collapsible="offcanvas" variant="inset" />
-				<SidebarInset>
-					<SiteHeader />
-					<div className="flex flex-1 flex-col">
-						<div className="@container/main flex flex-1 flex-col gap-2">
-							<div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-								<Outlet />
-							</div>
-						</div>
-					</div>
-				</SidebarInset>
+				<AppSidebar />
+				<div className="flex flex-1 flex-col">
+					<header className="bg-card sticky top-0 z-50 flex h-13.75 items-center justify-between gap-6 border-b px-4 py-2 sm:px-6">
+						<SidebarTrigger className="[&_svg]:!size-5" />
+					</header>
+					<main className="size-full flex-1">
+						<Outlet />
+					</main>
+					<footer className="bg-card h-10 border-t">
+						<div className="border-card-foreground/10 h-full bg-[repeating-linear-gradient(45deg,color-mix(in_oklab,var(--card-foreground)10%,transparent),color-mix(in_oklab,var(--card-foreground)10%,transparent)_1px,var(--card)_2px,var(--card)_15px)]" />
+					</footer>
+				</div>
 			</SidebarProvider>
-		</LayoutProvider>
+		</div>
 	);
-}
+};
+
+export default AuthenticatedLayout;

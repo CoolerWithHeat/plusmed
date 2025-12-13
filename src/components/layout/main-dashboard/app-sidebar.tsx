@@ -13,7 +13,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	const { t } = useTranslation();
 	const navigationItems = sidebarData(t);
 	return (
-		<Sidebar  {...props}>
+		<Sidebar className="bg-background z-50" {...props}>
 			<SidebarHeader>
 				<AppTitle />
 			</SidebarHeader>

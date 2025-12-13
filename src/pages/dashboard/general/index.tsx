@@ -11,7 +11,7 @@ export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	return (
-		<div className=" py-2 px-4 container mx-auto space-y-8">
+		<div className="py-2 px-4 container mx-auto space-y-8">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
 				<div className="absolute inset-0 flex justify-between items-start">
 					<div className="w-64 h-6 rounded-half bg-gradient-to-b from-white/20 to-white blur-2xl"></div>
