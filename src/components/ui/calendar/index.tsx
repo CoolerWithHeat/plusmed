@@ -72,7 +72,6 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			required = false,
 			showYearView = false,
 			numberOfMonths = 1,
-
 			...props
 		},
 		ref,
@@ -126,7 +125,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			),
 			weekday: "size-9 p-0 text-xs font-medium text-muted-foreground/80",
 			day_button:
-				"relative flex size-9 items-center justify-center whitespace-nowrap rounded-lg p-0 text-foreground outline-offset-2 group-[[data-selected]:not(.range-middle)]:[transition-property:color,background-color,border-radius,box-shadow] group-[[data-selected]:not(.range-middle)]:duration-150 focus:outline-none group-data-[disabled]:pointer-events-none focus-visible:z-10 hover:bg-accent group-data-[selected]:bg-primary hover:text-foreground group-data-[selected]:text-primary-foreground group-data-[disabled]:text-foreground/30 group-data-[disabled]:line-through group-data-[outside]:text-foreground/30 group-data-[outside]:group-data-[selected]:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring/70 group-[.range-start:not(.range-end)]:rounded-e-none group-[.range-end:not(.range-start)]:rounded-s-none group-[.range-middle]:rounded-none group-data-[selected]:group-[.range-middle]:bg-accent group-data-[selected]:group-[.range-middle]:text-foreground",
+				"relative flex size-9 items-center justify-center whitespace-nowrap rounded-full p-0 text-foreground outline-offset-2 group-[[data-selected]:not(.range-middle)]:[transition-property:color,background-color,border-radius,box-shadow] group-[[data-selected]:not(.range-middle)]:duration-150 focus:outline-none group-data-[disabled]:pointer-events-none focus-visible:z-10 hover:bg-accent group-data-[selected]:bg-primary hover:text-foreground group-data-[selected]:text-primary-foreground group-data-[disabled]:text-foreground/30 group-data-[disabled]:line-through group-data-[outside]:text-foreground/30 group-data-[outside]:group-data-[selected]:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring/70 group-[.range-start:not(.range-end)]:rounded-e-none group-[.range-end:not(.range-start)]:rounded-s-none group-[.range-middle]:rounded-none group-data-[selected]:group-[.range-middle]:bg-accent group-data-[selected]:group-[.range-middle]:text-foreground",
 			day: "group size-9 px-0 text-sm",
 			range_start: "range-start",
 			range_end: "range-end",
@@ -141,7 +140,19 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
 		// Default components
 		const defaultComponents = {
-			Chevron: (props) => {
+			Chevron: (props: {
+				className?: string;
+				/**
+				 * The size of the chevron.
+				 *
+				 * @defaultValue 24
+				 */
+				size?: number;
+				/** Set to `true` to disable the chevron. */
+				disabled?: boolean;
+				/** The orientation of the chevron. */
+				orientation?: "up" | "down" | "left" | "right";
+			}) => {
 				if (props.orientation === "left") {
 					return <ChevronLeft size={16} {...props} aria-hidden="true" />;
 				}
@@ -192,6 +203,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				ref={ref}
 				mode={mode}
 				selected={selected as DateRange}
+				// @ts-expect-error
 				onSelect={isDateRangeHandler(props.onSelect) ? props.onSelect : undefined}
 				month={month}
 				onMonthChange={setMonth}

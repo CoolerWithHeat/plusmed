@@ -1,16 +1,9 @@
- 
+/** @format */
 
 import { MoveRight, Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import {
-	Select,
-	SelectContent,
-	SelectGroup,
-	SelectItem,
-	SelectLabel,
-	SelectTrigger,
-	SelectValue,
-} from "@/components";
 import { ExpertCard } from "@/components/common/experts-card";
 import { H2 } from "@/components/typography";
 import {
@@ -24,13 +17,60 @@ import {
 	InputGroupAddon,
 	InputGroupInput,
 } from "@/components/ui/input-group";
+import { usePagination } from "@/hooks/pagination/use-pagination";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { experts } from "@/mock-data";
+import { DoctorsAPI } from "@/services/docstors";
+import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
+import { SelectProfession } from "./_components/select-profesion";
+
+const { useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const Specialists = () => {
 	const navigate = useNavigate();
+	const { t } = useTranslation();
+	const { addQueryParams, queryParams } = useQueryParamUtils();
+	const [selectedProfession, setSelectedProfession] = useState<string>(
+		queryParams.profesion,
+	);
+
+	const { page, take } = usePagination();
+
+	const today = new Date();
+
+	const { mutateAsync, data } = useFetchDoctorsByFilter();
+
+	useEffect(() => {
+		mutateAsync({
+			name: "",
+			pageSize: Number(take),
+			isOnline: null,
+			minFee: 0,
+			maxFee: null,
+			experience: queryParams.experience ? Number(queryParams.experience) : 0,
+			rating: queryParams.rating ? Number(queryParams.rating) : 0,
+			sort: 1,
+			date: formatDateDDMMYYYY(today),
+			page: Number(page),
+			speciality: queryParams.profession ? [queryParams.profession] : [] 
+		});
+	}, [queryParams]);
+
+	console.log('data', data)
+
+	useEffect(() => {
+		setSelectedProfession(queryParams.profession);
+	}, [queryParams.profession]);
+
+	function onValueChange(value: string) {
+		addQueryParams({ profession: value });
+		setSelectedProfession(value);
+	}
+
+	
 	return (
-		<section className="overflow-hidden py-6">
+		<section className="overflow-hidden py-2">
 			<div className="container mx-auto">
 				<div className="*:my-3">
 					<Breadcrumb>
@@ -45,59 +85,26 @@ const Specialists = () => {
 						</BreadcrumbList>
 					</Breadcrumb>
 
-					<H2 className="border-none font-montserrat lg:text-xl py-0">
-						Barcha mutaxasislar
+					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+						{t("landing-parts.specialists.all-specialists")}
 					</H2>
 				</div>
 				<div className="flex flex-col gap-3">
-					<div className="flex flex-col md:flex-row justify-between items-center ">
+					<div className="flex flex-col *:my-4  md:flex-row items-start md:justify-between md:items-center">
 						<div>
-							<InputGroup className="w-fit h-[34px]">
-								<InputGroupInput placeholder="Shifokor qidirish" />
+							<InputGroup variant="filled" className="w-fit">
+								<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
 								<InputGroupAddon>
 									<Search />
 								</InputGroupAddon>
 							</InputGroup>
 						</div>
-						<div className="flex flex-col md:flex-row gap-3 ">
-							<Select>
-								<SelectTrigger className="w-auto ">
-									<SelectValue placeholder="Mutaxasislik turini tanlang" />
-								</SelectTrigger>
-								<SelectContent>
-									<SelectGroup>
-										<SelectLabel>Mutaxasislik</SelectLabel>
-										<SelectItem value="Nefrolog">Nefrolog</SelectItem>
-										<SelectItem value="Terapevt">Terapevt</SelectItem>
-										<SelectItem value="Urolog">Urolog</SelectItem>
-										<SelectItem value="Reabilitolog">Reabilitolog</SelectItem>
-										<SelectItem value="Psixolog">Psixolog</SelectItem>
-									</SelectGroup>
-								</SelectContent>
-							</Select>
-							<Select>
-								<SelectTrigger className="w-auto">
-									<SelectValue placeholder="Hududni tanlang" />
-								</SelectTrigger>
-								<SelectContent>
-									<SelectGroup>
-										<SelectLabel>Hudud</SelectLabel>
-										<SelectItem value="Toshkent">Toshkent</SelectItem>
-										<SelectItem value="Toshkent vil">Toshkent vil</SelectItem>
-										<SelectItem value="Andijon">Andijon</SelectItem>
-										<SelectItem value="Buhoro">Buhoro</SelectItem>
-										<SelectItem value="Farg'ona">Farg'ona</SelectItem>
-										<SelectItem value="Jizzah">Jizzah</SelectItem>
-										<SelectItem value="Namangan">Namangan</SelectItem>
-										<SelectItem value="Navoiy">Navoiy</SelectItem>
-										<SelectItem value="Qashqadaryo">Qashqadaryo</SelectItem>
-										<SelectItem value="Samarqand">Samarqand</SelectItem>
-										<SelectItem value="Sirdaryo">Sirdaryo</SelectItem>
-										<SelectItem value="Surxondaryo">Surxondaryo</SelectItem>
-										<SelectItem value="Xorazm">Xorazm</SelectItem>
-									</SelectGroup>
-								</SelectContent>
-							</Select>
+						<div className="flex flex-col md:flex-row gap-3">
+							<SelectProfession
+								value={selectedProfession}
+								defaultValue={queryParams.profession}
+								onValueChange={(value) => onValueChange(value)}
+							/>
 							<RefinerDrawer />
 						</div>
 					</div>

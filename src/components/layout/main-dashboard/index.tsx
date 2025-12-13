@@ -1,44 +1,23 @@
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
+import { sidebarData } from "./data/sidebar-data";
+import Header from "./header";
+import { PageSidebar } from "./page-sidebar";
 
-import {
-	Breadcrumb,
-	BreadcrumbItem,
-	BreadcrumbLink,
-	BreadcrumbList,
-	BreadcrumbPage,
-	BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-
-import { Separator } from "@/components/ui/separator";
-import {
-	SidebarInset,
-	SidebarProvider,
-	SidebarTrigger,
-} from "@/components/ui/sidebar";
-
-export default function Page() {
+export default function AuthentificatedLayout() {
+	const { t } = useTranslation();
+	const sidebarNavigationItems = sidebarData(t);
 	return (
-		<SidebarProvider>
-			<SidebarInset>
-				<header className="flex h-16 shrink-0 items-center gap-2 border-b bg-background">
-					<div className="flex items-center gap-2 px-4">
-						<SidebarTrigger />
-						<Separator orientation="vertical" className="h-4" />
-						<Breadcrumb>
-							<BreadcrumbList>
-								<BreadcrumbItem>
-									<BreadcrumbLink href="#">Building Your Application</BreadcrumbLink>
-								</BreadcrumbItem>
-								<BreadcrumbSeparator />
-								<BreadcrumbItem>
-									<BreadcrumbPage>Data Fetching</BreadcrumbPage>
-								</BreadcrumbItem>
-							</BreadcrumbList>
-						</Breadcrumb>
-					</div>
-				</header>
-				<Outlet />
-			</SidebarInset>
-		</SidebarProvider>
+		<div className="flex h-screen bg-accent">
+			<div className="m-1">
+				<PageSidebar sidebarRoutes={sidebarNavigationItems} />
+			</div>
+			<main className="relative flex w-full flex-col h-screen overflow-y-auto overflow-x-hidden gap-3">
+				<Header />
+				<div className="mx-4">
+					<Outlet />
+				</div>
+			</main>
+		</div>
 	);
 }

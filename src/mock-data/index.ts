@@ -1,3 +1,5 @@
+import { nanoid } from "nanoid";
+
 export const experts = [
 	{
 		id: "1",
@@ -118,7 +120,43 @@ export const relatedSpecialists = [
 
 export const pharmacies = [
 	{
+		id: nanoid(),
 		name: "Gloriamed",
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Medicenter",
+		id: nanoid(),
+		address: "Toshkent shahri.",
+		workingHours: "9:00 - 18:00",
+		days: "Monday-Friday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
+		address: "Buxoro shahri.",
+		workingHours: "8:00 - 22:00",
+		days: "Monday-Sunday",
+	},
+	{
+		name: "Gloriamed",
+		id: nanoid(),
 		address: "Buxoro shahri.",
 		workingHours: "8:00 - 22:00",
 		days: "Monday-Sunday",
@@ -128,34 +166,12 @@ export const pharmacies = [
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
-	},
-	{
-		name: "Gloriamed",
-		address: "Buxoro shahri.",
-		workingHours: "8:00 - 22:00",
-		days: "Monday-Sunday",
+		id: nanoid(),
 	},
 	{
 		name: "Medicenter",
 		address: "Toshkent shahri.",
+		id: nanoid(),
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
 	},
@@ -163,6 +179,7 @@ export const pharmacies = [
 		name: "Medicenter",
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
+		id: nanoid(),
 		days: "Monday-Friday",
 	},
 	{
@@ -170,18 +187,14 @@ export const pharmacies = [
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
+		id: nanoid(),
 	},
 	{
 		name: "Medicenter",
 		address: "Toshkent shahri.",
 		workingHours: "9:00 - 18:00",
 		days: "Monday-Friday",
-	},
-	{
-		name: "Medicenter",
-		address: "Toshkent shahri.",
-		workingHours: "9:00 - 18:00",
-		days: "Monday-Friday",
+		id: nanoid(),
 	},
 ];
 
@@ -445,5 +458,208 @@ export const doctorReviews = [
 		name: "Carla Gouse",
 		rating: 4.5,
 		comment: "Yaxshi a'lo darjada rahmat kottokon",
+	},
+	{
+		id: "13",
+		name: "Alex Johnson",
+		rating: 4.7,
+		comment: "Professional yondashuv va qulay muhit. Rahmat!",
+	},
+	{
+		id: "14",
+		name: "Sarah Williams",
+		rating: 4.9,
+		comment: "Shifokor juda samimiy va malakali. Ko'p rahmat!",
+	},
+	{
+		id: "15",
+		name: "Michael Brown",
+		rating: 4.6,
+		comment: "Yaxshi xizmat va professional maslahatlar.",
+	},
+	{
+		id: "16",
+		name: "Emily Davis",
+		rating: 5.0,
+		comment: "A'lo darajada xizmat! Juda mamnunman.",
+	},
+	{
+		id: "17",
+		name: "David Martinez",
+		rating: 4.4,
+		comment: "Yaxshi tajriba, shifokor juda e'tiborli.",
+	},
+	{
+		id: "18",
+		name: "Jessica Garcia",
+		rating: 4.8,
+		comment: "Professional va tez xizmat. Tavsiya qilaman!",
+	},
+	{
+		id: "19",
+		name: "James Anderson",
+		rating: 4.5,
+		comment: "Yaxshi natijalar va samimiy munosabat.",
+	},
+	{
+		id: "20",
+		name: "Lisa Taylor",
+		rating: 5.0,
+		comment: "Eng yaxshi shifokor! Har doim shu yerga kelaman.",
+	},
+];
+
+export const clinkaData = [
+	{
+		pageProps: {
+			pharmacies: {
+				content: [
+					{
+						id: 28664,
+						name: "Олам фарм термез №6",
+						address: "г.Термез, ул. Ат-Термизий, дом 15",
+						phone: "9,98991E+11",
+						landmark: "Юбилейный плюс",
+						mode: "08:00 - 22:00",
+						locationType: null,
+						locationCoordinates: [37.237, 67.2793],
+						phoneAsList: ["9", "98991E+11"],
+						status: false,
+						slug: "olam-farm-termez-6",
+						url: "https://arzonapteka.uz/ru/org/4287",
+						meta_title: "⭐️Контакты аптеки Олам фарм термез №6 - XMED.UZ",
+						meta_description:
+							"Ищете аптеку Олам фарм термез №6 в Ташкенте, в Узбекистане? ☎️ Телефоны ⚑ Точный адрес ✔️Список доступных лекарств ⌚️Режим работы",
+						regionId: 32,
+						lastUpdatedDate: "2022-07-21",
+						verify: false,
+					},
+					{
+						id: 31478,
+						name: "Дори дармон узбекистан № 12",
+						address: "г. Ташкент, Учтепенский район, 14-квартал, 25-дом",
+						phone: "9,98713E+11",
+						landmark: "Больница Неотложной помощи",
+						mode: "-",
+						locationType: null,
+						locationCoordinates: [41.2978, 69.1908],
+						phoneAsList: ["9", "98713E+11"],
+						status: false,
+						slug: "dori-darmon-uzbekistan-12",
+						url: "https://arzonapteka.uz/ru/org/3861",
+						meta_title:
+							"⭐️Контакты аптеки Дори дармон узбекистан № 12 в Ташкенте - XMED",
+						meta_description:
+							"Ищете аптеку Дори дармон узбекистан № 12 в Ташкенте, в Узбекистане? ☎️ Телефоны ⚑ Точный адрес ✔️Список доступных лекарств ⌚️Режим работы",
+						regionId: 31,
+						lastUpdatedDate: "2022-07-21",
+						verify: false,
+					},
+					{
+						id: 29924,
+						name: "Fenix med pharm",
+						address: "Узбекистан, г. Самарканд, Пенджикентская улица, 422",
+						phone: "+998 97 892-75-57",
+						landmark: "Ресторан Аль-Каср",
+						mode: "с 8 до 22 пн-вс",
+						locationType: "Point",
+						locationCoordinates: [39.63827, 67.02613],
+						phoneAsList: ["+998 97 892-75-57"],
+						status: true,
+						slug: "fenix-med-pharm",
+						url: "",
+						meta_title: "⭐️Контакты аптеки Fenix med pharm в г. Самарканд | XMED",
+						meta_description:
+							"Ищете аптеку Fenix med pharm в г. Самарканд, в Узбекистане?",
+						regionId: 27,
+						lastUpdatedDate: "2022-07-21",
+						verify: false,
+					},
+					{
+						id: 29968,
+						name: "Good group farm масъулияти чекланган жамияти дорихонаси",
+						address: "Учтепа р-н,Чилонзор 12квартал, 2дом , 18кв",
+						phone: "9,98713E+11",
+						landmark: "Напротив: ФАРХАДСКОЙ ярмарки",
+						mode: "08:00 - 23:00",
+						locationType: null,
+						locationCoordinates: [41.2829, 69.1909],
+						phoneAsList: ["9", "98713E+11"],
+						status: false,
+						slug: "good-group-farm",
+						url: "https://arzonapteka.uz/ru/org/2071",
+						meta_title: "⭐️Контакты аптеки Good group farm - XMED.UZ",
+						meta_description:
+							"Ищете аптеку Good group farm в Ташкенте, в Узбекистане? ☎️ Телефоны ⚑ Точный адрес ✔️Список доступных лекарств ⌚️Режим работы",
+						regionId: 31,
+						lastUpdatedDate: "2022-07-21",
+						verify: false,
+					},
+					{
+						id: 27228,
+						name: "Akvarel print ооо",
+						address: "Ташкент,м-в ЧИЛАНЗАР-3, 51",
+						phone: "998 983 102 262",
+						landmark:
+							"Компания Akvarel print не предоставила точные ориентиры проезда. ",
+						mode: "08:00-22:00",
+						locationType: null,
+						locationCoordinates: [41.286453, 0],
+						phoneAsList: ["998 983 102 262"],
+						status: false,
+						slug: "akvarel-print-ooo",
+						url: null,
+						meta_title: '⭐️ Контакты "ООО" Akvarel print | XMED.UZ',
+						meta_description:
+							"Ищете аптеку Akvarel print ооо в Узбекистане? ☎️ Телефоны ⚑ Точный адрес аптеки ✔️Список доступных лекарств ⌚️Режим работы  🚚 Доставка лекарств",
+						regionId: 31,
+						lastUpdatedDate: "2022-07-21",
+						verify: false,
+					},
+				],
+				totalElements: 6564,
+				totalPages: 329,
+				currentPage: 1,
+				count: null,
+			},
+			regions: [
+				{
+					id: 17,
+					slug: "karshi",
+					regionName: "Qarshi",
+					regionNameInflected: "Qarshidagi",
+					metaTitle:
+						"Каталог аптек в Карши —  ☎️ Телефоны ✔️ Адреса ⭐️ Цены | Справочная XMED",
+					metaDescription:
+						"✔️ Полный каталог аптек и лекарств в Карши ☎️  Контактные номера ⭐️ Схема проезда  ⌚️ Режим работы  🏷 Стоимость медикаментов ",
+					count: 52,
+				},
+
+				{
+					id: 38,
+					slug: "chirchik",
+					regionName: "Chirchiq",
+					regionNameInflected: "Chirchiqdagi",
+					metaTitle:
+						"Каталог аптек в Чирчике —  ☎️ Телефоны ✔️ Адреса ⭐️ Цены | Справочная XMED",
+					metaDescription:
+						"✔️ Полный каталог аптек и лекарств в Чирчике ☎️  Контактные номера ⭐️ Схема проезда  ⌚️ Режим работы  🏷 Стоимость медикаментов ",
+					count: 78,
+				},
+				{
+					id: 39,
+					slug: "chust",
+					regionName: "Chust",
+					regionNameInflected: "Chustdagi",
+					metaTitle:
+						"Каталог аптек в Чусте —  ☎️ Телефоны ✔️ Адреса ⭐️ Цены | Справочная XMED",
+					metaDescription:
+						"✔️ Полный каталог аптек и лекарств в Чусте ☎️  Контактные номера ⭐️ Схема проезда  ⌚️ Режим работы  🏷 Стоимость медикаментов ",
+					count: 0,
+				},
+			],
+			totalPages: 329,
+		},
+		__N_SSG: true,
 	},
 ];

@@ -1,5 +1,3 @@
- 
-
 import { Label } from "@/components";
 import { NumberInput } from "@/components/ui/number-input";
 import { Showcase } from "../card-overview";

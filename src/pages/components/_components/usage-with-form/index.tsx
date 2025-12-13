@@ -1,5 +1,3 @@
- 
-
 import { Star } from "lucide-react";
 import { useForm } from "react-hook-form";
 import {
@@ -8,7 +6,6 @@ import {
 	FormControl,
 	FormField,
 	FormItem,
-	// FormLabel,
 	FormMessage,
 	Rating,
 } from "@/components";
@@ -31,12 +28,11 @@ export const UsageWithForm = () => {
 					name="rating"
 					render={({ field }) => (
 						<FormItem className="">
-							{/* <FormLabel>Rate this product</FormLabel> */}
 							<FormControl>
 								<Rating
 									value={field.value}
 									onValueChange={field.onChange}
-									Icon={<Star className="px-0.5 w-[40px] h-[40px] text-primary" />}
+									Icon={<Star className="px-0.5 w-10 h-10 text-primary" />}
 								/>
 							</FormControl>
 							<FormMessage />
@@ -45,7 +41,7 @@ export const UsageWithForm = () => {
 				/>
 				<Button
 					type="submit"
-					className="w-52 h-[40px] rounded-[8px] mt-2 leading-6"
+					className="w-52 h-10 rounded-md mt-2 leading-6"
 				>
 					Fikr bildirish
 				</Button>

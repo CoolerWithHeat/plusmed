@@ -1,5 +1,6 @@
 import * as Separator from "@radix-ui/react-separator";
 import { MessageCircleMore, Phone, Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Button } from "..";
 
@@ -32,6 +33,7 @@ export function ExpertCard({
 	className,
 	...rest
 }: ExpertCardProps) {
+	const { t } = useTranslation();
 	return (
 		<div
 			{...rest}
@@ -55,15 +57,19 @@ export function ExpertCard({
 					</div>
 					<Separator.Root
 						orientation="horizontal"
-						className="h-[1px] bg-gray-200 w-full my-1"
+						className="h-px bg-gray-200 w-full my-1"
 					/>
 					<div className="flex gap-1.5 text-xs">
-						<span className="text-gray-500 shrink-0">Yo'nalish:</span>
+						<span className="text-gray-500 shrink-0">
+							{t("landing-parts.expert-card.direction")}
+						</span>
 						<span className="font-medium text-gray-800 truncate">{direction}</span>
 					</div>
 					<div className="flex items-center justify-between mt-0.5 text-xs">
 						<div className="flex gap-1.5">
-							<span className="text-gray-500">Tajriba:</span>
+							<span className="text-gray-500">
+								{t("landing-parts.expert-card.experience")}
+							</span>
 							<span className="font-medium">{experience}</span>
 						</div>
 						<div className="font-semibold text-gray-900 shrink-0">{priceLabel}</div>

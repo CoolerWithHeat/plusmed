@@ -20,7 +20,7 @@ const InputShowcases = ({ form, onSubmit }: InputShowcasesProps) => {
 	};
 
 	return (
-		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 justify-items-center">
+		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-10 justify-items-center ">
 			<Showcase title="Default" size="sm">
 				<Input type="email" placeholder="Email" className="max-w-xs w-full" />
 			</Showcase>
@@ -52,20 +52,20 @@ const InputShowcases = ({ form, onSubmit }: InputShowcasesProps) => {
 
 			<Showcase title="With adornments" size="sm">
 				<div className="w-full max-w-xs space-y-2">
-					<div className="relative flex items-center rounded-md border focus-within:ring-1 focus-within:ring-ring pl-2">
+					<div className="relative flex items-center rounded-md border pl-2">
 						<MailIcon className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
 						<Input
 							type="email"
 							placeholder="Email"
-							className="border-0 focus-visible:ring-0 shadow-none"
+							className="border-0  shadow-none"
 						/>
 					</div>
-					<div className="relative flex items-center rounded-md border focus-within:ring-1 focus-within:ring-ring px-2">
+					<div className="relative flex items-center rounded-md border  px-2">
 						<LockIcon className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
 						<Input
 							type={showPassword ? "text" : "password"}
 							placeholder="Password"
-							className="border-0 focus-visible:ring-0 shadow-none"
+							className="border-0  shadow-none"
 						/>
 						<button type="button" onClick={togglePasswordVisibility} className="ml-2">
 							{showPassword ? (
@@ -151,7 +151,7 @@ export const TextareaShowcases = () => {
 	};
 
 	return (
-		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 justify-items-center">
+		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-10 justify-items-center ">
 			<Showcase title="Default" size="sm">
 				<Textarea placeholder="Type your message here." className="min-w-[250px]" />
 			</Showcase>

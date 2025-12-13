@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import {
@@ -22,32 +22,21 @@ interface Expert {
 interface RelatedSpecialistsProps {
 	title?: string;
 	specialists: Expert[];
-	onShowMore?: () => void;
 }
 
 export function RelatedSpecialists({
-	title = "Eng tajribali urologik hastaliklar shifokorlari",
+	title,
 	specialists,
-	onShowMore,
 }: RelatedSpecialistsProps) {
+	const { t } = useTranslation();
 	const navigate = useNavigate();
+	const defaultTitle = t(
+		"landing-parts.doctor-profile.related-specialists.title",
+	);
 
 	return (
 		<div className="bg-muted/30 py-8">
 			<div className="px-10">
-				{/* Show More Link */}
-				<div className="flex items-center justify-center mb-6">
-					<button
-						type="button"
-						onClick={onShowMore}
-						className="flex items-center gap-1 font-montserrat text-foreground font-semibold text-lg hover:text-foreground transition-colors"
-					>
-						<span>Ko'proq ko'rsatish</span>
-						<ChevronDown className="size-5" />
-					</button>
-				</div>
-
-				{/* Carousel */}
 				<Carousel
 					opts={{
 						align: "start",
@@ -57,10 +46,20 @@ export function RelatedSpecialists({
 				>
 					{/* Title and Navigation */}
 					<div className="flex items-center justify-between mb-6">
-						<h2 className="text-xl font-semibold text-foreground">{title}</h2>
+						<h2 className="text-lg font-semibold text-foreground">
+							{title || defaultTitle}
+						</h2>
 						<div className="flex gap-2">
-							<CarouselPrevious className="static translate-y-0 size-9 rounded-full border border-border/50" />
-							<CarouselNext className="static translate-y-0 size-9 rounded-full border border-border/50" />
+							<CarouselPrevious
+								iconSize={24}
+								variant={"customizable"}
+								className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full py-5"
+							/>
+							<CarouselNext
+								iconSize={24}
+								variant={"customizable"}
+								className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full py-5"
+							/>
 						</div>
 					</div>
 
