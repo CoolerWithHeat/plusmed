@@ -7,7 +7,7 @@ import { LanguageSelector } from "../language-selector";
 const Header: FC = () => {
 	const sidebarStore = useSidebar();
 	return (
-		<header className="flex py-3 flex-wrap items-center justify-between gap-3 bg-background px-3 shadow dark:shadow-none">
+		<header className="flex py-3 flex-wrap items-center justify-between gap-3 bg-background px-3 shadow-sm m-1.5 rounded-xl">
 			<div className="flex items-center gap-4">
 				{sidebarStore?.isOpen ? (
 					<Button

@@ -25,7 +25,7 @@ const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
 const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const SettingsPage = lazy(() => import("@/pages/dashboard/settings-sidebar"));
+const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const ComponentsView = lazy(() => import("@/pages/components/view"));
 const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
@@ -97,14 +97,14 @@ export function RouterProvider() {
 							<Route element={<DashboardLayout />}>
 								<Route path="/dashboard" element={<DashboardPage />} />
 								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
-								<Route path="/credits-cards" element={<CreditsCardsPage />} />
-								<Route path="/make-appointment" element={<MakeAppointmentPage />} />
-								<Route path="/payment-history" element={<PaymentHistoryPage />} />
-								<Route path="/records" element={<RecordsPage />} />
-								<Route path="/documents" element={<Documents />} />
-								<Route path="/visits" element={<VisitsPage />} />
-								<Route path="/prescriptions" element={<PrescriptionsPage />} />
-								<Route path="/settings" element={<SettingsPage />} />
+								<Route path="/dashboard/credits-cards" element={<CreditsCardsPage />} />
+								<Route path="/dashboard/make-appointment" element={<MakeAppointmentPage />} />
+								<Route path="/dashboard/payment-history" element={<PaymentHistoryPage />} />
+								<Route path="/dashboard/records" element={<RecordsPage />} />
+								<Route path="/dashboard/documents" element={<Documents />} />
+								<Route path="/dashboard/visits" element={<VisitsPage />} />
+								<Route path="/dashboard/prescriptions" element={<PrescriptionsPage />} />
+								<Route path="/dashboard/settings" element={<SettingsPage />} />
 							</Route>
 						</Route>
 

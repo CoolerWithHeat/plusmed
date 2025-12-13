@@ -1,4 +1,6 @@
+import { X } from "lucide-react";
 import { type FC, memo, useRef } from "react";
+import { Logo } from "@/components/common/logo";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { useOutsideAlerter } from "@/hooks/use-outside-alerter";
 import { cn } from "@/lib/utils";
@@ -32,7 +34,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 		<div
 			ref={sideRef}
 			className={cn(
-				"no-scrollbar fixed inset-0 z-50 h-screen max-h-screen w-full min-w-64 max-w-72 overflow-y-auto bg-slate-900 pb-5 text-white duration-200 lg:relative",
+				"no-scrollbar fixed inset-0 z-50 h-screen max-h-screen w-full min-w-64 max-w-72 border rounded-lg overflow-y-auto bg-background pb-5 text-white duration-200 lg:relative",
 				className,
 				{
 					"-ml-72": !sidebarStore?.isOpen,
@@ -40,6 +42,16 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 				},
 			)}
 		>
+			<div className="flex items-center justify-start px-6 py-5">
+				<Logo />
+				<div className="flex w-full items-center justify-between gap-5 text-gray-400">
+					<div>
+						<button type="button" onClick={sidebarStore?.onClose}>
+							<X />
+						</button>
+					</div>
+				</div>
+			</div>
 			<main className="px-4">
 				<RenderItems sidebarRoutes={sidebarRoutes} />
 			</main>
