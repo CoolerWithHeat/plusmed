@@ -1,10 +1,9 @@
 import { MessageCircleMore, Phone, Share2 } from "lucide-react";
 import { useLocation } from "react-router-dom";
+import CalendarIcon from "@/components/icons/calendar";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
 import CallDialog from "./call-dialog";
-import CalendarIcon from "@/components/icons/calendar";
-
 
 interface UserProfileActionsProps {
 	onShare?: () => void;
@@ -30,7 +29,7 @@ export default function UserProfileActions({
 
 	const handleShare = () => {
 		copyToClipboard(
-			location.pathname,
+			`${window.origin} ${location.pathname}`,
 			"landing-parts.doctor-profile.link-copied",
 		);
 		onShare?.();
@@ -70,7 +69,7 @@ export default function UserProfileActions({
 				className="bg-sp-primary-light hover:bg-sp-primary-light-hover text-primary rounded-xl"
 				onClick={onBookAppointment}
 			>
-			 <CalendarIcon />
+				<CalendarIcon />
 			</Button>
 		</div>
 	);

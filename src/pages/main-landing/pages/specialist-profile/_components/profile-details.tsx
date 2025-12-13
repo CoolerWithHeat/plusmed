@@ -47,7 +47,7 @@ export default function UserProfile({
 	const { t } = useTranslation();
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
-	
+
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
 			<div className="mx-auto">
@@ -172,8 +172,8 @@ export default function UserProfile({
 														slot.isBooked
 															? "!bg-[hsla(350,89%,48%,0.2)] !text-white !border-[hsla(350,89%,48%,0.2)] hover:!bg-[hsla(350,89%,48%,0.2)]"
 															: isSelected
-															? "!bg-primary !text-white !border-primary hover:!bg-primary"
-															: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
+																? "!bg-primary !text-white !border-primary hover:!bg-primary"
+																: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
 													}`}
 												>
 													{slot.time}

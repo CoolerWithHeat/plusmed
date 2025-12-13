@@ -74,6 +74,7 @@ function SidebarMenuLink({ item, href }: { item: NavLink; href: string }) {
 		<SidebarMenuItem>
 			<SidebarMenuButton
 				asChild
+				size='lg'
 				isActive={checkIsActive(href, item)}
 				tooltip={item.title}
 			>

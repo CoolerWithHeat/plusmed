@@ -17,7 +17,6 @@ export const DatePickerShowcases = () => {
 	);
 };
 
-
 const CalendarShowcases = () => {
 	return (
 		<div className="grid grid-cols-1 gap-6 md:gap-8 lg:gap-10 justify-items-center">

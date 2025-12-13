@@ -1,6 +1,6 @@
+import { ChevronDown, Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Star, ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 interface Review {
@@ -15,11 +15,16 @@ interface DoctorReviewsProps {
 	initialDisplayCount?: number;
 }
 
-export function DoctorReviews({ reviews, initialDisplayCount = 8 }: DoctorReviewsProps) {
+export function DoctorReviews({
+	reviews,
+	initialDisplayCount = 8,
+}: DoctorReviewsProps) {
 	const { t } = useTranslation();
 	const [isExpanded, setIsExpanded] = useState(false);
-	
-	const displayedReviews = isExpanded ? reviews : reviews.slice(0, initialDisplayCount);
+
+	const displayedReviews = isExpanded
+		? reviews
+		: reviews.slice(0, initialDisplayCount);
 	const hasMore = reviews.length > initialDisplayCount;
 
 	const handleToggle = () => {
@@ -47,7 +52,7 @@ export function DoctorReviews({ reviews, initialDisplayCount = 8 }: DoctorReview
 					</Card>
 				))}
 			</div>
-			
+
 			{hasMore && (
 				<div className="flex justify-center mt-8">
 					<button
@@ -55,8 +60,14 @@ export function DoctorReviews({ reviews, initialDisplayCount = 8 }: DoctorReview
 						onClick={handleToggle}
 						className="flex items-center gap-1 font-montserrat text-foreground font-semibold text-lg hover:text-foreground/80 transition-colors"
 					>
-						<span>{isExpanded ? t("landing-parts.doctor-profile.reviews.show-less") : t("landing-parts.doctor-profile.reviews.show-more")}</span>
-						<ChevronDown className={`size-5 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+						<span>
+							{isExpanded
+								? t("landing-parts.doctor-profile.reviews.show-less")
+								: t("landing-parts.doctor-profile.reviews.show-more")}
+						</span>
+						<ChevronDown
+							className={`size-5 transition-transform ${isExpanded ? "rotate-180" : ""}`}
+						/>
 					</button>
 				</div>
 			)}
