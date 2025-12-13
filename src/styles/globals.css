@@ -70,8 +70,7 @@
 	--destructive-foreground: 210 20% 98%;
 	--border: 220 13% 91%;
 	--input: 220 13% 91%;
-	--ring: 0 72.2% 50.6%;
-	--text-color: 218 100% 7% 1;
+	--text-saturation: 218 100% 7% 1;
 	--vibe-pure-pink: 345 80% 98%;
 	--line: hsla(218, 100%, 7%, 0.08);
 
@@ -83,7 +82,6 @@
 	--chart-5: 27 87% 67%;
 
 	/* Additional UI colors */
-	--veil: 348, 81%, 94%, 1;
 	--vibrant-orange: 34 94% 30%;
 	--levender: 267.69 95.12% 91.96%;
 	--breadcrumb-inactive: 216 23.81% 95.88%;
@@ -95,19 +93,24 @@
     --sidebar-accent: oklch(0.97 0 0);
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+
+	/* Brand colors */
+	--danger: 349 90% 48%;
+	--danger-dark: 349 65% 31%;
+	--neutral-subtitle: 0 0% 93% / 0.5;
+	--text-secondary: 218 100% 7% / 0.5;
 
 	/* Specialist profile colors */
-	--sp-text: 218 100% 7%;
-	--sp-text-muted: 218 100% 7% / 0.5;
-	--sp-primary-hover: 352 71% 40%;
-	--sp-primary-light: 350 89% 48% / 0.15;
-	--sp-primary-light-hover: 350 65% 45% / 0.15;
-	--sp-gray-bg: 0 0% 93%;
-	--sp-pink: 340 100% 92%;
-	--sp-pink-light: 345 100% 94%;
-	--sp-red-dark: 350 69% 31%;
-	--sp-btn-hover: 352 82% 41%;
+	--specialist-text: 218 100% 7%;
+	--specialist-text-muted: 218 100% 7% / 0.5;
+	--specialist-primary-hover: 352 71% 40%;
+	--specialist-primary-light: 350 89% 48% / 0.15;
+	--specialist-primary-light-hover: 350 65% 45% / 0.15;
+	--specialist-gray-background: 0 0% 93%;
+	--specialist-pink: 340 100% 92%;
+	--specialist-pink-light: 345 100% 94%;
+	--specialist-red-dark: 350 69% 31%;
+	--specialist-button-hover: 352 82% 41%;
 
 	--radius: 0.65rem;
 
@@ -136,7 +139,6 @@
 	--destructive-foreground: 210 20% 98%;
 	--input: 215 27.9% 16.9%;
 	--border: 215 27.9% 16.9%;
-	--ring: 263.4 70% 50.4%;
 
 	--chart-1: 220 70% 50%;
 	--chart-2: 160 60% 45%;
@@ -144,7 +146,6 @@
 	--chart-4: 280 65% 60%;
 	--chart-5: 340 75% 55%;
 
-	--veil: 348, 81%, 94%, 1;
 	--levender: 267.69 95.12% 91.96%;
 	--vibrant-orange: 34 94% 30%;
 	--breadcrumb-inactive: 216 23.81% 95.88%;
@@ -233,7 +234,6 @@
 	--color-sidebar-accent: var(--sidebar-accent);
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
 	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-ring: var(--sidebar-ring);
 }
 
 pre,

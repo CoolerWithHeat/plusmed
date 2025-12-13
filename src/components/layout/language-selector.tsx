@@ -67,7 +67,7 @@ export const LanguageSelector = ({
 			<DropdownMenuTrigger
 				asChild
 				className={cn(
-					`flex gap-1 w-12 h-8 rounded-md cursor-pointer focus:ring-0 focus:ring-offset-0 
+					`flex gap-1 w-12 h-8 rounded-md cursor-pointer 
      items-center justify-center border border-gray-50
      transition-all duration-200 ease-in-out
      hover:bg-primary/50`,
