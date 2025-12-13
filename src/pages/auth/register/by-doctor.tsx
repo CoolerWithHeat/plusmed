@@ -1,4 +1,3 @@
-import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +9,8 @@ import { Label } from "@/components/ui/label";
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import GenderSelect from "@/components/common/gender-select";
+
 
 const ByDoctor = () => {
 	const [password, setPassword] = useState("");
@@ -20,7 +20,7 @@ const ByDoctor = () => {
 	const [date, setDate] = useState<Date | undefined>(new Date());
 
 	return (
-		<div className="max-w-350 xl:max-w-600 xl:w-full mx-auto p-0 flex flex-col space-y-3 xl:gap-[7px] h-auto mt-20">
+		<div className="max-w-350 xl:max-w-600 xl:w-full mx-auto p-0 flex flex-col space-y-3 xl:gap-[7px] h-auto mt-20 ">
 			<div className="space-y-2">
 				<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
 				<p className="text-sm font-semibold text-foreground">
@@ -51,34 +51,7 @@ const ByDoctor = () => {
 					</Label>
 					<DatePicker selected={date} onSelect={(selected) => setDate(selected)} />
 				</div>
-				<div className="w-full">
-					<h4 className="xl:hidden">{t("auth.register_by_doctor.gender")}</h4>
-					<ToggleGroup
-						id="gender"
-						type="single"
-						defaultValue="male"
-						size={"xl"}
-						variant={"default"}
-						className="w-full bg-[#FAFAFA] text-base font-medium  overflow-hidden rounded-xl"
-					>
-						<ToggleGroupItem
-							value="male"
-							aria-label="Toggle bold"
-							className="w-1/2 data-[state=on]:bg-[#E90D331A] data-[state=on]:text-[#E90D33] rounded-xl"
-						>
-							<Mars />
-							{t("auth.register_by_doctor.gender_male")}
-						</ToggleGroupItem>
-						<ToggleGroupItem
-							value="female"
-							aria-label="Toggle italic"
-							className="w-1/2  data-[state=on]:bg-[#E90D331A] data-[state=on]:text-[#E90D33] rounded-xl"
-						>
-							<Venus />
-							{t("auth.register_by_doctor.gender_famely")}
-						</ToggleGroupItem>
-					</ToggleGroup>
-				</div>
+				<GenderSelect />
 			</div>
 			<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
 				<div className="w-full space-y-1">

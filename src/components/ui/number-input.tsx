@@ -97,7 +97,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 					prefix={prefix}
 					customInput={Input}
 					placeholder={placeholder}
-					className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none rounded-none relative [input:textfield]:rounded-none"
+					className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none  relative [input:textfield]:rounded-none"
 					getInputRef={ref}
 					style={{
 						borderTopRightRadius: "0",
@@ -124,8 +124,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 				<div className="flex flex-col">
 					<Button
 						aria-label="Increase value"
-						className="h-5 rounded-l-none rounded-br-none border-accent border-b-[0.5px] border-l-0 px-2 focus-visible:relative"
-						variant="ghost"
+						className="h-5 rounded-l-none rounded-br-none border-accent !bg-accent border-b-[0.5px] border-l-0 px-2 focus-visible:relative"
+						variant="outline"
 						type="button"
 						onClick={handleIncrement}
 						disabled={value === max || disabled}
@@ -134,8 +134,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 					</Button>
 					<Button
 						aria-label="Decrease value"
-						className="h-5 rounded-l-none rounded-tr-none border-accent border-t-[0.5px] border-l-0 px-2 focus-visible:relative"
-						variant="ghost"
+						className="h-5 rounded-l-none rounded-tr-none !bg-accent border-accent border-t-[0.5px] border-l-0 px-2 focus-visible:relative"
+						variant="outline"
 						type="button"
 						onClick={handleDecrement}
 						disabled={value === min || disabled}

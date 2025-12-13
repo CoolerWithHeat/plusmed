@@ -20,7 +20,7 @@ const InputShowcases = ({ form, onSubmit }: InputShowcasesProps) => {
 	};
 
 	return (
-		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 justify-items-center">
+		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-10 justify-items-center ">
 			<Showcase title="Default" size="sm">
 				<Input type="email" placeholder="Email" className="max-w-xs w-full" />
 			</Showcase>
@@ -151,7 +151,7 @@ export const TextareaShowcases = () => {
 	};
 
 	return (
-		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 justify-items-center">
+		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-10 justify-items-center ">
 			<Showcase title="Default" size="sm">
 				<Textarea placeholder="Type your message here." className="min-w-[250px]" />
 			</Showcase>

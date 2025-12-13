@@ -293,7 +293,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 
 	return (
 		<div className="w-full h-1000 pb-100">
-			<h1 className="text-5xl font-bold text-center">All UI Components</h1>
+			<h1 className="text-3xl lg:text-5xl font-bold text-center">All UI Components</h1>
 			<div className="w-full h-full px-10 py-14 flex flex-col gap-10">
 				<h2 className="text-4xl font-bold text-center">Accordion</h2>
 				{/* GLOBAL GRID */}
@@ -489,7 +489,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 							{items.map(({ title, content, icon: Icon, disabled }, index) => (
 								<AccordionItem key={index} value={`item-${index}`}>
 									<AccordionTrigger
-										disabled={disabled}
+										data-disabled={disabled}
 										className={cn({ "opacity-50": disabled })}
 									>
 										<div className="flex items-center gap-3">
