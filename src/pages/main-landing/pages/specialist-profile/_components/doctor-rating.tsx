@@ -95,8 +95,8 @@ export function DoctorRating({
 								className={cn(
 									"size-5",
 									index < Math.floor(averageRating)
-										? "fill-transparent text-brand-red"
-										: "fill-brand-red/20 text-brand-red/20",
+									? "fill-transparent text-danger"
+									: "fill-danger/20 text-danger/20",
 								)}
 							/>
 						))}
@@ -120,18 +120,18 @@ export function DoctorRating({
 							<button
 								type="button"
 								onClick={() => handleFilterChange(filter.value)}
-								className="size-5 rounded-full border-2 flex items-center justify-center transition-all shrink-0 border-brand-red"
+								className="size-5 rounded-full border-2 flex items-center justify-center transition-all shrink-0 border-danger"
 							>
 								{selectedFilter === filter.value && (
-									<div className="size-2.5 rounded-full bg-brand-red" />
+									<div className="size-2.5 rounded-full bg-danger" />
 								)}
 							</button>
 							<span className="text-sm font-medium text-foreground min-w-20">
 								{filter.label}
 							</span>
-							<div className="flex-1 h-2.5 bg-brand-red/20 rounded-full overflow-hidden">
-								<div
-									className="h-full bg-brand-red rounded-full transition-all duration-300"
+						<div className="flex-1 h-2.5 bg-danger/20 rounded-full overflow-hidden">
+							<div
+								className="h-full bg-danger rounded-full transition-all duration-300"
 									style={{ width: `${filter.percentage}%` }}
 								/>
 							</div>
@@ -148,7 +148,7 @@ export function DoctorRating({
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.rate-doctor")}
 				</h3>
-				<div className="bg-gray-light rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
+				<div className="bg-neutral-subtle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
 					<div className="w-full flex justify-between items-center px-4">
 						<Rating
 							value={userRating}
@@ -161,7 +161,7 @@ export function DoctorRating({
 					</div>
 					<Button
 						onClick={handleRatingSubmit}
-						className="w-full rounded-xl py-2.5 text-base font-medium bg-brand-red hover:bg-brand-red/90 text-white"
+						className="w-full rounded-xl py-2.5 text-base font-medium bg-danger hover:bg-danger/90 text-white"
 						size="lg"
 					>
 						{t("landing-parts.doctor-profile.submit-feedback")}

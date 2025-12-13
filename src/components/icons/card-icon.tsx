@@ -1,13 +1,22 @@
-const CardIcon = () => {
+import type { SVGProps } from "react";
+
+interface CardIcon extends SVGProps<SVGSVGElement> {
+	width?: number;
+	height?: number;
+}
+
+const CardIcon = ({ width = 418, height = 184, className, ...props }: CardIcon) => {
 	return (
-		<div>
-			<svg
-				className="absolute inset-0 w-full h-full"
-				viewBox="0 0 358 184"
-				fill="none"
-				xmlns="http://www.w3.org/2000/svg"
-				preserveAspectRatio="none"
-			>
+		<svg
+			width={width}
+			height={height}
+			className={className}
+			viewBox="0 0 358 184"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+			preserveAspectRatio="none"
+			{...props}
+		>
 				<g clipPath="url(#clip0_631_12814)">
 					<path
 						d="M0 24C0 10.7452 10.7452 0 24 0H334C347.255 0 358 10.7452 358 24V160C358 173.255 347.255 184 334 184H24C10.7452 184 0 173.255 0 160V24Z"
@@ -172,7 +181,6 @@ const CardIcon = () => {
 					</clipPath>
 				</defs>
 			</svg>
-		</div>
 	);
 };
 

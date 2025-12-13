@@ -67,7 +67,7 @@ export default function CallDialog({
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent
 				showCloseButton={false}
-				className="sm:max-w-[480px]  p-0 gap-0 rounded-2xl overflow-hidden"
+				className="sm:max-w-[460px]  p-0 gap-0 rounded-2xl overflow-hidden"
 			>
 				<div className="flex justify-end p-3 pb-0">
 					<DialogClose className="rounded-full p-1 hover:bg-gray-100 transition-colors">
@@ -88,15 +88,15 @@ export default function CallDialog({
 								</h3>
 								<div className="flex items-center gap-1">
 									<span className="text-sm font-medium">{rating}</span>
-									<Star className="w-4 h-4 fill-brand-red text-brand-red" />
+									<Star className="w-4 h-4 fill-danger text-danger" />
 								</div>
 							</div>
 							<div className="flex flex-col mt-2">
-								<p className="text-[12px] text-text-muted-light font-montserrat font-semibold mt-1">
+								<p className="text-[12px] text-text-secondary font-montserrat font-semibold mt-1">
 									{t("landing-parts.doctor-profile.specialization")}{" "}
 									<span className="text-[#000D24]">{specializations.join(", ")}</span>
 								</p>
-								<p className="text-[12px] mt-2 text-text-muted-light font-montserrat font-semibold">
+								<p className="text-[12px] mt-2 text-text-secondary font-montserrat font-semibold">
 									{t("landing-parts.doctor-profile.experience")}{" "}
 									<span className="text-[#000D24]">{experience}</span>
 								</p>
@@ -183,7 +183,9 @@ export default function CallDialog({
 							{userCards.map((card) => (
 								<CarouselItem key={card.id} className="pl-2 basis-full">
 									<div className="relative rounded-2xl p-5 text-white min-h-[180px] overflow-hidden">
-										<CardIcon />
+										<div className="absolute inset-0">
+											<CardIcon />
+										</div>
 										<div className="relative z-10">
 											<div className="flex justify-between items-start mb-5">
 												<div>
