@@ -10,7 +10,6 @@
 	font-family: "Mont Sans";
 	src: url("../assets/fonts/Mont-Black.ttf");
 	font-weight: 900;
-	/* Black weight */
 	font-style: normal;
 	font-display: swap;
 }
@@ -70,7 +69,6 @@
 	--destructive-foreground: 210 20% 98%;
 	--border: 220 13% 91%;
 	--input: 220 13% 91%;
-	--ring: 0 72.2% 50.6%;
 	--text-color: 218 100% 7% 1;
 	--vibe-pure-pink: 345 80% 98%;
 	--line: hsla(218, 100%, 7%, 0.08);
@@ -136,7 +134,6 @@
 	--destructive-foreground: 210 20% 98%;
 	--input: 215 27.9% 16.9%;
 	--border: 215 27.9% 16.9%;
-	--ring: 263.4 70% 50.4%;
 
 	--chart-1: 220 70% 50%;
 	--chart-2: 160 60% 45%;
