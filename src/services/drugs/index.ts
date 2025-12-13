@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type {
 	Drug,
@@ -10,7 +11,6 @@ import type {
 	ProducerCountry,
 } from "@/types/drugs";
 import { apiConfig } from "../axios";
-import { useMutation, useQuery } from "@tanstack/react-query";
 
 interface IGetNewDrugsParams {
 	categorySlug?: string;
