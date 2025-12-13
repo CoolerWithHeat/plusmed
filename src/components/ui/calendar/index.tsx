@@ -203,6 +203,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				ref={ref}
 				mode={mode}
 				selected={selected as DateRange}
+				
 				onSelect={isDateRangeHandler(props.onSelect) ? props.onSelect : undefined}
 				month={month}
 				onMonthChange={setMonth}
