@@ -46,7 +46,7 @@ const OnlineAdvice = () => {
   items-start
   w-full lg:w-2/5 xl:w-2/3
   text-left
-  min-h-[420px] lg:min-h-[500px] 
+  min-h-[420px] lg:min-h-500
   px-4 lg:px-8
 "
 					>

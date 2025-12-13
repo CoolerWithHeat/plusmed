@@ -81,7 +81,7 @@ export default function UserProfile({
 									<p className="text-gray-500 text-sm font-montserrat leading-4 mb-1">
 										{t("landing-parts.doctor-profile.specialization")}
 									</p>
-									<p className="text-sp-text font-montserrat text-base font-medium leading-4">
+									<p className="text-specialist-text font-montserrat text-base font-medium leading-4">
 										{specializations.join(", ")}
 									</p>
 								</div>
@@ -106,7 +106,7 @@ export default function UserProfile({
 													key={lang.value}
 													src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
 													alt={lang.label}
-													className="w-8 h-8 rounded-full object-cover p-1 bg-sp-gray-bg"
+													className="w-8 h-8 rounded-full object-cover p-1 bg-specialist-gray-background"
 												/>
 											);
 										})}
@@ -143,7 +143,7 @@ export default function UserProfile({
 									<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
 										{t("landing-parts.doctor-profile.appointment-times")}
 									</h2>
-									<span className="text-sm font-semibold text-sp-text-muted font-montserrat mt-2 md:mt-0">
+							<span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
 										{t("landing-parts.doctor-profile.updated")} {lastUpdated}
 									</span>
 								</div>

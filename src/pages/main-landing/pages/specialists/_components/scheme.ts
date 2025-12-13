@@ -3,7 +3,6 @@
 import { z } from "zod";
 
 export const RefinerDrawerSchema = z.object({
-	area: z.string().optional(),
 	profession: z.string().optional(),
 	experience: z.string().optional(),
 

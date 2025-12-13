@@ -110,7 +110,9 @@
       "gastroenterologist-description": "Heart specialist",
       "therapist-description": "Specialist in dealing with movement system disorders",
       "otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
-      "all-specialists": "All experts"
+      "all-specialists": "All experts", 
+      "profession": "Profession", 
+      "profession-selector": "Select profession type"
     },
     "pharmacies": {
       "title": "All pharmacies",
@@ -125,6 +127,13 @@
       "work-hours": "Work Hours",
       "phone-number": "Phone Number"
     },
+
+    "expert-card": {
+        "direction": "Specialization:",
+        "experience": "Experience:",
+        "chat": "Chat",
+        "call": "Call"
+      },
 
     "doctor-profile": {
       "male": "Male",
@@ -168,14 +177,9 @@
       },
       "related-specialists": {
         "title": "Most experienced urological disease specialists"
-      },
-      "expert-card": {
-        "direction": "Specialization:",
-        "experience": "Experience:",
-        "chat": "Chat",
-        "call": "Call"
       }
     },
+
 
     "faq": {
       "aboutXMed": {

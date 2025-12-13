@@ -28,7 +28,7 @@ const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
 const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const SettingsPage = lazy(() => import("@/pages/dashboard/settings-sidebar"));
+const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const ComponentsView = lazy(() => import("@/pages/components/view"));
 const Specialists = lazy(
   () => import("@/pages/main-landing/pages/specialists")
@@ -45,9 +45,12 @@ const SpecialistsAccountPage = lazy(
   () => import("@/pages/main-landing/pages/specialist-profile")
 );
 
+const Clinics = lazy(() => import("@/pages/main-landing/pages/clinics"));
+
 const PatientPublicOffer = lazy(
   () => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer")
 );
+
 const DoctorPublicOffer = lazy(
   () => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer")
 );
@@ -74,6 +77,9 @@ export function RouterProvider() {
               <Route path='/pharmacies' element={<PharmaciesPage />} />
               <Route path='/pharmacies/:id' element={<PharmacyPage />} />
               <Route path='/specialists' element={<Specialists />} />
+              <Route path='/clinics' element={<Clinics />} />
+              <Route path='/components-view' element={<ComponentsView />} />
+
               <Route
                 path='/specialists/:id'
                 element={<SpecialistsAccountPage />}
@@ -102,7 +108,35 @@ export function RouterProvider() {
               <Route path='/auth/by-doctor' element={<ByDoctor />} />
             </Route>
 
-            <Route path='/components-view' element={<ComponentsView />} />
+            <Route element={<PrivateRoute allowedRoles={[]} />}>
+              <Route element={<DashboardLayout />}>
+                <Route path='/dashboard' element={<DashboardPage />} />
+                <Route
+                  path='/dashboard/general'
+                  element={<GeneralDashboardStats />}
+                />
+                <Route
+                  path='/dashboard/credits-cards'
+                  element={<CreditsCardsPage />}
+                />
+                <Route
+                  path='/dashboard/make-appointment'
+                  element={<MakeAppointmentPage />}
+                />
+                <Route
+                  path='/dashboard/payment-history'
+                  element={<PaymentHistoryPage />}
+                />
+                <Route path='/dashboard/records' element={<RecordsPage />} />
+                <Route path='/dashboard/documents' element={<Documents />} />
+                <Route path='/dashboard/visits' element={<VisitsPage />} />
+                <Route
+                  path='/dashboard/prescriptions'
+                  element={<PrescriptionsPage />}
+                />
+                <Route path='/dashboard/settings' element={<SettingsPage />} />
+              </Route>
+            </Route>
 
             <Route element={<PrivateRoute allowedRoles={[]} />}>
               <Route element={<DashboardLayout />}>

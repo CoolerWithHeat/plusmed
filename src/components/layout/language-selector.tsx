@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LANGUAGES } from "@/constants/locale";
@@ -35,6 +36,8 @@ export const LanguageSelector = ({
 		return storedLanguage || i18n.language || "en";
 	});
 
+	const queryClient = useQueryClient();
+
 	useEffect(() => {
 		localStorage.setItem("language", currentLanguage);
 		i18n.changeLanguage(currentLanguage);
@@ -52,6 +55,7 @@ export const LanguageSelector = ({
 			}
 
 			setCurrentLanguage(language);
+			queryClient.invalidateQueries(); // Refetch all queries
 		},
 		[i18n, handleChangeLanguageFunc],
 	);
@@ -67,7 +71,7 @@ export const LanguageSelector = ({
 			<DropdownMenuTrigger
 				asChild
 				className={cn(
-					`flex gap-1 w-12 h-8 rounded-md cursor-pointer focus:ring-0 focus:ring-offset-0 
+					`flex gap-1 w-12 h-8 rounded-md cursor-pointer 
      items-center justify-center border border-gray-50
      transition-all duration-200 ease-in-out
      hover:bg-primary/50`,
