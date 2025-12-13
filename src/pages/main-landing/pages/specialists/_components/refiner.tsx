@@ -32,8 +32,8 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import type { RefinerDrawerValues } from "./zod-scheme";
-import { RefinerDrawerSchema } from "./zod-scheme";
+import type { RefinerDrawerValues } from "./scheme";
+import { RefinerDrawerSchema } from "./scheme";
 
 export function RefinerDrawer() {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
@@ -79,15 +79,7 @@ export function RefinerDrawer() {
 	}
 
 	function onClear() {
-		form.reset({
-			area: "",
-			profession: "",
-			experience: "",
-			priceFrom: "",
-			priceTo: "",
-			consultation: "offline",
-			rating: 0,
-		});
+		form.reset();
 		clearQueryParams();
 	}
 
@@ -102,7 +94,9 @@ export function RefinerDrawer() {
 				<SheetContent>
 					<SheetHeader>
 						<SheetTitle>Filterlar</SheetTitle>
-						<SheetDescription></SheetDescription>
+						<SheetDescription className="sr-only">
+							Specialists refiner drawer
+						</SheetDescription>
 					</SheetHeader>
 					<Form {...form}>
 						<div className="grid flex-1 auto-rows-min gap-3 px-4">

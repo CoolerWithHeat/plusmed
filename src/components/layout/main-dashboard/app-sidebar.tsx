@@ -3,36 +3,27 @@ import {
 	Sidebar,
 	SidebarContent,
 	SidebarHeader,
-	SidebarProvider,
 	SidebarRail,
 } from "@/components/ui/sidebar";
-import { useLayout } from "@/contexts/layout-provider";
 import { AppTitle } from "./app-title";
 import { sidebarData } from "./data/sidebar-data";
 import { NavGroup } from "./nav-group";
 
-export function AppSidebar() {
-	const { collapsible, variant } = useLayout();
+export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	const { t } = useTranslation();
 	const navigationItems = sidebarData(t);
 	return (
-		<SidebarProvider className="bg-[#F5F6F8]">
-			<Sidebar
-				collapsible={collapsible}
-				variant={variant}
-				className="bg-white m-3 rounded-xl border border-[#000D240D]"
-			>
-				<SidebarHeader>
-					<AppTitle />
-				</SidebarHeader>
+		<Sidebar className="bg-background z-50" {...props}>
+			<SidebarHeader>
+				<AppTitle />
+			</SidebarHeader>
 
-				<SidebarContent>
-					{navigationItems.navGroups.map((props) => (
-						<NavGroup key={props.title} {...props} />
-					))}
-				</SidebarContent>
-				<SidebarRail />
-			</Sidebar>
-		</SidebarProvider>
+			<SidebarContent>
+				{navigationItems.navGroups.map((props) => (
+					<NavGroup key={props.title} {...props} />
+				))}
+			</SidebarContent>
+			<SidebarRail />
+		</Sidebar>
 	);
 }

@@ -7,21 +7,21 @@ export const RefinerDrawerSchema = z.object({
 	profession: z.string().optional(),
 	experience: z.string().optional(),
 
-	priceFrom: z
-		.string()
-		.optional()
-		.refine(
-			(val) => !val || !Number.isNaN(Number(val.replace(/,/g, ""))),
-			"price from insert valid number",
-		),
+  priceFrom: z
+    .string()
+    .optional()
+    .refine(
+      (val) => !val || !Number.isNaN(Number(val.replace(/,/g, ""))),
+      "price from insert valid number"
+    ),
 
-	priceTo: z
-		.string()
-		.optional()
-		.refine(
-			(val) => !val || !Number.isNaN(Number(val.replace(/,/g, ""))),
-			"price to insert valid number",
-		),
+  priceTo: z
+    .string()
+    .optional()
+    .refine(
+      (val) => !val || !Number.isNaN(Number(val.replace(/,/g, ""))),
+      "price to insert valid number"
+    ),
 
 	consultation: z.string().optional(),
 
