@@ -128,6 +128,13 @@
       "phone-number": "Phone Number"
     },
 
+    "expert-card": {
+        "direction": "Specialization:",
+        "experience": "Experience:",
+        "chat": "Chat",
+        "call": "Call"
+      },
+
     "doctor-profile": {
       "male": "Male",
       "female": "Female",
@@ -170,14 +177,9 @@
       },
       "related-specialists": {
         "title": "Most experienced urological disease specialists"
-      },
-      "expert-card": {
-        "direction": "Specialization:",
-        "experience": "Experience:",
-        "chat": "Chat",
-        "call": "Call"
       }
     },
+
 
     "faq": {
       "aboutXMed": {

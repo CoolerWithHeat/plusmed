@@ -1,7 +1,7 @@
 /** @format */
 
 import { MoveRight, Search } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
@@ -29,6 +29,10 @@ const Specialists = () => {
 	const [selectedProfession, setSelectedProfession] = useState<string>(
 		queryParams.profesion,
 	);
+
+	useEffect(() => {
+		setSelectedProfession(queryParams.profession)
+	}, [queryParams.profession])
 
 	function onValueChange(value: string) {
 		addQueryParams({ profession: value });

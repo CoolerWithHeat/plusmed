@@ -44,7 +44,6 @@ export function RefinerDrawer() {
 	const form = useForm<RefinerDrawerValues>({
 		resolver: zodResolver(RefinerDrawerSchema),
 		defaultValues: {
-			area: queryParams.area || "",
 			profession: queryParams.profession || "",
 			experience: queryParams.experience || "",
 			priceFrom: queryParams.priceFrom || "",
@@ -55,7 +54,14 @@ export function RefinerDrawer() {
 	});
 
 	useEffect(() => {
-		form.reset();
+		form.reset({
+			profession: queryParams.profession || "",
+			experience: queryParams.experience || "",
+			priceFrom: queryParams.priceFrom || "",
+			priceTo: queryParams.priceTo || "",
+			consultation: queryParams.consultation || "offline",
+			rating: queryParams.rating ? Number(queryParams.rating) : 0,
+		});
 	}, [queryParams, form]);
 
 	function onApply(values: RefinerDrawerValues): void {
@@ -106,7 +112,10 @@ export function RefinerDrawer() {
 										<FormItem>
 											<SelectProfession
 												value={field.value as string}
-												onValueChange={field.onChange}
+												onValueChange={(selected) => {
+													field.onChange(selected as string);
+													addQueryParams({ profession: selected });
+												}}
 												defaultValue={field.value as string}
 											/>
 											<FormMessage />
