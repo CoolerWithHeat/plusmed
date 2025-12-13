@@ -18,7 +18,6 @@ export default function Pharmacies() {
 
 	const { data } = useFetchClincsSlugs();
 
-	console.log(data);
 
 	return (
 		<div className="py-8">
