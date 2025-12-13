@@ -4,6 +4,9 @@ import CalendarIcon from "@/components/icons/calendar";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
 import CallDialog from "./call-dialog";
+import ShareIcon from "@/components/icons/share";
+import MessageIcon from "@/components/icons/message";
+import CollIcon from "@/components/icons/coll";
 
 interface UserProfileActionsProps {
 	onShare?: () => void;
@@ -28,8 +31,9 @@ export default function UserProfileActions({
 	const location = useLocation();
 
 	const handleShare = () => {
+		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
 		copyToClipboard(
-			location.pathname,
+			fullUrl,
 			"landing-parts.doctor-profile.link-copied",
 		);
 		onShare?.();
@@ -42,14 +46,14 @@ export default function UserProfileActions({
 				className="bg-primary hover:bg-sp-primary-hover rounded-xl"
 				onClick={handleShare}
 			>
-				<Share2 className="w-5 h-5" />
+				<ShareIcon />
 			</Button>
 			<Button
 				size="icon-xl"
 				className="bg-primary hover:bg-sp-primary-hover rounded-xl"
 				onClick={onMessage}
 			>
-				<MessageCircleMore className="w-5 h-5" />
+				<MessageIcon />
 			</Button>
 			<CallDialog
 				doctorName={doctorName}
@@ -61,7 +65,7 @@ export default function UserProfileActions({
 					size="icon-xl"
 					className="bg-primary hover:bg-sp-primary-hover rounded-xl"
 				>
-					<Phone className="w-5 h-5" />
+					<CollIcon />
 				</Button>
 			</CallDialog>
 			<Button
