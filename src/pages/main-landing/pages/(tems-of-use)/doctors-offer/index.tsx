@@ -31,7 +31,6 @@ export default function DoctorsPublicOffer() {
 			<h1 className="text-2xl font-semibold">
 				{t("layout.footer.doctors-public-offer")}
 			</h1>
-
 			<div className="flex flex-col gap-4 text-foreground leading-relaxed">
 				<p>
 					{t("landing-parts.terms-of-use.doctors-offer.offer.intro.readCarefully")}

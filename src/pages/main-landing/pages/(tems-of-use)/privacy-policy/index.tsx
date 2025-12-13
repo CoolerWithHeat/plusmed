@@ -28,33 +28,21 @@ export default function PrivacyPolicy() {
 				</BreadcrumbList>
 			</Breadcrumb>
 
-			<h1 className="text-2xl font-semibold">
-				{t("privacyPolicy.title")}
-			</h1>
+			<h1 className="text-2xl font-semibold">{t("privacyPolicy.title")}</h1>
 
 			<div className="flex flex-col gap-4 text-foreground leading-relaxed">
-				<p>
-					{t("privacyPolicy.intro.paragraph1")}
-                </p>
-				<p>
-					{t("privacyPolicy.intro.paragraph2")}
-				</p>
+				<p>{t("privacyPolicy.intro.paragraph1")}</p>
+				<p>{t("privacyPolicy.intro.paragraph2")}</p>
 
-				<p>
-					{t("privacyPolicy.intro.paragraph3")}
-				</p>
+				<p>{t("privacyPolicy.intro.paragraph3")}</p>
 
-				<p>
-					{t("privacyPolicy.intro.paragraph4")}
-				</p>
+				<p>{t("privacyPolicy.intro.paragraph4")}</p>
 
 				<h2 className="text-xl font-medium mt-4">
 					{t("privacyPolicy.section1.title")}
 				</h2>
 
-				<p>
-					{t("privacyPolicy.section1.intro")}
-				</p>
+				<p>{t("privacyPolicy.section1.intro")}</p>
 
 				<h3 className="text-lg font-medium mt-3">
 					{t("privacyPolicy.section1.identifiers.title")}
@@ -77,24 +65,22 @@ export default function PrivacyPolicy() {
 				</h3>
 
 				<p>
-					<strong>{t("privacyPolicy.section1.geolocation.general.label")}</strong> {t("privacyPolicy.section1.geolocation.general.text")}
+					<strong>{t("privacyPolicy.section1.geolocation.general.label")}</strong>{" "}
+					{t("privacyPolicy.section1.geolocation.general.text")}
 				</p>
 
 				<p>
-					<strong>{t("privacyPolicy.section1.geolocation.gps.label")}</strong> {t("privacyPolicy.section1.geolocation.gps.text")}
+					<strong>{t("privacyPolicy.section1.geolocation.gps.label")}</strong>{" "}
+					{t("privacyPolicy.section1.geolocation.gps.text")}
 				</p>
 
 				<h3 className="text-lg font-medium mt-3">
 					{t("privacyPolicy.section1.purchases.title")}
 				</h3>
 
-				<p>
-					{t("privacyPolicy.section1.purchases.text")}
-				</p>
+				<p>{t("privacyPolicy.section1.purchases.text")}</p>
 
-				<p>
-					{t("privacyPolicy.section1.autoCollected")}
-				</p>
+				<p>{t("privacyPolicy.section1.autoCollected")}</p>
 
 				<ul className="list-disc ml-6 space-y-1">
 					<li>{t("privacyPolicy.section1.autoCollectedItems.0")}</li>
@@ -107,9 +93,7 @@ export default function PrivacyPolicy() {
 					{t("privacyPolicy.section1.howWeUse.title")}
 				</h3>
 
-				<p>
-					{t("privacyPolicy.section1.howWeUse.text")}
-				</p>
+				<p>{t("privacyPolicy.section1.howWeUse.text")}</p>
 				<h3 className="text-lg font-medium mt-3">
 					{t("privacyPolicy.section1.authentication.title")}
 				</h3>
@@ -117,25 +101,20 @@ export default function PrivacyPolicy() {
 				<p>
 					{t("privacyPolicy.section1.authentication.intro")}
 
-				<ul className="list-disc ml-6 space-y-1">
-					<li>{t("privacyPolicy.section1.authentication.items.0")}</li>
-					<li>{t("privacyPolicy.section1.authentication.items.1")}</li>
-					<li>{t("privacyPolicy.section1.authentication.items.2")}</li>
-				</ul>
-
+					<ul className="list-disc ml-6 space-y-1">
+						<li>{t("privacyPolicy.section1.authentication.items.0")}</li>
+						<li>{t("privacyPolicy.section1.authentication.items.1")}</li>
+						<li>{t("privacyPolicy.section1.authentication.items.2")}</li>
+					</ul>
 				</p>
 
-				<p>
-					{t("privacyPolicy.section1.authentication.dataUsed")}
-				</p>
+				<p>{t("privacyPolicy.section1.authentication.dataUsed")}</p>
 
 				<h3 className="text-lg font-medium mt-3">
 					{t("privacyPolicy.section1.serviceProvision.title")}
 				</h3>
 
-				<p>
-					{t("privacyPolicy.section1.serviceProvision.intro")}
-				</p>
+				<p>{t("privacyPolicy.section1.serviceProvision.intro")}</p>
 
 				<ul className="list-disc ml-6 space-y-1">
 					<li>{t("privacyPolicy.section1.serviceProvision.items.0")}</li>
@@ -145,13 +124,9 @@ export default function PrivacyPolicy() {
 					<li>{t("privacyPolicy.section1.serviceProvision.items.4")}</li>
 				</ul>
 
-				<p>
-					{t("privacyPolicy.section1.serviceProvision.visibleInfo")}
-				</p>
+				<p>{t("privacyPolicy.section1.serviceProvision.visibleInfo")}</p>
 
-				<p>
-					{t("privacyPolicy.section1.serviceProvision.defaultSettings")}
-				</p>
+				<p>{t("privacyPolicy.section1.serviceProvision.defaultSettings")}</p>
 
 				<ul className="list-disc ml-6 space-y-1">
 					<li>{t("privacyPolicy.section1.serviceProvision.visibleItems.0")}</li>
@@ -160,33 +135,26 @@ export default function PrivacyPolicy() {
 					<li>{t("privacyPolicy.section1.serviceProvision.visibleItems.3")}</li>
 				</ul>
 
-				<p>
-					{t("privacyPolicy.section1.serviceProvision.doctorVisibility")}
-				</p>
+				<p>{t("privacyPolicy.section1.serviceProvision.doctorVisibility")}</p>
+
+				<p>{t("privacyPolicy.section1.serviceProvision.contactNotification")}</p>
+
+				<p>{t("privacyPolicy.section1.serviceProvision.publicMessages")}</p>
 
 				<p>
-					{t("privacyPolicy.section1.serviceProvision.contactNotification")}
-				</p>
-
-				<p>
-					{t("privacyPolicy.section1.serviceProvision.publicMessages")}
-				</p>
-
-				<p>
-					<strong>{t("privacyPolicy.section1.serviceProvision.addressBookAccess.title")}</strong> {t("privacyPolicy.section1.serviceProvision.addressBookAccess.text")}
+					<strong>
+						{t("privacyPolicy.section1.serviceProvision.addressBookAccess.title")}
+					</strong>{" "}
+					{t("privacyPolicy.section1.serviceProvision.addressBookAccess.text")}
 				</p>
 
 				<h2 className="text-xl font-medium mt-4">
 					{t("privacyPolicy.section2.title")}
 				</h2>
 
-				<p>
-					{t("privacyPolicy.section2.paragraph1")}
-				</p>
+				<p>{t("privacyPolicy.section2.paragraph1")}</p>
 
-				<p>
-					{t("privacyPolicy.section2.paragraph2")}
-				</p>
+				<p>{t("privacyPolicy.section2.paragraph2")}</p>
 
 				<h3 className="text-lg font-medium mt-3">
 					{t("privacyPolicy.section2.permissions.title")}
@@ -205,19 +173,73 @@ export default function PrivacyPolicy() {
 				</p>
 
 				<ul className="list-disc ml-6 space-y-1">
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.0.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.0.text")}</li>
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.1.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.1.text")}</li>
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.2.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.2.text")}</li>
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.3.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.3.text")}</li>
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.4.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.4.text")}</li>
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.5.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.5.text")}</li>
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.6.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.6.text")}</li>
-					<li><strong>{t("privacyPolicy.section2.permissions.item3.androidPermissions.7.title")}</strong> {t("privacyPolicy.section2.permissions.item3.androidPermissions.7.text")}</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.0.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.0.text")}
+					</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.1.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.1.text")}
+					</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.2.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.2.text")}
+					</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.3.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.3.text")}
+					</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.4.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.4.text")}
+					</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.5.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.5.text")}
+					</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.6.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.6.text")}
+					</li>
+					<li>
+						<strong>
+							{t(
+								"privacyPolicy.section2.permissions.item3.androidPermissions.7.title",
+							)}
+						</strong>{" "}
+						{t("privacyPolicy.section2.permissions.item3.androidPermissions.7.text")}
+					</li>
 				</ul>
 
-				<p>
-					{t("privacyPolicy.section2.permissions.item3.googleAuth")}
-				</p>
+				<p>{t("privacyPolicy.section2.permissions.item3.googleAuth")}</p>
 				<h2 className="text-xl font-medium mt-4">
 					{t("privacyPolicy.section3.title")}
 				</h2>
@@ -303,9 +325,7 @@ export default function PrivacyPolicy() {
 					{t("privacyPolicy.section5.title")}
 				</h2>
 
-				<p>
-					{t("privacyPolicy.section5.intro")}
-				</p>
+				<p>{t("privacyPolicy.section5.intro")}</p>
 
 				<ul className="list-disc ml-6 space-y-1">
 					<li>{t("privacyPolicy.section5.rights.0")}</li>
@@ -313,20 +333,14 @@ export default function PrivacyPolicy() {
 					<li>{t("privacyPolicy.section5.rights.2")}</li>
 				</ul>
 
-				<p>
-					{t("privacyPolicy.section5.appeal")}
-				</p>
+				<p>{t("privacyPolicy.section5.appeal")}</p>
 				<h2 className="text-xl font-medium mt-4">
 					{t("privacyPolicy.section5.subsection1.title")}
 				</h2>
 
-				<p>
-					{t("privacyPolicy.section5.subsection1.paragraph1")}
-				</p>
+				<p>{t("privacyPolicy.section5.subsection1.paragraph1")}</p>
 
-				<p>
-					{t("privacyPolicy.section5.subsection1.paragraph2")}
-				</p>
+				<p>{t("privacyPolicy.section5.subsection1.paragraph2")}</p>
 
 				<ul className="list-disc ml-6 space-y-1">
 					<li>{t("privacyPolicy.section5.subsection1.recommendations.0")}</li>
@@ -334,13 +348,9 @@ export default function PrivacyPolicy() {
 					<li>{t("privacyPolicy.section5.subsection1.recommendations.2")}</li>
 				</ul>
 
-				<p>
-					{t("privacyPolicy.section5.subsection1.paragraph3")}
-				</p>
+				<p>{t("privacyPolicy.section5.subsection1.paragraph3")}</p>
 
-				<p className="mt-4">
-					{t("privacyPolicy.section5.contactInfo")}
-				</p>
+				<p className="mt-4">{t("privacyPolicy.section5.contactInfo")}</p>
 			</div>
 		</div>
 	);

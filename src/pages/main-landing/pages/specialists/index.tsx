@@ -2,6 +2,7 @@
 
 import { MoveRight, Search } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import { H2 } from "@/components/typography";
@@ -23,6 +24,7 @@ import { SelectProfession } from "./_components/select-profesion";
 
 const Specialists = () => {
 	const navigate = useNavigate();
+	const { t } = useTranslation();
 	const { addQueryParams, queryParams } = useQueryParamUtils();
 	const [selectedProfession, setSelectedProfession] = useState<string>(
 		queryParams.profesion,
@@ -34,7 +36,7 @@ const Specialists = () => {
 	}
 
 	return (
-		<section className="overflow-hidden py-6">
+		<section className="overflow-hidden py-2">
 			<div className="container mx-auto">
 				<div className="*:my-3">
 					<Breadcrumb>
@@ -50,7 +52,7 @@ const Specialists = () => {
 					</Breadcrumb>
 
 					<H2 className="border-none font-montserrat lg:text-xl md:text-[18px] text-[16px] py-0">
-						Barcha mutaxasislar
+						{t("landing-parts.specialists.all-specialists")}
 					</H2>
 				</div>
 				<div className="flex flex-col gap-3">
