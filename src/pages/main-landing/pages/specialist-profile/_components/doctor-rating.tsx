@@ -148,7 +148,7 @@ export function DoctorRating({
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.rate-doctor")}
 				</h3>
-				<div className="bg-neutral-subtle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
+				<div className="bg-neutral-subtitle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
 					<div className="w-full flex justify-between items-center px-4">
 						<Rating
 							value={userRating}

@@ -210,7 +210,7 @@ export default function CallDialog({
 							))}
 							<CarouselItem className="pl-2 basis-full">
 								<div className="bg-gray-100 rounded-2xl p-5 min-h-[180px] flex items-center justify-center border-2 border-dashed border-gray-300">
-									<p className="text-primary font-medium font-montserrat text-2xl">
+									<p className="text-primary font-medium font-montserrat text-lg">
 										{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
 									</p>
 								</div>

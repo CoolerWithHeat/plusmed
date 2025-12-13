@@ -70,7 +70,7 @@
 	--destructive-foreground: 210 20% 98%;
 	--border: 220 13% 91%;
 	--input: 220 13% 91%;
-	--text-color: 218 100% 7% 1;
+	--text-saturation: 218 100% 7% 1;
 	--vibe-pure-pink: 345 80% 98%;
 	--line: hsla(218, 100%, 7%, 0.08);
 
@@ -82,7 +82,6 @@
 	--chart-5: 27 87% 67%;
 
 	/* Additional UI colors */
-	--veil: 348, 81%, 94%, 1;
 	--vibrant-orange: 34 94% 30%;
 	--levender: 267.69 95.12% 91.96%;
 	--breadcrumb-inactive: 216 23.81% 95.88%;
@@ -98,7 +97,7 @@
 	/* Brand colors */
 	--danger: 349 90% 48%;
 	--danger-dark: 349 65% 31%;
-	--neutral-subtle: 0 0% 93% / 0.5;
+	--neutral-subtitle: 0 0% 93% / 0.5;
 	--text-secondary: 218 100% 7% / 0.5;
 
 	/* Specialist profile colors */
@@ -147,7 +146,6 @@
 	--chart-4: 280 65% 60%;
 	--chart-5: 340 75% 55%;
 
-	--veil: 348, 81%, 94%, 1;
 	--levender: 267.69 95.12% 91.96%;
 	--vibrant-orange: 34 94% 30%;
 	--breadcrumb-inactive: 216 23.81% 95.88%;
