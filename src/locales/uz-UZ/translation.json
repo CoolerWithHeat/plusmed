@@ -1,303 +1,381 @@
 {
-	"navigationLinks": {
-		"home": "Bosh sahifa",
-		"doctors": "Shifokorlar",
-		"pharmacies": "Dorixonalar",
-		"clinics": "Klinikalar",
-		"medicines": "Dorilar",
-		"news": "Yangiliklar",
-		"users": "Foydalanuvchilar",
-		"general-page": "Bosh sahifa",
-		"credits-cards": "Mening kartalarim",
-		"appointment": "Mening qabullarim",
-		"schedule-appointment": "Qabulga yozilish",
-		"documents": "Mening hujjatlarim",
-		"payment-history": "To'lovlar tarixi",
-		"prescriptions": "Mening retseptlarim",
-		"settings": "Sozlamalar"
-	},
-	"actions": {
-		"login": "Kirish",
-		"sign-up": "Roʻyxatdan oʻtish"
-	},
-	"layout": {
-		"footer": {
-			"mail": "Pochta",
-			"technical-support": "Texnik yordam",
-			"address": "Manzil",
-			"address-description": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A, Mo'jal: Mehmonxona GARNET",
-			"working-hours": "Ish vaqti",
-			"weekdays": "Dushanba-Juma",
-			"navigation-1-subtitle": "Navigatsiya",
-			"main-page": "Bosh sahifa",
-			"login": "Kirish",
-			"contacts": "Kontaktlar",
-			"company-registration": "Kompaniya ro'yxatdan o'tish",
-			"navigation-2-subtitle": "Bemorlar uchun",
-			"doctors": "Shifokorlar",
-			"pharmacies": "Dorixonalar",
-			"clinics": "Klinikalar",
-			"medicines": "Dorilar",
-			"symptoms": "Semptomlar",
-			"treatments": "Muolajalar",
-			"news": "Yangiliklar",
-			"navigation-3-subtitle": "Foydalanish qoidalari",
-			"privacy-policy": "Maxfiylik siyosati",
-			"doctors-public-offer": "Shifokor ommaviy ofertasi",
-			"patients-public-offer": "Bemor ommaviy ofertasi",
-			"description": "Saytga tagdim etilgan ma'lumotlar bemorga tashxis qo'yish va davolash uchun ishlatilishi mumkin emas va shifokorning o'rnini bosa olmaydi.",
-			"copyright": "Barcha huquqlar himoyalangan."
-		}
-	},
-	"landing-parts": {
-		"hero": {
-			"title": "Zamonaviy Tibbiyot Sizning Qo'lingizda",
-			"description": "Mutaxassislar bilan Internet orqali videoqo'ng'iroq formatida to'g'ridan-to'g'ri bog'lanish imkoniyati. Xuddi an'anaviy qabuldagidek, yuzma-yuz muloqot qiling.",
-			"cta": "Shifokor qabuliga yozilish"
-		},
-		"specialists-carousel": {
-			"title": "Sizni nima bezovta qiladi?",
-			"diabetes": "Irsiy kasallik",
-			"heart": "Yurakdagi muammolar",
-			"skin": "Teri kasalliklari",
-			"gynecological": "Ginekologik muammolar",
-			"headache": "Bosh og'rig'i",
-			"lung": "O'pka kasalligi",
-			"hormonal": " Gormonal kasalliklar",
-			"tooth": "Tish og'rig'i",
-			"sugary-diabetes": "Qandli diabet"
-		},
-		"terms-of-use": {
-			"doctors-offer": {
-				"offer": {
-					"intro": {
-						"readCarefully": "Ushbu ofertaning matnini diqqat bilan o‘qishingizga qat'iyan iltimos qilamiz...",
-						"disagreeAdvice": "Rozilik bildirmasangiz, PLUSMED tizimi xizmatlaridan foydalanishdan voz kechishingiz shart.",
-						"title": "O'zbekiston tibbiyot xodimlari uchun OFERTA",
-						"purpose": "Hamkorlik shartnomasini tuzish maqsadida shaxsiy ma'lumotlarni qayta ishlashga...",
-						"legalStatus": "Ushbu hujjat PLUSMED tizimi tomonidan berilgan ofertadir...",
-						"companyInfo": "«TeleDoctor» MChJ...",
-						"publicationInfo": "Tanishish www.plusmed.uz veb-saytida joylashtirish orqali amalga oshiriladi.",
-						"lawReference": "Shartnoma O'zbekiston Respublikasining «Shaxsiy ma'lumotlar to‘g‘risida»gi Qonuniga muvofiq ishlab chiqilgan.",
-						"acceptanceDefinition": "Ro'yxatdan o'tish va ma'lumotlarni taqdim etish to'liq va shartsiz qabul qilish hisoblanadi."
-					},
-					"applicantConfirmations": {
-						"dataAccuracy": "Arizachi shaxsiy ma'lumotlarning to'g'riligini tasdiqlaydi...",
-						"riskAcceptance": "Xatolar bilan bog'liq barcha tijorat xavflarini o'z zimmasiga oladi..."
-					},
-					"definitions": {
-						"serviceXmed": "PLUSMED Xizmati — dasturiy-apparat majmuasi...",
-						"applicant": "Arizachi — ish joyi va tegishli hujjatlarga ega bo'lgan tibbiyot xodimi."
-					},
-					"subject": {
-						"title": "SHARTNOMA MAVZUSI",
-						"obligation": "Arizachi shaxsiy ma'lumotlarni taqdim etadi, Kompaniya — ko'rib chiqadi va hamkorlikni taklif qiladi."
-					},
-					"rightsAndDuties": {
-						"applicant": {
-							"title": "Arizachining huquq va majburiyatlari",
-							"readOffer": "Shartnoma tuzishdan oldin shartlarni o'qish.",
-							"accurateInfo": "To'g'ri va haqiqiy ma'lumotlarni ko'rsatish.",
-							"consentToProcessing": "Shaxsiy ma'lumotlarni qayta ishlashga rozilik berish.",
-							"uploadDocuments": "Hujjatlarning asl nusxalarining rangli skanerlarini taqdim etish.",
-							"dismissalNotice": "Ishdan bo'shatilganda PLUSMED ga 3 kun ichida xabar berish.",
-							"workplaceUpdate": "Har 6 oyda ish joyidan olingan ma'lumotnomani yuklash.",
-							"specialistStatus": "«Mutaxassis» maqomini olish maslahat berish uchun xizmatdan foydalanish huquqini beradi."
-						},
-						"company": {
-							"title": "Kompaniyaning huquq va majburiyatlari",
-							"processData": "Ma'lumotlarni 10 ish kuni ichida qayta ishlash.",
-							"notifyDecision": "PLUSMED/SMS/Email orqali xabar berish.",
-							"rightToRefuse": "Kompaniya izohsiz rad etish huquqiga ega.",
-							"notResponsible": "Kompaniya mutaxassis xizmatlarining sifatiga javobgar emas.",
-							"approveApplicant": "Tasdiqlanganda elektron shartnoma taqdim etish."
-						}
-					},
-					"confidentiality": {
-						"title": "MAXFIYLIK",
-						"keepSecret": "Kompaniya ma'lumotlarni maxfiy saqlashni majburiyatini oladi.",
-						"thirdPartyTransfer": "Uchinchi shaxslarga o'tkazish — faqat arizachining roziligi bilan.",
-						"mutualConfidentiality": "Ikkala tomon ham maxfiylikni saqlashni majburiyatini oladi."
-					},
-					"liability": {
-						"title": "TOMONLARNING JAVOBGARLIGI",
-						"lawReference": "Javobgarlik O'zbekiston Respublikasi qonunchiligi bilan belgilanadi."
-					},
-					"forceMajeure": {
-						"title": "KUCH-MAYOR (FORCE-MAJEURE)",
-						"definition": "Tomonlar kuch mayor holatlari yuzaga kelganda javobgar bo'lmaydi.",
-						"delay": "Bajarish muddatlari bunday holatlar davomida uzaytiriladi.",
-						"notice": "Tomon ikkinchi tomonga 3 kun ichida xabar berishi shart."
-					},
-					"otherConditions": {
-						"title": "BOSHQA SHARTLAR",
-						"publicContract": "Shartnoma ochiq va veb-saytda joylashgan.",
-						"conclusionProcedure": "Kirish qismida tavsiflangan tartibda tuziladi.",
-						"duration": "Shartnoma muddatsiz, 3 ish kuni oldindan ogohlantirish bilan bekor qilinadi.",
-						"attachments": "Qo'shimcha bitimlar ajralmas qism hisoblanadi.",
-						"disputeNegotiation": "Nizolar muzokaralar orqali hal qilinadi.",
-						"courtProcedure": "Hal qilinmasa — sud tartibida ko'rib chiqiladi.",
-						"claimPeriod": "Da'volarni ko'rib chiqish muddati — 15 ish kuni."
-					}
-				}
-			}
-		},
-		"onlineAdvice": {
-			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
-			"cta": "Shifokor qabuliga yozilish",
-			"slides": {
-				"slide1": {
-					"title": "Ilova ichida tezkor xabar almashish",
-					"description": "Savollarni yuboring, yangilanishlarni ulashing yoki shifokoringizdan xavfsiz chat orqali ko‘rsatmalar oling."
-				},
-				"slide2": {
-					"title": "24/7 Shifokor bilan bog‘lanish",
-					"description": "Xavfsiz telemeditsina platformasi orqali uyingizdan istalgan vaqtda professional shifokorlar bilan bog‘laning."
-				}
-			}
-		},
-		"online-consulution": {
-			"ways-to-use-online-consultation": "Onlayn maslahat xizmatidan foydalanish usullari"
-		},
-		"specialists": {
-			"title": "Mutaxassisni tanlang",
-			"gynecologist": "Ginekolog",
-			"pediatrician": "Pediatr",
-			"urologist": "Urolog",
-			"otorhinolaryngology": "ENT (Otorinolaringologiya)",
-			"endocrinologist": "Endokrinolog",
-			"dermatovenerologist": "Dermatovenerolog",
-			"allergist": "Allergolog",
-			"neurologist": "Nevrolog",
-			"psychologist": "Psixolog",
-			"gastroenterologist": "Gastroenterolog",
-			"therapist": "Terapevt",
-			"otolaryngologist": "Otorinolaringolog",
-			"gynecologist-description": "Ayolning salomatligini nazorat qiluvchi mutaxassis",
-			"pediatrician-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
-			"urologist-description": "Genitourinar mutaxassisi",
-			"otorhinolaryngology-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
-			"endocrinologist-description": "Gormonal kasalliklar mutaxassisi",
-			"dermatovenerologist-description": "Terining kasalliklarini davolash mutaxassisi",
-			"allergist-description": "Allergolog - allergik kasalliklarni aniqlash va davolashga ixtisoslashgan shifokor.",
-			"neurologist-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
-			"psychologist-description": "Ruhiy salomatlik mutaxassisi",
-			"gastroenterologist-description": "Yurak mutaxassisi",
-			"therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
-			"otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
-			"all-specialists": "Barcha mutaxassislar"
-		},
-		"pharmacies": {
-			"title": "Barcha dorixonalar",
-			"work-hours": "Ish vaqti",
-			"address": "Manzil"
-		},
-		"doctor-profile": {
-			"male": "Erkak",
-			"female": "Ayol",
-			"specialization": "Yo'nalishi:",
-			"experience": "Tajriba:",
-			"consultation-language": "Qabul tili",
-			"consultation-price": "Konsultatsiya narxi",
-			"appointment-times": "Qabul vaqtlari",
-			"updated": "Yangilangan:",
-			"link-copied": "Havola nusxalandi!",
-			"rating": "Reyting",
-			"comments": "sharhlar",
-			"ratings": "reytinglar",
-			"filter-by-ratings": "Baholar bo'yicha filterlash",
-			"rate-doctor": "Shifokorga baho bering",
-			"submit-feedback": "Fikr bildirish",
-			"rating-filter": {
-				"excellent": "A'lo",
-				"good": "Yaxshi",
-				"average": "O'rta",
-				"unsatisfied": "Qoniqarsiz",
-				"bad": "Yomon"
-			},
-			"call-dialog": {
-				"consultation-rate": "1 daqiqalik tibbiy maslahat narxi: 7,000 UZS",
-				"charge-per-minute": "Har bir daqiqa uchun hisobingizdan 7,000 UZS yechib olinadi.",
-				"average-call-cost": "Shifokor bilan video qo'ng'iroqning o'rtacha narxi: 70,000 UZS",
-				"total-balance": "Umumiy balans",
-				"add-new-card": "Yangi karta qo'shish",
-				"call-button": "Chaqiruv"
-			},
-			"about-doctor": {
-				"title": "Shifokor haqida",
-				"education": "Ta'lim",
-				"work-history": "Ish tarixi"
-			},
-			"reviews": {
-				"show-more": "Ko'proq ko'rsatish",
-				"show-less": "Kamroq ko'rsatish"
-			},
-			"related-specialists": {
-				"title": "Eng tajribali urologik hastaliklar shifokorlari"
-			}
-		},
-		"expert-card": {
-			"direction": "Yo'nalish:",
-			"experience": "Tajriba:",
-			"chat": "Chat",
-			"call": "Qo'ng'iroq"
-		}
-	},
-	"dashboard" : {
-   	    "general": {
-		  "hello": "Salom",
-		  "height": "Bo‘y",
-		  "weight": "Vazn",
-		  "heart": "Yurak urishi",
-		  "blood-pressure": "Qon bosimi",
-		  "balans": "Balans",
-		  "recharge": "Hisobni to‘ldirish",
-		  "quick": "Tezkor o‘tish",
-		  "doctors": "Mening shifokorlarim"
-		}
+  "navigationLinks": {
+    "home": "Bosh sahifa",
+    "doctors": "Shifokorlar",
+    "pharmacies": "Dorixonalar",
+    "clinics": "Klinikalar",
+    "medicines": "Dorilar",
+    "news": "Yangiliklar",
+    "users": "Foydalanuvchilar",
+    "general-page": "Bosh sahifa",
+    "credits-cards": "Mening kartalarim",
+    "appointment": "Mening qabullarim",
+    "schedule-appointment": "Qabulga yozilish",
+    "documents": "Mening hujjatlarim",
+    "payment-history": "To'lovlar tarixi",
+    "prescriptions": "Mening retseptlarim",
+    "settings": "Sozlamalar"
+  },
+  "actions": {
+    "login": "Kirish",
+    "sign-up": "Roʻyxatdan oʻtish"
+  },
+  "layout": {
+    "footer": {
+      "mail": "Pochta",
+      "technical-support": "Texnik yordam",
+      "address": "Manzil",
+      "address-description": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A, Mo'jal: Mehmonxona GARNET",
+      "working-hours": "Ish vaqti",
+      "weekdays": "Dushanba-Juma",
+      "navigation-1-subtitle": "Navigatsiya",
+      "main-page": "Bosh sahifa",
+      "login": "Kirish",
+      "contacts": "Kontaktlar",
+      "company-registration": "Kompaniya ro'yxatdan o'tish",
+      "navigation-2-subtitle": "Bemorlar uchun",
+      "doctors": "Shifokorlar",
+      "pharmacies": "Dorixonalar",
+      "clinics": "Klinikalar",
+      "medicines": "Dorilar",
+      "symptoms": "Semptomlar",
+      "treatments": "Muolajalar",
+      "news": "Yangiliklar",
+      "navigation-3-subtitle": "Foydalanish qoidalari",
+      "privacy-policy": "Maxfiylik siyosati",
+      "doctors-public-offer": "Shifokor ommaviy ofertasi",
+      "patients-public-offer": "Bemor ommaviy ofertasi",
+      "description": "Saytga tagdim etilgan ma'lumotlar bemorga tashxis qo'yish va davolash uchun ishlatilishi mumkin emas va shifokorning o'rnini bosa olmaydi.",
+      "copyright": "Barcha huquqlar himoyalangan."
+    }
+  },
+  "landing-parts": {
+    "hero": {
+      "title": "Zamonaviy Tibbiyot Sizning Qo'lingizda",
+      "description": "Mutaxassislar bilan Internet orqali videoqo'ng'iroq formatida to'g'ridan-to'g'ri bog'lanish imkoniyati. Xuddi an'anaviy qabuldagidek, yuzma-yuz muloqot qiling.",
+      "cta": "Shifokor qabuliga yozilish"
     },
-	
-	"auth": {
-		"login": {
-			"title": "Kirish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
-			"inputPhone": "Telefon raqam",
-			"inputPassword": "Parol yarating",
-			"inputPlaceholder": "Parolni kiriting",
-			"loginButton": "Kirish",
-			"createAccaunt": "Akkaunt yaratish",
-			"or": "yoki",
-			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
-			"loginWithApple": "Apple bilan ro'yxatdan o'tish"
-		},
-		"register": {
-			"title": "Kirish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
-			"inputPhone": "Telefon raqam",
-			"inputPassword": "Parol yarating",
-			"inputPlaceholder": "Parolni kiriting",
-			"loginButton": "Kirish",
-			"createAccaunt": "Akkaunt yaratish",
-			"or": "yoki",
-			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
-			"loginWithApple": "Apple bilan ro'yxatdan o'tish"
-		},
-		"register_by_doctor": {
-			"fullname": "To'liq ism sharif",
-			"birhtDay": "Tug'ilgan kun",
-			"gender": "Jinsi",
-			"gender_male": "Erkak",
-			"gender_famely": "Ayol",
-			"expert": "Mutaxassisligi",
-			"experens": "Tajriba",
-			"password": "Parol",
-			"password_reset": "Parolni tasdiqlang"
-		},
-		"verfy_otp": {
-			"title": "Kodni kiriting",
-			"text": "Tasdiqlash kodi **6556 raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.",
-			"expatriateTime": "Amal qilish vaqti: ",
-			"submit_Button": "Tasdiqlash"
-		}
-	}
+    "specialists-carousel": {
+      "title": "Sizni nima bezovta qiladi?",
+      "diabetes": "Irsiy kasallik",
+      "heart": "Yurakdagi muammolar",
+      "skin": "Teri kasalliklari",
+      "gynecological": "Ginekologik muammolar",
+      "headache": "Bosh og'rig'i",
+      "lung": "O'pka kasalligi",
+      "hormonal": " Gormonal kasalliklar",
+      "tooth": "Tish og'rig'i",
+      "sugary-diabetes": "Qandli diabet"
+    },
+    "terms-of-use": {
+      "doctors-offer": {
+        "offer": {
+          "intro": {
+            "readCarefully": "Ushbu ofertaning matnini diqqat bilan o‘qishingizga qat'iyan iltimos qilamiz...",
+            "disagreeAdvice": "Rozilik bildirmasangiz, PLUSMED tizimi xizmatlaridan foydalanishdan voz kechishingiz shart.",
+            "title": "O'zbekiston tibbiyot xodimlari uchun OFERTA",
+            "purpose": "Hamkorlik shartnomasini tuzish maqsadida shaxsiy ma'lumotlarni qayta ishlashga...",
+            "legalStatus": "Ushbu hujjat PLUSMED tizimi tomonidan berilgan ofertadir...",
+            "companyInfo": "«TeleDoctor» MChJ...",
+            "publicationInfo": "Tanishish www.plusmed.uz veb-saytida joylashtirish orqali amalga oshiriladi.",
+            "lawReference": "Shartnoma O'zbekiston Respublikasining «Shaxsiy ma'lumotlar to‘g‘risida»gi Qonuniga muvofiq ishlab chiqilgan.",
+            "acceptanceDefinition": "Ro'yxatdan o'tish va ma'lumotlarni taqdim etish to'liq va shartsiz qabul qilish hisoblanadi."
+          },
+          "applicantConfirmations": {
+            "dataAccuracy": "Arizachi shaxsiy ma'lumotlarning to'g'riligini tasdiqlaydi...",
+            "riskAcceptance": "Xatolar bilan bog'liq barcha tijorat xavflarini o'z zimmasiga oladi..."
+          },
+          "definitions": {
+            "serviceXmed": "PLUSMED Xizmati — dasturiy-apparat majmuasi...",
+            "applicant": "Arizachi — ish joyi va tegishli hujjatlarga ega bo'lgan tibbiyot xodimi."
+          },
+          "subject": {
+            "title": "SHARTNOMA MAVZUSI",
+            "obligation": "Arizachi shaxsiy ma'lumotlarni taqdim etadi, Kompaniya — ko'rib chiqadi va hamkorlikni taklif qiladi."
+          },
+          "rightsAndDuties": {
+            "applicant": {
+              "title": "Arizachining huquq va majburiyatlari",
+              "readOffer": "Shartnoma tuzishdan oldin shartlarni o'qish.",
+              "accurateInfo": "To'g'ri va haqiqiy ma'lumotlarni ko'rsatish.",
+              "consentToProcessing": "Shaxsiy ma'lumotlarni qayta ishlashga rozilik berish.",
+              "uploadDocuments": "Hujjatlarning asl nusxalarining rangli skanerlarini taqdim etish.",
+              "dismissalNotice": "Ishdan bo'shatilganda PLUSMED ga 3 kun ichida xabar berish.",
+              "workplaceUpdate": "Har 6 oyda ish joyidan olingan ma'lumotnomani yuklash.",
+              "specialistStatus": "«Mutaxassis» maqomini olish maslahat berish uchun xizmatdan foydalanish huquqini beradi."
+            },
+            "company": {
+              "title": "Kompaniyaning huquq va majburiyatlari",
+              "processData": "Ma'lumotlarni 10 ish kuni ichida qayta ishlash.",
+              "notifyDecision": "PLUSMED/SMS/Email orqali xabar berish.",
+              "rightToRefuse": "Kompaniya izohsiz rad etish huquqiga ega.",
+              "notResponsible": "Kompaniya mutaxassis xizmatlarining sifatiga javobgar emas.",
+              "approveApplicant": "Tasdiqlanganda elektron shartnoma taqdim etish."
+            }
+          },
+          "confidentiality": {
+            "title": "MAXFIYLIK",
+            "keepSecret": "Kompaniya ma'lumotlarni maxfiy saqlashni majburiyatini oladi.",
+            "thirdPartyTransfer": "Uchinchi shaxslarga o'tkazish — faqat arizachining roziligi bilan.",
+            "mutualConfidentiality": "Ikkala tomon ham maxfiylikni saqlashni majburiyatini oladi."
+          },
+          "liability": {
+            "title": "TOMONLARNING JAVOBGARLIGI",
+            "lawReference": "Javobgarlik O'zbekiston Respublikasi qonunchiligi bilan belgilanadi."
+          },
+          "forceMajeure": {
+            "title": "KUCH-MAYOR (FORCE-MAJEURE)",
+            "definition": "Tomonlar kuch mayor holatlari yuzaga kelganda javobgar bo'lmaydi.",
+            "delay": "Bajarish muddatlari bunday holatlar davomida uzaytiriladi.",
+            "notice": "Tomon ikkinchi tomonga 3 kun ichida xabar berishi shart."
+          },
+          "otherConditions": {
+            "title": "BOSHQA SHARTLAR",
+            "publicContract": "Shartnoma ochiq va veb-saytda joylashgan.",
+            "conclusionProcedure": "Kirish qismida tavsiflangan tartibda tuziladi.",
+            "duration": "Shartnoma muddatsiz, 3 ish kuni oldindan ogohlantirish bilan bekor qilinadi.",
+            "attachments": "Qo'shimcha bitimlar ajralmas qism hisoblanadi.",
+            "disputeNegotiation": "Nizolar muzokaralar orqali hal qilinadi.",
+            "courtProcedure": "Hal qilinmasa — sud tartibida ko'rib chiqiladi.",
+            "claimPeriod": "Da'volarni ko'rib chiqish muddati — 15 ish kuni."
+          }
+        }
+      },
+
+      "patient-public-offer": {
+        "title": "Bemorlar uchun ommaviy oferta",
+        "introduction": {
+          "readCarefully": "Ushbu oferta matnini diqqat bilan o'qishingiz so'raladi, agar biron-bir bandiga rozi bo'lmasangiz, PlusMed tizimida taklif etilayotgan xizmatlardan foydalanishdan voz kechishingiz tavsiya etiladi.",
+          "agreementTitle": "Tavsiya xarakteridagi tibbiy xizmatlarni olish uchun PlusMed xizmatidan pullik foydalanish shartnomasi — O F E R T A",
+          "legalStatus": "Ushbu hujjat tegishli yuridik kuchga ega bo'lgan ommaviy oferta bo'lib, PlusMed xizmatidan foydalanish qoidalarini tartibga soladi, TeleDoctor MChJ nomidan, cheksiz shaxslarga, keyinroq tavsiflangan shartlarda PlusMed xizmati orqali tavsiya xarakteridagi tibbiy xizmatlarni ko'rsatish uchun Shartnoma tuzish niyati to'g'risida.",
+          "parties": "Shartnoma tomonlari TeleDoctor MChJ va sog'liq muammosini hal qilish uchun yo'nalish/maslahat/xulosaga murojaat qilgan jismoniy shaxs, o'z manfaatlari yoki uchinchi shaxs manfaatlarida (keyingi o'rinlarda «Bemor»).",
+          "publication": "Foydalanuvchini oferta bilan tanishtirilishi uning amaldagi versiyasini Saytda joylashtirish orqali amalga oshiriladi: www.plusmed.uz",
+          "acceptance": "Ushbu Oferta shartlarini to'liq va so'zsiz qabul qilish Foydalanuvchi tomonidan quyidagi harakatlarni amalga oshirish hisoblanadi: Saytda ro'yxatdan o'tish, kompaniyaning maxfiylik siyosati bilan birga ushbu oferta shartlariga rozilik belgilarini qo'yish. Mutaxassis bilan maslahatlashish holatida — PlusMed Xizmatlari uchun oldindan to'lov kiritish.",
+          "conclusion": "Shartnoma tomonlar o'rtasida shartnomaning barcha muhim shartlari bo'yicha kelishuvga erishilgan taqdirda tuzilgan hisoblanadi. Shartnoma PlusMed Xizmatlariga murojaat qilgan taqdirda har bir foydalanuvchi bilan tuziladi."
+        },
+        "userObligations": {
+          "title": "Foydalanuvchi majburiyatlari",
+          "capacity": "O'zining huquqi va layoqatliligini tasdiqlaydi va unga yuklatilgan majburiyatlar uchun javobgarlikni anglaydi.",
+          "dataAccuracy": "O'zining shaxsiy ma'lumotlari va ularning to'g'riligini tasdiqlaydi.",
+          "commercialRisks": "Shartnoma bo'yicha to'lov bilan bog'liq tijorat xavflarini o'z zimmasiga oladi.",
+          "ageRestrictions": "Yosh chegaralari bilan tanish (18 yoshgacha ota-onalar/vasiylar orqali murojaat).",
+          "respectfulTreatment": "Shifokorga hurmatli munosabatda bo'lishni saqlaydi.",
+          "speechEtiquette": "Nutq odob-axloq qoidalariga rioya qiladi.",
+          "dressCode": "Onlayn-maslahatda kiyim-kechak qoidalariga rioya qiladi."
+        },
+        "serviceProvision": {
+          "informedConsent": "Foydalanuvchiga xizmat ko'rsatish elektron hujjat shaklida tavsiya xarakteridagi maslahatlarga xabardor qilingan ixtiyoriy rozilik rasmiylashtirilgan taqdirda amalga oshiriladi.",
+          "anonymousConsultation": "Foydalanuvchi teletibbiyot texnologiyalaridan foydalangan holda anonim pullik tavsiya xarakteridagi boshlang'ich maslahat olishi mumkin. Xizmatlarni anonim olish tartibi Shaxsiy kabinetda mavjud.",
+          "communicationConsent": "Foydalanuvchi SMS va Email orqali axborot va reklama xabarlarini olishga rozilik beradi.",
+          "offerChanges": "Foydalanuvchi oferta PlusMed tomonidan bir tomonlama SMS yoki www.plusmed.uz sayti orqali xabarnoma bilan 30 kundan kechiktirmay o'zgartirilishi mumkinligiga rozi bo'ladi."
+        },
+        "definitions": {
+          "title": "1. Tavsiya xarakteridagi tibbiy xizmatlarni olish shartnomasi",
+          "intro": "Ushbu Shartnoma maqsadlari uchun quyidagi tushunchalar qo'llaniladi:",
+          "telemedicineService": "PlusMed Teletibbiyot xizmati — tavsiya xarakteridagi maslahat tibbiy xizmatlarini ko'rsatish uchun platforma.",
+          "service": "Xizmat — shifokorning o'z vakolatiga kiradigan masalalar bo'yicha og'zaki yoki yozma maslahati.",
+          "patient": "Bemor — xizmatlarni oladigan jismoniy shaxs.",
+          "user": "Foydalanuvchi — PlusMed xizmati bilan shartnoma tuzuvchi shaxs.",
+          "doctor": "Shifokor — oliy tibbiy ma'lumotga ega bo'lgan, tavsiya xarakteridagi xizmatlarni ko'rsatuvchi shaxs."
+        },
+        "subject": {
+          "title": "2. Shartnoma predmeti",
+          "mainObligation": "Shifokor tavsiya xarakteridagi og'zaki yoki yozma maslahatlashish bo'yicha pullik boshlang'ich xizmatlarni ko'rsatishni o'z zimmasiga oladi. Foydalanuvchi shartnomaga muvofiq xizmatlar uchun to'laydi.",
+          "serviceDelivery": "Shifokorlar PlusMed yordamida masofadan turib xizmat ko'rsatadilar. Foydalanuvchi xizmatlar uchun to'lov qilish uchun kartadan mablag' yechib olinishiga rozilik beradi. Maslahat tavsiya xarakterida bo'lib, mustaqil davolash harakatlari uchun javobgarlik foydalanuvchi zimmasida."
+        },
+        "serviceConditions": {
+          "title": "3. Xizmatlarni ko'rsatish tartibi va shartlari",
+          "registration": "Xizmatlarni olish uchun foydalanuvchi PlusMed-da ro'yxatdan o'tadi. Shifokorlar va xizmatlar narxi to'g'risidagi ma'lumotlar www.plusmed.uz saytida mavjud. Agar foydalanuvchi 7 kun ichida da'vo bildirmasa, xizmat ko'rsatilgan hisoblanadi. Rad etish yoki onlayn bo'lmagan taqdirda — 2-20% jarima qo'llaniladi."
+        },
+        "technicalIssues": {
+          "title": "4. Texnik masalalar",
+          "requirements": "Xizmatlar kamera va mikrofon bilan onlayn ravishda kompyuter, mobil qurilmalar yordamida ko'rsatiladi. Foydalanuvchi uskunaning PlusMed talablariga muvofiqligi uchun javobgardir."
+        },
+        "pricing": {
+          "title": "5. Narx va to'lov tartibi",
+          "cost": "Xizmatlar narxi har bir shifokorning profilida ko'rsatilgan. To'lov TeleDoctor MChJ hisobiga naqdsiz amalga oshiriladi. Xizmat mablag'lar hisobga tushgandan keyin to'langan hisoblanadi."
+        },
+        "rightsAndDuties": {
+          "title": "6. Tomonlarning huquq va majburiyatlari",
+          "plusmedObligations": "PlusMed ishonchli ma'lumotlarni taqdim etishni, hurmatli munosabatni nazorat qilishni va maxfiylikni saqlashni o'z zimmasiga oladi.",
+          "plusmedRights": "PlusMed foydalanuvchidan ma'lumot olish va xizmatlar uchun mukofot olish huquqiga ega.",
+          "userObligations": "Foydalanuvchi xizmatlar uchun to'lashi, sayt qoidalariga rioya qilishi, shartnoma bo'yicha majburiyatlarni bajarishi shart.",
+          "userRights": "Foydalanuvchi xizmatlarni olish, sharh qoldirish va shifokor tavsiyalariga amal qilish huquqiga ega."
+        },
+        "confidentiality": {
+          "title": "7. Maxfiylik",
+          "obligation": "PlusMed bemor haqidagi ma'lumotlarni sir saqlashni o'z zimmasiga oladi, uzatish faqat bemorning roziligi bilan mumkin."
+        },
+        "liability": {
+          "title": "8. Tomonlarning javobgarligi",
+          "doctorLiability": "Shifokorlar xizmatlar sifati uchun javobgardir. PlusMed faqat shifokor va bemor o'rtasidagi onlayn aloqa sifati uchun javob beradi."
+        },
+        "forceMajeure": {
+          "title": "9. Fors-major",
+          "definition": "Hech bir tomon yengib bo'lmaydigan kuch holatlari tufayli majburiyatlarni bajarmaslik uchun javobgar emas. Bajarish muddatlari fors-major davri uchun uzaytiriladi."
+        },
+        "otherConditions": {
+          "title": "10. Boshqa shartlar",
+          "contractNature": "Shartnoma ommaviy bo'lib, muddatsiz amal qiladi, 1 kunlik xabarnoma bilan bekor qilinishi mumkin. Barcha qo'shimcha kelishuvlar ajralmas qism hisoblanadi. Nizolar avval muzokaralar yo'li bilan, keyin sud orqali hal qilinadi."
+        }
+      }
+    },
+    "onlineAdvice": {
+      "title": "Onlayn maslahat xizmatidan foydalanish usullari",
+      "cta": "Shifokor qabuliga yozilish",
+      "slides": {
+        "slide1": {
+          "title": "Ilova ichida tezkor xabar almashish",
+          "description": "Savollarni yuboring, yangilanishlarni ulashing yoki shifokoringizdan xavfsiz chat orqali ko‘rsatmalar oling."
+        },
+        "slide2": {
+          "title": "24/7 Shifokor bilan bog‘lanish",
+          "description": "Xavfsiz telemeditsina platformasi orqali uyingizdan istalgan vaqtda professional shifokorlar bilan bog‘laning."
+        }
+      }
+    },
+    "online-consulution": {
+      "ways-to-use-online-consultation": "Onlayn maslahat xizmatidan foydalanish usullari"
+    },
+    "specialists": {
+      "title": "Mutaxassisni tanlang",
+      "gynecologist": "Ginekolog",
+      "pediatrician": "Pediatr",
+      "urologist": "Urolog",
+      "otorhinolaryngology": "ENT (Otorinolaringologiya)",
+      "endocrinologist": "Endokrinolog",
+      "dermatovenerologist": "Dermatovenerolog",
+      "allergist": "Allergolog",
+      "neurologist": "Nevrolog",
+      "psychologist": "Psixolog",
+      "gastroenterologist": "Gastroenterolog",
+      "therapist": "Terapevt",
+      "otolaryngologist": "Otorinolaringolog",
+      "gynecologist-description": "Ayolning salomatligini nazorat qiluvchi mutaxassis",
+      "pediatrician-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
+      "urologist-description": "Genitourinar mutaxassisi",
+      "otorhinolaryngology-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
+      "endocrinologist-description": "Gormonal kasalliklar mutaxassisi",
+      "dermatovenerologist-description": "Terining kasalliklarini davolash mutaxassisi",
+      "allergist-description": "Allergolog - allergik kasalliklarni aniqlash va davolashga ixtisoslashgan shifokor.",
+      "neurologist-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
+      "psychologist-description": "Ruhiy salomatlik mutaxassisi",
+      "gastroenterologist-description": "Yurak mutaxassisi",
+      "therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
+      "otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
+      "all-specialists": "Barcha mutaxassislar"
+    },
+    "pharmacies": {
+      "title": "Barcha dorixonalar",
+      "work-hours": "Ish vaqti",
+      "address": "Manzil"
+    },
+    "doctor-profile": {
+      "male": "Erkak",
+      "female": "Ayol",
+      "specialization": "Yo'nalishi:",
+      "experience": "Tajriba:",
+      "consultation-language": "Qabul tili",
+      "consultation-price": "Konsultatsiya narxi",
+      "appointment-times": "Qabul vaqtlari",
+      "updated": "Yangilangan:",
+      "link-copied": "Havola nusxalandi!",
+      "rating": "Reyting",
+      "comments": "sharhlar",
+      "ratings": "reytinglar",
+      "filter-by-ratings": "Baholar bo'yicha filterlash",
+      "rate-doctor": "Shifokorga baho bering",
+      "submit-feedback": "Fikr bildirish",
+      "rating-filter": {
+        "excellent": "A'lo",
+        "good": "Yaxshi",
+        "average": "O'rta",
+        "unsatisfied": "Qoniqarsiz",
+        "bad": "Yomon"
+      },
+      "call-dialog": {
+        "consultation-rate": "1 daqiqalik tibbiy maslahat narxi: 7,000 UZS",
+        "charge-per-minute": "Har bir daqiqa uchun hisobingizdan 7,000 UZS yechib olinadi.",
+        "average-call-cost": "Shifokor bilan video qo'ng'iroqning o'rtacha narxi: 70,000 UZS",
+        "total-balance": "Umumiy balans",
+        "add-new-card": "Yangi karta qo'shish",
+        "call-button": "Chaqiruv"
+      },
+      "about-doctor": {
+        "title": "Shifokor haqida",
+        "education": "Ta'lim",
+        "work-history": "Ish tarixi"
+      },
+      "reviews": {
+        "show-more": "Ko'proq ko'rsatish",
+        "show-less": "Kamroq ko'rsatish"
+      },
+      "related-specialists": {
+        "title": "Eng tajribali urologik hastaliklar shifokorlari"
+      }
+    },
+    "expert-card": {
+      "direction": "Yo'nalish:",
+      "experience": "Tajriba:",
+      "chat": "Chat",
+      "call": "Qo'ng'iroq"
+    }
+  },
+  "dashboard": {
+    "general": {
+      "hello": "Salom",
+      "height": "Bo‘y",
+      "weight": "Vazn",
+      "heart": "Yurak urishi",
+      "blood-pressure": "Qon bosimi",
+      "balans": "Balans",
+      "recharge": "Hisobni to‘ldirish",
+      "quick": "Tezkor o‘tish",
+      "doctors": "Mening shifokorlarim"
+    }
+  },
+
+  "auth": {
+    "login": {
+      "title": "Kirish",
+      "text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+      "inputPhone": "Telefon raqam",
+      "inputPassword": "Parol yarating",
+      "inputPlaceholder": "Parolni kiriting",
+      "loginButton": "Kirish",
+      "createAccaunt": "Akkaunt yaratish",
+      "or": "yoki",
+      "loginWithGoogle": "Google bilan ro'yxatdan o'tish",
+      "loginWithApple": "Apple bilan ro'yxatdan o'tish"
+    },
+    "register": {
+      "title": "Kirish",
+      "text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+      "inputPhone": "Telefon raqam",
+      "inputPassword": "Parol yarating",
+      "inputPlaceholder": "Parolni kiriting",
+      "loginButton": "Kirish",
+      "createAccaunt": "Akkaunt yaratish",
+      "or": "yoki",
+      "loginWithGoogle": "Google bilan ro'yxatdan o'tish",
+      "loginWithApple": "Apple bilan ro'yxatdan o'tish"
+    },
+    "register_by_doctor": {
+      "fullname": "To'liq ism sharif",
+      "birhtDay": "Tug'ilgan kun",
+      "gender": "Jinsi",
+      "gender_male": "Erkak",
+      "gender_famely": "Ayol",
+      "expert": "Mutaxassisligi",
+      "experens": "Tajriba",
+      "password": "Parol",
+      "password_reset": "Parolni tasdiqlang"
+    },
+    "verfy_otp": {
+      "title": "Kodni kiriting",
+      "text": "Tasdiqlash kodi **6556 raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.",
+      "expatriateTime": "Amal qilish vaqti: ",
+      "submit_Button": "Tasdiqlash"
+    }
+  }
 }

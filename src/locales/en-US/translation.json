@@ -1,303 +1,381 @@
 {
-	"navigationLinks": {
-		"home": "Home",
-		"doctors": "Doctors",
-		"pharmacies": "Pharmacies",
-		"clinics": "Clinics",
-		"medicines": "Medicines",
-		"news": "News",
-		"general-page": "General",
-		"credits-cards": "My Cards",
-		"appointment": "My Appointments",
-		"schedule-appointment": "Schedule Appointment",
-		"documents": "My Documents",
-		"payment-history": "Payment History",
-		"prescriptions": "My Prescriptions",
-		"settings": "Settings",
-		"users": "Users"
-	},
-	"actions": {
-		"login": "Log In",
-		"sign-up": "Sign up"
-	},
-	"layout": {
-		"footer": {
-			"technical-support": "Technical Support",
-			"mail": "Mail",
-			"address": "Address",
-			"address-description": "Uzbekistan, Tashkent, Yashnobod district, Sarbon street 1A, landmark: Mehmonxona GARNET",
-			"working-hours": "Working hours",
-			"weekdays": "Monday-Friday",
-			"navigation-1-subtitle": "Navigation",
-			"main-page": "Main page",
-			"login": "Log In",
-			"contacts": "Contacts",
-			"company-registration": "Company registration",
-			"navigation-2-subtitle": "For patients",
-			"doctors": "Doctors",
-			"pharmacies": "Pharmacies",
-			"clinics": "Clinics",
-			"medicines": "Medicines",
-			"symptoms": "Symptoms",
-			"treatments": "Treatments",
-			"news": "News",
-			"navigation-3-subtitle": "Terms of Use",
-			"privacy-policy": "Privacy policy",
-			"doctors-public-offer": "Doctor's public offer",
-			"patients-public-offer": "Patient's public offer",
-			"description": "The information provided on this page cannot be used for patient diagnosis or treatment and cannot replace the advice of a physician.",
-			"copyright": "All rights reserved."
-		}
-	},
-	"landing-parts": {
-		"hero": {
-			"title": "Modern Medicine at Your Fingertips",
-			"description": "Connect directly with specialists via online video calls. Communicate face to face just like a traditional appointment.",
-			"cta": "Book a Doctor Appointment"
-		},
-		"specialists-carousel": {
-			"title": "What bothers you?",
-			"diabetes": "Hereditary disease",
-			"heart": "Heart problems",
-			"skin": "Skin diseases",
-			"gynecological": "Gynecological problems",
-			"headache": "Headache",
-			"lung": "Lung disease",
-			"hormonal": "Hormonal disorders",
-			"tooth": "Toothache",
-			"sugary-diabetes": "Disorders"
-		},
-		"onlineAdvice": {
-			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
-			"cta": "Shifokor qabuliga yozilish",
-			"slides": {
-				"slide1": {
-					"title": "Easy In-App Messaging",
-					"description": "Send questions, share updates, or receive instructions directly from your doctor in a secure chat environment."
-				},
-				"slide2": {
-					"title": "24/7 Doctor Access",
-					"description": "Connect with professional doctors anytime from your home using our secure telemedicine platform."
-				}
-			}
-		},
-		"online-consulution": {
-			"ways-to-use-online-consultation": "Ways to use the online consultation service"
-		},
-		"specialists": {
-			"title": "CHOOSE A SPECIALIST",
-			"gynecologist": "Gynecologist",
-			"pediatrician": "Pediatrician",
-			"urologist": "Urologist",
-			"otorhinolaryngology": "ENT (Otorhinolaryngology)",
-			"endocrinologist": "Endocrinologist",
-			"dermatovenerologist": "Dermatovenerologist",
-			"allergist": "Allergist",
-			"neurologist": "Neurologist",
-			"psychologist": "Psychologist",
-			"gastroenterologist": "Gastroenterologist",
-			"therapist": "Therapist",
-			"otolaryngologist": "Otolaryngologist",
-			"gynecologist-description": "A specialist who monitors a woman's health",
-			"pediatrician-description": "A specialist who monitors a child's health",
-			"urologist-description": "Genitourinary specialist",
-			"otorhinolaryngology-description": "Consultation and treatment with otorhinolaryngologists.",
-			"endocrinologist-description": "Hormonal diseases specialist",
-			"dermatovenerologist-description": "Skin disease specialist",
-			"allergist-description": "An allergist is a doctor who specializes in the diagnosis and treatment of allergic diseases.",
-			"neurologist-description": "Child protection and care specialist",
-			"psychologist-description": "Mental health professional",
-			"gastroenterologist-description": "Heart specialist",
-			"therapist-description": "Specialist in dealing with movement system disorders",
-			"otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
-			"all-specialists": "All experts"
-		},
-		"pharmacies": {
-			"title": "All pharmacies",
-			"work-hours": "Work Hours",
-			"address": "Address"
-		},
-		"doctor-profile": {
-			"male": "Male",
-			"female": "Female",
-			"specialization": "Specialization:",
-			"experience": "Experience:",
-			"consultation-language": "Consultation language",
-			"consultation-price": "Consultation price",
-			"appointment-times": "Appointment times",
-			"updated": "Updated:",
-			"link-copied": "Link copied to clipboard!",
-			"rating": "Rating",
-			"comments": "comments",
-			"ratings": "ratings",
-			"filter-by-ratings": "Filter by ratings",
-			"rate-doctor": "Rate the doctor",
-			"submit-feedback": "Submit feedback",
-			"rating-filter": {
-				"excellent": "Excellent",
-				"good": "Good",
-				"average": "Average",
-				"unsatisfied": "Unsatisfactory",
-				"bad": "Bad"
-			},
-			"call-dialog": {
-				"consultation-rate": "1 minute medical consultation rate: 7,000 UZS",
-				"charge-per-minute": "7,000 UZS will be charged from your account per minute.",
-				"average-call-cost": "Average video call cost with doctor: 70,000 UZS",
-				"total-balance": "Total balance",
-				"add-new-card": "Add new card",
-				"call-button": "Call"
-			},
-			"about-doctor": {
-				"title": "About the doctor",
-				"education": "Education",
-				"work-history": "Work history"
-			},
-			"reviews": {
-				"show-more": "Show more",
-				"show-less": "Show less"
-			},
-			"related-specialists": {
-				"title": "Most experienced urological disease specialists"
-			},
-			"expert-card": {
-				"direction": "Specialization:",
-				"experience": "Experience:",
-				"chat": "Chat",
-				"call": "Call"
-			}
-		},
-		"terms-of-use": {
-			"doctors-offer": {
-				"offer": {
-					"intro": {
-						"readCarefully": "You are strongly advised to carefully read the text of this offer...",
-						"disagreeAdvice": "If you disagree, you must refrain from using PLUSMED system services.",
-						"title": "OFFER for medical professionals of Uzbekistan",
-						"purpose": "For processing personal data to conclude a cooperation agreement...",
-						"legalStatus": "This document is an offer made by the PLUSMED system...",
-						"companyInfo": "TeleDoctor LLC...",
-						"publicationInfo": "Familiarization is done by publishing on the website www.plusmed.uz",
-						"lawReference": "The agreement is developed according to the Law of the Republic of Uzbekistan 'On Personal Data'.",
-						"acceptanceDefinition": "Registration and provision of data is considered full and unconditional acceptance."
-					},
-					"applicantConfirmations": {
-						"dataAccuracy": "The Applicant confirms the accuracy of personal data...",
-						"riskAcceptance": "Accepts all commercial risks associated with errors..."
-					},
-					"definitions": {
-						"serviceXmed": "PLUSMED Service — a software-hardware complex...",
-						"applicant": "Applicant — a medical professional with a workplace and relevant documents."
-					},
-					"subject": {
-						"title": "SUBJECT OF THE AGREEMENT",
-						"obligation": "The Applicant provides personal data, the Company — reviews and offers cooperation."
-					},
-					"rightsAndDuties": {
-						"applicant": {
-							"title": "Rights and Duties of the Applicant",
-							"readOffer": "Read the terms before concluding the agreement.",
-							"accurateInfo": "Provide accurate and true information.",
-							"consentToProcessing": "Consent to the processing of personal data.",
-							"uploadDocuments": "Provide color scans of original documents.",
-							"dismissalNotice": "Notify PLUSMED of dismissal within 3 days.",
-							"workplaceUpdate": "Upload workplace certificate every 6 months.",
-							"specialistStatus": "Obtaining 'Specialist' status grants the right to use the service for consultations."
-						},
-						"company": {
-							"title": "Rights and Duties of the Company",
-							"processData": "Process data within 10 working days.",
-							"notifyDecision": "Inform via PLUSMED/SMS/Email.",
-							"rightToRefuse": "The Company has the right to refuse without explanation.",
-							"notResponsible": "The Company is not responsible for the quality of the specialist's services.",
-							"approveApplicant": "Upon approval, provide an electronic agreement."
-						}
-					},
-					"confidentiality": {
-						"title": "CONFIDENTIALITY",
-						"keepSecret": "The Company undertakes to keep data confidential.",
-						"thirdPartyTransfer": "Transfer to third parties — only with the applicant's consent.",
-						"mutualConfidentiality": "Both parties undertake to maintain confidentiality."
-					},
-					"liability": {
-						"title": "LIABILITY OF THE PARTIES",
-						"lawReference": "Liability is determined by the legislation of the Republic of Uzbekistan."
-					},
-					"forceMajeure": {
-						"title": "FORCE MAJEURE",
-						"definition": "The parties are not liable under circumstances of force majeure.",
-						"delay": "Performance deadlines are extended for the duration of such circumstances.",
-						"notice": "A party must notify the other within 3 days."
-					},
-					"otherConditions": {
-						"title": "OTHER CONDITIONS",
-						"publicContract": "The agreement is public and published on the website.",
-						"conclusionProcedure": "Concluded in the manner described in the preamble.",
-						"duration": "The agreement is indefinite, termination with 3 working days notice.",
-						"attachments": "Additional agreements are an integral part.",
-						"disputeNegotiation": "Disputes are resolved through negotiations.",
-						"courtProcedure": "If not settled — court proceedings.",
-						"claimPeriod": "Claim review period — 15 working days."
-					}
-				}
-			}
-		}
-	},
-    "dashboard" : {
-      "general" : {
-		"hello" :"Hello",
-		"height" :"Height",
-		"weight" :"Weight",
-		"heart" : "Heart rate",
-		"blood-pressure" : "Blood pressure",
-		"balans" : "Balans",
-		"recharge" : "Recharge the account",
-		"quick" : "Quick Access",
-		"doctors" : "My doctors"
-	  }
+  "navigationLinks": {
+    "home": "Home",
+    "doctors": "Doctors",
+    "pharmacies": "Pharmacies",
+    "clinics": "Clinics",
+    "medicines": "Medicines",
+    "news": "News",
+    "general-page": "General",
+    "credits-cards": "My Cards",
+    "appointment": "My Appointments",
+    "schedule-appointment": "Schedule Appointment",
+    "documents": "My Documents",
+    "payment-history": "Payment History",
+    "prescriptions": "My Prescriptions",
+    "settings": "Settings",
+    "users": "Users"
+  },
+  "actions": {
+    "login": "Log In",
+    "sign-up": "Sign up"
+  },
+  "layout": {
+    "footer": {
+      "technical-support": "Technical Support",
+      "mail": "Mail",
+      "address": "Address",
+      "address-description": "Uzbekistan, Tashkent, Yashnobod district, Sarbon street 1A, landmark: Mehmonxona GARNET",
+      "working-hours": "Working hours",
+      "weekdays": "Monday-Friday",
+      "navigation-1-subtitle": "Navigation",
+      "main-page": "Main page",
+      "login": "Log In",
+      "contacts": "Contacts",
+      "company-registration": "Company registration",
+      "navigation-2-subtitle": "For patients",
+      "doctors": "Doctors",
+      "pharmacies": "Pharmacies",
+      "clinics": "Clinics",
+      "medicines": "Medicines",
+      "symptoms": "Symptoms",
+      "treatments": "Treatments",
+      "news": "News",
+      "navigation-3-subtitle": "Terms of Use",
+      "privacy-policy": "Privacy policy",
+      "doctors-public-offer": "Doctor's public offer",
+      "patients-public-offer": "Patient's public offer",
+      "description": "The information provided on this page cannot be used for patient diagnosis or treatment and cannot replace the advice of a physician.",
+      "copyright": "All rights reserved."
+    }
+  },
+  "landing-parts": {
+    "hero": {
+      "title": "Modern Medicine at Your Fingertips",
+      "description": "Connect directly with specialists via online video calls. Communicate face to face just like a traditional appointment.",
+      "cta": "Book a Doctor Appointment"
     },
+    "specialists-carousel": {
+      "title": "What bothers you?",
+      "diabetes": "Hereditary disease",
+      "heart": "Heart problems",
+      "skin": "Skin diseases",
+      "gynecological": "Gynecological problems",
+      "headache": "Headache",
+      "lung": "Lung disease",
+      "hormonal": "Hormonal disorders",
+      "tooth": "Toothache",
+      "sugary-diabetes": "Disorders"
+    },
+    "onlineAdvice": {
+      "title": "Onlayn maslahat xizmatidan foydalanish usullari",
+      "cta": "Shifokor qabuliga yozilish",
+      "slides": {
+        "slide1": {
+          "title": "Easy In-App Messaging",
+          "description": "Send questions, share updates, or receive instructions directly from your doctor in a secure chat environment."
+        },
+        "slide2": {
+          "title": "24/7 Doctor Access",
+          "description": "Connect with professional doctors anytime from your home using our secure telemedicine platform."
+        }
+      }
+    },
+    "online-consulution": {
+      "ways-to-use-online-consultation": "Ways to use the online consultation service"
+    },
+    "specialists": {
+      "title": "CHOOSE A SPECIALIST",
+      "gynecologist": "Gynecologist",
+      "pediatrician": "Pediatrician",
+      "urologist": "Urologist",
+      "otorhinolaryngology": "ENT (Otorhinolaryngology)",
+      "endocrinologist": "Endocrinologist",
+      "dermatovenerologist": "Dermatovenerologist",
+      "allergist": "Allergist",
+      "neurologist": "Neurologist",
+      "psychologist": "Psychologist",
+      "gastroenterologist": "Gastroenterologist",
+      "therapist": "Therapist",
+      "otolaryngologist": "Otolaryngologist",
+      "gynecologist-description": "A specialist who monitors a woman's health",
+      "pediatrician-description": "A specialist who monitors a child's health",
+      "urologist-description": "Genitourinary specialist",
+      "otorhinolaryngology-description": "Consultation and treatment with otorhinolaryngologists.",
+      "endocrinologist-description": "Hormonal diseases specialist",
+      "dermatovenerologist-description": "Skin disease specialist",
+      "allergist-description": "An allergist is a doctor who specializes in the diagnosis and treatment of allergic diseases.",
+      "neurologist-description": "Child protection and care specialist",
+      "psychologist-description": "Mental health professional",
+      "gastroenterologist-description": "Heart specialist",
+      "therapist-description": "Specialist in dealing with movement system disorders",
+      "otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
+      "all-specialists": "All experts"
+    },
+    "pharmacies": {
+      "title": "All pharmacies",
+      "work-hours": "Work Hours",
+      "address": "Address"
+    },
+    "doctor-profile": {
+      "male": "Male",
+      "female": "Female",
+      "specialization": "Specialization:",
+      "experience": "Experience:",
+      "consultation-language": "Consultation language",
+      "consultation-price": "Consultation price",
+      "appointment-times": "Appointment times",
+      "updated": "Updated:",
+      "link-copied": "Link copied to clipboard!",
+      "rating": "Rating",
+      "comments": "comments",
+      "ratings": "ratings",
+      "filter-by-ratings": "Filter by ratings",
+      "rate-doctor": "Rate the doctor",
+      "submit-feedback": "Submit feedback",
+      "rating-filter": {
+        "excellent": "Excellent",
+        "good": "Good",
+        "average": "Average",
+        "unsatisfied": "Unsatisfactory",
+        "bad": "Bad"
+      },
+      "call-dialog": {
+        "consultation-rate": "1 minute medical consultation rate: 7,000 UZS",
+        "charge-per-minute": "7,000 UZS will be charged from your account per minute.",
+        "average-call-cost": "Average video call cost with doctor: 70,000 UZS",
+        "total-balance": "Total balance",
+        "add-new-card": "Add new card",
+        "call-button": "Call"
+      },
+      "about-doctor": {
+        "title": "About the doctor",
+        "education": "Education",
+        "work-history": "Work history"
+      },
+      "reviews": {
+        "show-more": "Show more",
+        "show-less": "Show less"
+      },
+      "related-specialists": {
+        "title": "Most experienced urological disease specialists"
+      },
+      "expert-card": {
+        "direction": "Specialization:",
+        "experience": "Experience:",
+        "chat": "Chat",
+        "call": "Call"
+      }
+    },
+    "terms-of-use": {
+      "doctors-offer": {
+        "offer": {
+          "intro": {
+            "readCarefully": "You are strongly advised to carefully read the text of this offer...",
+            "disagreeAdvice": "If you disagree, you must refrain from using PLUSMED system services.",
+            "title": "OFFER for medical professionals of Uzbekistan",
+            "purpose": "For processing personal data to conclude a cooperation agreement...",
+            "legalStatus": "This document is an offer made by the PLUSMED system...",
+            "companyInfo": "TeleDoctor LLC...",
+            "publicationInfo": "Familiarization is done by publishing on the website www.plusmed.uz",
+            "lawReference": "The agreement is developed according to the Law of the Republic of Uzbekistan 'On Personal Data'.",
+            "acceptanceDefinition": "Registration and provision of data is considered full and unconditional acceptance."
+          },
+          "applicantConfirmations": {
+            "dataAccuracy": "The Applicant confirms the accuracy of personal data...",
+            "riskAcceptance": "Accepts all commercial risks associated with errors..."
+          },
+          "definitions": {
+            "serviceXmed": "PLUSMED Service — a software-hardware complex...",
+            "applicant": "Applicant — a medical professional with a workplace and relevant documents."
+          },
+          "subject": {
+            "title": "SUBJECT OF THE AGREEMENT",
+            "obligation": "The Applicant provides personal data, the Company — reviews and offers cooperation."
+          },
+          "rightsAndDuties": {
+            "applicant": {
+              "title": "Rights and Duties of the Applicant",
+              "readOffer": "Read the terms before concluding the agreement.",
+              "accurateInfo": "Provide accurate and true information.",
+              "consentToProcessing": "Consent to the processing of personal data.",
+              "uploadDocuments": "Provide color scans of original documents.",
+              "dismissalNotice": "Notify PLUSMED of dismissal within 3 days.",
+              "workplaceUpdate": "Upload workplace certificate every 6 months.",
+              "specialistStatus": "Obtaining 'Specialist' status grants the right to use the service for consultations."
+            },
+            "company": {
+              "title": "Rights and Duties of the Company",
+              "processData": "Process data within 10 working days.",
+              "notifyDecision": "Inform via PLUSMED/SMS/Email.",
+              "rightToRefuse": "The Company has the right to refuse without explanation.",
+              "notResponsible": "The Company is not responsible for the quality of the specialist's services.",
+              "approveApplicant": "Upon approval, provide an electronic agreement."
+            }
+          },
+          "confidentiality": {
+            "title": "CONFIDENTIALITY",
+            "keepSecret": "The Company undertakes to keep data confidential.",
+            "thirdPartyTransfer": "Transfer to third parties — only with the applicant's consent.",
+            "mutualConfidentiality": "Both parties undertake to maintain confidentiality."
+          },
+          "liability": {
+            "title": "LIABILITY OF THE PARTIES",
+            "lawReference": "Liability is determined by the legislation of the Republic of Uzbekistan."
+          },
+          "forceMajeure": {
+            "title": "FORCE MAJEURE",
+            "definition": "The parties are not liable under circumstances of force majeure.",
+            "delay": "Performance deadlines are extended for the duration of such circumstances.",
+            "notice": "A party must notify the other within 3 days."
+          },
+          "otherConditions": {
+            "title": "OTHER CONDITIONS",
+            "publicContract": "The agreement is public and published on the website.",
+            "conclusionProcedure": "Concluded in the manner described in the preamble.",
+            "duration": "The agreement is indefinite, termination with 3 working days notice.",
+            "attachments": "Additional agreements are an integral part.",
+            "disputeNegotiation": "Disputes are resolved through negotiations.",
+            "courtProcedure": "If not settled — court proceedings.",
+            "claimPeriod": "Claim review period — 15 working days."
+          }
+        }
+      },
 
-	"auth": {
-		"login": {
-			"title": "Login",
-			"text": "Enter your phone number and password to sign in",
-			"inputPhone": "Phone number",
-			"inputPassword": "Enter password",
-			"loginButton": "Login",
-			"inputPlaceholder": "Enter password",
-			"createAccaunt": "Create an account",
-			"or": "or",
-			"loginWithGoogle": "Continue with Google",
-			"loginWithApple": "Continue with Apple"
-		},
-		"register": {
-			"title": "Register",
-			"text": "Enter your phone number and create a password to register",
-			"inputPhone": "Phone number",
-			"inputPassword": "Create a password",
-			"inputPlaceholder": "Enter password",
-			"loginButton": "Login",
-			"createAccaunt": "Already have an account?",
-			"or": "or",
-			"loginWithGoogle": "Sign up with Google",
-			"loginWithApple": "Sign up with Apple"
-		},
-		"register_by_doctor": {
-			"fullname": "Full name",
-			"birhtDay": "Date of birth",
-			"gender": "Gender",
-			"gender_male": "Male",
-			"gender_famely": "Female",
-			"expert": "Specialization",
-			"experens": "Work experience",
-			"password": "Password",
-			"password_reset": "Confirm password"
-		},
-		"verfy_otp": {
-			"title": "Enter Code",
-			"text": "A verification code has been sent to your number **6556. Please enter the code below.",
-			"expatriateTime": "Expiration time: ",
-			"submit_Button": "Verify"
-		}
-	}
+      "patient-public-offer": {
+        "title": "Patient Public Offer Agreement",
+        "introduction": {
+          "readCarefully": "Please carefully read the text of this offer. If you disagree with any provision, you are advised to refrain from using the services offered in the PlusMed system.",
+          "agreementTitle": "Agreement for paid use of PlusMed service to receive advisory medical services — PUBLIC OFFER",
+          "legalStatus": "This document is a public offer with appropriate legal force, regulating the rules for using the PlusMed service, represented by TeleDoctor LLC, addressed to an unlimited number of persons, regarding the intention to conclude an Agreement for the provision of advisory medical services through the PlusMed service under the conditions described below.",
+          "parties": "The parties to the Agreement are TeleDoctor LLC and an individual seeking consultation/direction/conclusion for health problem resolution, either in their own interests or in the interests of a third party (hereinafter 'Patient').",
+          "publication": "User familiarization with the offer is carried out by posting the current version on the Website at: www.plusmed.uz",
+          "acceptance": "Full and unconditional acceptance of the terms of this Offer is considered to be the User's actions: registration on the Website, marking consent to the terms of this offer including the company's privacy policy. In case of consultation with a specialist — prepayment for PlusMed Services.",
+          "conclusion": "The Agreement is considered concluded if the parties have reached agreement on all essential terms of the contract. The Agreement is concluded with each user in case of applying for PlusMed Services."
+        },
+        "userObligations": {
+          "title": "User Obligations",
+          "capacity": "Confirms their legal capacity and awareness of responsibilities imposed on them.",
+          "dataAccuracy": "Confirms their personal data and its accuracy.",
+          "commercialRisks": "Assumes commercial risks associated with payment under the Agreement.",
+          "ageRestrictions": "Familiar with age restrictions (under 18 years old must apply through parents/guardians).",
+          "respectfulTreatment": "Maintains respectful treatment of the doctor.",
+          "speechEtiquette": "Observes rules of speech etiquette.",
+          "dressCode": "Observes dress code during online consultation."
+        },
+        "serviceProvision": {
+          "informedConsent": "The provision of services to the User is carried out subject to the execution of informed voluntary consent for advisory consultations in the form of an electronic document.",
+          "anonymousConsultation": "The User can receive anonymous paid advisory primary consultation using telemedicine technologies. The procedure for anonymous receipt of Services is available in the Personal Account.",
+          "communicationConsent": "The User consents to receiving informational and advertising messages via SMS and Email.",
+          "offerChanges": "The User agrees that the offer may be changed unilaterally by PlusMed with notification via SMS or website www.plusmed.uz no later than 30 days."
+        },
+        "definitions": {
+          "title": "1. Agreement for Receiving Advisory Medical Services",
+          "intro": "For the purposes of this Agreement, the following concepts are used:",
+          "telemedicineService": "PlusMed Telemedicine Service — a platform for providing advisory medical services of an advisory nature.",
+          "service": "Service — oral or written consultation by a doctor on matters within their competence.",
+          "patient": "Patient — an individual receiving services.",
+          "user": "User — a person entering into an agreement with the PlusMed service.",
+          "doctor": "Doctor — a person with higher medical education providing advisory services."
+        },
+        "subject": {
+          "title": "2. Subject of the Agreement",
+          "mainObligation": "The Doctor undertakes to provide paid primary services for oral or written consultations of an advisory nature. The User pays for services according to the agreement.",
+          "serviceDelivery": "Doctors provide services remotely using PlusMed. The User consents to the debiting of funds from the card for payment of services. The consultation is advisory in nature, and the user bears responsibility for independent treatment actions."
+        },
+        "serviceConditions": {
+          "title": "3. Procedure and Conditions for Providing Services",
+          "registration": "To receive services, the user registers on PlusMed. Information about doctors and the cost of services is available on the website www.plusmed.uz. The service is considered rendered if within 7 days the user does not file a claim. In case of refusal or absence online — penalties of 2-20% apply."
+        },
+        "technicalIssues": {
+          "title": "4. Technical Issues",
+          "requirements": "Services are provided online using PCs, mobile devices, with camera and microphone. The User is responsible for the compliance of equipment with PlusMed requirements."
+        },
+        "pricing": {
+          "title": "5. Cost and Payment Procedure",
+          "cost": "The cost of services is indicated for each doctor in their profile. Payment is made cashless to the account of TeleDoctor LLC. The service is considered paid after funds are credited."
+        },
+        "rightsAndDuties": {
+          "title": "6. Rights and Obligations of the Parties",
+          "plusmedObligations": "PlusMed undertakes to provide accurate information, control respectful treatment, and maintain confidentiality.",
+          "plusmedRights": "PlusMed has the right to receive information from the user and remuneration for services.",
+          "userObligations": "The User is obliged to pay for services, comply with website rules, fulfill obligations under the agreement.",
+          "userRights": "The User has the right to receive services, leave reviews, and follow the doctor's recommendations."
+        },
+        "confidentiality": {
+          "title": "7. Confidentiality",
+          "obligation": "PlusMed undertakes to keep patient information confidential; transfer is possible only with the patient's consent."
+        },
+        "liability": {
+          "title": "8. Liability of the Parties",
+          "doctorLiability": "Doctors are responsible for the quality of services. PlusMed is only responsible for the quality of online communication between doctor and patient."
+        },
+        "forceMajeure": {
+          "title": "9. Force Majeure",
+          "definition": "No party is liable for non-performance of obligations due to force majeure circumstances. Performance deadlines are extended for the period of force majeure."
+        },
+        "otherConditions": {
+          "title": "10. Other Conditions",
+          "contractNature": "The Agreement is public, indefinite, may be terminated with 1 day notice. All additional agreements are an integral part. Disputes are resolved first through negotiations, then through court."
+        }
+      }
+    }
+  },
+  "dashboard": {
+    "general": {
+      "hello": "Hello",
+      "height": "Height",
+      "weight": "Weight",
+      "heart": "Heart rate",
+      "blood-pressure": "Blood pressure",
+      "balans": "Balans",
+      "recharge": "Recharge the account",
+      "quick": "Quick Access",
+      "doctors": "My doctors"
+    }
+  },
+
+  "auth": {
+    "login": {
+      "title": "Login",
+      "text": "Enter your phone number and password to sign in",
+      "inputPhone": "Phone number",
+      "inputPassword": "Enter password",
+      "loginButton": "Login",
+      "inputPlaceholder": "Enter password",
+      "createAccaunt": "Create an account",
+      "or": "or",
+      "loginWithGoogle": "Continue with Google",
+      "loginWithApple": "Continue with Apple"
+    },
+    "register": {
+      "title": "Register",
+      "text": "Enter your phone number and create a password to register",
+      "inputPhone": "Phone number",
+      "inputPassword": "Create a password",
+      "inputPlaceholder": "Enter password",
+      "loginButton": "Login",
+      "createAccaunt": "Already have an account?",
+      "or": "or",
+      "loginWithGoogle": "Sign up with Google",
+      "loginWithApple": "Sign up with Apple"
+    },
+    "register_by_doctor": {
+      "fullname": "Full name",
+      "birhtDay": "Date of birth",
+      "gender": "Gender",
+      "gender_male": "Male",
+      "gender_famely": "Female",
+      "expert": "Specialization",
+      "experens": "Work experience",
+      "password": "Password",
+      "password_reset": "Confirm password"
+    },
+    "verfy_otp": {
+      "title": "Enter Code",
+      "text": "A verification code has been sent to your number **6556. Please enter the code below.",
+      "expatriateTime": "Expiration time: ",
+      "submit_Button": "Verify"
+    }
+  }
 }
