@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next";
-import heroStat from "@/assets/hero-stat.png";
 import vector from "@/assets/vector-half.svg";
 import { Button } from "@/components";
 import { H1 } from "@/components/typography";
@@ -38,7 +37,7 @@ const Hero = () => {
 			/>
 
 			<img
-				src={heroStat}
+				src='/images/hero.png'
 				alt="Hero statistics visualization"
 				className={cn(styles.heroImage, "xl:w-600 2xl:w-800 hidden xl:block")}
 			/>
@@ -51,7 +50,7 @@ const Hero = () => {
 						<p className={styles.description}>{translations.description}</p>
 
 						<img
-							src={heroStat}
+							src='/images/hero.png'
 							alt="Hero statistics visualization"
 							className={cn("xl:h-580 md:hidden block ml-10", "max-w-full h-auto")}
 						/>
