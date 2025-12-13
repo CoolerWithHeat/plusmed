@@ -127,7 +127,7 @@ export class DrugsAPI {
 		return useQuery<ApiResponse<Array<ProducerCountry>>>({
 			queryKey: ["producer-countries"],
 			queryFn: () => DrugsAPI.fetchProducerCountries(),
-			staleTime: 60 * 60 * 1000, // 1 hour
+			staleTime: 60 * 60 * 1000, 
 		});
 	}
 
@@ -147,7 +147,7 @@ export class DrugsAPI {
 		return useQuery<ApiResponse<Array<ProducerCompany>>>({
 			queryKey: ["producer-companies", params.countryName],
 			queryFn: () => DrugsAPI.fetchProducerCompanies(params),
-			staleTime: 60 * 60 * 1000, // 1 hour
+			staleTime: 60 * 60 * 1000, 
 		});
 	}
 }
