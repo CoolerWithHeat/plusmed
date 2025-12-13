@@ -60,7 +60,7 @@ const Specialists = () => {
 					</H2>
 				</div>
 				<div className="flex flex-col gap-3">
-					<div className="flex flex-col *:my-4  md:flex-row items-start md:justify-between md:items-center ">
+					<div className="flex flex-col *:my-4  md:flex-row items-start md:justify-between md:items-center">
 						<div>
 							<InputGroup variant="filled" className="w-fit">
 								<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
