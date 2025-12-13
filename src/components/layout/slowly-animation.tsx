@@ -30,7 +30,7 @@ export default function ScrollToTop() {
     <div
       onClick={scrollToTop}
       className={cn(
-        'fixed right-5 bottom-10 z-[10000] cursor-pointer transition-all duration-300',
+        'fixed left-5 bottom-10 z-[10000] cursor-pointer transition-all duration-300',
         isVisible
           ? 'opacity-100 visible translate-y-0'
           : 'opacity-0 invisible translate-y-11'

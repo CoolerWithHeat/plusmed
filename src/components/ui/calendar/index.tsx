@@ -72,7 +72,6 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			required = false,
 			showYearView = false,
 			numberOfMonths = 1,
-
 			...props
 		},
 		ref,
