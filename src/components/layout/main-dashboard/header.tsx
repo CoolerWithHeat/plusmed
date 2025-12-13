@@ -1,50 +1,42 @@
-import { useEffect, useState } from "react";
-import { Separator } from "@/components/ui/separator";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { cn } from "@/lib/utils";
+import { PanelLeftIcon, PanelRightIcon } from "lucide-react";
+import type { FC } from "react";
+import { Button } from "@/components/ui/button";
+import { useSidebar } from "@/stores/sidebar-store";
+import { LanguageSelector } from "../language-selector";
 
-type HeaderProps = React.HTMLAttributes<HTMLElement> & {
-	fixed?: boolean;
-	ref?: React.Ref<HTMLElement>;
-};
-
-export function SiteHeader({ className, fixed, children, ...props }: HeaderProps) {
-	const [offset, setOffset] = useState(0);
-
-	useEffect(() => {
-		const onScroll = () => {
-			setOffset(document.body.scrollTop || document.documentElement.scrollTop);
-		};
-
-		// Add scroll listener to the body
-		document.addEventListener("scroll", onScroll, { passive: true });
-
-		// Clean up the event listener on unmount
-		return () => document.removeEventListener("scroll", onScroll);
-	}, []);
-
+const Header: FC = () => {
+	const sidebarStore = useSidebar();
 	return (
-		<header
-			className={cn(
-				"z-50 h-16",
-				fixed && "header-fixed peer/header sticky top-0 w-[inherit]",
-				offset > 10 && fixed ? "shadow" : "shadow-none",
-				className,
-			)}
-			{...props}
-		>
-			<div
-				className={cn(
-					"relative flex h-full items-center gap-3 p-4 sm:gap-4",
-					offset > 10 &&
-						fixed &&
-						"after:bg-background/20 after:absolute after:inset-0 after:-z-10 after:backdrop-blur-lg",
+		<header className="flex py-3 flex-wrap items-center justify-between gap-3 bg-background px-3 shadow-sm m-1.5 rounded-xl">
+			<div className="flex items-center gap-4">
+				{sidebarStore?.isOpen ? (
+					<Button
+						variant="outline"
+						size="icon"
+						className="size-9 cursor-pointer"
+						onClick={sidebarStore.toggleOpen}
+					>
+						<PanelLeftIcon className="size-5" />
+					</Button>
+				) : (
+					<Button
+						onClick={sidebarStore.toggleOpen}
+						variant="outline"
+						size="icon"
+						className="size-9 cursor-pointer"
+					>
+						<PanelRightIcon className="size-5" />
+					</Button>
 				)}
-			>
-				<SidebarTrigger variant="outline" className="max-md:scale-125" />
-				<Separator orientation="vertical" className="h-6" />
-				{children}
+			</div>
+
+			<div className="flex items-center gap-3">
+				<div className="block responsive-mobile:hidden">
+					<LanguageSelector />
+				</div>
 			</div>
 		</header>
 	);
-}
+};
+
+export default Header;

@@ -19,7 +19,7 @@ export default function Pharmacies() {
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">Bosh sahifa</BreadcrumbLink>
+								<BreadcrumbLink href="/">{t("navigationLinks.pharmacies")}</BreadcrumbLink>
 							</BreadcrumbItem>
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">

@@ -12,7 +12,7 @@ export default function DoctorsPublicOffer() {
 
 	return (
 		<div className="container mx-auto flex flex-col gap-6 py-6">
-				<Breadcrumb>
+			<Breadcrumb>
 				<BreadcrumbList>
 					<BreadcrumbItem className="text-sm text-foreground">
 						<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
@@ -27,12 +27,10 @@ export default function DoctorsPublicOffer() {
 					</BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>
-		
 
 			<h1 className="text-2xl font-semibold">
 				{t("layout.footer.doctors-public-offer")}
 			</h1>
-
 			<div className="flex flex-col gap-4 text-foreground leading-relaxed">
 				<p>
 					{t("landing-parts.terms-of-use.doctors-offer.offer.intro.readCarefully")}

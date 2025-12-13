@@ -3,7 +3,7 @@ import type * as React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { inputVariants } from "@/lib/helpers/input-variants";
+import type { inputVariants } from "@/lib/helpers/input-variants";
 import { cn } from "@/lib/utils";
 
 const inputGroupVariants = cva(
@@ -13,6 +13,7 @@ const inputGroupVariants = cva(
 			variant: {
 				default: "bg-accent",
 				secondary: "bg-background",
+				filled: "bg-input",
 			},
 		},
 		defaultVariants: {
@@ -21,10 +22,10 @@ const inputGroupVariants = cva(
 	},
 );
 
-function InputGroup({ 
-	className, 
+function InputGroup({
+	className,
 	variant = "default",
-	...props 
+	...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputVariants>) {
 	return (
 		<div
@@ -164,7 +165,7 @@ function InputGroupTextarea({
 	);
 }
 export {
-	InputGroup,	
+	InputGroup,
 	InputGroupAddon,
 	InputGroupButton,
 	InputGroupText,
