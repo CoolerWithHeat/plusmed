@@ -1346,7 +1346,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 								Shadcn UI Blocks
 							</CardHeader>
 
-							<CardContent className="mt-1 text-[15px] text-muted-foreground px-5">
+							<CardContent className="mt-1 text-base text-muted-foreground px-5">
 								<p>
 									Explore a collection of Shadcn UI blocks and components, ready to
 									preview and copy.
@@ -1371,7 +1371,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 										<AvatarFallback>CN</AvatarFallback>
 									</Avatar>
 									<div className="flex flex-col gap-1">
-										<span className="text-[15px] leading-none font-semibold">shadcn</span>
+										<span className="text-base leading-none font-semibold">shadcn</span>
 										<span className="text-sm leading-none text-muted-foreground">
 											@shadcn
 										</span>
@@ -1379,7 +1379,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 								</div>
 							</CardHeader>
 							<CardContent>
-								<p className="text-[15px] text-muted-foreground">
+								<p className="text-base text-muted-foreground">
 									Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis
 									ullamcorper, augue at commodo interdum, erat dolor egestas eros, eu
 									finibus turpis nunc at purus. Sed elementum rutrum nibh, a egestas

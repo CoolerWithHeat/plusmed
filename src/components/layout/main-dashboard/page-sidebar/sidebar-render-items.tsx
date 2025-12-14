@@ -70,7 +70,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 											<IconComponent width={20} height={20} />
 										</span>
 									)}
-									<span className="font-medium text-[15px]">{menuItem.title}</span>
+									<span className="font-medium text-base">{menuItem.title}</span>
 									{menuItem.children && (
 										<Button
 											size="icon"
