@@ -2,9 +2,11 @@
 
 import { z } from "zod";
 
-export const RefinerDrawerSchema = z.object({
+export const specialistsSchema = z.object({
 	profession: z.string().optional(),
 	experience: z.string().optional(),
+  date: z.date().optional(),
+
 
   priceFrom: z
     .string()
@@ -31,4 +33,4 @@ export const RefinerDrawerSchema = z.object({
 		.optional(),
 });
 
-export type RefinerDrawerValues = z.infer<typeof RefinerDrawerSchema>;
+export type ISpecialistsSchema = z.infer<typeof specialistsSchema>;

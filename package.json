@@ -13,7 +13,7 @@
     "lint:check": "biome lint src",
     "lint:write": "biome lint --write src",
     "validate-code-styles": "biome check src",
-    "ci-fix": "biome check --fix --unsafe src", 
+    "ci-fix": "biome check --fix --unsafe src",
     "orval:generate": "orval --config ./orval.config.js"
   },
   "dependencies": {
@@ -46,10 +46,10 @@
     "@radix-ui/react-tabs": "^1.1.13",
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-toggle-group": "^1.1.11",
-        "orval": "^7.13.2",
     "@radix-ui/react-tooltip": "^1.2.8",
     "@tailwindcss/line-clamp": "^0.4.4",
     "@tanstack/react-query": "^5.90.12",
+    "@tanstack/react-query-devtools": "^5.91.1",
     "@tanstack/react-table": "^8.21.3",
     "axios": "^1.13.2",
     "class-variance-authority": "^0.7.1",
@@ -63,6 +63,7 @@
     "input-otp": "^1.4.2",
     "lucide-react": "^0.555.0",
     "nanoid": "^5.1.6",
+    "orval": "^7.13.2",
     "react": "^19.2.0",
     "react-day-picker": "^9.11.1",
     "react-dom": "^19.2.0",

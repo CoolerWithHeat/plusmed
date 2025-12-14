@@ -1,7 +1,8 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Star } from "lucide-react";
+import { CaretSortIcon } from "@radix-ui/react-icons";
+import { ArrowDownAZ, ArrowUpAZ, Star } from "lucide-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -23,6 +24,7 @@ import {
 	SelectValue,
 } from "@/components";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Label } from "@/components/ui/label";
 import {
 	Sheet,
@@ -33,16 +35,16 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import type { RefinerDrawerValues } from "./scheme";
-import { RefinerDrawerSchema } from "./scheme";
+import type { ISpecialistsSchema } from "./scheme";
+import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
 
 export function RefinerDrawer() {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
 
-	const form = useForm<RefinerDrawerValues>({
-		resolver: zodResolver(RefinerDrawerSchema),
+	const form = useForm<ISpecialistsSchema>({
+		resolver: zodResolver(specialistsSchema),
 		defaultValues: {
 			profession: queryParams.profession || "",
 			experience: queryParams.experience || "",
@@ -64,12 +66,17 @@ export function RefinerDrawer() {
 		});
 	}, [queryParams, form]);
 
-	function onApply(values: RefinerDrawerValues): void {
+	function onApply(values: ISpecialistsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
 			(acc, [key, value]) => {
 				if (value !== "" && value !== 0) {
-					acc[key] = value;
+					if (value instanceof Date) {
+						acc[key] = value.toISOString();
+					} else {
+						acc[key] = value;
+					}
 				}
+
 				return acc;
 			},
 			{} as Record<string, string | number>,
@@ -121,6 +128,41 @@ export function RefinerDrawer() {
 											<FormMessage />
 										</FormItem>
 									)}
+								/>
+
+								<Select value="asc">
+									<SelectTrigger className="w-16">
+										<SelectValue>
+											<CaretSortIcon />
+										</SelectValue>
+									</SelectTrigger>
+									<SelectContent align="end">
+										<SelectItem value="asc">
+											<div className="flex items-center gap-4">
+												<ArrowUpAZ size={16} />
+												<span>Ascending</span>
+											</div>
+										</SelectItem>
+										<SelectItem value="desc">
+											<div className="flex items-center gap-4">
+												<ArrowDownAZ size={16} />
+												<span>Descending</span>
+											</div>
+										</SelectItem>
+									</SelectContent>
+								</Select>
+
+								<FormField
+									name="date"
+									control={form.control}
+									render={({ field }) => {
+										return (
+											<DatePicker
+												selected={field.value}
+												onSelect={(selected) => field.onChange(selected)}
+											/>
+										);
+									}}
 								/>
 							</div>
 							<div className="grid gap-3">

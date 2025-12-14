@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/input-group";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { experts } from "@/mock-data";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
@@ -53,11 +52,9 @@ const Specialists = () => {
 			sort: 1,
 			date: formatDateDDMMYYYY(today),
 			page: Number(page),
-			speciality: queryParams.profession ? [queryParams.profession] : [] 
+			speciality: queryParams.profession ? [queryParams.profession] : [],
 		});
 	}, [queryParams]);
-
-	console.log('data', data)
 
 	useEffect(() => {
 		setSelectedProfession(queryParams.profession);
@@ -68,7 +65,6 @@ const Specialists = () => {
 		setSelectedProfession(value);
 	}
 
-	
 	return (
 		<section className="overflow-hidden py-2">
 			<div className="container mx-auto">
@@ -110,16 +106,16 @@ const Specialists = () => {
 					</div>
 
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-						{experts.map((expert) => (
+						{data?.doctorList?.map((expert) => (
 							<ExpertCard
-								className="border border-[rgba(0, 13, 36, 0.1)]"
 								key={expert.id}
-								{...expert}
-								onClick={() => navigate(`/specialists/${expert.id}`)}
 								actions={{
 									onChat: (id) => console.log("Chat:", id),
 									onCall: (id) => console.log("Call:", id),
 								}}
+								onClick={() => navigate(`/specialists/${expert.id}`)}
+								className="border border-[rgba(0, 13, 36, 0.1)]"
+								expertInfo={expert}
 							/>
 						))}
 					</div>

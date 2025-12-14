@@ -1,7 +1,8 @@
-import { CalendarIcon } from "lucide-react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { forwardRef, useMemo } from "react";
 import type { Matcher } from "react-day-picker";
 import { useTranslation } from "react-i18next";
+import CalendarIcon from "@/components/icons/calendar";
 import { useLocale } from "@/hooks/use-locale";
 import { cn } from "@/lib/utils";
 import { formatDateLocal, isValidDate } from "@/utils/date-format";
@@ -15,7 +16,18 @@ import {
 	type Side,
 } from "../popover";
 
-export type Props = {
+const datePickerVariants = cva(undefined, {
+	variants: {
+		variant: {
+			default: "bg-accent",
+			secondary: "bg-background",
+			filled: "bg-input hover:bg-input",
+		},
+	},
+	defaultVariants: { variant: "filled" },
+});
+
+export interface Props extends VariantProps<typeof datePickerVariants> {
 	popoverPlacement?: Side;
 	inputClassName?: string;
 	selected: Date | null | undefined;
@@ -27,7 +39,7 @@ export type Props = {
 	disabled?: boolean;
 	inputId?: string;
 	removeFromQuery?: (date: Date) => void;
-};
+}
 
 const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 	const { t } = useTranslation();
@@ -42,6 +54,8 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 		calendarDisabled,
 		inputId,
 		removeFromQuery,
+		variant = 'filled',
+		align = 'start',
 	} = props;
 
 	const { currentLocale } = useLocale();
@@ -62,22 +76,22 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 			<Popover modal>
 				<PopoverTrigger type="button" className={cn("w-full min-w-52", className)}>
 					<Button
-						variant="outline"
 						className={cn(
 							"flex h-10 w-full min-w-52 items-center justify-between text-left font-normal shadow-sm gap-2",
 							!selected || !isValidDate(selected) ? "text-muted-foreground" : "",
 							inputClassName,
+							datePickerVariants({ variant }),
 						)}
 						type="button"
 						disabled={disabled}
 					>
-						<div className="flex items-center justify-start gap-2">
+						<div className="flex items-center justify-start gap-2 text-foreground">
 							{formattedDate || <span>{placeholderText}</span>}
 						</div>
-						<CalendarIcon className="h-4 w-4" />
+						<CalendarIcon className="h-5 w-5 fill-gray-400" />
 					</Button>
 				</PopoverTrigger>
-				<PopoverContent align="start" side={popoverPlacement}>
+				<PopoverContent align={align} side={popoverPlacement}>
 					<Calendar
 						mode="single"
 						className={className}
