@@ -1,11 +1,11 @@
 import type { SVGProps } from "react";
 
-interface SidebarBalanc extends SVGProps<SVGSVGElement> {
+interface DashboardBalanceIcon extends SVGProps<SVGSVGElement> {
   width?: number;
   height?: number;
 }
 
-const SidebarBalanc = ({ width = 20, height = 20, ...props }: SidebarBalanc) => {
+const DashboardBalanceIcon = ({ width = 20, height = 20, ...props }: DashboardBalanceIcon) => {
   return (
     <div>
        <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -17,4 +17,4 @@ const SidebarBalanc = ({ width = 20, height = 20, ...props }: SidebarBalanc) => 
   )
 }
 
-export default SidebarBalanc;
+export default DashboardBalanceIcon;

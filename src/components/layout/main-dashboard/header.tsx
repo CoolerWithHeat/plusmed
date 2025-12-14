@@ -1,5 +1,5 @@
+import { Menubar } from "@radix-ui/react-menubar";
 import type { FC } from "react";
-import MenuBar from "@/components/icons/menu-bar";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/stores/sidebar-store";
 import { LanguageSelector } from "../language-selector";
@@ -15,7 +15,7 @@ const Header: FC = () => {
 					className="size-9 cursor-pointer"
 					onClick={sidebarStore.toggleOpen}
 				>
-					<MenuBar className="size-5" />
+					<Menubar className="size-5" />
 				</Button>
 			</div>
 

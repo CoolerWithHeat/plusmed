@@ -1,11 +1,11 @@
 import type { SVGProps } from "react";
 
-interface SidebarDocument extends SVGProps<SVGSVGElement> {
+interface DocumentsIcon extends SVGProps<SVGSVGElement> {
   width?: number;
   height?: number;
 }
 
-const SidebarDocument = ({ width = 20, height = 20, ...props }: SidebarDocument) => {
+const DocumentsIcon = ({ width = 20, height = 20, ...props }: DocumentsIcon) => {
   return (
     <div>
         <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -15,4 +15,4 @@ const SidebarDocument = ({ width = 20, height = 20, ...props }: SidebarDocument)
   )
 }
 
-export default SidebarDocument;
+export default DocumentsIcon;
