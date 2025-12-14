@@ -41,6 +41,86 @@ export const experts = [
 		experience: "12 yil",
 		priceLabel: "5 daq/ 15000 UZS",
 	},
+	{
+		id: "5",
+		name: "Dr. Azamat Karimov",
+		avatar:
+			"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+		rating: 8.2,
+		direction: "Kardiolog, Yurak kasalliklari",
+		experience: "18 yil",
+		priceLabel: "4 daq/ 12000 UZS",
+	},
+	{
+		id: "6",
+		name: "Dr. Shahzoda Alimova",
+		avatar:
+			"https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400",
+		rating: 7.8,
+		direction: "Pediatr, Bolalar kasalliklari",
+		experience: "9 yil",
+		priceLabel: "2 daq/ 7000 UZS",
+	},
+	{
+		id: "7",
+		name: "Dr. Rustam Tursunov",
+		avatar:
+			"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
+		rating: 6.5,
+		direction: "Nevrolog, Asab tizimi",
+		experience: "14 yil",
+		priceLabel: "3 daq/ 10000 UZS",
+	},
+	{
+		id: "8",
+		name: "Dr. Nilufar Salimova",
+		avatar:
+			"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400",
+		rating: 9.1,
+		direction: "Dermatolog, Teri kasalliklari",
+		experience: "11 yil",
+		priceLabel: "2 daq/ 9000 UZS",
+	},
+	{
+		id: "9",
+		name: "Dr. Jamshid Rahimov",
+		avatar:
+			"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400",
+		rating: 7.6,
+		direction: "Urolog, Siydik yo'llari",
+		experience: "16 yil",
+		priceLabel: "4 daq/ 13000 UZS",
+	},
+	{
+		id: "10",
+		name: "Dr. Malika Khasanova",
+		avatar:
+			"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
+		rating: 8.7,
+		direction: "Ginekolog, Ayollar salomatligi",
+		experience: "12 yil",
+		priceLabel: "3 daq/ 11000 UZS",
+	},
+	{
+		id: "11",
+		name: "Dr. Bobur Olimov",
+		avatar:
+			"https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400",
+		rating: 6.9,
+		direction: "Oftalmolog, Ko'z kasalliklari",
+		experience: "8 yil",
+		priceLabel: "2 daq/ 8500 UZS",
+	},
+	{
+		id: "12",
+		name: "Dr. Dilnoza Yusupova",
+		avatar:
+			"https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400",
+		rating: 8.4,
+		direction: "Endokrinolog, Gormonlar",
+		experience: "15 yil",
+		priceLabel: "3 daq/ 12500 UZS",
+	},
 ];
 
 export const relatedSpecialists = [

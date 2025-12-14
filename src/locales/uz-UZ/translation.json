@@ -306,7 +306,10 @@
       "gastroenterologist-description": "Yurak mutaxassisi",
       "therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
       "otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
-      "all-specialists": "Barcha mutaxassislar"
+      "all-specialists": "Barcha mutaxassislar",
+      "profession": "Kasb",
+      "profession-selector": "Kasb turini tanlang",
+      "search-doctor": "Shifokor qidirish"
     },
     "pharmacies": {
       "title": "Barcha dorixonalar",
@@ -383,7 +386,10 @@
       "recharge": "Hisobni to‘ldirish",
       "quick": "Tezkor o‘tish",
       "doctors": "Mening shifokorlarim"
-    }
+    },
+    "schedule-appointment": "Qabulga yozilish",
+    "region": "Hudud",
+    "select-region": "Hududni tanlang"
   },
 
   "auth": {

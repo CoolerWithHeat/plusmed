@@ -33,13 +33,12 @@ export const SelectProfession = ({
 			defaultValue={defaultValue}
 			value={value}
 		>
-			<SelectTrigger disabled={isLoading} className="min-w-full w-full bg-input">
+			<SelectTrigger disabled={isLoading} className="w-full md:w-[300px] bg-input">
 				<SelectValue
-					className="min-w-52 bg-input w-full"
 					placeholder={t("landing-parts.specialists.profession-selector")}
 				/>
 			</SelectTrigger>
-			<SelectContent align="center" position="popper" className="max-h-72">
+			<SelectContent align="end" className="max-h-72">
 				<SelectGroup>
 					<SelectLabel>{t("landing-parts.specialists.profession")}</SelectLabel>
 					{doctorSpecialities?.data?.map((speciality) => (
