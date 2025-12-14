@@ -19,6 +19,15 @@ const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
 );
+const ScheduleAppointmentPage = lazy(
+	() => import("@/pages/dashboard/schedule-appointment"),
+);
+const AppointmentPage = lazy(
+	() => import("@/pages/dashboard/appointment"),
+);
+const MessagesPage = lazy(
+	() => import("@/pages/dashboard/messages"),
+);
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
@@ -106,23 +115,29 @@ export function RouterProvider() {
 							<Route element={<DashboardLayout />}>
 								<Route path="/dashboard" element={<DashboardPage />} />
 								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
-								<Route path="/dashboard/credits-cards" element={<CreditsCardsPage />} />
 								<Route
-									path="/dashboard/make-appointment"
-									element={<MakeAppointmentPage />}
+									path="/dashboard/schedule-appointment"
+									element={<ScheduleAppointmentPage />}
+								/>
+								<Route path="/dashboard/appointment" element={<AppointmentPage />} />
+								<Route path="/dashboard/messages" element={<MessagesPage />} />
+								<Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
+								<Route path="/dashboard/documents" element={<Documents />} />
+								<Route
+									path="/dashboard/prescriptions"
+									element={<PrescriptionsPage />}
 								/>
 								<Route
 									path="/dashboard/payment-history"
 									element={<PaymentHistoryPage />}
 								/>
-								<Route path="/dashboard/records" element={<RecordsPage />} />
-								<Route path="/dashboard/documents" element={<Documents />} />
-								<Route path="/dashboard/visits" element={<VisitsPage />} />
-								<Route
-									path="/dashboard/prescriptions"
-									element={<PrescriptionsPage />}
-								/>
 								<Route path="/dashboard/settings" element={<SettingsPage />} />
+								<Route
+									path="/dashboard/make-appointment"
+									element={<MakeAppointmentPage />}
+								/>
+								<Route path="/dashboard/records" element={<RecordsPage />} />
+								<Route path="/dashboard/visits" element={<VisitsPage />} />
 							</Route>
 						</Route>
 

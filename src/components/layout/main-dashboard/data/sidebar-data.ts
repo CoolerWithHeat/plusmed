@@ -1,12 +1,14 @@
 import type { TFunction } from "i18next";
-import {
-	LayoutDashboard,
-	ListTodo,
-	MessagesSquare,
-	Package,
-	Users,
-} from "lucide-react";
 import { nanoid } from "nanoid";
+import SidebarBalanc from "@/components/icons/sidebar-balanc";
+import SidebarCalendarIcon from "@/components/icons/sidebar-calendar";
+import SidebarDoctorIcon from "@/components/icons/sidebar-doctor";
+import SidebarDocument from "@/components/icons/sidebar-document";
+import SidebarMainIcon from "@/components/icons/sidebar-main";
+import SidebarMessage from "@/components/icons/sidebar-message";
+import SidebarPayment from "@/components/icons/sidebar-payment";
+import SidebarRetsept from "@/components/icons/sidebar-retsept";
+import SidebarSettings from "@/components/icons/sidebar-settings";
 import type { SidebarData } from "../nav-item";
 
 export const sidebarData = (t: TFunction): SidebarData => {
@@ -19,51 +21,56 @@ export const sidebarData = (t: TFunction): SidebarData => {
 					{
 						title: t("navigationLinks.general-page"),
 						url: "/dashboard/general",
-						icon: LayoutDashboard,
-						id: nanoid(),
+						icon: SidebarMainIcon,
+						id: "general",
 					},
 					{
 						title: t("navigationLinks.schedule-appointment"),
 						url: "/dashboard/schedule-appointment",
-						icon: ListTodo,
-						id: nanoid(),
-					},
-					{
-						title: t("navigationLinks.credits-cards"),
-						url: "/dashboard/credit-cards",
-						icon: Package,
-						id: nanoid(),
+						icon: SidebarDoctorIcon,
+						id: "schedule-appointment",
 					},
 					{
 						title: t("navigationLinks.appointment"),
 						url: "/dashboard/appointment",
-						badge: "3",
-						icon: MessagesSquare,
-						id: nanoid(),
+						icon: SidebarCalendarIcon,
+						id: "appointment",
 					},
 					{
-						title: t("navigationLinks.payment-history"),
-						url: "/dashboard/payment-history",
-						icon: Users,
-						id: nanoid(),
+						title: t("navigationLinks.messages"),
+						url: "/dashboard/messages",
+						icon: SidebarMessage,
+						id: "messages",
+					},
+					{
+						title: t("navigationLinks.credits-cards"),
+						url: "/dashboard/credit-cards",
+						icon: SidebarBalanc,
+						id: "credit-cards",
 					},
 					{
 						title: t("navigationLinks.documents"),
 						url: "/dashboard/documents",
-						icon: Users,
-						id: nanoid(),
+						icon: SidebarDocument,
+						id: "documents",
 					},
 					{
 						title: t("navigationLinks.prescriptions"),
 						url: "/dashboard/prescriptions",
-						icon: Users,
-						id: nanoid(),
+						icon: SidebarRetsept,
+						id: "prescriptions",
+					},
+					{
+						title: t("navigationLinks.payment-history"),
+						url: "/dashboard/payment-history",
+						icon: SidebarPayment,
+						id: "payment-history",
 					},
 					{
 						title: t("navigationLinks.settings"),
 						url: "/dashboard/settings",
-						icon: Users,
-						id: nanoid(),
+						icon: SidebarSettings,
+						id: "settings",
 					},
 				],
 			},
