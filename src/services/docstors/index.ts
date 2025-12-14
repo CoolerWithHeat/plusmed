@@ -1,5 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
-import type { GetDoctorsResponse } from "@/types/doctor";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import type { ApiResponse } from "@/api-response";
+import type { Doctor, GetDoctorsResponse } from "@/types/doctor";
 import { apiConfig } from "../axios";
 
 interface IFetchDoctorsBySearchParams {
@@ -16,6 +17,11 @@ interface IFetchDoctorsBySearchParams {
 	speciality: Array<string>;
 }
 
+interface IFetchDoctorsFindOne {
+	id: string;
+	date: string;
+}
+
 export class DoctorsAPI {
 	public static async fetchDoctors(
 		params: Partial<IFetchDoctorsBySearchParams>,
@@ -29,6 +35,21 @@ export class DoctorsAPI {
 			mutationKey: ["doctors-get-all"],
 			mutationFn: (params: Partial<IFetchDoctorsBySearchParams>) =>
 				DoctorsAPI.fetchDoctors(params),
+		});
+	}
+
+	public static async getDoctorInfo(
+		params: IFetchDoctorsFindOne,
+	): Promise<ApiResponse<Doctor>> {
+		const response = await apiConfig.get(`/common/getDoctor`, { params });
+		return response.data;
+	}
+
+	public useFetchDoctorInfo(params: IFetchDoctorsFindOne) {
+		return useQuery<ApiResponse<Doctor>>({
+			queryKey: ["doctor-info"],
+			enabled: !!params.id,
+			queryFn: () => DoctorsAPI.getDoctorInfo(params),
 		});
 	}
 }
