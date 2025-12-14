@@ -43,9 +43,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 			{sidebarRoutes.navGroups?.map((sidebarRoute) => (
 				<div key={sidebarRoute.id}>
 					{sidebarRoute.items.map((menuItem) => {
-						const isActive =
-							location.pathname.includes(menuItem.id.toLowerCase()) ||
-							location.pathname === menuItem.url;
+						const isActive = location.pathname === menuItem.url;
 
 						const isOpen = openItems[menuItem.id] || false;
 						const IconComponent = menuItem.icon;
@@ -65,7 +63,10 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 									onClick={(event) => handleItemClick(menuItem, event)}
 								>
 									{IconComponent && (
-										<span className="flex-shrink-0">
+										<span className={cn(
+											"flex-shrink-0 transition-colors",
+											isActive ? "text-white" : "text-gray-600"
+										)}>
 											<IconComponent width={20} height={20} />
 										</span>
 									)}
@@ -90,9 +91,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 								{menuItem.children && isOpen ? (
 									<div className="ml-6 border-l-2 border-gray-200 pl-4">
 										{menuItem?.children?.map((child) => {
-											const childIsActive =
-												location.pathname === child.url ||
-												location.pathname.includes(child.id.toLowerCase());
+											const childIsActive = location.pathname === child.url;
 											const ChildIcon = child.icon;
 											return (
 												<Link
@@ -110,7 +109,10 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 													}}
 												>
 													{ChildIcon && (
-														<span className="flex-shrink-0">
+														<span className={cn(
+															"flex-shrink-0 transition-colors",
+															childIsActive ? "text-white" : "text-gray-600"
+														)}>
 															<ChildIcon width={18} height={18} />
 														</span>
 													)}
