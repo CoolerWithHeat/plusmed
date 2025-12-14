@@ -1,0 +1,24 @@
+import type { SVGProps } from "react";
+
+interface SidebarCalendarIcon extends SVGProps<SVGSVGElement> {
+  width?: number;
+  height?: number;
+}
+
+const SidebarCalendarIcon = ({ width = 20, height = 20, ...props }: SidebarCalendarIcon) => {
+  return (
+    <div>
+       <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+       <path d="M2.5 6.91602C2.5 4.70688 4.29086 2.91602 6.5 2.91602H13.5C15.7091 2.91602 17.5 4.70688 17.5 6.91602V14.3327C17.5 16.5418 15.7091 18.3327 13.5 18.3327H6.5C4.29086 18.3327 2.5 16.5418 2.5 14.3327V6.91602Z" stroke="#6A7282" stroke-width="1.5"/>
+       <path d="M2.5 7.5H17.5" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round"/>
+       <path d="M6.66675 1.66602L6.66675 4.16602" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+       <path d="M13.3333 1.66602V4.16602" stroke="#6A7282" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+       <circle cx="10.0001" cy="12.4993" r="0.833333" fill="#6A7282"/>
+       <circle cx="13.3333" cy="12.4993" r="0.833333" fill="#6A7282"/>
+       <circle cx="6.66659" cy="12.4993" r="0.833333" fill="#6A7282"/>
+       </svg>
+    </div>
+  )
+}
+
+export default SidebarCalendarIcon;
