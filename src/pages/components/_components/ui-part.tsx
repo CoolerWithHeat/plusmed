@@ -293,9 +293,9 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 
 	return (
 		<div className="w-full h-1000 pb-100">
-			<h1 className="text-3xl lg:text-5xl font-bold text-center">All UI Components</h1>
+			<h1 className="text-2xl font-bold text-center">All UI Components</h1>
 			<div className="w-full h-full px-10 py-14 flex flex-col gap-10">
-				<h2 className="text-4xl font-bold text-center">Accordion</h2>
+				<h2 className="text-xl font-bold text-center">Accordion</h2>
 				{/* GLOBAL GRID */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					{/* ------------------------------ ACCORDIONS ------------------------------ */}
@@ -503,7 +503,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</Accordion>
 					</Showcase>
 				</div>
-				<h2 className="text-4xl font-bold text-center">Alert Dialogs</h2>
+				<h2 className="text-xl font-bold text-center">Alert Dialogs</h2>
 				{/* ------------------------------ ALERT DIALOGS ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Alert Dialog – Default">
@@ -682,7 +682,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 					</Showcase>
 				</div>
 
-				<h2 className="text-4xl font-bold text-center">Buttons</h2>
+				<h2 className="text-xl font-bold text-center">Buttons</h2>
 				{/* ------------------------------ BUTTONS ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Buttons – Variants">
@@ -969,7 +969,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</div>
 					</Showcase>
 				</div>
-				<h2 className="text-4xl font-bold text-center">Badges</h2>
+				<h2 className="text-xl font-bold text-center">Badges</h2>
 				{/* ------------------------------ Badge ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="">
@@ -1085,7 +1085,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</Link>
 					</Showcase>
 				</div>
-				<h2 className="text-4xl font-bold text-center">Card</h2>
+				<h2 className="text-xl font-bold text-center">Card</h2>
 				{/* ------------------------------ Card ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Default">
@@ -1389,7 +1389,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</Card>
 					</Showcase>
 				</div>
-				<h2 className="text-4xl font-bold text-center">Slider</h2>
+				<h2 className="text-xl font-bold text-center">Slider</h2>
 				{/* ------------------------------ Slider ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Default" elementClassName="w-full">
@@ -1635,7 +1635,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 					</Showcase>
 				</div>
 
-				<h2 className="text-4xl font-bold text-center">Select</h2>
+				<h2 className="text-xl font-bold text-center">Select</h2>
 				{/* ------------------------------ Select ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Default">
@@ -1935,7 +1935,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</Select>
 					</Showcase>
 				</div>
-				<h2 className="text-4xl font-bold text-center">Dialog</h2>
+				<h2 className="text-xl font-bold text-center">Dialog</h2>
 				{/* ------------------------------ Dialog ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Dialog">
@@ -1973,7 +1973,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 						</Dialog>
 					</Showcase>
 				</div>
-				<h2 className="text-4xl font-bold text-center">Drawer</h2>
+				<h2 className="text-xl font-bold text-center">Drawer</h2>
 				{/* ------------------------------ Drawer ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Drawer">
@@ -2044,7 +2044,7 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 					</Showcase>
 				</div>
 
-				<h2 className="text-4xl font-bold text-center">Sheet</h2>
+				<h2 className="text-xl font-bold text-center">Sheet</h2>
 				{/* ------------------------------ Sheet ------------------------------ */}
 				<div className="h-full flex flex-wrap gap-10 justify-center">
 					<Showcase title="Default sheet">

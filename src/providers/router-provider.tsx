@@ -1,5 +1,3 @@
-/** @format */
-
 import { lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import DashboardLayout from "@/components/layout/main-dashboard";
@@ -74,17 +72,20 @@ export function RouterProvider() {
 			<Routes>
 				<Route element={<ErrorBoundaryLayout />}>
 					<Route element={<SuspenseLayout />}>
-						<Route path="/error/404" element={<NotFound />} />
+						
+						<Route path="/components-view" element={<ComponentsView />} />
+						
+						{/* Error Pages */}
 						<Route path="/error/401" element={<Unauthorized />} />
 						<Route path="/error/maintenance" element={<Maintenance />} />
 
+						{/* Main Landing Layout */}
 						<Route element={<MainLandingLayout />}>
 							<Route path="/" element={<MainLanding />} />
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
 							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
 							<Route path="/specialists" element={<Specialists />} />
 							<Route path="/clinics" element={<Clinics />} />
-							<Route path="/components-view" element={<ComponentsView />} />
 
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 							<Route path="/doctor/messenger" element={<Chat />} />
@@ -99,6 +100,8 @@ export function RouterProvider() {
 							/>
 							<Route path="/terms-of-use/privacy-policy" element={<PrivacyPolicy />} />
 						</Route>
+
+
 						{/* Auth layout */}
 						<Route element={<AuthLayout />}>
 							<Route path="/auth/login" element={<LoginPage />} />
