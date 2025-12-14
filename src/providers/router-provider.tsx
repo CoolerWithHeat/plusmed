@@ -9,7 +9,6 @@ import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
-const DashboardPage = lazy(() => import("@/pages/dashboard"));
 const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
 const SignUpPage = lazy(() => import("@/pages/auth/register"));
 const LoginPage = lazy(() => import("@/pages/auth/login"));
@@ -22,9 +21,7 @@ const MakeAppointmentPage = lazy(
 const ScheduleAppointmentPage = lazy(
 	() => import("@/pages/dashboard/schedule-appointment"),
 );
-const AppointmentPage = lazy(
-	() => import("@/pages/dashboard/appointment"),
-);
+
 const MessagesPage = lazy(
 	() => import("@/pages/dashboard/messages"),
 );
@@ -35,7 +32,7 @@ const AuthLayout = lazy(() => import("@/components/layout/auth"));
 const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
-const Documents = lazy(() => import("@/pages/dashboard/documents-sidebar"));
+const Documents = lazy(() => import("@/pages/dashboard/documents"));
 const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
 const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const ComponentsView = lazy(() => import("@/pages/components/view"));
@@ -102,7 +99,7 @@ export function RouterProvider() {
 							/>
 							<Route path="/terms-of-use/privacy-policy" element={<PrivacyPolicy />} />
 						</Route>
-						{/* Register layout */}
+						{/* Auth layout */}
 						<Route element={<AuthLayout />}>
 							<Route path="/auth/login" element={<LoginPage />} />
 							<Route path="/auth/login-sms" element={<LoginSMS />} />
@@ -113,13 +110,11 @@ export function RouterProvider() {
 
 						<Route element={<PrivateRoute allowedRoles={[]} />}>
 							<Route element={<DashboardLayout />}>
-								<Route path="/dashboard" element={<DashboardPage />} />
 								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
 								<Route
 									path="/dashboard/schedule-appointment"
 									element={<ScheduleAppointmentPage />}
 								/>
-								<Route path="/dashboard/appointment" element={<AppointmentPage />} />
 								<Route path="/dashboard/messages" element={<MessagesPage />} />
 								<Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
 								<Route path="/dashboard/documents" element={<Documents />} />
@@ -140,22 +135,6 @@ export function RouterProvider() {
 								<Route path="/dashboard/visits" element={<VisitsPage />} />
 							</Route>
 						</Route>
-
-						<Route element={<PrivateRoute allowedRoles={[]} />}>
-							<Route element={<DashboardLayout />}>
-								<Route path="/dashboard" element={<DashboardPage />} />
-								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
-								<Route path="/credits-cards" element={<CreditsCardsPage />} />
-								<Route path="/make-appointment" element={<MakeAppointmentPage />} />
-								<Route path="/payment-history" element={<PaymentHistoryPage />} />
-								<Route path="/records" element={<RecordsPage />} />
-								<Route path="/documents" element={<Documents />} />
-								<Route path="/visits" element={<VisitsPage />} />
-								<Route path="/prescriptions" element={<PrescriptionsPage />} />
-								<Route path="/settings" element={<SettingsPage />} />
-							</Route>
-						</Route>
-
 						<Route path="*" element={<NotFound />} />
 					</Route>
 				</Route>
