@@ -20,7 +20,7 @@ const datePickerVariants = cva(undefined, {
 	variants: {
 		variant: {
 			default: "bg-accent",
-			secondary: "bg-background",
+			secondary: "bg-background border hover:bg-background/90",
 			filled: "bg-input hover:bg-input",
 		},
 	},
@@ -77,7 +77,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 				<PopoverTrigger type="button" className={cn("w-full min-w-52", className)}>
 					<Button
 						className={cn(
-							"flex h-10 w-full min-w-52 items-center justify-between text-left font-normal shadow-sm gap-2",
+							"flex h-9 w-full min-w-52 items-center justify-between text-left font-normal shadow-sm gap-2",
 							!selected || !isValidDate(selected) ? "text-muted-foreground" : "",
 							inputClassName,
 							datePickerVariants({ variant }),

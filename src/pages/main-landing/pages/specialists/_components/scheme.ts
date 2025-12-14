@@ -8,6 +8,8 @@ export const specialistsSchema = z.object({
   date: z.date().optional(),
 
 
+  sort: z.enum(['asc', 'desc']).optional(),
+
   priceFrom: z
     .string()
     .optional()

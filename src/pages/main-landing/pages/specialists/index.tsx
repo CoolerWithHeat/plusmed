@@ -1,5 +1,3 @@
-/** @format */
-
 import { MoveRight, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -66,9 +64,9 @@ const Specialists = () => {
 	}
 
 	return (
-		<section className="overflow-hidden py-2">
-			<div className="container mx-auto">
-				<div className="*:my-3">
+		<section className="overflow-hidden py-5">
+			<div className="container mx-auto space-y-4">
+				<div className="flex flex-col gap-4">
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">
@@ -85,40 +83,37 @@ const Specialists = () => {
 						{t("landing-parts.specialists.all-specialists")}
 					</H2>
 				</div>
-				<div className="flex flex-col gap-3">
-					<div className="flex flex-col *:my-4  md:flex-row items-start md:justify-between md:items-center">
-						<div>
-							<InputGroup variant="filled" className="w-fit">
-								<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
-								<InputGroupAddon>
-									<Search />
-								</InputGroupAddon>
-							</InputGroup>
-						</div>
-						<div className="flex flex-col md:flex-row gap-3">
-							<SelectProfession
-								value={selectedProfession}
-								defaultValue={queryParams.profession}
-								onValueChange={(value) => onValueChange(value)}
-							/>
-							<RefinerDrawer />
-						</div>
-					</div>
 
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-						{data?.doctorList?.map((expert) => (
-							<ExpertCard
-								key={expert.id}
-								actions={{
-									onChat: (id) => console.log("Chat:", id),
-									onCall: (id) => console.log("Call:", id),
-								}}
-								onClick={() => navigate(`/specialists/${expert.id}`)}
-								className="border border-[rgba(0, 13, 36, 0.1)]"
-								expertInfo={expert}
-							/>
-						))}
+				<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
+					<InputGroup variant="filled" className="w-fit">
+						<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
+						<InputGroupAddon>
+							<Search />
+						</InputGroupAddon>
+					</InputGroup>
+					<div className="flex items-center gap-3">
+						<SelectProfession
+							value={selectedProfession}
+							defaultValue={queryParams.profession}
+							onValueChange={(value) => onValueChange(value)}
+						/>
+						<RefinerDrawer />
 					</div>
+				</div>
+
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+					{data?.doctorList?.map((expert) => (
+						<ExpertCard
+							key={expert.id}
+							actions={{
+								onChat: (id) => console.log("Chat:", id),
+								onCall: (id) => console.log("Call:", id),
+							}}
+							onClick={() => navigate(`/specialists/${expert.id}`)}
+							className="border border-[rgba(0, 13, 36, 0.1)]"
+							expertInfo={expert}
+						/>
+					))}
 				</div>
 			</div>
 		</section>

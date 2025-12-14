@@ -33,9 +33,9 @@ export const SelectProfession = ({
 			defaultValue={defaultValue}
 			value={value}
 		>
-			<SelectTrigger disabled={isLoading} className="min-w-full w-full bg-input">
+			<SelectTrigger disabled={isLoading} className="lg:min-w-full lg:w-full w-fit">
 				<SelectValue
-					className="min-w-52 bg-input w-full"
+					className="min-w-52 w-full"
 					placeholder={t("landing-parts.specialists.profession-selector")}
 				/>
 			</SelectTrigger>

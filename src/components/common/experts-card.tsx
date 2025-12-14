@@ -21,7 +21,6 @@ export function ExpertCard({
 	className,
 	...rest
 }: ExpertCardProps) {
-	console.log(expertInfo.speciality);
 	const { t } = useTranslation();
 	return (
 		<div
@@ -54,7 +53,7 @@ export function ExpertCard({
 						<span className="text-gray-500 shrink-0">
 							{t("landing-parts.expert-card.direction")}
 						</span>
-						{expertInfo.speciality.map((el, index) => {
+						{expertInfo?.speciality.map((el, index) => {
 							return (
 								<span key={index} className="font-medium text-gray-800 truncate">
 									{el}
@@ -83,7 +82,7 @@ export function ExpertCard({
 						e.stopPropagation();
 						actions?.onChat?.(expertInfo?.id);
 					}}
-					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-xl border border-border/50 text-primary text-sm"
+					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-lg border text-primary text-sm"
 				>
 					<MessageCircleMore size={14} /> <span>Chat</span>
 				</Button>
@@ -93,7 +92,7 @@ export function ExpertCard({
 						e.stopPropagation();
 						actions?.onCall?.(expertInfo?.id);
 					}}
-					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border border-border/50 gap-2 rounded-xl text-primary text-sm"
+					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border gap-2 rounded-lg text-primary text-sm"
 				>
 					<Phone size={14} className="text-primary fill-primary" />
 					<span>Call</span>
