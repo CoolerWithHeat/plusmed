@@ -1,8 +1,7 @@
 import { ChevronsLeft, ChevronsRight, MoreHorizontal } from "lucide-react";
 import type React from "react";
-import { useCallback, useEffect } from "react";
+import { useCallback } from "react";
 import { usePagination } from "@/hooks/pagination/use-pagination";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "../../lib/utils";
 import { Button } from "./button";
 import {
@@ -27,8 +26,6 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 	isRowsAdjustable = true,
 }) => {
 	const { page: currentPage, setPage, setRowsPerPage, take } = usePagination();
-	const { addQueryParams } = useQueryParamUtils();
-
 	const totalPages = Math.ceil((total || 0) / Number(take));
 
 	const goToPage = useCallback(
@@ -49,13 +46,6 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 		label: count,
 		value: count,
 	}));
-
-	useEffect(() => {
-		addQueryParams({
-			page: currentPage,
-			take: take,
-		});
-	}, [take, currentPage, addQueryParams]);
 
 	const renderPageButtons = () =>
 		Array.from({ length: totalPages }, (_, index) => index).map((page) => {
@@ -136,7 +126,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 								className="h-9 w-9 rounded-full"
 								aria-label="Previous page"
 							>
-								<ChevronsLeft className="h-5 w-5" />
+								<ChevronsLeft className="h-4 w-4" />
 							</Button>
 						</li>
 
@@ -151,7 +141,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 								className="h-9 w-9 rounded-full"
 								aria-label="Next page"
 							>
-								<ChevronsRight className="h-5 w-5" />
+								<ChevronsRight className="h-4 w-4" />
 							</Button>
 						</li>
 					</ul>
