@@ -608,8 +608,7 @@
       "doctors": "Mening shifokorlarim"
     },
     "schedule-appointment": "Qabulga yozilish",
-    "region": "Hudud",
-    "select-region": "Hududni tanlang"
+    "region": "Hudud"
   },
   "auth": {
     "login": {
