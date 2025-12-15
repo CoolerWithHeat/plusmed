@@ -129,7 +129,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 				<SheetHeader className="px-4 py-4">
 					<SheetTitle>Filterlar</SheetTitle>
 					<SheetDescription className="sr-only">
-						Specialists refiner drawer
+						Specialists refiner drawer    
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
