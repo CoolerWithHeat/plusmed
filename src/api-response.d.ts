@@ -4,3 +4,12 @@ export interface ApiResponse<T> {
   message?: string;
   timestamp?: string;
 }
+
+
+export interface PaginatedResponse<T> {
+  object: T[];
+  totalElements: number;
+  totalPages: number;
+  currentPage: number;
+  count: number | null;
+}

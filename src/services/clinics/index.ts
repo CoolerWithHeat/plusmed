@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useMutation, useQuery } from "@tanstack/react-query";
-import type { ApiResponse } from "@/api-response";
+import type { ApiResponse, PaginatedResponse } from "@/api-response";
 import type { Clinic, IClinicSlug } from "@/types/clinic";
 import { apiConfig } from "../axios";
 
@@ -24,14 +24,14 @@ export class ClinicsAPI {
 
 	public static async fetchClinicBySearch(
 		params: IFetchClinicBySearchParams,
-	): Promise<ApiResponse<Clinic>> {
+	): Promise<PaginatedResponse<Clinic>> {
 		const response = await apiConfig.post("/v2/clinic/list", params);
 		return response.data;
 	}
 
-	public useFetchClinicsBySearch(params: IFetchClinicBySearchParams) {
-		return useMutation<ApiResponse<Clinic>>({
-			mutationFn: () => ClinicsAPI.fetchClinicBySearch(params),
+	public useFetchClinicsBySearch() {
+		return useMutation({
+			mutationFn: (params: IFetchClinicBySearchParams) => ClinicsAPI.fetchClinicBySearch(params),
 			mutationKey: ["search-clinics"],
 		});
 	}
