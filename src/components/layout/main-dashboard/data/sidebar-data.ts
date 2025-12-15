@@ -2,7 +2,7 @@ import type { TFunction } from "i18next";
 import { CalendarIcon, HistoryIcon, Settings } from "lucide-react";
 import { nanoid } from "nanoid";
 import Balance from "@/components/icons/dashboard/balance";
-import SidebarDoctorIcon from "@/components/icons/dashboard/doctor";
+import DoctorIcon from "@/components/icons/dashboard/doctor";
 import DocumentsIcon from "@/components/icons/dashboard/documents";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
 import RecipeIcon from "@/components/icons/dashboard/recipe";
@@ -25,7 +25,7 @@ export const sidebarData = (t: TFunction): SidebarData => {
 					{
 						title: t("navigationLinks.schedule-appointment"),
 						url: "/dashboard/schedule-appointment",
-						icon: SidebarDoctorIcon,
+						icon: DoctorIcon,
 						id: "schedule-appointment",
 					},
 					{

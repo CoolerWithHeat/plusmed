@@ -1,11 +1,11 @@
 import type { SVGProps } from "react";
 
-interface SidebarDoctorIcon extends SVGProps<SVGSVGElement> {
+interface DoctorIcon extends SVGProps<SVGSVGElement> {
   width?: number;
   height?: number;
 }
 
-const SidebarDoctorIcon = ({ width = 20, height = 20, ...props }: SidebarDoctorIcon) => {
+const DoctorIcon = ({ width = 20, height = 20, ...props }: DoctorIcon) => {
   return (
     <div>
        <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -19,4 +19,4 @@ const SidebarDoctorIcon = ({ width = 20, height = 20, ...props }: SidebarDoctorI
   )
 }
 
-export default SidebarDoctorIcon
+export default DoctorIcon
