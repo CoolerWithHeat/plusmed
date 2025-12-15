@@ -370,6 +370,20 @@
       "experience": "Tajriba:",
       "chat": "Chat",
       "call": "Qo'ng'iroq"
+    },
+
+    "pages": {
+      "drugs": {
+        "breadcrumb": {
+          "prevTitle": "Bosh sahifa",
+          "title": "Dorilar"
+        },
+        "title": "Barcha dori turlari",
+        "searchTitle": "Dorilarni qidirish",
+        "label1": "Nima uchun ?",
+        "label2": "Nimadan ?",
+        "label3": "Qanday ishlaydi ?"
+      }
     }
   },
   "dashboard": {
