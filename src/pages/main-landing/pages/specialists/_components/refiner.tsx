@@ -125,7 +125,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					<RefinerIcon />
 				</Button>
 			</SheetTrigger>
-			<SheetContent className="sm:max-w-400 p-0">
+			<SheetContent className="sm:w-500 p-0">
 				<SheetHeader className="px-4 py-4">
 					<SheetTitle>Filterlar</SheetTitle>
 					<SheetDescription className="sr-only">
@@ -133,7 +133,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="grid flex-1 auto-rows-min gap-4 px-4">
+					<div className="grid flex-1 auto-rows-min gap-4 px-5">
 						<div className="grid gap-3">
 							<FormField
 								control={form.control}
