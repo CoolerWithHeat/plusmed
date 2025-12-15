@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
@@ -11,6 +12,7 @@ import { useClinicsStore } from "./_store/clinics-store";
 const { useFetchClinicsBySearch } = new ClinicsAPI();
 
 export default function Clinics() {
+	const { t } = useTranslation();
 	const { setClinics } = useClinicsStore();
 
 	const abortControllerRef = useRef<AbortController | null>(null);
@@ -93,8 +95,9 @@ export default function Clinics() {
 
 	return (
 		<div className="container mx-auto py-8 space-y-8">
-			<p>Bosh sahifa - Klinikalar</p>
-			<h2 className="text-xl font-montserrat font-semibold">Barcha klinikalar</h2>
+			<h2 className="text-xl font-montserrat font-semibold">
+				{t("landing-parts.clinics.title")}
+			</h2>
 
 			<div className="relative w-[324px]">
 				<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

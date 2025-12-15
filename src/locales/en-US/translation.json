@@ -142,6 +142,19 @@
       "call": "Call"
     },
 
+      "clinics-details": {
+      "address": "Address",
+       "updated": "Updated",
+      "name": "Name",
+      "description": "Description",
+      "landmark": "Landmark",
+      "work-hours": "Work Hours",
+      "phone-number": "Phone Number"
+    },
+      "clinics": {
+      "title": "All clinika"
+    },
+
     "doctor-profile": {
       "male": "Male",
       "female": "Female",
@@ -413,7 +426,6 @@
     "region": "Region",
     "select-region": "Select region"
   },
-
   "auth": {
     "login": {
       "title": "Login",

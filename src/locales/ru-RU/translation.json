@@ -134,6 +134,20 @@
       "phone-number": "Номер телефона",
       "edit-information": "пом"
     },
+
+      "clinics-details": {
+      "name": "Названия",
+      "address": "Адрес",
+       "updated": "Обновлено",
+      "description": "Описание",
+      "landmark": "Ориентир",
+      "work-hours": "Часы работы",
+      "phone-number": "Номер телефона",
+      "edit-information": "пом"
+    },
+         "clinics": {
+      "title": "Все клиники"
+    },
     "doctor-profile": {
       "male": "Мужчина",
       "female": "Женщина",
