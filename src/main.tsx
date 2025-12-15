@@ -5,9 +5,9 @@ import { RouterProvider } from "./providers/router-provider.tsx";
 import "./styles/globals.css";
 
 createRoot(document.getElementById("root")!).render(
-	<StrictMode>
+	// <StrictMode>
 		<GlobalProvider>
 			<RouterProvider />
 		</GlobalProvider>
-	</StrictMode>,
+	// </StrictMode>,
 );

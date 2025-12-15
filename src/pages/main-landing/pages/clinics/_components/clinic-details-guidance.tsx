@@ -1,8 +1,6 @@
-import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
-import { useClinicsStore } from "../_store/clinics-store";
 import type { Clinic } from "@/types/clinic";
 import { MinusIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 
 interface ClinicGuidanceProps {
@@ -12,10 +10,8 @@ interface ClinicGuidanceProps {
 export default function ClinicDetailsGuidance({clinic}: ClinicGuidanceProps) {
   const { t } = useTranslation();
 
-
-
-  return (
-    <div className="w-full lg:w-[690px] h-300 md:h-full rounded-lg border border-[#aeadad80] p-5 space-y-3.5">
+    return (
+    <div className="w-full  h-300 md:h-full rounded-lg border border-[#aeadad80] p-5 space-y-3.5">
       <h2 className="text-sm font-bold font-sans">
         Nomi:{" "}
         <span className="font-montserrat font-normal">
