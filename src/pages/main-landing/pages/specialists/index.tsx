@@ -18,6 +18,7 @@ import {
 	InputGroupInput,
 } from "@/components/ui/input-group";
 import { usePagination } from "@/hooks/pagination/use-pagination";
+import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
@@ -34,6 +35,7 @@ const Specialists = () => {
 	const [selectedProfession, setSelectedProfession] = useState<string>(
 		queryParams.profesion,
 	);
+	const [searchQuery, setSearchQuery] = useState<string>("");
 
 	const { page, take } = usePagination();
 
@@ -41,9 +43,17 @@ const Specialists = () => {
 
 	const { mutateAsync, data, isPending, error } = useFetchDoctorsByFilter();
 
+	// Use debounced value for search query
+	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
+		searchQuery,
+		500, // 500ms delay
+		{ leading: false },
+	);
+
+	// Effect to fetch data when query params change
 	useEffect(() => {
 		mutateAsync({
-			name: "",
+			name: debouncedSearchQuery || "", // Use debounced value directly
 			pageSize: Number(take),
 			isOnline: queryParams.consultation === "online",
 			minFee: queryParams.priceFrom ? Number(queryParams.priceFrom) : 0,
@@ -57,8 +67,9 @@ const Specialists = () => {
 			page: Number(page),
 			speciality: queryParams.profession ? [queryParams.profession] : [],
 		});
-	}, [queryParams]);
+	}, [debouncedSearchQuery, queryParams, page, take, today, mutateAsync]);
 
+	// Effect to sync selected profession with query params
 	useEffect(() => {
 		setSelectedProfession(queryParams.profession);
 	}, [queryParams.profession]);
@@ -66,6 +77,30 @@ const Specialists = () => {
 	function onValueChange(value: string) {
 		addQueryParams({ profession: value });
 		setSelectedProfession(value);
+	}
+
+	function handleSearchChange(event: React.ChangeEvent<HTMLInputElement>) {
+		const value = event.target.value;
+		setSearchQuery(value);
+		// Debounced search will trigger API call automatically
+	}
+
+	function handleSearchSubmit(event?: React.FormEvent) {
+		event?.preventDefault();
+		// Cancel any pending debounced updates and immediately trigger search
+		cancelDebouncedSearch();
+		// No need to update query params, just trigger refetch
+	}
+
+	function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+		if (event.key === "Enter") {
+			handleSearchSubmit();
+		}
+	}
+
+	function clearSearch() {
+		setSearchQuery("");
+		cancelDebouncedSearch();
 	}
 
 	// Handle loading state first
@@ -91,15 +126,21 @@ const Specialists = () => {
 						</H2>
 					</div>
 
-					<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
+					<form
+						onSubmit={handleSearchSubmit}
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]"
+					>
 						<InputGroup variant="filled" aria-disabled={true} className="w-fit">
 							<InputGroupInput
 								disabled={true}
 								variant="filled"
-								placeholder="Shifokor qidirish"
+								placeholder={t("common.search.doctorPlaceholder") || "Shifokor qidirish"}
+								value={searchQuery}
+								onChange={handleSearchChange}
+								onKeyDown={handleKeyDown}
 							/>
-							<InputGroupAddon aria-disabled={true}>
-								<Search />
+							<InputGroupAddon aria-disabled={true} onClick={handleSearchSubmit}>
+								<Search className="cursor-not-allowed" />
 							</InputGroupAddon>
 						</InputGroup>
 						<div className="flex items-center gap-3">
@@ -110,7 +151,7 @@ const Specialists = () => {
 							/>
 							<RefinerDrawer isLoading={true} />
 						</div>
-					</div>
+					</form>
 
 					<ExpertCardLoadingGrid count={12} />
 				</div>
@@ -146,11 +187,20 @@ const Specialists = () => {
 						</H2>
 					</div>
 
-					<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
+					<form
+						onSubmit={handleSearchSubmit}
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]"
+					>
 						<InputGroup variant="filled" className="w-fit">
-							<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
-							<InputGroupAddon>
-								<Search />
+							<InputGroupInput
+								variant="filled"
+								placeholder={t("common.search.doctorPlaceholder") || "Shifokor qidirish"}
+								value={searchQuery}
+								onChange={handleSearchChange}
+								onKeyDown={handleKeyDown}
+							/>
+							<InputGroupAddon onClick={handleSearchSubmit}>
+								<Search className="cursor-pointer" />
 							</InputGroupAddon>
 						</InputGroup>
 						<div className="flex items-center gap-3">
@@ -161,16 +211,31 @@ const Specialists = () => {
 							/>
 							<RefinerDrawer isLoading={false} />
 						</div>
-					</div>
+					</form>
 
 					<EmptyPlaceholder>
 						<EmptyPlaceholder.Icon icon={<UserX />} />
 						<EmptyPlaceholder.Title>
-							{t("landing-parts.specialists.no-doctors")}
+							{searchQuery
+								? t("landing-parts.specialists.no-doctors-search") ||
+									"Hech qanday shifokor topilmadi"
+								: t("landing-parts.specialists.no-doctors")}
 						</EmptyPlaceholder.Title>
 						<EmptyPlaceholder.Description>
-							{t("landing-parts.specialists.no-doctors-description")}
+							{searchQuery
+								? t("landing-parts.specialists.no-doctors-search-description") ||
+									`${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
+								: t("landing-parts.specialists.no-doctors-description")}
 						</EmptyPlaceholder.Description>
+						{searchQuery && (
+							<button 
+								type="button"
+								onClick={clearSearch}
+								className="mt-4 px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+							>
+								{t("common.search.clearSearch") || "Qidiruvni tozalash"}
+							</button>
+						)}
 					</EmptyPlaceholder>
 				</div>
 			</section>
@@ -198,11 +263,20 @@ const Specialists = () => {
 					</H2>
 				</div>
 
-				<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
+				<form
+					onSubmit={handleSearchSubmit}
+					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]"
+				>
 					<InputGroup variant="filled" className="w-fit">
-						<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
-						<InputGroupAddon>
-							<Search />
+						<InputGroupInput
+							variant="filled"
+							placeholder={t("search.doctorPlaceholder") || "Shifokor qidirish"}
+							value={searchQuery}
+							onChange={handleSearchChange}
+							onKeyDown={handleKeyDown}
+						/>
+						<InputGroupAddon onClick={handleSearchSubmit}>
+							<Search className="cursor-pointer" />
 						</InputGroupAddon>
 					</InputGroup>
 					<div className="flex items-center gap-3">
@@ -213,7 +287,7 @@ const Specialists = () => {
 						/>
 						<RefinerDrawer isLoading={false} />
 					</div>
-				</div>
+				</form>
 
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
 					{data?.doctorList?.map((expert) => (

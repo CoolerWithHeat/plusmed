@@ -63,7 +63,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			consultation: queryParams.consultation || "offline",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
 			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
-			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "asc",
+			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		},
 	});
 
@@ -76,7 +76,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			consultation: queryParams.consultation || "offline",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
 			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
-			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "asc",
+			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		});
 	}, [queryParams, form]);
 
