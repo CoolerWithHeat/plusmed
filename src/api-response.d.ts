@@ -14,3 +14,8 @@ export interface PaginatedResponse<T> {
   count: number | null;
 }
 
+export interface PaginationParams {
+  	pageSize: string;
+	page: string;
+}
+  

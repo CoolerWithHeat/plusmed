@@ -2,7 +2,11 @@ import { useTranslation } from "react-i18next";
 import { Card, CardContent, Skeleton } from "@/components";
 import { H3 } from "@/components/typography";
 
-const SpecialistsLoading = () => {
+interface ISpecialistsLoading {
+	skeletonCount?: number;
+}
+
+const SpecialistsLoading = ({ skeletonCount = 6 }: ISpecialistsLoading) => {
 	const { t } = useTranslation();
 
 	return (
@@ -13,7 +17,7 @@ const SpecialistsLoading = () => {
 				</H3>
 
 				<div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-					{[...Array(6)].map((_, index) => (
+					{[...Array(skeletonCount)].map((_, index) => (
 						<Card
 							key={index}
 							className="border w-full h-full flex items-center rounded-2xl px-3 py-3.5 animate-pulse"

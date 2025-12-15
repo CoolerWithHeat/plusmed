@@ -27,7 +27,7 @@ export default function ClinicsDetails() {
     mutateAsync({slug: id})
   }, [id]);
 
-  console.log(data)
+  
 
   return (
     <PageWrapper>

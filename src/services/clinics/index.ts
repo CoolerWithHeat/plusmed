@@ -1,7 +1,12 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useMutation, useQuery } from "@tanstack/react-query";
-import type { ApiResponse, PaginatedResponse } from "@/api-response";
+
+import type {
+	ApiResponse,
+	PaginatedResponse,
+	PaginationParams,
+} from "@/api-response";
 import type { Clinic, IClinicSlug } from "@/types/clinic";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 interface IFetchClinicBySearchParams {
@@ -10,6 +15,12 @@ interface IFetchClinicBySearchParams {
 
 interface GetClinicFindOneParams {
   slug: string;
+};
+
+
+interface IFetchClinicBySearchParams extends PaginationParams {
+	search: string;
+	partner: boolean;
 }
 
 export class ClinicsAPI {

@@ -19,7 +19,7 @@ const Specialists = () => {
 	});
 
 	if (isLoading) {
-		return <SpecialistsLoading />;
+		return <SpecialistsLoading skeletonCount={9} />;
 	}
 
 	function onCardClick(card: ISpecialities) {

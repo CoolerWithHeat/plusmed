@@ -1,6 +1,7 @@
 import * as Separator from "@radix-ui/react-separator";
-import { MessageCircleMore, Phone, Star } from "lucide-react";
+import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
 import type { Doctor } from "@/types/doctor";
 import { Button } from "..";
@@ -31,11 +32,20 @@ export function ExpertCard({
 			)}
 		>
 			<div className="flex gap-3">
-				<img
-					src={expertInfo?.profileImageUrl}
-					alt={expertInfo?.fullName}
-					className="w-16 h-16 rounded-2xl object-cover shrink-0"
-				/>
+				<Avatar className="w-16 h-16 rounded-2xl shrink-0">
+					<AvatarImage
+						src={expertInfo?.profileImageUrl}
+						alt={expertInfo?.fullName}
+						className="object-cover"
+					/>
+					<AvatarFallback className="rounded-2xl bg-gray-200 text-gray-600 font-medium">
+						{expertInfo?.fullName
+							?.split(" ")
+							.map((n) => n[0])
+							.slice(0, 2)
+							.join("")}
+					</AvatarFallback>
+				</Avatar>
 				<div className="flex-1 flex flex-col justify-center min-w-0">
 					<div className="flex items-center justify-between gap-2">
 						<h3 className="text-base font-semibold text-gray-900 truncate">
@@ -54,8 +64,11 @@ export function ExpertCard({
 							{t("landing-parts.expert-card.direction")}
 						</span>
 						{expertInfo?.speciality.map((el, index) => {
+							console.group(el, 'el');
+							if (!el || el === '') return <MinusIcon />;
+
 							return (
-								<span key={index} className="font-medium text-gray-800 truncate">
+								<span key={index} title={el} className="font-medium text-gray-800 truncate">
 									{el}
 								</span>
 							);
@@ -97,6 +110,52 @@ export function ExpertCard({
 					<Phone size={14} className="text-primary fill-primary" />
 					<span>Call</span>
 				</Button>
+			</div>
+		</div>
+	);
+}
+
+interface ExpertCardSkeletonProps {
+	className?: string;
+}
+
+export function ExpertCardSkeleton({ className }: ExpertCardSkeletonProps) {
+	return (
+		<div
+			className={cn(
+				"w-full min-w-[280px] rounded-xl bg-background p-3 sm:p-4 shadow-sm",
+				className,
+			)}
+		>
+			<div className="flex gap-3 animate-pulse">
+				<div className="w-16 h-16 rounded-2xl bg-gray-200 shrink-0" />
+
+				<div className="flex-1 min-w-0">
+					<div className="flex items-center justify-between gap-2">
+						<div className="h-4 w-32 bg-gray-200 rounded" />
+						<div className="h-4 w-10 bg-gray-200 rounded" />
+					</div>
+
+					<Separator.Root
+						orientation="horizontal"
+						className="h-px bg-gray-200 w-full my-1"
+					/>
+
+					<div className="flex gap-2 mt-1">
+						<div className="h-3 w-20 bg-gray-200 rounded" />
+						<div className="h-3 w-16 bg-gray-200 rounded" />
+					</div>
+
+					<div className="flex items-center justify-between mt-1.5">
+						<div className="h-3 w-24 bg-gray-200 rounded" />
+						<div className="h-4 w-16 bg-gray-200 rounded" />
+					</div>
+				</div>
+			</div>
+
+			<div className="grid grid-cols-2 gap-3 mt-4 animate-pulse">
+				<div className="h-9 rounded-lg bg-gray-200" />
+				<div className="h-9 rounded-lg bg-gray-200" />
 			</div>
 		</div>
 	);

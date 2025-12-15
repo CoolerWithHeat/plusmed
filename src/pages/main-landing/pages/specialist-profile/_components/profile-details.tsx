@@ -1,11 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { mapGender } from "@/components/common/gender-mapper";
 import { LANGUAGES } from "@/constants/locale";
-import { defaultDoctorProfile } from "@/mock-data";
+import { useDoctorStore } from "../_store/doctor-store";
 import UserProfileActions from "./user-profile-actions";
 
 interface TimeSlot {
@@ -13,51 +15,48 @@ interface TimeSlot {
 	isBooked: boolean;
 }
 
-interface DoctorProfileProps {
-	name: string;
-	imageUrl?: string;
-	gender: "male" | "female";
-	specializations: string[];
-	experience: string;
-	consultationPrice: {
-		duration: string;
-		amount: number;
-		currency: string;
-	};
-	timeSlots: TimeSlot[];
-	lastUpdated: string;
-	onShare?: () => void;
-	onMessage?: () => void;
-	onBookAppointment?: () => void;
-}
-
-export default function UserProfile({
-	name = defaultDoctorProfile.name,
-	imageUrl,
-	gender = defaultDoctorProfile.gender,
-	specializations = defaultDoctorProfile.specializations,
-	experience = defaultDoctorProfile.experience,
-	consultationPrice = defaultDoctorProfile.consultationPrice,
-	timeSlots = [],
-	lastUpdated = defaultDoctorProfile.lastUpdated,
-	onShare,
-	onMessage,
-	onBookAppointment,
-}: DoctorProfileProps) {
+export default function UserProfile() {
 	const { t } = useTranslation();
+	const { selectedDoctor } = useDoctorStore();
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
+
+	
+	const timeSlots: TimeSlot[] = [];
+
+	if (!selectedDoctor) {
+		return null;
+	}
+
+	const name = selectedDoctor.fullName;
+	const imageUrl = selectedDoctor.profileImageUrl;
+	const gender = mapGender(selectedDoctor.gender as any);
+	const specializations = selectedDoctor.speciality;
+	const experience = `${selectedDoctor.experience} yil`;
+	const consultationPrice = {
+		duration: "1 daq",
+		amount: selectedDoctor.fee,
+		currency: "UZS",
+	};
+	const lastUpdated = new Date(selectedDoctor.lastAccessTime).toLocaleDateString();
+	
+	// Filter languages based on doctor's consultation languages
+	const doctorLanguages = LANGUAGES.filter((lang) => 
+		selectedDoctor.consultationLanguages?.some((docLang) => 
+			lang.value.toLowerCase().startsWith(docLang.toLowerCase())
+		)
+	);
 
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
 			<div className="mx-auto">
 				<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-8">
 					<div className="w-full flex flex-col items-start">
-						<div className="bg-white rounded-2xl w-full max-w-[300px] p-6">
-							<h1 className="text-lg sm:text-lg md:text-[24px] font-bold font-montserrat leading-tight mb-6 text-left">
+						<div className="bg-white rounded-2xl w-full max-w-300 p-6">
+							<h1 className="text-lg sm:text-lg md:text-xl font-bold font-montserrat leading-tight mb-6 text-left">
 								{name}
 							</h1>
-							<div className="mb-[10px] flex justify-start">
+							<div className="mb-2 flex justify-start">
 								<img
 									width={160}
 									height={160}
@@ -100,16 +99,18 @@ export default function UserProfile({
 										{t("landing-parts.doctor-profile.consultation-language")}
 									</p>
 									<div className="flex gap-2 justify-start">
-										{LANGUAGES.map((lang) => {
-											return (
+										{doctorLanguages.length > 0 ? (
+											doctorLanguages.map((lang) => (
 												<img
 													key={lang.value}
 													src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
 													alt={lang.label}
 													className="w-8 h-8 rounded-full object-cover p-1 bg-specialist-gray-background"
 												/>
-											);
-										})}
+											))
+										) : (
+											<span className="text-sm text-gray-400">No languages specified</span>
+										)}
 									</div>
 								</div>
 
@@ -118,16 +119,13 @@ export default function UserProfile({
 										{t("landing-parts.doctor-profile.consultation-price")}
 									</p>
 									<p className="text-primary text-lg font-bold font-montserrat leading-5">
-										{consultationPrice.duration}/ {consultationPrice.amount}{" "}
+										{consultationPrice.duration}/ {consultationPrice.amount}
 										{consultationPrice.currency}
 									</p>
 								</div>
 							</div>
 
 							<UserProfileActions
-								onShare={onShare}
-								onMessage={onMessage}
-								onBookAppointment={onBookAppointment}
 								doctorName={name}
 								doctorImage={imageUrl}
 								specializations={specializations}
@@ -143,7 +141,7 @@ export default function UserProfile({
 									<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
 										{t("landing-parts.doctor-profile.appointment-times")}
 									</h2>
-							<span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
+							            <span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
 										{t("landing-parts.doctor-profile.updated")} {lastUpdated}
 									</span>
 								</div>
