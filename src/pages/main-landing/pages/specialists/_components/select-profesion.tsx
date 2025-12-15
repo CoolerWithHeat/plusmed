@@ -43,8 +43,7 @@ export const SelectProfession = ({
 					}
 				/>
 			</SelectTrigger>
-
-			<SelectContent align="center" position="popper" className="max-h-72">
+			<SelectContent align="end" className="max-h-72">
 				<SelectGroup>
 					<SelectLabel>
 						{isLoading

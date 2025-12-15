@@ -66,7 +66,7 @@ const Specialists = () => {
 		setSelectedProfession(value);
 	}
 
-	if (data?.doctorList?.length) {
+	if (!data?.doctorList?.length) {
 		return (
 			<EmptyPlaceholder>
 				<EmptyPlaceholder.Icon icon={<UserX />} />
