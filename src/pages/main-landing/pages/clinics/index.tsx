@@ -1,94 +1,68 @@
-import { Search } from "lucide-react";
-import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { ClinicsAPI } from "@/services/clinics";
+import { AxiosError } from "axios";
+import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import ClinicsInfo from "./_components/clinics-info";
 import { useClinicsStore } from "./_store/clinics-store";
-import ClinicsInfo from "./clinics-info";
 
 const { useFetchClinicsBySearch } = new ClinicsAPI();
 
 export default function Clinics() {
-	const [searchQuery, setSearchQuery] = useState("");
-	const { clinics, setClinics } = useClinicsStore();
-	
-	const { 
-		mutateAsync, 
-		data, 
-		error,
-		isSuccess, 
-    isPending
-	} = useFetchClinicsBySearch();
+  const [searchQuery, setSearchQuery] = useState("");
+  const {  setClinics } = useClinicsStore();
 
-	// Single useEffect for fetching
-	useEffect(() => {
-		const fetchData = async () => {
-			try {
-				await mutateAsync({ search: searchQuery });
-			} catch (err) {
-				console.error("Error fetching clinics:", err);
-			}
-		};
-		
-		// Add a small debounce for search
-		const timer = setTimeout(() => {
-			fetchData();
-		}, 300); // 300ms debounce
-		
-		return () => clearTimeout(timer);
-	}, [searchQuery, mutateAsync]);
+  const { mutateAsync, data, error, isSuccess, isPending } =
+    useFetchClinicsBySearch();
 
-	// Update store when data is successfully fetched
-	useEffect(() => {
-		if (isSuccess && data?.object) {
-			setClinics(data.object);
-		}
-	}, [isSuccess, data, setClinics]);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        await mutateAsync({ search: searchQuery });
+      } catch (err) {
+        console.error("Error fetching clinics:", err);
+      }
+    };
 
-	const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		setSearchQuery(e.target.value);
-	};
+    const timer = setTimeout(() => {
+      fetchData();
+    }, 300);
 
-	if (isPending) {
-		return (
-			<div className="container mx-auto py-8">
-				<div className="flex justify-center items-center h-64">
-					<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-				</div>
-			</div>
-		);
-	}
+    return () => clearTimeout(timer);
+  }, [searchQuery, mutateAsync]);
 
-	if (error) {
-		return (
-			<div className="container mx-auto py-8">
-				<div className="bg-red-50 border border-red-200 rounded-lg p-4">
-					<h3 className="text-red-800 font-medium">Xatolik yuz berdi</h3>
-					<p className="text-red-600 mt-1">
-						{error instanceof Error ? error.message : "Noma'lum xatolik"}
-					</p>
-				</div>
-			</div>
-		);
-	}
+  useEffect(() => {
+    if (isSuccess && data?.object) {
+      setClinics(data.object);
+    }
+  }, [isSuccess, data, setClinics]);
 
-  console.log(clinics, 'clinics')
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+  };
 
-	return (
-		<div className="container mx-auto py-8 space-y-8">
-			<p>Bosh sahifa - Klinikalar</p>
-			<h2 className="text-xl font-montserrat font-semibold">Barcha klinikalar</h2>
+  if (error instanceof AxiosError) {
+	throw new Error(error?.response?.data?.message || 'An error occupted!')
+  }
 
-			<div className="relative w-[324px]">
-				<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-				<Input
-					placeholder="Klinika qidirish"
-					value={searchQuery}
-					onChange={handleSearchChange}
-					className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
-				/>
-			</div>
+  return (
+    <div className="container mx-auto py-8 space-y-8">
+      <p>Bosh sahifa - Klinikalar</p>
+      <h2 className="text-xl font-montserrat font-semibold">
+        Barcha klinikalar
+      </h2>
 
-			<ClinicsInfo />
-		</div>
-	);
+      <div className="relative w-[324px]">
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          placeholder="Klinika qidirish"
+          value={searchQuery}
+          onChange={handleSearchChange}
+          className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+        />
+      </div>
+
+      <ClinicsInfo isLoading={isPending} />
+    </div>
+  );
 }

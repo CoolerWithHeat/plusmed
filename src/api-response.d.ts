@@ -13,3 +13,4 @@ export interface PaginatedResponse<T> {
   currentPage: number;
   count: number | null;
 }
+
