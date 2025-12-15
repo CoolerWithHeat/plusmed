@@ -29,9 +29,9 @@ export class ClinicsAPI {
 		return response.data;
 	}
 
-	public useFetchClinicsBySearch(params: IFetchClinicBySearchParams) {
-		return useMutation<ApiResponse<Clinic>>({
-			mutationFn: () => ClinicsAPI.fetchClinicBySearch(params),
+	public useFetchClinicsBySearch() {
+		return useMutation({
+			mutationFn: (params: IFetchClinicBySearchParams) => ClinicsAPI.fetchClinicBySearch(params),
 			mutationKey: ["search-clinics"],
 		});
 	}
