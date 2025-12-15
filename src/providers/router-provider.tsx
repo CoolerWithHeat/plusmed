@@ -1,70 +1,67 @@
 /** @format */
 
 import { lazy } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
-import Chat from "@/features/chat-app";
+import AuthLayout from "@/components/layout/auth";
+
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
-import Drugs from "@/pages/main-landing/pages/drugs";
 
-const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
-const SignUpPage = lazy(() => import("@/pages/auth/register"));
-const LoginPage = lazy(() => import("@/pages/auth/login"));
+import Chat from "@/features/chat-app";
+import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
+import ComponentsView from "@/pages/components/view";
+
+// Lazy pages
 const MainLanding = lazy(() => import("@/pages/main-landing"));
-const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
-const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
-const MakeAppointmentPage = lazy(
-  () => import("@/pages/dashboard/make-appointment")
-);
-const ScheduleAppointmentPage = lazy(
-  () => import("@/pages/dashboard/schedule-appointment")
-);
-
-const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
-const PaymentHistoryPage = lazy(
-  () => import("@/pages/dashboard/payment-history")
-);
-const AuthLayout = lazy(() => import("@/components/layout/auth"));
-const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
-const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
-const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
-const Documents = lazy(() => import("@/pages/dashboard/documents"));
-const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
-const ComponentsView = lazy(() => import("@/pages/components/view"));
-const Specialists = lazy(
-  () => import("@/pages/main-landing/pages/specialists")
-);
-const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
+const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
 const PharmaciesPage = lazy(
   () => import("@/pages/main-landing/pages/pharmacies")
 );
 const PharmacyPage = lazy(
   () => import("@/pages/main-landing/pages/pharmacies/pharmacy-details")
 );
-
+const Specialists = lazy(
+  () => import("@/pages/main-landing/pages/specialists")
+);
 const SpecialistsAccountPage = lazy(
   () => import("@/pages/main-landing/pages/specialist-profile")
 );
-
 const Clinics = lazy(() => import("@/pages/main-landing/pages/clinics"));
-
-const ClinicsDetails = lazy(() => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"));
-
-const PatientPublicOffer = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer")
+const ClinicsDetails = lazy(
+  () => import("@/pages/main-landing/pages/clinics/_pages/clinics-details")
 );
 
-const DoctorPublicOffer = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer")
-);
-const PrivacyPolicy = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy")
-);
+// Auth
+const LoginPage = lazy(() => import("@/pages/auth/login"));
+const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
+const SignUpPage = lazy(() => import("@/pages/auth/register"));
+const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
+const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 
+// Dashboard
+const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
+const ScheduleAppointmentPage = lazy(
+  () => import("@/pages/dashboard/schedule-appointment")
+);
+const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
+const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
+const Documents = lazy(() => import("@/pages/dashboard/documents"));
+const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
+const PaymentHistoryPage = lazy(
+  () => import("@/pages/dashboard/payment-history")
+);
+const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
+const MakeAppointmentPage = lazy(
+  () => import("@/pages/dashboard/make-appointment")
+);
+const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
+const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
+
+// Errors
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
@@ -75,53 +72,30 @@ export function RouterProvider() {
       <Routes>
         <Route element={<ErrorBoundaryLayout />}>
           <Route element={<SuspenseLayout />}>
-            <Route path='/components-view' element={<ComponentsView />} />
-
-<<<<<<< HEAD
-            {/* Error Pages */}
             <Route path='/error/401' element={<Unauthorized />} />
             <Route path='/error/maintenance' element={<Maintenance />} />
-=======
-						{/* Main Landing Layout */}
-						<Route element={<MainLandingLayout />}>
-							<Route path="/" element={<MainLanding />} />
-							<Route path="/pharmacies" element={<PharmaciesPage />} />
-							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
-							<Route path="/specialists" element={<Specialists />} />
-							<Route path="/clinics" element={<Clinics />} />
-						    <Route path="/clinics/:id" element={<ClinicsDetails />} />
->>>>>>> 58bc031e0b78cead404956394942aebb243ca1da
+            <Route path='/components-view' element={<ComponentsView />} />
 
-            {/* Main Landing Layout */}
             <Route element={<MainLandingLayout />}>
               <Route path='/' element={<MainLanding />} />
+              <Route path='/medicines' element={<Drugs />} />
               <Route path='/pharmacies' element={<PharmaciesPage />} />
               <Route path='/pharmacies/:id' element={<PharmacyPage />} />
-              <Route path='/specialists' element={<Specialists />} />
-              <Route path='/clinics' element={<Clinics />} />
-              <Route path='/medicines' element={<Drugs />} />
+              <Route
+                path='/company-registration'
+                element={<CompanyRegistration />}
+              />
 
+              <Route path='/specialists' element={<Specialists />} />
               <Route
                 path='/specialists/:id'
                 element={<SpecialistsAccountPage />}
               />
+              <Route path='/clinics' element={<Clinics />} />
+              <Route path='/clinics/:id' element={<ClinicsDetails />} />
               <Route path='/doctor/messenger' element={<Chat />} />
-
-              <Route
-                path='/terms-of-use/docstors-public-offer'
-                element={<DoctorPublicOffer />}
-              />
-              <Route
-                path='/terms-of-use/patient-public-offer'
-                element={<PatientPublicOffer />}
-              />
-              <Route
-                path='/terms-of-use/privacy-policy'
-                element={<PrivacyPolicy />}
-              />
             </Route>
 
-            {/* Auth layout */}
             <Route element={<AuthLayout />}>
               <Route path='/auth/login' element={<LoginPage />} />
               <Route path='/auth/login-sms' element={<LoginSMS />} />
@@ -163,6 +137,7 @@ export function RouterProvider() {
                 <Route path='/dashboard/visits' element={<VisitsPage />} />
               </Route>
             </Route>
+
             <Route path='*' element={<NotFound />} />
           </Route>
         </Route>
