@@ -120,7 +120,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 				</Button>
 			</SheetTrigger>
 			<SheetContent className="sm:max-w-400 p-0">
-				<SheetHeader>
+				<SheetHeader className="px-4 py-4">
 					<SheetTitle>Filterlar</SheetTitle>
 					<SheetDescription className="sr-only">
 						Specialists refiner drawer

@@ -1,8 +1,10 @@
-import { MoveRight, Search } from "lucide-react";
+import { AxiosError } from "axios";
+import { MoveRight, Search, UserX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { H2 } from "@/components/typography";
 import {
 	Breadcrumb,
@@ -37,7 +39,7 @@ const Specialists = () => {
 
 	const today = new Date();
 
-	const { mutateAsync, data, isPending } = useFetchDoctorsByFilter();
+	const { mutateAsync, data, isPending, error } = useFetchDoctorsByFilter();
 
 	useEffect(() => {
 		mutateAsync({
@@ -64,6 +66,23 @@ const Specialists = () => {
 		setSelectedProfession(value);
 	}
 
+	if (data?.doctorList?.length) {
+		return (
+			<EmptyPlaceholder>
+				<EmptyPlaceholder.Icon icon={<UserX />} />
+				<EmptyPlaceholder.Title>
+					{t("landing-parts.specialists.no-doctors")}
+				</EmptyPlaceholder.Title>
+				<EmptyPlaceholder.Description>
+					{t("landing-parts.specialists.no-doctors-description")}
+				</EmptyPlaceholder.Description>
+			</EmptyPlaceholder>
+		);
+	}
+
+	if ((error as unknown as AxiosError) instanceof AxiosError) {
+		throw new Error("An error occurred !");
+	}
 
 	return (
 		<section className="overflow-hidden py-5">
@@ -88,7 +107,11 @@ const Specialists = () => {
 
 				<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
 					<InputGroup variant="filled" aria-disabled={isPending} className="w-fit">
-						<InputGroupInput disabled={isPending} variant="filled" placeholder="Shifokor qidirish" />
+						<InputGroupInput
+							disabled={isPending}
+							variant="filled"
+							placeholder="Shifokor qidirish"
+						/>
 						<InputGroupAddon aria-disabled={isPending}>
 							<Search />
 						</InputGroupAddon>
