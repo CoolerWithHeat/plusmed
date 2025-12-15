@@ -115,8 +115,15 @@
       "gastroenterologist-description": "Специалист по заболеваниям желудочно-кишечного тракта",
       "therapist-description": "Специалист по заболеваниям опорно-двигательного аппарата",
       "otolaryngologist-description": "Консультация и лечение у оториноларингологов",
+<<<<<<< HEAD
+      "all-specialists": "Все эксперты",
+      "profession": "Профессия",
+      "profession-selector": "Выберите тип профессии",
+      "search-doctor": "Поиск врача"
+=======
       "all-specialists": "Все эксперты", 
       "profession-selector": "Выберите тип профессии"
+>>>>>>> 6b351ce1af72c247076fde9f77ab6cd86f8930b1
     },
     "pharmacies": {
       "title": "Все аптеки",
@@ -388,7 +395,10 @@
       "recharge": "Пополнить счёт",
       "quick": "Быстрый переход",
       "doctors": "Мои врачи"
-    }
+    },
+    "schedule-appointment": "Запись на прием",
+    "region": "Регион",
+    "select-region": "Выберите регион"
   },
   "auth": {
     "login": {

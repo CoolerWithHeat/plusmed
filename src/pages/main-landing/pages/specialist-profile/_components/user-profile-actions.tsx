@@ -1,10 +1,9 @@
-import { Share2Icon } from "lucide-react";
-import { useLocation } from "react-router-dom";
 import CalendarIcon from "@/components/icons/calendar";
-import CollIcon from "@/components/icons/coll";
 import MessageIcon from "@/components/icons/message";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
+import { PhoneIcon, Share2Icon } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import CallDialog from "./call-dialog";
 
 interface UserProfileActionsProps {
@@ -36,7 +35,7 @@ export default function UserProfileActions({
 	};
 
 	return (
-		<div className="grid grid-cols-4 gap-2 mt-10">
+		<div className="grid grid-cols-4 mt-10">
 			<Button
 				size="icon-xl"
 				className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
@@ -61,7 +60,7 @@ export default function UserProfileActions({
 					size="icon-xl"
 					className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
 				>
-					<CollIcon />
+					<PhoneIcon className="fill-white" size={18} />
 				</Button>
 			</CallDialog>
 			<Button
@@ -69,7 +68,7 @@ export default function UserProfileActions({
 				className="bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
 				onClick={onBookAppointment}
 			>
-				<CalendarIcon />
+				<CalendarIcon className="fill-primary"/>
 			</Button>
 		</div>
 	);
