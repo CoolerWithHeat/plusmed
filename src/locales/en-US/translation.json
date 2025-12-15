@@ -17,6 +17,11 @@
     "settings": "Settings",
     "users": "Users"
   },
+  
+  "common": {
+    "loading": "Loading..."
+  },
+
   "actions": {
     "login": "Log In",
     "sign-up": "Sign up"

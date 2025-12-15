@@ -64,6 +64,7 @@ const Specialists = () => {
 		setSelectedProfession(value);
 	}
 
+
 	return (
 		<section className="overflow-hidden py-5">
 			<div className="container mx-auto space-y-4">
@@ -71,11 +72,11 @@ const Specialists = () => {
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">Bosh sahifa</BreadcrumbLink>
+								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
 							</BreadcrumbItem>
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/specialists">Shifokorlar</BreadcrumbLink>
+								{t("navigationLinks.doctors")}
 							</BreadcrumbItem>
 						</BreadcrumbList>
 					</Breadcrumb>
@@ -86,9 +87,9 @@ const Specialists = () => {
 				</div>
 
 				<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
-					<InputGroup variant="filled" className="w-fit">
-						<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
-						<InputGroupAddon>
+					<InputGroup variant="filled" aria-disabled={isPending} className="w-fit">
+						<InputGroupInput disabled={isPending} variant="filled" placeholder="Shifokor qidirish" />
+						<InputGroupAddon aria-disabled={isPending}>
 							<Search />
 						</InputGroupAddon>
 					</InputGroup>
@@ -98,7 +99,7 @@ const Specialists = () => {
 							defaultValue={queryParams.profession}
 							onValueChange={(value) => onValueChange(value)}
 						/>
-						<RefinerDrawer />
+						<RefinerDrawer isLoading={isPending} />
 					</div>
 				</div>
 

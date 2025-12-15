@@ -1,5 +1,5 @@
 import * as Separator from "@radix-ui/react-separator";
-import { MessageCircleMore, Phone, Star } from "lucide-react";
+import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
@@ -64,8 +64,11 @@ export function ExpertCard({
 							{t("landing-parts.expert-card.direction")}
 						</span>
 						{expertInfo?.speciality.map((el, index) => {
+							console.group(el, 'el');
+							if (!el || el === '') return <MinusIcon />;
+
 							return (
-								<span key={index} className="font-medium text-gray-800 truncate">
+								<span key={index} title={el} className="font-medium text-gray-800 truncate">
 									{el}
 								</span>
 							);

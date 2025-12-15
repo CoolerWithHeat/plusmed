@@ -21,6 +21,11 @@
     "login": "Kirish",
     "sign-up": "Roʻyxatdan oʻtish"
   },
+  
+  "common": {
+    "loading": "Yuklanmoqda..."
+  },
+
   "layout": {
     "footer": {
       "mail": "Pochta",

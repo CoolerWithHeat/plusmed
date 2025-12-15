@@ -21,6 +21,11 @@
     "login": "Войти",
     "sign-up": "Регистрация"
   },
+    
+  "common": {
+    "loading": "Загрузка..."
+  },
+
   "layout": {
     "footer": {
       "technical-support": "Техническая поддержка",
