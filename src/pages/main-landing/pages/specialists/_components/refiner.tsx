@@ -1,7 +1,13 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowDownAZ, ArrowUpAZ, Star } from "lucide-react";
+import {
+	DollarSign,
+	Star,
+	StarHalfIcon,
+	StarIcon,
+	UserStarIcon,
+} from "lucide-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -165,16 +171,28 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 													<SelectValue placeholder="Sort" />
 												</SelectTrigger>
 												<SelectContent align="end">
-													<SelectItem value="asc">
+													<SelectItem value="1">
 														<div className="flex items-center gap-4">
-															<ArrowUpAZ size={16} />
-															<span>Ascending</span>
+															<StarIcon size={16} />
+															<span>By raiting</span>
 														</div>
 													</SelectItem>
-													<SelectItem value="desc">
+													<SelectItem value="2">
 														<div className="flex items-center gap-4">
-															<ArrowDownAZ size={16} />
-															<span>Descending</span>
+															<DollarSign size={16} />
+															<span>By price</span>
+														</div>
+													</SelectItem>
+													<SelectItem value="3">
+														<div className="flex items-center gap-4">
+															<UserStarIcon size={16} />
+															<span>By experience</span>
+														</div>
+													</SelectItem>
+													<SelectItem value="4">
+														<div className="flex items-center gap-4">
+															<StarHalfIcon size={16} />
+															<span>By review</span>
 														</div>
 													</SelectItem>
 												</SelectContent>

@@ -50,7 +50,7 @@ const Specialists = () => {
 			maxFee: queryParams.priceTo ? Number(queryParams.priceTo) : null,
 			experience: queryParams.experience ? Number(queryParams.experience) : 0,
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
-			sort: queryParams.sort === "asc" ? 1 : 2,
+			sort: queryParams.sort ? Number(queryParams.sort) : 1,
 			date: queryParams?.date
 				? formatDateDDMMYYYY(new Date(queryParams?.date))
 				: formatDateDDMMYYYY(today),
