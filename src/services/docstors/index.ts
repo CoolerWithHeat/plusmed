@@ -48,7 +48,7 @@ export class DoctorsAPI {
 
 	public useFetchDoctorInfo(params: IFetchDoctorsFindOne) {
 		return useQuery<ApiResponse<Doctor>>({
-			queryKey: ["doctor-info"],
+			queryKey: ["doctor-info", params],
 			enabled: !!params.id,
 			queryFn: () => DoctorsAPI.getDoctorInfo(params),
 		});
