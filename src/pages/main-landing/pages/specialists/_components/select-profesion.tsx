@@ -38,7 +38,7 @@ export const SelectProfession = ({
 					className="min-w-52 w-full"
 					placeholder={
 						isLoading
-							? t("common.loading") // ← loading text
+							? t("common.loading") 
 							: t("landing-parts.specialists.profession-selector")
 					}
 				/>

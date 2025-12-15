@@ -34,6 +34,7 @@ export interface Doctor {
 	appVersion: string;
 	hardwareInfo: string;
 	platform: "ANDROID" | "IOS" | string;
+	lastUpdatedDate: string;
 	clientOs: string; // Could be parsed as number if always numeric version
 }
 

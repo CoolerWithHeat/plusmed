@@ -45,13 +45,15 @@ const Specialists = () => {
 		mutateAsync({
 			name: "",
 			pageSize: Number(take),
-			isOnline: null,
-			minFee: 0,
-			maxFee: null,
+			isOnline: queryParams.consultation === "online",
+			minFee: queryParams.priceFrom ? Number(queryParams.priceFrom) : 0,
+			maxFee: queryParams.priceTo ? Number(queryParams.priceTo) : null,
 			experience: queryParams.experience ? Number(queryParams.experience) : 0,
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
-			sort: 1,
-			date: formatDateDDMMYYYY(today),
+			sort: queryParams.sort ? Number(queryParams.sort) : 1,
+			date: queryParams?.date
+				? formatDateDDMMYYYY(new Date(queryParams?.date))
+				: formatDateDDMMYYYY(today),
 			page: Number(page),
 			speciality: queryParams.profession ? [queryParams.profession] : [],
 		});
@@ -66,22 +68,113 @@ const Specialists = () => {
 		setSelectedProfession(value);
 	}
 
-	if (!data?.doctorList?.length) {
+	// Handle loading state first
+	if (isPending) {
 		return (
-			<EmptyPlaceholder>
-				<EmptyPlaceholder.Icon icon={<UserX />} />
-				<EmptyPlaceholder.Title>
-					{t("landing-parts.specialists.no-doctors")}
-				</EmptyPlaceholder.Title>
-				<EmptyPlaceholder.Description>
-					{t("landing-parts.specialists.no-doctors-description")}
-				</EmptyPlaceholder.Description>
-			</EmptyPlaceholder>
+			<section className="overflow-hidden py-5">
+				<div className="container mx-auto space-y-4">
+					<div className="flex flex-col gap-4">
+						<Breadcrumb>
+							<BreadcrumbList>
+								<BreadcrumbItem className="text-sm text-foreground">
+									<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+								</BreadcrumbItem>
+								<MoveRight size={12} />
+								<BreadcrumbItem className="text-sm text-foreground">
+									{t("navigationLinks.doctors")}
+								</BreadcrumbItem>
+							</BreadcrumbList>
+						</Breadcrumb>
+
+						<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+							{t("landing-parts.specialists.all-specialists")}
+						</H2>
+					</div>
+
+					<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
+						<InputGroup variant="filled" aria-disabled={true} className="w-fit">
+							<InputGroupInput
+								disabled={true}
+								variant="filled"
+								placeholder="Shifokor qidirish"
+							/>
+							<InputGroupAddon aria-disabled={true}>
+								<Search />
+							</InputGroupAddon>
+						</InputGroup>
+						<div className="flex items-center gap-3">
+							<SelectProfession
+								value={selectedProfession}
+								defaultValue={queryParams.profession}
+								onValueChange={(value) => onValueChange(value)}
+							/>
+							<RefinerDrawer isLoading={true} />
+						</div>
+					</div>
+
+					<ExpertCardLoadingGrid count={12} />
+				</div>
+			</section>
 		);
 	}
 
+	// Handle error state
 	if ((error as unknown as AxiosError) instanceof AxiosError) {
 		throw new Error("An error occurred !");
+	}
+
+	// Handle empty data state
+	if (!data?.doctorList?.length) {
+		return (
+			<section className="overflow-hidden py-5">
+				<div className="container mx-auto space-y-4">
+					<div className="flex flex-col gap-4">
+						<Breadcrumb>
+							<BreadcrumbList>
+								<BreadcrumbItem className="text-sm text-foreground">
+									<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+								</BreadcrumbItem>
+								<MoveRight size={12} />
+								<BreadcrumbItem className="text-sm text-foreground">
+									{t("navigationLinks.doctors")}
+								</BreadcrumbItem>
+							</BreadcrumbList>
+						</Breadcrumb>
+
+						<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+							{t("landing-parts.specialists.all-specialists")}
+						</H2>
+					</div>
+
+					<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
+						<InputGroup variant="filled" className="w-fit">
+							<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
+							<InputGroupAddon>
+								<Search />
+							</InputGroupAddon>
+						</InputGroup>
+						<div className="flex items-center gap-3">
+							<SelectProfession
+								value={selectedProfession}
+								defaultValue={queryParams.profession}
+								onValueChange={(value) => onValueChange(value)}
+							/>
+							<RefinerDrawer isLoading={false} />
+						</div>
+					</div>
+
+					<EmptyPlaceholder>
+						<EmptyPlaceholder.Icon icon={<UserX />} />
+						<EmptyPlaceholder.Title>
+							{t("landing-parts.specialists.no-doctors")}
+						</EmptyPlaceholder.Title>
+						<EmptyPlaceholder.Description>
+							{t("landing-parts.specialists.no-doctors-description")}
+						</EmptyPlaceholder.Description>
+					</EmptyPlaceholder>
+				</div>
+			</section>
+		);
 	}
 
 	return (
@@ -106,13 +199,9 @@ const Specialists = () => {
 				</div>
 
 				<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
-					<InputGroup variant="filled" aria-disabled={isPending} className="w-fit">
-						<InputGroupInput
-							disabled={isPending}
-							variant="filled"
-							placeholder="Shifokor qidirish"
-						/>
-						<InputGroupAddon aria-disabled={isPending}>
+					<InputGroup variant="filled" className="w-fit">
+						<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
+						<InputGroupAddon>
 							<Search />
 						</InputGroupAddon>
 					</InputGroup>
@@ -122,28 +211,24 @@ const Specialists = () => {
 							defaultValue={queryParams.profession}
 							onValueChange={(value) => onValueChange(value)}
 						/>
-						<RefinerDrawer isLoading={isPending} />
+						<RefinerDrawer isLoading={false} />
 					</div>
 				</div>
 
-				{isPending ? (
-					<ExpertCardLoadingGrid count={12} />
-				) : (
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-						{data?.doctorList?.map((expert) => (
-							<ExpertCard
-								key={expert.id}
-								actions={{
-									onChat: (id) => console.log("Chat:", id),
-									onCall: (id) => console.log("Call:", id),
-								}}
-								onClick={() => navigate(`/specialists/${expert.id}`)}
-								className="border border-[rgba(0, 13, 36, 0.1)]"
-								expertInfo={expert}
-							/>
-						))}
-					</div>
-				)}
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+					{data?.doctorList?.map((expert) => (
+						<ExpertCard
+							key={expert.id}
+							actions={{
+								onChat: (id) => console.log("Chat:", id),
+								onCall: (id) => console.log("Call:", id),
+							}}
+							onClick={() => navigate(`/specialists/${expert.id}`)}
+							className="border border-[rgba(0, 13, 36, 0.1)]"
+							expertInfo={expert}
+						/>
+					))}
+				</div>
 			</div>
 		</section>
 	);

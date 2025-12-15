@@ -1,7 +1,13 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowDownAZ, ArrowUpAZ, Star } from "lucide-react";
+import {
+	DollarSign,
+	Star,
+	StarHalfIcon,
+	StarIcon,
+	UserStarIcon,
+} from "lucide-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -165,16 +171,28 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 													<SelectValue placeholder="Sort" />
 												</SelectTrigger>
 												<SelectContent align="end">
-													<SelectItem value="asc">
+													<SelectItem value="1">
 														<div className="flex items-center gap-4">
-															<ArrowUpAZ size={16} />
-															<span>Ascending</span>
+															<StarIcon size={16} />
+															<span>By raiting</span>
 														</div>
 													</SelectItem>
-													<SelectItem value="desc">
+													<SelectItem value="2">
 														<div className="flex items-center gap-4">
-															<ArrowDownAZ size={16} />
-															<span>Descending</span>
+															<DollarSign size={16} />
+															<span>By price</span>
+														</div>
+													</SelectItem>
+													<SelectItem value="3">
+														<div className="flex items-center gap-4">
+															<UserStarIcon size={16} />
+															<span>By experience</span>
+														</div>
+													</SelectItem>
+													<SelectItem value="4">
+														<div className="flex items-center gap-4">
+															<StarHalfIcon size={16} />
+															<span>By review</span>
 														</div>
 													</SelectItem>
 												</SelectContent>
@@ -247,9 +265,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 												</FormControl>
 												<SelectContent>
 													<SelectGroup>
-														<SelectItem value="50,000">50,000 UZS</SelectItem>
-														<SelectItem value="100,000">100,000 UZS</SelectItem>
-														<SelectItem value="150,000">150,000 UZS</SelectItem>
+														<SelectItem value="50000">50,000 UZS</SelectItem>
+														<SelectItem value="100000">100,000 UZS</SelectItem>
+														<SelectItem value="150000">150,000 UZS</SelectItem>
 													</SelectGroup>
 												</SelectContent>
 											</Select>
@@ -270,9 +288,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 												</FormControl>
 												<SelectContent>
 													<SelectGroup>
-														<SelectItem value="500,000">500,000 UZS</SelectItem>
-														<SelectItem value="1,000,000">1,000,000 UZS</SelectItem>
-														<SelectItem value="1,500,000">1,500,000 UZS</SelectItem>
+														<SelectItem value="500000">500,000 UZS</SelectItem>
+														<SelectItem value="1000,000">1,000,000 UZS</SelectItem>
+														<SelectItem value="1500000">1,500,000 UZS</SelectItem>
 													</SelectGroup>
 												</SelectContent>
 											</Select>
