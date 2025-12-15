@@ -21,11 +21,25 @@
     "login": "Kirish",
     "sign-up": "Roʻyxatdan oʻtish"
   },
-  
   "common": {
-    "loading": "Yuklanmoqda..."
+    "loading": "Yuklanmoqda...",
+    "search": {},
+    "filter": {
+      "filterDrawerTitle": "Filtrlar",
+      "specialistsRefiner": "Mutaxassislar filtrini sozlash",
+      "byRating": "Reyting bo'yicha",
+      "byPrice": "Narx bo'yicha",
+      "byExperience": "Tajriba bo'yicha",
+      "byReview": "Sharhlar bo'yicha",
+      "consultationPrice": "Konsultatsiya narxi (1 daqiqa / UZS)",
+      "consultationType": "Konsultatsiya turi",
+      "offline": "Offline",
+      "online": "Online",
+      "doctorRating": "Shifokor reytingi",
+      "clearAll": "Barchasini tozalash",
+      "apply": "Qo'llash"
+    }
   },
-
   "layout": {
     "footer": {
       "mail": "Pochta",
@@ -520,6 +534,18 @@
       "address": "Manzil",
       "phone-number": "Telefon raqami"
     },
+    "clinics": {
+      "title": "Barcha clinikalar"
+    },
+    "clinics-details": {
+      "name": "Nomi",
+      "updated": "Yangilandi",
+      "description": "Tavsif",
+      "landmark": "Mo’ljal",
+      "work-hours": "Ish vaqti",
+      "address": "Manzil",
+      "phone-number": "Telefon raqami"
+    },
     "doctor-profile": {
       "male": "Erkak",
       "female": "Ayol",
@@ -573,6 +599,19 @@
       "experience": "Tajriba:",
       "chat": "Chat",
       "call": "Qo'ng'iroq"
+    },
+    "pages": {
+      "drugs": {
+        "breadcrumb": {
+          "prevTitle": "Bosh sahifa",
+          "title": "Dorilar"
+        },
+        "title": "Barcha dori turlari",
+        "searchTitle": "Dorilarni qidirish",
+        "label1": "Nima uchun ?",
+        "label2": "Nimadan ?",
+        "label3": "Qanday ishlaydi ?"
+      }
     }
   },
   "dashboard": {
@@ -588,8 +627,7 @@
       "doctors": "Mening shifokorlarim"
     },
     "schedule-appointment": "Qabulga yozilish",
-    "region": "Hudud",
-    "select-region": "Hududni tanlang"
+    "region": "Hudud"
   },
   "auth": {
     "login": {

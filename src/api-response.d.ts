@@ -18,3 +18,4 @@ export interface PaginationParams {
   	pageSize: string;
 	page: string;
 }
+  

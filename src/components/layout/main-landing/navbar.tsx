@@ -83,7 +83,7 @@ export const Navbar = () => {
 							<SheetTrigger className="px-2">
 								<MenuIcon />
 							</SheetTrigger>
-							<SheetContent side={"left"}>
+							<SheetContent side={"left"} className="w-11/12 lg:w-3/12">
 								<SheetHeader>
 									<Logo />
 								</SheetHeader>
