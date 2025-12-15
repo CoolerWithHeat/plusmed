@@ -1,6 +1,5 @@
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
-import { doctorReviews, relatedSpecialists } from "@/mock-data";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import DoctorAbout from "./_components/doctor-about";
@@ -12,8 +11,9 @@ import BreadcrumbDoctors from "./_components/specialist-breadcrumb";
 import { useDoctorStore } from "./_store/doctor-store";
 import { FullScreenLoader } from "@/components/loader";
 import { AxiosError } from "axios";
+import { initialPaginationParams } from "@/constants/pagination";
 
-const { useFetchDoctorInfo } = new DoctorsAPI();
+const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const SpecialistsAccountPage = () => {
 	const { id } = useParams<{ id: string }>();
@@ -31,6 +31,26 @@ const SpecialistsAccountPage = () => {
 			setSelectedDoctor(doctorData.data);
 		}
 	}, [doctorData, setSelectedDoctor]);
+
+
+	const { mutateAsync, data: relatedDoctorsData } = useFetchDoctorsByFilter();
+
+
+	useEffect(() => {
+		const speciality = doctorData?.data?.speciality;
+		const specialityArray = Array.isArray(speciality) ? speciality : [speciality || ""];
+		
+		mutateAsync({
+			name: "",
+			pageSize: +initialPaginationParams.page,
+			isOnline: null,
+			sort: 1,
+			date: formatDateDDMMYYYY(today),
+			page: +initialPaginationParams.page,
+			speciality: specialityArray,
+		});
+	}, [doctorData?.data?.speciality, mutateAsync]);
+
 
 	if (isLoading) {
 		return (
@@ -56,8 +76,10 @@ const SpecialistsAccountPage = () => {
 			<UserProfile />
 			<DoctorAbout />
 			<DoctorRating />
-			<DoctorReviews reviews={doctorReviews} />
-			<RelatedSpecialists specialists={relatedSpecialists} />
+			<DoctorReviews />
+			<RelatedSpecialists 
+				specialists={relatedDoctorsData?.doctorList?.filter(doc => doc.id !== doctorData.data.id) || []} 
+			/>
 		</div>
 	);
 };

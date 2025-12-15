@@ -2,45 +2,53 @@ import { ChevronDown, Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
+import { useDoctorStore } from "../_store/doctor-store";
+import { DoctorsAPI } from "@/services/docstors";
+import { paiginationLimit } from "@/constants/pagination";
 
-interface Review {
-	id: string;
-	name: string;
-	rating: number;
-	comment: string;
-}
+const { useFetchDoctorFeedbacks } = new DoctorsAPI();
 
-interface DoctorReviewsProps {
-	reviews: Review[];
-	initialDisplayCount?: number;
-}
-
-export function DoctorReviews({
-	reviews,
-	initialDisplayCount = 8,
-}: DoctorReviewsProps) {
+export function DoctorReviews() {
 	const { t } = useTranslation();
+	const { selectedDoctor, selectedRatingFilter } = useDoctorStore();
 	const [isExpanded, setIsExpanded] = useState(false);
 
-	const displayedReviews = isExpanded
-		? reviews
-		: reviews.slice(0, initialDisplayCount);
-	const hasMore = reviews.length > initialDisplayCount;
+	const { data: feedbacksData, isLoading } = useFetchDoctorFeedbacks({
+		doctorId: selectedDoctor?.id || 0,
+		page: 0,
+		size: isExpanded ? Number(paiginationLimit.pageSize) : 8,
+		isPublic: true,
+		rating: selectedRatingFilter,
+	});
+
+	const reviews = feedbacksData?.feedbacks || [];
+	const totalReviews = feedbacksData?.totalElements || 0;
+	const hasMore = totalReviews > 8;
+
+	if (!selectedDoctor) return null;
 
 	const handleToggle = () => {
 		setIsExpanded(!isExpanded);
 	};
 
+	if (isLoading) {
+		return (
+			<div className="container py-6">
+				<p className="text-center text-muted-foreground">Loading reviews...</p>
+			</div>
+		);
+	}
+
 	return (
 		<div className="container py-6">
 			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-				{displayedReviews.map((review) => (
+				{reviews.map((review) => (
 					<Card
 						key={review.id}
 						className="p-5 gap-0 border border-border/50 shadow-none"
 					>
 						<div className="flex items-center justify-between pb-3">
-							<h4 className="font-semibold text-lg text-foreground">{review.name}</h4>
+							<h4 className="font-semibold text-lg text-foreground">{review.patientName}</h4>
 							<div className="flex items-center gap-1">
 								<span className="text-base text-muted-foreground">{review.rating}</span>
 								<Star className="size-5 fill-destructive text-destructive" />
@@ -53,7 +61,7 @@ export function DoctorReviews({
 				))}
 			</div>
 
-			{hasMore && (
+			{hasMore && !isExpanded && (
 				<div className="flex justify-center mt-8">
 					<button
 						type="button"

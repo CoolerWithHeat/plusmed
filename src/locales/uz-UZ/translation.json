@@ -536,6 +536,8 @@
       "filter-by-ratings": "Baholar bo'yicha filterlash",
       "rate-doctor": "Shifokorga baho bering",
       "submit-feedback": "Fikr bildirish",
+      "rating-submitted": "Bahoyingiz muvaffaqiyatli yuborildi!",
+      "rating-error": "Xatolik yuz berdi. Qaytadan urinib ko'ring.",
       "rating-filter": {
         "excellent": "A'lo",
         "good": "Yaxshi",
@@ -557,6 +559,8 @@
         "work-history": "Ish tarixi"
       },
       "reviews": {
+        "title": "Sharhlar",
+        "no-reviews": "Hozircha sharhlar yo'q",
         "show-more": "Ko'proq ko'rsatish",
         "show-less": "Kamroq ko'rsatish"
       },

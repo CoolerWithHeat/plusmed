@@ -200,7 +200,7 @@ export default function Footer() {
 						</ul>
 
 						<div className="pt-2 sm:pt-2 md:pt-3 lg:pt-2">
-							<div className="space-y-3 md:space-y-2 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start">
+							<div className="space-y-3 md:space-y-2	 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start">
 								<Link
 									to={"https://apps.apple.com/uz/app/plusmed/id6753886166"}
 									target="_blank"
@@ -226,53 +226,52 @@ export default function Footer() {
 										PlayMarket
 									</span>
 								</Link>
+
+								<div className="flex gap-3 flex-wrap !mt-6 justify-center sm:justify-start">
+									<Link
+										to="#"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										aria-label="X"
+									>
+										<ChatIcon />
+									</Link>
+									<Link
+										to="https://t.me/plusmed_uz"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										aria-label="Chat"
+									>
+										<TelegramIcon />
+									</Link>
+									<Link
+										to="https://www.facebook.com/xmedonline/?ref=pages_you_manage"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										aria-label="Facebook"
+									>
+										<Facebook />
+									</Link>
+									<Link
+										to="https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr"
+										target="_blank"
+										rel="noopener noreferrer"
+										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										aria-label="Instagram"
+									>
+										<Instagram />
+									</Link>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 
-				<div className="flex flex-col w-full items-center sm:items-start gap-4 md:gap-4 lg:gap-0 md:flex-col lg:flex-row lg:justify-between">
-					<p className="hidden sm:block text-xs md:text-xs lg:text-sm text-red-100 mb-0 md:mb-0 lg:mb-4 max-w-full md:max-w-full lg:max-w-2xl text-center sm:text-left md:text-left">
-						{t("layout.footer.description")}
-					</p>
-					<div className="flex gap-3 md:gap-3 lg:gap-3 flex-wrap justify-center sm:justify-start md:justify-start">
-						<Link
-							to="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
-							aria-label="X"
-						>
-							<ChatIcon />
-						</Link>
-						<Link
-							to="https://t.me/plusmed_uz"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
-							aria-label="Chat"
-						>
-							<TelegramIcon />
-						</Link>
-						<Link
-							to="https://www.facebook.com/xmedonline/?ref=pages_you_manage"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
-							aria-label="Facebook"
-						>
-							<Facebook />
-						</Link>
-						<Link
-							to="https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
-							aria-label="Instagram"
-						>
-							<Instagram />
-						</Link>
-					</div>
+				<div className="hidden sm:block text-xs md:text-xs lg:text-sm text-red-100 max-w-full md:max-w-full lg:max-w-2xl text-center sm:text-left md:text-left">
+					{t("layout.footer.description")}
 				</div>
 
 				<div className="pt-4 md:pt-5 lg:pt-6">

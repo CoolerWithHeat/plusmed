@@ -2,87 +2,77 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import {
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
 } from "@/components/ui/carousel";
-
-interface Expert {
-	id: string;
-	name: string;
-	avatar: string;
-	rating: number;
-	direction: string;
-	experience: string;
-	priceLabel: string;
-}
+import type { Doctor } from "@/types/doctor";
 
 interface RelatedSpecialistsProps {
-	title?: string;
-	specialists: Expert[];
+  title?: string;
+  specialists: Doctor[];
 }
 
 export function RelatedSpecialists({
-	title,
-	specialists,
+  title,
+  specialists,
 }: RelatedSpecialistsProps) {
-	const { t } = useTranslation();
-	const navigate = useNavigate();
-	const defaultTitle = t(
-		"landing-parts.doctor-profile.related-specialists.title",
-	);
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const defaultTitle = t(
+    "landing-parts.doctor-profile.related-specialists.title"
+  );
 
-	return (
-		<div className="bg-muted/30 py-8">
-			<div className="px-10">
-				<Carousel
-					opts={{
-						align: "start",
-						loop: true,
-					}}
-					className="w-full"
-				>
-					{/* Title and Navigation */}
-					<div className="flex items-center justify-between mb-6">
-						<h2 className="text-lg font-semibold text-foreground">
-							{title || defaultTitle}
-						</h2>
-						<div className="flex gap-2">
-							<CarouselPrevious
-								iconSize={24}
-								variant={"customizable"}
-								className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full py-5"
-							/>
-							<CarouselNext
-								iconSize={24}
-								variant={"customizable"}
-								className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full py-5"
-							/>
-						</div>
-					</div>
+  return (
+    <div className="bg-muted/30 py-8">
+      <div className="px-10">
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full"
+        >
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-lg font-semibold text-foreground">
+              {title || defaultTitle}
+            </h2>
+            <div className="flex gap-2">
+              <CarouselPrevious
+                iconSize={24}
+                variant={"customizable"}
+                className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full py-5"
+              />
+              <CarouselNext
+                iconSize={24}
+                variant={"customizable"}
+                className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full py-5"
+              />
+            </div>
+          </div>
 
-					<CarouselContent className="-ml-4">
-						{specialists.map((specialist) => (
-							<CarouselItem
-								key={specialist.id}
-								className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
-							>
-								<ExpertCard
-									className="border border-border/50 bg-background"
-									{...specialist}
-									onClick={() => navigate(`/specialists/${specialist.id}`)}
-									actions={{
-										onChat: (id) => console.log("Chat:", id),
-										onCall: (id) => console.log("Call:", id),
-									}}
-								/>
-							</CarouselItem>
-						))}
-					</CarouselContent>
-				</Carousel>
-			</div>
-		</div>
-	);
+          <CarouselContent className="-ml-4">
+            {specialists.map((specialist) => (
+              <CarouselItem
+                key={specialist.id}
+                className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
+              >
+                <ExpertCard
+                  expertInfo={specialist}
+                  className="border border-border/50 bg-background"
+                  onClick={() => navigate(`/specialists/${specialist.id}`)}
+                  actions={{
+                    onChat: (id) => console.log("Chat:", id),
+                    onCall: (id) => console.log("Call:", id),
+                  }}
+                />
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+        </Carousel>
+      </div>
+    </div>
+  );
 }
