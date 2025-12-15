@@ -503,13 +503,9 @@
       "therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
       "otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
       "all-specialists": "Barcha mutaxassislar",
-<<<<<<< HEAD
       "profession": "Kasb",
       "profession-selector": "Kasb turini tanlang",
       "search-doctor": "Shifokor qidirish"
-=======
-      "profession-selector": "Mutaxasislik turini tanlang"
->>>>>>> 6b351ce1af72c247076fde9f77ab6cd86f8930b1
     },
     "pharmacies": {
       "title": "Barcha dorixonalar",
