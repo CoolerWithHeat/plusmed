@@ -23,19 +23,19 @@ export const Showcase = ({
 			title: "text-base font-semibold",
 		},
 		sm: {
-			container: "max-w-[300px] rounded-lg p-4 md:p-6 gap-4",
+			container: "max-w-300 rounded-lg p-4 md:p-6 gap-4",
 			title: "text-lg font-semibold",
 		},
 		md: {
-			container: "max-w-[400px] rounded-xl p-6 md:p-8 gap-5",
+			container: "max-w-400 rounded-xl p-6 md:p-8 gap-5",
 			title: "text-xl font-semibold",
 		},
 		lg: {
-			container: "max-w-[500px] rounded-xl p-6 md:p-8 gap-5",
+			container: "max-w-500 rounded-xl p-6 md:p-8 gap-5",
 			title: "text-xl font-semibold",
 		},
 		xl: {
-			container: "max-w-[600px] rounded-2xl p-6 md:p-10 gap-6",
+			container: "max-w-600 rounded-2xl p-6 md:p-10 gap-6",
 			title: "text-2xl font-semibold",
 		},
 		full: {

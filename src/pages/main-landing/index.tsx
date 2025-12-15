@@ -1,5 +1,5 @@
 import { ExpandableChatUsage } from "@/components/expendable-chat/expendable-chat-usage";
-import FaqSection from "@/components/faq-section";
+import FaqSection from "./_components/faq-section";
 import Hero from "./_components/hero";
 import OnlineAdvice from "./_components/online-advice";
 import SymptomsSection from "./_components/symptoms";

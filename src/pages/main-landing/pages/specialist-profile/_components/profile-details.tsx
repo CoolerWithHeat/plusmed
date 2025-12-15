@@ -143,7 +143,7 @@ export default function UserProfile({
 									<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
 										{t("landing-parts.doctor-profile.appointment-times")}
 									</h2>
-							<span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
+							            <span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
 										{t("landing-parts.doctor-profile.updated")} {lastUpdated}
 									</span>
 								</div>

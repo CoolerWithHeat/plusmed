@@ -1,11 +1,11 @@
 import type { SVGProps } from "react";
 
-interface SidebarRetsept extends SVGProps<SVGSVGElement> {
+interface RecipeIcon extends SVGProps<SVGSVGElement> {
   width?: number;
   height?: number;
 }
 
-const SidebarRetsept = ({ width = 20, height = 20, ...props }: SidebarRetsept) => {
+const RecipeIcon = ({ width = 20, height = 20, ...props }: RecipeIcon) => {
   return (
     <div>
        <svg width={width} height={height} viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -15,4 +15,4 @@ const SidebarRetsept = ({ width = 20, height = 20, ...props }: SidebarRetsept) =
   )
 }
 
-export default SidebarRetsept;
+export default RecipeIcon;

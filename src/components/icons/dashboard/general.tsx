@@ -1,11 +1,11 @@
 import type { SVGProps } from "react";
 
-interface SidebarMainIcon extends SVGProps<SVGSVGElement> {
+interface DashboardGeneralIcon extends SVGProps<SVGSVGElement> {
   width?: number;
   height?: number;
 }
 
-const SidebarMainIcon = ({ width = 20, height = 20, ...props }: SidebarMainIcon) => {
+const DashboardGeneralIcon = ({ width = 20, height = 20, ...props }: DashboardGeneralIcon) => {
   return (
     <div>
       <svg width={width} height={height} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
@@ -15,4 +15,4 @@ const SidebarMainIcon = ({ width = 20, height = 20, ...props }: SidebarMainIcon)
   )
 }
 
-export default SidebarMainIcon;
+export default DashboardGeneralIcon;

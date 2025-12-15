@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "../config/i18n";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { DirectionProvider } from "./direction-provider";
 
 const queryClient = new QueryClient({
@@ -20,6 +21,7 @@ function GlobalProvider(props: Props) {
 		<QueryClientProvider client={queryClient}>
 			<DirectionProvider>
 				<Toaster richColors={true} theme="light" />
+				<ReactQueryDevtools position="top" theme="light"  buttonPosition="top-left"/>
 				<TooltipProvider>{children}</TooltipProvider>
 			</DirectionProvider>
 		</QueryClientProvider>

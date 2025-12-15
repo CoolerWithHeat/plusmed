@@ -63,3 +63,10 @@ export const openLink = (url: string) => {
 export function sleep(ms: number = 1000) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
+
+export function formatNumberWithSpace(
+	num: number,
+): string | undefined | number {
+	if (!num) return 0;
+	return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}

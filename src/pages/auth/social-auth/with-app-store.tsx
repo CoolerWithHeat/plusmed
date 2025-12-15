@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import AppleIcon from "@/components/icons/apple-icon";
+import AppleIcon from "@/components/icons/brand-icons/apple-icon";
 import { Button } from "@/components/ui/button";
 
 const WithAppStore = () => {
