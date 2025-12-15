@@ -68,7 +68,6 @@
       "tooth": "Tish og'rig'i",
       "sugary-diabetes": "Qandli diabet"
     },
-
     "faq": {
       "aboutXMed": {
         "question": "PlusMed bu klinikami?",
@@ -109,7 +108,6 @@
         "answer": "Dunyoning istalgan burchagidan murojaat qilishingiz mumkin, buning uchun internetga ulanish va to‘lov imkoniyati bo‘lishi kifoya."
       }
     },
-
     "terms-of-use": {
       "doctors-offer": {
         "offer": {
@@ -217,7 +215,6 @@
           "telemedicineService": "PlusMed Teletibbiyot xizmati — tavsiya xarakteridagi maslahat tibbiy xizmatlarini ko'rsatish uchun platforma.",
           "service": "Xizmat — shifokorning o'z vakolatiga kiradigan masalalar bo'yicha og'zaki yoki yozma maslahati.",
           "patient": "Bemor — xizmatlarni oladigan jismoniy shaxs.",
-
           "user": "Foydalanuvchi — PlusMed xizmati bilan shartnoma tuzuvchi shaxs.",
           "doctor": "Shifokor — oliy tibbiy ma'lumotga ega bo'lgan, tavsiya xarakteridagi xizmatlarni ko'rsatuvchi shaxs."
         },
@@ -260,6 +257,200 @@
         "otherConditions": {
           "title": "10. Boshqa shartlar",
           "contractNature": "Shartnoma ommaviy bo'lib, muddatsiz amal qiladi, 1 kunlik xabarnoma bilan bekor qilinishi mumkin. Barcha qo'shimcha kelishuvlar ajralmas qism hisoblanadi. Nizolar avval muzokaralar yo'li bilan, keyin sud orqali hal qilinadi."
+        }
+      },
+      "privacyPolicy": {
+        "breadcrumb": "Maxfiylik siyosati",
+        "title": "\"TELEDOCTOR\" MChJ KOMPANIYASINING MAXFIYLIK SIYOSATI",
+        "intro": {
+          "paragraph1": "Ushbu Maxfiylik siyosati internet-platforma va mobil ilova \"PLUSMED\" (keyingi o'rinlarda - Ilova) va www.plusmed.uz sayti (keyingi o'rinlarda - Sayt) foydalanuvchilari - jismoniy shaxslarning ma'lumotlarini to'plash va qayta ishlash tartibining xususiyatlarini belgilaydi. Kompaniya \"TeleDoctor\" MChJ (keyingi o'rinlarda - Operator).",
+          "paragraph2": "Ushbu hujjat (\"Siyosat\") Xizmat/Saytdan foydalanish bo'yicha ommaviy taklifning ajralmas qismidir. Ushbu Siyosat faqat Operator tomonidan foydalanuvchilarning Xizmat/Saytdan foydalanishi natijasida olingan ma'lumotlarga nisbatan qo'llaniladi.",
+          "paragraph3": "Xizmat/Saytdan foydalanganda, foydalanuvchi ushbu Siyosat shartlarini to'liq qabul qiladi va shaxsiy ma'lumotlarni ushbu Siyosatda quyida tavsiflanganidek qayta ishlashga o'zining ixtiyoriy roziligini bildiradi. Foydalanuvchi ushbu Siyosat bilan rozi bo'lmagan taqdirda, foydalanuvchi Xizmat/Saytdan foydalanishdan voz kechish huquqiga ega.",
+          "paragraph4": "Xizmat/Sayt operatori bir tomonlama tartibda ushbu Siyosatga o'zgartirishlar kiritish huquqiga ega bo'lib, bu haqda foydalanuvchini Ilovada yoki Ilovaning axborot xabarlarida (bildirishnomalarida) ko'rsatilgan o'zgarishlarni e'lon qilish orqali 30 kundan kechiktirmay xabardor qiladi."
+        },
+        "section1": {
+          "title": "1. Foydalanuvchilarning olinadigan va foydalaniladigan ma'lumotlari, shuningdek, ulardan foydalanish maqsadlari:",
+          "intro": "Ushbu Maxfiylik siyosati doirasida foydalanuvchi ma'lumotlari deb tushuniladi: foydalanuvchi mustaqil ravishda \"PLUSMED\" ilovasiga kiritadigan shaxsiy ma'lumotlar (F.I.SH, tug'ilgan sana va joy, jins, ro'yxatga olish manzili, elektron pochta manzili, telefon raqami va h.k.) shuningdek, Xizmat/Saytdan foydalanish jarayonida avtomatik uzatiladigan ma'lumotlar, jumladan, lekin cheklanmagan holda: IP-manzil, kirish amalga oshirilayotgan qurilma haqidagi ma'lumotlar va h.k.",
+          "identifiers": {
+            "title": "Identifikatorlar, masalan:",
+            "items": [
+              "Mobil telefon raqamingiz (mamlakat/mobil tarmoq kodini o'z ichiga oladi);",
+              "Shaxsiy ma'lumotlaringiz (masalan, ism, tug'ilgan sana), agar ularni taqdim etgan bo'lsangiz;",
+              "Aloqa ma'lumotlaringiz (masalan, elektron pochta manzili), agar uni taqdim etgan bo'lsangiz;",
+              "Akkauntga kirish ma'lumotlari, masalan, foydalanuvchi nomi va siz tanlagan parol yoki pin-kod, agar mavjud bo'lsa;",
+              "Qurilma identifikatorlari, quyida ta'riflanganidek;",
+              "Fotografiyangiz, agar uni taqdim etgan bo'lsangiz (shu jumladan, avatar va h.k.);",
+              "Qiziqishlaringiz, agar ularni bizga xabar qilishga qaror qilgan bo'lsangiz;",
+              "Telefoningizning manzillar kitobi, ya'ni ismlar, telefon raqamlari va kontaktlar ro'yxatidan tanlanganlar ro'yxati, agar ularga kirishga ruxsat bergan bo'lsangiz;",
+              "O'zbekiston Respublikasi qonunchiligiga ko'ra foydalanuvchi huquqlarini buzmaydigan va cheklamaydigan qo'shimcha ma'lumotlar."
+            ]
+          },
+          "geolocation": {
+            "title": "Geolokatsiya ma'lumotlari:",
+            "general": {
+              "label": "Umumiy ma'lumotlar bo'yicha joylashuv.",
+              "text": "Biz to'plagan IP-manzillar va qo'shimcha ma'lumotlardan (masalan, mintaqaviy telefon kodlari) sizning taxminiy joylashuvingizni (masalan, shahar darajasida) aniqlash uchun foydalanamiz."
+            },
+            "gps": {
+              "label": "GPS-joylashuv.",
+              "text": "Biz GPS-ma'lumotlarni faqat qat'iy belgilangan maqsadlar uchun (quyida ko'rsatilganidek) va faqat sizning ruxsatingiz bilan to'playmiz."
+            }
+          },
+          "purchases": {
+            "title": "Obunalar, mahsulotlar yoki xizmatlarni sotib olish:",
+            "text": "Agar siz ilovamiz yoki veb-saytimiz orqali PlusMed hisobini to'ldirsangiz, biz sizning to'lov ma'lumotlaringizni (masalan, F.I.SH yoki foydalanuvchi nomi, telefon raqami, to'lov usuli), shuningdek, amalga oshirilayotgan operatsiyalar bilan bog'liq ma'lumotlarni (masalan, xarid summasi, xarid sanasi, valyuta, IP-manzil, mamlakat, kredit kartangiz raqamining birinchi va oxirgi 4 raqami) qayta ishlaymiz."
+          },
+          "autoCollected": "Biz qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, Cookie va qurilmani identifikatsiya qilishning boshqa texnologiyalari yordamida to'plangan ma'lumotlar (\"Cookie va kuzatuv texnologiyalari\"):",
+          "autoCollectedItems": [
+            "Veb-saytlarimizga tashrif buyurishda va ilovadan foydalanishda siz foydalangan qurilma identifikatorlari, jumladan, IP-manzil, noyob qurilma identifikatorlari, reklama bilan bog'liq identifikatorlar, MAC-identifikatorlar;",
+            "Tarmoq faolligi haqidagi ma'lumotlar, masalan, Xizmatimizga va veb-saytimizga murojaat qilganingizda jurnal fayllarida saqlanadigan ma'lumotlar, masalan, kirish vaqti va sana belgisi, ko'rilgan sahifalar, IP-manzil, veb-saytimizga yo'naltirilgan sahifalar, xato xabarlari va nosozliklar haqida hisobotlar;",
+            "Xizmatlardan foydalanish bilan bog'liq harakatlar ma'lumotlari, masalan, ulanish holati, sizga yuborilgan xabarlarni olish va ko'rish to'g'risidagi ma'lumotlar, qo'ng'iroq holati, shuningdek, amalga oshirilgan qo'ng'iroqlar, qabul qilingan va yuborilgan xabarlar bilan bog'liq ma'lumotlar, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, Xizmatlardan foydalanish bilan bog'liq shaxsiy afzalliklaringiz (masalan, foydalanish chastotasi va davomiyligi, variantlarni tanlash va h.k.);",
+            "Qurilma haqida boshqa ma'lumotlar, masalan, operatsion tizim, brauzer, brauzer yoki operatsion tizim tili, simsiz tarmoq, mobil operator haqidagi ma'lumotlar."
+          ],
+          "howWeUse": {
+            "title": "Ma'lumotlaringizdan qanday foydalanamiz",
+            "text": "PlusMed sizning shaxsiy ma'lumotlaringizni hisobingizni boshqarish, taklif qilayotgan Xizmatlarimizni sozlash va yaxshilash, to'lovlarni qayta ishlash, marketing kampaniyalarini o'tkazish, foydalanuvchilarni qo'llab-quvvatlash, shuningdek, qonunchilikka muvofiqlik va xavfsizlikni ta'minlash maqsadida sizga taqdim etilayotgan xizmatlar sifatini yaxshilash uchun foydalanadi. Quyida biz shaxsiy ma'lumotlaringizni to'plash va foydalanish maqsadlarini, shuningdek, har bir maqsad uchun foydalanadigan ma'lumotlar turlarini tushuntiramiz."
+          },
+          "authentication": {
+            "title": "Autentifikatsiya va hisoblarni boshqarish:",
+            "intro": "PlusMed sizning turli xil shaxsiy ma'lumotlaringizni PlusMed hisobingizni yaratish va boshqarish uchun foydalanadi, shunda siz ro'yxatdan o'tishingiz, tizimga kirishingiz, faollashtirish va Xizmatlarimizdan foydalanishingiz mumkin, masalan:",
+            "items": [
+              "Hisobingizni autentifikatsiya qilish va tekshirish, shuningdek, sizda hali PlusMed hisobi yo'qligiga ishonch hosil qilish uchun;",
+              "Ilovada kontaktlar ro'yxatingizni sinxronlashtirish uchun (ya'ni, PlusMed interfeysi orqali kontaktlaringizni ko'rsatish uchun, shunda siz ular bilan PlusMed orqali bog'lanishingiz mumkin);",
+              "Profilingizni yaratish, taqdim etgan ma'lumotlaringizga muvofiq PlusMed hisobingizni sozlash (masalan, ism, fotosurat va h.k.) va PlusMed Xizmatlaridan foydalanganingizda bunday ma'lumotlarni profilingizda ko'rsatish uchun."
+            ],
+            "dataUsed": "Ro'yxatdan o'tishda va PlusMed hisobingiz ostida taqdim etilgan yoki to'plangan ma'lumotlar, masalan, identifikatorlar, fotografiyangiz va telefon manzillar kitobi; Taxminiy geolokatsiya ma'lumotlari; Qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, identifikatorlar va qurilmaga tegishli boshqa ma'lumotlar."
+          },
+          "serviceProvision": {
+            "title": "Xizmatlarimizni taqdim etish — aloqa va kontent almashish:",
+            "intro": "PlusMed o'z Xizmatlarini boshqarish va xizmatlarni taqdim etish uchun turli xil shaxsiy ma'lumotlardan foydalanadi, jumladan, aloqa funksiyalaridan, masalan:",
+            "items": [
+              "Tarmoqdagi holatini ko'rsatish uchun;",
+              "Xabarlar yuborishingiz, PlusMed ovozli aloqasidan foydalanishingiz, xabarlarni o'chirishingiz va h.k. uchun;",
+              "Ilovaning boshqa funksiyalaridan foydalanishingiz, jumladan, tezkor bildirishnomalarni olishingiz (masalan, o'tkazib yuborilgan qo'ng'iroqlar haqida) uchun;",
+              "Biz sizning IP-manzilingizdan taxminiy joylashuvingizni aniqlash uchun foydalanamiz, shunda siz faqat ma'lum mamlakatlarda mavjud bo'lgan ba'zi funksiyalardan foydalanishingiz mumkin (masalan, stiker to'plamlari);",
+              "Tibbiy hujjatlaringizni shakllarda joylashtirish, yuborishingiz uchun (masalan, rasmlar, videolar va h.k.);"
+            ],
+            "visibleInfo": "Xizmatlarimizdan foydalanganingizda, PlusMed shifokorlariga siz haqingizda ba'zi ma'lumotlar ko'rinishi mumkin, masalan, siz PlusMed foydalanuvchisi ekanligi, ixtiyoriy ravishda baham ko'rgan kontentingiz, profil ma'lumotlaringiz (sozlamalaringizni hisobga olgan holda), ulanish holatingiz va h.k., bu haqda quyida batafsil tavsiflanadi.",
+            "defaultSettings": "Agar siz sozlamalarni o'zgartirmagan bo'lsangiz:",
+            "visibleItems": [
+              "ismingiz va fotosuratingiz;",
+              "ulanish holatingiz;",
+              "sizga yuborilgan xabarlar qabul qilinganmi va ko'rilganmi;",
+              "Hozirgi vaqtda boshqa abonent bilan qo'ng'iroq holatingiz."
+            ],
+            "doctorVisibility": "Agar siz shifokor bilan muloqot qilsangiz, u kiruvchi va chiquvchi ovozli qo'ng'iroqlar va xabarlar haqidagi ma'lumotlarni ko'rishi mumkin, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, qo'ng'iroq turi (audio/video) va asosiy yoki qo'shimcha qurilmangizda qo'ng'iroqqa javob berganmisiz.",
+            "contactNotification": "PlusMedda ro'yxatdan o'tganingizda, manzillar kitobingizdagi allaqachon PlusMeddan foydalanayotgan kontaktlar sizning ham endi PlusMedda ekanligingiz haqida xabardor qilinishi mumkin.",
+            "publicMessages": "Ommaviy xabarlaringiz: agar siz shifokorlar sharhlarida ma'lumot joylashtirsangiz, u qidiruv orqali har qanday PlusMed foydalanuvchisiga ochiq bo'lishi mumkin.",
+            "addressBookAccess": {
+              "title": "Manzillar kitobiga kirish huquqlari.",
+              "text": "Xizmatdan foydalanganingizda, siz bizga mobil manzillar kitobingizdan kontakt ma'lumotlarini to'plash uchun ruxsat berishingiz mumkin, bu bizga sizni do'stlaringiz va Xizmatning boshqa foydalanuvchilari bilan bog'lashga yordam beradi. Agar siz ushbu qurilmaga Xizmatga kirish uchun ruxsat bersangiz, biz sizni do'stlaringiz bilan Xizmatda bog'lash uchun qurilmangizning manzillar kitobidan kontakt ma'lumotlarini to'playmiz."
+            }
+          }
+        },
+        "section2": {
+          "title": "2. Foydalanuvchilarning shaxsiy ma'lumotlarini uzatish:",
+          "paragraph1": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlarini faqat shaxsiy ma'lumotlarni qayta ishlashga rozilik berishda ko'zda tutilgan maqsadlar uchun uzatadi.",
+          "paragraph2": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlari uzatiladigan barcha shaxslarni ushbu ma'lumotlar faqat ular uchun xabar qilingan maqsadlarda foydalanilishi mumkinligi haqida ogohlantirish majburiyatini oladi. Foydalanuvchining shaxsiy ma'lumotlarini oladigan barcha shaxslar bunday ma'lumotlarga nisbatan maxfiylikni qat'iy saqlashlari shart. Ushbu qoida foydalanuvchilarning shaxsiy ma'lumotlari bilan almashish O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda amalga oshirilgan hollarga tatbiq etilmaydi.",
+          "permissions": {
+            "title": "Xizmat ruxsatlaridan foydalanish:",
+            "item1": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
+            "item2": "Yangi koronavirus infeksiyasini oldini olish, diagnostika qilish va (yoki) bemorlarni kuzatib borish haqida ma'lumot berish uchun mo'ljallangan Xizmat funksionalligidan foydalanilganda, yangi koronavirus infeksiyasi epidemiyasi bilan bog'liq shaxsiy yoki maxfiy ma'lumotlarga kirish so'ralishi mumkin. Boshqa barcha ma'lumotlar Xizmat funksiyalarini amalga oshirish maqsadlari uchun ishlatiladi: shifokorga qabulga yozishni ta'minlash (diagnostika yoki boshqa manipulyatsiyalar uchun), telemeditsina texnologiyalaridan foydalangan holda maslahatlar o'tkazish, Foydalanuvchiga Foydalanuvchi haqida ma'lumotlarni, jumladan, Foydalanuvchining sog'lig'i holatini ko'rsatish.",
+            "item3": {
+              "intro": "Android ilovasida quyidagi standart ruxsatlar mexanizmlari amalga oshirilgan:",
+              "androidPermissions": [
+                {
+                  "title": "Joylashuvni aniqlash ruxsati",
+                  "text": "(Location from ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION) - quyidagilar uchun ishlatiladi: tarmoqni skanerlash funksiyasi - Bluetooth orqali biriktirilishi kerak bo'lgan qurilmalarni qidirish va bluetooth tonometrlaridan ma'lumotlarni olish, yaqin atrofdagi qabulga ochiq tibbiy tashkilotlarni, jumladan, laboratoriyalarni ko'rsatish uchun Foydalanuvchining shahrini aniqlash, qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
+                },
+                {
+                  "title": "Faollik turini aniqlash ruxsati",
+                  "text": "(ACTIVITY_RECOGNITION) - quyidagilar uchun ishlatiladi: qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
+                },
+                {
+                  "title": "Bluetooth funksiyasidan foydalanish ruxsati",
+                  "text": "(Bluetooth from BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_CONNECT, BLUETOOTH_SCAN, BLUETOOTH_ADVERTISE) - quyidagilar uchun ishlatiladi: bluetooth tonometrlarni Xizmatga biriktirish va ma'lumotlarni uzatish, Bluetooth texnologiyasidan foydalangan holda, shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari orqali muloqot qilish, shifokor bilan qo'ng'iroq qilish Xizmati orqali."
+                },
+                {
+                  "title": "Audio qurilma sozlamalarini o'zgartirish ruxsati",
+                  "text": "(Audio from RECORD_AUDIO, MODIFY_AUDIO_SETTINGS) - quyidagilar uchun ishlatiladi: Xizmat orqali shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari bilan ishlash."
+                },
+                {
+                  "title": "Kameradan foydalanish ruxsati",
+                  "text": "(Camera from CAMERA) - quyidagilar uchun ishlatiladi: tahlil natijalarini va shifokorlardan olingan tibbiy xulosalarni suratga olish va ularni Xizmatning tegishli bo'limiga yuklash imkoniyati; shifokor bilan video aloqa orqali masofaviy muloqot qilish."
+                },
+                {
+                  "title": "Rasmlar galereyasiga kirish ruxsati",
+                  "text": "(Images from READ_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE) - quyidagilar uchun ishlatiladi: texnik yordam xodimlariga murojaat qilganda rasmlar yoki video fayllarni yuklash imkoniyati; tibbiy xodimlar bilan xabar almashish."
+                },
+                {
+                  "title": "Telefon holati haqida ma'lumot olish ruxsati",
+                  "text": "(READ_PHONE_STATE) - quyidagilar uchun ishlatiladi: tibbiy xodimlar bilan xabar almashish."
+                },
+                {
+                  "title": "Internet tarmog'iga kirish ruxsati",
+                  "text": "(INTERNET, ACCESS_NETWORK_STATE) - quyidagilar uchun ishlatiladi: ulangan tibbiy qurilmalardan o'lchovlarni Internet tarmog'i orqali uzatish, Xizmatdan foydalanishda Internet tarmog'iga kirish mavjudligini tekshirish, Xizmatdan foydalanish doirasida ma'lumotlarni uzatish."
+                }
+              ],
+              "googleAuth": "Xizmatdan foydalanishda Foydalanuvchi OAuth 2.0 avtorizatsiya protokolidan foydalangan holda Google hisobi yordamida Google xizmatlarida avtorizatsiya qilish imkoniyatiga ega. Bu Fitness API ga murojaat qilish imkonini beradi, u o'z navbatida Foydalanuvchining jismoniy faolligi va bosib o'tilgan masofa haqida ma'lumotlarni olish uchun ishlatiladi. Xizmatdan foydalanishda Foydalanuvchi o'z do'stlarini PLUSMED tizimiga taklif qilish imkoniyatiga ega (READ_CONTACTS, SEND_SMS, WRITE_CONTACTS)."
+            }
+          }
+        },
+        "section3": {
+          "title": "3. Foydalanuvchilarning shaxsiy ma'lumotlarini qayta ishlash",
+          "paragraph1": {
+            "intro": "Foydalanuvchilarning shaxsiy ma'lumotlari quyidagi maqsadlarda qayta ishlanadi:",
+            "items": [
+              "Xizmatning sifatli ishlashini ta'minlash;",
+              "Xizmat orqali Foydalanuvchilarni shifokorga qabulga yozishni ta'minlash;",
+              "Foydalanuvchiga Xizmatdan foydalanishda qiyinchiliklar yuzaga kelgan taqdirda yordam ko'rsatish, jumladan, Hamkorning muayyan mutaxassisini yoki Hamkorni tanlashda;",
+              "Foydalanuvchilarga Xizmatdan foydalanish bilan bog'liq xabarlar yuborish, jumladan, o'tkazilayotgan aksiyalar va maxsus takliflar haqida;",
+              "Xizmat ishlashini yaxshilash uchun unga o'zgartirishlar kiritish;",
+              "Foydalanuvchilardan Xizmat ishlashi bo'yicha fikr-mulohazalar va takliflar olish, jumladan, elektron pochta orqali yoki telefon so'rovlarini o'tkazish orqali."
+            ]
+          },
+          "paragraph2": "Xizmat orqali shifokorga qabulga yozilganda, Foydalanuvchi Operatorga quyidagi shaxsiy ma'lumotlarni taqdim etishi mumkin: familiya, ism, otasining ismi, telefon, elektron pochta manzili, jinsi, yoshi, shifokorga murojaat qilish niyati haqidagi ma'lumotlar. Foydalanuvchi shaxsiy ma'lumotlar to'liq, aniq va dolzarb ekanligini va Foydalanuvchi tomonidan shaxsan yoki uning qonuniy vakili tomonidan taqdim etilganligini tasdiqlaydi.",
+          "paragraph3": "Foydalanuvchi Xizmatdan foydalangan holda shifokorga yozilishda Operator xodimlari yoki Operator qo'ng'iroq markaziga qo'shimcha ma'lumotlar yoki axborot bermaslik huquqiga ega, jumladan, Foydalanuvchining sog'lig'i holati haqidagi ma'lumotlar. Xizmat tarkibidagi mobil ilovalardan foydalanganda Foydalanuvchi ilovalar funksionalligini amalga oshirish uchun zarur bo'lsa, o'z xohishiga ko'ra qo'shimcha ma'lumotlarni taqdim etadi.",
+          "paragraph4": "Operator Foydalanuvchilarning sog'lig'i holati va shaxsiy hayoti bilan bog'liq foydalanuvchilarning shaxsiy ma'lumotlarini to'plamaydi va qayta ishlamaydi. Bunday ma'lumotlar Foydalanuvchilar tomonidan bevosita va faqat shifokorlar yoki tibbiy tashkilotlarga, jumladan, Hamkorlarga taqdim etiladi, ular O'zbekiston Respublikasining amaldagi qonunchiligiga muvofiq ularning maxfiyligini saqlashlari shart.",
+          "paragraph5": "Xizmatdan foydalanganda Foydalanuvchilar Xizmatda joylashtirilgan rozilik matni shartlarini qabul qilish orqali o'zlarining shaxsiy ma'lumotlarini qayta ishlashga Operatorga rozilik beradi.",
+          "paragraph6": "Operator o'z hisobidan va O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda Foydalanuvchilarning shaxsiy ma'lumotlarini yo'qotish, noqonuniy va/yoki ruxsatsiz kirishdan himoyalaydi.",
+          "paragraph7": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
+          "paragraph8": {
+            "intro": "Foydalanuvchi COVID-19ga shubha qilingan yoki COVID-19 tashxisi qo'yilgan bemorlarga Hamkorlar tomonidan tibbiy va boshqa xizmatlar ko'rsatish uchun mo'ljallangan Xizmatning ba'zi funksiyalaridan foydalanishi mumkin, ya'ni:",
+            "item1": "COVID-19 tahlili natijalarini yuklash va tanib olish. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: tahlil o'tkazilgan sana, F.I.SH, tug'ilgan sana, yosh, jins, tibbiy tashkilot nomi, laboratoriya tadqiqoti nomi, tekshirilgan biologik material, tadqiqot parametrlari, tadqiqot natijalari. Ma'lumotlar faqat Foydalanuvchining manfaatlari uchun bajarilgan laboratoriya tadqiqotlari haqida Foydalanuvchiga ma'lumot berish uchun ishlatiladi;",
+            "item2": "COVID-19ga qarshi emlash, jumladan, emlash haqidagi ma'lumotlarni yuklash va qayta ishlash. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, tug'ilgan sana, yosh, jins, vaktsina nomi, emlash sanasi. Ma'lumotlar faqat Foydalanuvchiga o'tkazilgan emlanishlar haqida ma'lumot berish uchun ishlatiladi;",
+            "item3": "Hamkorlar tomonidan Xizmatdan foydalangan holda telemeditsina maslahatlarini o'tkazish, jumladan, COVID-19 tashxisi qo'yilgan Foydalanuvchilar uchun. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, maslahat sanasi, Foydalanuvchining shikoyatlari, kasallik tarixi, tibbiy xodimning tavsifalari. Ma'lumotlar faqat Foydalanuvchiga telemeditsina texnologiyalaridan foydalangan holda shifokorlar maslahatlarini taqdim etish va Foydalanuvchiga bunday maslahatlar natijalariga kirish huquqini berish uchun ishlatiladi."
+          },
+          "paragraph9": "Ilovaning qo'shimcha funksionalligidan foydalanishning alohida holatlarida Operator tomonidan Foydalanuvchining aloqa ma'lumotlari haqida axborot olinishi mumkin (telefon va/yoki manzillar kitobi, mobil qurilmadagi kontaktlar)."
+        },
+        "section4": {
+          "title": "4. Foydalanuvchilarning shaxsiy ma'lumotlarini to'plash, saqlash va foydalanish",
+          "paragraph1": "Operator Foydalanuvchilarning shaxsiy ma'lumotlarini elektron ma'lumotlar bazasidan foydalangan holda to'playdi va saqlaydi.",
+          "paragraph2": "Operator Foydalanuvchilarning Shaxsiy ma'lumotlarini to'plashda O'zbekiston Respublikasi hududida joylashgan ma'lumotlar bazalarida shaxsiy ma'lumotlarni yozib olish, tizimlash, to'plash, saqlash, aniqlashtirish (yangilash, o'zgartirish), olish jarayonini ta'minlaydi.",
+          "paragraph3": "Operator umumsanoat 'kuki' (cookies) texnologiyasidan foydalanishi mumkin. Kuki - bu veb-server tomonidan yuborilgan va Xizmat Foydalanuvchisi foydalanadigan kompyuterda saqlanadigan kichik ma'lumot qismi bo'lib, Operatorga Foydalanuvchining shaxsiy sozlamalari va afzalliklarini saqlash, shuningdek, u haqida shaxsiy bo'lmagan ma'lumotlarni to'plash imkonini beradi.",
+          "paragraph4": "Operator Hamkorning ma'lum mutaxassisi oldida o'tkazilgan qabullar haqidagi ma'lumotlarni faqat qabulga yozilish uchun bo'sh vaqtni aniqlash maqsadida to'playdi, bunda ma'lum Foydalanuvchining tibbiy yoki boshqa xizmatlarni olish uchun haqiqiy murojaat qilish faktlarini aniqlash uchun tahlil o'tkazmaydi va bunday ma'lumotlarni oshkor qilmaydi."
+        },
+        "section5": {
+          "title": "5. Foydalanuvchilarning o'z shaxsiy ma'lumotlari bo'yicha huquqlari:",
+          "intro": "Xizmat/Sayt Operatori tomonidan saqlanadigan shaxsiy ma'lumotlarni himoya qilish maqsadida foydalanuvchilarga quyidagi huquqlar beriladi:",
+          "rights": [
+            "Tegishli so'rov asosida o'zining shaxsiy ma'lumotlari va ularning qayta ishlanishi haqida to'liq ma'lumot olish;",
+            "O'zining shaxsiy ma'lumotlariga bepul kirish imkoniyatiga ega bo'lish;",
+            "Noto'g'ri, to'liq bo'lmagan yoki eskirgan shaxsiy ma'lumotlarni, shuningdek, O'zbekiston Respublikasi qonunchiligiga muvofiq talablarga zid ravishda qayta ishlangan ma'lumotlarni o'chirish yoki tuzatishni talab qilish."
+          ],
+          "appeal": "Xizmat/Sayt Operatori foydalanuvchining shaxsiy ma'lumotlarini o'chirmagan yoki tuzatmagan holatlarda, foydalanuvchi Operatorga PLUSMED ilovasida yoki www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limida elektron murojaat yuborish huquqiga ega.",
+          "subsection1": {
+            "title": "5.1 Xizmat/Sayt Operatori tomonidan axborot maxfiyligini saqlash uchun qo'llaniladigan xavfsizlik choralari:",
+            "paragraph1": "Foydalanuvchilar ma'lumotlarini ruxsatsiz buzish, kirish, o'zgartirish, oshkor qilish yoki yo'q qilish urinishlaridan, shuningdek, uchinchi shaxslar tomonidan foydalanishning boshqa turlaridan himoya qilish va xavfsizligini ta'minlash uchun barcha mumkin bo'lgan choralar ko'riladi. Xususan, Xizmat/Sayt Operatori tizimga ruxsatsiz kirishga qarshi turish uchun jismoniy xavfsizlik choralarini ham o'z ichiga olgan holda ma'lumotlarni to'plash, saqlash va qayta ishlash usullarini doimiy ravishda takomillashtiradi. Xizmat/Sayt Operatori, shuningdek, xodimlar, pudratchilar va agentlarning foydalanuvchi ma'lumotlariga kirishini cheklaydi, maxfiylik sohasida qat'iy shartnoma majburiyatlarini nazarda tutadi, ularni buzganlik uchun O'zbekiston Respublikasi qonunchiligi doirasida qattiq javobgarlik choralari va jarima sanksiyalari belgilanadi.",
+            "paragraph2": "Xizmat/Saytdan foydalanish xavfsizligi, shuningdek, foydalanuvchining xavfsizlik tavsiyalariga rioya qilishiga bog'liq:",
+            "recommendations": [
+              "Hisob ma'lumotlarini, masalan, login va parolni uchinchi shaxslardan sir saqlash.",
+              "O'z qurilmangizga antivirus dasturiy ta'minotini o'rnatish va uni hamda boshqa foydalaniladigan dasturiy mahsulotlarni (operatsion tizim va amaliy dasturlar) muntazam yangilab turish, bu zararli dasturiy ta'minotning kirib kelishidan himoya qilishi mumkin.",
+              "Shaxsiy ma'lumotlar maxfiyligi maqsadida Xizmat/Saytdan faqat ishonchli qurilmadan foydalanish tavsiya etiladi. Agar Xizmat/Saytga boshqa birovning qurilmasidan kirilayotgan bo'lsa, unda shaxsiy ma'lumotlar va boshqa axborotlarni saqlamaslik tavsiya etiladi, va barcha operatsiyalarni tugatgandan so'ng shaxsiy ma'lumotlar va boshqa axborotlarning saqlanmaganiga ishonch hosil qilish kerak."
+            ],
+            "paragraph3": "Foydalanuvchining tavsiylarga rioya qilishi Xizmat/Sayt Operatoriga taqdim etiladigan axborotning maksimal saqlanishini ta'minlaydi."
+          },
+          "contactInfo": "Foydalanuvchilarning barcha savollari va yozma murojaatlari PLUSMED ilovasida va www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limiga yoki info@plusmed.uz elektron pochtasiga yuborilishi mumkin"
         }
       }
     },
@@ -306,7 +497,8 @@
       "gastroenterologist-description": "Yurak mutaxassisi",
       "therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
       "otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
-      "all-specialists": "Barcha mutaxassislar"
+      "all-specialists": "Barcha mutaxassislar",
+      "profession-selector": "Mutaxasislik turini tanlang"
     },
     "pharmacies": {
       "title": "Barcha dorixonalar",
@@ -385,7 +577,6 @@
       "doctors": "Mening shifokorlarim"
     }
   },
-
   "auth": {
     "login": {
       "title": "Kirish",
@@ -427,200 +618,6 @@
       "text": "Tasdiqlash kodi **6556 raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.",
       "expatriateTime": "Amal qilish vaqti: ",
       "submit_Button": "Tasdiqlash"
-    }
-  },
-  "privacyPolicy": {
-    "breadcrumb": "Maxfiylik siyosati",
-    "title": "\"TELEDOCTOR\" MChJ KOMPANIYASINING MAXFIYLIK SIYOSATI",
-    "intro": {
-      "paragraph1": "Ushbu Maxfiylik siyosati internet-platforma va mobil ilova \"PLUSMED\" (keyingi o'rinlarda - Ilova) va www.plusmed.uz sayti (keyingi o'rinlarda - Sayt) foydalanuvchilari - jismoniy shaxslarning ma'lumotlarini to'plash va qayta ishlash tartibining xususiyatlarini belgilaydi. Kompaniya \"TeleDoctor\" MChJ (keyingi o'rinlarda - Operator).",
-      "paragraph2": "Ushbu hujjat (\"Siyosat\") Xizmat/Saytdan foydalanish bo'yicha ommaviy taklifning ajralmas qismidir. Ushbu Siyosat faqat Operator tomonidan foydalanuvchilarning Xizmat/Saytdan foydalanishi natijasida olingan ma'lumotlarga nisbatan qo'llaniladi.",
-      "paragraph3": "Xizmat/Saytdan foydalanganda, foydalanuvchi ushbu Siyosat shartlarini to'liq qabul qiladi va shaxsiy ma'lumotlarni ushbu Siyosatda quyida tavsiflanganidek qayta ishlashga o'zining ixtiyoriy roziligini bildiradi. Foydalanuvchi ushbu Siyosat bilan rozi bo'lmagan taqdirda, foydalanuvchi Xizmat/Saytdan foydalanishdan voz kechish huquqiga ega.",
-      "paragraph4": "Xizmat/Sayt operatori bir tomonlama tartibda ushbu Siyosatga o'zgartirishlar kiritish huquqiga ega bo'lib, bu haqda foydalanuvchini Ilovada yoki Ilovaning axborot xabarlarida (bildirishnomalarida) ko'rsatilgan o'zgarishlarni e'lon qilish orqali 30 kundan kechiktirmay xabardor qiladi."
-    },
-    "section1": {
-      "title": "1. Foydalanuvchilarning olinadigan va foydalaniladigan ma'lumotlari, shuningdek, ulardan foydalanish maqsadlari:",
-      "intro": "Ushbu Maxfiylik siyosati doirasida foydalanuvchi ma'lumotlari deb tushuniladi: foydalanuvchi mustaqil ravishda \"PLUSMED\" ilovasiga kiritadigan shaxsiy ma'lumotlar (F.I.SH, tug'ilgan sana va joy, jins, ro'yxatga olish manzili, elektron pochta manzili, telefon raqami va h.k.) shuningdek, Xizmat/Saytdan foydalanish jarayonida avtomatik uzatiladigan ma'lumotlar, jumladan, lekin cheklanmagan holda: IP-manzil, kirish amalga oshirilayotgan qurilma haqidagi ma'lumotlar va h.k.",
-      "identifiers": {
-        "title": "Identifikatorlar, masalan:",
-        "items": [
-          "Mobil telefon raqamingiz (mamlakat/mobil tarmoq kodini o'z ichiga oladi);",
-          "Shaxsiy ma'lumotlaringiz (masalan, ism, tug'ilgan sana), agar ularni taqdim etgan bo'lsangiz;",
-          "Aloqa ma'lumotlaringiz (masalan, elektron pochta manzili), agar uni taqdim etgan bo'lsangiz;",
-          "Akkauntga kirish ma'lumotlari, masalan, foydalanuvchi nomi va siz tanlagan parol yoki pin-kod, agar mavjud bo'lsa;",
-          "Qurilma identifikatorlari, quyida ta'riflanganidek;",
-          "Fotografiyangiz, agar uni taqdim etgan bo'lsangiz (shu jumladan, avatar va h.k.);",
-          "Qiziqishlaringiz, agar ularni bizga xabar qilishga qaror qilgan bo'lsangiz;",
-          "Telefoningizning manzillar kitobi, ya'ni ismlar, telefon raqamlari va kontaktlar ro'yxatidan tanlanganlar ro'yxati, agar ularga kirishga ruxsat bergan bo'lsangiz;",
-          "O'zbekiston Respublikasi qonunchiligiga ko'ra foydalanuvchi huquqlarini buzmaydigan va cheklamaydigan qo'shimcha ma'lumotlar."
-        ]
-      },
-      "geolocation": {
-        "title": "Geolokatsiya ma'lumotlari:",
-        "general": {
-          "label": "Umumiy ma'lumotlar bo'yicha joylashuv.",
-          "text": "Biz to'plagan IP-manzillar va qo'shimcha ma'lumotlardan (masalan, mintaqaviy telefon kodlari) sizning taxminiy joylashuvingizni (masalan, shahar darajasida) aniqlash uchun foydalanamiz."
-        },
-        "gps": {
-          "label": "GPS-joylashuv.",
-          "text": "Biz GPS-ma'lumotlarni faqat qat'iy belgilangan maqsadlar uchun (quyida ko'rsatilganidek) va faqat sizning ruxsatingiz bilan to'playmiz."
-        }
-      },
-      "purchases": {
-        "title": "Obunalar, mahsulotlar yoki xizmatlarni sotib olish:",
-        "text": "Agar siz ilovamiz yoki veb-saytimiz orqali PlusMed hisobini to'ldirsangiz, biz sizning to'lov ma'lumotlaringizni (masalan, F.I.SH yoki foydalanuvchi nomi, telefon raqami, to'lov usuli), shuningdek, amalga oshirilayotgan operatsiyalar bilan bog'liq ma'lumotlarni (masalan, xarid summasi, xarid sanasi, valyuta, IP-manzil, mamlakat, kredit kartangiz raqamining birinchi va oxirgi 4 raqami) qayta ishlaymiz."
-      },
-      "autoCollected": "Biz qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, Cookie va qurilmani identifikatsiya qilishning boshqa texnologiyalari yordamida to'plangan ma'lumotlar (\"Cookie va kuzatuv texnologiyalari\"):",
-      "autoCollectedItems": [
-        "Veb-saytlarimizga tashrif buyurishda va ilovadan foydalanishda siz foydalangan qurilma identifikatorlari, jumladan, IP-manzil, noyob qurilma identifikatorlari, reklama bilan bog'liq identifikatorlar, MAC-identifikatorlar;",
-        "Tarmoq faolligi haqidagi ma'lumotlar, masalan, Xizmatimizga va veb-saytimizga murojaat qilganingizda jurnal fayllarida saqlanadigan ma'lumotlar, masalan, kirish vaqti va sana belgisi, ko'rilgan sahifalar, IP-manzil, veb-saytimizga yo'naltirilgan sahifalar, xato xabarlari va nosozliklar haqida hisobotlar;",
-        "Xizmatlardan foydalanish bilan bog'liq harakatlar ma'lumotlari, masalan, ulanish holati, sizga yuborilgan xabarlarni olish va ko'rish to'g'risidagi ma'lumotlar, qo'ng'iroq holati, shuningdek, amalga oshirilgan qo'ng'iroqlar, qabul qilingan va yuborilgan xabarlar bilan bog'liq ma'lumotlar, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, Xizmatlardan foydalanish bilan bog'liq shaxsiy afzalliklaringiz (masalan, foydalanish chastotasi va davomiyligi, variantlarni tanlash va h.k.);",
-        "Qurilma haqida boshqa ma'lumotlar, masalan, operatsion tizim, brauzer, brauzer yoki operatsion tizim tili, simsiz tarmoq, mobil operator haqidagi ma'lumotlar."
-      ],
-      "howWeUse": {
-        "title": "Ma'lumotlaringizdan qanday foydalanamiz",
-        "text": "PlusMed sizning shaxsiy ma'lumotlaringizni hisobingizni boshqarish, taklif qilayotgan Xizmatlarimizni sozlash va yaxshilash, to'lovlarni qayta ishlash, marketing kampaniyalarini o'tkazish, foydalanuvchilarni qo'llab-quvvatlash, shuningdek, qonunchilikka muvofiqlik va xavfsizlikni ta'minlash maqsadida sizga taqdim etilayotgan xizmatlar sifatini yaxshilash uchun foydalanadi. Quyida biz shaxsiy ma'lumotlaringizni to'plash va foydalanish maqsadlarini, shuningdek, har bir maqsad uchun foydalanadigan ma'lumotlar turlarini tushuntiramiz."
-      },
-      "authentication": {
-        "title": "Autentifikatsiya va hisoblarni boshqarish:",
-        "intro": "PlusMed sizning turli xil shaxsiy ma'lumotlaringizni PlusMed hisobingizni yaratish va boshqarish uchun foydalanadi, shunda siz ro'yxatdan o'tishingiz, tizimga kirishingiz, faollashtirish va Xizmatlarimizdan foydalanishingiz mumkin, masalan:",
-        "items": [
-          "Hisobingizni autentifikatsiya qilish va tekshirish, shuningdek, sizda hali PlusMed hisobi yo'qligiga ishonch hosil qilish uchun;",
-          "Ilovada kontaktlar ro'yxatingizni sinxronlashtirish uchun (ya'ni, PlusMed interfeysi orqali kontaktlaringizni ko'rsatish uchun, shunda siz ular bilan PlusMed orqali bog'lanishingiz mumkin);",
-          "Profilingizni yaratish, taqdim etgan ma'lumotlaringizga muvofiq PlusMed hisobingizni sozlash (masalan, ism, fotosurat va h.k.) va PlusMed Xizmatlaridan foydalanganingizda bunday ma'lumotlarni profilingizda ko'rsatish uchun."
-        ],
-        "dataUsed": "Ro'yxatdan o'tishda va PlusMed hisobingiz ostida taqdim etilgan yoki to'plangan ma'lumotlar, masalan, identifikatorlar, fotografiyangiz va telefon manzillar kitobi; Taxminiy geolokatsiya ma'lumotlari; Qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, identifikatorlar va qurilmaga tegishli boshqa ma'lumotlar."
-      },
-      "serviceProvision": {
-        "title": "Xizmatlarimizni taqdim etish — aloqa va kontent almashish:",
-        "intro": "PlusMed o'z Xizmatlarini boshqarish va xizmatlarni taqdim etish uchun turli xil shaxsiy ma'lumotlardan foydalanadi, jumladan, aloqa funksiyalaridan, masalan:",
-        "items": [
-          "Tarmoqdagi holatini ko'rsatish uchun;",
-          "Xabarlar yuborishingiz, PlusMed ovozli aloqasidan foydalanishingiz, xabarlarni o'chirishingiz va h.k. uchun;",
-          "Ilovaning boshqa funksiyalaridan foydalanishingiz, jumladan, tezkor bildirishnomalarni olishingiz (masalan, o'tkazib yuborilgan qo'ng'iroqlar haqida) uchun;",
-          "Biz sizning IP-manzilingizdan taxminiy joylashuvingizni aniqlash uchun foydalanamiz, shunda siz faqat ma'lum mamlakatlarda mavjud bo'lgan ba'zi funksiyalardan foydalanishingiz mumkin (masalan, stiker to'plamlari);",
-          "Tibbiy hujjatlaringizni shakllarda joylashtirish, yuborishingiz uchun (masalan, rasmlar, videolar va h.k.);"
-        ],
-        "visibleInfo": "Xizmatlarimizdan foydalanganingizda, PlusMed shifokorlariga siz haqingizda ba'zi ma'lumotlar ko'rinishi mumkin, masalan, siz PlusMed foydalanuvchisi ekanligi, ixtiyoriy ravishda baham ko'rgan kontentingiz, profil ma'lumotlaringiz (sozlamalaringizni hisobga olgan holda), ulanish holatingiz va h.k., bu haqda quyida batafsil tavsiflanadi.",
-        "defaultSettings": "Agar siz sozlamalarni o'zgartirmagan bo'lsangiz:",
-        "visibleItems": [
-          "ismingiz va fotosuratingiz;",
-          "ulanish holatingiz;",
-          "sizga yuborilgan xabarlar qabul qilinganmi va ko'rilganmi;",
-          "Hozirgi vaqtda boshqa abonent bilan qo'ng'iroq holatingiz."
-        ],
-        "doctorVisibility": "Agar siz shifokor bilan muloqot qilsangiz, u kiruvchi va chiquvchi ovozli qo'ng'iroqlar va xabarlar haqidagi ma'lumotlarni ko'rishi mumkin, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, qo'ng'iroq turi (audio/video) va asosiy yoki qo'shimcha qurilmangizda qo'ng'iroqqa javob berganmisiz.",
-        "contactNotification": "PlusMedda ro'yxatdan o'tganingizda, manzillar kitobingizdagi allaqachon PlusMeddan foydalanayotgan kontaktlar sizning ham endi PlusMedda ekanligingiz haqida xabardor qilinishi mumkin.",
-        "publicMessages": "Ommaviy xabarlaringiz: agar siz shifokorlar sharhlarida ma'lumot joylashtirsangiz, u qidiruv orqali har qanday PlusMed foydalanuvchisiga ochiq bo'lishi mumkin.",
-        "addressBookAccess": {
-          "title": "Manzillar kitobiga kirish huquqlari.",
-          "text": "Xizmatdan foydalanganingizda, siz bizga mobil manzillar kitobingizdan kontakt ma'lumotlarini to'plash uchun ruxsat berishingiz mumkin, bu bizga sizni do'stlaringiz va Xizmatning boshqa foydalanuvchilari bilan bog'lashga yordam beradi. Agar siz ushbu qurilmaga Xizmatga kirish uchun ruxsat bersangiz, biz sizni do'stlaringiz bilan Xizmatda bog'lash uchun qurilmangizning manzillar kitobidan kontakt ma'lumotlarini to'playmiz."
-        }
-      }
-    },
-    "section2": {
-      "title": "2. Foydalanuvchilarning shaxsiy ma'lumotlarini uzatish:",
-      "paragraph1": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlarini faqat shaxsiy ma'lumotlarni qayta ishlashga rozilik berishda ko'zda tutilgan maqsadlar uchun uzatadi.",
-      "paragraph2": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlari uzatiladigan barcha shaxslarni ushbu ma'lumotlar faqat ular uchun xabar qilingan maqsadlarda foydalanilishi mumkinligi haqida ogohlantirish majburiyatini oladi. Foydalanuvchining shaxsiy ma'lumotlarini oladigan barcha shaxslar bunday ma'lumotlarga nisbatan maxfiylikni qat'iy saqlashlari shart. Ushbu qoida foydalanuvchilarning shaxsiy ma'lumotlari bilan almashish O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda amalga oshirilgan hollarga tatbiq etilmaydi.",
-      "permissions": {
-        "title": "Xizmat ruxsatlaridan foydalanish:",
-        "item1": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
-        "item2": "Yangi koronavirus infeksiyasini oldini olish, diagnostika qilish va (yoki) bemorlarni kuzatib borish haqida ma'lumot berish uchun mo'ljallangan Xizmat funksionalligidan foydalanilganda, yangi koronavirus infeksiyasi epidemiyasi bilan bog'liq shaxsiy yoki maxfiy ma'lumotlarga kirish so'ralishi mumkin. Boshqa barcha ma'lumotlar Xizmat funksiyalarini amalga oshirish maqsadlari uchun ishlatiladi: shifokorga qabulga yozishni ta'minlash (diagnostika yoki boshqa manipulyatsiyalar uchun), telemeditsina texnologiyalaridan foydalangan holda maslahatlar o'tkazish, Foydalanuvchiga Foydalanuvchi haqida ma'lumotlarni, jumladan, Foydalanuvchining sog'lig'i holatini ko'rsatish.",
-        "item3": {
-          "intro": "Android ilovasida quyidagi standart ruxsatlar mexanizmlari amalga oshirilgan:",
-          "androidPermissions": [
-            {
-              "title": "Joylashuvni aniqlash ruxsati",
-              "text": "(Location from ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION) - quyidagilar uchun ishlatiladi: tarmoqni skanerlash funksiyasi - Bluetooth orqali biriktirilishi kerak bo'lgan qurilmalarni qidirish va bluetooth tonometrlaridan ma'lumotlarni olish, yaqin atrofdagi qabulga ochiq tibbiy tashkilotlarni, jumladan, laboratoriyalarni ko'rsatish uchun Foydalanuvchining shahrini aniqlash, qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
-            },
-            {
-              "title": "Faollik turini aniqlash ruxsati",
-              "text": "(ACTIVITY_RECOGNITION) - quyidagilar uchun ishlatiladi: qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
-            },
-            {
-              "title": "Bluetooth funksiyasidan foydalanish ruxsati",
-              "text": "(Bluetooth from BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_CONNECT, BLUETOOTH_SCAN, BLUETOOTH_ADVERTISE) - quyidagilar uchun ishlatiladi: bluetooth tonometrlarni Xizmatga biriktirish va ma'lumotlarni uzatish, Bluetooth texnologiyasidan foydalangan holda, shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari orqali muloqot qilish, shifokor bilan qo'ng'iroq qilish Xizmati orqali."
-            },
-            {
-              "title": "Audio qurilma sozlamalarini o'zgartirish ruxsati",
-              "text": "(Audio from RECORD_AUDIO, MODIFY_AUDIO_SETTINGS) - quyidagilar uchun ishlatiladi: Xizmat orqali shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari bilan ishlash."
-            },
-            {
-              "title": "Kameradan foydalanish ruxsati",
-              "text": "(Camera from CAMERA) - quyidagilar uchun ishlatiladi: tahlil natijalarini va shifokorlardan olingan tibbiy xulosalarni suratga olish va ularni Xizmatning tegishli bo'limiga yuklash imkoniyati; shifokor bilan video aloqa orqali masofaviy muloqot qilish."
-            },
-            {
-              "title": "Rasmlar galereyasiga kirish ruxsati",
-              "text": "(Images from READ_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE) - quyidagilar uchun ishlatiladi: texnik yordam xodimlariga murojaat qilganda rasmlar yoki video fayllarni yuklash imkoniyati; tibbiy xodimlar bilan xabar almashish."
-            },
-            {
-              "title": "Telefon holati haqida ma'lumot olish ruxsati",
-              "text": "(READ_PHONE_STATE) - quyidagilar uchun ishlatiladi: tibbiy xodimlar bilan xabar almashish."
-            },
-            {
-              "title": "Internet tarmog'iga kirish ruxsati",
-              "text": "(INTERNET, ACCESS_NETWORK_STATE) - quyidagilar uchun ishlatiladi: ulangan tibbiy qurilmalardan o'lchovlarni Internet tarmog'i orqali uzatish, Xizmatdan foydalanishda Internet tarmog'iga kirish mavjudligini tekshirish, Xizmatdan foydalanish doirasida ma'lumotlarni uzatish."
-            }
-          ],
-          "googleAuth": "Xizmatdan foydalanishda Foydalanuvchi OAuth 2.0 avtorizatsiya protokolidan foydalangan holda Google hisobi yordamida Google xizmatlarida avtorizatsiya qilish imkoniyatiga ega. Bu Fitness API ga murojaat qilish imkonini beradi, u o'z navbatida Foydalanuvchining jismoniy faolligi va bosib o'tilgan masofa haqida ma'lumotlarni olish uchun ishlatiladi. Xizmatdan foydalanishda Foydalanuvchi o'z do'stlarini PLUSMED tizimiga taklif qilish imkoniyatiga ega (READ_CONTACTS, SEND_SMS, WRITE_CONTACTS)."
-        }
-      }
-    },
-    "section3": {
-      "title": "3. Foydalanuvchilarning shaxsiy ma'lumotlarini qayta ishlash",
-      "paragraph1": {
-        "intro": "Foydalanuvchilarning shaxsiy ma'lumotlari quyidagi maqsadlarda qayta ishlanadi:",
-        "items": [
-          "Xizmatning sifatli ishlashini ta'minlash;",
-          "Xizmat orqali Foydalanuvchilarni shifokorga qabulga yozishni ta'minlash;",
-          "Foydalanuvchiga Xizmatdan foydalanishda qiyinchiliklar yuzaga kelgan taqdirda yordam ko'rsatish, jumladan, Hamkorning muayyan mutaxassisini yoki Hamkorni tanlashda;",
-          "Foydalanuvchilarga Xizmatdan foydalanish bilan bog'liq xabarlar yuborish, jumladan, o'tkazilayotgan aksiyalar va maxsus takliflar haqida;",
-          "Xizmat ishlashini yaxshilash uchun unga o'zgartirishlar kiritish;",
-          "Foydalanuvchilardan Xizmat ishlashi bo'yicha fikr-mulohazalar va takliflar olish, jumladan, elektron pochta orqali yoki telefon so'rovlarini o'tkazish orqali."
-        ]
-      },
-      "paragraph2": "Xizmat orqali shifokorga qabulga yozilganda, Foydalanuvchi Operatorga quyidagi shaxsiy ma'lumotlarni taqdim etishi mumkin: familiya, ism, otasining ismi, telefon, elektron pochta manzili, jinsi, yoshi, shifokorga murojaat qilish niyati haqidagi ma'lumotlar. Foydalanuvchi shaxsiy ma'lumotlar to'liq, aniq va dolzarb ekanligini va Foydalanuvchi tomonidan shaxsan yoki uning qonuniy vakili tomonidan taqdim etilganligini tasdiqlaydi.",
-      "paragraph3": "Foydalanuvchi Xizmatdan foydalangan holda shifokorga yozilishda Operator xodimlari yoki Operator qo'ng'iroq markaziga qo'shimcha ma'lumotlar yoki axborot bermaslik huquqiga ega, jumladan, Foydalanuvchining sog'lig'i holati haqidagi ma'lumotlar. Xizmat tarkibidagi mobil ilovalardan foydalanganda Foydalanuvchi ilovalar funksionalligini amalga oshirish uchun zarur bo'lsa, o'z xohishiga ko'ra qo'shimcha ma'lumotlarni taqdim etadi.",
-      "paragraph4": "Operator Foydalanuvchilarning sog'lig'i holati va shaxsiy hayoti bilan bog'liq foydalanuvchilarning shaxsiy ma'lumotlarini to'plamaydi va qayta ishlamaydi. Bunday ma'lumotlar Foydalanuvchilar tomonidan bevosita va faqat shifokorlar yoki tibbiy tashkilotlarga, jumladan, Hamkorlarga taqdim etiladi, ular O'zbekiston Respublikasining amaldagi qonunchiligiga muvofiq ularning maxfiyligini saqlashlari shart.",
-      "paragraph5": "Xizmatdan foydalanganda Foydalanuvchilar Xizmatda joylashtirilgan rozilik matni shartlarini qabul qilish orqali o'zlarining shaxsiy ma'lumotlarini qayta ishlashga Operatorga rozilik beradi.",
-      "paragraph6": "Operator o'z hisobidan va O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda Foydalanuvchilarning shaxsiy ma'lumotlarini yo'qotish, noqonuniy va/yoki ruxsatsiz kirishdan himoyalaydi.",
-      "paragraph7": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
-      "paragraph8": {
-        "intro": "Foydalanuvchi COVID-19ga shubha qilingan yoki COVID-19 tashxisi qo'yilgan bemorlarga Hamkorlar tomonidan tibbiy va boshqa xizmatlar ko'rsatish uchun mo'ljallangan Xizmatning ba'zi funksiyalaridan foydalanishi mumkin, ya'ni:",
-        "item1": "COVID-19 tahlili natijalarini yuklash va tanib olish. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: tahlil o'tkazilgan sana, F.I.SH, tug'ilgan sana, yosh, jins, tibbiy tashkilot nomi, laboratoriya tadqiqoti nomi, tekshirilgan biologik material, tadqiqot parametrlari, tadqiqot natijalari. Ma'lumotlar faqat Foydalanuvchining manfaatlari uchun bajarilgan laboratoriya tadqiqotlari haqida Foydalanuvchiga ma'lumot berish uchun ishlatiladi;",
-        "item2": "COVID-19ga qarshi emlash, jumladan, emlash haqidagi ma'lumotlarni yuklash va qayta ishlash. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, tug'ilgan sana, yosh, jins, vaktsina nomi, emlash sanasi. Ma'lumotlar faqat Foydalanuvchiga o'tkazilgan emlanishlar haqida ma'lumot berish uchun ishlatiladi;",
-        "item3": "Hamkorlar tomonidan Xizmatdan foydalangan holda telemeditsina maslahatlarini o'tkazish, jumladan, COVID-19 tashxisi qo'yilgan Foydalanuvchilar uchun. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, maslahat sanasi, Foydalanuvchining shikoyatlari, kasallik tarixi, tibbiy xodimning tavsifalari. Ma'lumotlar faqat Foydalanuvchiga telemeditsina texnologiyalaridan foydalangan holda shifokorlar maslahatlarini taqdim etish va Foydalanuvchiga bunday maslahatlar natijalariga kirish huquqini berish uchun ishlatiladi."
-      },
-      "paragraph9": "Ilovaning qo'shimcha funksionalligidan foydalanishning alohida holatlarida Operator tomonidan Foydalanuvchining aloqa ma'lumotlari haqida axborot olinishi mumkin (telefon va/yoki manzillar kitobi, mobil qurilmadagi kontaktlar)."
-    },
-    "section4": {
-      "title": "4. Foydalanuvchilarning shaxsiy ma'lumotlarini to'plash, saqlash va foydalanish",
-      "paragraph1": "Operator Foydalanuvchilarning shaxsiy ma'lumotlarini elektron ma'lumotlar bazasidan foydalangan holda to'playdi va saqlaydi.",
-      "paragraph2": "Operator Foydalanuvchilarning Shaxsiy ma'lumotlarini to'plashda O'zbekiston Respublikasi hududida joylashgan ma'lumotlar bazalarida shaxsiy ma'lumotlarni yozib olish, tizimlash, to'plash, saqlash, aniqlashtirish (yangilash, o'zgartirish), olish jarayonini ta'minlaydi.",
-      "paragraph3": "Operator umumsanoat 'kuki' (cookies) texnologiyasidan foydalanishi mumkin. Kuki - bu veb-server tomonidan yuborilgan va Xizmat Foydalanuvchisi foydalanadigan kompyuterda saqlanadigan kichik ma'lumot qismi bo'lib, Operatorga Foydalanuvchining shaxsiy sozlamalari va afzalliklarini saqlash, shuningdek, u haqida shaxsiy bo'lmagan ma'lumotlarni to'plash imkonini beradi.",
-      "paragraph4": "Operator Hamkorning ma'lum mutaxassisi oldida o'tkazilgan qabullar haqidagi ma'lumotlarni faqat qabulga yozilish uchun bo'sh vaqtni aniqlash maqsadida to'playdi, bunda ma'lum Foydalanuvchining tibbiy yoki boshqa xizmatlarni olish uchun haqiqiy murojaat qilish faktlarini aniqlash uchun tahlil o'tkazmaydi va bunday ma'lumotlarni oshkor qilmaydi."
-    },
-    "section5": {
-      "title": "5. Foydalanuvchilarning o'z shaxsiy ma'lumotlari bo'yicha huquqlari:",
-      "intro": "Xizmat/Sayt Operatori tomonidan saqlanadigan shaxsiy ma'lumotlarni himoya qilish maqsadida foydalanuvchilarga quyidagi huquqlar beriladi:",
-      "rights": [
-        "Tegishli so'rov asosida o'zining shaxsiy ma'lumotlari va ularning qayta ishlanishi haqida to'liq ma'lumot olish;",
-        "O'zining shaxsiy ma'lumotlariga bepul kirish imkoniyatiga ega bo'lish;",
-        "Noto'g'ri, to'liq bo'lmagan yoki eskirgan shaxsiy ma'lumotlarni, shuningdek, O'zbekiston Respublikasi qonunchiligiga muvofiq talablarga zid ravishda qayta ishlangan ma'lumotlarni o'chirish yoki tuzatishni talab qilish."
-      ],
-      "appeal": "Xizmat/Sayt Operatori foydalanuvchining shaxsiy ma'lumotlarini o'chirmagan yoki tuzatmagan holatlarda, foydalanuvchi Operatorga PLUSMED ilovasida yoki www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limida elektron murojaat yuborish huquqiga ega.",
-      "subsection1": {
-        "title": "5.1 Xizmat/Sayt Operatori tomonidan axborot maxfiyligini saqlash uchun qo'llaniladigan xavfsizlik choralari:",
-        "paragraph1": "Foydalanuvchilar ma'lumotlarini ruxsatsiz buzish, kirish, o'zgartirish, oshkor qilish yoki yo'q qilish urinishlaridan, shuningdek, uchinchi shaxslar tomonidan foydalanishning boshqa turlaridan himoya qilish va xavfsizligini ta'minlash uchun barcha mumkin bo'lgan choralar ko'riladi. Xususan, Xizmat/Sayt Operatori tizimga ruxsatsiz kirishga qarshi turish uchun jismoniy xavfsizlik choralarini ham o'z ichiga olgan holda ma'lumotlarni to'plash, saqlash va qayta ishlash usullarini doimiy ravishda takomillashtiradi. Xizmat/Sayt Operatori, shuningdek, xodimlar, pudratchilar va agentlarning foydalanuvchi ma'lumotlariga kirishini cheklaydi, maxfiylik sohasida qat'iy shartnoma majburiyatlarini nazarda tutadi, ularni buzganlik uchun O'zbekiston Respublikasi qonunchiligi doirasida qattiq javobgarlik choralari va jarima sanksiyalari belgilanadi.",
-        "paragraph2": "Xizmat/Saytdan foydalanish xavfsizligi, shuningdek, foydalanuvchining xavfsizlik tavsiyalariga rioya qilishiga bog'liq:",
-        "recommendations": [
-          "Hisob ma'lumotlarini, masalan, login va parolni uchinchi shaxslardan sir saqlash.",
-          "O'z qurilmangizga antivirus dasturiy ta'minotini o'rnatish va uni hamda boshqa foydalaniladigan dasturiy mahsulotlarni (operatsion tizim va amaliy dasturlar) muntazam yangilab turish, bu zararli dasturiy ta'minotning kirib kelishidan himoya qilishi mumkin.",
-          "Shaxsiy ma'lumotlar maxfiyligi maqsadida Xizmat/Saytdan faqat ishonchli qurilmadan foydalanish tavsiya etiladi. Agar Xizmat/Saytga boshqa birovning qurilmasidan kirilayotgan bo'lsa, unda shaxsiy ma'lumotlar va boshqa axborotlarni saqlamaslik tavsiya etiladi, va barcha operatsiyalarni tugatgandan so'ng shaxsiy ma'lumotlar va boshqa axborotlarning saqlanmaganiga ishonch hosil qilish kerak."
-        ],
-        "paragraph3": "Foydalanuvchining tavsiylarga rioya qilishi Xizmat/Sayt Operatoriga taqdim etiladigan axborotning maksimal saqlanishini ta'minlaydi."
-      },
-      "contactInfo": "Foydalanuvchilarning barcha savollari va yozma murojaatlari PLUSMED ilovasida va www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limiga yoki info@plusmed.uz elektron pochtasiga yuborilishi mumkin"
     }
   }
 }

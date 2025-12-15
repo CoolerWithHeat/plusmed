@@ -110,7 +110,8 @@
       "gastroenterologist-description": "Специалист по заболеваниям желудочно-кишечного тракта",
       "therapist-description": "Специалист по заболеваниям опорно-двигательного аппарата",
       "otolaryngologist-description": "Консультация и лечение у оториноларингологов",
-      "all-specialists": "Все эксперты"
+      "all-specialists": "Все эксперты", 
+      "profession-selector": "Выберите тип профессии"
     },
     "pharmacies": {
       "title": "Все аптеки",

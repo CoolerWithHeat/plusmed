@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Input } from "@/components";
+import GenderSelect from "@/components/common/gender-select";
 import SpecialitySelector from "@/components/common/speciality-select";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
@@ -9,11 +10,8 @@ import { Label } from "@/components/ui/label";
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import GenderSelect from "@/components/common/gender-select";
-
 
 const ByDoctor = () => {
-	const [password, setPassword] = useState("");
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 
@@ -75,8 +73,6 @@ const ByDoctor = () => {
 				<div className="w-full space-y-1">
 					<Label htmlFor="formatting">{t("auth.register_by_doctor.password")}</Label>
 					<PasswordInput
-						value={password}
-						onChange={(e) => setPassword(e.target.value)}
 						placeholder={t("auth.login.inputPlaceholder")}
 						className="w-full "
 					/>
@@ -86,8 +82,6 @@ const ByDoctor = () => {
 						{t("auth.register_by_doctor.password_reset")}
 					</Label>
 					<PasswordInput
-						value={password}
-						onChange={(e) => setPassword(e.target.value)}
 						placeholder={t("auth.register_by_doctor.password_reset")}
 						className="w-full "
 					/>
