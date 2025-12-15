@@ -1,14 +1,13 @@
-import type { Clinic } from "@/types/clinic";
 import { MinusIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
+import type { Clinic } from "@/types/clinic";
 
 interface ClinicGuidanceProps {
-  clinic: Clinic
+	clinic: Clinic;
 }
 
-export default function ClinicDetailsGuidance({clinic}: ClinicGuidanceProps) {
-  const { t } = useTranslation();
+export default function ClinicDetailsGuidance({ clinic }: ClinicGuidanceProps) {
+	const { t } = useTranslation();
 
     return (
     <div className="w-full h-300 md:h-full rounded-lg border border-[#aeadad80] p-5 space-y-3.5">
@@ -19,7 +18,7 @@ export default function ClinicDetailsGuidance({clinic}: ClinicGuidanceProps) {
         </span>
       </h2>
 
-      <div className="border-t w-full" />
+			<div className="border-t w-full" />
 
       <h2 className="text-sm font-bold font-sans">
         {t("landing-parts.clinics-details.address")}{" "}
@@ -28,7 +27,7 @@ export default function ClinicDetailsGuidance({clinic}: ClinicGuidanceProps) {
         </span>
       </h2>
 
-      <div className="border-t w-full" />
+			<div className="border-t w-full" />
 
       <h2 className="text-sm font-bold font-sans flex flex-row">
         {t("landing-parts.clinics-details.landmark")}{" "}
@@ -37,7 +36,7 @@ export default function ClinicDetailsGuidance({clinic}: ClinicGuidanceProps) {
         </span>
       </h2>
 
-      <div className="border-t w-full" />
+			<div className="border-t w-full" />
 
       <h2 className="text-sm font-bold font-sans">
         {t("landing-parts.clinics-details.work-hours")}{" "}

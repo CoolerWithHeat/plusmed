@@ -5,10 +5,10 @@ import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import Chat from "@/features/chat-app";
+import Drugs from "@/pages/main-landing/pages/drugs";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
-import Drugs from "@/pages/main-landing/pages/drugs";
 
 const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
 const SignUpPage = lazy(() => import("@/pages/auth/register"));
@@ -17,15 +17,15 @@ const MainLanding = lazy(() => import("@/pages/main-landing"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
 const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 const MakeAppointmentPage = lazy(
-  () => import("@/pages/dashboard/make-appointment")
+	() => import("@/pages/dashboard/make-appointment"),
 );
 const ScheduleAppointmentPage = lazy(
-  () => import("@/pages/dashboard/schedule-appointment")
+	() => import("@/pages/dashboard/schedule-appointment"),
 );
 
 const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
 const PaymentHistoryPage = lazy(
-  () => import("@/pages/dashboard/payment-history")
+	() => import("@/pages/dashboard/payment-history"),
 );
 const AuthLayout = lazy(() => import("@/components/layout/auth"));
 const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
@@ -36,33 +36,35 @@ const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
 const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const ComponentsView = lazy(() => import("@/pages/components/view"));
 const Specialists = lazy(
-  () => import("@/pages/main-landing/pages/specialists")
+	() => import("@/pages/main-landing/pages/specialists"),
 );
 const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
 const PharmaciesPage = lazy(
-  () => import("@/pages/main-landing/pages/pharmacies")
+	() => import("@/pages/main-landing/pages/pharmacies"),
 );
 const PharmacyPage = lazy(
-  () => import("@/pages/main-landing/pages/pharmacies/pharmacy-details")
+	() => import("@/pages/main-landing/pages/pharmacies/pharmacy-details"),
 );
 
 const SpecialistsAccountPage = lazy(
-  () => import("@/pages/main-landing/pages/specialist-profile")
+	() => import("@/pages/main-landing/pages/specialist-profile"),
 );
 
 const Clinics = lazy(() => import("@/pages/main-landing/pages/clinics"));
 
-const ClinicsDetails = lazy(() => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"));
+const ClinicsDetails = lazy(
+	() => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"),
+);
 
 const PatientPublicOffer = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer")
+	() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"),
 );
 
 const DoctorPublicOffer = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer")
+	() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"),
 );
 const PrivacyPolicy = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy")
+	() => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"),
 );
 
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
