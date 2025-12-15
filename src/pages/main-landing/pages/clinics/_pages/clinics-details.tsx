@@ -57,7 +57,7 @@ export default function ClinicsDetails() {
             <MoveRight size={12} />
 
             <BreadcrumbItem className="text-sm text-foreground">
-              <BreadcrumbLink href="/clinics">All clinics</BreadcrumbLink>
+              <BreadcrumbLink href="/clinics">{t("landing-parts.clinics.title")}</BreadcrumbLink>
             </BreadcrumbItem>
 
             <MoveRight size={12} />
@@ -70,10 +70,10 @@ export default function ClinicsDetails() {
 
         <div className="flex flex-row justify-between items-center">
           <h1 className="font-sans font-semibold text-xl">
-            {data?.data?.name}
+            {data?.data?.name} 
           </h1>
           <p className="font-sans text-sm text-[#000D2480]">
-            {t("landing-parts.pharmacies-details.updated")}
+            {t("landing-parts.clinics-details.updated")} {" "}
             <span>
               {formatDateLocal(data?.data?.lastUpdatedDate as string)}
             </span>

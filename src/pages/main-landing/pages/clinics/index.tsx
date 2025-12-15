@@ -7,10 +7,12 @@ import { usePagination } from "@/hooks/pagination/use-pagination";
 import { ClinicsAPI } from "@/services/clinics";
 import ClinicsInfo from "./_components/clinics-info";
 import { useClinicsStore } from "./_store/clinics-store";
+import { useTranslation } from "react-i18next";
 
 const { useFetchClinicsBySearch } = new ClinicsAPI();
 
 export default function Clinics() {
+    const { t } = useTranslation();
   const { setClinics } = useClinicsStore();
 
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -94,9 +96,9 @@ export default function Clinics() {
 
   return (
     <div className="container mx-auto py-8 space-y-8">
-      <p>Bosh sahifa - Klinikalar</p>
+     
       <h2 className="text-xl font-montserrat font-semibold">
-        Barcha klinikalar
+       {t("landing-parts.clinics.title")}
       </h2>
 
       <div className="relative w-[324px]">

@@ -21,11 +21,9 @@
     "login": "Kirish",
     "sign-up": "Roʻyxatdan oʻtish"
   },
-  
   "common": {
     "loading": "Yuklanmoqda..."
   },
-
   "layout": {
     "footer": {
       "mail": "Pochta",
@@ -520,6 +518,19 @@
       "address": "Manzil",
       "phone-number": "Telefon raqami"
     },
+    "clinics": {
+      "title": "Barcha clinikalar"
+    },
+    "clinics-details": {
+
+      "name": "Nomi",
+      "updated": "Yangilandi",
+      "description": "Tavsif",
+      "landmark": "Mo’ljal",
+      "work-hours": "Ish vaqti",
+      "address": "Manzil",
+      "phone-number": "Telefon raqami"
+    },
     "doctor-profile": {
       "male": "Erkak",
       "female": "Ayol",
@@ -570,7 +581,6 @@
       "chat": "Chat",
       "call": "Qo'ng'iroq"
     },
-
     "pages": {
       "drugs": {
         "breadcrumb": {

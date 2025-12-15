@@ -1,5 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useClinicsStore } from "../_store/clinics-store";
+import { useTranslation } from "react-i18next";
+
 
 const SkeletonLoader = () => (
   <div className="space-y-2">
@@ -14,7 +16,7 @@ interface ClinicsInfoProps {
 
 export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
   const { clinics } = useClinicsStore();
-
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   if (isLoading) {
@@ -52,27 +54,27 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
           <div className="border-t border-[#000D241A] w-full"></div>
 
           <div className="flex flex-row space-x-9">
-            <p className="text-sm text-[#000D2480]">Адрес:</p>
+            <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.address")}</p>
             <p className="text-sm">{clinic.address}</p>
           </div>
 
           {clinic.phone && (
             <div className="flex flex-row space-x-6">
-              <p className="text-sm text-[#000D2480]">Телефон:</p>
+              <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.phone-number")}</p>
               <p className="text-sm">{clinic.phone}</p>
             </div>
           )}
 
           {clinic.mode && (
-            <div className="flex flex-row space-x-1">
-              <p className="text-sm text-[#000D2480]"> работы:</p>
+            <div className="flex flex-row space-x-3">
+              <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.work-hours")}</p>
               <p className="text-sm">{clinic.mode}</p>
             </div>
           )}
 
           {clinic.landmark && (
             <div className="flex flex-row space-x-4">
-              <p className="text-sm text-[#000D2480]">Ориентир:</p>
+              <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.landmark")}</p>
               <p className="text-sm">{clinic.landmark}</p>
             </div>
           )}
