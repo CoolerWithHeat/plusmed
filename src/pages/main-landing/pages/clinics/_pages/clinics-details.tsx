@@ -5,13 +5,17 @@ import {
   BreadcrumbList,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
+import { FullScreenLoader } from "@/components/loader";
 import MapClincDetailsMap from "@/pages/main-landing/pages/clinics/_components/clinic-details-map";
 import { ClinicsAPI } from "@/services/clinics";
+import type { Clinic } from "@/types/clinic";
+import { formatDateLocal } from "@/utils/date-format";
 import { MoveRight } from "lucide-react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import ClinicDetailsGuidance from "../_components/clinic-details-guidance";
-import { useEffect } from "react";
+import { AxiosError } from "axios";
 
 const {useFetchClinicFindOne} = new ClinicsAPI()
 
@@ -27,7 +31,13 @@ export default function ClinicsDetails() {
     mutateAsync({slug: id})
   }, [id]);
 
-  
+  if (isPending) {
+    return <FullScreenLoader/>
+  }
+
+  if (error instanceof AxiosError) {
+    throw new Error(error?.response?.data?.message || 'An error occpupted!')
+  }
 
   return (
     <PageWrapper>
@@ -48,7 +58,7 @@ export default function ClinicsDetails() {
             <MoveRight size={12} />
 
             <BreadcrumbItem className="text-sm font-medium text-foreground">
-              {/* {clinic?.name || "Loading..."} */}
+              {data?.data?.name}
             </BreadcrumbItem>
 
           </BreadcrumbList>
@@ -56,17 +66,17 @@ export default function ClinicsDetails() {
 
         <div className="flex flex-row justify-between items-center">
           <h1 className="font-sans font-semibold text-xl">
-            {/* {clinic?.name || "Loading..."} */}
+            {data?.data?.name}
           </h1>
           <p className="font-sans text-sm text-[#000D2480]">
-            {t("landing-parts.pharmacies-details.updated")}{" "}
-            <span>12.03.2025</span>
+            {t("landing-parts.pharmacies-details.updated")}
+            <span>{formatDateLocal(data?.data?.lastUpdatedDate as string)}</span>
           </p>
         </div>
 
         <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
-          <MapClincDetailsMap />
-          <ClinicDetailsGuidance />
+          <MapClincDetailsMap  clinicInfo={data?.data as Clinic} />
+          <ClinicDetailsGuidance clinic={data?.data as Clinic }  />
         </div>
       </div>
     </PageWrapper>
