@@ -1,85 +1,95 @@
-import { useNavigate } from "react-router-dom";
-import { useClinicsStore } from "../_store/clinics-store";
 import { useTranslation } from "react-i18next";
-
+import { useNavigate } from "react-router-dom";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
+import { useClinicsStore } from "../_store/clinics-store";
 
 const SkeletonLoader = () => (
-  <div className="space-y-2">
-    <div className="h-4 w-[250px] bg-gray-300 rounded animate-pulse" />
-    <div className="h-4 w-[200px] bg-gray-300 rounded animate-pulse" />
-  </div>
+	<div className="space-y-2">
+		<div className="h-4 w-[250px] bg-gray-300 rounded animate-pulse" />
+		<div className="h-4 w-[200px] bg-gray-300 rounded animate-pulse" />
+	</div>
 );
 
 interface ClinicsInfoProps {
-  isLoading?: boolean;
+	isLoading?: boolean;
 }
 
 export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
-  const { clinics } = useClinicsStore();
-  const { t } = useTranslation();
-  const navigate = useNavigate();
+	const { clinics } = useClinicsStore();
+	const { t } = useTranslation();
+	const navigate = useNavigate();
 
-  if (isLoading) {
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-2">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div
-            key={i}
-            className="w-full border border-[#000D241A] h-full rounded-lg p-3 space-y-2"
-          >
-            <SkeletonLoader />
-            <div className="border-t border-[#000D241A] w-full"></div>
-            <SkeletonLoader />
-          </div>
-        ))}
-      </div>
-    );
-  }
+	if (isLoading) {
+		return (
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-2">
+				{Array.from({ length: 6 }).map((_, i) => (
+					<div
+						key={i}
+						className="w-full border border-[#000D241A] h-full rounded-lg p-3 space-y-2"
+					>
+						<SkeletonLoader />
+						<div className="border-t border-[#000D241A] w-full"></div>
+						<SkeletonLoader />
+					</div>
+				))}
+			</div>
+		);
+	}
 
-  if (!clinics.length) {
-    return <p className="text-sm text-muted-foreground">Клиники не найдены</p>;
-  }
+	if (!clinics.length) {
+		return (
+			<EmptyPlaceholder>
+				<EmptyPlaceholder.Title>Клиники не найдены</EmptyPlaceholder.Title>
+			</EmptyPlaceholder>
+		);
+	}
 
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-2">
-      {clinics.map((clinic) => (
-        <div
-          key={clinic.id}
-          onClick={() => navigate(`/clinics/${clinic.slug}`)}
-          className="w-full border border-[#000D241A] h-full rounded-lg p-3 space-y-2"
-        >
-          <h2 className="font-montserrat font-semibold text-base">
-            {clinic.name}
-          </h2>
-          <div className="border-t border-[#000D241A] w-full"></div>
+	return (
+		<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-2">
+			{clinics.map((clinic) => (
+				<div
+					key={clinic.id}
+					onClick={() => navigate(`/clinics/${clinic.slug}`)}
+					className="w-full border border-[#000D241A] h-full rounded-lg p-3 space-y-2"
+				>
+					<h2 className="font-montserrat font-semibold text-base">{clinic.name}</h2>
+					<div className="border-t border-[#000D241A] w-full"></div>
 
-          <div className="flex flex-row space-x-9">
-            <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.address")}</p>
-            <p className="text-sm">{clinic.address}</p>
-          </div>
+					<div className="flex flex-row space-x-9">
+						<p className="text-sm text-[#000D2480]">
+							{t("landing-parts.clinics-details.address")}
+						</p>
+						<p className="text-sm">{clinic.address}</p>
+					</div>
 
-          {clinic.phone && (
-            <div className="flex flex-row space-x-6">
-              <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.phone-number")}</p>
-              <p className="text-sm">{clinic.phone}</p>
-            </div>
-          )}
+					{clinic.phone && (
+						<div className="flex flex-row space-x-6">
+							<p className="text-sm text-[#000D2480]">
+								{t("landing-parts.clinics-details.phone-number")}
+							</p>
+							<p className="text-sm">{clinic.phone}</p>
+						</div>
+					)}
 
-          {clinic.mode && (
-            <div className="flex flex-row space-x-3">
-              <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.work-hours")}</p>
-              <p className="text-sm">{clinic.mode}</p>
-            </div>
-          )}
+					{clinic.mode && (
+						<div className="flex flex-row space-x-3">
+							<p className="text-sm text-[#000D2480]">
+								{t("landing-parts.clinics-details.work-hours")}
+							</p>
+							<p className="text-sm">{clinic.mode}</p>
+						</div>
+					)}
 
-          {clinic.landmark && (
-            <div className="flex flex-row space-x-4">
-              <p className="text-sm text-[#000D2480]">{t("landing-parts.clinics-details.landmark")}</p>
-              <p className="text-sm">{clinic.landmark}</p>
-            </div>
-          )}
-        </div>
-      ))}
-    </div>
-  );
+					{clinic.landmark && (
+						<div className="flex flex-row space-x-4">
+							<p className="text-sm text-[#000D2480]">
+								{t("landing-parts.clinics-details.landmark")}
+							</p>
+							<p className="text-sm">{clinic.landmark}</p>
+						</div>
+					)}
+				</div>
+			))}
+		</div>
+	);
 }
