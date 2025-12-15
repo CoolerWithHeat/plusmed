@@ -24,7 +24,6 @@ export const SelectProfession = ({
 	onValueChange,
 }: SelectProfessionProps) => {
 	const { t } = useTranslation();
-
 	const { data: doctorSpecialities, isLoading } = useGetDoctorSpecialities();
 
 	return (
@@ -32,21 +31,45 @@ export const SelectProfession = ({
 			onValueChange={onValueChange}
 			defaultValue={defaultValue}
 			value={value}
+			disabled={isLoading}
 		>
-			<SelectTrigger disabled={isLoading} className="lg:min-w-full lg:w-full w-fit">
+			<SelectTrigger className="lg:min-w-full lg:w-full w-fit">
 				<SelectValue
 					className="min-w-52 w-full"
-					placeholder={t("landing-parts.specialists.profession-selector")}
+					placeholder={
+						isLoading
+							? t("common.loading") // ← loading text
+							: t("landing-parts.specialists.profession-selector")
+					}
 				/>
 			</SelectTrigger>
+<<<<<<< HEAD
 			<SelectContent align="end" className="max-h-72">
+=======
+
+			<SelectContent align="center" position="popper" className="max-h-72">
+>>>>>>> 6b351ce1af72c247076fde9f77ab6cd86f8930b1
 				<SelectGroup>
-					<SelectLabel>{t("landing-parts.specialists.profession")}</SelectLabel>
-					{doctorSpecialities?.data?.map((speciality) => (
-						<SelectItem key={speciality.value} value={speciality.value}>
-							{speciality.label}
+					<SelectLabel>
+						{isLoading
+							? t("common.loading")
+							: t("landing-parts.specialists.profession")}
+					</SelectLabel>
+
+					{isLoading ? (
+						<SelectItem value="loading" disabled>
+							{t("common.loading")}...
 						</SelectItem>
-					))}
+					) : (
+						doctorSpecialities?.data?.map((speciality) => (
+							<SelectItem
+								key={speciality.value}
+								value={speciality.value}
+							>
+								{speciality.label}
+							</SelectItem>
+						))
+					)}
 				</SelectGroup>
 			</SelectContent>
 		</Select>

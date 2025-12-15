@@ -13,3 +13,8 @@ export interface PaginatedResponse<T> {
   currentPage: number;
   count: number | null;
 }
+
+export interface PaginationParams {
+  	pageSize: string;
+	page: string;
+}

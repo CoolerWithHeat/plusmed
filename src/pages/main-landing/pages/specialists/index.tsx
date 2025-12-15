@@ -1,8 +1,10 @@
-import { MoveRight, Search } from "lucide-react";
+import { AxiosError } from "axios";
+import { MoveRight, Search, UserX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { H2 } from "@/components/typography";
 import {
 	Breadcrumb,
@@ -21,6 +23,7 @@ import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
+import { ExpertCardLoadingGrid } from "./_components/specialists-loading";
 
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
 
@@ -36,7 +39,7 @@ const Specialists = () => {
 
 	const today = new Date();
 
-	const { mutateAsync, data } = useFetchDoctorsByFilter();
+	const { mutateAsync, data, isPending, error } = useFetchDoctorsByFilter();
 
 	useEffect(() => {
 		mutateAsync({
@@ -63,6 +66,24 @@ const Specialists = () => {
 		setSelectedProfession(value);
 	}
 
+	if (data?.doctorList?.length) {
+		return (
+			<EmptyPlaceholder>
+				<EmptyPlaceholder.Icon icon={<UserX />} />
+				<EmptyPlaceholder.Title>
+					{t("landing-parts.specialists.no-doctors")}
+				</EmptyPlaceholder.Title>
+				<EmptyPlaceholder.Description>
+					{t("landing-parts.specialists.no-doctors-description")}
+				</EmptyPlaceholder.Description>
+			</EmptyPlaceholder>
+		);
+	}
+
+	if ((error as unknown as AxiosError) instanceof AxiosError) {
+		throw new Error("An error occurred !");
+	}
+
 	return (
 		<section className="overflow-hidden py-5">
 			<div className="container mx-auto space-y-4">
@@ -70,11 +91,11 @@ const Specialists = () => {
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">Bosh sahifa</BreadcrumbLink>
+								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
 							</BreadcrumbItem>
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/specialists">Shifokorlar</BreadcrumbLink>
+								{t("navigationLinks.doctors")}
 							</BreadcrumbItem>
 						</BreadcrumbList>
 					</Breadcrumb>
@@ -85,9 +106,13 @@ const Specialists = () => {
 				</div>
 
 				<div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]">
-					<InputGroup variant="filled" className="w-fit">
-						<InputGroupInput variant="filled" placeholder="Shifokor qidirish" />
-						<InputGroupAddon>
+					<InputGroup variant="filled" aria-disabled={isPending} className="w-fit">
+						<InputGroupInput
+							disabled={isPending}
+							variant="filled"
+							placeholder="Shifokor qidirish"
+						/>
+						<InputGroupAddon aria-disabled={isPending}>
 							<Search />
 						</InputGroupAddon>
 					</InputGroup>
@@ -97,24 +122,28 @@ const Specialists = () => {
 							defaultValue={queryParams.profession}
 							onValueChange={(value) => onValueChange(value)}
 						/>
-						<RefinerDrawer />
+						<RefinerDrawer isLoading={isPending} />
 					</div>
 				</div>
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-					{data?.doctorList?.map((expert) => (
-						<ExpertCard
-							key={expert.id}
-							actions={{
-								onChat: (id) => console.log("Chat:", id),
-								onCall: (id) => console.log("Call:", id),
-							}}
-							onClick={() => navigate(`/specialists/${expert.id}`)}
-							className="border border-[rgba(0, 13, 36, 0.1)]"
-							expertInfo={expert}
-						/>
-					))}
-				</div>
+				{isPending ? (
+					<ExpertCardLoadingGrid count={12} />
+				) : (
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+						{data?.doctorList?.map((expert) => (
+							<ExpertCard
+								key={expert.id}
+								actions={{
+									onChat: (id) => console.log("Chat:", id),
+									onCall: (id) => console.log("Call:", id),
+								}}
+								onClick={() => navigate(`/specialists/${expert.id}`)}
+								className="border border-[rgba(0, 13, 36, 0.1)]"
+								expertInfo={expert}
+							/>
+						))}
+					</div>
+				)}
 			</div>
 		</section>
 	);

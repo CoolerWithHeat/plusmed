@@ -39,7 +39,11 @@ import type { ISpecialistsSchema } from "./scheme";
 import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
 
-export function RefinerDrawer() {
+interface RefinerDrawerProps {
+	isLoading: boolean;
+}
+
+export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
 
@@ -106,13 +110,17 @@ export function RefinerDrawer() {
 
 	return (
 		<Sheet>
-			<SheetTrigger asChild>
-				<Button variant="outline" className="w-10 h-9 p-0 rounded-sm">
+			<SheetTrigger disabled={isLoading} asChild>
+				<Button
+					variant="outline"
+					disabled={isLoading}
+					className="w-10 h-9 p-0 rounded-sm"
+				>
 					<RefinerIcon />
 				</Button>
 			</SheetTrigger>
 			<SheetContent className="sm:max-w-400 p-0">
-				<SheetHeader>
+				<SheetHeader className="px-4 py-4">
 					<SheetTitle>Filterlar</SheetTitle>
 					<SheetDescription className="sr-only">
 						Specialists refiner drawer
