@@ -38,17 +38,13 @@ export const SelectProfession = ({
 					className="min-w-52 w-full"
 					placeholder={
 						isLoading
-							? t("common.loading") // ← loading text
+							? t("common.loading") 
 							: t("landing-parts.specialists.profession-selector")
 					}
 				/>
 			</SelectTrigger>
-<<<<<<< HEAD
-			<SelectContent align="end" className="max-h-72">
-=======
 
 			<SelectContent align="center" position="popper" className="max-h-72">
->>>>>>> 6b351ce1af72c247076fde9f77ab6cd86f8930b1
 				<SelectGroup>
 					<SelectLabel>
 						{isLoading
