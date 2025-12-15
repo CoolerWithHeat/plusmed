@@ -64,7 +64,6 @@ export function ExpertCard({
 							{t("landing-parts.expert-card.direction")}
 						</span>
 						{expertInfo?.speciality.map((el, index) => {
-							console.group(el, 'el');
 							if (!el || el === '') return <MinusIcon />;
 
 							return (

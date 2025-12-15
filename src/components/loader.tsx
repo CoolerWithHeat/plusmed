@@ -1,6 +1,5 @@
-import React from "react";
-import { Spinner } from "./ui/spinner";
 import { cn } from "@/lib/utils";
+import { Spinner } from "./ui/spinner";
 
 interface FullScreenLoaderProps {
   readonly children?: React.ReactNode;

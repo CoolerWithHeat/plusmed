@@ -2,11 +2,12 @@
 import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { mapGender } from "@/components/common/gender-mapper";
 import { LANGUAGES } from "@/constants/locale";
+import { formatDateLocal } from "@/utils/date-format";
 import { useDoctorStore } from "../_store/doctor-store";
 import UserProfileActions from "./user-profile-actions";
 
@@ -21,7 +22,6 @@ export default function UserProfile() {
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
 
-	
 	const timeSlots: TimeSlot[] = [];
 
 	if (!selectedDoctor) {
@@ -38,13 +38,12 @@ export default function UserProfile() {
 		amount: selectedDoctor.fee,
 		currency: "UZS",
 	};
-	const lastUpdated = new Date(selectedDoctor.lastAccessTime).toLocaleDateString();
-	
+
 	// Filter languages based on doctor's consultation languages
-	const doctorLanguages = LANGUAGES.filter((lang) => 
-		selectedDoctor.consultationLanguages?.some((docLang) => 
-			lang.value.toLowerCase().startsWith(docLang.toLowerCase())
-		)
+	const doctorLanguages = LANGUAGES.filter((lang) =>
+		selectedDoctor.consultationLanguages?.some((docLang) =>
+			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
+		),
 	);
 
 	return (
@@ -141,8 +140,9 @@ export default function UserProfile() {
 									<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
 										{t("landing-parts.doctor-profile.appointment-times")}
 									</h2>
-							            <span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
-										{t("landing-parts.doctor-profile.updated")} {lastUpdated}
+									<span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
+										{t("landing-parts.doctor-profile.updated")}{" "}
+										{formatDateLocal(selectedDoctor?.lastUpdatedDate)}
 									</span>
 								</div>
 							</div>

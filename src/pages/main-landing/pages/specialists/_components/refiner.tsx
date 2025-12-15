@@ -247,9 +247,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 												</FormControl>
 												<SelectContent>
 													<SelectGroup>
-														<SelectItem value="50,000">50,000 UZS</SelectItem>
-														<SelectItem value="100,000">100,000 UZS</SelectItem>
-														<SelectItem value="150,000">150,000 UZS</SelectItem>
+														<SelectItem value="50000">50,000 UZS</SelectItem>
+														<SelectItem value="100000">100,000 UZS</SelectItem>
+														<SelectItem value="150000">150,000 UZS</SelectItem>
 													</SelectGroup>
 												</SelectContent>
 											</Select>
@@ -270,9 +270,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 												</FormControl>
 												<SelectContent>
 													<SelectGroup>
-														<SelectItem value="500,000">500,000 UZS</SelectItem>
-														<SelectItem value="1,000,000">1,000,000 UZS</SelectItem>
-														<SelectItem value="1,500,000">1,500,000 UZS</SelectItem>
+														<SelectItem value="500000">500,000 UZS</SelectItem>
+														<SelectItem value="1000,000">1,000,000 UZS</SelectItem>
+														<SelectItem value="1500000">1,500,000 UZS</SelectItem>
 													</SelectGroup>
 												</SelectContent>
 											</Select>
