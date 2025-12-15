@@ -21,6 +21,11 @@
     "login": "Войти",
     "sign-up": "Регистрация"
   },
+    
+  "common": {
+    "loading": "Загрузка..."
+  },
+
   "layout": {
     "footer": {
       "technical-support": "Техническая поддержка",
@@ -110,7 +115,10 @@
       "gastroenterologist-description": "Специалист по заболеваниям желудочно-кишечного тракта",
       "therapist-description": "Специалист по заболеваниям опорно-двигательного аппарата",
       "otolaryngologist-description": "Консультация и лечение у оториноларингологов",
-      "all-specialists": "Все эксперты"
+      "all-specialists": "Все эксперты",
+      "profession": "Профессия",
+      "profession-selector": "Выберите тип профессии",
+      "search-doctor": "Поиск врача"
     },
     "pharmacies": {
       "title": "Все аптеки",
@@ -396,7 +404,10 @@
       "recharge": "Пополнить счёт",
       "quick": "Быстрый переход",
       "doctors": "Мои врачи"
-    }
+    },
+    "schedule-appointment": "Запись на прием",
+    "region": "Регион",
+    "select-region": "Выберите регион"
   },
   "auth": {
     "login": {

@@ -52,6 +52,8 @@ const SpecialistsAccountPage = lazy(
 
 const Clinics = lazy(() => import("@/pages/main-landing/pages/clinics"));
 
+const ClinicsDetails = lazy(() => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"));
+
 const PatientPublicOffer = lazy(
   () => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer")
 );
@@ -75,9 +77,20 @@ export function RouterProvider() {
           <Route element={<SuspenseLayout />}>
             <Route path='/components-view' element={<ComponentsView />} />
 
+<<<<<<< HEAD
             {/* Error Pages */}
             <Route path='/error/401' element={<Unauthorized />} />
             <Route path='/error/maintenance' element={<Maintenance />} />
+=======
+						{/* Main Landing Layout */}
+						<Route element={<MainLandingLayout />}>
+							<Route path="/" element={<MainLanding />} />
+							<Route path="/pharmacies" element={<PharmaciesPage />} />
+							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
+							<Route path="/specialists" element={<Specialists />} />
+							<Route path="/clinics" element={<Clinics />} />
+						    <Route path="/clinics/:id" element={<ClinicsDetails />} />
+>>>>>>> 58bc031e0b78cead404956394942aebb243ca1da
 
             {/* Main Landing Layout */}
             <Route element={<MainLandingLayout />}>

@@ -55,7 +55,7 @@ export const LanguageSelector = ({
 			}
 
 			setCurrentLanguage(language);
-			queryClient.invalidateQueries(); // Refetch all queries
+			queryClient.refetchQueries();
 		},
 		[i18n, handleChangeLanguageFunc],
 	);

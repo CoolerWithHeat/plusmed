@@ -1,8 +1,4 @@
-/**
- * eslint-disable react-hooks/rules-of-hooks
- *
- * @format
- */
+/** @format */
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";

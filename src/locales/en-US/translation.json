@@ -17,6 +17,11 @@
     "settings": "Settings",
     "users": "Users"
   },
+
+  "common": {
+    "loading": "Loading..."
+  },
+
   "actions": {
     "login": "Log In",
     "sign-up": "Sign up"
@@ -113,7 +118,8 @@
       "otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
       "all-specialists": "All experts",
       "profession": "Profession",
-      "profession-selector": "Select profession type"
+      "profession-selector": "Select profession type",
+      "search-doctor": "Search doctor"
     },
     "pharmacies": {
       "title": "All pharmacies",
@@ -402,7 +408,10 @@
       "recharge": "Recharge the account",
       "quick": "Quick Access",
       "doctors": "My doctors"
-    }
+    },
+    "schedule-appointment": "Schedule Appointment",
+    "region": "Region",
+    "select-region": "Select region"
   },
 
   "auth": {
