@@ -21,6 +21,7 @@ import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
+import { ExpertCardLoadingGrid } from "./_components/specialists-loading";
 
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
 
@@ -36,7 +37,7 @@ const Specialists = () => {
 
 	const today = new Date();
 
-	const { mutateAsync, data } = useFetchDoctorsByFilter();
+	const { mutateAsync, data, isPending } = useFetchDoctorsByFilter();
 
 	useEffect(() => {
 		mutateAsync({
@@ -101,20 +102,24 @@ const Specialists = () => {
 					</div>
 				</div>
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-					{data?.doctorList?.map((expert) => (
-						<ExpertCard
-							key={expert.id}
-							actions={{
-								onChat: (id) => console.log("Chat:", id),
-								onCall: (id) => console.log("Call:", id),
-							}}
-							onClick={() => navigate(`/specialists/${expert.id}`)}
-							className="border border-[rgba(0, 13, 36, 0.1)]"
-							expertInfo={expert}
-						/>
-					))}
-				</div>
+				{isPending ? (
+					<ExpertCardLoadingGrid count={12} />
+				) : (
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+						{data?.doctorList?.map((expert) => (
+							<ExpertCard
+								key={expert.id}
+								actions={{
+									onChat: (id) => console.log("Chat:", id),
+									onCall: (id) => console.log("Call:", id),
+								}}
+								onClick={() => navigate(`/specialists/${expert.id}`)}
+								className="border border-[rgba(0, 13, 36, 0.1)]"
+								expertInfo={expert}
+							/>
+						))}
+					</div>
+				)}
 			</div>
 		</section>
 	);
