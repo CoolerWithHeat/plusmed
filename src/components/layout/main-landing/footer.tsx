@@ -73,21 +73,21 @@ export default function Footer() {
             <ul className='space-y-2 sm:space-y-3 md:space-y-2 lg:space-y-3'>
               <li>
                 <Link
-                  to='#'
+                  to='/'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.main-page")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/auth/login'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.login")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/contacts'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.contacts")}
                 </Link>
@@ -110,49 +110,49 @@ export default function Footer() {
             <ul className='space-y-2 sm:space-y-3 md:space-y-2 lg:space-y-3'>
               <li>
                 <Link
-                  to='#'
+                  to='/specialists'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.doctors")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/pharmacies'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.pharmacies")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/clinics'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.clinics")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/drugs'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.medicines")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/symptoms'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.symptoms")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/treatments'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.treatments")}
                 </Link>
               </li>
               <li>
                 <Link
-                  to='#'
+                  to='/news'
                   className='text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors'>
                   {t("layout.footer.news")}
                 </Link>
@@ -215,6 +215,40 @@ export default function Footer() {
                     PlayMarket
                   </span>
                 </Link>
+				<div className='flex gap-3 md:gap-3 lg:gap-3 flex-wrap justify-center sm:justify-start md:justify-start'>
+                  <Link
+                    to='#'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
+                    aria-label='X'>
+                    <ChatIcon />
+                  </Link>
+                  <Link
+                    to='https://t.me/plusmed_uz'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
+                    aria-label='Chat'>
+                    <TelegramIcon />
+                  </Link>
+                  <Link
+                    to='https://www.facebook.com/xmedonline/?ref=pages_you_manage'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
+                    aria-label='Facebook'>
+                    <Facebook />
+                  </Link>
+                  <Link
+                    to='https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
+                    aria-label='Instagram'>
+                    <Instagram />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -224,40 +258,6 @@ export default function Footer() {
           <p className='hidden sm:block text-xs md:text-xs lg:text-sm text-red-100 mb-0 md:mb-0 lg:mb-4 max-w-full md:max-w-full lg:max-w-2xl text-center sm:text-left md:text-left'>
             {t("layout.footer.description")}
           </p>
-          <div className='flex gap-3 md:gap-3 lg:gap-3 flex-wrap justify-center sm:justify-start md:justify-start'>
-            <Link
-              to='#'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
-              aria-label='X'>
-              <ChatIcon />
-            </Link>
-            <Link
-              to='https://t.me/plusmed_uz'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
-              aria-label='Chat'>
-              <TelegramIcon />
-            </Link>
-            <Link
-              to='https://www.facebook.com/xmedonline/?ref=pages_you_manage'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
-              aria-label='Facebook'>
-              <Facebook />
-            </Link>
-            <Link
-              to='https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr'
-              target='_blank'
-              rel='noopener noreferrer'
-              className='flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition'
-              aria-label='Instagram'>
-              <Instagram />
-            </Link>
-          </div>
         </div>
 
         <div className='pt-4 md:pt-5 lg:pt-6'>

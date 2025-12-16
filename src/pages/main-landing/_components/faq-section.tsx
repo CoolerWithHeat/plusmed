@@ -83,19 +83,21 @@ export default function Faqs() {
 	];
 
 	return (
-		<div className="w-full container max-w-full flex !mb-10 flex-col gap-5 mx-auto">
-			<H2 className="border-none">{t("landing-parts.faq.title", "FAQ")}</H2>
-			<Accordion
-				type="single"
-				collapsible
-				defaultValue="item-0"
-				className="space-y-4"
-			>
+		<div className="w-full !mb-10">
+			<div className="container mx-auto">
+				<div className="flex flex-col gap-5">
+					<H2 className="border-none">{t("landing-parts.faq.title", "FAQ")}</H2>
+					<Accordion
+						type="single"
+						collapsible
+						defaultValue="item-0"
+						className="space-y-4"
+					>
 				{faqs.map((faq, index) => (
 					<AccordionItem
 						key={faq.id}
 						value={`item-${index}`}
-						className="overflow-hidden bg-muted-400 shadow-sm rounded-[50px] transition-all duration-300 border border-primary"
+						className="overflow-hidden bg-muted-400 shadow-sm rounded-[50px] transition-all duration-300 border border-primary !border-b !mb-0"
 					>
 						<AccordionTrigger
 							trigger={
@@ -123,7 +125,9 @@ export default function Faqs() {
 						</AccordionContent>
 					</AccordionItem>
 				))}
-			</Accordion>
+					</Accordion>
+				</div>
+			</div>
 		</div>
 	);
 }
