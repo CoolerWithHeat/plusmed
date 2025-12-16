@@ -7,7 +7,7 @@ import type { Doctor } from "@/types/doctor";
 import { Button } from "..";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {
-	expertInfo: Doctor;
+	expertInfo: Partial<Doctor>;
 	actions?: ExpertCardActions;
 }
 
@@ -63,7 +63,7 @@ export function ExpertCard({
 						<span className="text-gray-500 shrink-0">
 							{t("landing-parts.expert-card.direction")}
 						</span>
-						{expertInfo?.speciality.map((el, index) => {
+						{expertInfo?.speciality?.map((el, index) => {
 							if (!el || el === '') return <MinusIcon />;
 
 							return (
@@ -81,7 +81,7 @@ export function ExpertCard({
 							<span className="font-medium">{expertInfo?.experience} yil</span>
 						</div>
 						<div className="font-semibold text-gray-900 shrink-0">
-							{formatNumberWithSpace(expertInfo?.fee)}
+							{formatNumberWithSpace(expertInfo?.fee || 0)}
 						</div>
 					</div>
 				</div>
@@ -92,6 +92,7 @@ export function ExpertCard({
 					variant="outline"
 					onClick={(e) => {
 						e.stopPropagation();
+						if (!expertInfo?.id) return;
 						actions?.onChat?.(expertInfo?.id);
 					}}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-lg border text-primary text-sm"
@@ -102,6 +103,7 @@ export function ExpertCard({
 					variant="outline"
 					onClick={(e) => {
 						e.stopPropagation();
+						if (!expertInfo?.id) return;
 						actions?.onCall?.(expertInfo?.id);
 					}}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border gap-2 rounded-lg text-primary text-sm"

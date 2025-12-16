@@ -1,6 +1,8 @@
-import { useParams } from "react-router-dom";
+import { AxiosError } from "axios";
 import { useEffect } from "react";
-import { doctorReviews, relatedSpecialists } from "@/mock-data";
+import { useParams } from "react-router-dom";
+import { FullScreenLoader } from "@/components/loader";
+import { doctorReviews } from "@/mock-data";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import DoctorAbout from "./_components/doctor-about";
@@ -10,8 +12,6 @@ import UserProfile from "./_components/profile-details";
 import { RelatedSpecialists } from "./_components/related-specialists";
 import BreadcrumbDoctors from "./_components/specialist-breadcrumb";
 import { useDoctorStore } from "./_store/doctor-store";
-import { FullScreenLoader } from "@/components/loader";
-import { AxiosError } from "axios";
 
 const { useFetchDoctorInfo } = new DoctorsAPI();
 
@@ -20,12 +20,15 @@ const SpecialistsAccountPage = () => {
 	const { setSelectedDoctor } = useDoctorStore();
 	const today = new Date();
 
-	const { data: doctorData, isLoading, error } = useFetchDoctorInfo({
+	const {
+		data: doctorData,
+		isLoading,
+		error,
+	} = useFetchDoctorInfo({
 		id: id || "",
 		date: formatDateDDMMYYYY(today),
 	});
 
-	
 	useEffect(() => {
 		if (doctorData?.data) {
 			setSelectedDoctor(doctorData.data);
@@ -33,9 +36,7 @@ const SpecialistsAccountPage = () => {
 	}, [doctorData, setSelectedDoctor]);
 
 	if (isLoading) {
-		return (
-			<FullScreenLoader/>
-		);
+		return <FullScreenLoader />;
 	}
 
 	if (!doctorData?.data) {
@@ -57,7 +58,7 @@ const SpecialistsAccountPage = () => {
 			<DoctorAbout />
 			<DoctorRating />
 			<DoctorReviews reviews={doctorReviews} />
-			<RelatedSpecialists specialists={relatedSpecialists} />
+			<RelatedSpecialists specialists={[]} />
 		</div>
 	);
 };
