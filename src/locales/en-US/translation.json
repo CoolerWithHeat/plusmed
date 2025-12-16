@@ -176,6 +176,8 @@
 			"consultation-language": "Consultation language",
 			"consultation-price": "Consultation price",
 			"appointment-times": "Appointment times",
+			"available-times": "Available Times",
+			"no-available-times": "No available times for this date",
 			"updated": "Updated:",
 			"link-copied": "Link copied to clipboard!",
 			"rating": "Rating",
