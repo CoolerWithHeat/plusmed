@@ -8,20 +8,11 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
-
-interface Expert {
-	id: string;
-	name: string;
-	avatar: string;
-	rating: number;
-	direction: string;
-	experience: string;
-	priceLabel: string;
-}
+import type { Doctor } from "@/types/doctor";
 
 interface RelatedSpecialistsProps {
 	title?: string;
-	specialists: Expert[];
+	specialists: Doctor[];
 }
 
 export function RelatedSpecialists({
@@ -71,7 +62,7 @@ export function RelatedSpecialists({
 							>
 								<ExpertCard
 									className="border border-border/50 bg-background"
-									{...specialist}
+									expertInfo={specialist}
 									onClick={() => navigate(`/specialists/${specialist.id}`)}
 									actions={{
 										onChat: (id) => console.log("Chat:", id),

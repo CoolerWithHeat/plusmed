@@ -63,7 +63,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			consultation: queryParams.consultation || "offline",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
 			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
-			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "asc",
+			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		},
 	});
 
@@ -76,7 +76,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			consultation: queryParams.consultation || "offline",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
 			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
-			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "asc",
+			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		});
 	}, [queryParams, form]);
 
@@ -125,15 +125,15 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					<RefinerIcon />
 				</Button>
 			</SheetTrigger>
-			<SheetContent className="sm:max-w-400 p-0">
+			<SheetContent className="sm:w-500 p-0">
 				<SheetHeader className="px-4 py-4">
 					<SheetTitle>Filterlar</SheetTitle>
 					<SheetDescription className="sr-only">
-						Specialists refiner drawer
+						Specialists refiner drawer    
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="grid flex-1 auto-rows-min gap-4 px-4">
+					<div className="grid flex-1 auto-rows-min gap-4 px-5">
 						<div className="grid gap-3">
 							<FormField
 								control={form.control}

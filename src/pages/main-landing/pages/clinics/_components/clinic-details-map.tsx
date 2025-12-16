@@ -6,7 +6,7 @@ interface ClinicDetailsMapProps {
   clinicInfo: Clinic;
 }
 
-export default function ClincDetailsMap({ clinicInfo }: ClinicDetailsMapProps) {
+export default function ClinicDetailsMap({ clinicInfo }: ClinicDetailsMapProps) {
   const getCoordination = () => {
     if (
       !clinicInfo?.locationCoordinates ||
@@ -15,18 +15,20 @@ export default function ClincDetailsMap({ clinicInfo }: ClinicDetailsMapProps) {
       return mapConfig.officeCoordinates;
     } else {
       return [
-        clinicInfo?.locationCoordinates[0],
-        clinicInfo?.locationCoordinates[1],
+        clinicInfo.locationCoordinates[0],
+        clinicInfo.locationCoordinates[1],
       ];
     }
   };
 
+  const coordinates = getCoordination() as number[];
+
   return (
-    <CommonMap
+    <CommonMap 
       width="100%"
-      height="400px"
-      center={getCoordination() as Array<number>}
-      placeMark={getCoordination() as Array<number>}
+      height="270px"
+      center={coordinates}
+      placeMark={coordinates}
     />
   );
 }

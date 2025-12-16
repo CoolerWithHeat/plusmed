@@ -19,9 +19,25 @@
   },
 
   "common": {
-    "loading": "Loading..."
+    "loading": "Loading...",
+        
+    "filter": {
+      "filterDrawerTitle": "Filters",
+      "specialistsRefiner": "Specialists refiner drawer",
+      "byRating": "By rating",
+      "byPrice": "By price",
+      "byExperience": "By experience",
+      "byReview": "By review",
+      "consultationPrice": "Consultation Price (1 min / UZS)",
+      "consultationType": "Consultation type",
+      "offline": "Offline",
+      "online": "Online",
+      "doctorRating": "Doctor rating",
+      "clearAll": "Clear all",
+      "apply": "Apply"
+    }
   },
-
+ 
   "actions": {
     "login": "Log In",
     "sign-up": "Sign up"
@@ -140,6 +156,19 @@
       "experience": "Experience:",
       "chat": "Chat",
       "call": "Call"
+    },
+
+      "clinics-details": {
+      "address": "Address",
+       "updated": "Updated",
+      "name": "Name",
+      "description": "Description",
+      "landmark": "Landmark",
+      "work-hours": "Work Hours",
+      "phone-number": "Phone Number"
+    },
+      "clinics": {
+      "title": "All clinika"
     },
 
     "doctor-profile": {
@@ -413,7 +442,6 @@
     "region": "Region",
     "select-region": "Select region"
   },
-
   "auth": {
     "login": {
       "title": "Login",

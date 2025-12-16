@@ -14,6 +14,9 @@ import { ErrorBoundaryLayout } from "./error-boundary-layout";
 import Chat from "@/features/chat-app";
 import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
 import ComponentsView from "@/pages/components/view";
+import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
+import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
+import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-policy";
 
 // Lazy pages
 const MainLanding = lazy(() => import("@/pages/main-landing"));
@@ -72,30 +75,47 @@ export function RouterProvider() {
       <Routes>
         <Route element={<ErrorBoundaryLayout />}>
           <Route element={<SuspenseLayout />}>
-            <Route path='/error/401' element={<Unauthorized />} />
-            <Route path='/error/maintenance' element={<Maintenance />} />
             <Route path='/components-view' element={<ComponentsView />} />
 
+            {/* Error Pages */}
+            <Route path='/error/401' element={<Unauthorized />} />
+            <Route path='/error/maintenance' element={<Maintenance />} />
+
+            {/* Main Landing Layout */}
             <Route element={<MainLandingLayout />}>
               <Route path='/' element={<MainLanding />} />
-              <Route path='/medicines' element={<Drugs />} />
               <Route path='/pharmacies' element={<PharmaciesPage />} />
               <Route path='/pharmacies/:id' element={<PharmacyPage />} />
+              <Route path='/specialists' element={<Specialists />} />
+              <Route path='/clinics' element={<Clinics />} />
+              <Route path='/clinics/:id' element={<ClinicsDetails />} />
+              <Route path='/medicines' element={<Drugs />} />
               <Route
                 path='/company-registration'
                 element={<CompanyRegistration />}
               />
 
-              <Route path='/specialists' element={<Specialists />} />
               <Route
                 path='/specialists/:id'
                 element={<SpecialistsAccountPage />}
               />
-              <Route path='/clinics' element={<Clinics />} />
-              <Route path='/clinics/:id' element={<ClinicsDetails />} />
               <Route path='/doctor/messenger' element={<Chat />} />
+
+              <Route
+                path='/terms-of-use/docstors-public-offer'
+                element={<DoctorsPublicOffer />}
+              />
+              <Route
+                path='/terms-of-use/patient-public-offer'
+                element={<PatientPublicOffer />}
+              />
+              <Route
+                path='/terms-of-use/privacy-policy'
+                element={<PrivacyPolicy />}
+              />
             </Route>
 
+            {/* Auth layout */}
             <Route element={<AuthLayout />}>
               <Route path='/auth/login' element={<LoginPage />} />
               <Route path='/auth/login-sms' element={<LoginSMS />} />
@@ -137,7 +157,6 @@ export function RouterProvider() {
                 <Route path='/dashboard/visits' element={<VisitsPage />} />
               </Route>
             </Route>
-
             <Route path='*' element={<NotFound />} />
           </Route>
         </Route>
