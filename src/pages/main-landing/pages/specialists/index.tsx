@@ -69,11 +69,6 @@ const Specialists = () => {
 		});
 	}, [debouncedSearchQuery, queryParams, page, take, today, mutateAsync]);
 
-	// Effect to sync selected profession with query params
-	useEffect(() => {
-		setSelectedProfession(queryParams.profession);
-	}, [queryParams.profession]);
-
 	function onValueChange(value: string) {
 		addQueryParams({ profession: value });
 		setSelectedProfession(value);
@@ -128,7 +123,7 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full pl-0 container"
 					>
 						<InputGroup variant="filled" aria-disabled={true} className="w-fit max-w-full">
 							<InputGroupInput
@@ -189,7 +184,7 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full pl-0 container"
 					>
 						<InputGroup variant="filled" className="w-fit max-w-full">
 							<InputGroupInput
@@ -265,7 +260,7 @@ const Specialists = () => {
 
 				<form
 					onSubmit={handleSearchSubmit}
-					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+					className="flex flex-col  lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
 				>
 					<InputGroup variant="filled" className="w-fit max-w-full">
 						<InputGroupInput
