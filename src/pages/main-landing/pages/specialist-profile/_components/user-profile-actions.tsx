@@ -1,9 +1,9 @@
-import { PhoneIcon, Share2Icon } from "lucide-react";
-import { useLocation } from "react-router-dom";
 import CalendarIcon from "@/components/icons/calendar";
 import MessageIcon from "@/components/icons/message";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
+import { PhoneIcon, Share2Icon } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import CallDialog from "./call-dialog";
 
 interface UserProfileActionsProps {
@@ -68,7 +68,7 @@ export default function UserProfileActions({
 				className="bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
 				onClick={onBookAppointment}
 			>
-				<CalendarIcon className="fill-primary" />
+				<CalendarIcon className="fill-primary"/>
 			</Button>
 		</div>
 	);

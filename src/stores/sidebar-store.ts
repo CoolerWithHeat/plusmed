@@ -1,6 +1,6 @@
-import { produce } from "immer";
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { produce } from 'immer';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 type SidebarSettings = { disabled: boolean; isHoverOpen: boolean };
 type SidebarStore = {
@@ -46,7 +46,7 @@ export const useSidebar = create(
 			},
 		}),
 		{
-			name: "sidebar",
+			name: 'sidebar',
 			storage: createJSONStorage(() => localStorage),
 		},
 	),

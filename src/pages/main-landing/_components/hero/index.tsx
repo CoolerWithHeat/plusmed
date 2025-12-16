@@ -37,7 +37,7 @@ const Hero = () => {
 			/>
 
 			<img
-				src="/images/hero.png"
+				src='/images/hero.png'
 				alt="Hero statistics visualization"
 				className={cn(styles.heroImage, "xl:w-600 2xl:w-800 hidden xl:block")}
 			/>
@@ -50,7 +50,7 @@ const Hero = () => {
 						<p className={styles.description}>{translations.description}</p>
 
 						<img
-							src="/images/hero.png"
+							src='/images/hero.png'
 							alt="Hero statistics visualization"
 							className={cn("xl:h-580 md:hidden block ml-10", "max-w-full h-auto")}
 						/>

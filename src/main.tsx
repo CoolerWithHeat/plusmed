@@ -6,5 +6,5 @@ import "./styles/globals.css";
 createRoot(document.getElementById("root")!).render(
 	<GlobalProvider>
 		<RouterProvider />
-	</GlobalProvider>,
+	</GlobalProvider>
 );

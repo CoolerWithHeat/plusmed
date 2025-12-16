@@ -38,7 +38,7 @@ export const SelectProfession = ({
 					className="min-w-52 w-full"
 					placeholder={
 						isLoading
-							? t("common.loading")
+							? t("common.loading") 
 							: t("landing-parts.specialists.profession-selector")
 					}
 				/>
@@ -57,7 +57,10 @@ export const SelectProfession = ({
 						</SelectItem>
 					) : (
 						doctorSpecialities?.data?.map((speciality) => (
-							<SelectItem key={speciality.value} value={speciality.value}>
+							<SelectItem
+								key={speciality.value}
+								value={speciality.value}
+							>
 								{speciality.label}
 							</SelectItem>
 						))

@@ -7,7 +7,7 @@ export type BaseNavItem = {
 	disabled?: boolean;
 	children?: BaseNavItem[];
 	id: string;
-	url: string;
+	url: string
 };
 
 type NavLink = BaseNavItem & {
@@ -26,7 +26,7 @@ type NavGroup = {
 	title: string;
 	items: NavItem[];
 	url?: string;
-	id: string;
+		id: string;
 };
 
 type SidebarData = {

@@ -34,11 +34,7 @@ const SpecialistsAccountPage = () => {
 		}
 	}, [doctorData, setSelectedDoctor]);
 
-	const {
-		mutateAsync,
-		data: relatedDoctorsData,
-		isPending: isLoadingRelated,
-	} = useFetchDoctorsByFilter();
+	const { mutateAsync, data: relatedDoctorsData, isPending: isLoadingRelated } = useFetchDoctorsByFilter();
 
 	useEffect(() => {
 		const specialityCodes = doctorData?.data?.specialityCodes;
@@ -76,8 +72,8 @@ const SpecialistsAccountPage = () => {
 			<DoctorAbout />
 			<DoctorRating />
 			<DoctorReviews />
-			<RelatedSpecialists
-				specialists={relatedDoctorsData?.doctorList || []}
+			<RelatedSpecialists 
+				specialists={relatedDoctorsData?.doctorList || []} 
 				isLoading={isLoadingRelated}
 			/>
 		</div>

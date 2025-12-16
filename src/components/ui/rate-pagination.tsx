@@ -26,7 +26,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 	isRowsAdjustable = true,
 }) => {
 	const { page: currentPage, setPage, setRowsPerPage, take } = usePagination();
-
+	
 	const currentPageNumber = Math.max(0, Number(currentPage) - 1);
 	const totalPages = Math.ceil((total || 0) / Number(take));
 

@@ -54,8 +54,8 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 		calendarDisabled,
 		inputId,
 		removeFromQuery,
-		variant = "filled",
-		align = "start",
+		variant = 'filled',
+		align = 'start',
 	} = props;
 
 	const { currentLocale } = useLocale();

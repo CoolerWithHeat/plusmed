@@ -36,7 +36,7 @@ import {
 import { PhoneInput } from "@/components/ui/phone-input";
 import { companySchema, type ICompanySchema } from "../schema";
 import ImageDropzone from "./upload-logo";
-import FileDropzone from "./upload-sertificates";
+import FileDropzone from "./upload-certificates";
 
 const CompanyRegister = () => {
   const { t } = useTranslation();

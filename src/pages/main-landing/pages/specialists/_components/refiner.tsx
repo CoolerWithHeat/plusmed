@@ -127,9 +127,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			</SheetTrigger>
 			<SheetContent className="sm:w-500 p-0">
 				<SheetHeader className="px-4 py-4">
-					<SheetTitle>{t("common.filter.filterDrawerTitle")}</SheetTitle>
+					<SheetTitle>Filterlar</SheetTitle>
 					<SheetDescription className="sr-only">
-						Specialists refiner drawer
+						Specialists refiner drawer    
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
@@ -174,25 +174,25 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 													<SelectItem value="1">
 														<div className="flex items-center gap-4">
 															<StarIcon size={16} />
-															<span>{t("common.filter.byRating")}</span>
+															<span>By raiting</span>
 														</div>
 													</SelectItem>
 													<SelectItem value="2">
 														<div className="flex items-center gap-4">
 															<DollarSign size={16} />
-															<span>{t("common.filter.byPrice")}</span>
+															<span>By price</span>
 														</div>
 													</SelectItem>
 													<SelectItem value="3">
 														<div className="flex items-center gap-4">
 															<UserStarIcon size={16} />
-															<span>{t("common.filter.byExperience")}</span>
+															<span>By experience</span>
 														</div>
 													</SelectItem>
 													<SelectItem value="4">
 														<div className="flex items-center gap-4">
 															<StarHalfIcon size={16} />
-															<span>{t("common.filter.byReview")}</span>
+															<span>By review</span>
 														</div>
 													</SelectItem>
 												</SelectContent>
@@ -301,7 +301,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							</div>
 						</div>
 						<div className="grid gap-3 p-2">
-							<Label htmlFor="radio">{t("common.filter.consultationType")}</Label>
+							<Label htmlFor="radio">Konsultatsiya turi</Label>
 							<FormField
 								control={form.control}
 								name="consultation"
@@ -329,9 +329,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="grid gap-2">
-							<Label htmlFor="sheet-demo-username">
-								{t("common.filter.doctorRating")}
-							</Label>
+							<Label htmlFor="sheet-demo-username">Doctor reytingi</Label>
 							<FormField
 								control={form.control}
 								name="rating"
@@ -355,14 +353,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									size="xl"
 									className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary"
 								>
-									{t("common.filter.clearAll")}
+									Barchasini tozalash
 								</Button>
 								<Button
 									size="xl"
 									onClick={form.handleSubmit(onApply)}
 									className="w-full text-white bg-primary font-semibold"
 								>
-									{t("common.filter.apply")}
+									Qo'llash
 								</Button>
 							</div>
 						</div>
