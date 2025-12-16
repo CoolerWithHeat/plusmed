@@ -1,40 +1,30 @@
-import { Clock, Info, Mail, MapPin, MoveRight, Phone } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { H2 } from "@/components/typography";
-import {
-	Breadcrumb,
-	BreadcrumbItem,
-	BreadcrumbLink,
-	BreadcrumbList,
-} from "@/components/ui/breadcrumb";
+import { Clock, Info, Mail, MapPin, Phone } from "lucide-react";
+import CommonMap from "@/components/common/maps/common-map";
 import { Card } from "@/components/ui/card";
+import { mapConfig } from "@/config/map-config";
 
 export default function Contacsts() {
-	const { t } = useTranslation();
-
 	return (
-		<section className="min-h-screen bg-gray-50 py-5">
-			<div className="container mx-auto space-y-6">
-				<Breadcrumb>
-					<BreadcrumbList>
-						<BreadcrumbItem className="text-sm text-foreground">
-							<BreadcrumbLink href="/">{t("contacts-page.breadcrumb.home")}</BreadcrumbLink>
-						</BreadcrumbItem>
-						<MoveRight size={12} />
-						<BreadcrumbItem className="text-sm text-foreground">
-							{t("contacts-page.breadcrumb.contacts")}
-						</BreadcrumbItem>
-					</BreadcrumbList>
-				</Breadcrumb>
+		<div className="min-h-screen bg-gray-50">
+			<div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+				<nav className="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
+					<a href="/" className="hover:text-foreground transition-colors">
+						Bosh sahifa
+					</a>
+					<span>→</span>
+					<span className="text-foreground">Kontaktlar</span>
+				</nav>
 
-				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">{t("contacts-page.title")}</H2>
+				<h1 className="mb-8 text-3xl font-semibold text-foreground">Kontaktlar</h1>
 
-				<div className="space-y-3">
-					<h2 className="text-lg font-semibold text-foreground">
-						{t("contacts-page.support-center.title")}
+				<div className="mb-8">
+					<h2 className="mb-3 text-xl font-semibold text-foreground">
+						Aloqa markazi
 					</h2>
 					<p className="max-w-4xl text-sm leading-relaxed text-muted-foreground">
-						{t("contacts-page.support-center.description")}
+						Har kuni soat 9:00 dan 18:00 gacha ochiq. Saytda onlayn konsultatsiyalarni
+						tashkil qilish va to'lash, dori-darmonlar va xizmatlar haqidagi savollarga
+						javob berishga yordam beradi
 					</p>
 				</div>
 
@@ -45,9 +35,10 @@ export default function Contacsts() {
 								<MapPin className="h-5 w-5 text-white" />
 							</div>
 							<div>
-								<h3 className="mb-1 font-semibold text-foreground">{t("contacts-page.info.address.title")}</h3>
+								<h3 className="mb-1 font-semibold text-foreground">Manzil</h3>
 								<p className="text-sm text-muted-foreground">
-									{t("contacts-page.info.address.value")}
+									O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A.
+									Mo'ljal: Mehmonxona GARNET
 								</p>
 							</div>
 						</div>
@@ -57,7 +48,7 @@ export default function Contacsts() {
 								<Phone className="h-5 w-5 text-white" />
 							</div>
 							<div>
-								<h3 className="mb-1 font-semibold text-foreground">{t("contacts-page.info.phone.title")}</h3>
+								<h3 className="mb-1 font-semibold text-foreground">Telefon raqami</h3>
 								<p className="text-sm text-muted-foreground">+998 99 895 03 03</p>
 							</div>
 						</div>
@@ -67,9 +58,9 @@ export default function Contacsts() {
 								<Mail className="h-5 w-5 text-white" />
 							</div>
 							<div>
-								<h3 className="mb-1 font-semibold text-foreground">{t("contacts-page.info.email.title")}</h3>
+								<h3 className="mb-1 font-semibold text-foreground">Pochta</h3>
 								<p className="text-sm text-muted-foreground">info@xmed.uz</p>
-							</div>	
+							</div>
 						</div>
 
 						<div className="flex gap-4">
@@ -77,8 +68,8 @@ export default function Contacsts() {
 								<Clock className="h-5 w-5 text-white" />
 							</div>
 							<div>
-								<h3 className="mb-1 font-semibold text-foreground">{t("contacts-page.info.working-hours.title")}</h3>
-								<p className="text-sm text-muted-foreground">{t("contacts-page.info.working-hours.value")}</p>
+								<h3 className="mb-1 font-semibold text-foreground">Ish vaqti</h3>
+								<p className="text-sm text-muted-foreground">dush-juma, 09:00-18:00</p>
 							</div>
 						</div>
 
@@ -87,34 +78,31 @@ export default function Contacsts() {
 								<Info className="h-5 w-5 text-white" />
 							</div>
 							<div>
-								<div className="space-y-2 text-sm">
+								<div className="space-y-1 text-sm">
 									<p className="font-medium text-foreground">
-										{t("contacts-page.info.company.title")}
+										"TeleDoctor" MCHJ haqida malumot
 									</p>
-									<p className="text-muted-foreground">{t("contacts-page.info.company.account")}</p>
+									<p className="text-muted-foreground">P/C: 20208 000 0 05400719 001</p>
 									<p className="text-muted-foreground">
-										{t("contacts-page.info.company.bank")}
+										Bank: "Milliy bank" AK Olmazor filiali
 									</p>
-									<p className="text-muted-foreground">{t("contacts-page.info.company.mfo-inn")}</p>
-									<p className="text-muted-foreground">{t("contacts-page.info.company.oked")}</p>
+									<p className="text-muted-foreground">MFO: 00876 INN: 308561903</p>
+									<p className="text-muted-foreground">ОКЭД: 86900</p>
 								</div>
 							</div>
 						</div>
 					</div>
 
-					<Card className="h-500 overflow-hidden">
-						<iframe
-							src="https://yandex.com/map-widget/v1/?ll=69.310000,41.340000&z=15&pt=69.310000,41.340000,pm2rdm"
+					<Card className="h-400 overflow-hidden p-0">
+						<CommonMap
 							width="100%"
 							height="100%"
-							frameBorder="0"
-							allowFullScreen
-							className="h-full w-full"
-							title="Location Map"
+							center={mapConfig.officeCoordinates}
+							placeMark={mapConfig.officeCoordinates}
 						/>
 					</Card>
 				</div>
 			</div>
-		</section>
+		</div>
 	);
 }

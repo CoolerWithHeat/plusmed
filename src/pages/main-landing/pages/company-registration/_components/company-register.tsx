@@ -37,11 +37,11 @@ import {
 import { PhoneInput } from "@/components/ui/phone-input";
 import { GroupTimePicker } from "./time-picker";
 import { companySchema, type ICompanySchema } from "../schema";
-import ImageDropzone from "./upload-logo";
 import FileDropzone from "./upload-certificates";
 import { mapConfig } from "@/config/map-config";
 import CommonMap from "@/components/common/maps/common-map";
 import { CompanyRegistrationAPI } from "@/services/register-company";
+import ImageDropzone from "./upload-logo";
 
 const CompanyRegister = () => {
   const { t } = useTranslation();
@@ -129,8 +129,6 @@ const CompanyRegister = () => {
       },
     });
   };
-
-  console.log(form.formState.errors);
 
   return (
     <div className='flex justify-center py-10'>

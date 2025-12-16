@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export function useDeviceWidth() {
 	const [sizes, setSizes] = useState({
@@ -20,13 +20,13 @@ export function useDeviceWidth() {
 		};
 
 		// Add event listener for window resize
-		window.addEventListener('resize', handleResize);
+		window.addEventListener("resize", handleResize);
 
 		// Call handler right away so state gets updated with initial window size
 		handleResize();
 
 		// Clean up event listener on component unmount
-		return () => window.removeEventListener('resize', handleResize);
+		return () => window.removeEventListener("resize", handleResize);
 	}, []);
 
 	return sizes;

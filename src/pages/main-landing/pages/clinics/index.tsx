@@ -71,16 +71,16 @@ export default function Clinics() {
 		<PageWrapper>
 			<div className="container mx-auto py-3 space-y-3">
 				<Breadcrumb>
-						<BreadcrumbList>
-							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
-							</BreadcrumbItem>
-							<MoveRight size={12} />
-							<BreadcrumbItem className="text-sm text-foreground">
-								{t("navigationLinks.clinics")}
-							</BreadcrumbItem>
-						</BreadcrumbList>
-					</Breadcrumb>
+					<BreadcrumbList>
+						<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+						</BreadcrumbItem>
+						<MoveRight size={12} />
+						<BreadcrumbItem className="text-sm text-foreground">
+							{t("navigationLinks.clinics")}
+						</BreadcrumbItem>
+					</BreadcrumbList>
+				</Breadcrumb>
 
 				<h2 className="text-xl font-montserrat font-semibold">
 					{t("landing-parts.clinics.title")}

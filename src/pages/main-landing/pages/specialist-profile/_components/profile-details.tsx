@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { useQueryClient } from "@tanstack/react-query";
 import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 import { mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { LANGUAGES } from "@/constants/locale";
+import { DoctorsAPI } from "@/services/docstors";
 import { formatDateLocal } from "@/utils/date-format";
 import { useDoctorStore } from "../_store/doctor-store";
 import UserProfileActions from "./user-profile-actions";
@@ -16,13 +20,27 @@ interface TimeSlot {
 	isBooked: boolean;
 }
 
+const doctorsAPI = new DoctorsAPI();
+
+const { useFetchDoctorAvailability } = doctorsAPI;
+
 export default function UserProfile() {
+	const queryClient = useQueryClient();
 	const { t } = useTranslation();
 	const { selectedDoctor } = useDoctorStore();
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
 
+	const { id } = useParams<{ id: string }>() as { id: string };
+
 	const timeSlots: TimeSlot[] = [];
+
+	const { data } = useFetchDoctorAvailability({
+		date:
+			selectedDate?.toISOString().split("T")[0] ||
+			new Date().toISOString().split("T")[0],
+		doctorId: id,
+	});
 
 	if (!selectedDoctor) {
 		return null;
@@ -32,7 +50,7 @@ export default function UserProfile() {
 	const imageUrl = selectedDoctor.profileImageUrl;
 	const gender = mapGender(selectedDoctor.gender as any);
 	const specializations = selectedDoctor.speciality;
-	const experience = `${selectedDoctor.experience} yil`;
+	const experience = `${selectedDoctor.experience} ${t("common.yil")}`;
 	const consultationPrice = {
 		duration: "1 daq",
 		amount: selectedDoctor.fee,
@@ -45,6 +63,13 @@ export default function UserProfile() {
 			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
 		),
 	);
+
+	function onSelect(date: Date) {
+		setSelectedDate(date);
+		queryClient.invalidateQueries({
+			queryKey: ["doctor-availability", id, date.toISOString().split("T")[0]],
+		});
+	}
 
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
@@ -152,7 +177,8 @@ export default function UserProfile() {
 									<Calendar
 										mode="single"
 										selected={selectedDate}
-										onSelect={setSelectedDate}
+										disabled={{ before: new Date() }}
+										onSelect={(date) => onSelect(date!)}
 										className="rounded-lg border border-gray-200 p-3"
 									/>
 								</div>

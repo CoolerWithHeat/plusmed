@@ -19,7 +19,7 @@ export const phoneVariants = cva(
 			variant: {
 				default: "bg-accent disabled:bg-accent",
 				outline:
-					"bg-background border border-accent dark:bg-background dark:border-input dark:hover:bg-background/50",
+					"!bg-background border border-input dark:bg-background dark:border-input dark:hover:bg-background/50",
 			},
 		},
 		defaultVariants: {
@@ -133,7 +133,7 @@ const CountrySelect = ({
 		<Popover modal={true}>
 			<PopoverTrigger asChild>
 				<Button
-					variant="ghost"
+					variant="outline"
 					type="button"
 					className={cn(
 						"flex justify-between !h-10 border border-accent max-w-20 gap-1 rounded-none rounded-l-sm",

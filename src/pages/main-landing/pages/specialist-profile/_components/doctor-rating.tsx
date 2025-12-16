@@ -1,13 +1,13 @@
-import { Star } from "lucide-react";
-import { useState, useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
+import { Star } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
-import { useDoctorStore } from "../_store/doctor-store";
 import { DoctorsAPI } from "@/services/docstors";
-import { toast } from "sonner";
+import { useDoctorStore } from "../_store/doctor-store";
 
 const { useFetchDoctorFeedbacks, useSubmitDoctorRating } = new DoctorsAPI();
 
@@ -22,7 +22,8 @@ interface RatingFilter {
 export function DoctorRating() {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
-	const { selectedDoctor, selectedRatingFilter, setSelectedRatingFilter } = useDoctorStore();
+	const { selectedDoctor, selectedRatingFilter, setSelectedRatingFilter } =
+		useDoctorStore();
 	const [userRating, setUserRating] = useState<number>(4);
 
 	const { data: feedbacksData } = useFetchDoctorFeedbacks({
@@ -32,11 +33,12 @@ export function DoctorRating() {
 		isPublic: true,
 	});
 
-	const { mutate: submitRating, isPending: isSubmitting } = useSubmitDoctorRating();
+	const { mutate: submitRating, isPending: isSubmitting } =
+		useSubmitDoctorRating();
 
 	const filters = useMemo<RatingFilter[]>(() => {
 		if (!selectedDoctor) return [];
-		
+
 		const ratingLabels = [
 			t("landing-parts.doctor-profile.rating-filter.bad"),
 			t("landing-parts.doctor-profile.rating-filter.unsatisfied"),
@@ -71,7 +73,7 @@ export function DoctorRating() {
 
 	const handleRatingSubmit = () => {
 		if (!selectedDoctor) return;
-		
+
 		submitRating(
 			{
 				doctorId: selectedDoctor.id,
@@ -115,15 +117,16 @@ export function DoctorRating() {
 								className={cn(
 									"size-5",
 									index < Math.floor(averageRating)
-									? "fill-danger text-danger"
-									: "fill-danger/20 text-danger/20",
+										? "fill-danger text-danger"
+										: "fill-danger/20 text-danger/20",
 								)}
 							/>
 						))}
 					</div>
 					<div className="pt-2 space-y-1">
 						<p className="text-sm text-muted-foreground">
-							{totalReviews} {t("landing-parts.doctor-profile.reviews.title").toLowerCase()}
+							{totalReviews}{" "}
+							{t("landing-parts.doctor-profile.reviews.title").toLowerCase()}
 						</p>
 						<p className="text-sm text-muted-foreground">
 							{totalRatings} {t("landing-parts.doctor-profile.ratings")}
@@ -151,9 +154,9 @@ export function DoctorRating() {
 							<span className="text-sm font-medium text-foreground min-w-20">
 								{filter.label}
 							</span>
-						<div className="flex-1 h-2.5 bg-danger/20 rounded-full overflow-hidden">
-							<div
-								className="h-full bg-danger rounded-full transition-all duration-300"
+							<div className="flex-1 h-2.5 bg-danger/20 rounded-full overflow-hidden">
+								<div
+									className="h-full bg-danger rounded-full transition-all duration-300"
 									style={{ width: `${filter.percentage}%` }}
 								/>
 							</div>

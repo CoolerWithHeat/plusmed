@@ -2,6 +2,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type { Doctor, GetDoctorsResponse } from "@/types/doctor";
+import { formatToYYYYMMDD } from "@/utils/date-format";
 import { apiConfig } from "../axios";
 
 interface IFetchDoctorsBySearchParams {
@@ -57,6 +58,11 @@ export interface DoctorFeedbacksResponse {
 	totalElements: number;
 }
 
+interface DoctorAvailabilityParams {
+	doctorId: string;
+	date: string;
+}
+
 export class DoctorsAPI {
 	public static async fetchDoctors(
 		params: Partial<IFetchDoctorsBySearchParams>,
@@ -93,11 +99,11 @@ export class DoctorsAPI {
 	): Promise<DoctorFeedbacksResponse> {
 		const response = await apiConfig.post("/patient/getDoctorFeedbacks", params);
 		const apiData: DoctorFeedbacksApiResponse = response.data?.data;
-		
+
 		if (!apiData) {
 			return { feedbacks: [], totalElements: 0 };
 		}
-		
+
 		return {
 			feedbacks: apiData.feedbacks.map((feedback, index) => ({
 				id: feedback.id || index,
@@ -129,8 +135,26 @@ export class DoctorsAPI {
 	public useSubmitDoctorRating() {
 		return useMutation({
 			mutationKey: ["submit-doctor-rating"],
-			mutationFn: (params: { doctorId: number; rating: number; comment?: string }) =>
-				DoctorsAPI.submitDoctorRating(params),
+			mutationFn: (params: {
+				doctorId: number;
+				rating: number;
+				comment?: string;
+			}) => DoctorsAPI.submitDoctorRating(params),
+		});
+	}
+
+	public static async getDoctorAvailability(params: DoctorAvailabilityParams) {
+		const selectedDate = formatToYYYYMMDD(params.date);
+		const response = await apiConfig.get("/patient/availability", {
+			params: { ...params, date: selectedDate },
+		});
+		return response.data;
+	}
+
+	public useFetchDoctorAvailability(params: DoctorAvailabilityParams) {
+		return useQuery({
+			queryKey: ["doctor-availability", { params }],
+			queryFn: () => DoctorsAPI.getDoctorAvailability(params),
 		});
 	}
 }

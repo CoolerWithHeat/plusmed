@@ -15,7 +15,7 @@ export const DatePickerShowcases = () => {
 			</Showcase>
 		</div>
 	);
-}; 
+};
 
 const CalendarShowcases = () => {
 	return (
