@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Input } from "@/components/ui/input";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
@@ -21,7 +22,6 @@ export default function Clinics() {
 
 	const { page, take } = usePagination();
 
-	// debounce (Specialists bilan bir xil)
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,
 		500,
@@ -30,7 +30,6 @@ export default function Clinics() {
 
 	const { mutateAsync, data, isSuccess, isPending } = useFetchClinicsBySearch();
 
-	// fetch clinics
 	useEffect(() => {
 		mutateAsync({
 			search: debouncedSearchQuery || "",
@@ -40,7 +39,6 @@ export default function Clinics() {
 		});
 	}, [debouncedSearchQuery, page, take, mutateAsync]);
 
-	// store update
 	useEffect(() => {
 		if (isSuccess && data?.object) {
 			setClinics(data.object);
@@ -64,27 +62,28 @@ export default function Clinics() {
 	}
 
 	return (
-		<div className="container mx-auto py-2 space-y-8">
-			<h2 className="text-xl font-montserrat font-semibold">
-				{t("landing-parts.clinics.title")}
-			</h2>
+		<PageWrapper>
+			<div className="container mx-auto py-2 space-y-8">
+				<h2 className="text-xl font-montserrat font-semibold">
+					{t("landing-parts.clinics.title")}
+				</h2>
 
-			{/* SEARCH */}
-			<form onSubmit={handleSearchSubmit} className="relative w-[324px]">
-				<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+				<form onSubmit={handleSearchSubmit} className="relative w-[324px]">
+					<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
-				<Input
-					placeholder={t("common.search.clinicPlaceholder") || "Klinika qidirish"}
-					value={searchQuery}
-					onChange={handleSearchChange}
-					onKeyDown={handleKeyDown}
-					className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
-				/>
-			</form>
+					<Input
+						placeholder={t("common.search.clinicPlaceholder") || "Klinika qidirish"}
+						value={searchQuery}
+						onChange={handleSearchChange}
+						onKeyDown={handleKeyDown}
+						className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+					/>
+				</form>
 
-			<ClinicsInfo isLoading={isPending} />
+				<ClinicsInfo isLoading={isPending} />
 
-			<RatePagination total={data?.totalPages as number} />
-		</div>
+				<RatePagination total={data?.totalPages as number} />
+			</div>
+		</PageWrapper>
 	);
 }
