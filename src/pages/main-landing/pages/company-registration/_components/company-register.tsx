@@ -14,26 +14,31 @@ import {
   SelectValue,
   Textarea,
 } from "@/components";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/ui/input-group";
 import { PhoneInput } from "@/components/ui/phone-input";
 
 const CompanyRegister = () => {
   return (
     <div className='flex justify-center py-10'>
-      <div className='flex flex-col w-full max-w-lg space-y-6'>
+      <div className='flex flex-col w-full max-w-lg space-y-3'>
         <div className='flex justify-center text-2xl'>
           <h1>Company registration</h1>
         </div>
-        <Label>Company Type/Category</Label>
+        <Label>Select company type</Label>
         <Select>
           <SelectTrigger className='w-full'>
-            <SelectValue placeholder='Select a category' />
+            <SelectValue placeholder='Select company type' />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectLabel>Categories</SelectLabel>
-              <SelectItem value='apple'>Service Provider</SelectItem>
-              <SelectItem value='banana'>Retail</SelectItem>
-              <SelectItem value='blueberry'>Manufacturing</SelectItem>
+              <SelectLabel>Select company type</SelectLabel>
+              <SelectItem value='Clinics'>Clinics</SelectItem>
+              <SelectItem value='Pharmacies'>Pharmacies</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -44,8 +49,13 @@ const CompanyRegister = () => {
         <Label htmlFor='heading'>Heading/Slogan</Label>
         <Input id='heading' type='text' />
 
-        <Label htmlFor='website'>Website Address</Label>
-        <Input id='website' type='text' placeholder='https://company.com' />
+        <Label>Website address</Label>
+        <InputGroup>
+          <InputGroupInput placeholder='example.com' className='!pl-1' />
+          <InputGroupAddon>
+            <InputGroupText>https://</InputGroupText>
+          </InputGroupAddon>
+        </InputGroup>
 
         <Label htmlFor='office-address'>Office Address</Label>
         <Input id='office-address' type='text' />
