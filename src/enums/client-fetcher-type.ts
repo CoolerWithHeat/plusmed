@@ -1,3 +1,3 @@
 export enum ClientFetcherEnum {
-    web = 'WEB'
+	web = "WEB",
 }

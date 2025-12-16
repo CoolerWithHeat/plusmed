@@ -1,5 +1,10 @@
 /** @format */
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { MailIcon } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import {
   Button,
   Checkbox,
@@ -16,6 +21,7 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -28,20 +34,16 @@ import {
   InputGroupText,
 } from "@/components/ui/input-group";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { MailIcon } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { companySchema, type ICompanySchema } from "../schema/schema";
-import FileDropzone from "./upload-sertificates";
+import { companySchema, type ICompanySchema } from "../schema";
 import ImageDropzone from "./upload-logo";
-import { Link } from "react-router-dom";
+import FileDropzone from "./upload-sertificates";
 
 const CompanyRegister = () => {
   const { t } = useTranslation();
 
   const form = useForm<ICompanySchema>({
     resolver: zodResolver(companySchema(t)),
+    mode: "onChange",
     defaultValues: {
       companyType: undefined,
       companyName: "",
@@ -64,13 +66,15 @@ const CompanyRegister = () => {
     form.reset();
   };
 
+  console.log(form.formState.errors);
+
   return (
-    <div className='flex justify-center py-10 font-sans'>
+    <div className='flex justify-center py-10'>
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className='flex flex-col w-full max-w-lg space-y-5'>
-          <div className='flex justify-center text-2xl'>
+          className='flex flex-col w-full max-w-lg space-y-8'>
+          <div className='flex justify-center text-2xl font-semibold font-montserrat'>
             <h1>Company registration</h1>
           </div>
 
@@ -80,9 +84,7 @@ const CompanyRegister = () => {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Select company type</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}>
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className='w-full'>
                       <SelectValue placeholder='Select company type' />
@@ -91,8 +93,8 @@ const CompanyRegister = () => {
                   <SelectContent>
                     <SelectGroup>
                       <SelectLabel>Select company type</SelectLabel>
-                      <SelectItem value='Clinics'>Clinics</SelectItem>
-                      <SelectItem value='Pharmacies'>Pharmacies</SelectItem>
+                      <SelectItem value='clinics'>Clinics</SelectItem>
+                      <SelectItem value='pharmacies'>Pharmacies</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
@@ -201,6 +203,7 @@ const CompanyRegister = () => {
                   <InputGroup>
                     <InputGroupInput
                       type='email'
+                      autoComplete='off'
                       placeholder='Enter your email'
                       {...field}
                     />
@@ -209,6 +212,10 @@ const CompanyRegister = () => {
                     </InputGroupAddon>
                   </InputGroup>
                 </FormControl>
+                <FormDescription>
+                  Email will be used for account notifications and
+                  communications.
+                </FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -327,7 +334,7 @@ const CompanyRegister = () => {
           <div className='pt-4 flex justify-center'>
             <Button
               type='submit'
-              className='w-auto h-12'
+              className='w-auto'
               disabled={form.formState.isSubmitting}>
               {form.formState.isSubmitting
                 ? "Creating..."

@@ -129,7 +129,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 				<SheetHeader className="px-4 py-4">
 					<SheetTitle>{t("common.filter.filterDrawerTitle")}</SheetTitle>
 					<SheetDescription className="sr-only">
-						Specialists refiner drawer    
+						Specialists refiner drawer
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
@@ -329,7 +329,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="grid gap-2">
-							<Label htmlFor="sheet-demo-username">{t("common.filter.doctorRating")}</Label>
+							<Label htmlFor="sheet-demo-username">
+								{t("common.filter.doctorRating")}
+							</Label>
 							<FormField
 								control={form.control}
 								name="rating"

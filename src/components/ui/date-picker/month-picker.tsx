@@ -98,9 +98,9 @@ export function MonthPicker({ currentMonth, onMonthChange }: MonthPickerProps) {
 								<button
 									name="day"
 									className={cn(
-									"inline-flex h-10 w-16 items-center justify-center rounded-md p-0 font-normal text-sm transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-selected:opacity-100 dark:hover:bg-slate-800 dark:hover:text-slate-50",
-									isEqual(month, currentMonth ?? new Date()) &&
-										"bg-slate-900 text-slate-50 hover:bg-slate-900 hover:text-slate-50 focus:bg-slate-900 focus:text-slate-900 dark:bg-slate-50 dark:text-slate-900 dark:focus:bg-slate-50 dark:focus:text-slate-900 dark:hover:bg-slate-50 dark:hover:text-slate-900",
+										"inline-flex h-10 w-16 items-center justify-center rounded-md p-0 font-normal text-sm transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-selected:opacity-100 dark:hover:bg-slate-800 dark:hover:text-slate-50",
+										isEqual(month, currentMonth ?? new Date()) &&
+											"bg-slate-900 text-slate-50 hover:bg-slate-900 hover:text-slate-50 focus:bg-slate-900 focus:text-slate-900 dark:bg-slate-50 dark:text-slate-900 dark:focus:bg-slate-50 dark:focus:text-slate-900 dark:hover:bg-slate-50 dark:hover:text-slate-900",
 										!isEqual(month, currentMonth ?? new Date()) &&
 											isEqual(month, getStartOfCurrentMonth()) &&
 											"bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-slate-50",

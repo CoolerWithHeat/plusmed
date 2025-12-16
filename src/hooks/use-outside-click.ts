@@ -1,10 +1,10 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 
 /**
  * Custom hook to detect clicks outside of a specified element
  * @param handler - Callback function to execute when clicking outside
  * @returns A ref object to attach to the element
- * @example 
+ * @example
  * const ref = useOutsideClick(() => setIsOpen(false))
  * return <div ref={ref}>Content</div>
  */
@@ -16,7 +16,7 @@ export function useOutsideClick<T extends HTMLElement = HTMLElement>(
 	useEffect(() => {
 		const listener = (event: MouseEvent | TouchEvent) => {
 			const element = ref.current;
-			
+
 			// Do nothing if clicking ref's element or descendent elements
 			if (!element || element.contains(event.target as Node)) {
 				return;
@@ -41,7 +41,7 @@ export function useOutsideClick<T extends HTMLElement = HTMLElement>(
  * Alternative version that accepts an existing ref
  * @param ref - The ref object to monitor
  * @param handler - Callback function to execute when clicking outside
- * @example 
+ * @example
  * const ref = useRef<HTMLDivElement>(null)
  * useOutsideClickWithRef(ref, () => setIsOpen(false))
  * return <div ref={ref}>Content</div>
@@ -53,7 +53,7 @@ export function useOutsideClickWithRef<T extends HTMLElement = HTMLElement>(
 	useEffect(() => {
 		const listener = (event: MouseEvent | TouchEvent) => {
 			const element = ref.current;
-			
+
 			// Do nothing if clicking ref's element or descendent elements
 			if (!element || element.contains(event.target as Node)) {
 				return;
