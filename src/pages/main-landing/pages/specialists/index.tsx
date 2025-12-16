@@ -157,7 +157,7 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
 					>
 						<InputGroup
 							variant="filled"
@@ -224,7 +224,7 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
 					>
 						<InputGroup variant="filled" className="w-fit max-w-full">
 							<InputGroupInput
@@ -303,7 +303,7 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
 					>
 						<InputGroup variant="filled" className="w-fit max-w-full">
 							<InputGroupInput
