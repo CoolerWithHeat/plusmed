@@ -18,7 +18,6 @@ import {
 	SelectValue,
 	Textarea,
 } from "@/components";
-import CommonMap from "@/components/common/maps/common-map";
 import {
 	Form,
 	FormControl,
@@ -67,7 +66,6 @@ const CompanyRegister = () => {
 		form.reset();
 	};
 
-	console.log(form.formState.errors);
 
 	return (
 		<div className="flex justify-center py-10">

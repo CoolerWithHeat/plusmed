@@ -1,5 +1,7 @@
 import { Clock, Info, Mail, MapPin, Phone } from "lucide-react";
+import CommonMap from "@/components/common/maps/common-map";
 import { Card } from "@/components/ui/card";
+import { mapConfig } from "@/config/map-config";
 
 export default function Contacsts() {
 	return (
@@ -91,15 +93,12 @@ export default function Contacsts() {
 						</div>
 					</div>
 
-					<Card className="h-500 overflow-hidden">
-						<iframe
-							src="https://yandex.com/map-widget/v1/?ll=69.310000,41.340000&z=15&pt=69.310000,41.340000,pm2rdm"
+					<Card className="h-400 overflow-hidden p-0">
+						<CommonMap
 							width="100%"
 							height="100%"
-							frameBorder="0"
-							allowFullScreen
-							className="h-full w-full"
-							title="Location Map"
+							center={mapConfig.officeCoordinates}
+							placeMark={mapConfig.officeCoordinates}
 						/>
 					</Card>
 				</div>
