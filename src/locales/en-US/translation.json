@@ -139,7 +139,8 @@
 			"title": "All pharmacies",
 			"work-hours": "Work Hours",
 			"address": "Address",
-			"search-pharmacy": "Search pharmacy"
+			"search-pharmacy": "Search pharmacy",
+			"no-pharmacies": "No pharmacies found"
 		},
 		"pharmacies-details": {
 			"address": "Address",

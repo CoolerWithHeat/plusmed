@@ -526,7 +526,8 @@
 			"title": "Barcha dorixonalar",
 			"work-hours": "Ish vaqti",
 			"address": "Manzil",
-			"search-pharmacy": "Dorixona qidirish"
+			"search-pharmacy": "Dorixona qidirish",
+			"no-pharmacies": "Dorixonalar topilmadi"
 		},
 		"pharmacies-details": {
 			"updated": "Yangilandi",
