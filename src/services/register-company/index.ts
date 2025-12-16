@@ -1,4 +1,4 @@
-/** @format */
+/* eslint-disable react-hooks/rules-of-hooks */
 
 import type { CompanyFormData } from "@/types/company-form-data";
 import { useMutation } from "@tanstack/react-query";

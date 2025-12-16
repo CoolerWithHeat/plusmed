@@ -55,6 +55,7 @@ const DrugsComponent = () => {
 		return <div className="p-6">No data available</div>;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const sections: { key: DrugCategoryKey; title: any }[] = [
 		{ key: "for_what", title: t("landing-parts.pages.drugs.label1") },
 		{ key: "from_what", title: t("landing-parts.pages.drugs.label2") },

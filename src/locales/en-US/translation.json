@@ -138,7 +138,8 @@
 		"pharmacies": {
 			"title": "All pharmacies",
 			"work-hours": "Work Hours",
-			"address": "Address"
+			"address": "Address",
+			"search-pharmacy": "Search pharmacy"
 		},
 		"pharmacies-details": {
 			"address": "Address",

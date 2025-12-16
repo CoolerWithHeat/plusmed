@@ -138,7 +138,8 @@
 		"pharmacies": {
 			"title": "Все аптеки",
 			"work-hours": "Рабочие время",
-			"address": "Адрес"
+			"address": "Адрес",
+			"search-pharmacy": "Поиск аптеки"
 		},
 		"pharmacies-details": {
 			"updated": "Обновлено",
