@@ -9,8 +9,6 @@ export class NewsAPI {
 		const response = await apiConfig.get("/news/idList");
 		return response.data;
 	}
-    
-
 
 	public useGetNewsIdList() {
 		return useQuery<ApiResponse<Array<string>>>({

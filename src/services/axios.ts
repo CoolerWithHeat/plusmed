@@ -1,5 +1,8 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
-import { getAcceptLangHeader, getHeaderLanguage } from "@/utils/get-accept-language";
+import {
+	getAcceptLangHeader,
+	getHeaderLanguage,
+} from "@/utils/get-accept-language";
 import { getAuthToken, getRefreshToken } from "@/utils/token-service";
 
 export const apiConfig = axios.create({

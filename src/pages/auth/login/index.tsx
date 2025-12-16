@@ -17,7 +17,7 @@ export default function LoginPage() {
 			<p className="text-sm font-semibold text-foreground">
 				{t("auth.login.text")}
 			</p>
-			<PhoneInput  />
+			<PhoneInput />
 			<PasswordInput
 				value={password}
 				onChange={(e) => setPassword(e.target.value)}

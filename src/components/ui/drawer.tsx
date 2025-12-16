@@ -1,7 +1,7 @@
-import * as React from 'react';
-import { Drawer as DrawerPrimitive } from 'vaul';
+import * as React from "react";
+import { Drawer as DrawerPrimitive } from "vaul";
 
-import { cn } from '../../lib/utils';
+import { cn } from "../../lib/utils";
 
 const Drawer = ({
 	shouldScaleBackground = true,
@@ -15,7 +15,7 @@ const Drawer = ({
 		{...props}
 	/>
 );
-Drawer.displayName = 'Drawer';
+Drawer.displayName = "Drawer";
 
 const DrawerTrigger = DrawerPrimitive.Trigger;
 
@@ -29,7 +29,7 @@ const DrawerOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
 	<DrawerPrimitive.Overlay
 		ref={ref}
-		className={cn('fixed inset-0 z-50 bg-black/80 backdrop-blur-md', className)}
+		className={cn("fixed inset-0 z-50 bg-black/80 backdrop-blur-md", className)}
 		{...props}
 	/>
 ));
@@ -37,7 +37,7 @@ DrawerOverlay.displayName = DrawerPrimitive.Overlay.displayName;
 const DrawerContent = React.forwardRef<
 	React.ElementRef<typeof DrawerPrimitive.Content>,
 	React.ComponentPropsWithoutRef<typeof DrawerPrimitive.Content> & {
-		places?: 'right' | 'left';
+		places?: "right" | "left";
 	}
 >(({ className, children, ...props }, ref) => (
 	<DrawerPortal>
@@ -45,7 +45,7 @@ const DrawerContent = React.forwardRef<
 		<DrawerPrimitive.Content
 			ref={ref}
 			className={cn(
-				'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-max flex-col rounded-t-md border bg-background lg:max-h-full max-h-[calc(100vh-4rem)]',
+				"fixed inset-x-0 bottom-0 z-50 mt-24 flex h-max flex-col rounded-t-md border bg-background lg:max-h-full max-h-[calc(100vh-4rem)]",
 				className,
 			)}
 			{...props}
@@ -55,7 +55,7 @@ const DrawerContent = React.forwardRef<
 		</DrawerPrimitive.Content>
 	</DrawerPortal>
 ));
-DrawerContent.displayName = 'DrawerContent';
+DrawerContent.displayName = "DrawerContent";
 
 const DrawerContentWithoutOverlay = React.forwardRef<
 	React.ElementRef<typeof DrawerPrimitive.Content>,
@@ -65,7 +65,7 @@ const DrawerContentWithoutOverlay = React.forwardRef<
 		<DrawerPrimitive.Content
 			ref={ref}
 			className={cn(
-				'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-md border bg-background lg:max-h-full max-h-[calc(100vh-7rem)]',
+				"fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-md border bg-background lg:max-h-full max-h-[calc(100vh-7rem)]",
 				className,
 			)}
 			{...props}
@@ -75,23 +75,23 @@ const DrawerContentWithoutOverlay = React.forwardRef<
 		</DrawerPrimitive.Content>
 	</DrawerPortal>
 ));
-DrawerContentWithoutOverlay.displayName = 'DrawerContentWithoutOverlay';
+DrawerContentWithoutOverlay.displayName = "DrawerContentWithoutOverlay";
 
 const DrawerHeader = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
-	<div className={cn('grid gap-3 p-2 text-left', className)} {...props} />
+	<div className={cn("grid gap-3 p-2 text-left", className)} {...props} />
 );
-DrawerHeader.displayName = 'DrawerHeader';
+DrawerHeader.displayName = "DrawerHeader";
 
 const DrawerFooter = ({
 	className,
 	...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
-	<div className={cn('mt-auto flex flex-col gap-2 p-2', className)} {...props} />
+	<div className={cn("mt-auto flex flex-col gap-2 p-2", className)} {...props} />
 );
-DrawerFooter.displayName = 'DrawerFooter';
+DrawerFooter.displayName = "DrawerFooter";
 
 const DrawerTitle = React.forwardRef<
 	React.ElementRef<typeof DrawerPrimitive.Title>,
@@ -100,7 +100,7 @@ const DrawerTitle = React.forwardRef<
 	<DrawerPrimitive.Title
 		ref={ref}
 		className={cn(
-			'font-medium lg:text-lg text-base leading-none tracking-tight mb-1',
+			"font-medium lg:text-lg text-base leading-none tracking-tight mb-1",
 			className,
 		)}
 		{...props}
@@ -114,7 +114,7 @@ const DrawerDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
 	<DrawerPrimitive.Description
 		ref={ref}
-		className={cn('text-muted-foreground text-sm font-medium', className)}
+		className={cn("text-muted-foreground text-sm font-medium", className)}
 		{...props}
 	/>
 ));
@@ -127,7 +127,7 @@ const DrawerContentWithoutClose = React.forwardRef<
 	<DrawerPrimitive.Content
 		ref={ref}
 		className={cn(
-			'fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto max-h-screen flex-col rounded-t-md border bg-background',
+			"fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto max-h-screen flex-col rounded-t-md border bg-background",
 			className,
 		)}
 		{...props}
@@ -136,7 +136,7 @@ const DrawerContentWithoutClose = React.forwardRef<
 		{children}
 	</DrawerPrimitive.Content>
 ));
-DrawerContentWithoutClose.displayName = 'DrawerContentWithoutClose';
+DrawerContentWithoutClose.displayName = "DrawerContentWithoutClose";
 
 export {
 	Drawer,

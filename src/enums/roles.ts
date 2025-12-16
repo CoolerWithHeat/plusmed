@@ -3,5 +3,5 @@ export enum GlobalRoleEnum {
 	ASSISTANT = "ASSISTANT",
 	DOCTOR = "DOCTOR",
 	SUPER_ADMIN = "SUPER_ADMIN",
-	PATIENT = 'PATIENT'
+	PATIENT = "PATIENT",
 }

@@ -21,7 +21,11 @@ function GlobalProvider(props: Props) {
 		<QueryClientProvider client={queryClient}>
 			<DirectionProvider>
 				<Toaster richColors={true} theme="light" />
-				<ReactQueryDevtools position="top" theme="light"  buttonPosition="top-left"/>
+				<ReactQueryDevtools
+					position="top"
+					theme="light"
+					buttonPosition="top-left"
+				/>
 				<TooltipProvider>{children}</TooltipProvider>
 			</DirectionProvider>
 		</QueryClientProvider>
