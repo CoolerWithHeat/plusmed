@@ -92,11 +92,11 @@ export default function CallDialog({
 								</div>
 							</div>
 							<div className="flex flex-col mt-2">
-								<p className="text-[12px] text-text-secondary font-montserrat font-semibold mt-1">
+								<p className="text-xs text-text-secondary font-montserrat font-semibold mt-1">
 									{t("landing-parts.doctor-profile.specialization")}{" "}
 									<span className="text-[#000D24]">{specializations.join(", ")}</span>
 								</p>
-								<p className="text-[12px] mt-2 text-text-secondary font-montserrat font-semibold">
+								<p className="text-xs mt-2 text-text-secondary font-montserrat font-semibold">
 									{t("landing-parts.doctor-profile.experience")}{" "}
 									<span className="text-[#000D24]">{experience}</span>
 								</p>
@@ -105,7 +105,7 @@ export default function CallDialog({
 					</div>
 				</div>
 				<div className="px-5 pb-4">
-					<p className="text-[13px] text-gray-500 font-montserrat mb-3">
+					<p className="text-sm text-gray-500 font-montserrat mb-3">
 						{t("landing-parts.doctor-profile.consultation-language")}
 					</p>
 					<div className="flex items-center justify-between">
@@ -150,7 +150,7 @@ export default function CallDialog({
 										)}
 									>
 										<p className="font-bold font-montserrat text-sm">{plan.label}</p>
-										<p className="text-[11px] font-montserrat opacity-80 mt-1">
+										<p className="text-xs font-montserrat opacity-80 mt-1">
 											{plan.sublabel}
 										</p>
 										<p className="font-bold font-montserrat text-[13px] mt-1">
@@ -163,13 +163,13 @@ export default function CallDialog({
 					</Carousel>
 				</div>
 				<div className="px-5 pb-4">
-					<p className="text-[12px] text-[#000D24] font-montserrat leading-5">
+					<p className="text-xs text-[#000D24] font-montserrat leading-5">
 						{t("landing-parts.doctor-profile.call-dialog.consultation-rate")}
 					</p>
-					<p className="text-[12px] text-[#000D24] font-montserrat leading-5">
+					<p className="text-xs text-[#000D24] font-montserrat leading-5">
 						{t("landing-parts.doctor-profile.call-dialog.charge-per-minute")}
 					</p>
-					<p className="text-[12px] text-primary font-montserrat leading-5 mt-2">
+					<p className="text-xs text-primary font-montserrat leading-5 mt-2">
 						{t("landing-parts.doctor-profile.call-dialog.average-call-cost")}
 					</p>
 				</div>
@@ -182,14 +182,14 @@ export default function CallDialog({
 						<CarouselContent className="-ml-2">
 							{userCards.map((card) => (
 								<CarouselItem key={card.id} className="pl-2 basis-full">
-									<div className="relative rounded-2xl p-5 text-white min-h-[180px] overflow-hidden">
+									<div className="relative rounded-2xl p-5 text-white min-h-44 overflow-hidden">
 										<div className="absolute inset-0">
 											<CardIcon />
 										</div>
 										<div className="relative z-10">
 											<div className="flex justify-between items-start mb-5">
 												<div>
-													<p className="text-[11px] opacity-70">
+													<p className="text-xs opacity-70">
 														{t("landing-parts.doctor-profile.call-dialog.total-balance")}
 													</p>
 													<p className="text-2xl font-bold font-montserrat mt-1">
@@ -197,9 +197,9 @@ export default function CallDialog({
 													</p>
 												</div>
 											</div>
-											<p className="text-[12px] opacity-70 mb-2">{card.holderName}</p>
+											<p className="text-xs opacity-70 mb-2">{card.holderName}</p>
 											<div className="flex items-center gap-2">
-												<p className="font-mono text-[15px] tracking-wider">
+												<p className="font-mono text-base tracking-wider">
 													{card.cardNumber}
 												</p>
 												<RefreshCw className="w-4 h-4 opacity-70" />
@@ -209,7 +209,7 @@ export default function CallDialog({
 								</CarouselItem>
 							))}
 							<CarouselItem className="pl-2 basis-full">
-								<div className="bg-gray-100 rounded-2xl p-5 min-h-[180px] flex items-center justify-center border-2 border-dashed border-gray-300">
+								<div className="bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300">
 									<p className="text-primary font-medium font-montserrat text-lg">
 										{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
 									</p>
@@ -233,7 +233,7 @@ export default function CallDialog({
 				</div>
 				<div className="p-5 pt-2">
 					<Button className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-medium text-base">
-						<Phone className="w-5 h-5 mr-2" />
+						<Phone className="w-5 h-5 mr-2 text-white fill-white" />
 						{t("landing-parts.doctor-profile.call-dialog.call-button")}
 					</Button>
 				</div>

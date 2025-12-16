@@ -1,12 +1,12 @@
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { H2 } from "./typography";
+import { H2 } from "@/components/typography";
 import {
 	Accordion,
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
-} from "./ui/accordion";
+} from "@/components/ui/accordion";
 
 export default function Faqs() {
 	const { t } = useTranslation();

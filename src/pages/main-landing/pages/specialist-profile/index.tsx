@@ -1,44 +1,64 @@
-import doctorImage from "@/assets/specialist-image.svg";
-import {
-	bookedSlots,
-	doctorReviews,
-	relatedSpecialists,
-	timeSlots,
-} from "@/mock-data";
+import { AxiosError } from "axios";
+import { useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { FullScreenLoader } from "@/components/loader";
+import { doctorReviews } from "@/mock-data";
+import { DoctorsAPI } from "@/services/docstors";
+import { formatDateDDMMYYYY } from "@/utils/date-format";
 import DoctorAbout from "./_components/doctor-about";
 import { DoctorRating } from "./_components/doctor-rating";
 import { DoctorReviews } from "./_components/doctor-reviews";
 import UserProfile from "./_components/profile-details";
 import { RelatedSpecialists } from "./_components/related-specialists";
 import BreadcrumbDoctors from "./_components/specialist-breadcrumb";
+import { useDoctorStore } from "./_store/doctor-store";
+
+const { useFetchDoctorInfo } = new DoctorsAPI();
 
 const SpecialistsAccountPage = () => {
-	const mockTimeSlots = timeSlots.map((time) => ({
-		time,
-		isBooked: bookedSlots.includes(time),
-	}));
+	const { id } = useParams<{ id: string }>();
+	const { setSelectedDoctor } = useDoctorStore();
+	const today = new Date();
+
+	const {
+		data: doctorData,
+		isLoading,
+		error,
+	} = useFetchDoctorInfo({
+		id: id || "",
+		date: formatDateDDMMYYYY(today),
+	});
+
+	useEffect(() => {
+		if (doctorData?.data) {
+			setSelectedDoctor(doctorData.data);
+		}
+	}, [doctorData, setSelectedDoctor]);
+
+	if (isLoading) {
+		return <FullScreenLoader />;
+	}
+
+	if (!doctorData?.data) {
+		return (
+			<div className="flex items-center justify-center h-96">
+				<p className="text-lg">Doctor not found</p>
+			</div>
+		);
+	}
+
+	if (error instanceof AxiosError) {
+		throw new Error(error.response?.data?.message || "An error occurred");
+	}
 
 	return (
 		<div>
 			<BreadcrumbDoctors />
-			<UserProfile
-				name="Dr. Azamat Kadir"
-				imageUrl={doctorImage}
-				gender="male"
-				specializations={["Urolog", "O'pka kasalliklari"]}
-				experience="4 yil"
-				consultationPrice={{
-					duration: "5 daq",
-					amount: 4500,
-					currency: "UZS",
-				}}
-				timeSlots={mockTimeSlots}
-				lastUpdated="12.03.2025"
-			/>
+			<UserProfile />
 			<DoctorAbout />
 			<DoctorRating />
 			<DoctorReviews reviews={doctorReviews} />
-			<RelatedSpecialists specialists={relatedSpecialists} />
+			<RelatedSpecialists specialists={[]} />
 		</div>
 	);
 };

@@ -10,12 +10,34 @@
     "credits-cards": "My Cards",
     "appointment": "My Appointments",
     "schedule-appointment": "Schedule Appointment",
+    "messages": "Messages",
     "documents": "My Documents",
     "payment-history": "Payment History",
     "prescriptions": "My Prescriptions",
     "settings": "Settings",
     "users": "Users"
   },
+
+  "common": {
+    "loading": "Loading...",
+        
+    "filter": {
+      "filterDrawerTitle": "Filters",
+      "specialistsRefiner": "Specialists refiner drawer",
+      "byRating": "By rating",
+      "byPrice": "By price",
+      "byExperience": "By experience",
+      "byReview": "By review",
+      "consultationPrice": "Consultation Price (1 min / UZS)",
+      "consultationType": "Consultation type",
+      "offline": "Offline",
+      "online": "Online",
+      "doctorRating": "Doctor rating",
+      "clearAll": "Clear all",
+      "apply": "Apply"
+    }
+  },
+ 
   "actions": {
     "login": "Log In",
     "sign-up": "Sign up"
@@ -110,9 +132,10 @@
       "gastroenterologist-description": "Heart specialist",
       "therapist-description": "Specialist in dealing with movement system disorders",
       "otolaryngologist-description": "Consultation and treatment with otorhinolaryngologists.",
-      "all-specialists": "All experts", 
-      "profession": "Profession", 
-      "profession-selector": "Select profession type"
+      "all-specialists": "All experts",
+      "profession": "Profession",
+      "profession-selector": "Select profession type",
+      "search-doctor": "Search doctor"
     },
     "pharmacies": {
       "title": "All pharmacies",
@@ -129,11 +152,24 @@
     },
 
     "expert-card": {
-        "direction": "Specialization:",
-        "experience": "Experience:",
-        "chat": "Chat",
-        "call": "Call"
-      },
+      "direction": "Specialization:",
+      "experience": "Experience:",
+      "chat": "Chat",
+      "call": "Call"
+    },
+
+      "clinics-details": {
+      "address": "Address",
+       "updated": "Updated",
+      "name": "Name",
+      "description": "Description",
+      "landmark": "Landmark",
+      "work-hours": "Work Hours",
+      "phone-number": "Phone Number"
+    },
+      "clinics": {
+      "title": "All clinika"
+    },
 
     "doctor-profile": {
       "male": "Male",
@@ -179,7 +215,6 @@
         "title": "Most experienced urological disease specialists"
       }
     },
-
 
     "faq": {
       "aboutXMed": {
@@ -375,6 +410,20 @@
           "contractNature": "The Agreement is public, indefinite, may be terminated with 1 day notice. All additional agreements are an integral part. Disputes are resolved first through negotiations, then through court."
         }
       }
+    },
+
+    "pages": {
+      "drugs": {
+        "breadcrumb": {
+          "prevTitle": "Home page",
+          "title": "Drugs"
+        },
+        "title": "All drug types",
+        "searchTitle": "Find drugs",
+        "label1": "For what ?",
+        "label2": "From what ?",
+        "label3": "How works ?"
+      }
     }
   },
   "dashboard": {
@@ -388,9 +437,11 @@
       "recharge": "Recharge the account",
       "quick": "Quick Access",
       "doctors": "My doctors"
-    }
+    },
+    "schedule-appointment": "Schedule Appointment",
+    "region": "Region",
+    "select-region": "Select region"
   },
-
   "auth": {
     "login": {
       "title": "Login",

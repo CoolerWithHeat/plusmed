@@ -7,17 +7,11 @@ import {
 	BreadcrumbList,
 } from "@/components";
 import { pharmacies } from "@/mock-data";
-import { ClinicsAPI } from "@/services/clinics";
 import PharmaciesRefiner from "./_components/pharmacies-refiner";
 import PharmacyList from "./_components/pharmacy-list";
 
-const { useFetchClincsSlugs } = new ClinicsAPI();
-
 export default function Pharmacies() {
 	const { t } = useTranslation();
-
-	const { data } = useFetchClincsSlugs();
-
 
 	return (
 		<div className="py-8">

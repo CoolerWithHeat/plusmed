@@ -1,85 +1,67 @@
 import { Star } from "lucide-react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
+import { useDoctorStore } from "../_store/doctor-store";
 
 interface RatingFilter {
 	label: string;
 	value: string;
 	count: number;
 	percentage: number;
+	rating: number;
 }
 
-interface DoctorRatingProps {
-	averageRating?: number;
-	totalComments?: number;
-	totalRatings?: number;
-	ratingFilters?: RatingFilter[];
-	onFilterChange?: (value: string) => void;
-	onRatingSubmit?: (rating: number) => void;
-}
-
-export function DoctorRating({
-	averageRating = 5.0,
-	totalComments = 15,
-	totalRatings = 52,
-	ratingFilters,
-	onFilterChange,
-	onRatingSubmit,
-}: DoctorRatingProps) {
+export function DoctorRating() {
 	const { t } = useTranslation();
-	const [selectedFilter, setSelectedFilter] = useState<string>("excellent");
+	const { selectedDoctor } = useDoctorStore();
+	const [selectedFilter, setSelectedFilter] = useState<string>("5");
 	const [userRating, setUserRating] = useState<number>(4);
 
-	const defaultFilters: RatingFilter[] = [
-		{
-			label: t("landing-parts.doctor-profile.rating-filter.excellent"),
-			value: "excellent",
-			count: 15,
-			percentage: 75,
-		},
-		{
-			label: t("landing-parts.doctor-profile.rating-filter.good"),
-			value: "good",
-			count: 5,
-			percentage: 25,
-		},
-		{
-			label: t("landing-parts.doctor-profile.rating-filter.average"),
-			value: "average",
-			count: 0,
-			percentage: 0,
-		},
-		{
-			label: t("landing-parts.doctor-profile.rating-filter.unsatisfied"),
-			value: "unsatisfied",
-			count: 0,
-			percentage: 0,
-		},
-		{
-			label: t("landing-parts.doctor-profile.rating-filter.bad"),
-			value: "bad",
-			count: 0,
-			percentage: 0,
-		},
-	];
+	const filters = useMemo<RatingFilter[]>(() => {
+		if (!selectedDoctor) return [];
+		
+		const ratingLabels = [
+			t("landing-parts.doctor-profile.rating-filter.bad"),
+			t("landing-parts.doctor-profile.rating-filter.unsatisfied"),
+			t("landing-parts.doctor-profile.rating-filter.average"),
+			t("landing-parts.doctor-profile.rating-filter.good"),
+			t("landing-parts.doctor-profile.rating-filter.excellent"),
+		];
 
-	const filters = ratingFilters || defaultFilters;
+		const totalRatings = selectedDoctor.ratingCount || 0;
+		const allRatings = selectedDoctor.allRatingCount || [];
+
+		return [...allRatings]
+			.sort((a, b) => b.rating - a.rating)
+			.map((ratingData) => ({
+				label: ratingLabels[ratingData.rating - 1] || `${ratingData.rating} stars`,
+				value: String(ratingData.rating),
+				count: ratingData.count,
+				percentage: totalRatings > 0 ? (ratingData.count / totalRatings) * 100 : 0,
+				rating: ratingData.rating,
+			}));
+	}, [selectedDoctor, t]);
 
 	const handleFilterChange = (value: string) => {
 		setSelectedFilter(value);
-		onFilterChange?.(value);
 	};
 
 	const handleRatingSubmit = () => {
-		onRatingSubmit?.(userRating);
+		console.log("Submitting rating:", userRating);
 	};
+
+	if (!selectedDoctor) {
+		return null;
+	}
+
+	const averageRating = selectedDoctor.rating || 0;
+	const totalRatings = selectedDoctor.ratingCount || 0;
 
 	return (
 		<div className="container grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6">
-			{/* Rating Summary Section */}
 			<div className="flex flex-col justify-start h-full">
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.rating")}
@@ -95,21 +77,18 @@ export function DoctorRating({
 								className={cn(
 									"size-5",
 									index < Math.floor(averageRating)
-									? "fill-transparent text-danger"
+									? "fill-danger text-danger"
 									: "fill-danger/20 text-danger/20",
 								)}
 							/>
 						))}
 					</div>
 					<p className="text-sm text-muted-foreground pt-2">
-						{totalComments} {t("landing-parts.doctor-profile.comments")}
-						<br />
 						{totalRatings} {t("landing-parts.doctor-profile.ratings")}
 					</p>
 				</div>
 			</div>
 
-			{/* Filter by Ratings Section */}
 			<div className="flex flex-col h-full">
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.filter-by-ratings")}
@@ -143,7 +122,6 @@ export function DoctorRating({
 				</div>
 			</div>
 
-			{/* Rate the Doctor Section */}
 			<div className="flex flex-col h-full">
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.rate-doctor")}

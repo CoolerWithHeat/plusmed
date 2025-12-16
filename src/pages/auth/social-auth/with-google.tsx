@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import GoogleIcon from "@/components/icons/google";
+import GoogleIcon from "@/components/icons/brand-icons/google";
 import { Button } from "@/components/ui/button";
 
 const WithGoogle = () => {

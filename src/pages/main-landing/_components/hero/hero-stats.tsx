@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { AppStore } from "@/components/icons/app-store";
-import { PlayMarket } from "@/components/icons/playmarket";
+import { AppStore } from "@/components/icons/brand-icons/app-store";
+import { PlayMarket } from "@/components/icons/brand-icons/playmarket";
 import { APPSTORE_URL, PLAYSTORE_URL } from "@/constants/external-links";
 import { openLink } from "@/lib/utils";
 

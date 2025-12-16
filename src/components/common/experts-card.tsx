@@ -1,34 +1,23 @@
 import * as Separator from "@radix-ui/react-separator";
-import { MessageCircleMore, Phone, Star } from "lucide-react";
+import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn, formatNumberWithSpace } from "@/lib/utils";
+import type { Doctor } from "@/types/doctor";
 import { Button } from "..";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {
-	id: string;
-	name: string;
-	avatar: string;
-	rating: number;
-	direction: string;
-	experience: string;
-	priceLabel: string;
-	className?: string;
+	expertInfo: Partial<Doctor>;
 	actions?: ExpertCardActions;
 }
 
 interface ExpertCardActions {
-	onChat?: (id: string) => void;
-	onCall?: (id: string) => void;
+	onChat?: (id: number) => void;
+	onCall?: (id: number) => void;
 }
 
 export function ExpertCard({
-	id,
-	name,
-	avatar,
-	rating,
-	direction,
-	experience,
-	priceLabel,
+	expertInfo,
 	actions,
 	className,
 	...rest
@@ -43,16 +32,27 @@ export function ExpertCard({
 			)}
 		>
 			<div className="flex gap-3">
-				<img
-					src={avatar}
-					alt={name}
-					className="w-16 h-16 rounded-2xl object-cover shrink-0"
-				/>
+				<Avatar className="w-16 h-16 rounded-2xl shrink-0">
+					<AvatarImage
+						src={expertInfo?.profileImageUrl}
+						alt={expertInfo?.fullName}
+						className="object-cover"
+					/>
+					<AvatarFallback className="rounded-2xl bg-gray-200 text-gray-600 font-medium">
+						{expertInfo?.fullName
+							?.split(" ")
+							.map((n) => n[0])
+							.slice(0, 2)
+							.join("")}
+					</AvatarFallback>
+				</Avatar>
 				<div className="flex-1 flex flex-col justify-center min-w-0">
 					<div className="flex items-center justify-between gap-2">
-						<h3 className="text-base font-semibold text-gray-900 truncate">{name}</h3>
+						<h3 className="text-base font-semibold text-gray-900 truncate">
+							{expertInfo?.fullName}
+						</h3>
 						<div className="flex items-center gap-1 text-red-500 font-semibold shrink-0">
-							<span>{rating}</span> <Star fill="red" size={14} />
+							<span>{expertInfo?.rating}</span> <Star fill="red" size={14} />
 						</div>
 					</div>
 					<Separator.Root
@@ -63,16 +63,26 @@ export function ExpertCard({
 						<span className="text-gray-500 shrink-0">
 							{t("landing-parts.expert-card.direction")}
 						</span>
-						<span className="font-medium text-gray-800 truncate">{direction}</span>
+						{expertInfo?.speciality?.map((el, index) => {
+							if (!el || el === '') return <MinusIcon />;
+
+							return (
+								<span key={index} title={el} className="font-medium text-gray-800 truncate">
+									{el}
+								</span>
+							);
+						})}
 					</div>
 					<div className="flex items-center justify-between mt-0.5 text-xs">
 						<div className="flex gap-1.5">
 							<span className="text-gray-500">
 								{t("landing-parts.expert-card.experience")}
 							</span>
-							<span className="font-medium">{experience}</span>
+							<span className="font-medium">{expertInfo?.experience} yil</span>
 						</div>
-						<div className="font-semibold text-gray-900 shrink-0">{priceLabel}</div>
+						<div className="font-semibold text-gray-900 shrink-0">
+							{formatNumberWithSpace(expertInfo?.fee || 0)}
+						</div>
 					</div>
 				</div>
 			</div>
@@ -82,9 +92,10 @@ export function ExpertCard({
 					variant="outline"
 					onClick={(e) => {
 						e.stopPropagation();
-						actions?.onChat?.(id);
+						if (!expertInfo?.id) return;
+						actions?.onChat?.(expertInfo?.id);
 					}}
-					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-xl border border-border/50 text-primary text-sm"
+					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-lg border text-primary text-sm"
 				>
 					<MessageCircleMore size={14} /> <span>Chat</span>
 				</Button>
@@ -92,13 +103,60 @@ export function ExpertCard({
 					variant="outline"
 					onClick={(e) => {
 						e.stopPropagation();
-						actions?.onCall?.(id);
+						if (!expertInfo?.id) return;
+						actions?.onCall?.(expertInfo?.id);
 					}}
-					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border border-border/50 gap-2 rounded-xl text-primary text-sm"
+					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border gap-2 rounded-lg text-primary text-sm"
 				>
 					<Phone size={14} className="text-primary fill-primary" />
 					<span>Call</span>
 				</Button>
+			</div>
+		</div>
+	);
+}
+
+interface ExpertCardSkeletonProps {
+	className?: string;
+}
+
+export function ExpertCardSkeleton({ className }: ExpertCardSkeletonProps) {
+	return (
+		<div
+			className={cn(
+				"w-full min-w-[280px] rounded-xl bg-background p-3 sm:p-4 shadow-sm",
+				className,
+			)}
+		>
+			<div className="flex gap-3 animate-pulse">
+				<div className="w-16 h-16 rounded-2xl bg-gray-200 shrink-0" />
+
+				<div className="flex-1 min-w-0">
+					<div className="flex items-center justify-between gap-2">
+						<div className="h-4 w-32 bg-gray-200 rounded" />
+						<div className="h-4 w-10 bg-gray-200 rounded" />
+					</div>
+
+					<Separator.Root
+						orientation="horizontal"
+						className="h-px bg-gray-200 w-full my-1"
+					/>
+
+					<div className="flex gap-2 mt-1">
+						<div className="h-3 w-20 bg-gray-200 rounded" />
+						<div className="h-3 w-16 bg-gray-200 rounded" />
+					</div>
+
+					<div className="flex items-center justify-between mt-1.5">
+						<div className="h-3 w-24 bg-gray-200 rounded" />
+						<div className="h-4 w-16 bg-gray-200 rounded" />
+					</div>
+				</div>
+			</div>
+
+			<div className="grid grid-cols-2 gap-3 mt-4 animate-pulse">
+				<div className="h-9 rounded-lg bg-gray-200" />
+				<div className="h-9 rounded-lg bg-gray-200" />
 			</div>
 		</div>
 	);

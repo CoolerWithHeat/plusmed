@@ -1,16 +1,22 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Star } from "lucide-react";
+import {
+	DollarSign,
+	Star,
+	StarHalfIcon,
+	StarIcon,
+	UserStarIcon,
+} from "lucide-react";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import filterSvg from "@/assets/filter.svg";
 import {
 	Form,
 	FormControl,
 	FormField,
 	FormItem,
+	FormLabel,
 	FormMessage,
 	RadioGroup,
 	RadioGroupItem,
@@ -22,7 +28,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components";
+import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Label } from "@/components/ui/label";
 import {
 	Sheet,
@@ -33,16 +41,20 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import type { RefinerDrawerValues } from "./scheme";
-import { RefinerDrawerSchema } from "./scheme";
+import type { ISpecialistsSchema } from "./scheme";
+import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
 
-export function RefinerDrawer() {
+interface RefinerDrawerProps {
+	isLoading: boolean;
+}
+
+export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
 
-	const form = useForm<RefinerDrawerValues>({
-		resolver: zodResolver(RefinerDrawerSchema),
+	const form = useForm<ISpecialistsSchema>({
+		resolver: zodResolver(specialistsSchema),
 		defaultValues: {
 			profession: queryParams.profession || "",
 			experience: queryParams.experience || "",
@@ -50,6 +62,8 @@ export function RefinerDrawer() {
 			priceTo: queryParams.priceTo || "",
 			consultation: queryParams.consultation || "offline",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
+			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
+			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		},
 	});
 
@@ -61,15 +75,31 @@ export function RefinerDrawer() {
 			priceTo: queryParams.priceTo || "",
 			consultation: queryParams.consultation || "offline",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
+			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
+			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		});
 	}, [queryParams, form]);
 
-	function onApply(values: RefinerDrawerValues): void {
+	const EXPERIENCE_OPTIONS = [
+		{ label: "Har qanday tajriba", value: "0" },
+		{ label: "1 + yil", value: "1" },
+		{ label: "3 + yil", value: "3" },
+		{ label: "5 + yil", value: "5" },
+		{ label: "10 + yil", value: "10" },
+		{ label: "15 + yil", value: "15" },
+	] as const;
+
+	function onApply(values: ISpecialistsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
 			(acc, [key, value]) => {
 				if (value !== "" && value !== 0) {
-					acc[key] = value;
+					if (value instanceof Date) {
+						acc[key] = value.toISOString();
+					} else {
+						acc[key] = value;
+					}
 				}
+
 				return acc;
 			},
 			{} as Record<string, string | number>,
@@ -85,65 +115,182 @@ export function RefinerDrawer() {
 	}
 
 	return (
-		<div>
-			<Sheet>
-				<SheetTrigger asChild>
-					<Button variant="outline" className="w-10 h-9 p-0 rounded-sm">
-						<img src={filterSvg} alt="filterSvg" />
-					</Button>
-				</SheetTrigger>
-				<SheetContent>
-					<SheetHeader>
-						<SheetTitle>Filterlar</SheetTitle>
-						<SheetDescription className="sr-only">
-							Specialists refiner drawer
-						</SheetDescription>
-					</SheetHeader>
-					<Form {...form}>
-						<div className="grid flex-1 auto-rows-min gap-3 px-4">
-							<div className="grid gap-3">
-								<Label htmlFor="select-profession">
-									{t("landing-parts.specialists.profession-selector")}
-								</Label>
+		<Sheet>
+			<SheetTrigger disabled={isLoading} asChild>
+				<Button
+					variant="outline"
+					disabled={isLoading}
+					className="w-10 h-9 p-0 rounded-sm"
+				>
+					<RefinerIcon />
+				</Button>
+			</SheetTrigger>
+			<SheetContent className="sm:w-500 p-0">
+				<SheetHeader className="px-4 py-4">
+					<SheetTitle>Filterlar</SheetTitle>
+					<SheetDescription className="sr-only">
+						Specialists refiner drawer    
+					</SheetDescription>
+				</SheetHeader>
+				<Form {...form}>
+					<div className="grid flex-1 auto-rows-min gap-4 px-5">
+						<div className="grid gap-3">
+							<FormField
+								control={form.control}
+								name="profession"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="font-sans font-semibold">
+											{t("landing-parts.specialists.profession-selector")}
+										</FormLabel>
+										<SelectProfession
+											value={field.value as string}
+											onValueChange={(selected) => {
+												field.onChange(selected as string);
+												addQueryParams({ profession: selected });
+											}}
+											defaultValue={field.value as string}
+										/>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+
+							<div className="flex items-center gap-2 w-full">
 								<FormField
 									control={form.control}
-									name="profession"
-									render={({ field }) => (
-										<FormItem>
-											<SelectProfession
-												value={field.value as string}
-												onValueChange={(selected) => {
-													field.onChange(selected as string);
-													addQueryParams({ profession: selected });
-												}}
-												defaultValue={field.value as string}
+									name="sort"
+									render={({ field }) => {
+										return (
+											<Select
+												value={field.value}
+												defaultValue={field.value}
+												onValueChange={field.onChange}
+											>
+												<SelectTrigger className="w-full py-2 rounded-sm">
+													<SelectValue placeholder="Sort" />
+												</SelectTrigger>
+												<SelectContent align="end">
+													<SelectItem value="1">
+														<div className="flex items-center gap-4">
+															<StarIcon size={16} />
+															<span>By raiting</span>
+														</div>
+													</SelectItem>
+													<SelectItem value="2">
+														<div className="flex items-center gap-4">
+															<DollarSign size={16} />
+															<span>By price</span>
+														</div>
+													</SelectItem>
+													<SelectItem value="3">
+														<div className="flex items-center gap-4">
+															<UserStarIcon size={16} />
+															<span>By experience</span>
+														</div>
+													</SelectItem>
+													<SelectItem value="4">
+														<div className="flex items-center gap-4">
+															<StarHalfIcon size={16} />
+															<span>By review</span>
+														</div>
+													</SelectItem>
+												</SelectContent>
+											</Select>
+										);
+									}}
+								/>
+
+								<FormField
+									name="date"
+									control={form.control}
+									render={({ field }) => {
+										return (
+											<DatePicker
+												variant="secondary"
+												selected={field.value}
+												onSelect={(selected) => field.onChange(selected)}
 											/>
-											<FormMessage />
-										</FormItem>
-									)}
+										);
+									}}
 								/>
 							</div>
-							<div className="grid gap-3">
-								<Label htmlFor="select-experience">Tajriba</Label>
+						</div>
+						<div className="grid gap-4">
+							<FormField
+								control={form.control}
+								name="experience"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="font-semibold font-sans">Tajriba</FormLabel>
+										<Select onValueChange={field.onChange} value={field.value}>
+											<FormControl>
+												<SelectTrigger
+													className="w-full py-2 rounded-sm"
+													id="select-experience"
+												>
+													<SelectValue placeholder="Tajriba tanlang" />
+												</SelectTrigger>
+											</FormControl>
+											<SelectContent>
+												<SelectGroup>
+													{EXPERIENCE_OPTIONS?.map((experience) => (
+														<SelectItem key={experience.value} value={experience.value}>
+															{experience.label}
+														</SelectItem>
+													))}
+												</SelectGroup>
+											</SelectContent>
+										</Select>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+						</div>
+						<div className="flex flex-col gap-3 py-1">
+							<Label htmlFor="select-sum" className="font-sans font-semibold">
+								Konsultatsiya Narxi (1daqiqa/UZS)
+							</Label>
+							<div className="flex gap-3">
 								<FormField
 									control={form.control}
-									name="experience"
+									name="priceFrom"
 									render={({ field }) => (
-										<FormItem>
+										<FormItem className="w-1/2">
 											<Select onValueChange={field.onChange} value={field.value}>
 												<FormControl>
-													<SelectTrigger
-														className="w-full py-5 rounded-sm bg-input "
-														id="select-experience"
-													>
-														<SelectValue placeholder="Tajriba tanlang" />
+													<SelectTrigger className="w-full py-3 rounded-sm ">
+														<SelectValue placeholder="0.00 UZS" />
 													</SelectTrigger>
 												</FormControl>
 												<SelectContent>
 													<SelectGroup>
-														<SelectItem value="3">3 yil</SelectItem>
-														<SelectItem value="5">5 yil</SelectItem>
-														<SelectItem value="10">10 yil</SelectItem>
+														<SelectItem value="50000">50,000 UZS</SelectItem>
+														<SelectItem value="100000">100,000 UZS</SelectItem>
+														<SelectItem value="150000">150,000 UZS</SelectItem>
+													</SelectGroup>
+												</SelectContent>
+											</Select>
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+								<FormField
+									control={form.control}
+									name="priceTo"
+									render={({ field }) => (
+										<FormItem className="w-1/2">
+											<Select onValueChange={field.onChange} value={field.value}>
+												<FormControl>
+													<SelectTrigger className="w-full py-3 rounded-sm ">
+														<SelectValue placeholder="0.00 UZS" />
+													</SelectTrigger>
+												</FormControl>
+												<SelectContent>
+													<SelectGroup>
+														<SelectItem value="500000">500,000 UZS</SelectItem>
+														<SelectItem value="1000,000">1,000,000 UZS</SelectItem>
+														<SelectItem value="1500000">1,500,000 UZS</SelectItem>
 													</SelectGroup>
 												</SelectContent>
 											</Select>
@@ -152,122 +299,74 @@ export function RefinerDrawer() {
 									)}
 								/>
 							</div>
-							<div className="flex flex-col gap-3 py-2">
-								<Label htmlFor="select-sum">Konsultatsiya Narxi (1daqiqa/UZS)</Label>
-								<div className="flex gap-3">
-									<FormField
-										control={form.control}
-										name="priceFrom"
-										render={({ field }) => (
-											<FormItem className="w-1/2">
-												<Select onValueChange={field.onChange} value={field.value}>
-													<FormControl>
-														<SelectTrigger className="w-full py-5 rounded-sm bg-input ">
-															<SelectValue placeholder="0.00 UZS" />
-														</SelectTrigger>
-													</FormControl>
-													<SelectContent>
-														<SelectGroup>
-															<SelectItem value="50,000">50,000 UZS</SelectItem>
-															<SelectItem value="100,000">100,000 UZS</SelectItem>
-															<SelectItem value="150,000">150,000 UZS</SelectItem>
-														</SelectGroup>
-													</SelectContent>
-												</Select>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-									<FormField
-										control={form.control}
-										name="priceTo"
-										render={({ field }) => (
-											<FormItem className="w-1/2">
-												<Select onValueChange={field.onChange} value={field.value}>
-													<FormControl>
-														<SelectTrigger className="w-full py-5 rounded-sm bg-input ">
-															<SelectValue placeholder="0.00 UZS" />
-														</SelectTrigger>
-													</FormControl>
-													<SelectContent>
-														<SelectGroup>
-															<SelectItem value="500,000">500,000 UZS</SelectItem>
-															<SelectItem value="1,000,000">1,000,000 UZS</SelectItem>
-															<SelectItem value="1,500,000">1,500,000 UZS</SelectItem>
-														</SelectGroup>
-													</SelectContent>
-												</Select>
-												<FormMessage />
-											</FormItem>
-										)}
-									/>
-								</div>
-							</div>
-							<div className="grid gap-3 p-2">
-								<Label htmlFor="radio">Konsultatsiya turi</Label>
-								<FormField
-									control={form.control}
-									name="consultation"
-									render={({ field }) => (
-										<FormItem>
-											<FormControl>
-												<RadioGroup
-													onValueChange={field.onChange}
-													value={field.value}
-													id="radio"
-												>
-													<div className="flex items-center gap-3">
-														<RadioGroupItem value="offline" id="r1" />
-														<Label htmlFor="r1">Offline</Label>
-													</div>
-													<div className="flex items-center gap-3">
-														<RadioGroupItem value="online" id="r2" />
-														<Label htmlFor="r2">Online</Label>
-													</div>
-												</RadioGroup>
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-							</div>
-							<div className="grid gap-2">
-								<Label htmlFor="sheet-demo-username">Doctor reytingi</Label>
-								<FormField
-									control={form.control}
-									name="rating"
-									render={({ field }) => (
-										<FormItem className="">
-											<FormControl>
-												<Rating
-													value={field.value ?? 0}
-													onValueChange={field.onChange}
-													Icon={<Star className="px-0.5 w-[30px] h-[30px] text-primary" />}
-												/>
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-								<div className="py-5">
-									<Button
-										onClick={onClear}
-										className="w-full text-primary bg-primary/20 hover:bg-primary/30"
-									>
-										Barchasini tozalash
-									</Button>
-									<Button
-										onClick={form.handleSubmit(onApply)}
-										className="w-full  text-white bg-primary "
-									>
-										Qo'llash
-									</Button>
-								</div>
+						</div>
+						<div className="grid gap-3 p-2">
+							<Label htmlFor="radio">Konsultatsiya turi</Label>
+							<FormField
+								control={form.control}
+								name="consultation"
+								render={({ field }) => (
+									<FormItem>
+										<FormControl>
+											<RadioGroup
+												onValueChange={field.onChange}
+												value={field.value}
+												id="radio"
+											>
+												<div className="flex items-center gap-3">
+													<RadioGroupItem value="offline" id="r1" />
+													<Label htmlFor="r1">Offline</Label>
+												</div>
+												<div className="flex items-center gap-3">
+													<RadioGroupItem value="online" id="r2" />
+													<Label htmlFor="r2">Online</Label>
+												</div>
+											</RadioGroup>
+										</FormControl>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+						</div>
+						<div className="grid gap-2">
+							<Label htmlFor="sheet-demo-username">Doctor reytingi</Label>
+							<FormField
+								control={form.control}
+								name="rating"
+								render={({ field }) => (
+									<FormItem className="">
+										<FormControl>
+											<Rating
+												value={field.value ?? 0}
+												onValueChange={field.onChange}
+												Icon={<Star className="px-0.5 w-[30px] h-[30px] text-primary" />}
+											/>
+										</FormControl>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+							<div className="py-3 space-y-2">
+								<Button
+									onClick={onClear}
+									variant="outline"
+									size="xl"
+									className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary"
+								>
+									Barchasini tozalash
+								</Button>
+								<Button
+									size="xl"
+									onClick={form.handleSubmit(onApply)}
+									className="w-full text-white bg-primary font-semibold"
+								>
+									Qo'llash
+								</Button>
 							</div>
 						</div>
-					</Form>
-				</SheetContent>
-			</Sheet>
-		</div>
+					</div>
+				</Form>
+			</SheetContent>
+		</Sheet>
 	);
 }

@@ -1,25 +1,90 @@
 import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Input } from "@/components/ui/input";
-import ClinicsInfo from "./clinics-info";
+import { RatePagination } from "@/components/ui/rate-pagination";
+import { initialPaginationParams } from "@/constants/pagination";
+import { usePagination } from "@/hooks/pagination/use-pagination";
+import { useDebouncedValue } from "@/hooks/use-debounced.value";
+import { ClinicsAPI } from "@/services/clinics";
+import ClinicsInfo from "./_components/clinics-info";
+import { useClinicsStore } from "./_store/clinics-store";
+
+const { useFetchClinicsBySearch } = new ClinicsAPI();
 
 export default function Clinics() {
-  return (
-    <div className="container mx-auto h-screen py-8 space-y-8">
-      <p>Bosh sahifa - Klinikalar</p>
-      <h2 className="text-xl font-montserrat font-semibold">
-        Barcha klinikalar
-      </h2>
+	const { t } = useTranslation();
 
-      <div className="relative w-[324px]">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+	const { setClinics } = useClinicsStore();
 
-        <Input
-          placeholder="Klinika qidirish"
-          className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
-        />
-      </div>
+	const [searchQuery, setSearchQuery] = useState<string>("");
 
-      <ClinicsInfo />
-    </div>
-  );
+	const { page, take } = usePagination();
+
+	// debounce (Specialists bilan bir xil)
+	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
+		searchQuery,
+		500,
+		{ leading: false },
+	);
+
+	const { mutateAsync, data, isSuccess, isPending } = useFetchClinicsBySearch();
+
+	// fetch clinics
+	useEffect(() => {
+		mutateAsync({
+			search: debouncedSearchQuery || "",
+			page: page || initialPaginationParams.page,
+			pageSize: take || initialPaginationParams.pageSize,
+			partner: false,
+		});
+	}, [debouncedSearchQuery, page, take, mutateAsync]);
+
+	// store update
+	useEffect(() => {
+		if (isSuccess && data?.object) {
+			setClinics(data.object);
+		}
+	}, [isSuccess, data, setClinics]);
+
+	// handlers
+	function handleSearchChange(e: React.ChangeEvent<HTMLInputElement>) {
+		setSearchQuery(e.target.value);
+	}
+
+	function handleSearchSubmit(e?: React.FormEvent) {
+		e?.preventDefault();
+		cancelDebouncedSearch(); // instant search
+	}
+
+	function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+		if (e.key === "Enter") {
+			handleSearchSubmit();
+		}
+	}
+
+	return (
+		<div className="container mx-auto py-2 space-y-8">
+			<h2 className="text-xl font-montserrat font-semibold">
+				{t("landing-parts.clinics.title")}
+			</h2>
+
+			{/* SEARCH */}
+			<form onSubmit={handleSearchSubmit} className="relative w-[324px]">
+				<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+
+				<Input
+					placeholder={t("common.search.clinicPlaceholder") || "Klinika qidirish"}
+					value={searchQuery}
+					onChange={handleSearchChange}
+					onKeyDown={handleKeyDown}
+					className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+				/>
+			</form>
+
+			<ClinicsInfo isLoading={isPending} />
+
+			<RatePagination total={data?.totalPages as number} />
+		</div>
+	);
 }

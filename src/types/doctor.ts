@@ -1,7 +1,7 @@
 export interface Doctor {
 	id: number;
 	fullName: string;
-	gender: "1" | string; // "1" appears to be male, but keeping as string for flexibility
+	gender: "0" | "1" | string; // "1" = male, "0" = female. Use mapGender() from @/components/common/gender-mapper to convert
 	fee: number;
 	speciality: string[];
 	specialityCodes: (
@@ -29,10 +29,12 @@ export interface Doctor {
 	isFavoriteDoctor: boolean;
 	isLeader: boolean;
 	ratingCount: number;
+	allRatingCount: Array<{ count: number; rating: number }>;
 	specialityImages: (string | null)[];
 	appVersion: string;
 	hardwareInfo: string;
 	platform: "ANDROID" | "IOS" | string;
+	lastUpdatedDate: string;
 	clientOs: string; // Could be parsed as number if always numeric version
 }
 
@@ -43,7 +45,7 @@ export type Platform = "ANDROID" | "IOS";
 export interface StrictDoctor {
 	id: number;
 	fullName: string;
-	gender: "1" | "0"; // Assuming "1" for male, "0" for female
+	gender: "0" | "1"; // "1" = male, "0" = female. Use mapGender() from @/components/common/gender-mapper
 	fee: number;
 	speciality: string[];
 	specialityCodes: string[];

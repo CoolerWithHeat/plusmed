@@ -5,8 +5,11 @@ import {
 	BreadcrumbLink,
 	BreadcrumbList,
 } from "@/components";
+import { useDoctorStore } from "../_store/doctor-store";
 
 const BreadcrumbDoctors = () => {
+	const { selectedDoctor } = useDoctorStore();
+	
 	return (
 		<div className="container px-12 py-2">
 			<Breadcrumb>
@@ -16,11 +19,15 @@ const BreadcrumbDoctors = () => {
 					</BreadcrumbItem>
 					<MoveRight size={12} />
 					<BreadcrumbItem className="text-sm text-foreground">
-						<BreadcrumbLink href="/specialists">Urolog</BreadcrumbLink>
+						<BreadcrumbLink href="/specialists">
+							{selectedDoctor?.speciality?.[0] || "Urolog"}
+						</BreadcrumbLink>
 					</BreadcrumbItem>
 					<MoveRight size={12} />
 					<BreadcrumbItem className="text-sm text-foreground">
-						<BreadcrumbLink href="#">Dr. Azamat Kadir</BreadcrumbLink>
+						<BreadcrumbLink href="#">
+							{selectedDoctor?.fullName || "..."}
+						</BreadcrumbLink>
 					</BreadcrumbItem>
 				</BreadcrumbList>
 			</Breadcrumb>

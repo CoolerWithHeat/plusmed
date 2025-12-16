@@ -1,14 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { LogoSecondary } from "@/components/common/logo";
-import { AppStore } from "@/components/icons/app-store";
+import { AppStore } from "@/components/icons/brand-icons/app-store";
+import Facebook from "@/components/icons/brand-icons/facebook";
+import Instagram from "@/components/icons/brand-icons/instagram";
+import { PlayMarket } from "@/components/icons/brand-icons/playmarket";
+import TelegramIcon from "@/components/icons/brand-icons/telegram";
 import ChatIcon from "@/components/icons/chat";
-import Facebook from "@/components/icons/facebook";
-import Instagram from "@/components/icons/instagram";
-import { PlayMarket } from "@/components/icons/playmarket";
-import TelegramIcon from "@/components/icons/telegram";
-// import YoutubeIcon from "@/components/icons/youtube";
-// import Linkidin from "@/components/icons/linkidin";
 
 export default function Footer() {
 	const { t } = useTranslation();
@@ -274,24 +272,6 @@ export default function Footer() {
 						>
 							<Instagram />
 						</Link>
-						{/* <Link
-							to="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
-							aria-label="YouTube"
-						>
-							<YoutubeIcon />
-						</Link> */}
-						{/* <Link
-							to="#"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
-							aria-label="LinkedIn"
-						>
-							<Linkidin />
-						</Link> */}
 					</div>
 				</div>
 

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -8,7 +7,6 @@ import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 
 export default function SignUpPage() {
-	const [password, setPassword] = useState("");
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 	return (
@@ -19,15 +17,13 @@ export default function SignUpPage() {
 			</p>
 			<label className="space-y-1">
 				<span className="text-sm w-full my-2">{t("auth.register.inputPhone")}</span>
-				<PhoneInput className="h-11" />
+				<PhoneInput />
 			</label>
 			<label className="w-full space-y-1">
 				<span className="text-sm w-full">{t("auth.register.inputPassword")}</span>
 				<PasswordInput
-					value={password}
-					onChange={(e) => setPassword(e.target.value)}
 					placeholder={t("auth.register.inputPlaceholder")}
-					className="w-full h-11"
+					className="w-full"
 				/>
 			</label>
 			<Button
@@ -45,20 +41,22 @@ export default function SignUpPage() {
 			>
 				{t("auth.register.loginButton")}
 			</Button>
-			<div className="flex justify-between items-center text-[#000D24B2] text-base font-normal">
+			<div className="flex justify-between items-center text-foreground text-base font-normal">
 				<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 				{t("auth.register.or")}
 				<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
 			</div>
-			<WithGoogle />
-			<WithAppleId />
+			<div className="space-y-2">
+				<WithGoogle />
+				<WithAppleId />
 
-			<Link
-				to={"/auth/by-doctor"}
-				className="text-center hover:underline transition-all mt-1"
-			>
-				Shifakor sifatida
-			</Link>
+				<Link
+					to={"/auth/by-doctor"}
+					className="text-center hover:underline transition-all block pt-5 font-semibold font-sans text-sm"
+				>
+					Shifakor sifatida
+				</Link>
+			</div>
 		</div>
 	);
 }
