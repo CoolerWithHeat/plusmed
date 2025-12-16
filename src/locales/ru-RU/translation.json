@@ -139,7 +139,8 @@
 			"title": "Все аптеки",
 			"work-hours": "Рабочие время",
 			"address": "Адрес",
-			"search-pharmacy": "Поиск аптеки"
+			"search-pharmacy": "Поиск аптеки",
+			"no-pharmacies": "Аптеки не найдены"
 		},
 		"pharmacies-details": {
 			"updated": "Обновлено",
