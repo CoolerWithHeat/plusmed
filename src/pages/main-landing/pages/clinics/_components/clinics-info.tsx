@@ -5,8 +5,8 @@ import { useClinicsStore } from "../_store/clinics-store";
 
 const SkeletonLoader = () => (
 	<div className="space-y-2">
-		<div className="h-4 w-[250px] bg-gray-300 rounded animate-pulse" />
-		<div className="h-4 w-[200px] bg-gray-300 rounded animate-pulse" />
+		<div className="h-4 w-64 bg-gray-300 rounded animate-pulse" />
+		<div className="h-4 w-52 bg-gray-300 rounded animate-pulse" />
 	</div>
 );
 
@@ -21,14 +21,14 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 
 	if (isLoading) {
 		return (
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-2">
-				{Array.from({ length: 6 }).map((_, i) => (
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-3">
+				{Array.from({ length: 9 }).map((_, i) => (
 					<div
 						key={i}
-						className="w-full border border-[#000D241A] h-full rounded-lg p-3 space-y-2"
+						className="w-full border border-gray-200 h-full rounded-lg p-3 space-y-2"
 					>
 						<SkeletonLoader />
-						<div className="border-t border-[#000D241A] w-full"></div>
+						<div className="border-t border-gray-200 w-full"></div>
 						<SkeletonLoader />
 					</div>
 				))}
@@ -39,7 +39,12 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 	if (!clinics.length) {
 		return (
 			<EmptyPlaceholder>
-				<EmptyPlaceholder.Title>Клиники не найдены</EmptyPlaceholder.Title>
+				<EmptyPlaceholder.Title>
+					{t("common.empty.clinics.title")}
+				</EmptyPlaceholder.Title>
+				<EmptyPlaceholder.Description>
+					{t("common.empty.clinics.description")}
+				</EmptyPlaceholder.Description>
 			</EmptyPlaceholder>
 		);
 	}
@@ -50,10 +55,10 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 				<div
 					key={clinic.id}
 					onClick={() => navigate(`/clinics/${clinic.slug}`)}
-					className="w-full border border-[#000D241A] h-full rounded-lg p-3 space-y-2"
+					className="w-full border h-full rounded-lg p-3 space-y-2"
 				>
 					<h2 className="font-montserrat font-semibold text-base">{clinic.name}</h2>
-					<div className="border-t border-[#000D241A] w-full"></div>
+					<div className="border-t w-full"></div>
 
 					<div className="flex flex-row space-x-9">
 						<p className="text-sm text-[#000D2480]">

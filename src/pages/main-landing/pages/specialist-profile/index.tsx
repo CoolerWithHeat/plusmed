@@ -2,7 +2,7 @@ import { AxiosError } from "axios";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { FullScreenLoader } from "@/components/loader";
-import { doctorReviews } from "@/mock-data";
+import { initialPaginationParams } from "@/constants/pagination";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import DoctorAbout from "./_components/doctor-about";
@@ -13,12 +13,11 @@ import { RelatedSpecialists } from "./_components/related-specialists";
 import BreadcrumbDoctors from "./_components/specialist-breadcrumb";
 import { useDoctorStore } from "./_store/doctor-store";
 
-const { useFetchDoctorInfo } = new DoctorsAPI();
+const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const SpecialistsAccountPage = () => {
 	const { id } = useParams<{ id: string }>();
 	const { setSelectedDoctor } = useDoctorStore();
-	const today = new Date();
 
 	const {
 		data: doctorData,
@@ -26,7 +25,7 @@ const SpecialistsAccountPage = () => {
 		error,
 	} = useFetchDoctorInfo({
 		id: id || "",
-		date: formatDateDDMMYYYY(today),
+		date: formatDateDDMMYYYY(new Date()),
 	});
 
 	useEffect(() => {
@@ -34,6 +33,25 @@ const SpecialistsAccountPage = () => {
 			setSelectedDoctor(doctorData.data);
 		}
 	}, [doctorData, setSelectedDoctor]);
+
+	const {
+		mutateAsync,
+		data: relatedDoctorsData,
+		isPending: isLoadingRelated,
+	} = useFetchDoctorsByFilter();
+
+	useEffect(() => {
+		const specialityCodes = doctorData?.data?.specialityCodes;
+
+		if (!specialityCodes?.length) return;
+
+		mutateAsync({
+			pageSize: +initialPaginationParams.pageSize,
+			date: formatDateDDMMYYYY(new Date()),
+			page: +initialPaginationParams.page,
+			specialityCode: specialityCodes,
+		});
+	}, [doctorData?.data?.specialityCodes, mutateAsync]);
 
 	if (isLoading) {
 		return <FullScreenLoader />;
@@ -57,8 +75,11 @@ const SpecialistsAccountPage = () => {
 			<UserProfile />
 			<DoctorAbout />
 			<DoctorRating />
-			<DoctorReviews reviews={doctorReviews} />
-			<RelatedSpecialists specialists={[]} />
+			<DoctorReviews />
+			<RelatedSpecialists
+				specialists={relatedDoctorsData?.doctorList || []}
+				isLoading={isLoadingRelated}
+			/>
 		</div>
 	);
 };

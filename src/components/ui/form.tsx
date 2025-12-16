@@ -112,7 +112,7 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
 				!error ? `${formDescriptionId}` : `${formDescriptionId} ${formMessageId}`
 			}
 			aria-invalid={!!error}
-			{...props} 
+			{...props}
 		/>
 	);
 }
@@ -144,7 +144,6 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
 			id={formMessageId}
 			className={cn("text-destructive text-sm ", className)}
 			{...props}
-			
 		>
 			{body}
 		</p>

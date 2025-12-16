@@ -65,7 +65,7 @@ const Specialists = () => {
 				? formatDateDDMMYYYY(new Date(queryParams?.date))
 				: formatDateDDMMYYYY(today),
 			page: Number(page),
-			speciality: queryParams.profession ? [queryParams.profession] : [],
+			specialityCode: queryParams.profession ? [queryParams.profession] : [],
 		});
 	}, [debouncedSearchQuery, queryParams, page, take, today, mutateAsync]);
 
@@ -128,13 +128,19 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
 					>
-						<InputGroup variant="filled" aria-disabled={true} className="w-fit">
+						<InputGroup
+							variant="filled"
+							aria-disabled={true}
+							className="w-fit max-w-full"
+						>
 							<InputGroupInput
 								disabled={true}
 								variant="filled"
-								placeholder={t("common.search.doctorPlaceholder") || "Shifokor qidirish"}
+								placeholder={
+									t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
+								}
 								value={searchQuery}
 								onChange={handleSearchChange}
 								onKeyDown={handleKeyDown}
@@ -143,7 +149,7 @@ const Specialists = () => {
 								<Search className="cursor-not-allowed" />
 							</InputGroupAddon>
 						</InputGroup>
-						<div className="flex items-center gap-3">
+						<div className="flex items-center gap-3 flex-shrink-0">
 							<SelectProfession
 								value={selectedProfession}
 								defaultValue={queryParams.profession}
@@ -189,12 +195,14 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
 					>
-						<InputGroup variant="filled" className="w-fit">
+						<InputGroup variant="filled" className="w-fit max-w-full">
 							<InputGroupInput
 								variant="filled"
-								placeholder={t("common.search.doctorPlaceholder") || "Shifokor qidirish"}
+								placeholder={
+									t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
+								}
 								value={searchQuery}
 								onChange={handleSearchChange}
 								onKeyDown={handleKeyDown}
@@ -203,7 +211,7 @@ const Specialists = () => {
 								<Search className="cursor-pointer" />
 							</InputGroupAddon>
 						</InputGroup>
-						<div className="flex items-center gap-3">
+						<div className="flex items-center gap-3 flex-shrink-0">
 							<SelectProfession
 								value={selectedProfession}
 								defaultValue={queryParams.profession}
@@ -228,7 +236,7 @@ const Specialists = () => {
 								: t("landing-parts.specialists.no-doctors-description")}
 						</EmptyPlaceholder.Description>
 						{searchQuery && (
-							<button 
+							<button
 								type="button"
 								onClick={clearSearch}
 								className="mt-4 px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
@@ -265,12 +273,14 @@ const Specialists = () => {
 
 				<form
 					onSubmit={handleSearchSubmit}
-					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-[96.6%]"
+					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
 				>
-					<InputGroup variant="filled" className="w-fit">
+					<InputGroup variant="filled" className="w-fit max-w-full">
 						<InputGroupInput
 							variant="filled"
-							placeholder={t("search.doctorPlaceholder") || "Shifokor qidirish"}
+							placeholder={
+								t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
+							}
 							value={searchQuery}
 							onChange={handleSearchChange}
 							onKeyDown={handleKeyDown}
@@ -279,7 +289,7 @@ const Specialists = () => {
 							<Search className="cursor-pointer" />
 						</InputGroupAddon>
 					</InputGroup>
-					<div className="flex items-center gap-3">
+					<div className="flex items-center gap-3 flex-shrink-0">
 						<SelectProfession
 							value={selectedProfession}
 							defaultValue={queryParams.profession}

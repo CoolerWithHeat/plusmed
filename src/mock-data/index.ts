@@ -44,8 +44,7 @@ export const experts = [
 	{
 		id: "5",
 		name: "Dr. Azamat Karimov",
-		avatar:
-			"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
+		avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
 		rating: 8.2,
 		direction: "Kardiolog, Yurak kasalliklari",
 		experience: "18 yil",
@@ -54,8 +53,7 @@ export const experts = [
 	{
 		id: "6",
 		name: "Dr. Shahzoda Alimova",
-		avatar:
-			"https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400",
+		avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400",
 		rating: 7.8,
 		direction: "Pediatr, Bolalar kasalliklari",
 		experience: "9 yil",
@@ -64,8 +62,7 @@ export const experts = [
 	{
 		id: "7",
 		name: "Dr. Rustam Tursunov",
-		avatar:
-			"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
+		avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
 		rating: 6.5,
 		direction: "Nevrolog, Asab tizimi",
 		experience: "14 yil",
@@ -74,8 +71,7 @@ export const experts = [
 	{
 		id: "8",
 		name: "Dr. Nilufar Salimova",
-		avatar:
-			"https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400",
+		avatar: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400",
 		rating: 9.1,
 		direction: "Dermatolog, Teri kasalliklari",
 		experience: "11 yil",
@@ -84,8 +80,7 @@ export const experts = [
 	{
 		id: "9",
 		name: "Dr. Jamshid Rahimov",
-		avatar:
-			"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400",
+		avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400",
 		rating: 7.6,
 		direction: "Urolog, Siydik yo'llari",
 		experience: "16 yil",
@@ -94,8 +89,7 @@ export const experts = [
 	{
 		id: "10",
 		name: "Dr. Malika Khasanova",
-		avatar:
-			"https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
+		avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
 		rating: 8.7,
 		direction: "Ginekolog, Ayollar salomatligi",
 		experience: "12 yil",
@@ -104,8 +98,7 @@ export const experts = [
 	{
 		id: "11",
 		name: "Dr. Bobur Olimov",
-		avatar:
-			"https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400",
+		avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400",
 		rating: 6.9,
 		direction: "Oftalmolog, Ko'z kasalliklari",
 		experience: "8 yil",
@@ -114,87 +107,11 @@ export const experts = [
 	{
 		id: "12",
 		name: "Dr. Dilnoza Yusupova",
-		avatar:
-			"https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400",
+		avatar: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400",
 		rating: 8.4,
 		direction: "Endokrinolog, Gormonlar",
 		experience: "15 yil",
 		priceLabel: "3 daq/ 12500 UZS",
-	},
-];
-
-export const relatedSpecialists = [
-	{
-		id: "r1",
-		name: "Dr. Dilshod Rahmonov",
-		avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400",
-		rating: 7.4,
-		direction: "Neurolog, Miyada jarohatlar",
-		experience: "20 yil",
-		priceLabel: "3 daq/ 10000 UZS",
-	},
-	{
-		id: "r2",
-		name: "Azizbek Nizamov",
-		avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400",
-		rating: 4.9,
-		direction: "Urolog, Erkaklar sog'ligi",
-		experience: "14 yil",
-		priceLabel: "1 daq/ 9000 UZS",
-	},
-	{
-		id: "r3",
-		name: "Farhod Abdullayev",
-		avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400",
-		rating: 3.8,
-		direction: "Reabilitolog, Jismoniy terapya",
-		experience: "11 yil",
-		priceLabel: "3 daq/ 5000 UZS",
-	},
-	{
-		id: "r4",
-		name: "Farhod Abdullayev",
-		avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400",
-		rating: 3.8,
-		direction: "Reabilitolog, Jismoniy terapya",
-		experience: "11 yil",
-		priceLabel: "3 daq/ 5000 UZS",
-	},
-	{
-		id: "r5",
-		name: "Dr. Dilshod Rahmonov",
-		avatar: "https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=400",
-		rating: 7.4,
-		direction: "Neurolog, Miyada jarohatlar",
-		experience: "20 yil",
-		priceLabel: "3 daq/ 10000 UZS",
-	},
-	{
-		id: "r6",
-		name: "Azizbek Nizamov",
-		avatar: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400",
-		rating: 4.9,
-		direction: "Urolog, Erkaklar sog'ligi",
-		experience: "14 yil",
-		priceLabel: "1 daq/ 9000 UZS",
-	},
-	{
-		id: "r7",
-		name: "Farhod Abdullayev",
-		avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400",
-		rating: 3.8,
-		direction: "Reabilitolog, Jismoniy terapya",
-		experience: "11 yil",
-		priceLabel: "3 daq/ 5000 UZS",
-	},
-	{
-		id: "r8",
-		name: "Farhod Abdullayev",
-		avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400",
-		rating: 3.8,
-		direction: "Reabilitolog, Jismoniy terapya",
-		experience: "11 yil",
-		priceLabel: "3 daq/ 5000 UZS",
 	},
 ];
 

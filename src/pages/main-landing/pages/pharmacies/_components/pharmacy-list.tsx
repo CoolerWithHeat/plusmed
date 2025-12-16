@@ -13,14 +13,14 @@ export default function PharmacyList({
 	isLoading,
 }: PharmacyListProps) {
 	const { t } = useTranslation();
-	const navigate = useNavigate(); 
+	const navigate = useNavigate();
 	return (
 		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 			{pharmacies.map((pharmacy, index) => (
 				<div
 					key={index}
 					onClick={() => navigate(`/pharmacies/${pharmacy.id}`)}
-					className="relative w-full  px-4 py-4 border border-[#000D241A] rounded-2xl space-y-2"
+					className="relative w-full  px-4 py-4 border rounded-2xl space-y-2"
 				>
 					{/* Контент карточки */}
 					<h2 className="text-foreground text-base font-semibold font-montserrat">

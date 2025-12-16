@@ -18,7 +18,7 @@ interface RatePaginationProps {
 	readonly isRowsAdjustable?: boolean;
 }
 
-const DEFAULT_DATA_PER_PAGE = ["10", "25", "50"];
+const DEFAULT_DATA_PER_PAGE = ["10", "20", "30"];
 
 export const RatePagination: React.FC<RatePaginationProps> = ({
 	total = 10,
@@ -26,18 +26,19 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 	isRowsAdjustable = true,
 }) => {
 	const { page: currentPage, setPage, setRowsPerPage, take } = usePagination();
+
+	const currentPageNumber = Math.max(0, Number(currentPage) - 1);
 	const totalPages = Math.ceil((total || 0) / Number(take));
 
 	const goToPage = useCallback(
 		(page: number) => {
 			const targetPage = Math.max(0, Math.min(page, totalPages - 1));
-			setPage(targetPage.toString());
+			setPage((targetPage + 1).toString());
 		},
 		[setPage, totalPages],
 	);
 
 	const paginate = (direction: "prev" | "next") => {
-		const currentPageNumber = Number(currentPage);
 		const newPage = currentPageNumber + (direction === "prev" ? -1 : 1);
 		goToPage(newPage);
 	};
@@ -49,7 +50,6 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 
 	const renderPageButtons = () =>
 		Array.from({ length: totalPages }, (_, index) => index).map((page) => {
-			const currentPageNumber = Number(currentPage);
 			const isCurrentPage = page === currentPageNumber;
 
 			const shouldRenderButton =
@@ -71,7 +71,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 							size="icon"
 							onClick={() => goToPage(page)}
 						>
-							{page + 1}
+							{page + 1} {/* Foydalanuvchiga 1-based ko'rsatamiz */}
 						</Button>
 					</li>
 				);
@@ -97,6 +97,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 					<div className="w-24">
 						<Select
 							value={`${take}`}
+							defaultValue="20"
 							onValueChange={(value) => setRowsPerPage(value)}
 						>
 							<SelectTrigger className="h-10 rounded-md">
@@ -122,7 +123,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 								onClick={() => paginate("prev")}
 								variant="outline"
 								size="icon"
-								disabled={Number(currentPage) === 0}
+								disabled={currentPageNumber === 0}
 								className="h-9 w-9 rounded-full"
 								aria-label="Previous page"
 							>
@@ -135,7 +136,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 						<li>
 							<Button
 								onClick={() => paginate("next")}
-								disabled={Number(currentPage) === totalPages - 1}
+								disabled={currentPageNumber === totalPages - 1}
 								variant="outline"
 								size="icon"
 								className="h-9 w-9 rounded-full"

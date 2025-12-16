@@ -48,7 +48,7 @@ export default function ScheduleAppointmentPage() {
 			sort: 1,
 			date: formatDateDDMMYYYY(today),
 			page: Number(page),
-			speciality: queryParams.profession ? [queryParams.profession] : [],
+			specialityCode: queryParams.profession ? [queryParams.profession] : [],
 		});
 	}, [queryParams, mutateAsync, page, take]);
 
@@ -117,8 +117,7 @@ export default function ScheduleAppointmentPage() {
 						"grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6",
 						sidebarStore?.isOpen ? "lg:grid-cols-3" : "lg:grid-cols-3 xl:grid-cols-4",
 					)}
-				>
-				</div>
+				></div>
 			</div>
 		</div>
 	);

@@ -1,3 +1,5 @@
+/** @format */
+
 export default function Map() {
 	return (
 		<div className="w-full lg:max-w-[690px] h-300 ">

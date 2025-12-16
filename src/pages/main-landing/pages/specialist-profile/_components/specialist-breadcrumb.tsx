@@ -9,7 +9,7 @@ import { useDoctorStore } from "../_store/doctor-store";
 
 const BreadcrumbDoctors = () => {
 	const { selectedDoctor } = useDoctorStore();
-	
+
 	return (
 		<div className="container px-12 py-2">
 			<Breadcrumb>

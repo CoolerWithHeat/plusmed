@@ -64,10 +64,14 @@ export function ExpertCard({
 							{t("landing-parts.expert-card.direction")}
 						</span>
 						{expertInfo?.speciality?.map((el, index) => {
-							if (!el || el === '') return <MinusIcon />;
+							if (!el || el === "") return <MinusIcon />;
 
 							return (
-								<span key={index} title={el} className="font-medium text-gray-800 truncate">
+								<span
+									key={index}
+									title={el}
+									className="font-medium text-gray-800 truncate"
+								>
 									{el}
 								</span>
 							);
