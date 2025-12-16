@@ -13,7 +13,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
 			offset="7vh"
 			position="top-center"
 			className="toaster group"
-richColors
+			richColors
 			icons={{
 				success: <CircleCheckIcon className="size-4" />,
 				info: <InfoIcon className="size-4" />,

@@ -82,7 +82,9 @@ export function ExpertCard({
 							<span className="text-gray-500">
 								{t("landing-parts.expert-card.experience")}
 							</span>
-							<span className="font-medium">{expertInfo?.experience} {t("common.yil")}</span>
+							<span className="font-medium">
+								{expertInfo?.experience} {t("common.yil")}
+							</span>
 						</div>
 						<div className="font-semibold text-gray-900 shrink-0">
 							{formatNumberWithSpace(expertInfo?.fee || 0)}

@@ -46,7 +46,7 @@ export default function NewsPage() {
 								<img
 									src={news.imageUrl || "/placeholder.svg"}
 									alt={news.title}
-									style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+									style={{ width: "100%", height: "100%", objectFit: "cover" }}
 								/>
 							</div>
 							<CardContent className="p-4">

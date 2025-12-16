@@ -11,7 +11,9 @@ export default function PharmacInfo({ pharmacy }: PharmacyInfoProps) {
 		<div className="w-full h-300 md:h-full rounded-lg border border-[#aeadad80] p-5 space-y-3.5">
 			<h2 className="text-sm font-bold font-sans">
 				{t("landing-parts.pharmacies-details.address")}{" "}
-				<span className="font-montserrat font-normal">{pharmacy?.address || "N/A"}</span>
+				<span className="font-montserrat font-normal">
+					{pharmacy?.address || "N/A"}
+				</span>
 			</h2>
 
 			{pharmacy?.landmark && (

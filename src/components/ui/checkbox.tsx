@@ -1,8 +1,8 @@
-import * as CheckboxPrimitive from '@radix-ui/react-checkbox';
-import { motion } from 'framer-motion';
-import * as React from 'react';
+import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
+import { motion } from "framer-motion";
+import * as React from "react";
 
-import { cn } from '../../lib/utils';
+import { cn } from "../../lib/utils";
 
 type CheckboxProps = React.ComponentPropsWithoutRef<
 	typeof CheckboxPrimitive.Root
@@ -22,7 +22,7 @@ const Checkbox = React.forwardRef<
 		<CheckboxPrimitive.Root {...props} asChild>
 			<motion.button
 				className={cn(
-					'peer size-5 flex dark:data-[state=unchecked]:bg-gray-800 items-center justify-center border bg-gray-200 dark:border-gray-700 shrink-0 rounded-sm transition-border duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground checked:bg-primary checked:text-primary-foreground',
+					"peer size-5 flex dark:data-[state=unchecked]:bg-gray-800 items-center justify-center border bg-gray-200 dark:border-gray-700 shrink-0 rounded-sm transition-border duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground checked:bg-primary checked:text-primary-foreground",
 					className,
 				)}
 				ref={ref}
@@ -37,7 +37,7 @@ const Checkbox = React.forwardRef<
 						height={iconSize.height}
 						stroke="currentColor"
 						initial="unchecked"
-						animate={isChecked ? 'checked' : 'unchecked'}
+						animate={isChecked ? "checked" : "unchecked"}
 					>
 						<motion.path
 							strokeLinecap="round"

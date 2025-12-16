@@ -41,8 +41,9 @@ export default function UserProfile() {
 		doctorId: id,
 	});
 
-
-	const availabilityInfo = Array.isArray(availabilityData) ? availabilityData[0] : null;
+	const availabilityInfo = Array.isArray(availabilityData)
+		? availabilityData[0]
+		: null;
 	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || []).map(
 		(timeSlot: string) => ({
 			time: timeSlot,
