@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MailIcon } from "lucide-react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
@@ -18,6 +19,7 @@ import {
 	SelectValue,
 	Textarea,
 } from "@/components";
+import CommonMap from "@/components/common/maps/common-map";
 import {
 	Form,
 	FormControl,
@@ -34,12 +36,18 @@ import {
 	InputGroupText,
 } from "@/components/ui/input-group";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { mapConfig } from "@/config/map-config";
 import { companySchema, type ICompanySchema } from "../schema/schema";
 import FileDropzone from "./upload-certificates";
 import ImageDropzone from "./upload-logo";
 
 const CompanyRegister = () => {
 	const { t } = useTranslation();
+
+	const [coordinates, setCoordinates] = useState({
+		longitude: 0,
+		latitude: 0,
+	});
 
 	const form = useForm<ICompanySchema>({
 		resolver: zodResolver(companySchema(t)),
@@ -66,7 +74,15 @@ const CompanyRegister = () => {
 		form.reset();
 	};
 
-	console.log(form.formState.errors);
+	const onSelectLocation = (location: [number, number]) => {
+		setCoordinates({
+			longitude: location[1],
+			latitude: location[0],
+		});
+
+		// Optional: Update the officeAddress field with coordinates
+		// form.setValue("officeAddress", `${location[0]}, ${location[1]}`);
+	};
 
 	return (
 		<div className="flex justify-center py-10">
@@ -174,9 +190,16 @@ const CompanyRegister = () => {
 						)}
 					/>
 
-					<div className="border p-4 text-center text-sm text-gray-500 rounded-md">
-						Map component goes here ! (e.g., Google Maps embed)
-					</div>
+					{/* Map Component - Added key prop for better re-rendering */}
+					<CommonMap
+						key="company-register-map"
+						width="100%"
+						height="400px"
+						center={[41.311864, 69.241265]}
+						placeMark={mapConfig.officeCoordinates}
+						isSelectable={true}
+						setLocation={onSelectLocation}
+					/>
 
 					<FormField
 						control={form.control}
@@ -312,7 +335,7 @@ const CompanyRegister = () => {
 								</FormControl>
 								<FormLabel
 									htmlFor="terms"
-									className="text-md text-blue-500 font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-100 !mt-0"
+									className="text-md text-primary font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-100 !mt-0"
 								>
 									<Link to={"/terms-of-use/patient-public-offer"}>
 										Accept terms and conditions
