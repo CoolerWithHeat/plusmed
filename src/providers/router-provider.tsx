@@ -1,76 +1,73 @@
 /** @format */
 
 import { lazy } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
-import Chat from "@/features/chat-app";
-import Drugs from "@/pages/main-landing/pages/drugs";
+import AuthLayout from "@/components/layout/auth";
+
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
-const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
-const SignUpPage = lazy(() => import("@/pages/auth/register"));
-const LoginPage = lazy(() => import("@/pages/auth/login"));
-const MainLanding = lazy(() => import("@/pages/main-landing"));
-const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
-const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
-const MakeAppointmentPage = lazy(
-	() => import("@/pages/dashboard/make-appointment"),
-);
-const ScheduleAppointmentPage = lazy(
-	() => import("@/pages/dashboard/schedule-appointment"),
-);
+import Chat from "@/features/chat-app";
+import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
+import ComponentsView from "@/pages/components/view";
+import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
+import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
+import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-policy";
 
-const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
-const PaymentHistoryPage = lazy(
-	() => import("@/pages/dashboard/payment-history"),
-);
-const AuthLayout = lazy(() => import("@/components/layout/auth"));
-const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
-const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
-const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
-const Documents = lazy(() => import("@/pages/dashboard/documents"));
-const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
-const ComponentsView = lazy(() => import("@/pages/components/view"));
-const Specialists = lazy(
-	() => import("@/pages/main-landing/pages/specialists"),
-);
-const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
+// Lazy pages
+const MainLanding = lazy(() => import("@/pages/main-landing"));
+const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
 const PharmaciesPage = lazy(
-	() => import("@/pages/main-landing/pages/pharmacies"),
+  () => import("@/pages/main-landing/pages/pharmacies")
 );
 const PharmacyPage = lazy(
-	() => import("@/pages/main-landing/pages/pharmacies/pharmacy-details"),
+  () => import("@/pages/main-landing/pages/pharmacies/pharmacy-details")
 );
-
+const Specialists = lazy(
+  () => import("@/pages/main-landing/pages/specialists")
+);
 const SpecialistsAccountPage = lazy(
-	() => import("@/pages/main-landing/pages/specialist-profile"),
+  () => import("@/pages/main-landing/pages/specialist-profile")
 );
-
 const Clinics = lazy(() => import("@/pages/main-landing/pages/clinics"));
-
 const ClinicsDetails = lazy(
-	() => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"),
+  () => import("@/pages/main-landing/pages/clinics/_pages/clinics-details")
 );
 
-const PatientPublicOffer = lazy(
-	() => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"),
-);
+// Auth
+const LoginPage = lazy(() => import("@/pages/auth/login"));
+const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
+const SignUpPage = lazy(() => import("@/pages/auth/register"));
+const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
+const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 
-const DoctorPublicOffer = lazy(
-	() => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"),
+// Dashboard
+const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
+const ScheduleAppointmentPage = lazy(
+  () => import("@/pages/dashboard/schedule-appointment")
 );
-const PrivacyPolicy = lazy(
-	() => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"),
+const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
+const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
+const Documents = lazy(() => import("@/pages/dashboard/documents"));
+const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
+const PaymentHistoryPage = lazy(
+  () => import("@/pages/dashboard/payment-history")
 );
+const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
+const MakeAppointmentPage = lazy(
+  () => import("@/pages/dashboard/make-appointment")
+);
+const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
+const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 
+// Errors
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
-
 
 export function RouterProvider() {
   return (
@@ -78,73 +75,89 @@ export function RouterProvider() {
       <Routes>
         <Route element={<ErrorBoundaryLayout />}>
           <Route element={<SuspenseLayout />}>
-            <Route path="/components-view" element={<ComponentsView />} />
+            <Route path='/components-view' element={<ComponentsView />} />
 
             {/* Error Pages */}
-            <Route path="/error/401" element={<Unauthorized />} />
-            <Route path="/error/maintenance" element={<Maintenance />} />
+            <Route path='/error/401' element={<Unauthorized />} />
+            <Route path='/error/maintenance' element={<Maintenance />} />
 
             {/* Main Landing Layout */}
             <Route element={<MainLandingLayout />}>
-              <Route path="/" element={<MainLanding />} />
-              <Route path="/pharmacies" element={<PharmaciesPage />} />
-              <Route path="/pharmacies/:id" element={<PharmacyPage />} />
-              <Route path="/specialists" element={<Specialists />} />
-              <Route path="/clinics" element={<Clinics />} />
-              <Route path="/clinics/:id" element={<ClinicsDetails />} />
-              <Route path="/medicines" element={<Drugs />} />
-
-              <Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
-              <Route path="/doctor/messenger" element={<Chat />} />
+              <Route path='/' element={<MainLanding />} />
+              <Route path='/pharmacies' element={<PharmaciesPage />} />
+              <Route path='/pharmacies/:id' element={<PharmacyPage />} />
+              <Route path='/specialists' element={<Specialists />} />
+              <Route path='/clinics' element={<Clinics />} />
+              <Route path='/clinics/:id' element={<ClinicsDetails />} />
+              <Route path='/medicines' element={<Drugs />} />
+              <Route
+                path='/company-registration'
+                element={<CompanyRegistration />}
+              />
 
               <Route
-                path="/terms-of-use/docstors-public-offer"
-                element={<DoctorPublicOffer />}
+                path='/specialists/:id'
+                element={<SpecialistsAccountPage />}
+              />
+              <Route path='/doctor/messenger' element={<Chat />} />
+
+              <Route
+                path='/terms-of-use/docstors-public-offer'
+                element={<DoctorsPublicOffer />}
               />
               <Route
-                path="/terms-of-use/patient-public-offer"
+                path='/terms-of-use/patient-public-offer'
                 element={<PatientPublicOffer />}
               />
-              <Route path="/terms-of-use/privacy-policy" element={<PrivacyPolicy />} />
+              <Route
+                path='/terms-of-use/privacy-policy'
+                element={<PrivacyPolicy />}
+              />
             </Route>
 
             {/* Auth layout */}
             <Route element={<AuthLayout />}>
-              <Route path="/auth/login" element={<LoginPage />} />
-              <Route path="/auth/login-sms" element={<LoginSMS />} />
-              <Route path="/auth/sign-up" element={<SignUpPage />} />
-              <Route path="/auth/verfy-sms" element={<VerfyOtp />} />
-              <Route path="/auth/by-doctor" element={<ByDoctor />} />
+              <Route path='/auth/login' element={<LoginPage />} />
+              <Route path='/auth/login-sms' element={<LoginSMS />} />
+              <Route path='/auth/sign-up' element={<SignUpPage />} />
+              <Route path='/auth/verfy-sms' element={<VerfyOtp />} />
+              <Route path='/auth/by-doctor' element={<ByDoctor />} />
             </Route>
 
             <Route element={<PrivateRoute allowedRoles={[]} />}>
               <Route element={<DashboardLayout />}>
-                <Route path="/dashboard/general" element={<GeneralDashboardStats />} />
                 <Route
-                  path="/dashboard/schedule-appointment"
+                  path='/dashboard/general'
+                  element={<GeneralDashboardStats />}
+                />
+                <Route
+                  path='/dashboard/schedule-appointment'
                   element={<ScheduleAppointmentPage />}
                 />
-                <Route path="/dashboard/messages" element={<MessagesPage />} />
-                <Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
-                <Route path="/dashboard/documents" element={<Documents />} />
+                <Route path='/dashboard/messages' element={<MessagesPage />} />
                 <Route
-                  path="/dashboard/prescriptions"
+                  path='/dashboard/credit-cards'
+                  element={<CreditsCardsPage />}
+                />
+                <Route path='/dashboard/documents' element={<Documents />} />
+                <Route
+                  path='/dashboard/prescriptions'
                   element={<PrescriptionsPage />}
                 />
                 <Route
-                  path="/dashboard/payment-history"
+                  path='/dashboard/payment-history'
                   element={<PaymentHistoryPage />}
                 />
-                <Route path="/dashboard/settings" element={<SettingsPage />} />
+                <Route path='/dashboard/settings' element={<SettingsPage />} />
                 <Route
-                  path="/dashboard/make-appointment"
+                  path='/dashboard/make-appointment'
                   element={<MakeAppointmentPage />}
                 />
-                <Route path="/dashboard/records" element={<RecordsPage />} />
-                <Route path="/dashboard/visits" element={<VisitsPage />} />
+                <Route path='/dashboard/records' element={<RecordsPage />} />
+                <Route path='/dashboard/visits' element={<VisitsPage />} />
               </Route>
             </Route>
-            <Route path="*" element={<NotFound />} />
+            <Route path='*' element={<NotFound />} />
           </Route>
         </Route>
       </Routes>
