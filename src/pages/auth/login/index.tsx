@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
 	Form,
 	FormControl,
@@ -12,6 +13,7 @@ import {
 } from "@/components";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { AuthService } from "@/services/auth/log-in";
 import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
@@ -31,12 +33,12 @@ export default function LoginPage() {
 		resolver: zodResolver(loginSchemaInstance),
 	});
 
-
 	function onSubmit(values: LoginSchemaType) {
 		mutateAsync(values)
 			.then((response) => {
-				console.log("Login successful", response);
-				// TODO: Navigate to dashboard or next page
+				if (response.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
+					toast.error(response.message || "User not registered");
+				}
 			})
 			.catch((error) => {
 				console.error("Login error:", error);
@@ -58,7 +60,7 @@ export default function LoginPage() {
 							<FormItem>
 								<FormLabel>{t("auth.login.inputPhone")}</FormLabel>
 								<FormControl>
-									<PhoneInput value={field.value} onChange={field.onChange} />
+									<PhoneInput variant='outline' value={field.value} onChange={field.onChange} />
 								</FormControl>
 								<FormMessage />
 							</FormItem>
