@@ -63,12 +63,10 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 									onClick={(event) => handleItemClick(menuItem, event)}
 								>
 									{IconComponent && (
-										<span
-											className={cn(
-												"flex-shrink-0 transition-colors",
-												isActive ? "text-white" : "text-gray-600",
-											)}
-										>
+										<span className={cn(
+											"flex-shrink-0 transition-colors",
+											isActive ? "text-white" : "text-gray-600"
+										)}>
 											<IconComponent width={20} height={20} />
 										</span>
 									)}
@@ -86,11 +84,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 												toggleItem(menuItem.id);
 											}}
 										>
-											{isOpen ? (
-												<ChevronDownIcon size={16} />
-											) : (
-												<ChevronRightIcon size={16} />
-											)}
+											{isOpen ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}
 										</Button>
 									)}
 								</Link>
@@ -104,8 +98,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 													className={cn(
 														"relative my-1 flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-[14px] transition-all duration-200",
 														"text-gray-600 hover:text-primary hover:bg-primary/5",
-														childIsActive &&
-															"bg-primary text-white hover:bg-primary hover:text-white",
+														childIsActive && "bg-primary text-white hover:bg-primary hover:text-white",
 													)}
 													to={child.url as string}
 													key={child.id}
@@ -116,12 +109,10 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 													}}
 												>
 													{ChildIcon && (
-														<span
-															className={cn(
-																"flex-shrink-0 transition-colors",
-																childIsActive ? "text-white" : "text-gray-600",
-															)}
-														>
+														<span className={cn(
+															"flex-shrink-0 transition-colors",
+															childIsActive ? "text-white" : "text-gray-600"
+														)}>
 															<ChildIcon width={18} height={18} />
 														</span>
 													)}

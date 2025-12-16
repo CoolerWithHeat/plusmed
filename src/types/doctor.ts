@@ -83,5 +83,5 @@ export interface GetDoctorsResponse {
 	sizeByAboutSelf: number;
 	totalElements: number;
 	totalPages: number;
-	doctorListByAboutSelf: Array<string>;
+    doctorListByAboutSelf: Array<string>
 }

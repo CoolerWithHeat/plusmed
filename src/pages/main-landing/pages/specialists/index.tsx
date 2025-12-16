@@ -69,11 +69,6 @@ const Specialists = () => {
 		});
 	}, [debouncedSearchQuery, queryParams, page, take, today, mutateAsync]);
 
-	// Effect to sync selected profession with query params
-	useEffect(() => {
-		setSelectedProfession(queryParams.profession);
-	}, [queryParams.profession]);
-
 	function onValueChange(value: string) {
 		addQueryParams({ profession: value });
 		setSelectedProfession(value);
@@ -128,19 +123,13 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full pl-0 container"
 					>
-						<InputGroup
-							variant="filled"
-							aria-disabled={true}
-							className="w-fit max-w-full"
-						>
+						<InputGroup variant="filled" aria-disabled={true} className="w-fit max-w-full">
 							<InputGroupInput
 								disabled={true}
 								variant="filled"
-								placeholder={
-									t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
-								}
+							placeholder={t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"}
 								value={searchQuery}
 								onChange={handleSearchChange}
 								onKeyDown={handleKeyDown}
@@ -149,7 +138,7 @@ const Specialists = () => {
 								<Search className="cursor-not-allowed" />
 							</InputGroupAddon>
 						</InputGroup>
-						<div className="flex items-center gap-3 flex-shrink-0">
+					<div className="flex items-center gap-3 flex-shrink-0">
 							<SelectProfession
 								value={selectedProfession}
 								defaultValue={queryParams.profession}
@@ -195,14 +184,12 @@ const Specialists = () => {
 
 					<form
 						onSubmit={handleSearchSubmit}
-						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full pl-0 container"
 					>
 						<InputGroup variant="filled" className="w-fit max-w-full">
 							<InputGroupInput
 								variant="filled"
-								placeholder={
-									t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
-								}
+								placeholder={t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"}
 								value={searchQuery}
 								onChange={handleSearchChange}
 								onKeyDown={handleKeyDown}
@@ -236,7 +223,7 @@ const Specialists = () => {
 								: t("landing-parts.specialists.no-doctors-description")}
 						</EmptyPlaceholder.Description>
 						{searchQuery && (
-							<button
+							<button 
 								type="button"
 								onClick={clearSearch}
 								className="mt-4 px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
@@ -273,14 +260,12 @@ const Specialists = () => {
 
 				<form
 					onSubmit={handleSearchSubmit}
-					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+					className="flex flex-col  lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
 				>
 					<InputGroup variant="filled" className="w-fit max-w-full">
 						<InputGroupInput
 							variant="filled"
-							placeholder={
-								t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
-							}
+							placeholder={t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"}
 							value={searchQuery}
 							onChange={handleSearchChange}
 							onKeyDown={handleKeyDown}

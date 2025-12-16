@@ -43,6 +43,7 @@ export function formatLocalizedDate(
 	return format(parsedDate, dateFormat, { locale });
 }
 
+
 export function formatDateDDMMYYYY(date: string | Date) {
-	return format(date, "dd-MM-yyyy");
+  return format(date, 'dd-MM-yyyy');
 }

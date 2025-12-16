@@ -6,16 +6,14 @@ export type GenderType = "male" | "female";
  * @param gender - Backend gender value (1 = male, 0 = female)
  * @returns "male" or "female"
  */
-export const mapGender = (
-	gender: GenderValue | undefined | null,
-): GenderType => {
+export const mapGender = (gender: GenderValue | undefined | null): GenderType => {
 	if (gender === "1" || gender === 1) {
 		return "male";
 	}
 	if (gender === "0" || gender === 0) {
 		return "female";
 	}
-	return "male";
+	return "male"; 
 };
 
 /**

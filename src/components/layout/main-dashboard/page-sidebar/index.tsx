@@ -45,8 +45,8 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 			<div className="flex items-center justify-between px-6 py-6">
 				<Logo />
 				{isMobile && (
-					<button
-						type="button"
+					<button 
+						type="button" 
 						onClick={sidebarStore?.onClose}
 						className="text-gray-400 hover:text-gray-600 transition-colors"
 					>

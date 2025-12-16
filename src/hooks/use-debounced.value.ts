@@ -1,47 +1,47 @@
 /* eslint-disable react-hooks/set-state-in-effect */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface UseDebouncedValueOptions {
-	leading?: boolean;
+  leading?: boolean;
 }
 
 export type UseDebouncedValueReturnValue<T> = [T, () => void];
 
 export function useDebouncedValue<T = string>(
-	value: T,
-	wait: number,
-	options: UseDebouncedValueOptions = { leading: false },
+  value: T,
+  wait: number,
+  options: UseDebouncedValueOptions = { leading: false }
 ): UseDebouncedValueReturnValue<T> {
-	const [_value, setValue] = useState(value);
-	const mountedRef = useRef(false);
-	const timeoutRef = useRef<number | null>(null);
-	const cooldownRef = useRef(false);
+  const [_value, setValue] = useState(value);
+  const mountedRef = useRef(false);
+  const timeoutRef = useRef<number | null>(null);
+  const cooldownRef = useRef(false);
 
-	const cancel = useCallback(() => {
-		if (timeoutRef.current !== null) {
-			window.clearTimeout(timeoutRef.current);
-		}
-	}, []);
+  const cancel = useCallback(() => {
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+    }
+  }, []);
 
-	useEffect(() => {
-		if (mountedRef.current) {
-			if (!cooldownRef.current && options.leading) {
-				cooldownRef.current = true;
-				setValue(value);
-			} else {
-				cancel();
-				timeoutRef.current = window.setTimeout(() => {
-					cooldownRef.current = false;
-					setValue(value);
-				}, wait);
-			}
-		}
-	}, [value, options.leading, wait, cancel]);
+  useEffect(() => {
+    if (mountedRef.current) {
+      if (!cooldownRef.current && options.leading) {
+        cooldownRef.current = true;
+        setValue(value);
+      } else {
+        cancel();
+        timeoutRef.current = window.setTimeout(() => {
+          cooldownRef.current = false;
+          setValue(value);
+        }, wait);
+      }
+    }
+  }, [value, options.leading, wait, cancel]);
 
-	useEffect(() => {
-		mountedRef.current = true;
-		return cancel;
-	}, [cancel]);
+  useEffect(() => {
+    mountedRef.current = true;
+    return cancel;
+  }, [cancel]);
 
-	return [_value, cancel];
+  return [_value, cancel];
 }

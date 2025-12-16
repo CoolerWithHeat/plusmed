@@ -1,6 +1,6 @@
-import type { AxiosError, AxiosRequestConfig } from "axios";
-import axios from "axios";
-import { apiConfig } from "../axios";
+import type { AxiosError, AxiosRequestConfig } from 'axios';
+import axios from 'axios';
+import { apiConfig } from '../axios';
 
 export const fetcherPlusMed = <T>(
 	config: AxiosRequestConfig,

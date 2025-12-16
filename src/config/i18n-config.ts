@@ -6,4 +6,4 @@ export const i18nConfig = {
 	locales,
 };
 
-export type ILocales = (typeof locales)[number];
+export type ILocales = typeof locales[number];

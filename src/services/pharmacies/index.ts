@@ -1,1 +1,3 @@
-export class PharmaciesService {}
+export class PharmaciesService {
+    
+}

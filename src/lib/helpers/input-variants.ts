@@ -7,7 +7,7 @@ export const inputVariants = cva(
 			variant: {
 				default: "bg-accent",
 				secondary: "bg-background",
-				filled: "bg-input",
+				filled: 'bg-input'
 			},
 		},
 		defaultVariants: { variant: "default" },

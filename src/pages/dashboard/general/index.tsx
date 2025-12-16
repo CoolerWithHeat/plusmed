@@ -74,14 +74,14 @@ export default function GeneralDashboardStats() {
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
 					{experts.map((expert) => (
 						<ExpertCard
-							expertInfo={{
+						    expertInfo={{
 								id: Number(expert.id),
 								fullName: expert.name,
 								profileImageUrl: expert.avatar,
 								rating: Number(expert.rating),
 								speciality: [expert.direction || ""],
 								experience: expert.experience ? parseInt(expert.experience) : 0,
-								fee: expert.priceLabel ? parseInt(expert.priceLabel.split(" ")[0]) : 0,
+								fee: expert.priceLabel ? parseInt(expert.priceLabel.split(' ')[0]) : 0,
 							}}
 							className="border border-[rgba(0, 13, 36, 0.1)]"
 							key={expert.id}
