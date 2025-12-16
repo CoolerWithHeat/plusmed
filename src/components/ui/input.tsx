@@ -10,7 +10,7 @@ export interface InputProps
 	asChild?: boolean;
 }
 
-const  Input = React.forwardRef<HTMLInputElement, InputProps>(
+const Input = React.forwardRef<HTMLInputElement, InputProps>(
 	(
 		{ className, type = "text", asChild = false, variant = "default", ...props },
 		ref,

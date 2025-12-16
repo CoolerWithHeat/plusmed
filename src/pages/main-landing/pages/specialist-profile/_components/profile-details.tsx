@@ -32,7 +32,7 @@ export default function UserProfile() {
 	const imageUrl = selectedDoctor.profileImageUrl;
 	const gender = mapGender(selectedDoctor.gender as any);
 	const specializations = selectedDoctor.speciality;
-	const experience = `${selectedDoctor.experience} yil`;
+	const experience = `${selectedDoctor.experience} ${t("common.yil")}`;
 	const consultationPrice = {
 		duration: "1 daq",
 		amount: selectedDoctor.fee,

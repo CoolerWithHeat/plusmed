@@ -19,6 +19,7 @@
 	},
 	"common": {
 		"loading": "Loading...",
+		"yil": "year",
 		"filter": {
 			"filterDrawerTitle": "Filters",
 			"specialistsRefiner": "Specialists refiner drawer",
@@ -672,40 +673,5 @@
 			"expatriateTime": "Expiration time: ",
 			"submit_Button": "Verify"
 		}
-	},
-    "contacts-page": {
-    "breadcrumb": {
-      "home": "Home",
-      "contacts": "Contacts"
-    },
-    "title": "Contacts",
-    "support-center": {
-      "title": "Support Center",
-      "description": "Open daily from 9:00 AM to 6:00 PM. Helps with organizing and paying for online consultations on the website, and answers questions about medicines and services"
-    },
-    "info": {
-      "address": {
-        "title": "Address",
-        "value": "Uzbekistan, Tashkent city, Yashnobod district, Sarbon street 1A. Landmark: GARNET Hotel"
-      },
-      "phone": {
-        "title": "Phone Number"
-      },
-      "email": {
-        "title": "Email"
-      },
-      "working-hours": {
-        "title": "Working Hours",
-        "value": "Monday-Friday, 09:00-18:00"
-      },
-      "company": {
-        "title": "Information about \"TeleDoctor\" LLC",
-        "account": "Account: 20208 000 0 05400719 001",
-        "bank": "Bank: \"Milliy bank\" Olmazor branch",
-        "mfo-inn": "MFO: 00876 INN: 308561903",
-        "oked": "OKED: 86900"
-      }
-    }
-  }
-
+	}
 }

@@ -93,11 +93,11 @@ export class DoctorsAPI {
 	): Promise<DoctorFeedbacksResponse> {
 		const response = await apiConfig.post("/patient/getDoctorFeedbacks", params);
 		const apiData: DoctorFeedbacksApiResponse = response.data?.data;
-		
+
 		if (!apiData) {
 			return { feedbacks: [], totalElements: 0 };
 		}
-		
+
 		return {
 			feedbacks: apiData.feedbacks.map((feedback, index) => ({
 				id: feedback.id || index,
@@ -129,8 +129,11 @@ export class DoctorsAPI {
 	public useSubmitDoctorRating() {
 		return useMutation({
 			mutationKey: ["submit-doctor-rating"],
-			mutationFn: (params: { doctorId: number; rating: number; comment?: string }) =>
-				DoctorsAPI.submitDoctorRating(params),
+			mutationFn: (params: {
+				doctorId: number;
+				rating: number;
+				comment?: string;
+			}) => DoctorsAPI.submitDoctorRating(params),
 		});
 	}
 }

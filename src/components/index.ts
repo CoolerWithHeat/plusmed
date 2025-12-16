@@ -1,3 +1,5 @@
+/** @format */
+
 export * from "./ui/accordion";
 export * from "./ui/alert";
 export * from "./ui/alert-dialog";
@@ -43,6 +45,9 @@ export * from "./ui/switch";
 export * from "./ui/table";
 export * from "./ui/tabs";
 export * from "./ui/textarea";
+export * from "./ui/time-picker/time-picker";
+export * from "./ui/time-picker/time-picker-input";
+export * from "./ui/time-picker/time-picker-utils";
 export * from "./ui/toggle";
 export * from "./ui/toggle-group";
 export * from "./ui/tooltip";

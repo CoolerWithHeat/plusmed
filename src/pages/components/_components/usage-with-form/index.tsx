@@ -39,10 +39,7 @@ export const UsageWithForm = () => {
 						</FormItem>
 					)}
 				/>
-				<Button
-					type="submit"
-					className="w-52 h-10 rounded-md mt-2 leading-6"
-				>
+				<Button type="submit" className="w-52 h-10 rounded-md mt-2 leading-6">
 					Fikr bildirish
 				</Button>
 			</form>

@@ -1,5 +1,5 @@
-import type React from 'react';
-import { useEffect } from 'react';
+import type React from "react";
+import { useEffect } from "react";
 
 type UseOutsideAlerterProps = {
 	ref: React.RefObject<HTMLDivElement | null>;
@@ -14,9 +14,9 @@ function useOutsideAlerter({ ref, handler }: UseOutsideAlerterProps) {
 			}
 		}
 
-		document.addEventListener('mousedown', handleClickOutside);
+		document.addEventListener("mousedown", handleClickOutside);
 		return () => {
-			document.removeEventListener('mousedown', handleClickOutside);
+			document.removeEventListener("mousedown", handleClickOutside);
 		};
 	}, [ref, handler]);
 }
