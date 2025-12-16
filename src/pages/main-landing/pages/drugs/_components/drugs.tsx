@@ -45,8 +45,6 @@ const DrugsComponent = () => {
 
 	const { data: categoriesData, isLoading } = drugsApi.useGetDrugCategories();
 
-	console.log(categoriesData, "data");
-
 	if (isLoading) {
 		return <FullScreenLoader />;
 	}
