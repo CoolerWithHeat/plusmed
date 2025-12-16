@@ -15,7 +15,7 @@ interface IFetchDoctorsBySearchParams {
 	pageSize: number;
 	rating: number;
 	sort: number;
-	speciality: Array<string>;
+	specialityCode: Array<string>;
 }
 
 interface IFetchDoctorsFindOne {

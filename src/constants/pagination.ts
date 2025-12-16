@@ -1,6 +1,6 @@
 export const paiginationLimit = {
 	pageSize: '10000',
-	page: '`',
+	page: '1',
 };
 
 export const initialPaginationParams = {

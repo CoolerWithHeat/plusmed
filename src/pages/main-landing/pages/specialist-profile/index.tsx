@@ -16,72 +16,70 @@ import { initialPaginationParams } from "@/constants/pagination";
 const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const SpecialistsAccountPage = () => {
-	const { id } = useParams<{ id: string }>();
-	const { setSelectedDoctor } = useDoctorStore();
-	const today = new Date();
+  const { id } = useParams<{ id: string }>();
+  const { setSelectedDoctor } = useDoctorStore();
 
-	const { data: doctorData, isLoading, error } = useFetchDoctorInfo({
-		id: id || "",
-		date: formatDateDDMMYYYY(today),
-	});
+  const {
+    data: doctorData,
+    isLoading,
+    error,
+  } = useFetchDoctorInfo({
+    id: id || "",
+    date: formatDateDDMMYYYY(new Date()),
+  });
 
-	
-	useEffect(() => {
-		if (doctorData?.data) {
-			setSelectedDoctor(doctorData.data);
-		}
-	}, [doctorData, setSelectedDoctor]);
+  useEffect(() => {
+    if (doctorData?.data) {
+      setSelectedDoctor(doctorData.data);
+    }
+  }, [doctorData, setSelectedDoctor]);
 
+  const { mutateAsync, data: relatedDoctorsData, isPending: isLoadingRelated } = useFetchDoctorsByFilter();
 
-	const { mutateAsync, data: relatedDoctorsData } = useFetchDoctorsByFilter();
+  useEffect(() => {
+    const specialityCodes = doctorData?.data?.specialityCodes;
 
+    if (!specialityCodes?.length) return;
 
-	useEffect(() => {
-		const speciality = doctorData?.data?.speciality;
-		const specialityArray = Array.isArray(speciality) ? speciality : [speciality || ""];
-		
-		mutateAsync({
-			name: "",
-			pageSize: +initialPaginationParams.page,
-			isOnline: null,
-			sort: 1,
-			date: formatDateDDMMYYYY(today),
-			page: +initialPaginationParams.page,
-			speciality: specialityArray,
-		});
-	}, [doctorData?.data?.speciality, mutateAsync]);
+    mutateAsync({
+      pageSize: +initialPaginationParams.pageSize,
+      date: formatDateDDMMYYYY(new Date),
+      page: +initialPaginationParams.page,
+      specialityCode: specialityCodes,
+    });
+  }, [doctorData?.data?.specialityCodes, mutateAsync]);
 
+  console.log(doctorData)
 
-	if (isLoading) {
-		return (
-			<FullScreenLoader/>
-		);
-	}
+  if (isLoading) {
+    return <FullScreenLoader />;
+  }
 
-	if (!doctorData?.data) {
-		return (
-			<div className="flex items-center justify-center h-96">
-				<p className="text-lg">Doctor not found</p>
-			</div>
-		);
-	}
+  if (!doctorData?.data) {
+    return (
+      <div className="flex items-center justify-center h-96">
+        <p className="text-lg">Doctor not found</p>
+      </div>
+    );
+  }
 
-	if (error instanceof AxiosError) {
-		throw new Error(error.response?.data?.message || "An error occurred");
-	}
+  if (error instanceof AxiosError) {
+    throw new Error(error.response?.data?.message || "An error occurred");
+  }
 
-	return (
-		<div>
-			<BreadcrumbDoctors />
-			<UserProfile />
-			<DoctorAbout />
-			<DoctorRating />
-			<DoctorReviews />
-			<RelatedSpecialists 
-				specialists={relatedDoctorsData?.doctorList?.filter(doc => doc.id !== doctorData.data.id) || []} 
-			/>
-		</div>
-	);
+  return (
+    <div>
+      <BreadcrumbDoctors />
+      <UserProfile />
+      <DoctorAbout />
+      <DoctorRating />
+      <DoctorReviews />
+      <RelatedSpecialists 
+        specialists={relatedDoctorsData?.doctorList || []} 
+        isLoading={isLoadingRelated}
+      />
+    </div>
+  );
 };
 
 export default SpecialistsAccountPage;

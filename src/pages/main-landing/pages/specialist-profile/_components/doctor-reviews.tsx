@@ -1,12 +1,35 @@
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { DoctorsAPI } from "@/services/docstors";
+import { formatDateLocal } from "@/utils/date-format";
 import { ChevronDown, Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Card } from "@/components/ui/card";
 import { useDoctorStore } from "../_store/doctor-store";
-import { DoctorsAPI } from "@/services/docstors";
-import { paiginationLimit } from "@/constants/pagination";
 
 const { useFetchDoctorFeedbacks } = new DoctorsAPI();
+
+function ReviewCardSkeleton() {
+	return (
+		<Card className="p-5 gap-0 border border-border/50 shadow-none">
+			<div className="flex items-center justify-between pb-3">
+				<Skeleton className="h-6 w-32" />
+				<div className="flex items-center gap-1">
+					<Skeleton className="h-5 w-8" />
+					<Skeleton className="h-5 w-5 rounded-full" />
+				</div>
+			</div>
+			<div className="border-t border-border/50 pt-3 space-y-2">
+				<Skeleton className="h-4 w-full" />
+				<Skeleton className="h-4 w-5/6" />
+				<Skeleton className="h-4 w-4/6" />
+				<div className="flex justify-end mt-2">
+					<Skeleton className="h-3 w-20" />
+				</div>
+			</div>
+		</Card>
+	);
+}
 
 export function DoctorReviews() {
 	const { t } = useTranslation();
@@ -16,7 +39,7 @@ export function DoctorReviews() {
 	const { data: feedbacksData, isLoading } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
 		page: 0,
-		size: isExpanded ? Number(paiginationLimit.pageSize) : 8,
+		size: isExpanded ? 20 : 10,
 		isPublic: true,
 		rating: selectedRatingFilter,
 	});
@@ -31,37 +54,40 @@ export function DoctorReviews() {
 		setIsExpanded(!isExpanded);
 	};
 
-	if (isLoading) {
-		return (
-			<div className="container py-6">
-				<p className="text-center text-muted-foreground">Loading reviews...</p>
-			</div>
-		);
-	}
-
 	return (
 		<div className="container py-6">
 			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-				{reviews.map((review) => (
-					<Card
-						key={review.id}
-						className="p-5 gap-0 border border-border/50 shadow-none"
-					>
-						<div className="flex items-center justify-between pb-3">
-							<h4 className="font-semibold text-lg text-foreground">{review.patientName}</h4>
-							<div className="flex items-center gap-1">
-								<span className="text-base text-muted-foreground">{review.rating}</span>
-								<Star className="size-5 fill-destructive text-destructive" />
+				{isLoading ? (
+					Array.from({ length: 8 }).map((_, index) => (
+						<ReviewCardSkeleton key={`skeleton-${index}`} />
+					))
+				) : (
+					reviews.map((review) => (
+						<Card
+							key={review.id}
+							className="p-5 gap-0 border border-border/50 shadow-none"
+						>
+							<div className="flex items-center justify-between pb-3">
+								<h4 className="font-semibold text-lg text-foreground">{review.patientName}</h4>
+								<div className="flex items-center gap-1">
+									<span className="text-base text-muted-foreground">{review.rating}</span>
+									<Star className="size-5 fill-destructive text-destructive" />
+								</div>
 							</div>
-						</div>
-						<div className="border-t border-border/50 pt-3">
-							<p className="text-sm text-foreground">{review.comment}</p>
-						</div>
-					</Card>
-				))}
+							<div className="border-t border-border/50 pt-3">
+								<p className="text-sm text-foreground">{review.comment}</p>
+								<div className="flex justify-end mt-2">
+									<span className="text-xs text-muted-foreground">
+										{formatDateLocal(review.createdDate)}
+									</span>
+								</div>
+							</div>
+						</Card>
+					))
+				)}
 			</div>
 
-			{hasMore && !isExpanded && (
+			{!isLoading && hasMore && !isExpanded && (
 				<div className="flex justify-center mt-8">
 					<button
 						type="button"
