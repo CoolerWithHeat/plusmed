@@ -11,15 +11,15 @@ import {
 import type { Doctor } from "@/types/doctor";
 
 interface RelatedSpecialistsProps {
-  title?: string;
-  specialists: Doctor[];
-  isLoading?: boolean;
+	title?: string;
+	specialists: Doctor[];
+	isLoading?: boolean;
 }
 
 export function RelatedSpecialists({
-  title,
-  specialists,
-  isLoading = false,
+	title,
+	specialists,
+	isLoading = false,
 }: RelatedSpecialistsProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -54,37 +54,37 @@ export function RelatedSpecialists({
             </div>
           </div>
 
-          <CarouselContent className="-ml-4">
-            {isLoading ? (
-              Array.from({ length: 4 }).map((_, index) => (
-                <CarouselItem
-                  key={`skeleton-${index}`}
-                  className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
-                >
-                  <ExpertCardSkeleton className="border border-border/50 bg-background" />
-                </CarouselItem>
-              ))
-            ) : (
-              specialists.map((specialist) => (
-                <CarouselItem
-                  key={specialist.id}
-                  className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
-                >
-                  <ExpertCard
-                    expertInfo={specialist}
-                    className="border border-border/50 bg-background"
-                    onClick={() => navigate(`/specialists/${specialist.id}`)}
-                    actions={{
-                      onChat: (id) => console.log("Chat:", id),
-                      onCall: (id) => console.log("Call:", id),
-                    }}
-                  />
-                </CarouselItem>
-              ))
-            )}
-          </CarouselContent>
-        </Carousel>
-      </div>
-    </div>
-  );
+					<CarouselContent className="-ml-4">
+						{isLoading ? (
+							Array.from({ length: 4 }).map((_, index) => (
+								<CarouselItem
+									key={`skeleton-${index}`}
+									className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
+								>
+									<ExpertCardSkeleton className="border border-border/50 bg-background" />
+								</CarouselItem>
+							))
+						) : (
+							specialists.map((specialist) => (
+								<CarouselItem
+									key={specialist.id}
+									className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
+								>
+									<ExpertCard
+										className="border border-border/50 bg-background"
+										expertInfo={specialist}
+										onClick={() => navigate(`/specialists/${specialist.id}`)}
+										actions={{
+											onChat: (id) => console.log("Chat:", id),
+											onCall: (id) => console.log("Call:", id),
+										}}
+									/>
+								</CarouselItem>
+							))
+						)}
+					</CarouselContent>
+				</Carousel>
+			</div>
+		</div>
+	);
 }

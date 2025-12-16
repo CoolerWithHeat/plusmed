@@ -1,7 +1,6 @@
 import { Search } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { H2 } from "@/components/typography";
 import {
 	InputGroup,
@@ -27,7 +26,6 @@ import { formatDateDDMMYYYY } from "@/utils/date-format";
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
 
 export default function ScheduleAppointmentPage() {
-	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const { addQueryParams, queryParams } = useQueryParamUtils();
 	const selectedProfession = queryParams.profession || "";
@@ -120,18 +118,6 @@ export default function ScheduleAppointmentPage() {
 						sidebarStore?.isOpen ? "lg:grid-cols-3" : "lg:grid-cols-3 xl:grid-cols-4",
 					)}
 				>
-					{/* {experts.map((expert) => (
-						<ExpertCard
-							className="border border-[rgba(0, 13, 36, 0.1)]"
-							key={expert.id}
-							{...expert}
-							onClick={() => navigate(`/specialists/${expert.id}`)}
-							actions={{
-								onChat: (id) => console.log("Chat:", id),
-								onCall: (id) => console.log("Call:", id),
-							}}
-						/>
-					))} */}
 				</div>
 			</div>
 		</div>
