@@ -19,6 +19,7 @@
 	},
 	"common": {
 		"loading": "Loading...",
+		"yil": "year",
 		"filter": {
 			"filterDrawerTitle": "Filters",
 			"specialistsRefiner": "Specialists refiner drawer",

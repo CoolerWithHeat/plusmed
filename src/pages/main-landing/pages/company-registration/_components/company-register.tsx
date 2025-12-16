@@ -35,15 +35,15 @@ import {
 } from "@/components/ui/input-group";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { companySchema, type ICompanySchema } from "../schema/schema";
+import FileDropzone from "./upload-certificates";
 import ImageDropzone from "./upload-logo";
-import FileDropzone from "./upload-sertificates";
 
 const CompanyRegister = () => {
 	const { t } = useTranslation();
 
 	const form = useForm<ICompanySchema>({
 		resolver: zodResolver(companySchema(t)),
-		mode: 'onChange',
+		mode: "onChange",
 		defaultValues: {
 			companyType: undefined,
 			companyName: "",
@@ -66,7 +66,7 @@ const CompanyRegister = () => {
 		form.reset();
 	};
 
-	console.log(form.formState.errors)
+	console.log(form.formState.errors);
 
 	return (
 		<div className="flex justify-center py-10">
@@ -211,7 +211,9 @@ const CompanyRegister = () => {
 										</InputGroupAddon>
 									</InputGroup>
 								</FormControl>
-								<FormDescription>Email will be used for account notifications and communications.</FormDescription>
+								<FormDescription>
+									Email will be used for account notifications and communications.
+								</FormDescription>
 								<FormMessage />
 							</FormItem>
 						)}

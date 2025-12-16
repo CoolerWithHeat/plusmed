@@ -22,8 +22,9 @@
 		"sign-up": "Регистрация"
 	},
 	"common": {
-		"loading": "Yuklanmoqda...",
+		"loading": "Загрузка...",
 		"search": {},
+		"yil" :"год",
 		"filter": {
 			"filterDrawerTitle": "Фильтры",
 			"specialistsRefiner": "Настройка фильтра специалистов",

@@ -24,6 +24,7 @@
 	"common": {
 		"loading": "Yuklanmoqda...",
 		"search": {},
+		"yil": "yil",
 		"filter": {
 			"filterDrawerTitle": "Filtrlar",
 			"specialistsRefiner": "Mutaxassislar filtrini sozlash",
