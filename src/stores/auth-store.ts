@@ -9,7 +9,10 @@ interface AuthState {
 		accessToken: string;
 		setAccessToken: (accessToken: string) => void;
 		resetAccessToken: () => void;
+
 		reset: () => void;
+		isAuthenticated: boolean;
+		setIsAuthenticated: (isAuthenticated: boolean) => void;
 	};
 }
 
@@ -18,6 +21,9 @@ export const useAuthStore = create<AuthState>()((set) => {
 	const initToken = cookieState ? JSON.parse(cookieState) : "";
 	return {
 		auth: {
+			isAuthenticated: false,
+			setIsAuthenticated: (isAuthenticated) =>
+				set((state) => ({ ...state, auth: { ...state.auth, isAuthenticated } })),
 			user: null,
 			setUser: (user) =>
 				set((state) => ({ ...state, auth: { ...state.auth, user } })),
