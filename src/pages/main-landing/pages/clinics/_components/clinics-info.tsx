@@ -21,14 +21,14 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 
 	if (isLoading) {
 		return (
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-2">
-				{Array.from({ length: 6 }).map((_, i) => (
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-3">
+				{Array.from({ length: 9 }).map((_, i) => (
 					<div
 						key={i}
-						className="w-full border border-foreground h-full rounded-lg p-3 space-y-2"
+						className="w-full border border-gray-200 h-full rounded-lg p-3 space-y-2"
 					>
 						<SkeletonLoader />
-						<div className="border-t border-foreground w-full"></div>
+						<div className="border-t border-gray-200 w-full"></div>
 						<SkeletonLoader />
 					</div>
 				))}
@@ -51,10 +51,10 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 				<div
 					key={clinic.id}
 					onClick={() => navigate(`/clinics/${clinic.slug}`)}
-					className="w-full border border-foreground h-full rounded-lg p-3 space-y-2"
+					className="w-full border h-full rounded-lg p-3 space-y-2"
 				>
 					<h2 className="font-montserrat font-semibold text-base">{clinic.name}</h2>
-					<div className="border-t border-foreground w-full"></div>
+					<div className="border-t w-full"></div>
 
 					<div className="flex flex-row space-x-9">
 						<p className="text-sm text-[#000D2480]">

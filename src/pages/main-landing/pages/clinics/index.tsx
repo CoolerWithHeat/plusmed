@@ -1,6 +1,12 @@
-import { Search } from "lucide-react";
+import { MoveRight, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+} from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { Input } from "@/components/ui/input";
 import { RatePagination } from "@/components/ui/rate-pagination";
@@ -63,7 +69,19 @@ export default function Clinics() {
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto py-2 space-y-8">
+			<div className="container mx-auto py-3 space-y-3">
+				<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+							</BreadcrumbItem>
+							<MoveRight size={12} />
+							<BreadcrumbItem className="text-sm text-foreground">
+								{t("navigationLinks.clinics")}
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+
 				<h2 className="text-xl font-montserrat font-semibold">
 					{t("landing-parts.clinics.title")}
 				</h2>

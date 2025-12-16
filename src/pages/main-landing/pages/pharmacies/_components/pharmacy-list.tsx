@@ -20,7 +20,7 @@ export default function PharmacyList({
 				<div
 					key={index}
 					onClick={() => navigate(`/pharmacies/${pharmacy.id}`)}
-					className="relative w-full  px-4 py-4 border border-foreground rounded-2xl space-y-2"
+					className="relative w-full  px-4 py-4 border rounded-2xl space-y-2"
 				>
 					{/* Контент карточки */}
 					<h2 className="text-foreground text-base font-semibold font-montserrat">
