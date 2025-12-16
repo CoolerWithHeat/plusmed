@@ -19,6 +19,9 @@
 	},
 	"common": {
 		"loading": "Loading...",
+		"search": {
+			"clearSearch": "Clear Search"
+		},
 		"yil": "year",
 		"filter": {
 			"filterDrawerTitle": "Filters",
@@ -133,7 +136,9 @@
 			"all-specialists": "All experts",
 			"profession": "Profession",
 			"profession-selector": "Select profession type",
-			"search-doctor": "Search doctor"
+			"search-doctor": "Search doctor",
+			"no-doctors-search": "No doctors found for your search",
+			"no-doctors-search-description": "Try using different keywords or clear your search"
 		},
 		"pharmacies": {
 			"title": "All pharmacies",

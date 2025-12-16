@@ -23,7 +23,9 @@
 	},
 	"common": {
 		"loading": "Загрузка...",
-		"search": {},
+		"search": {
+			"clearSearch": "Очистить поиск"
+		},
 		"yil" :"год",
 		"filter": {
 			"filterDrawerTitle": "Фильтры",
@@ -133,7 +135,9 @@
 			"all-specialists": "Все эксперты",
 			"profession": "Профессия",
 			"profession-selector": "Выберите тип профессии",
-			"search-doctor": "Поиск врача"
+			"search-doctor": "Поиск врача",
+			"no-doctors-search": "Врачи не найдены по вашему запросу",
+			"no-doctors-search-description": "Попробуйте использовать другие ключевые слова или очистите поиск"
 		},
 		"pharmacies": {
 			"title": "Все аптеки",

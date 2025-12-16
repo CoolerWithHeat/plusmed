@@ -23,7 +23,9 @@
 	},
 	"common": {
 		"loading": "Yuklanmoqda...",
-		"search": {},
+		"search": {
+			"clearSearch": "Qidiruvni tozalash"
+		},
 		"yil": "yil",
 		"filter": {
 			"filterDrawerTitle": "Filtrlar",
@@ -520,7 +522,9 @@
 			"all-specialists": "Barcha mutaxassislar",
 			"profession": "Kasb",
 			"profession-selector": "Kasb turini tanlang",
-			"search-doctor": "Shifokor qidirish"
+			"search-doctor": "Shifokor qidirish",
+			"no-doctors-search": "Qidiruv bo'yicha shifokorlar topilmadi",
+			"no-doctors-search-description": "Boshqa kalit so'zlardan foydalanib ko'ring yoki qidiruvni tozalang"
 		},
 		"pharmacies": {
 			"title": "Barcha dorixonalar",
