@@ -21,6 +21,7 @@ import {
 import {
 	Form,
 	FormControl,
+	FormDescription,
 	FormField,
 	FormItem,
 	FormLabel,
@@ -42,6 +43,7 @@ const CompanyRegister = () => {
 
 	const form = useForm<ICompanySchema>({
 		resolver: zodResolver(companySchema(t)),
+		mode: 'onChange',
 		defaultValues: {
 			companyType: undefined,
 			companyName: "",
@@ -64,14 +66,16 @@ const CompanyRegister = () => {
 		form.reset();
 	};
 
+	console.log(form.formState.errors)
+
 	return (
 		<div className="flex justify-center py-10">
 			<Form {...form}>
 				<form
 					onSubmit={form.handleSubmit(onSubmit)}
-					className="flex flex-col w-full max-w-lg space-y-5"
+					className="flex flex-col w-full max-w-lg space-y-8"
 				>
-					<div className="flex justify-center text-2xl">
+					<div className="flex justify-center text-2xl font-semibold font-montserrat">
 						<h1>Company registration</h1>
 					</div>
 
@@ -81,7 +85,7 @@ const CompanyRegister = () => {
 						render={({ field }) => (
 							<FormItem>
 								<FormLabel>Select company type</FormLabel>
-								<Select onValueChange={field.onChange} defaultValue={field.value}>
+								<Select onValueChange={field.onChange} value={field.value}>
 									<FormControl>
 										<SelectTrigger className="w-full">
 											<SelectValue placeholder="Select company type" />
@@ -198,6 +202,7 @@ const CompanyRegister = () => {
 									<InputGroup>
 										<InputGroupInput
 											type="email"
+											autoComplete="off"
 											placeholder="Enter your email"
 											{...field}
 										/>
@@ -206,6 +211,7 @@ const CompanyRegister = () => {
 										</InputGroupAddon>
 									</InputGroup>
 								</FormControl>
+								<FormDescription>Email will be used for account notifications and communications.</FormDescription>
 								<FormMessage />
 							</FormItem>
 						)}
@@ -318,7 +324,7 @@ const CompanyRegister = () => {
 					<div className="pt-4 flex justify-center">
 						<Button
 							type="submit"
-							className="w-auto h-12"
+							className="w-auto"
 							disabled={form.formState.isSubmitting}
 						>
 							{form.formState.isSubmitting ? "Creating..." : "Create Company Profile"}

@@ -1,5 +1,6 @@
 /** @format */
 import type { TFunction } from "i18next";
+import { isValidPhoneNumber } from "react-phone-number-input";
 import { z } from "zod";
 
 enum CompanyTypeEnum {
@@ -22,7 +23,11 @@ export const companySchema = (t: TFunction) =>
 		officeAddress: z
 			.string()
 			.min(5, "Office address must be at least 5 characters"),
-		phoneNumber: z.string().min(10, "Please enter a valid phone number"),
+		phoneNumber: z
+			.string({ error: t("Tel raqam notog'ri") })
+			.refine((data) => isValidPhoneNumber(data), {
+				message: t("Telefon raqam noto'g'ri"),
+			}),
 		email: z.string().email("Please enter a valid email address"),
 		inn: z
 			.string()
