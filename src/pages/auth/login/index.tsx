@@ -52,13 +52,13 @@ export default function LoginPage() {
 				{t("auth.login.text")}
 			</p>
 			<Form {...form}>
-				<form onSubmit={form.handleSubmit(onSubmit)}>
+				<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
 					<FormField
 						name="mobileNumber"
 						control={form.control}
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel>{t("auth.login.inputPhone")}</FormLabel>
+								<FormLabel className="font-sans font-semibold text-foreground">{t("auth.login.inputPhone")}</FormLabel>
 								<FormControl>
 									<PhoneInput variant='outline' value={field.value} onChange={field.onChange} />
 								</FormControl>
@@ -66,6 +66,7 @@ export default function LoginPage() {
 							</FormItem>
 						)}
 					/>
+					
 					<Button
 						type="submit"
 						size={"xl"}
