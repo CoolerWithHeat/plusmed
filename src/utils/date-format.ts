@@ -46,3 +46,8 @@ export function formatLocalizedDate(
 export function formatDateDDMMYYYY(date: string | Date) {
 	return format(date, "dd-MM-yyyy");
 }
+
+export function formatToYYYYMMDD(date: string | Date): string {
+  return format(new Date(date), 'yyyy-MM-dd');
+}
+
