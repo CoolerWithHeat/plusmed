@@ -22,7 +22,23 @@
     "sign-up": "Roʻyxatdan oʻtish"
   },
   "common": {
-    "loading": "Yuklanmoqda..."
+    "loading": "Yuklanmoqda...",
+    "search": {},
+    "filter": {
+      "filterDrawerTitle": "Filtrlar",
+      "specialistsRefiner": "Mutaxassislar filtrini sozlash",
+      "byRating": "Reyting bo'yicha",
+      "byPrice": "Narx bo'yicha",
+      "byExperience": "Tajriba bo'yicha",
+      "byReview": "Sharhlar bo'yicha",
+      "consultationPrice": "Konsultatsiya narxi (1 daqiqa / UZS)",
+      "consultationType": "Konsultatsiya turi",
+      "offline": "Offline",
+      "online": "Online",
+      "doctorRating": "Shifokor reytingi",
+      "clearAll": "Barchasini tozalash",
+      "apply": "Qo'llash"
+    }
   },
   "layout": {
     "footer": {
@@ -522,7 +538,6 @@
       "title": "Barcha clinikalar"
     },
     "clinics-details": {
-
       "name": "Nomi",
       "updated": "Yangilandi",
       "description": "Tavsif",
