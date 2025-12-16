@@ -48,7 +48,7 @@ export default function ScheduleAppointmentPage() {
 			sort: 1,
 			date: formatDateDDMMYYYY(today),
 			page: Number(page),
-			speciality: queryParams.profession ? [queryParams.profession] : [],
+			specialityCode: queryParams.profession ? [queryParams.profession] : [],
 		});
 	}, [queryParams, mutateAsync, page, take]);
 

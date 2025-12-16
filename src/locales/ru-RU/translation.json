@@ -176,8 +176,8 @@
       "ratings": "оценок",
       "filter-by-ratings": "Фильтр по оценкам",
       "rate-doctor": "Оцените врача",
-      "submit-feedback": "Оставить отзыв",
-      "rating-filter": {
+      "submit-feedback": "Оставить отзыв",      "rating-submitted": "Ваша оценка успешно отправлена!",
+      "rating-error": "Произошла ошибка. Попробуйте еще раз.",      "rating-filter": {
         "excellent": "Отлично",
         "good": "Хорошо",
         "average": "Средне",
@@ -198,6 +198,8 @@
         "work-history": "История работы"
       },
       "reviews": {
+        "title": "Отзывы",
+        "no-reviews": "Пока нет отзывов",
         "show-more": "Показать больше",
         "show-less": "Показать меньше"
       },

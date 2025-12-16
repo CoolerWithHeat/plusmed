@@ -15,12 +15,46 @@ interface IFetchDoctorsBySearchParams {
 	pageSize: number;
 	rating: number;
 	sort: number;
-	speciality: Array<string>;
+	specialityCode: Array<string>;
 }
 
 interface IFetchDoctorsFindOne {
 	id: string;
 	date: string;
+}
+
+interface IFetchDoctorFeedbacksParams {
+	doctorId: number;
+	page: number;
+	size: number;
+	isPublic: boolean;
+	rating?: number;
+}
+
+interface DoctorFeedbackRaw {
+	id?: number;
+	patient_name: string;
+	feedback_text: string;
+	rating: number;
+	createdDate: string;
+}
+
+interface DoctorFeedbacksApiResponse {
+	count: number;
+	feedbacks: DoctorFeedbackRaw[];
+}
+
+export interface DoctorFeedback {
+	id: number;
+	patientName: string;
+	comment: string;
+	rating: number;
+	createdDate: string;
+}
+
+export interface DoctorFeedbacksResponse {
+	feedbacks: DoctorFeedback[];
+	totalElements: number;
 }
 
 export class DoctorsAPI {
@@ -51,6 +85,52 @@ export class DoctorsAPI {
 			queryKey: ["doctor-info", params],
 			enabled: !!params.id,
 			queryFn: () => DoctorsAPI.getDoctorInfo(params),
+		});
+	}
+
+	public static async getDoctorFeedbacks(
+		params: IFetchDoctorFeedbacksParams,
+	): Promise<DoctorFeedbacksResponse> {
+		const response = await apiConfig.post("/patient/getDoctorFeedbacks", params);
+		const apiData: DoctorFeedbacksApiResponse = response.data?.data;
+		
+		if (!apiData) {
+			return { feedbacks: [], totalElements: 0 };
+		}
+		
+		return {
+			feedbacks: apiData.feedbacks.map((feedback, index) => ({
+				id: feedback.id || index,
+				patientName: feedback.patient_name,
+				comment: feedback.feedback_text,
+				rating: feedback.rating,
+				createdDate: feedback.createdDate,
+			})),
+			totalElements: apiData.count,
+		};
+	}
+
+	public useFetchDoctorFeedbacks(params: IFetchDoctorFeedbacksParams) {
+		return useQuery<DoctorFeedbacksResponse>({
+			queryKey: ["doctor-feedbacks", params],
+			enabled: !!params.doctorId,
+			queryFn: () => DoctorsAPI.getDoctorFeedbacks(params),
+		});
+	}
+
+	public static async submitDoctorRating(params: {
+		doctorId: number;
+		rating: number;
+		comment?: string;
+	}): Promise<void> {
+		await apiConfig.post("/patient/submitFeedback", params);
+	}
+
+	public useSubmitDoctorRating() {
+		return useMutation({
+			mutationKey: ["submit-doctor-rating"],
+			mutationFn: (params: { doctorId: number; rating: number; comment?: string }) =>
+				DoctorsAPI.submitDoctorRating(params),
 		});
 	}
 }

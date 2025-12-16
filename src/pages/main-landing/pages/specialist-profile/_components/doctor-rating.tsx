@@ -1,10 +1,15 @@
 import { Star } from "lucide-react";
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
 import { useDoctorStore } from "../_store/doctor-store";
+import { DoctorsAPI } from "@/services/docstors";
+import { toast } from "sonner";
+
+const { useFetchDoctorFeedbacks, useSubmitDoctorRating } = new DoctorsAPI();
 
 interface RatingFilter {
 	label: string;
@@ -16,9 +21,18 @@ interface RatingFilter {
 
 export function DoctorRating() {
 	const { t } = useTranslation();
-	const { selectedDoctor } = useDoctorStore();
-	const [selectedFilter, setSelectedFilter] = useState<string>("5");
+	const queryClient = useQueryClient();
+	const { selectedDoctor, selectedRatingFilter, setSelectedRatingFilter } = useDoctorStore();
 	const [userRating, setUserRating] = useState<number>(4);
+
+	const { data: feedbacksData } = useFetchDoctorFeedbacks({
+		doctorId: selectedDoctor?.id || 0,
+		page: 0,
+		size: 1,
+		isPublic: true,
+	});
+
+	const { mutate: submitRating, isPending: isSubmitting } = useSubmitDoctorRating();
 
 	const filters = useMemo<RatingFilter[]>(() => {
 		if (!selectedDoctor) return [];
@@ -46,11 +60,34 @@ export function DoctorRating() {
 	}, [selectedDoctor, t]);
 
 	const handleFilterChange = (value: string) => {
-		setSelectedFilter(value);
+		const rating = Number(value);
+		// Toggle filter: if same rating is clicked, clear filter
+		if (selectedRatingFilter === rating) {
+			setSelectedRatingFilter(undefined);
+		} else {
+			setSelectedRatingFilter(rating);
+		}
 	};
 
 	const handleRatingSubmit = () => {
-		console.log("Submitting rating:", userRating);
+		if (!selectedDoctor) return;
+		
+		submitRating(
+			{
+				doctorId: selectedDoctor.id,
+				rating: userRating,
+			},
+			{
+				onSuccess: () => {
+					toast.success(t("landing-parts.doctor-profile.rating-submitted"));
+					// Invalidate feedbacks to refetch
+					queryClient.invalidateQueries({ queryKey: ["doctor-feedbacks"] });
+				},
+				onError: () => {
+					toast.error(t("landing-parts.doctor-profile.rating-error"));
+				},
+			},
+		);
 	};
 
 	if (!selectedDoctor) {
@@ -59,6 +96,7 @@ export function DoctorRating() {
 
 	const averageRating = selectedDoctor.rating || 0;
 	const totalRatings = selectedDoctor.ratingCount || 0;
+	const totalReviews = feedbacksData?.totalElements || 0;
 
 	return (
 		<div className="container grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6">
@@ -83,9 +121,14 @@ export function DoctorRating() {
 							/>
 						))}
 					</div>
-					<p className="text-sm text-muted-foreground pt-2">
-						{totalRatings} {t("landing-parts.doctor-profile.ratings")}
-					</p>
+					<div className="pt-2 space-y-1">
+						<p className="text-sm text-muted-foreground">
+							{totalReviews} {t("landing-parts.doctor-profile.reviews.title").toLowerCase()}
+						</p>
+						<p className="text-sm text-muted-foreground">
+							{totalRatings} {t("landing-parts.doctor-profile.ratings")}
+						</p>
+					</div>
 				</div>
 			</div>
 
@@ -101,7 +144,7 @@ export function DoctorRating() {
 								onClick={() => handleFilterChange(filter.value)}
 								className="size-5 rounded-full border-2 flex items-center justify-center transition-all shrink-0 border-danger"
 							>
-								{selectedFilter === filter.value && (
+								{selectedRatingFilter === filter.rating && (
 									<div className="size-2.5 rounded-full bg-danger" />
 								)}
 							</button>
@@ -139,10 +182,11 @@ export function DoctorRating() {
 					</div>
 					<Button
 						onClick={handleRatingSubmit}
+						disabled={isSubmitting}
 						className="w-full rounded-xl py-2.5 text-base font-medium bg-danger hover:bg-danger/90 text-white"
 						size="lg"
 					>
-						{t("landing-parts.doctor-profile.submit-feedback")}
+						{isSubmitting ? "..." : t("landing-parts.doctor-profile.submit-feedback")}
 					</Button>
 				</div>
 			</div>
