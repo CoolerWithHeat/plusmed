@@ -1,5 +1,4 @@
 /** @format */
-
 import type { CompanyFormData } from "@/types/company-form-data";
 import { useMutation } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
@@ -9,11 +8,12 @@ export class CompanyRegistrationAPI {
     return useMutation({
       mutationKey: ["company-request"],
       mutationFn: async (data: CompanyFormData) => {
-        apiConfig.post(`/clinic/add`, data, {
+        const response = await apiConfig.post("/clinic/add", data, {
           headers: {
             "Content-Type": "multipart/form-data",
           },
         });
+        return response.data;
       },
     });
   }

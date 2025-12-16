@@ -1,7 +1,6 @@
 /** @format */
-
 import { Button } from "@/components";
-import { X } from "lucide-react";
+import { CloudUpload, X } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 
@@ -25,33 +24,36 @@ const FileDropzone = () => {
     multiple: false,
   });
 
-  const handleRemove = () => {
+  const handleRemove = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Prevent triggering dropzone click
     setFile(null);
   };
 
   return (
     <div className='space-y-4'>
-      <div
-        {...getRootProps()}
-        className='cursor-pointer rounded-lg border-2 border-dashed p-6 text-center'>
+      <div {...getRootProps()} className='cursor-pointer'>
         <input {...getInputProps()} />
-        <p>Drag & drop files here, or click to select</p>
+
+        <p className='flex items-center gap-2'>
+          <CloudUpload className='h-10 w-10 text-white bg-primary border p-2 rounded-full' />
+
+          <span>Upload Certificates</span>
+        </p>
       </div>
 
       {file && (
-        <div className='flex items-center justify-between rounded-md border p-3'>
+        <div className='relative flex items-center justify-between rounded-md border p-3'>
           <div>
             <p className='text-sm font-medium'>{file.name}</p>
             <p className='text-xs text-muted-foreground'>
               {(file.size / 1024).toFixed(2)} KB
             </p>
           </div>
-
           <Button
-            size={"icon-xs"}
+            size='icon-xs'
             type='button'
             onClick={handleRemove}
-            className='absolute top-2 right-2  text-white rounded-full bg-red-600'>
+            className='text-white rounded-full bg-red-600 hover:bg-red-700'>
             <X size={16} />
           </Button>
         </div>

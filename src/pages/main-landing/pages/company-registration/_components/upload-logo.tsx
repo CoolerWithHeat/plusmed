@@ -1,7 +1,7 @@
 /** @format */
 
 import { Button } from "@/components";
-import { X } from "lucide-react";
+import { CloudUpload, X } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 
@@ -32,14 +32,17 @@ const ImageDropzone = () => {
   return (
     <div {...getRootProps()} className='text-center cursor-pointer'>
       <input {...getInputProps()} />
-      <p>Drag & drop images here, or click to select</p>
+      <p className='flex items-center gap-2 '>
+        <CloudUpload className='h-10 w-10 text-white bg-primary border p-2 rounded-full' />
+        <span>Upload Logo</span>
+      </p>
 
       {file && (
         <div className='relative inline-block mt-4'>
           <img
             src={URL.createObjectURL(file)}
             alt={file.name}
-            className='max-w-full max-h-96'
+            className='max-w-full max-h-96 rounded-xl'
             onLoad={(e) => {}}
           />
           <Button
@@ -49,7 +52,7 @@ const ImageDropzone = () => {
               e.stopPropagation();
               discardImage();
             }}
-            className='absolute top-2 right-2  text-white rounded-full bg-red-600'
+            className='absolute top-2 right-2  text-white rounded-full '
             aria-label='Discard image'>
             <X size={16} />
           </Button>
