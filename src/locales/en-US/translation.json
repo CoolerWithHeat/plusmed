@@ -19,6 +19,7 @@
 	},
 	"common": {
 		"loading": "Loading...",
+		"yil": "year",
 		"filter": {
 			"filterDrawerTitle": "Filters",
 			"specialistsRefiner": "Specialists refiner drawer",
@@ -137,7 +138,9 @@
 		"pharmacies": {
 			"title": "All pharmacies",
 			"work-hours": "Work Hours",
-			"address": "Address"
+			"address": "Address",
+			"search-pharmacy": "Search pharmacy",
+			"no-pharmacies": "No pharmacies found"
 		},
 		"pharmacies-details": {
 			"address": "Address",
@@ -173,6 +176,8 @@
 			"consultation-language": "Consultation language",
 			"consultation-price": "Consultation price",
 			"appointment-times": "Appointment times",
+			"available-times": "Available Times",
+			"no-available-times": "No available times for this date",
 			"updated": "Updated:",
 			"link-copied": "Link copied to clipboard!",
 			"rating": "Rating",

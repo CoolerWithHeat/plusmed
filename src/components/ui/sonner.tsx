@@ -10,7 +10,10 @@ import { Toaster as Sonner, type ToasterProps } from "sonner";
 const Toaster = ({ ...props }: ToasterProps) => {
 	return (
 		<Sonner
+			offset="7vh"
+			position="top-center"
 			className="toaster group"
+richColors
 			icons={{
 				success: <CircleCheckIcon className="size-4" />,
 				info: <InfoIcon className="size-4" />,

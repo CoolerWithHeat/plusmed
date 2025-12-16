@@ -22,8 +22,9 @@
 		"sign-up": "Регистрация"
 	},
 	"common": {
-		"loading": "Yuklanmoqda...",
+		"loading": "Загрузка...",
 		"search": {},
+		"yil" :"год",
 		"filter": {
 			"filterDrawerTitle": "Фильтры",
 			"specialistsRefiner": "Настройка фильтра специалистов",
@@ -137,7 +138,9 @@
 		"pharmacies": {
 			"title": "Все аптеки",
 			"work-hours": "Рабочие время",
-			"address": "Адрес"
+			"address": "Адрес",
+			"search-pharmacy": "Поиск аптеки",
+			"no-pharmacies": "Аптеки не найдены"
 		},
 		"pharmacies-details": {
 			"updated": "Обновлено",
@@ -168,8 +171,8 @@
 			"experience": "Опыт:",
 			"consultation-language": "Язык консультации",
 			"consultation-price": "Стоимость консультации",
-			"appointment-times": "Время приёма",
-			"updated": "Обновлено:",
+			"appointment-times": "Время приёма",			"available-times": "Доступное время",
+			"no-available-times": "Нет доступного времени для этой даты",			"updated": "Обновлено:",
 			"link-copied": "Ссылка скопирована!",
 			"rating": "Рейтинг",
 			"comments": "отзывов",

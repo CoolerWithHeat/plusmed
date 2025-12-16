@@ -1,6 +1,6 @@
 import { AxiosError } from "axios";
 import { MoveRight, Search, UserX } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
@@ -20,7 +20,9 @@ import {
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { AuthModalProvider } from "@/providers/auth/auth-modal-provider";
 import { DoctorsAPI } from "@/services/docstors";
+import { useAuthStore } from "@/stores/auth-store";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
@@ -32,6 +34,7 @@ const Specialists = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const { addQueryParams, queryParams } = useQueryParamUtils();
+
 	const [selectedProfession, setSelectedProfession] = useState<string>(
 		queryParams.profesion,
 	);
@@ -43,12 +46,30 @@ const Specialists = () => {
 
 	const { mutateAsync, data, isPending, error } = useFetchDoctorsByFilter();
 
-	// Use debounced value for search query
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,
 		500, // 500ms delay
 		{ leading: false },
 	);
+
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
+	const [showAuthModal, setShowAuthModal] = useState(false);
+	const hasShownAuthModal = useRef(false);
+
+	useEffect(() => {
+		if (!hasShownAuthModal.current) {
+			if (!isAuthenticated) {
+				setShowAuthModal(true);
+			}
+			hasShownAuthModal.current = true;
+		}
+
+		if (isAuthenticated && showAuthModal) {
+			setShowAuthModal(false);
+		}
+	}, [isAuthenticated, showAuthModal]);
 
 	// Effect to fetch data when query params change
 	useEffect(() => {
@@ -73,6 +94,14 @@ const Specialists = () => {
 	useEffect(() => {
 		setSelectedProfession(queryParams.profession);
 	}, [queryParams.profession]);
+
+	// Effect to reset hasShownAuthModal when component mounts (agar kerak bo'lsa)
+	useEffect(() => {
+		return () => {
+			// Komponent unmount bo'lganda reset qilish
+			hasShownAuthModal.current = false;
+		};
+	}, []);
 
 	function onValueChange(value: string) {
 		addQueryParams({ profession: value });
@@ -251,70 +280,72 @@ const Specialists = () => {
 	}
 
 	return (
-		<section className="overflow-hidden py-5">
-			<div className="container mx-auto space-y-4">
-				<div className="flex flex-col gap-4">
-					<Breadcrumb>
-						<BreadcrumbList>
-							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
-							</BreadcrumbItem>
-							<MoveRight size={12} />
-							<BreadcrumbItem className="text-sm text-foreground">
-								{t("navigationLinks.doctors")}
-							</BreadcrumbItem>
-						</BreadcrumbList>
-					</Breadcrumb>
+		<AuthModalProvider>
+			<section className="overflow-hidden py-5">
+				<div className="container mx-auto space-y-4">
+					<div className="flex flex-col gap-4">
+						<Breadcrumb>
+							<BreadcrumbList>
+								<BreadcrumbItem className="text-sm text-foreground">
+									<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+								</BreadcrumbItem>
+								<MoveRight size={12} />
+								<BreadcrumbItem className="text-sm text-foreground">
+									{t("navigationLinks.doctors")}
+								</BreadcrumbItem>
+							</BreadcrumbList>
+						</Breadcrumb>
 
-					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-						{t("landing-parts.specialists.all-specialists")}
-					</H2>
-				</div>
-
-				<form
-					onSubmit={handleSearchSubmit}
-					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
-				>
-					<InputGroup variant="filled" className="w-fit max-w-full">
-						<InputGroupInput
-							variant="filled"
-							placeholder={
-								t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
-							}
-							value={searchQuery}
-							onChange={handleSearchChange}
-							onKeyDown={handleKeyDown}
-						/>
-						<InputGroupAddon onClick={handleSearchSubmit}>
-							<Search className="cursor-pointer" />
-						</InputGroupAddon>
-					</InputGroup>
-					<div className="flex items-center gap-3 flex-shrink-0">
-						<SelectProfession
-							value={selectedProfession}
-							defaultValue={queryParams.profession}
-							onValueChange={(value) => onValueChange(value)}
-						/>
-						<RefinerDrawer isLoading={false} />
+						<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+							{t("landing-parts.specialists.all-specialists")}
+						</H2>
 					</div>
-				</form>
 
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-					{data?.doctorList?.map((expert) => (
-						<ExpertCard
-							key={expert.id}
-							actions={{
-								onChat: (id) => console.log("Chat:", id),
-								onCall: (id) => console.log("Call:", id),
-							}}
-							onClick={() => navigate(`/specialists/${expert.id}`)}
-							className="border border-[rgba(0, 13, 36, 0.1)]"
-							expertInfo={expert}
-						/>
-					))}
+					<form
+						onSubmit={handleSearchSubmit}
+						className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
+					>
+						<InputGroup variant="filled" className="w-fit max-w-full">
+							<InputGroupInput
+								variant="filled"
+								placeholder={
+									t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
+								}
+								value={searchQuery}
+								onChange={handleSearchChange}
+								onKeyDown={handleKeyDown}
+							/>
+							<InputGroupAddon onClick={handleSearchSubmit}>
+								<Search className="cursor-pointer" />
+							</InputGroupAddon>
+						</InputGroup>
+						<div className="flex items-center gap-3 flex-shrink-0">
+							<SelectProfession
+								value={selectedProfession}
+								defaultValue={queryParams.profession}
+								onValueChange={(value) => onValueChange(value)}
+							/>
+							<RefinerDrawer isLoading={false} />
+						</div>
+					</form>
+
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+						{data?.doctorList?.map((expert) => (
+							<ExpertCard
+								key={expert.id}
+								actions={{
+									onChat: (id) => console.log("Chat:", id),
+									onCall: (id) => console.log("Call:", id),
+								}}
+								onClick={() => navigate(`/specialists/${expert.id}`)}
+								className="border border-[rgba(0, 13, 36, 0.1)]"
+								expertInfo={expert}
+							/>
+						))}
+					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+		</AuthModalProvider>
 	);
 };
 

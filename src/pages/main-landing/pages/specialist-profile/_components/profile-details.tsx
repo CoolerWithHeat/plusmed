@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { useQueryClient } from "@tanstack/react-query";
 import { Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 import { mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { LANGUAGES } from "@/constants/locale";
+import { DoctorsAPI } from "@/services/docstors";
 import { formatDateLocal } from "@/utils/date-format";
 import { useDoctorStore } from "../_store/doctor-store";
 import UserProfileActions from "./user-profile-actions";
@@ -16,13 +20,35 @@ interface TimeSlot {
 	isBooked: boolean;
 }
 
+const doctorsAPI = new DoctorsAPI();
+
+const { useFetchDoctorAvailability } = doctorsAPI;
+
 export default function UserProfile() {
+	const queryClient = useQueryClient();
 	const { t } = useTranslation();
 	const { selectedDoctor } = useDoctorStore();
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
 
-	const timeSlots: TimeSlot[] = [];
+	const { id } = useParams<{ id: string }>() as { id: string };
+
+	const { data: availabilityData } = useFetchDoctorAvailability({
+		date:
+			selectedDate?.toISOString().split("T")[0] ||
+			new Date().toISOString().split("T")[0],
+		doctorId: id,
+	});
+
+	// Map API response to TimeSlot interface
+	// API returns an array with one object containing availableTimeSlots and bookedTimeSlots
+	const availabilityInfo = Array.isArray(availabilityData) ? availabilityData[0] : null;
+	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || []).map(
+		(timeSlot: string) => ({
+			time: timeSlot,
+			isBooked: (availabilityInfo?.bookedTimeSlots || []).includes(timeSlot),
+		}),
+	);
 
 	if (!selectedDoctor) {
 		return null;
@@ -32,7 +58,7 @@ export default function UserProfile() {
 	const imageUrl = selectedDoctor.profileImageUrl;
 	const gender = mapGender(selectedDoctor.gender as any);
 	const specializations = selectedDoctor.speciality;
-	const experience = `${selectedDoctor.experience} yil`;
+	const experience = `${selectedDoctor.experience} ${t("common.yil")}`;
 	const consultationPrice = {
 		duration: "1 daq",
 		amount: selectedDoctor.fee,
@@ -45,6 +71,13 @@ export default function UserProfile() {
 			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
 		),
 	);
+
+	function onSelect(date: Date) {
+		setSelectedDate(date);
+		queryClient.invalidateQueries({
+			queryKey: ["doctor-availability", id, date.toISOString().split("T")[0]],
+		});
+	}
 
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
@@ -147,37 +180,45 @@ export default function UserProfile() {
 								</div>
 							</div>
 
-							<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-6">
-								<div className="flex justify-start flex-shrink-0">
+							<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-8">
+								<div className="flex justify-center md:justify-start flex-shrink-0">
 									<Calendar
 										mode="single"
 										selected={selectedDate}
-										onSelect={setSelectedDate}
-										className="rounded-lg border border-gray-200 p-3"
+										disabled={{ before: new Date() }}
+										onSelect={(date) => onSelect(date!)}
+										className="rounded-xl border border-gray-200 shadow-sm p-3"
 									/>
 								</div>
 
 								<div className="flex-1 w-full">
-									<div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-5 gap-2">
-										{timeSlots.map((slot) => {
-											const isSelected = selectedTimeSlot === slot.time;
-											return (
-												<Button
-													key={slot.time}
-													variant="outline"
-													onClick={() => setSelectedTimeSlot(isSelected ? null : slot.time)}
-													className={`text-sm sm:text-base font-montserrat leading-[17px] h-11 rounded-full ${
-														slot.isBooked
-															? "!bg-[hsla(350,89%,48%,0.2)] !text-white !border-[hsla(350,89%,48%,0.2)] hover:!bg-[hsla(350,89%,48%,0.2)]"
-															: isSelected
-																? "!bg-primary !text-white !border-primary hover:!bg-primary"
-																: "!bg-white !text-black !border-gray-300 hover:!bg-gray-50"
-													}`}
-												>
-													{slot.time}
-												</Button>
-											);
-										})}
+									<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+										{timeSlots.length > 0 ? (
+											timeSlots.map((slot) => {
+												const isSelected = selectedTimeSlot === slot.time;
+												return (
+													<Button
+														key={slot.time}
+														variant="outline"
+														disabled={slot.isBooked}
+														onClick={() => setSelectedTimeSlot(isSelected ? null : slot.time)}
+														className={`font-montserrat font-medium text-sm sm:text-base leading-tight h-12 rounded-2xl transition-all duration-200 ${
+															slot.isBooked
+																? "!bg-red-50 !text-red-400 !border-red-200 cursor-not-allowed opacity-60"
+																: isSelected
+																	? "!bg-primary !text-white !border-primary hover:!bg-primary shadow-md scale-105"
+																	: "!bg-white !text-gray-700 !border-gray-300 hover:!bg-gray-50 hover:border-primary hover:shadow-sm"
+														}`}
+													>
+														{slot.time}
+													</Button>
+												);
+											})
+										) : (
+											<p className="col-span-full text-center text-gray-400 py-8 font-montserrat">
+												{t("landing-parts.doctor-profile.no-available-times")}
+											</p>
+										)}
 									</div>
 								</div>
 							</div>

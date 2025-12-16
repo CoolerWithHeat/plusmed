@@ -1,26 +1,36 @@
 import { Slot } from "@radix-ui/react-slot";
 import type { VariantProps } from "class-variance-authority";
+import { useTranslation } from "react-i18next";
 import { buttonVariants } from "@/lib/helpers/button-variants";
-
 import { cn } from "@/lib/utils";
+
+interface ButtonProps
+	extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+		VariantProps<typeof buttonVariants> {
+	asChild?: boolean;
+	isLoading?: boolean;
+}
 
 export function Button({
 	className,
 	variant,
 	size,
 	asChild = false,
+	isLoading = false,
 	...props
-}: React.ComponentProps<"button"> &
-	VariantProps<typeof buttonVariants> & {
-		asChild?: boolean;
-	}) {
+}: ButtonProps) {
 	const Comp = asChild ? Slot : "button";
+
+	const { t } = useTranslation();
 
 	return (
 		<Comp
 			data-slot="button"
 			className={cn(buttonVariants({ variant, size }), className)}
 			{...props}
-		/>
+			disabled={isLoading || props.disabled}
+		>
+			{isLoading ? <span>{t("common.loading")}</span> : props.children}
+		</Comp>
 	);
 }

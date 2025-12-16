@@ -82,11 +82,11 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 
 	const EXPERIENCE_OPTIONS = [
 		{ label: "Har qanday tajriba", value: "0" },
-		{ label: "1 + yil", value: "1" },
-		{ label: "3 + yil", value: "3" },
-		{ label: "5 + yil", value: "5" },
-		{ label: "10 + yil", value: "10" },
-		{ label: "15 + yil", value: "15" },
+		{ label: `1 + ${t("common.yil")}`, value: "1" },
+		{ label: `3 + ${t("common.yil")}`, value: "3" },
+		{ label: `5 + ${t("common.yil")}`, value: "5" },
+		{ label: `10 + ${t("common.yil")}`, value: "10" },
+		{ label: `15 + ${t("common.yil")}`, value: "15" },
 	] as const;
 
 	function onApply(values: ISpecialistsSchema): void {
