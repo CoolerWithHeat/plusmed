@@ -1,16 +1,26 @@
 import { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
-import { Card, CardContent } from "@/components";
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+	Card,
+	CardContent,
+} from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { FullScreenLoader } from "@/components/loader";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { NewsAPI } from "@/services/news";
 import { formatDateLocal } from "@/utils/date-format";
+import { MoveRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const { useGetNewsList } = new NewsAPI();
 
 export default function NewsPage() {
+	const { t } = useTranslation();
 	const { page, take } = usePagination();
 
 	const navigate = useNavigate();
@@ -28,13 +38,31 @@ export default function NewsPage() {
 		return <FullScreenLoader />;
 	}
 
-	if (error instanceof AxiosError) {
-		throw new Error(error?.response?.data?.message || "An error occupted !");
+	if ((error as unknown as AxiosError) instanceof AxiosError) {
+		throw new Error("An error occurred !");
 	}
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto">
+			<div className="container mx-auto space-y-4">
+				<div className="*:my-2">
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+							</BreadcrumbItem>
+							<MoveRight size={12} />
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/news">
+									{t("navigationLinks.news")}
+								</BreadcrumbLink>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+				</div>
+				<h2 className="text-foreground text-xl font-semibold font-montserrat">
+					{t("navigationLinks.news")}
+				</h2>
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
 					{newsData?.data?.object.map((news) => (
 						<Card

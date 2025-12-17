@@ -30,8 +30,8 @@ export interface DrugListParams {
 	categorySlug?: string;
 	producerCountry?: string;
 	producerCompany?: string;
-	page?: number;
-	limit?: number;
+	page?: string;
+	limit?: string;
 }
 
 export interface DrugInfoParams {
