@@ -34,7 +34,6 @@ export default function DrugDetails() {
 	const { useFetchDrugsList, useGetDrugCategories } = new DrugsAPI();
 
 	const { addQueryParams, queryParams, clearQueryParams } = useQueryParamUtils();
-	console.log(queryParams, "--- get query params", "--- 23 line");
 
 	const [selectedDrug, setSelectedDrug] = useState<string>(
 		queryParams.search,
@@ -88,7 +87,7 @@ export default function DrugDetails() {
 
 	return (
 		<PageWrapper className="min-h-screen bg-background space-y-4">
-			<div className="container mx-auto space-y-4">
+			<div className="container mx-auto space-y-4 py-8">
 				<div className="flex flex-col gap-4">
 					<Breadcrumb>
 						<BreadcrumbList>
@@ -122,7 +121,7 @@ export default function DrugDetails() {
 						className="w-fit max-w-full"
 					>
 						<InputGroupInput
-							disabled={false}
+							disabled={true}
 							variant="filled"
 							placeholder={
 								t("landing-parts.pages.drugs.searchTitle") || "Shifokor qidirish"
@@ -143,14 +142,14 @@ export default function DrugDetails() {
                 <div className="grid grid-cols-12 items-start gap-4">
 					<div className="col-span-9">
                         <div className="grid-cols-9 grid gap-4">
-                            {data?.data.object.map((drug) => (
+                            {data?.data?.object?.map((drug) => (
                                 <DragCard data={drug} key={drug.id} variant="row" />
                             ))}
                         </div>
-                        <RatePagination total={data?.data.object.length}/>
+                        <RatePagination total={data?.data?.object?.length}/>
 					</div>
-                    <div className="col-span-3 border h-[97.5vh] overflow-y-auto rounded-lg">
-                        <div className="sticky top-0 px-4 ">
+                    <div className="col-span-3 border  h-[97.5vh] overflow-y-auto rounded-lg mb-10">
+                        <div className="sticky top-0 px-4">
                             <ul className="">
                                 <h3 className="text-gray-500 sticky -top-0 bg-white py-3">{sections[0].title}</h3>
                                 {

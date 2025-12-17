@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils"
 import { Card } from "../ui/card"
 import type { Drug } from "@/types/drugs"
 
-const DragCard = ({ variant = 'row', data }: { variant?: "row" | "col", data?: Drug }) => {
+const DragCard = ({ data }: { variant?: "row" | "col", data?: Drug }) => {
     return (
         <Card className={cn("col-span-3 h-[150px] grid grid-cols-7 p-4 items-center")}>
             <div className={"col-span-2"}>

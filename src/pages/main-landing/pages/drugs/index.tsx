@@ -9,7 +9,6 @@ import {
 import { MoveRight, Search } from "lucide-react";
 import { DrugsAPI } from "@/services/drugs";
 import { useTranslation } from "react-i18next";
-import { FullScreenLoader } from "@/components/common/loader";
 import PageWrapper from "@/components/common/page-wrapper";
 import {
 	Breadcrumb,
@@ -18,6 +17,7 @@ import {
 	BreadcrumbList,
 } from "@/components";
 import { AxiosError } from "axios";
+import { FullScreenLoader } from "@/components/loader";
 
 interface DrugCategoryItem {
 	id: number;
@@ -78,8 +78,8 @@ const Drugs = () => {
 	const NUM_COLUMNS = 4;
 
 	return (
-		<PageWrapper className="min-h-screen bg-background">
-			<div className="container mx-auto space-y-4">
+		<PageWrapper className="min-h-screen bg-background py-8">
+			<div className="container mx-auto space-y-4 py-8">
 				<div className="flex flex-col items-start gap-4">
 					<Breadcrumb>
 						<BreadcrumbList>
