@@ -1,11 +1,10 @@
 import { CalendarX } from "lucide-react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { formatDateLocal } from "@/utils/date-format";
-import AppointmentDialog from "./appointment-dialog";
+import { useDialogStore } from "../_store/dialog-store";
 import type { TimeSlot } from "./time-slot.types";
 
 interface TimeSlotSelectionProps {
@@ -15,12 +14,6 @@ interface TimeSlotSelectionProps {
 	selectedTimeSlot: string | null;
 	setSelectedTimeSlot: (timeSlot: string | null) => void;
 	lastUpdatedDate?: string;
-	doctorName?: string;
-	doctorImage?: string;
-	specializations?: string[];
-	experience?: string;
-	consultationPrice?: string;
-	rating?: number;
 }
 
 export function TimeSlotSelection({
@@ -30,41 +23,19 @@ export function TimeSlotSelection({
 	selectedTimeSlot,
 	setSelectedTimeSlot,
 	lastUpdatedDate,
-	doctorName,
-	doctorImage,
-	specializations,
-	experience,
-	consultationPrice,
-	rating,
 }: TimeSlotSelectionProps) {
 	const { t } = useTranslation();
-	const [isDialogOpen, setIsDialogOpen] = useState(false);
-	const [dialogTimeSlot, setDialogTimeSlot] = useState<string | null>(null);
+	const { openAppointmentDialog } = useDialogStore();
 
 	const handleTimeSlotClick = (time: string) => {
 		setSelectedTimeSlot(time);
-		setDialogTimeSlot(time);
-		setIsDialogOpen(true);
+		openAppointmentDialog(selectedDate, time);
 	};
 
 
 
 	return (
 		<div className="w-full">
-			<AppointmentDialog
-				open={isDialogOpen}
-				onOpenChange={setIsDialogOpen}
-				doctorName={doctorName}
-				doctorImage={doctorImage}
-				specializations={specializations}
-				experience={experience}
-				consultationPrice={consultationPrice}
-				rating={rating}
-				selectedDate={selectedDate}
-				selectedTimeSlot={dialogTimeSlot}
-			>
-				<div />
-			</AppointmentDialog>
 			<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
 				<div className="flex flex-col mb-6">
 					<div className="flex flex-col md:flex-row md:items-center md:justify-between">

@@ -20,41 +20,36 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
 import { cn } from "@/lib/utils";
-import { defaultDoctorProfile } from "@/mock-data";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
+import { useDialogStore } from "../_store/dialog-store";
+import { useDoctorStore } from "../_store/doctor-store";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
 
 type BookingStep = "select-specialty" | "confirm-booking";
 
 interface BookingConfirmationDialogProps {
-	doctorName?: string;
-	doctorImage?: string;
-	specializations?: string[];
-	experience?: string;
-	consultationPrice?: string;
-	rating?: number;
-	selectedDate?: Date | null;
-	selectedTimeSlot?: string | null;
 	children: React.ReactNode;
-	open?: boolean;
-	onOpenChange?: (open: boolean) => void;
 	onConfirm?: (data: { specialtyId: number; symptoms: string }) => void;
 }
 
 export default function BookingConfirmationDialog({
-	doctorName = defaultDoctorProfile.name,
-	doctorImage = "/placeholder-doctor.png",
-	specializations = defaultDoctorProfile.specializations,
-	experience = defaultDoctorProfile.experience,
-	rating = 4.5,
 	children,
-	open,
-	onOpenChange,
 	onConfirm,
 }: BookingConfirmationDialogProps) {
 	const { t } = useTranslation();
+
+	// Get doctor data from store
+	const { selectedDoctor } = useDoctorStore();
+	const { isBookingDialogOpen, setBookingDialogOpen } = useDialogStore();
+
+	// Derive doctor info from store
+	const doctorName = selectedDoctor?.fullName || "Doctor";
+	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
+	const specializations = selectedDoctor?.speciality || [];
+	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
+	const rating = selectedDoctor?.rating || 4.5;
 
 	const [currentStep, setCurrentStep] = useState<BookingStep>("select-specialty");
 	const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<number | null>(null);
@@ -76,12 +71,12 @@ export default function BookingConfirmationDialog({
 
 	const handleOpenChange = useCallback(
 		(isOpen: boolean) => {
+			setBookingDialogOpen(isOpen);
 			if (!isOpen) {
 				resetState();
 			}
-			onOpenChange?.(isOpen);
 		},
-		[onOpenChange, resetState]
+		[setBookingDialogOpen, resetState]
 	);
 
 	useEffect(() => {
@@ -166,7 +161,7 @@ export default function BookingConfirmationDialog({
 											className={cn(
 												"w-[120px] h-[140px] rounded-3xl border transition-all duration-300 cursor-pointer py-4",
 												selectedSpecialtyId === specialty.id
-													? "border-primary bg-primary/5 shadow-md"
+													? "border-primary bg-primary/5"
 													: "border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background"
 											)}
 										>
@@ -265,7 +260,7 @@ export default function BookingConfirmationDialog({
 	const buttonLabels = getButtonLabels();
 
 	return (
-		<Dialog open={open} onOpenChange={handleOpenChange}>
+		<Dialog open={isBookingDialogOpen} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent
 				showCloseButton={false}

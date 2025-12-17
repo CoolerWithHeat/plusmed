@@ -21,30 +21,29 @@ import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
 import {
 	consultationPlans,
-	defaultDoctorProfile,
 	userCards,
 } from "@/mock-data";
+import { useDoctorStore } from "../_store/doctor-store";
 
 interface CallDialogProps {
-	doctorName?: string;
-	doctorImage?: string;
-	specializations?: string[];
-	experience?: string;
-	consultationPrice?: string;
-	rating?: number;
 	children: React.ReactNode;
 }
 
 export default function CallDialog({
-	doctorName = defaultDoctorProfile.name,
-	doctorImage = "/placeholder-doctor.png",
-	specializations = defaultDoctorProfile.specializations,
-	experience = defaultDoctorProfile.experience,
-	consultationPrice = `1 daq/ ${defaultDoctorProfile.consultationPrice.amount} ${defaultDoctorProfile.consultationPrice.currency}`,
-	rating = 4.5,
 	children,
 }: CallDialogProps) {
 	const { t } = useTranslation();
+
+	// Get doctor data from store
+	const { selectedDoctor } = useDoctorStore();
+
+	// Derive doctor info from store
+	const doctorName = selectedDoctor?.fullName || "Doctor";
+	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
+	const specializations = selectedDoctor?.speciality || [];
+	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
+	const consultationPrice = selectedDoctor ? `1 daq/ ${selectedDoctor.fee} UZS` : "1 daq/ 0 UZS";
+	const rating = selectedDoctor?.rating || 4.5;
 	const [selectedPlan, setSelectedPlan] = useState(consultationPlans[0].id);
 	const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
