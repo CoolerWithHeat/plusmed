@@ -7,6 +7,7 @@ import { mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { LANGUAGES } from "@/constants/locale";
 import { useDoctorStore } from "../_store/doctor-store";
+import AppointmentDialog from "./appointment-dialog";
 import { TimeSlotSelection } from "./time-slot-selection";
 import { useTimeSlotAvailability } from "./use-time-slot-availability";
 import UserProfileActions from "./user-profile-actions";
@@ -49,6 +50,9 @@ export default function UserProfile() {
 
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
+			<AppointmentDialog>
+				<div />
+			</AppointmentDialog>
 			<div className="mx-auto">
 				<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-8">
 					<div className="w-full flex flex-col items-start">
@@ -125,12 +129,7 @@ export default function UserProfile() {
 								</div>
 							</div>
 
-							<UserProfileActions
-								doctorName={name}
-								doctorImage={imageUrl}
-								specializations={specializations}
-								experience={experience}							rating={selectedDoctor.rating}
-							consultationPrice={`${consultationPrice.duration}/ ${consultationPrice.amount} ${consultationPrice.currency}`}							/>
+						<UserProfileActions />
 						</div>
 					</div>
 
@@ -140,12 +139,8 @@ export default function UserProfile() {
 						timeSlots={timeSlots}
 						selectedTimeSlot={selectedTimeSlot}
 						setSelectedTimeSlot={setSelectedTimeSlot}
-						lastUpdatedDate={selectedDoctor?.lastUpdatedDate}					doctorName={name}
-					doctorImage={imageUrl}
-					specializations={specializations}
-					experience={experience}
-					consultationPrice={`${consultationPrice.duration}/ ${consultationPrice.amount} ${consultationPrice.currency}`}
-					rating={selectedDoctor.rating} />
+					lastUpdatedDate={selectedDoctor?.lastUpdatedDate}
+				/>
 				</div>
 			</div>
 		</div>

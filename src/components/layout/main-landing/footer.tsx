@@ -145,7 +145,7 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
-									to="/symptoms"
+									to="/symptoms" 
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.symptoms")}

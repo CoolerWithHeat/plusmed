@@ -1,13 +1,21 @@
-import { ChevronRight } from "lucide-react";
+import { MoveRight } from "lucide-react";
 import { useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { NewsAPI } from "@/services/news";
+import {
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
+} from "@/components";
+import { useTranslation } from "react-i18next";
 
 const { useGetNewsList } = new NewsAPI();
 
 export default function NewsDetails() {
+	const { t } = useTranslation();
 	const { id } = useParams<{ id: string }>() as { id: string };
 
 	const { page, take } = usePagination();
@@ -27,17 +35,25 @@ export default function NewsDetails() {
 	return (
 		<PageWrapper className="min-h-screen bg-background">
 			<div className="container mx-auto">
-				<nav className="flex items-center gap-2 text-sm mb-8 text-muted-foreground">
-					<Link to="/" className="hover:text-foreground transition-colors">
-						Bosh sahifa
-					</Link>
-					<ChevronRight className="h-4 w-4" />
-					<Link to="/" className="hover:text-foreground transition-colors">
-						Yangiliklar
-					</Link>
-					<ChevronRight className="h-4 w-4" />
-					<span className="text-foreground">{newsItem?.title}</span>
-				</nav>
+				<div className="*:my-2">
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+							</BreadcrumbItem>
+							<MoveRight size={12} />
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/news">
+									{t("navigationLinks.news")}
+								</BreadcrumbLink>
+							</BreadcrumbItem>
+							<MoveRight size={12} />
+							<BreadcrumbItem className="text-sm text-foreground">
+								{newsItem?.title}
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+				</div>
 
 				<h1 className="text-4xl font-bold text-[oklch(0.4_0.15_265)] mb-8 text-center">
 					{newsItem?.content}
