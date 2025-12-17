@@ -9,7 +9,6 @@ import {
 	SelectValue,
 } from "@/components";
 import { DrugsAPI } from "@/services/drugs";
-import { useState } from "react";
 
 const { useGetProducerCountries } = new DrugsAPI();
 
@@ -25,7 +24,6 @@ export const SelectCountry = ({
 	onValueChange,
 }: SelectProfessionProps) => {
 	const { t } = useTranslation();
-    const [ countries, setCountries ] = useState<string[]>([]);
 	const { data, isLoading } = useGetProducerCountries();
     const allCountries = data?.data.flat() || [];
     
@@ -59,7 +57,7 @@ export const SelectCountry = ({
 							{t("common.loading")}...
 						</SelectItem>
 					) : (
-						allCountries.map((country, idx) => (
+						allCountries.map((country) => (
 							<SelectItem key={country} value={country}>
 								{country}
 							</SelectItem>

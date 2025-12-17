@@ -1,4 +1,3 @@
-import { useTranslation } from "react-i18next";
 import {
 	Select,
 	SelectContent,
@@ -20,10 +19,6 @@ const SelectFilterBy = ({
 	defaultValue,
 	onValueChange,
 }: SelectProfessionProps) => {
-	const { t } = useTranslation();
-
-    console.log(defaultValue);
-    
 
 	return (
 		<Select
