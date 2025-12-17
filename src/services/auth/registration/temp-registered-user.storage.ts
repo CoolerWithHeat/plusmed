@@ -1,0 +1,29 @@
+
+export interface TempRegisteredUser {
+	mobilePhoneNumber: string;
+}
+
+const STORAGE_KEY = "tempRegistredUser";
+
+export class TempRegisteredUserStorage {
+	save(user: TempRegisteredUser): void {
+		if (typeof window === "undefined") return;
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+	}
+
+	get tempRegisteredUser(): TempRegisteredUser | null {
+		if (typeof window === "undefined") return null;
+		const raw = localStorage.getItem(STORAGE_KEY);
+		if (!raw) return null;
+		try {
+			return JSON.parse(raw) as TempRegisteredUser;
+		} catch {
+			return null;
+		}
+	}
+
+	clear(): void {
+		if (typeof window === "undefined") return;
+		localStorage.removeItem(STORAGE_KEY);
+	}
+}
