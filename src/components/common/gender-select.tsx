@@ -38,7 +38,7 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
             onClick={() => handleSelect("male")}
             className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-l-md ${
               value === "male"
-                ? "text-blue-600 dark:text-blue-400"
+                ? "text-primary dark:text-primary"
                 : "text-gray-600 dark:text-gray-400"
             }`}
           >
