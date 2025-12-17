@@ -32,7 +32,7 @@ const CommonMap: React.FC<CommonMapProps> = ({
 	};
 
 	return (
-		<YMaps>
+		<YMaps enterprise query={{ apikey: "07f0619a-296f-4571-9910-cc4c50d68def" }}>
 			<Map
 				defaultState={{
 					center: center,

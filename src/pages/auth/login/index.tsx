@@ -19,14 +19,18 @@ import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type LoginSchemaType, loginSchema } from "./schema";
 
-const { useLogin } = new AuthService();
+const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
+	new AuthService();
 
 export default function LoginPage() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 
-	const { mutateAsync, isPending } = useLogin();
 	const loginSchemaInstance = loginSchema(t);
+	const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
+	const { mutateAsync: doctorLoginMutation } = useDoctorLogin();
+	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } =
+		useCheckPhoneNumber();
 
 	const form = useForm<LoginSchemaType>({
 		mode: "onChange",
@@ -34,16 +38,49 @@ export default function LoginPage() {
 	});
 
 	function onSubmit(values: LoginSchemaType) {
-		mutateAsync(values)
-			.then((response) => {
-				if (response.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
-					toast.error(response.message || "User not registered");
+		checkPhoneNumber({ mobileNumber: values.mobileNumber })
+			.then((checkPhoneNumberRes) => {
+				// Check on the invalid phone number
+				if (checkPhoneNumberRes.isInvalidNumber) {
+					toast.error("Invalid phone number");
+					return;
+				}
+
+				// Check on the registared phone number
+				if (!checkPhoneNumberRes.isRegistered) {
+					if (checkPhoneNumberRes.isPatient) {
+						patientLoginMutation({ mobileNumber: values.mobileNumber })
+							.then((result) => {
+								if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
+									toast.error(result.message || "User not registered");
+									return;
+								}
+
+								if (
+									result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified
+								) {
+									toast.success(result?.message || "Device not verified");
+								}
+							})
+							.catch((error) => {
+								console.error("Patient login error:", error);
+								toast.error("Failed to login as patient");
+							});
+					} else {
+						// Handle non-patient case
+
+						doctorLoginMutation({
+							mobileNumber: values.mobileNumber
+						})
+					}
 				}
 			})
 			.catch((error) => {
-				console.error("Login error:", error);
+				console.error("Phone check error:", error);
 			});
 	}
+
+	const isLoading = checkPhoneNumberPending || isPending;
 
 	return (
 		<div className="max-w-350 mx-auto p-0 flex flex-col space-y-3 mt-20 xl:mt-0">
@@ -77,8 +114,8 @@ export default function LoginPage() {
 						type="submit"
 						size={"xl"}
 						className="w-full rounded-xl text-base font-semibold  !mt-6 "
-						disabled={isPending}
-						isLoading={isPending}
+						disabled={isLoading}
+						isLoading={isLoading}
 					>
 						{t("auth.login.loginButton")}
 					</Button>
