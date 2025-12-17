@@ -1,10 +1,8 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 
-import type {
-	PaginatedResponse,
-} from "@/api-response";
-import type { PharmacyLocation } from "@/types/pharmacies";
 import { useMutation } from "@tanstack/react-query";
+import type { PaginatedResponse } from "@/api-response";
+import type { PharmacyLocation } from "@/types/pharmacies";
 import { apiConfig } from "../axios";
 
 interface IFetchPharmaciesBySearchParams {
@@ -16,7 +14,7 @@ interface IFetchPharmaciesBySearchParams {
 
 export class PharmaciesAPI {
 	public static async fetchPharmaciesBySearch(
-		params: IFetchPharmaciesBySearchParams
+		params: IFetchPharmaciesBySearchParams,
 	): Promise<PaginatedResponse<PharmacyLocation>> {
 		const requestData = {
 			name: params.name,
@@ -36,8 +34,10 @@ export class PharmaciesAPI {
 		});
 	}
 
-	public static async getPharmacy(params: { slug: string }): Promise<{ data: PharmacyLocation }> {
-        if (!params.slug) return Promise.reject("Slug is required");
+	public static async getPharmacy(params: {
+		slug: string;
+	}): Promise<{ data: PharmacyLocation }> {
+		if (!params.slug) return Promise.reject("Slug is required");
 
 		const response = await apiConfig.post("/v2/pharmacy/getPharmacy", params);
 		return response.data;
@@ -46,8 +46,7 @@ export class PharmaciesAPI {
 	public useFetchPharmacyFindOne(params: { slug: string }) {
 		return useMutation({
 			mutationKey: ["pharmacy-find-one", params],
-			mutationFn: (params: { slug: string }) =>
-				PharmaciesAPI.getPharmacy(params),
+			mutationFn: (params: { slug: string }) => PharmaciesAPI.getPharmacy(params),
 		});
 	}
 }

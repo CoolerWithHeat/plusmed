@@ -58,15 +58,21 @@ export default function LoginPage() {
 						control={form.control}
 						render={({ field }) => (
 							<FormItem>
-								<FormLabel className="font-sans font-semibold text-foreground">{t("auth.login.inputPhone")}</FormLabel>
+								<FormLabel className="font-sans font-semibold text-foreground">
+									{t("auth.login.inputPhone")}
+								</FormLabel>
 								<FormControl>
-									<PhoneInput variant='outline' value={field.value} onChange={field.onChange} />
+									<PhoneInput
+										variant="outline"
+										value={field.value}
+										onChange={field.onChange}
+									/>
 								</FormControl>
 								<FormMessage />
 							</FormItem>
 						)}
 					/>
-					
+
 					<Button
 						type="submit"
 						size={"xl"}

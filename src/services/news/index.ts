@@ -20,13 +20,13 @@ export class NewsAPI {
 
 	public static async fetchNewsList(
 		params: NewsListParams = {},
-	): Promise<ApiResponse<Array<News>>> {
-		const response = await apiConfig.get("/news/list", { params });
+	): Promise<ApiResponse<{ object: Array<News> }>> {
+		const response = await apiConfig.get("/news/list/common", { params });
 		return response.data;
 	}
 
 	public useGetNewsList(params: NewsListParams = {}) {
-		return useQuery<ApiResponse<Array<News>>>({
+		return useQuery<ApiResponse<{ object: Array<News> }>>({
 			queryKey: ["news-list", params.page, params.offset],
 			queryFn: () => NewsAPI.fetchNewsList(params),
 			staleTime: 5 * 60 * 1000,
@@ -35,16 +35,30 @@ export class NewsAPI {
 
 	public static async fetchCommonNewsList(
 		params: NewsListParams = {},
-	): Promise<ApiResponse<Array<News>>> {
+	): Promise<ApiResponse<{ object: Array<News> }>> {
 		const response = await apiConfig.get("/news/list/common", { params });
 		return response.data;
 	}
 
 	public useGetCommonNewsList(params: NewsListParams = {}) {
-		return useQuery<ApiResponse<Array<News>>>({
+		return useQuery<ApiResponse<{ object: Array<News> }>>({
 			queryKey: ["common-news-list", params.page, params.offset],
 			queryFn: () => NewsAPI.fetchCommonNewsList(params),
 			staleTime: 5 * 60 * 1000,
+		});
+	}
+
+	public static async getUniqNews(params: { id: string }) {
+		const response = await apiConfig.get("/news/get/common", { params });
+		return response.data;
+	}
+
+	public useGetUniqNewsQuery(params: { id: string }) {
+		return useQuery<ApiResponse<News>>({
+			queryKey: ["news-uniq", params.id],
+			queryFn: () => NewsAPI.getUniqNews(params),
+			staleTime: 5 * 60 * 1000, // 5 minutes cache
+			enabled: !!params.id,
 		});
 	}
 }

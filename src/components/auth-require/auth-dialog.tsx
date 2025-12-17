@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
 import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
 } from "@/components/ui/dialog";
 import { PhoneInput } from "../ui/phone-input";
 
@@ -24,10 +24,12 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 				</DialogHeader>
 
 				<div className="px-8 pb-8 space-y-4">
-					<PhoneInput variant='outline' />
+					<PhoneInput variant="outline" />
 				</div>
 
-				<Button size="xl" className="mx-8 mb-8">Войти</Button>
+				<Button size="xl" className="mx-8 mb-8">
+					Войти
+				</Button>
 			</DialogContent>
 		</Dialog>
 	);

@@ -10,6 +10,9 @@ export interface News {
 	views?: number;
 	summary?: string;
 	tags?: string[];
+	createdDate: string;
+	link?: string;
+	body: string;
 }
 
 export interface NewsListParams {

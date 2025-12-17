@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import { useQueryClient } from "@tanstack/react-query";
-import { Mars, Venus } from "lucide-react";
+import { CalendarX, Mars, Venus } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { mapGender } from "@/components/common/gender-mapper";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -40,9 +41,9 @@ export default function UserProfile() {
 		doctorId: id,
 	});
 
-	// Map API response to TimeSlot interface
-	// API returns an array with one object containing availableTimeSlots and bookedTimeSlots
-	const availabilityInfo = Array.isArray(availabilityData) ? availabilityData[0] : null;
+	const availabilityInfo = Array.isArray(availabilityData)
+		? availabilityData[0]
+		: null;
 	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || []).map(
 		(timeSlot: string) => ({
 			time: timeSlot,
@@ -192,9 +193,9 @@ export default function UserProfile() {
 								</div>
 
 								<div className="flex-1 w-full">
-									<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-										{timeSlots.length > 0 ? (
-											timeSlots.map((slot) => {
+									{timeSlots.length > 0 ? (
+										<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+											{timeSlots.map((slot) => {
 												const isSelected = selectedTimeSlot === slot.time;
 												return (
 													<Button
@@ -213,13 +214,16 @@ export default function UserProfile() {
 														{slot.time}
 													</Button>
 												);
-											})
-										) : (
-											<p className="col-span-full text-center text-gray-400 py-8 font-montserrat">
+											})}
+										</div>
+									) : (
+										<EmptyPlaceholder className="h-[300px]">
+											<EmptyPlaceholder.Icon icon={<CalendarX size={24} />} />
+											<EmptyPlaceholder.Title>
 												{t("landing-parts.doctor-profile.no-available-times")}
-											</p>
-										)}
-									</div>
+											</EmptyPlaceholder.Title>
+										</EmptyPlaceholder>
+									)}
 								</div>
 							</div>
 						</div>

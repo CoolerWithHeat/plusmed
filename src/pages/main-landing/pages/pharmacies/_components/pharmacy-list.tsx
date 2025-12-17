@@ -12,9 +12,9 @@ type PharmacyListProps = {
 export default function PharmacyList({
 	pharmacies,
 	isLoading,
-}: PharmacyListProps) {	
+}: PharmacyListProps) {
 	const { t } = useTranslation();
-	const navigate = useNavigate(); 
+	const navigate = useNavigate();
 
 	if (isLoading) {
 		return (

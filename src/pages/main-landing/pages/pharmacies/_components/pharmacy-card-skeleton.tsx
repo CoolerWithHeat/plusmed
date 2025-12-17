@@ -1,5 +1,5 @@
-import { Skeleton } from "@/components/ui/skeleton";
 import { Separator } from "@/components";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function PharmacyCardSkeleton() {
 	return (

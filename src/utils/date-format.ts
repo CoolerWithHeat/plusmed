@@ -48,6 +48,5 @@ export function formatDateDDMMYYYY(date: string | Date) {
 }
 
 export function formatToYYYYMMDD(date: string | Date): string {
-  return format(new Date(date), 'yyyy-MM-dd');
+	return format(new Date(date), "yyyy-MM-dd");
 }
-

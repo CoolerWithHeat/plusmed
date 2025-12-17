@@ -3,6 +3,7 @@ export interface ApiResponse<T> {
 	success: boolean;
 	message?: string;
 	timestamp?: string;
+	totalPages?: number;
 }
 
 export interface PaginatedResponse<T> {

@@ -25,7 +25,7 @@ export default function Map({ pharmacyInfo }: MapProps) {
 
 	return (
 		<div className="w-full h-[270px] rounded-lg border border-[#aeadad80] overflow-hidden">
-			<CommonMap 
+			<CommonMap
 				width="100%"
 				height="270px"
 				center={coordinates}
