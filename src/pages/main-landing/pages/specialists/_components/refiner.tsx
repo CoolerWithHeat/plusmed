@@ -117,7 +117,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 
 	return (
 		<Sheet>
-			<SheetTrigger disabled={isLoading} asChild>
+			<SheetTrigger disabled={isLoading} asChild >
 				<Button
 					variant="outline"
 					disabled={isLoading}
