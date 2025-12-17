@@ -24,7 +24,7 @@ function GlobalProvider(props: Props) {
 				<ReactQueryDevtools
 					position="top"
 					theme="light"
-					buttonPosition="top-left"
+					buttonPosition="bottom-left"
 				/>
 				<TooltipProvider>{children}</TooltipProvider>
 			</DirectionProvider>

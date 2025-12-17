@@ -89,6 +89,11 @@ export default {
 					border: "var(--sidebar-border)",
 					ring: "var(--sidebar-ring)",
 				},
+				message: {
+					received: "hsl(var(--message-received))",
+					sent: "hsl(var(--message-sent))",
+					"sent-foreground": "hsl(var(--message-sent-foreground))",
+				},
 			},
 
 			width: {
@@ -126,6 +131,12 @@ export default {
 				900: "900px",
 				px: "1px",
 			},
+
+			boxShadow: {
+				soft: "var(--shadow-soft)",
+				message: "var(--shadow-message)",
+			},
+
 			minWidth: {
 				500: "500px",
 				400: "400px",

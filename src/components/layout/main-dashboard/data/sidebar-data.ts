@@ -1,13 +1,12 @@
+import { CalendarIcon } from "@radix-ui/react-icons";
 import type { TFunction } from "i18next";
-import { HistoryIcon, Settings } from "lucide-react";
+import { HistoryIcon, MessageCircleIcon, Settings } from "lucide-react";
 import { nanoid } from "nanoid";
-import CalendarIcon from "@/components/icons/calendar";
 import Balance from "@/components/icons/dashboard/balance";
 import DoctorIcon from "@/components/icons/dashboard/doctor";
 import DocumentsIcon from "@/components/icons/dashboard/documents";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
 import RecipeIcon from "@/components/icons/dashboard/recipe";
-import MessageIcon from "@/components/icons/message";
 import type { SidebarData } from "../nav-item";
 
 export const sidebarData = (t: TFunction): SidebarData => {
@@ -38,7 +37,7 @@ export const sidebarData = (t: TFunction): SidebarData => {
 					{
 						title: t("navigationLinks.messages"),
 						url: "/dashboard/messages",
-						icon: MessageIcon,
+						icon: MessageCircleIcon,
 						id: "messages",
 					},
 					{
