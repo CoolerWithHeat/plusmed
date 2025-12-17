@@ -36,8 +36,7 @@ export function ChatArea({
 		.slice(0, 2);
 
 	return (
-		<div className="flex flex-col h-full bg-background">
-			{/* Header */}
+		<div className="flex flex-col bg-background">
 			<div className="flex items-center gap-3 p-4 bg-card border-b border-border shadow-soft">
 				<Avatar className="h-10 w-10 ring-2 ring-background">
 					<AvatarImage src={contactAvatar} alt={contactName} />

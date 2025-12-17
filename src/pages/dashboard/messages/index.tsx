@@ -119,7 +119,7 @@ export default function MessagesPage() {
 	);
 
 	return (
-			<div className="flex w-full overflow-hidden bg-background">
+			<div className="flex w-full overflow-hidden bg-background rounded-lg">
 				<div className="w-80 shrink-0 hidden md:block">
 					<ConversationList
 						conversations={mockConversations}

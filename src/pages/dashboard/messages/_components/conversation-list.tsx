@@ -23,10 +23,8 @@ export function ConversationList({
   onSelect,
 }: ConversationListProps) {
   return (
-    <div className="flex flex-col h-full bg-card border-r border-border">
-      {/* Header */}
+    <div className="flex flex-col h-full bg-card border-r border-border rounded-md">
       <div className="relative">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-primary" />
         <div className="p-4 pt-5">
           <h1 className="text-xl font-bold text-foreground">Conversations</h1>
         </div>

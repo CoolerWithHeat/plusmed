@@ -261,7 +261,7 @@ export function ChatInput({ onSendMessage }: ChatInputProps) {
 			<Button
 				size="icon"
 				onClick={message.trim() ? handleSend : undefined}
-				className="shrink-0 h-11 w-11 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-soft"
+				className="shrink-0 h-11 w-11 rounded-full !bg-primary !hover:bg-primary/90 text-primary-foreground shadow-soft"
 			>
 				{message.trim() ? (
 					<Send className="h-5 w-5" />
