@@ -690,7 +690,8 @@
 		},
 		"verfy_otp": {
 			"title": "Enter Code",
-			"text": "A verification code has been sent to your number **6556. Please enter the code below.",
+			"text": "A verification code has been sent to your number",
+			"givingNumber": "Please enter the code below.",
 			"expatriateTime": "Expiration time: ",
 			"submit_Button": "Verify"
 		}

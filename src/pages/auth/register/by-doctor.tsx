@@ -68,9 +68,17 @@ const ByDoctor = () => {
 					if (response.statusName === AuthLoginStatusCodeEnum.successfully_added) {
 						toast.success(response.data.message);
 						navigate(`/auth/verfy-sms`);
-					} else if (response.statusName === AuthLoginStatusCodeEnum.user_already_registered) {
+						localStorage.setItem(
+							"tempRegistredUser",
+							JSON.stringify({
+								mobilePhoneNumber: response?.data.mobileNumber,
+							}),
+						);
+					} else if (
+						response.statusName === AuthLoginStatusCodeEnum.user_already_registered
+					) {
 						toast.info(response.message);
-						navigate('/auth.login')
+						navigate("/auth.login");
 					}
 				},
 				onError: (err) => {
