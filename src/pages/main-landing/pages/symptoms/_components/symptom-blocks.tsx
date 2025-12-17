@@ -2,15 +2,13 @@ import { FullScreenLoader } from "@/components/loader";
 import { SymptomsService } from "@/services/symptoms";
 import CommonToggle from "./toggle-symptom-item";
 
-
+const apiSerive = new SymptomsService()
 
 const SymptomBlocks = () => {
-  const { data: symptoms, isLoading, error } = new SymptomsService().useFetchSymptomsList();
+  const { data: symptoms, isLoading, error } = apiSerive.useFetchSymptomsList();
 
   if (isLoading) return <FullScreenLoader/>;
   if (error) return <p>Ошибка при загрузке симптомов</p>;
-
-
 
   return (
     <div>

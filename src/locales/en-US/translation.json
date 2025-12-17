@@ -20,6 +20,10 @@
 	},
 	"common": {
 		"loading": "Loading...",
+		"cancel": "Cancel",
+		"back": "Back",
+		"continue": "Continue",
+		"confirm": "Confirm",
 		"search": {
 			"clearSearch": "Clear Search"
 		},
@@ -30,7 +34,7 @@
 			"byRating": "By rating",
 			"byPrice": "By price",
 			"byExperience": "Experience",
-      "SelectExperience": "Select experience",
+			"selectExperience": "Select experience",
 			"byReview": "By review",
 			"consultationPrice": "Consultation Price (1 min / UZS)",
 			"consultationType": "Consultation type",
@@ -182,6 +186,10 @@
 			"experience": "Experience:",
 			"consultation-language": "Consultation language",
 			"consultation-price": "Consultation price",
+			"select-specialty": "What bothers you?",
+			"selected-specialty": "Selected specialty",
+			"symptoms-description": "Describe your symptoms",
+			"symptoms-placeholder": "What are you complaining about? Describe your symptoms and condition in detail...",
 			"appointment-times": "Appointment times",
 			"available-times": "Available Times",
 			"no-available-times": "No available times for this date",
@@ -202,13 +210,16 @@
 				"unsatisfied": "Unsatisfactory",
 				"bad": "Bad"
 			},
+			"selected-time": "Selected Time",
+			"confirm-appointment": "Confirm Appointment",
 			"call-dialog": {
 				"consultation-rate": "1 minute medical consultation rate: 7,000 UZS",
-				"charge-per-minute": "7,000 UZS will be charged from your account per minute.",
-				"average-call-cost": "Average video call cost with doctor: 70,000 UZS",
+				"charge-per-minute": "7,000 UZS will be deducted from your account for each minute.",
+				"average-call-cost": "Average cost of video call with doctor: 70,000 UZS",
 				"total-balance": "Total balance",
 				"add-new-card": "Add new card",
-				"call-button": "Call"
+				"call-button": "Call",
+				"today": "Today"
 			},
 			"about-doctor": {
 				"title": "About the doctor",
@@ -664,7 +675,8 @@
 			"createAccaunt": "Already have an account?",
 			"or": "or",
 			"loginWithGoogle": "Sign up with Google",
-			"loginWithApple": "Sign up with Apple"
+			"loginWithApple": "Sign up with Apple",
+			"registerAcDoctor": "Register as doctor"
 		},
 		"register_by_doctor": {
 			"fullname": "Full name",

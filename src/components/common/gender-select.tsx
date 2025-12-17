@@ -3,85 +3,76 @@ import { useState } from "react";
 type Gender = "male" | "female";
 
 interface GenderSelectProps {
-	value?: Gender;
-	onChange?: (value: Gender) => void;
+  value?: Gender;
+  onChange?: (value: Gender) => void;
 }
 
 const GenderSelect: React.FC<GenderSelectProps> = ({
-	value: propValue,
-	onChange,
+  value: propValue,
+  onChange,
 }) => {
-	const [value, setValue] = useState<Gender>(propValue || "male");
+  const [value, setValue] = useState<Gender>(propValue || "male");
 
-	const handleSelect = (v: Gender) => {
-		setValue(v);
-		if (onChange) onChange(v);
-	};
+  const handleSelect = (v: Gender) => {
+    setValue(v);
+    if (onChange) onChange(v);
+  };
 
-	const index = value === "male" ? 0 : 1;
+  return (
+    <div className="w-full max-w-xs mx-auto">
+      <div className="relative bg-gray-100 dark:bg-gray-800 rounded-md p-1">
+        <div
+          aria-hidden
+          className="absolute inset-y-0.5 left-0.5 rounded-md bg-white dark:bg-gray-900 shadow-sm transform transition-all duration-200 ease-in-out"
+          style={{
+            width: "calc(50% - 1px)",
+            transform: `translateX(${value === "male" ? 0 : "100%"})`,
+          }}
+        />
 
-	return (
-		<div className="w-full max-w-sm mx-auto">
-			{/* Контейнер с ползунком */}
-			<div className="relative bg-[#F5F7FA] w-full rounded-xl py-1">
-				{/* Ползунок */}
-				<div
-					aria-hidden
-					className="absolute inset-y-1 left-1 rounded-xl bg-[#E90D331A] border border-pink-300 transform transition-all duration-300 ease-in-out"
-					style={{
-						width: `calc(50% - 5px)`,
-						transform: `translateX(${index * 100}%)`,
-					}}
-				/>
+        <div className="relative z-20 flex items-center">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={value === "male"}
+            onClick={() => handleSelect("male")}
+            className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-l-md ${
+              value === "male"
+                ? "text-blue-600 dark:text-blue-400"
+                : "text-gray-600 dark:text-gray-400"
+            }`}
+          >
+            
+            <span>Мужчина</span>
+          </button>
 
-				{/* Кнопки */}
-				<div className="relative z-20 flex items-center justify-between">
-					<button
-						type="button"
-						role="tab"
-						aria-selected={value === "male"}
-						onClick={() => handleSelect("male")}
-						className={`flex-1 py-2 flex items-center justify-center text-sm font-medium transition-colors duration-300 ease-in-out gap-2 ${
-							value === "male" ? "text-red-600" : "text-slate-400"
-						}`}
-					>
-						<img
-							src={value === "male" ? "/icons/activ-man.svg" : "/icons/man.svg"}
-							alt="Мужчина"
-						/>
-						<span className="hidden sm:inline">Мужчина</span>
-					</button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={value === "female"}
+            onClick={() => handleSelect("female")}
+            className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-r-md ${
+              value === "female"
+                ? "text-pink-600 dark:text-pink-400"
+                : "text-gray-600 dark:text-gray-400"
+            }`}
+          >
+            <span>Женщина</span>
+          </button>
+        </div>
+      </div>
 
-					<button
-						type="button"
-						role="tab"
-						aria-selected={value === "female"}
-						onClick={() => handleSelect("female")}
-						className={`flex-1 py-2 flex items-center justify-center text-sm font-medium transition-colors duration-300 ease-in-out gap-2 ${
-							value === "female" ? "text-red-600" : "text-slate-400"
-						}`}
-					>
-						<img
-							src={value === "female" ? "/icons/activ-women.svg" : "/icons/women.svg"}
-							alt="Женщина"
-						/>
-						<span className="hidden sm:inline">Женщина</span>
-					</button>
-				</div>
-			</div>
-
-			{/* Скрытый select для доступности */}
-			<select
-				value={value}
-				onChange={(e) => handleSelect(e.target.value as Gender)}
-				className="sr-only"
-				aria-hidden={false}
-			>
-				<option value="male">male</option>
-				<option value="female">female</option>
-			</select>
-		</div>
-	);
+      <select
+        value={value}
+        onChange={(e) => handleSelect(e.target.value as Gender)}
+        className="sr-only"
+        aria-label="Выберите пол"
+      >
+        <option value="male">Мужчина</option>
+        <option value="female">Женщина</option>
+      </select>
+    </div>
+  );
 };
 
 export default GenderSelect;

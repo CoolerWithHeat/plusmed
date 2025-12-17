@@ -32,6 +32,7 @@ export const useQueryParamUtils = () => {
 		[searchParams, navigate],
 	);
 
+
 	const removeQueryParams = useCallback(
 		(...key: Array<string>): void => {
 			const newParams = new URLSearchParams(searchParams);

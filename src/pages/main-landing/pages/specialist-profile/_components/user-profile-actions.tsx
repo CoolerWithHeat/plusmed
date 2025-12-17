@@ -4,29 +4,23 @@ import CalendarIcon from "@/components/icons/calendar";
 import MessageIcon from "@/components/icons/message";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
+import { useDialogStore } from "../_store/dialog-store";
 import CallDialog from "./call-dialog";
 
 interface UserProfileActionsProps {
 	onShare?: () => void;
 	onMessage?: () => void;
 	onBookAppointment?: () => void;
-	doctorName?: string;
-	doctorImage?: string;
-	specializations?: string[];
-	experience?: string;
 }
 
 export default function UserProfileActions({
 	onShare,
 	onMessage,
 	onBookAppointment,
-	doctorName,
-	doctorImage,
-	specializations,
-	experience,
 }: UserProfileActionsProps) {
 	const { copyToClipboard } = useClipboard();
 	const location = useLocation();
+	const { openAppointmentDialog } = useDialogStore();
 
 	const handleShare = () => {
 		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
@@ -50,12 +44,7 @@ export default function UserProfileActions({
 			>
 				<MessageIcon />
 			</Button>
-			<CallDialog
-				doctorName={doctorName}
-				doctorImage={doctorImage}
-				specializations={specializations}
-				experience={experience}
-			>
+			<CallDialog>
 				<Button
 					size="icon-xl"
 					className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
@@ -66,7 +55,10 @@ export default function UserProfileActions({
 			<Button
 				size="icon-xl"
 				className="bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
-				onClick={onBookAppointment}
+				onClick={() => {
+					openAppointmentDialog();
+					onBookAppointment?.();
+				}}
 			>
 				<CalendarIcon className="fill-primary" />
 			</Button>
