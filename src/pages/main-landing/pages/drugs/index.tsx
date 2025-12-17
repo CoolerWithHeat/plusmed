@@ -19,7 +19,7 @@ import {
 import { AxiosError } from "axios";
 import { FullScreenLoader } from "@/components/loader";
 
-interface DrugCategoryItem {
+export interface DrugCategoryItem {
 	id: number;
 	name: string;
 	slug: string;

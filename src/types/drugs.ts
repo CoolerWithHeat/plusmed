@@ -38,11 +38,7 @@ export interface DrugInfoParams {
 	slug: string;
 }
 
-export interface ProducerCountry {
-	id: number;
-	name: string;
-	code?: string;
-}
+export type ProducerCountry = string[]
 
 export interface ProducerCompany {
 	id: number;

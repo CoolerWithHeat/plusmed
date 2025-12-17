@@ -12,17 +12,18 @@ import {
 } from "@/components/ui/input-group";
 import { MoveRight, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { RefinerDrawer } from "../specialists/_components/refiner";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { useEffect, useState } from "react";
 import { DrugsAPI } from "@/services/drugs";
 import { AxiosError } from "axios";
-import { Link, useParams } from "react-router-dom";
-import type { DrugCategoriesData, DrugCategoryKey } from ".";
+import { useParams } from "react-router-dom";
+import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from ".";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import DragCard from "@/components/common/drud-card";
+import DrugCategories from "./_components/drug-categories";
+import { RefinerDrawer } from "./_components/refiner";
 
 export default function DrugDetails() {
 	const { t } = useTranslation();
@@ -134,7 +135,7 @@ export default function DrugDetails() {
 							<Search className="cursor-not-allowed" />
 						</InputGroupAddon>
 					</InputGroup>
-					<div className="flex items-center gap-3 flex-shrink-0">
+					<div className="flex justify-end items-center gap-3 flex-shrink-0">
 						<RefinerDrawer isLoading={false} />
 					</div>
 				</form>
@@ -150,36 +151,9 @@ export default function DrugDetails() {
 					</div>
                     <div className="col-span-3 border  h-[97.5vh] overflow-y-auto rounded-lg mb-10">
                         <div className="sticky top-0 px-4">
-                            <ul className="">
-                                <h3 className="text-gray-500 sticky -top-0 bg-white py-3">{sections[0].title}</h3>
-                                {
-                                    drugData?.for_what.map(drug => (
-                                        <li key={drug.id} className="">
-                                            <Link className="inline-flex w-full hover:cursor-pointer" to={`/medicines/${drug.slug}`}>{drug.name}</Link>
-                                        </li>
-                                    ))
-                                }
-                            </ul>
-                            <ul className={""}>
-                                <h3 className="text-gray-500 sticky -top-0 bg-white py-3">{sections[1].title}</h3>
-                                {
-                                    drugData?.from_what.map(drug => (
-                                        <li key={drug.id} className="">
-                                            <Link className="inline-flex w-full hover:cursor-pointer" to={`/medicines/${drug.slug}`}>{drug.name}</Link>
-                                        </li>
-                                    ))
-                                }
-                            </ul>
-                            <ul className="">
-                                <h3 className="text-gray-500 sticky -top-0 bg-white py-3">{sections[2].title}</h3>
-                                {
-                                    drugData?.how_works.map(drug => (
-                                        <li key={drug.id} className="">
-                                            <Link className="inline-flex w-full hover:cursor-pointer" to={`/medicines/${drug.slug}`}>{drug.name}</Link>
-                                        </li>
-                                    ))
-                                }
-                            </ul>
+                            <DrugCategories title={sections[0].title} categories={drugData?.for_what as DrugCategoryItem[]} />
+                            <DrugCategories title={sections[1].title} categories={drugData?.from_what as DrugCategoryItem[]} />
+                            <DrugCategories title={sections[2].title} categories={drugData?.how_works as DrugCategoryItem[]} />
                         </div>
                     </div>
 				</div>
