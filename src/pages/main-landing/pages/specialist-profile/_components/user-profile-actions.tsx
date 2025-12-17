@@ -4,6 +4,7 @@ import CalendarIcon from "@/components/icons/calendar";
 import MessageIcon from "@/components/icons/message";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
+import AppointmentDialog from "./appointment-dialog";
 import CallDialog from "./call-dialog";
 
 interface UserProfileActionsProps {
@@ -14,6 +15,8 @@ interface UserProfileActionsProps {
 	doctorImage?: string;
 	specializations?: string[];
 	experience?: string;
+	rating?: number;
+	consultationPrice?: string;
 }
 
 export default function UserProfileActions({
@@ -24,6 +27,8 @@ export default function UserProfileActions({
 	doctorImage,
 	specializations,
 	experience,
+	rating,
+	consultationPrice,
 }: UserProfileActionsProps) {
 	const { copyToClipboard } = useClipboard();
 	const location = useLocation();
@@ -63,13 +68,22 @@ export default function UserProfileActions({
 					<PhoneIcon className="fill-white" size={18} />
 				</Button>
 			</CallDialog>
-			<Button
-				size="icon-xl"
-				className="bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
-				onClick={onBookAppointment}
+			<AppointmentDialog
+				doctorName={doctorName}
+				doctorImage={doctorImage}
+				specializations={specializations}
+				experience={experience}
+				rating={rating}
+				consultationPrice={consultationPrice}
 			>
-				<CalendarIcon className="fill-primary" />
-			</Button>
+				<Button
+					size="icon-xl"
+					className="bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
+					onClick={onBookAppointment}
+				>
+					<CalendarIcon className="fill-primary" />
+				</Button>
+			</AppointmentDialog>
 		</div>
 	);
 }

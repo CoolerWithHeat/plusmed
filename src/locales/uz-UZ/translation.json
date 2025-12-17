@@ -23,6 +23,10 @@
 	},
 	"common": {
 		"loading": "Yuklanmoqda...",
+		"cancel": "Bekor qilish",
+		"back": "Orqaga",
+		"continue": "Davom etish",
+		"confirm": "Tasdiqlash",
 		"search": {
 			"clearSearch": "Qidiruvni tozalash"
 		},
@@ -560,6 +564,10 @@
 			"experience": "Tajriba:",
 			"consultation-language": "Qabul tili",
 			"consultation-price": "Konsultatsiya narxi",
+			"select-specialty": "Sizni nima bezovta qiladi?",
+			"selected-specialty": "Tanlangan yo'nalish",
+			"symptoms-description": "Shikoyatlaringizni yozing",
+			"symptoms-placeholder": "Nimadan shikoyat qilasiz? Belgilaringiz va holatingizni batafsil yozing...",
 			"appointment-times": "Qabul vaqtlari",
 			"available-times": "Mavjud vaqtlar",
 			"no-available-times": "Ushbu sana uchun mavjud vaqtlar yo'q",
@@ -580,13 +588,16 @@
 				"unsatisfied": "Qoniqarsiz",
 				"bad": "Yomon"
 			},
+			"selected-time": "Tanlangan vaqt",
+			"confirm-appointment": "Qabulga yozilish",
 			"call-dialog": {
 				"consultation-rate": "1 daqiqalik tibbiy maslahat narxi: 7,000 UZS",
 				"charge-per-minute": "Har bir daqiqa uchun hisobingizdan 7,000 UZS yechib olinadi.",
 				"average-call-cost": "Shifokor bilan video qo'ng'iroqning o'rtacha narxi: 70,000 UZS",
 				"total-balance": "Umumiy balans",
 				"add-new-card": "Yangi karta qo'shish",
-				"call-button": "Chaqiruv"
+				"call-button": "Chaqiruv",
+				"today": "Bugun"
 			},
 			"about-doctor": {
 				"title": "Shifokor haqida",

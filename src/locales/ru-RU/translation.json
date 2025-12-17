@@ -23,6 +23,10 @@
 	},
 	"common": {
 		"loading": "Загрузка...",
+		"cancel": "Отменить",
+		"back": "Назад",
+		"continue": "Продолжить",
+		"confirm": "Подтвердить",
 		"search": {
 			"clearSearch": "Очистить поиск"
 		},
@@ -175,6 +179,10 @@
 			"experience": "Опыт:",
 			"consultation-language": "Язык консультации",
 			"consultation-price": "Стоимость консультации",
+			"select-specialty": "Что вас беспокоит?",
+			"selected-specialty": "Выбранная специализация",
+			"symptoms-description": "Опишите ваши жалобы",
+			"symptoms-placeholder": "На что жалуетесь? Подробно опишите ваши симптомы и состояние...",
 			"appointment-times": "Время приёма",			"available-times": "Доступное время",
 			"no-available-times": "Нет доступного времени для этой даты",			"updated": "Обновлено:",
 			"link-copied": "Ссылка скопирована!",
@@ -193,13 +201,16 @@
 				"unsatisfied": "Неудовлетворительно",
 				"bad": "Плохо"
 			},
+			"selected-time": "Выбранное время",
+			"confirm-appointment": "Подтвердить запись",
 			"call-dialog": {
 				"consultation-rate": "Стоимость 1-минутной медицинской консультации: 7,000 UZS",
 				"charge-per-minute": "С вашего счёта будет списываться 7,000 UZS за каждую минуту.",
 				"average-call-cost": "Средняя стоимость видеозвонка с врачом: 70,000 UZS",
 				"total-balance": "Общий баланс",
 				"add-new-card": "Добавить новую карту",
-				"call-button": "Позвонить"
+				"call-button": "Позвонить",
+				"today": "Сегодня"
 			},
 			"about-doctor": {
 				"title": "О враче",
