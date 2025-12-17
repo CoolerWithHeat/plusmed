@@ -36,8 +36,8 @@ export default function UserProfile() {
 	const specializations = selectedDoctor.speciality;
 	const experience = `${selectedDoctor.experience} ${t("common.yil")}`;
 	const consultationPrice = {
-		duration: "1 daq",
-		amount: selectedDoctor.fee,
+		duration: `1 ${t("landing-parts.doctor-profile.minute")}`,
+		amount: selectedDoctor.fee.toLocaleString(),
 		currency: "UZS",
 	};
 
