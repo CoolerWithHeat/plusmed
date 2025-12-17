@@ -6,7 +6,13 @@ import { MultiSelect } from "../ui/multi-select";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
 
-export default function SpecialitySelector() {
+
+interface SpecialitySelectorProps {
+	value: string[];
+	onValueChange : (values: string[]) => void;
+}
+
+export default function SpecialitySelector(props: SpecialitySelectorProps) {
 	const { data, isLoading, error } = useGetTopSpecialities({
 		platform: ClientFetcherEnum.web,
 	});
@@ -36,8 +42,10 @@ export default function SpecialitySelector() {
 				badgeAnimation: "none",
 				popoverAnimation: "fade",
 			}}
+			value={props.value}
+
 			options={options}
-			onValueChange={(values) => console.log(values)}
+			onValueChange={(values) => props.onValueChange(values)}
 		/>
 	);
 }

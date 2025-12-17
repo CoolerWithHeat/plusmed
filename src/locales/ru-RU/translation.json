@@ -26,8 +26,6 @@
 		"search": {
 			"clearSearch": "Очистить поиск"
 		},
-
-
 		"yil": "год",
 		"filter": {
 			"filterDrawerTitle": "Фильтры",
@@ -35,7 +33,7 @@
 			"byRating": "По рейтингу",
 			"byPrice": "По цене",
 			"byExperience": "Опыт",
-      "selectExperience": "Выберите опыт",
+			"selectExperience": "Выберите опыт",
 			"byReview": "По отзывам",
 			"consultationPrice": "Цена консультации (1 мин / UZS)",
 			"consultationType": "Тип консультации",
@@ -46,7 +44,6 @@
 			"apply": "Применить"
 		}
 	},
-
 
 	"layout": {
 		"footer": {
@@ -668,7 +665,8 @@
 			"createAccaunt": "Уже есть аккаунт?",
 			"or": "или",
 			"loginWithGoogle": "Зарегистрироваться через Google",
-			"loginWithApple": "Зарегистрироваться через Apple"
+			"loginWithApple": "Зарегистрироваться через Apple",
+			"registerAcDoctor": "Зарегистрироваться как врач"
 		},
 		"register_by_doctor": {
 			"fullname": "Полное имя",

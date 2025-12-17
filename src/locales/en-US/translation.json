@@ -663,7 +663,8 @@
 			"createAccaunt": "Already have an account?",
 			"or": "or",
 			"loginWithGoogle": "Sign up with Google",
-			"loginWithApple": "Sign up with Apple"
+			"loginWithApple": "Sign up with Apple",
+			"registerAcDoctor": "Register as doctor"
 		},
 		"register_by_doctor": {
 			"fullname": "Full name",

@@ -14,9 +14,7 @@ export function registerByDoctorSchema(t: TFunction) {
 				.string()
 				.min(1, t("auth.register_by_doctor.confirm_password_required")),
 
-			// gender is required with a default value of "0"
-			// Using .default() makes the field optional in the input but ensures it always has a value
-			gender: z.enum(["0", "1"]),
+			gender: z.enum(["male", "female"]),
 
 			date_of_birth: z.date({ error: t("auth.register_by_doctor.date") }).default(new Date()).optional(),
 

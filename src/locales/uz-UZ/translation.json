@@ -649,7 +649,8 @@
       "createAccaunt": "Akkaunt yaratish",
       "or": "yoki",
       "loginWithGoogle": "Google bilan ro'yxatdan o'tish",
-      "loginWithApple": "Apple bilan ro'yxatdan o'tish"
+      "loginWithApple": "Apple bilan ro'yxatdan o'tish", 
+            "registerAcDoctor": "Shifokor sifatida"
     },
     "register_by_doctor": {
       "fullname": "To'liq ism sharif",
