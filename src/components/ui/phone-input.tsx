@@ -13,13 +13,13 @@ import { Input } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 
 export const phoneVariants = cva(
-	"flex items-center h-10 rounded-xl text-sm font-normal w-full",
+	"flex items-center h-10 rounded-md text-sm font-normal w-full",
 	{
 		variants: {
 			variant: {
-				default: "bg-accent disabled:bg-accent",
+				default: "bg-background",
 				outline:
-					"!bg-background border border-input dark:bg-background dark:border-input dark:hover:bg-background/50",
+					"!bg-background dark:bg-background dark:border-input dark:hover:bg-background/50",
 			},
 		},
 		defaultVariants: {
@@ -78,7 +78,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					numberInputProps={{
 						className: cn(
 							phoneVariants({ variant }),
-							"rounded-s-none rounded-e-lg w-full",
+							"rounded-s-none rounded-e-md w-full",
 							className,
 						),
 						activeSeparator,
@@ -87,7 +87,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					countrySelectProps={{
 						className: cn(
 							phoneVariants({ variant }),
-							"flex gap-x-2 border-ac items-center h-11 rounded-e-none rounded-s-lg border-r-0 px-3 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed",
+							"flex gap-x-2 border-ac items-center h-11 rounded-e-none rounded-s-md border-r-0 px-3 focus:z-10 disabled:opacity-50 disabled:cursor-not-allowed",
 						),
 					}}
 					onChange={(value) => onChange?.(value as string)}

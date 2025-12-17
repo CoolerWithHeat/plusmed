@@ -227,7 +227,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 													className="w-full py-2 rounded-sm"
 													id="select-experience"
 												>
-													<SelectValue placeholder={t("common.filter.SelectExperience")}/>
+													<SelectValue placeholder={t("common.filter.selectExperience")}/>
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
@@ -246,7 +246,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="flex flex-col gap-3 py-1">
-							<Label htmlFor="select-sum" className="font-sans font-semibold">
+							<Label htmlFor="select-sum" className=" font-semibold">
 								{t("common.filter.consultationPrice")}
 							</Label>
 							<div className="flex gap-3">
@@ -298,8 +298,8 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								/>
 							</div>
 						</div>
-						<div className="grid gap-3 p-2">
-							<Label htmlFor="radio">{t("common.filter.consultationType")}</Label>
+						<div className="grid gap-3 py-2">
+							<Label htmlFor="radio " className="font-semibold"> {t("common.filter.consultationType")}</Label>
 							<FormField
 								control={form.control}
 								name="consultation"
@@ -327,7 +327,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="grid gap-2">
-							<Label htmlFor="sheet-demo-username">
+							<Label htmlFor="sheet-demo-username" className="font-semibold">
 								{t("common.filter.doctorRating")}
 							</Label>
 							<FormField

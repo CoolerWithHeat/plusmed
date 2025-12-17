@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
-import { FullScreenLoader } from "@/components/common/loader";
 import { TasksProvider } from "./tasks";
 import { tasks } from "./tasks/tasks-table/data/tasks";
+import { FullScreenLoader } from "@/components/loader";
 
 const TasksTable = lazy(() => import("./tasks/tasks-table"));
 
