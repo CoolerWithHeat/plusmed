@@ -15,7 +15,9 @@ export default function Contacsts() {
 						{t("contacts-page.breadcrumb.home")}
 					</a>
 					<span>→</span>
-					<span className="text-foreground">{t("contacts-page.breadcrumb.contacts")}</span>
+					<span className="text-foreground">
+						{t("contacts-page.breadcrumb.contacts")}
+					</span>
 				</nav>
 
 				<h1 className="mb-8 text-3xl font-semibold text-foreground">

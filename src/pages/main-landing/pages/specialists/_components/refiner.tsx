@@ -45,6 +45,7 @@ import type { ISpecialistsSchema } from "./scheme";
 import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
 
+
 interface RefinerDrawerProps {
 	isLoading: boolean;
 }
@@ -217,19 +218,16 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							</div>
 						</div>
 						<div className="grid gap-4">
-							<FormField
-								control={form.control}
-								name="experience"
-								render={({ field }) => (
+							<FormField control={form.control} name="experience" render={({ field }) => (
 									<FormItem>
-										<FormLabel className="font-semibold font-sans">Tajriba</FormLabel>
+										<FormLabel className="font-semibold font-sans">{t("common.filter.byExperience")}</FormLabel>
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
 												<SelectTrigger
 													className="w-full py-2 rounded-sm"
 													id="select-experience"
 												>
-													<SelectValue placeholder="Tajriba tanlang" />
+													<SelectValue placeholder={t("common.filter.SelectExperience")}/>
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
@@ -248,8 +246,8 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="flex flex-col gap-3 py-1">
-							<Label htmlFor="select-sum" className="font-sans font-semibold">
-								Konsultatsiya Narxi (1daqiqa/UZS)
+							<Label htmlFor="select-sum" className=" font-semibold">
+								{t("common.filter.consultationPrice")}
 							</Label>
 							<div className="flex gap-3">
 								<FormField
@@ -300,8 +298,8 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								/>
 							</div>
 						</div>
-						<div className="grid gap-3 p-2">
-							<Label htmlFor="radio">{t("common.filter.consultationType")}</Label>
+						<div className="grid gap-3 py-2">
+							<Label htmlFor="radio " className="font-semibold"> {t("common.filter.consultationType")}</Label>
 							<FormField
 								control={form.control}
 								name="consultation"
@@ -315,11 +313,11 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 											>
 												<div className="flex items-center gap-3">
 													<RadioGroupItem value="offline" id="r1" />
-													<Label htmlFor="r1">Offline</Label>
+													<Label htmlFor="r1">{t("common.filter.offline")}</Label>
 												</div>
 												<div className="flex items-center gap-3">
 													<RadioGroupItem value="online" id="r2" />
-													<Label htmlFor="r2">Online</Label>
+													<Label htmlFor="r2">{t("common.filter.online")}</Label>
 												</div>
 											</RadioGroup>
 										</FormControl>
@@ -329,7 +327,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="grid gap-2">
-							<Label htmlFor="sheet-demo-username">
+							<Label htmlFor="sheet-demo-username" className="font-semibold">
 								{t("common.filter.doctorRating")}
 							</Label>
 							<FormField

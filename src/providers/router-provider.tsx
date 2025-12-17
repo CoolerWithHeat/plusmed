@@ -67,6 +67,10 @@ const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
 
 const ContactsPage = lazy(() => import("@/pages/main-landing/pages/contacts"));
+const News = lazy(() => import("@/pages/main-landing/pages/news"));
+const NewsDetails = lazy(
+	() => import("@/pages/main-landing/pages/news/news-details"),
+);
 
 export function RouterProvider() {
 	return (
@@ -90,6 +94,8 @@ export function RouterProvider() {
 							<Route path="/clinics" element={<Clinics />} />
 							<Route path="/clinics/:id" element={<ClinicsDetails />} />
 							<Route path="/medicines" element={<Drugs />} />
+							<Route path="/news" element={<News />} />
+							<Route path="/news/:id" element={<NewsDetails />} />
 							<Route path="/company-registration" element={<CompanyRegistration />} />
 
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />

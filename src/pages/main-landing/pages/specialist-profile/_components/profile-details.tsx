@@ -16,6 +16,7 @@ export default function UserProfile() {
 	const { selectedDoctor } = useDoctorStore();
 	const { id } = useParams<{ id: string }>() as { id: string };
 
+
 	const {
 		selectedDate,
 		selectedTimeSlot,
