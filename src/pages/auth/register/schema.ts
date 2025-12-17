@@ -25,13 +25,13 @@ export function registerByDoctorSchema(t: TFunction) {
 				.default(new Date())
 				.optional(),
 
-			experience: z.number().min(0, t("auth.register_by_doctor.experience_min")),
+			experience: z.number().optional(),
 
 			specialization: z
 				.array(z.string())
 				.min(1, t("auth.register_by_doctor.specialization_required")),
 			
-			fee: z.number().min(0, t("auth.register_by_doctor.fee_min")),
+			fee: z.number().optional(),
 		})
 		.refine((data) => data.password === data.confirmPassword, {
 			message: t("auth.register_by_doctor.passwords_do_not_match"),

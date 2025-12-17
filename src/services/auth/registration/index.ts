@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
 
 interface IDoctorRegistrationParams {
@@ -13,8 +14,16 @@ interface IDoctorRegistrationParams {
 	activityType: "Councellor";
 }
 
+interface IDoctorRegistrationResponse {
+	message: string;
+	mobileNumber: number;
+	isOTPVerified: boolean;
+}
+
 export class RegistrationAPI {
-	public static async doctorRegistration(params: IDoctorRegistrationParams) {
+	public static async doctorRegistration(
+		params: IDoctorRegistrationParams,
+	): Promise<ApiResponse<IDoctorRegistrationResponse>> {
 		const response = await apiConfig.post("/doctor/registration", params);
 		return response.data;
 	}

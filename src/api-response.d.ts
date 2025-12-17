@@ -3,6 +3,7 @@ export interface ApiResponse<T> {
 	success: boolean;
 	message?: string;
 	timestamp?: string;
+	statusName?: string;
 	totalPages?: number;
 }
 

@@ -19,6 +19,7 @@ import {
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { RegistrationAPI } from "@/services/auth/registration";
 import { formatDateLocal } from "@/utils/date-format";
 import {
@@ -44,7 +45,7 @@ const ByDoctor = () => {
 			confirmPassword: "",
 			gender: "male",
 			date_of_birth: new Date(),
-			experience: 0,
+			experience: undefined,
 			specialization: [],
 		},
 	});
@@ -54,8 +55,8 @@ const ByDoctor = () => {
 			{
 				activityType: "Councellor",
 				dob: formatDateLocal(data?.date_of_birth as Date),
-				experience: data?.experience,
-				fee: data?.fee,
+				experience: data?.experience ? data?.experience : 0,
+				fee: data?.fee ? data?.fee : 0,
 				fullName: data.fullName,
 				gender: data.gender === "male" ? 1 : 2,
 				speciality: data.specialization,
@@ -64,7 +65,13 @@ const ByDoctor = () => {
 			},
 			{
 				onSuccess: (response) => {
-					console.log(response);
+					if (response.statusName === AuthLoginStatusCodeEnum.successfully_added) {
+						toast.success(response.data.message);
+						navigate(`/auth/verfy-sms`);
+					} else if (response.statusName === AuthLoginStatusCodeEnum.user_already_registered) {
+						toast.info(response.message);
+						navigate('/auth.login')
+					}
 				},
 				onError: (err) => {
 					toast.error(err?.message);
@@ -205,7 +212,7 @@ const ByDoctor = () => {
 										thousandSeparator={","}
 										variant="default"
 										value={field.value}
-										onChange={field.onChange}
+										onValueChange={(value) => field.onChange(value)}
 										onBlur={field.onBlur}
 									/>
 								</FormControl>
@@ -230,7 +237,7 @@ const ByDoctor = () => {
 										thousandSeparator={","}
 										variant="default"
 										value={field.value}
-										onChange={field.onChange}
+										onValueChange={(value) => field.onChange(value)}
 										onBlur={field.onBlur}
 									/>
 								</FormControl>
