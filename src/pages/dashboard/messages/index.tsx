@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PageWrapper from "@/components/common/page-wrapper";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
@@ -120,8 +119,7 @@ export default function MessagesPage() {
 	);
 
 	return (
-		<PageWrapper>
-			<div className="flex h-screen w-full overflow-hidden bg-background">
+			<div className="flex w-full overflow-hidden bg-background">
 				<div className="w-80 shrink-0 hidden md:block">
 					<ConversationList
 						conversations={mockConversations}
@@ -130,7 +128,6 @@ export default function MessagesPage() {
 					/>
 				</div>
 
-				{/* Chat Area */}
 				<div className="flex-1 min-w-0">
 					{activeContact && (
 						<ChatArea
@@ -143,6 +140,5 @@ export default function MessagesPage() {
 					)}
 				</div>
 			</div>
-		</PageWrapper>
 	);
 }

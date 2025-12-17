@@ -212,6 +212,22 @@ export default {
 					"0%,70%,100%": { opacity: "1" },
 					"20%,50%": { opacity: "0" },
 				},
+				"fade-in": {
+					from: { opacity: "0", transform: "translateY(8px)" },
+					to: { opacity: "1", transform: "translateY(0)" },
+				},
+				"slide-in-left": {
+					from: { opacity: "0", transform: "translateX(-12px)" },
+					to: { opacity: "1", transform: "translateX(0)" },
+				},
+				"slide-in-right": {
+					from: { opacity: "0", transform: "translateX(12px)" },
+					to: { opacity: "1", transform: "translateX(0)" },
+				},
+				"pulse-soft": {
+					"0%, 100%": { opacity: "1" },
+					"50%": { opacity: "0.7" },
+				},
 			},
 
 			// Defining custom animations using the keyframes defined above
@@ -219,6 +235,10 @@ export default {
 				"accordion-down": "accordion-down 0.2s ease-out",
 				"accordion-up": "accordion-up 0.2s ease-out",
 				"caret-blink": "caret-blink 1.25s ease-out infinite",
+				"fade-in": "fade-in 0.3s ease-out",
+				"slide-in-left": "slide-in-left 0.3s ease-out",
+				"slide-in-right": "slide-in-right 0.3s ease-out",
+				"pulse-soft": "pulse-soft 2s ease-in-out infinite",
 			},
 		},
 

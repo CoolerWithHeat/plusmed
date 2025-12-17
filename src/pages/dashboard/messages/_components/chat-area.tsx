@@ -1,6 +1,4 @@
-import { Heart } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
@@ -80,17 +78,6 @@ export function ChatArea({
 				</div>
 			</ScrollArea>
 
-			{/* Floating Action Button */}
-			<div className="relative">
-				<Button
-					size="icon"
-					className="absolute -top-16 right-4 h-12 w-12 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg animate-pulse-soft"
-				>
-					<Heart className="h-5 w-5 fill-current" />
-				</Button>
-			</div>
-
-			{/* Input */}
 			<ChatInput onSendMessage={onSendMessage} />
 		</div>
 	);
