@@ -35,7 +35,7 @@
 			"byRating": "По рейтингу",
 			"byPrice": "По цене",
 			"byExperience": "Опыт",
-      "SelectExperience": "Выберите опыт",
+      "selectExperience": "Выберите опыт",
 			"byReview": "По отзывам",
 			"consultationPrice": "Цена консультации (1 мин / UZS)",
 			"consultationType": "Тип консультации",
