@@ -26,13 +26,16 @@
 		"search": {
 			"clearSearch": "Очистить поиск"
 		},
+
+
 		"yil": "год",
 		"filter": {
 			"filterDrawerTitle": "Фильтры",
 			"specialistsRefiner": "Настройка фильтра специалистов",
 			"byRating": "По рейтингу",
 			"byPrice": "По цене",
-			"byExperience": "По опыту",
+			"byExperience": "Опыт",
+      "SelectExperience": "Выберите опыт",
 			"byReview": "По отзывам",
 			"consultationPrice": "Цена консультации (1 мин / UZS)",
 			"consultationType": "Тип консультации",
@@ -43,6 +46,8 @@
 			"apply": "Применить"
 		}
 	},
+
+
 	"layout": {
 		"footer": {
 			"technical-support": "Техническая поддержка",
