@@ -23,9 +23,9 @@ const VerfyOtp = () => {
 		resolver: zodResolver(verifyOtpSchema(t)),
 	});
 
-	const tempRegistratedUser = localStorage.getItem("tempRegistratedUser");
-
-	function onSubmit(values: IOtpValidationSchema) {}
+	function onSubmit(values: IOtpValidationSchema) {
+		console.log(values);
+	}
 
 	return (
 		<div className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
