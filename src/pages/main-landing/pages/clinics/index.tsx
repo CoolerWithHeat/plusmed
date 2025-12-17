@@ -69,7 +69,7 @@ export default function Clinics() {
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto py-3 space-y-3">
+			<div className="container mx-auto py-8 space-y-4">
 				<Breadcrumb>
 					<BreadcrumbList>
 						<BreadcrumbItem className="text-sm text-foreground">

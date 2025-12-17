@@ -65,7 +65,7 @@ const DrugsComponent = () => {
 	const NUM_COLUMNS = 4;
 
 	return (
-		<div className="p-6 space-y-8">
+		<div className="container mx-auto py-8 space-y-4 ">
 			<div className="flex flex-col items-start gap-4">
 				<div>
 					<BreadcrumbDrugs />
