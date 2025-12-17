@@ -46,15 +46,15 @@ export default function SignUpPage() {
 				{t("auth.register.or")}
 				<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
 			</div>
-			<div className="space-y-2">
-				<WithGoogle />
+			<div className="space-y-2 w-full">
+				<WithGoogle  />
 				<WithAppleId />
 
 				<Link
 					to={"/auth/by-doctor"}
 					className="text-center hover:underline transition-all block pt-5 font-semibold font-sans text-sm"
 				>
-					Shifakor sifatida
+					{t("auth.register.registerAcDoctor")}
 				</Link>
 			</div>
 		</div>

@@ -1,3 +1,4 @@
+import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { forwardRef, useCallback, useEffect, useState } from "react";
 import { NumericFormat, type NumericFormatProps } from "react-number-format";
@@ -5,8 +6,21 @@ import { cn } from "../../lib/utils";
 import { Button } from "./button";
 import { Input } from "./input";
 
+export const numberInputVariants = cva("relative flex items-center", {
+	variants: {
+		variant: {
+			default: "!bg-background",
+			secondary: "!bg-input",
+		},
+	},
+	defaultVariants: {
+		variant: "default",
+	},
+});
+
 export interface NumberInputProps
-	extends Omit<NumericFormatProps, "value" | "onValueChange"> {
+	extends Omit<NumericFormatProps, "value" | "onValueChange">,
+		VariantProps<typeof numberInputVariants> {
 	stepper?: number;
 	thousandSeparator?: string;
 	placeholder?: string;
@@ -38,6 +52,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 			prefix,
 			disabled,
 			value: controlledValue,
+			variant = "default",
 			...props
 		},
 		ref,
@@ -81,7 +96,9 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		};
 
 		return (
-			<div className={cn("relative flex items-center", disabled && "opacity-50")}>
+			<div
+				className={cn(numberInputVariants({ variant }), disabled && "opacity-50")}
+			>
 				<NumericFormat
 					value={value}
 					onValueChange={handleChange}
@@ -97,7 +114,10 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 					prefix={prefix}
 					customInput={Input}
 					placeholder={placeholder}
-					className="[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none  relative [input:textfield]:rounded-none"
+					className={cn(
+						"[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none relative [input:textfield]:rounded-none",
+						variant === "default" ? "!bg-background" : "!bg-input",
+					)}
 					getInputRef={ref}
 					style={{
 						borderTopRightRadius: "0",
@@ -124,7 +144,12 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 				<div className="flex flex-col">
 					<Button
 						aria-label="Increase value"
-						className="h-5 rounded-l-none rounded-br-none border-accent !bg-accent border-b-[0.5px] border-l-0 px-2 focus-visible:relative"
+						className={cn(
+							"h-5 rounded-l-none rounded-br-none border-b-[0.5px] border-l-0 px-2 focus-visible:relative",
+							variant === "default"
+								? "border-border bg-background hover:bg-muted"
+								: "border-accent bg-accent hover:bg-accent/80",
+						)}
 						variant="outline"
 						type="button"
 						onClick={handleIncrement}
@@ -134,7 +159,12 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 					</Button>
 					<Button
 						aria-label="Decrease value"
-						className="h-5 rounded-l-none rounded-tr-none !bg-accent border-accent border-t-[0.5px] border-l-0 px-2 focus-visible:relative"
+						className={cn(
+							"h-5 rounded-l-none rounded-tr-none border-t-[0.5px] border-l-0 px-2 focus-visible:relative",
+							variant === "default"
+								? "border-border bg-background hover:bg-muted"
+								: "border-accent bg-accent hover:bg-accent/80",
+						)}
 						variant="outline"
 						type="button"
 						onClick={handleDecrement}
@@ -147,3 +177,5 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		);
 	},
 );
+
+NumberInput.displayName = "NumberInput";

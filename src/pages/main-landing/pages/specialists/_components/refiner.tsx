@@ -227,7 +227,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 													className="w-full py-2 rounded-sm"
 													id="select-experience"
 												>
-													<SelectValue placeholder={t("common.filter.SelectExperience")}/>
+													<SelectValue placeholder={t("common.filter.selectExperience")}/>
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>

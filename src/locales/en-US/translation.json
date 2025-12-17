@@ -33,7 +33,7 @@
 			"byRating": "By rating",
 			"byPrice": "By price",
 			"byExperience": "Experience",
-      "SelectExperience": "Select experience",
+			"selectExperience": "Select experience",
 			"byReview": "By review",
 			"consultationPrice": "Consultation Price (1 min / UZS)",
 			"consultationType": "Consultation type",
@@ -674,7 +674,8 @@
 			"createAccaunt": "Already have an account?",
 			"or": "or",
 			"loginWithGoogle": "Sign up with Google",
-			"loginWithApple": "Sign up with Apple"
+			"loginWithApple": "Sign up with Apple",
+			"registerAcDoctor": "Register as doctor"
 		},
 		"register_by_doctor": {
 			"fullname": "Full name",

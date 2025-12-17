@@ -672,7 +672,8 @@
 			"createAccaunt": "Уже есть аккаунт?",
 			"or": "или",
 			"loginWithGoogle": "Зарегистрироваться через Google",
-			"loginWithApple": "Зарегистрироваться через Apple"
+			"loginWithApple": "Зарегистрироваться через Apple",
+			"registerAcDoctor": "Зарегистрироваться как врач"
 		},
 		"register_by_doctor": {
 			"fullname": "Полное имя",

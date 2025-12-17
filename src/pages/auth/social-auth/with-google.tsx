@@ -8,7 +8,7 @@ const WithGoogle = () => {
 		<Button
 			variant={"outline"}
 			size={"xl"}
-			className="!bg-white rounded-xl text-foreground text-base font-medium"
+			className="!bg-white rounded-xl text-foreground text-base font-medium w-full"
 		>
 			<GoogleIcon width={24} height={24} /> {t("auth.login.loginWithGoogle")}
 		</Button>
