@@ -1,6 +1,7 @@
-import { Star, X } from "lucide-react";
+import { RefreshCw, Star, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import CardIcon from "@/components/icons/card-icon";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -21,26 +22,18 @@ import { Textarea } from "@/components/ui/textarea";
 import { LANGUAGES } from "@/constants/locale";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
 import { cn } from "@/lib/utils";
-import { consultationPlans, defaultDoctorProfile } from "@/mock-data";
+import { consultationPlans, userCards } from "@/mock-data";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
+import { useDialogStore } from "../_store/dialog-store";
+import { useDoctorStore } from "../_store/doctor-store";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
 
 type AppointmentStep = "select-time" | "select-specialty" | "confirm-booking";
 
 interface AppointmentDialogProps {
-	doctorName?: string;
-	doctorImage?: string;
-	specializations?: string[];
-	experience?: string;
-	consultationPrice?: string;
-	rating?: number;
-	selectedDate?: Date;
-	selectedTimeSlot?: string | null;
 	children: React.ReactNode;
-	open?: boolean;
-	onOpenChange?: (open: boolean) => void;
 	onConfirm?: (data: {
 		plan: string;
 		date: Date;
@@ -51,20 +44,27 @@ interface AppointmentDialogProps {
 }
 
 export default function AppointmentDialog({
-	doctorName = defaultDoctorProfile.name,
-	doctorImage = "/placeholder-doctor.png",
-	specializations = defaultDoctorProfile.specializations,
-	experience = defaultDoctorProfile.experience,
-	consultationPrice = `1 daq/ ${defaultDoctorProfile.consultationPrice.amount} ${defaultDoctorProfile.consultationPrice.currency}`,
-	rating = 4.5,
-	selectedDate,
-	selectedTimeSlot,
 	children,
-	open,
-	onOpenChange,
 	onConfirm,
 }: AppointmentDialogProps) {
 	const { t } = useTranslation();
+
+	// Get doctor data from store
+	const { selectedDoctor } = useDoctorStore();
+	const {
+		isAppointmentDialogOpen,
+		setAppointmentDialogOpen,
+		appointmentDialogDate,
+		appointmentDialogTimeSlot,
+	} = useDialogStore();
+
+	// Derive doctor info from store
+	const doctorName = selectedDoctor?.fullName || "Doctor";
+	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
+	const specializations = selectedDoctor?.speciality || [];
+	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
+	const consultationPrice = selectedDoctor ? `1 daq/ ${selectedDoctor.fee} UZS` : "1 daq/ 0 UZS";
+	const rating = selectedDoctor?.rating || 4.5;
 
 	// Step state
 	const [currentStep, setCurrentStep] = useState<AppointmentStep>("select-time");
@@ -72,16 +72,36 @@ export default function AppointmentDialog({
 	// Step 1: Time selection state
 	const [selectedPlan, setSelectedPlan] = useState(consultationPlans[0].id);
 	const [selectedAppointmentDate, setSelectedAppointmentDate] = useState<Date | null>(
-		selectedDate || null
+		appointmentDialogDate || null
 	);
 	const [appointmentTimeSlot, setAppointmentTimeSlot] = useState<string | null>(
-		selectedTimeSlot || null
+		appointmentDialogTimeSlot || null
 	);
+
+	// Duration options in minutes
+	const durationOptions = [5, 10, 15, 20, 25, 30];
+	const [selectedDuration, setSelectedDuration] = useState<number>(10);
 
 	// Step 2 & 3: Specialty and symptoms state
 	const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<number | null>(null);
 	const [symptomsDescription, setSymptomsDescription] = useState("");
-	const [specialtyCarouselApi, setSpecialtyCarouselApi] = useState<CarouselApi>();
+	
+	// Card carousel for confirmation step
+	const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
+	const [currentCardSlide, setCurrentCardSlide] = useState(0);
+
+	useEffect(() => {
+		if (!cardsCarouselApi) return;
+
+		const onSelect = () => {
+			setCurrentCardSlide(cardsCarouselApi.selectedScrollSnap());
+		};
+
+		cardsCarouselApi.on("select", onSelect);
+		return () => {
+			cardsCarouselApi.off("select", onSelect);
+		};
+	}, [cardsCarouselApi]);
 
 	// Fetch specialties
 	const { data: specialtiesData, isLoading: isLoadingSpecialties } = useGetTopSpecialities({
@@ -89,26 +109,27 @@ export default function AppointmentDialog({
 	});
 
 	const specialties = specialtiesData?.data || [];
-	const selectedSpecialty = specialties.find((s) => s.id === selectedSpecialtyId);
 
 	// Reset all state when dialog closes
 	const resetState = useCallback(() => {
 		setCurrentStep("select-time");
 		setSelectedPlan(consultationPlans[0].id);
-		setSelectedAppointmentDate(selectedDate || null);
-		setAppointmentTimeSlot(selectedTimeSlot || null);
+		setSelectedAppointmentDate(appointmentDialogDate || null);
+		setAppointmentTimeSlot(appointmentDialogTimeSlot || null);
 		setSelectedSpecialtyId(null);
 		setSymptomsDescription("");
-	}, [selectedDate, selectedTimeSlot]);
+		setSelectedDuration(10);
+		setCurrentCardSlide(0);
+	}, [appointmentDialogDate, appointmentDialogTimeSlot]);
 
 	const handleOpenChange = useCallback(
 		(isOpen: boolean) => {
+			setAppointmentDialogOpen(isOpen);
 			if (!isOpen) {
-				resetState();
+				resetState();	
 			}
-			onOpenChange?.(isOpen);
 		},
-		[onOpenChange, resetState]
+		[setAppointmentDialogOpen, resetState]
 	);
 
 	// Generate time slots
@@ -144,10 +165,6 @@ export default function AppointmentDialog({
 	};
 
 	const timeSlots = generateTimeSlots();
-
-	useEffect(() => {
-		setAppointmentTimeSlot(null);
-	}, [selectedAppointmentDate]);
 
 	// Generate available dates
 	const generateAvailableDates = () => {
@@ -204,20 +221,6 @@ export default function AppointmentDialog({
 			date1.getFullYear() === date2.getFullYear()
 		);
 	};
-
-	// Carousel effect
-	useEffect(() => {
-		if (!specialtyCarouselApi) return;
-
-		const onSelect = () => {
-			// Handle carousel selection if needed
-		};
-
-		specialtyCarouselApi.on("select", onSelect);
-		return () => {
-			specialtyCarouselApi.off("select", onSelect);
-		};
-	}, [specialtyCarouselApi]);
 
 	// Navigation handlers
 	const handleCancel = useCallback(() => {
@@ -431,7 +434,10 @@ export default function AppointmentDialog({
 								<CarouselItem key={date.toISOString()} className="pl-2 basis-1/5 min-w-0">
 									<button
 										type="button"
-										onClick={() => setSelectedAppointmentDate(date)}
+										onClick={() => {
+											setSelectedAppointmentDate(date);
+											setAppointmentTimeSlot(null);
+										}}
 										className={cn(
 											"w-full py-2 px-1 rounded-2xl text-center transition-all",
 											isSelected
@@ -479,107 +485,85 @@ export default function AppointmentDialog({
 
 	// Step 2: Specialty selection content
 	const renderSpecialtySelectionStep = () => (
-		<div className="px-5 pb-4">
-			<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">
-				{t("landing-parts.doctor-profile.select-specialty")}
-			</h4>
-			<div className="relative">
-				{isLoadingSpecialties ? (
-					<div className="flex gap-2 overflow-hidden">
-						{[...Array(6)].map((_, idx) => (
-							<div
-								key={idx}
-								className="w-[120px] h-[140px] rounded-3xl bg-gray-200 animate-pulse"
-							/>
-						))}
-					</div>
-				) : (
-					<Carousel
-						className="w-full"
-						opts={{
-							align: "start",
-							loop: true,
-							slidesToScroll: "auto",
-						}}
-						setApi={setSpecialtyCarouselApi}
-					>
-						<CarouselPrevious
-							iconSize={20}
-							variant="customizable"
-							className="left-0 md:-left-4 w-8 h-8 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full z-30"
-						/>
-						<CarouselNext
-							iconSize={20}
-							variant="customizable"
-							className="right-0 w-8 h-8 p-0 md:-right-2 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none z-30 rounded-full"
-						/>
-						<CarouselContent className="-ml-2">
-							{specialties.map((specialty) => (
-								<CarouselItem key={specialty.id} className="pl-2 basis-auto">
-									<button
-										type="button"
-										onClick={() => setSelectedSpecialtyId(specialty.id)}
-										className="w-full"
-									>
-										<Card
-											className={cn(
-												"w-[120px] h-[140px] rounded-3xl border transition-all duration-300 cursor-pointer py-4",
-												selectedSpecialtyId === specialty.id
-													? "border-primary bg-primary/5 shadow-md"
-													: "border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background"
-											)}
-										>
-											<CardContent className="flex flex-col items-center justify-center h-full">
-												<div className="w-16 h-16 flex items-center justify-center rounded-full transition-colors duration-300">
-													<img
-														src={getIconForSpecialtyCode(specialty.code)}
-														alt={specialty.name}
-														className="w-10 h-10 object-contain"
-														loading="lazy"
-													/>
-												</div>
-												<p
-													title={specialty.name}
-													className="text-center w-full line-clamp-2 text-sm text-text-saturation leading-tight transition-colors duration-300 font-medium font-montserrat mt-1"
-												>
-													{specialty.name}
-												</p>
-											</CardContent>
-										</Card>
-									</button>
-								</CarouselItem>
+		<>
+			{/* Specialty Carousel */}
+			<div className="px-5 pb-4">
+				<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">
+					{t("landing-parts.doctor-profile.select-specialty")}
+				</h4>
+				<div className="relative">
+					{isLoadingSpecialties ? (
+						<div className="flex gap-2 overflow-hidden">
+							{[...Array(6)].map((_, idx) => (
+								<div
+									key={idx}
+									className="w-[120px] h-[140px] rounded-3xl bg-gray-200 animate-pulse"
+								/>
 							))}
-						</CarouselContent>
-					</Carousel>
-				)}
-			</div>
-		</div>
-	);
-
-	// Step 3: Confirmation content
-	const renderConfirmationStep = () => (
-		<div className="px-5 pb-4 space-y-4">
-			{/* Selected Specialty */}
-			{selectedSpecialty && (
-				<div className="flex items-center gap-3 p-3 bg-primary/5 rounded-xl border border-primary/20">
-					<img
-						src={getIconForSpecialtyCode(selectedSpecialty.code)}
-						alt={selectedSpecialty.name}
-						className="w-8 h-8 object-contain"
-					/>
-					<div>
-						<p className="text-sm font-medium text-[#000D24]">
-							{t("landing-parts.doctor-profile.selected-specialty")}
-						</p>
-						<p className="text-base font-semibold text-primary">
-							{selectedSpecialty.name}
-						</p>
-					</div>
+						</div>
+					) : (
+						<Carousel
+							className="w-full"
+							opts={{
+								align: "start",
+								loop: true,
+								slidesToScroll: "auto",
+							}}
+						>
+							<CarouselPrevious
+								iconSize={20}
+								variant="customizable"
+								className="left-0 md:-left-4 w-8 h-8 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full z-30"
+							/>
+							<CarouselNext
+								iconSize={20}
+								variant="customizable"
+								className="right-0 w-8 h-8 p-0 md:-right-2 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none z-30 rounded-full"
+							/>
+							<CarouselContent className="-ml-2">
+								{specialties.map((specialty) => (
+									<CarouselItem key={specialty.id} className="pl-2 basis-auto">
+										<button
+											type="button"
+											onClick={() => setSelectedSpecialtyId(specialty.id)}
+											className="w-full"
+										>
+											<Card
+												className={cn(
+													"w-[120px] h-[140px] rounded-3xl border transition-all duration-300 cursor-pointer py-4",
+													selectedSpecialtyId === specialty.id
+														? "border-primary bg-primary/5 shadow-md"
+														: "border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background"
+												)}
+											>
+												<CardContent className="flex flex-col items-center justify-center h-full">
+													<div className="w-16 h-16 flex items-center justify-center rounded-full transition-colors duration-300">
+														<img
+															src={getIconForSpecialtyCode(specialty.code)}
+															alt={specialty.name}
+															className="w-10 h-10 object-contain"
+															loading="lazy"
+														/>
+													</div>
+													<p
+														title={specialty.name}
+														className="text-center w-full line-clamp-2 text-sm text-text-saturation leading-tight transition-colors duration-300 font-medium font-montserrat mt-1"
+													>
+														{specialty.name}
+													</p>
+												</CardContent>
+											</Card>
+										</button>
+									</CarouselItem>
+								))}
+							</CarouselContent>
+						</Carousel>
+					)}
 				</div>
-			)}
+			</div>
 
-			{/* Symptoms Description */}
-			<div>
+			{/* Symptoms Description TextArea */}
+			<div className="px-5 pb-4">
 				<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">
 					{t("landing-parts.doctor-profile.symptoms-description")}
 				</h4>
@@ -589,6 +573,109 @@ export default function AppointmentDialog({
 					onChange={(e) => setSymptomsDescription(e.target.value)}
 					className="min-h-[120px] resize-none"
 				/>
+			</div>
+
+			{/* Consultation Duration Buttons */}
+			<div className="px-5 pb-6">
+				<div className="grid grid-cols-4 gap-2">
+					{durationOptions.map((duration) => (
+						<button
+							key={duration}
+							type="button"
+							onClick={() => setSelectedDuration(duration)}
+							className={cn(
+								"py-2 px-2 rounded-2xl text-center transition-all border-2 font-montserrat text-sm font-medium",
+								selectedDuration === duration
+									? "bg-primary text-white border-primary"
+									: "bg-white text-black border-gray-200 hover:bg-[#06D6A0]/5"
+							)}
+						>
+							{duration} minut
+						</button>
+					))}
+				</div>
+			</div>
+		</>
+	);
+
+	// Step 3: Confirmation content
+	const renderConfirmationStep = () => (
+		<div className="px-5 pb-4">
+			{/* Card Carousel */}
+			<Carousel
+				setApi={setCardsCarouselApi}
+				className="w-full"
+				opts={{ align: "start" }}
+			>
+				<CarouselContent className="-ml-2">
+					{userCards.map((card) => (
+						<CarouselItem key={card.id} className="pl-2 basis-full">
+							<div className="relative rounded-2xl p-5 text-white min-h-44 overflow-hidden">
+								<div className="absolute inset-0">
+									<CardIcon />
+								</div>
+								<div className="relative z-10">
+									<div className="flex justify-between items-start mb-5">
+										<div>
+											<p className="text-xs opacity-70">
+												{t("landing-parts.doctor-profile.call-dialog.total-balance")}
+											</p>
+											<p className="text-2xl font-bold font-montserrat mt-1">
+												{card.balance.toLocaleString()} {card.currency}
+											</p>
+										</div>
+									</div>
+									<p className="text-xs opacity-70 mb-2">{card.holderName}</p>
+									<div className="flex items-center gap-2">
+										<p className="font-mono text-base tracking-wider">
+											{card.cardNumber}
+										</p>
+										<RefreshCw className="w-4 h-4 opacity-70" />
+									</div>
+								</div>
+							</div>
+						</CarouselItem>
+					))}
+					<CarouselItem className="pl-2 basis-full">
+						<div className="bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300">
+							<p className="text-primary font-medium font-montserrat text-lg">
+								{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
+							</p>
+						</div>
+					</CarouselItem>
+				</CarouselContent>
+			</Carousel>
+			<div className="flex justify-center gap-2 mt-4">
+				{[...Array(userCards.length + 1)].map((_, index) => (
+					<button
+						type="button"
+						key={index}
+						onClick={() => cardsCarouselApi?.scrollTo(index)}
+						className={cn(
+							"w-2.5 h-2.5 rounded-full transition-all",
+							currentCardSlide === index ? "bg-primary w-5" : "bg-gray-300",
+						)}
+					/>
+				))}
+			</div>
+
+			{/* Buttons */}
+			<div className="mt-6 flex flex-col gap-3">
+				<Button
+					type="button"
+					onClick={handleContinue}
+					className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-semibold text-base"
+				>
+					Ko'rikka yozilish
+				</Button>
+				<Button
+					type="button"
+					variant="outline"
+					onClick={handleCancel}
+					className="w-full !bg-white hover:!bg-gray-100 border border-primary rounded-xl h-12 text-primary font-montserrat font-semibold text-base"
+				>
+					Orqaga
+				</Button>
 			</div>
 		</div>
 	);
@@ -608,7 +695,7 @@ export default function AppointmentDialog({
 	};
 
 	return (
-		<Dialog open={open} onOpenChange={handleOpenChange}>
+		<Dialog open={isAppointmentDialogOpen} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent
 				showCloseButton={false}
@@ -628,25 +715,27 @@ export default function AppointmentDialog({
 					{renderStepContent()}
 				</div>
 
-				{/* Action Buttons */}
-				<div className="p-5 pt-2 flex items-center justify-between border-t">
-					<Button
-						type="button"
-						variant="outline"
-						onClick={handleCancel}
-						className="!bg-white hover:!bg-gray-100 border border-primary rounded-xl h-10 text-primary font-montserrat font-medium text-base"
-					>
-						{buttonLabels.cancel}
-					</Button>
-					<Button
-						type="button"
-						onClick={handleContinue}
-						disabled={isNextDisabled()}
-						className="!bg-primary hover:!bg-[#c40f2d] disabled:!bg-gray-300 disabled:cursor-not-allowed rounded-xl h-10 text-white font-montserrat font-medium text-base"
-					>
-						{buttonLabels.next}
-					</Button>
-				</div>
+				{/* Action Buttons - Only show for steps 1 and 2 */}
+				{currentStep !== "confirm-booking" && (
+					<div className="p-5 pt-2 flex items-center justify-between border-t">
+						<Button
+							type="button"
+							variant="outline"
+							onClick={handleCancel}
+							className="!bg-white hover:!bg-gray-100 border border-primary rounded-xl h-10 text-primary font-montserrat font-medium text-base"
+						>
+							{buttonLabels.cancel}
+						</Button>
+						<Button
+							type="button"
+							onClick={handleContinue}
+							disabled={isNextDisabled()}
+							className="!bg-primary hover:!bg-[#c40f2d] disabled:!bg-gray-300 disabled:cursor-not-allowed rounded-xl h-10 text-white font-montserrat font-medium text-base"
+						>
+							{buttonLabels.next}
+						</Button>
+					</div>
+				)}
 			</DialogContent>
 		</Dialog>
 	);

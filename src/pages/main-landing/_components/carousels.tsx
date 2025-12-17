@@ -13,13 +13,7 @@ import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
 
-interface CarouselsProps {
-	onSelectSpecialty?: (specialtyCode: string) => void;
-	selectedSpecialtyCode?: string;
-}
-
-
-export default function Carousels({onSelectSpecialty, selectedSpecialtyCode}: CarouselsProps) {
+export default function Carousels() {
 	const { data, isLoading } = useGetTopSpecialities({
 		platform: ClientFetcherEnum.web,
 	});
