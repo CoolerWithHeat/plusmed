@@ -42,15 +42,15 @@ export class DrugsAPI {
 
 	public static async fetchDrugsList(
 		params: DrugListParams,
-	): Promise<ApiResponse<Array<Drug>>> {
+	): Promise<ApiResponse<{object:Array<Drug>}>> {
 		const response = await apiConfig.post("/drug/seo-drug-list", params);
 		return response.data;
 	}
 
-	public useFetchDrugsList(params: DrugListParams) {
-		return useMutation<ApiResponse<Array<Drug>>>({
-			mutationFn: () => DrugsAPI.fetchDrugsList(params),
-			mutationKey: ["drugs-list", params],
+	public useFetchDrugsList() {
+		return useMutation({
+			mutationFn: (params: DrugListParams) => DrugsAPI.fetchDrugsList(params),
+			mutationKey: ["drugs-list"],
 		});
 	}
 
