@@ -51,9 +51,8 @@ export default function Pharmacies() {
 	}
 
 	return (
-		<div className="py-8">
-			<div className="container mx-auto space-y-4">
-				<div className="*:my-2">
+			<div className="container mx-auto space-y-4 py-8">
+				<div className="">
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">
@@ -75,6 +74,5 @@ export default function Pharmacies() {
 				<PharmacyList pharmacies={data?.object || []} isLoading={isPending} />
 				<RatePagination total={data?.totalPages || 0} />
 			</div>
-		</div>
 	);
 }

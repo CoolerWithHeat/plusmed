@@ -5,52 +5,55 @@ import { Map, Placemark, YMaps } from "react-yandex-maps";
 type Coordinates = [number, number];
 
 interface CommonMapProps {
-	width: string | number; // e.g., "100%" or 500
-	height: string | number; // e.g., "400px" or 400
-	center: Array<number>; // map center
-	placeMark?: Array<number>; // placemark for non-selectable mode
-	isSelectable?: boolean; // enable selecting coordinates by click
-	setLocation?: (coords: Coordinates) => void; // callback for selected coordinates
+  width: string | number;
+  height: string | number;
+  center: Coordinates;
+  placeMark?: Coordinates;
+  isSelectable?: boolean;
+  setLocation?: (coords: Coordinates) => void;
 }
 
 const CommonMap: React.FC<CommonMapProps> = ({
-	width,
-	height,
-	center,
-	placeMark,
-	isSelectable = false,
-	setLocation,
+  width,
+  height,
+  center,
+  placeMark,
+  isSelectable = false,
+  setLocation,
 }) => {
-	const [markCoord, setMarkCoord] = useState<Coordinates | null>(null);
+  const [markCoord, setMarkCoord] = useState<Coordinates | null>(null);
 
-	const onSelectLocation = (event: any) => {
-		if (isSelectable && setLocation) {
-			const coordinates: Coordinates = event.get("coords") as Coordinates;
-			setMarkCoord(coordinates);
-			setLocation(coordinates);
-		}
-	};
+  const onSelectLocation = (event: any) => {
+    if (!isSelectable || !setLocation) return;
 
-	return (
-		<YMaps enterprise query={{ apikey: "b9e0ee9d-bfd1-4044-b7df-e043795fd893" }}>
-			<Map
-				defaultState={{
-					center: center,
-					zoom: 16,
-					controls: ["zoomControl", "fullscreenControl"],
-				}}
-				modules={["control.ZoomControl", "control.FullscreenControl"]}
-				width={width}
-				height={height}
-				onClick={onSelectLocation}
-			>
-				{!isSelectable && placeMark && <Placemark defaultGeometry={placeMark} />}
-				{isSelectable && markCoord && (
-					<Placemark geometry={markCoord} key={markCoord.join(",")} />
-				)}
-			</Map>
-		</YMaps>
-	);
+    const coordinates = event.get("coords") as Coordinates;
+    setMarkCoord(coordinates);
+    setLocation(coordinates);
+  };
+
+  return (
+    <YMaps query={{ apikey: "b9e0ee9d-bfd1-4044-b7df-e043795fd893" }}>
+      <Map
+        state={{
+          center,
+          zoom: 16,
+        }}
+        width={width}
+        height={height}
+        onClick={onSelectLocation}
+        modules={["control.ZoomControl", "control.FullscreenControl"]}
+        controls={["zoomControl", "fullscreenControl"]}
+      >
+        {!isSelectable && placeMark && (
+          <Placemark geometry={placeMark} />
+        )}
+
+        {isSelectable && markCoord && (
+          <Placemark geometry={markCoord} />
+        )}
+      </Map>
+    </YMaps>
+  );
 };
 
 export default CommonMap;

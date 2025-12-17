@@ -1,55 +1,29 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import { useQueryClient } from "@tanstack/react-query";
-import { CalendarX, Mars, Venus } from "lucide-react";
-import { useState } from "react";
+import { Mars, Venus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import { mapGender } from "@/components/common/gender-mapper";
-import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { LANGUAGES } from "@/constants/locale";
-import { DoctorsAPI } from "@/services/docstors";
-import { formatDateLocal } from "@/utils/date-format";
 import { useDoctorStore } from "../_store/doctor-store";
+import { TimeSlotSelection } from "./time-slot-selection";
+import { useTimeSlotAvailability } from "./use-time-slot-availability";
 import UserProfileActions from "./user-profile-actions";
 
-interface TimeSlot {
-	time: string;
-	isBooked: boolean;
-}
-
-const doctorsAPI = new DoctorsAPI();
-
-const { useFetchDoctorAvailability } = doctorsAPI;
-
 export default function UserProfile() {
-	const queryClient = useQueryClient();
 	const { t } = useTranslation();
 	const { selectedDoctor } = useDoctorStore();
-	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
-	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
-
 	const { id } = useParams<{ id: string }>() as { id: string };
 
-	const { data: availabilityData } = useFetchDoctorAvailability({
-		date:
-			selectedDate?.toISOString().split("T")[0] ||
-			new Date().toISOString().split("T")[0],
-		doctorId: id,
-	});
 
-	const availabilityInfo = Array.isArray(availabilityData)
-		? availabilityData[0]
-		: null;
-	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || []).map(
-		(timeSlot: string) => ({
-			time: timeSlot,
-			isBooked: (availabilityInfo?.bookedTimeSlots || []).includes(timeSlot),
-		}),
-	);
+	const {
+		selectedDate,
+		selectedTimeSlot,
+		setSelectedTimeSlot,
+		timeSlots,
+		onSelectDate,
+	} = useTimeSlotAvailability({ doctorId: id });
 
 	if (!selectedDoctor) {
 		return null;
@@ -72,13 +46,6 @@ export default function UserProfile() {
 			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
 		),
 	);
-
-	function onSelect(date: Date) {
-		setSelectedDate(date);
-		queryClient.invalidateQueries({
-			queryKey: ["doctor-availability", id, date.toISOString().split("T")[0]],
-		});
-	}
 
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
@@ -162,72 +129,23 @@ export default function UserProfile() {
 								doctorName={name}
 								doctorImage={imageUrl}
 								specializations={specializations}
-								experience={experience}
-							/>
+								experience={experience}							rating={selectedDoctor.rating}
+							consultationPrice={`${consultationPrice.duration}/ ${consultationPrice.amount} ${consultationPrice.currency}`}							/>
 						</div>
 					</div>
 
-					<div className="w-full">
-						<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
-							<div className="flex flex-col mb-6">
-								<div className="flex flex-col md:flex-row md:items-center md:justify-between">
-									<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
-										{t("landing-parts.doctor-profile.appointment-times")}
-									</h2>
-									<span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
-										{t("landing-parts.doctor-profile.updated")}{" "}
-										{formatDateLocal(selectedDoctor?.lastUpdatedDate)}
-									</span>
-								</div>
-							</div>
-
-							<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-8">
-								<div className="flex justify-center md:justify-start flex-shrink-0">
-									<Calendar
-										mode="single"
-										selected={selectedDate}
-										disabled={{ before: new Date() }}
-										onSelect={(date) => onSelect(date!)}
-										className="rounded-xl border border-gray-200 shadow-sm p-3"
-									/>
-								</div>
-
-								<div className="flex-1 w-full">
-									{timeSlots.length > 0 ? (
-										<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-											{timeSlots.map((slot) => {
-												const isSelected = selectedTimeSlot === slot.time;
-												return (
-													<Button
-														key={slot.time}
-														variant="outline"
-														disabled={slot.isBooked}
-														onClick={() => setSelectedTimeSlot(isSelected ? null : slot.time)}
-														className={`font-montserrat font-medium text-sm sm:text-base leading-tight h-12 rounded-2xl transition-all duration-200 ${
-															slot.isBooked
-																? "!bg-red-50 !text-red-400 !border-red-200 cursor-not-allowed opacity-60"
-																: isSelected
-																	? "!bg-primary !text-white !border-primary hover:!bg-primary shadow-md scale-105"
-																	: "!bg-white !text-gray-700 !border-gray-300 hover:!bg-gray-50 hover:border-primary hover:shadow-sm"
-														}`}
-													>
-														{slot.time}
-													</Button>
-												);
-											})}
-										</div>
-									) : (
-										<EmptyPlaceholder className="h-[300px]">
-											<EmptyPlaceholder.Icon icon={<CalendarX size={24} />} />
-											<EmptyPlaceholder.Title>
-												{t("landing-parts.doctor-profile.no-available-times")}
-											</EmptyPlaceholder.Title>
-										</EmptyPlaceholder>
-									)}
-								</div>
-							</div>
-						</div>
-					</div>
+					<TimeSlotSelection
+						selectedDate={selectedDate}
+						onSelectDate={onSelectDate}
+						timeSlots={timeSlots}
+						selectedTimeSlot={selectedTimeSlot}
+						setSelectedTimeSlot={setSelectedTimeSlot}
+						lastUpdatedDate={selectedDoctor?.lastUpdatedDate}					doctorName={name}
+					doctorImage={imageUrl}
+					specializations={specializations}
+					experience={experience}
+					consultationPrice={`${consultationPrice.duration}/ ${consultationPrice.amount} ${consultationPrice.currency}`}
+					rating={selectedDoctor.rating} />
 				</div>
 			</div>
 		</div>
