@@ -70,7 +70,7 @@ const SpecialistsAccountPage = () => {
 	}
 
 	return (
-		<div>
+		<div >
 			<BreadcrumbDoctors />
 			<UserProfile />
 			<DoctorAbout />
