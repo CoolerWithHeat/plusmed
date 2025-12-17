@@ -204,6 +204,8 @@
 			},
 			"selected-time": "Выбранное время",
 			"confirm-appointment": "Подтвердить запись",
+			"minute": "мин",
+			"book-appointment": "Записаться на приём",
 			"call-dialog": {
 				"consultation-rate": "Стоимость 1-минутной медицинской консультации: 7,000 UZS",
 				"charge-per-minute": "С вашего счёта будет списываться 7,000 UZS за каждую минуту.",
