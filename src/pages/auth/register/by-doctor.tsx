@@ -51,7 +51,7 @@ const ByDoctor = () => {
 					<span className="text-sm w-full space-y-1">
 						{t("auth.register.inputPhone")}
 					</span>
-					<PhoneInput variant='outline' />
+					<PhoneInput variant="outline" />
 				</label>
 				<label className="w-full space-y-1">
 					<span className="text-sm w-full">
@@ -59,8 +59,8 @@ const ByDoctor = () => {
 					</span>
 					<Input
 						placeholder={t("auth.register_by_doctor.fullname")}
-		variant='secondary'
-/>
+						variant="secondary"
+					/>
 				</label>
 			</div>
 			<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
@@ -68,10 +68,15 @@ const ByDoctor = () => {
 					<Label htmlFor="date" className="px-1 w-full">
 						{t("auth.register_by_doctor.birhtDay")}
 					</Label>
-					<DatePicker variant='secondary' selected={date} onSelect={(selected) => setDate(selected as Date)} />
+					<DatePicker
+						variant="secondary"
+						selected={date}
+						onSelect={(selected) => setDate(selected as Date)}
+					/>
 				</div>
 				<GenderSelect />
 			</div>
+
 			<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
 				<div className="w-full space-y-1">
 					<label className="text-sm font-medium mb-2 block">

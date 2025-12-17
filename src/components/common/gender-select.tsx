@@ -20,7 +20,7 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 
   return (
     <div className="w-full max-w-xs mx-auto">
-      <div className="relative bg-gray-100 dark:bg-gray-800 rounded-lg p-0.5">
+      <div className="relative bg-gray-100 dark:bg-gray-800 rounded-md p-1">
         <div
           aria-hidden
           className="absolute inset-y-0.5 left-0.5 rounded-md bg-white dark:bg-gray-900 shadow-sm transform transition-all duration-200 ease-in-out"

@@ -26,14 +26,14 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
 					<Button
 						type="button"
 						variant="ghost"
-						size="icon-xl"
+						size="icon-lg"
 						className="absolute right-0 top-0 h-full px-3 hover:bg-transparent"
 						onClick={togglePasswordVisibility}
 					>
 						{showPassword ? (
-							<EyeOff className="h-7 w-7" />
+							<EyeOff className="h-6 w-6" />
 						) : (
-							<Eye className="h-7 w-7" />
+							<Eye className="h-6 w-6" />
 						)}
 					</Button>
 				)}

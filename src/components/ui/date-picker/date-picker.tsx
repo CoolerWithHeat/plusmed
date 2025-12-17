@@ -77,7 +77,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 				<PopoverTrigger type="button" className={cn("w-full min-w-52", className)}>
 					<Button
 						className={cn(
-							"flex h-9 w-full min-w-52 items-center justify-between text-left font-normal shadow-sm gap-2",
+							"flex h-10 w-full min-w-52 items-center justify-between text-left font-normal shadow-sm gap-2",
 							!selected || !isValidDate(selected) ? "text-muted-foreground" : "",
 							inputClassName,
 							datePickerVariants({ variant }),
@@ -85,7 +85,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 						type="button"
 						disabled={disabled}
 					>
-						<div className="flex items-center justify-start gap-2 text-foreground">
+						<div className="flex items-center justify-start gap-2 text-foreground text-sm font-montserrat font-medium">
 							{formattedDate || <span>{placeholderText}</span>}
 						</div>
 						<CalendarIcon className="h-5 w-5 fill-gray-400" />
