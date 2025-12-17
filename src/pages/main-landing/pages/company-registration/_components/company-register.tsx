@@ -46,7 +46,7 @@ import ImageDropzone from "./upload-logo";
 const CompanyRegister = () => {
 	const { t } = useTranslation();
 	const [selectedLocation, setSelectedLocation] = useState<
-		[number, number] | null
+		Array<number> | null
 	>(null);
 	const [openingTime, setOpeningTime] = useState<string | undefined>(undefined);
 	const [closingTime, setClosingTime] = useState<string | undefined>(undefined);
@@ -55,7 +55,7 @@ const CompanyRegister = () => {
 	const { mutate, isPending, isError, error } =
 		companyApi.useSendCompanyRequest();
 
-	const onSelectLocation = (location: [number, number]) => {
+	const onSelectLocation = (location: Array<number>) => {
 		setSelectedLocation(location);
 		console.log("Selected location:", location);
 	};

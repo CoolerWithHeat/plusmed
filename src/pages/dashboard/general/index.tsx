@@ -59,7 +59,7 @@ export default function GeneralDashboardStats() {
 				</div>
 			</div>
 
-			<div className="space-y-2">
+			<div className="space-y-2 mx-5">
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.quick")}
 				</h2>

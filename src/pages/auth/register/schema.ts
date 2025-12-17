@@ -7,20 +7,31 @@ export function registerByDoctorSchema(t: TFunction) {
 			fullName: z.string().min(1, t("auth.register_by_doctor.fullname_required")),
 			phone: z.string().min(1, t("auth.register_by_doctor.phone_required")),
 			password: z
-				.string()
-				.min(8, t("auth.register_by_doctor.password_min_length")),
+				.string({
+					error: t("auth.register_by_doctor.password_required"),
+				})
+				.min(1, { message: t("auth.register_by_doctor.password_required") }),
 
 			confirmPassword: z
-				.string()
-				.min(1, t("auth.register_by_doctor.confirm_password_required")),
+				.string({
+					error: t("auth.register_by_doctor.password_required"),
+				})
+				.min(1, { message: t("auth.register_by_doctor.password_required") }),
 
 			gender: z.enum(["male", "female"]),
 
-			date_of_birth: z.date({ error: t("auth.register_by_doctor.date") }).default(new Date()).optional(),
+			date_of_birth: z
+				.date({ error: t("auth.register_by_doctor.date") })
+				.default(new Date())
+				.optional(),
 
-            experience: z.number().min(0, t("auth.register_by_doctor.experience_min")),
-            
-            specialization: z.array(z.string()).min(1, t("auth.register_by_doctor.specialization_required")),
+			experience: z.number().optional(),
+
+			specialization: z
+				.array(z.string())
+				.min(1, t("auth.register_by_doctor.specialization_required")),
+			
+			fee: z.number().optional(),
 		})
 		.refine((data) => data.password === data.confirmPassword, {
 			message: t("auth.register_by_doctor.passwords_do_not_match"),
@@ -28,4 +39,6 @@ export function registerByDoctorSchema(t: TFunction) {
 		});
 }
 
-export type RegisterByDoctorFormData = z.infer<ReturnType<typeof registerByDoctorSchema>>;
+export type RegisterByDoctorFormData = z.infer<
+	ReturnType<typeof registerByDoctorSchema>
+>;

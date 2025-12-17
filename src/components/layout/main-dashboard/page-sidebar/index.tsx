@@ -34,7 +34,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 		<div
 			ref={sideRef}
 			className={cn(
-				"no-scrollbar fixed inset-0 z-50 h-screen max-h-screen w-full min-w-72 max-w-72 border border-gray-100 rounded-2xl overflow-y-auto bg-white pb-5 duration-200 lg:relative shadow-sm",
+				"no-scrollbar fixed inset-0 z-50 h-screen max-h-screen w-full min-w-72 max-w-72 border border-gray-100 rounded-2xl overflow-y-auto bg-white pb-5 lg:relative shadow-sm transition-all duration-300",
 				className,
 				{
 					"-ml-72": !sidebarStore?.isOpen,

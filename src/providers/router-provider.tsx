@@ -18,7 +18,9 @@ import { ErrorBoundaryLayout } from "./error-boundary-layout";
 // Lazy pages
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
-const DrugsDetails = lazy(() => import("@/pages/main-landing/pages/drugs/drug-details"));
+const DrugsDetails = lazy(
+	() => import("@/pages/main-landing/pages/drugs/drug-details"),
+);
 const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
@@ -29,9 +31,7 @@ const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
 );
 
-const Symptoms = lazy(
-	() => import("@/pages/main-landing/pages/symptoms"),
-);
+const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));
 
 const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),
@@ -97,7 +97,7 @@ export function RouterProvider() {
 							<Route path="/pharmacies" element={<PharmaciesPage />} />
 							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
 							<Route path="/specialists" element={<Specialists />} />
-							<Route path="/symptoms" element={<Symptoms/>} />
+							<Route path="/symptoms" element={<Symptoms />} />
 							<Route path="/clinics" element={<Clinics />} />
 							<Route path="/clinics/:id" element={<ClinicsDetails />} />
 							<Route path="/medicines" element={<Drugs />} />
@@ -105,7 +105,6 @@ export function RouterProvider() {
 							<Route path="/news" element={<News />} />
 							<Route path="/news/:id" element={<NewsDetails />} />
 							<Route path="/company-registration" element={<CompanyRegistration />} />
-
 
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
 							<Route path="/doctor/messenger" element={<Chat />} />
@@ -150,7 +149,7 @@ export function RouterProvider() {
 								/>
 								<Route path="/dashboard/settings" element={<SettingsPage />} />
 								<Route
-									path="/dashboard/make-appointment"
+									path="/dashboard/appointment"
 									element={<MakeAppointmentPage />}
 								/>
 								<Route path="/dashboard/records" element={<RecordsPage />} />

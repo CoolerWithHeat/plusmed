@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { Input } from "@/components";
 import GenderSelect from "@/components/common/gender-select";
 import SpecialitySelector from "@/components/common/speciality-select";
@@ -18,14 +19,21 @@ import {
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { RegistrationAPI } from "@/services/auth/registration";
+import { formatDateLocal } from "@/utils/date-format";
 import {
 	type RegisterByDoctorFormData,
 	registerByDoctorSchema,
 } from "./schema";
 
+const { useRegistration } = new RegistrationAPI();
+
 const ByDoctor = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
+
+	const { mutateAsync: registerMutation, isPending } = useRegistration();
 
 	const form = useForm<RegisterByDoctorFormData>({
 		resolver: zodResolver(registerByDoctorSchema(t)),
@@ -37,13 +45,47 @@ const ByDoctor = () => {
 			confirmPassword: "",
 			gender: "male",
 			date_of_birth: new Date(),
-			experience: 0,
+			experience: undefined,
 			specialization: [],
 		},
 	});
 
 	const onSubmit = (data: RegisterByDoctorFormData) => {
-		console.log("Form submitted:", data);
+		registerMutation(
+			{
+				activityType: "Councellor",
+				dob: formatDateLocal(data?.date_of_birth as Date),
+				experience: data?.experience ? data?.experience : 0,
+				fee: data?.fee ? data?.fee : 0,
+				fullName: data.fullName,
+				gender: data.gender === "male" ? 1 : 2,
+				speciality: data.specialization,
+				password: data.password,
+				mobileNumber: data.phone,
+			},
+			{
+				onSuccess: (response) => {
+					if (response.statusName === AuthLoginStatusCodeEnum.successfully_added) {
+						toast.success(response.data.message);
+						navigate(`/auth/verfy-sms`);
+						localStorage.setItem(
+							"tempRegistredUser",
+							JSON.stringify({
+								mobilePhoneNumber: response?.data.mobileNumber,
+							}),
+						);
+					} else if (
+						response.statusName === AuthLoginStatusCodeEnum.user_already_registered
+					) {
+						toast.info(response.message);
+						navigate("/auth.login");
+					}
+				},
+				onError: (err) => {
+					toast.error(err?.message);
+				},
+			},
+		);
 	};
 
 	return (
@@ -76,7 +118,7 @@ const ByDoctor = () => {
 										{...field}
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
 					/>
@@ -97,7 +139,7 @@ const ByDoctor = () => {
 										onBlur={field.onBlur}
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
 					/>
@@ -120,7 +162,7 @@ const ByDoctor = () => {
 										onSelect={field.onChange}
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
 					/>
@@ -135,37 +177,38 @@ const ByDoctor = () => {
 								<FormControl>
 									<GenderSelect value={field.value} onChange={field.onChange} />
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
 					/>
 				</div>
 
-				{/* Specialization and Experience */}
+				<FormField
+					control={form.control}
+					name="specialization"
+					render={({ field }) => (
+						<FormItem className="w-full">
+							<FormLabel className="font-semibold text-sm font-sans">
+								{t("auth.register_by_doctor.expert")}
+							</FormLabel>
+							<FormControl>
+								<SpecialitySelector
+									value={field.value}
+									onValueChange={field.onChange}
+								/>
+							</FormControl>
+							<FormMessage className="text-xs" />
+						</FormItem>
+					)}
+				/>
+
+				{/* exprience and fee */}
 				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
-					<FormField
-						control={form.control}
-						name="specialization"
-						render={({ field }) => (
-							<FormItem className="w-3/4">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.expert")}
-								</FormLabel>
-								<FormControl>
-									<SpecialitySelector
-										value={field.value}
-										onValueChange={field.onChange}
-									/>
-								</FormControl>
-								<FormMessage />
-							</FormItem>
-						)}
-					/>
 					<FormField
 						control={form.control}
 						name="experience"
 						render={({ field }) => (
-							<FormItem className="w-2/6">
+							<FormItem className="w-full">
 								<FormLabel className="font-semibold text-sm font-sans">
 									{t("auth.register_by_doctor.experens")}
 								</FormLabel>
@@ -177,11 +220,36 @@ const ByDoctor = () => {
 										thousandSeparator={","}
 										variant="default"
 										value={field.value}
-										onChange={field.onChange}
+										onValueChange={(value) => field.onChange(value)}
 										onBlur={field.onBlur}
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
+							</FormItem>
+						)}
+					/>
+
+					<FormField
+						control={form.control}
+						name="fee"
+						render={({ field }) => (
+							<FormItem className="w-full">
+								<FormLabel className="font-semibold text-sm font-sans">
+									{t("auth.register_by_doctor.fee")}
+								</FormLabel>
+								<FormControl>
+									<NumberInput
+										id="formatting"
+										className="w-full"
+										placeholder="3"
+										thousandSeparator={","}
+										variant="default"
+										value={field.value}
+										onValueChange={(value) => field.onChange(value)}
+										onBlur={field.onBlur}
+									/>
+								</FormControl>
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
 					/>
@@ -204,7 +272,7 @@ const ByDoctor = () => {
 										{...field}
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
 					/>
@@ -223,7 +291,7 @@ const ByDoctor = () => {
 										{...field}
 									/>
 								</FormControl>
-								<FormMessage />
+								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
 					/>
@@ -233,7 +301,9 @@ const ByDoctor = () => {
 					type="submit"
 					size={"xl"}
 					className="w-full rounded-xl text-base font-semibold !mt-6"
-					disabled={!form.formState.isValid || form.formState.isSubmitting}
+					disabled={
+						!form.formState.isValid || form.formState.isSubmitting || isPending
+					}
 				>
 					{t("auth.register.createAccaunt")}
 				</Button>
