@@ -28,7 +28,16 @@
     "continue": "Davom etish",
     "confirm": "Tasdiqlash",
     "yil": "yil",
-    "search": {},
+
+    "search": {
+      "clearSearch": "Qidiruvni tozalash",
+      	"clinicPlaceholder":"Klinikalarni qidirish"
+    },
+
+    "empty-clinics":{
+     "title":"Klinikalar topilmadi"
+    },
+
     "filter": {
       "filterDrawerTitle": "Filtrlar",
       "specialistsRefiner": "Mutaxassislar filtrini sozlash",
@@ -525,11 +534,15 @@
       "all-specialists": "Barcha mutaxassislar",
       "profession": "Kasb",
       "profession-selector": "Kasb turini tanlang",
+      "no-doctors-search": "Qidiruv mezoningizga mos keladigan shifokor topilmadi.",
+			"no-doctors-search-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
       "search-doctor": "Shifokor qidirish"
     },
     "pharmacies": {
       "title": "Barcha dorixonalar",
       "work-hours": "Ish vaqti",
+      "search-pharmacy": "Dorilarni qidirish",
+      "no-pharmacies": "Dorixonalar topilmadi", 
       "address": "Manzil"
     },
     "pharmacies-details": {
@@ -671,7 +684,9 @@
       "expert": "Mutaxassisligi",
       "experens": "Tajriba",
       "password": "Parol",
-      "password_reset": "Parolni tasdiqlang"
+      "password_reset": "Parolni tasdiqlang",
+      "select_an_expert_options" : "Tanlang",
+      "fee":"Shifokorning ro'yxatdan o'tish to'lovi"
     },
     "verfy_otp": {
       "title": "Kodni kiriting",

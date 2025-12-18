@@ -5,7 +5,7 @@
 		"pharmacies": "Pharmacies",
 		"clinics": "Clinics",
 		"medicines": "Medicines",
-		"symptoms" : "Symptoms",
+		"symptoms": "Symptoms",
 		"news": "News",
 		"general-page": "General",
 		"credits-cards": "My Cards",
@@ -25,9 +25,14 @@
 		"continue": "Continue",
 		"confirm": "Confirm",
 		"search": {
-			"clearSearch": "Clear Search"
+			"clearSearch": "Clear Search",
+			"clinicPlaceholder": "Search clinic"
 		},
 		"yil": "year",
+
+		"empty-clinics": {
+			"title": "Сlinics are not found"
+		},
 		"filter": {
 			"filterDrawerTitle": "Filters",
 			"specialistsRefiner": "Specialists refiner drawer",
@@ -689,7 +694,9 @@
 			"expert": "Specialization",
 			"experens": "Work experience",
 			"password": "Password",
-			"password_reset": "Confirm password"
+			"password_reset": "Confirm password",
+			"select_an_expert_options" : "Select",
+			"fee":"Doctor's registration fee"
 		},
 		"verfy_otp": {
 			"title": "Enter Code",

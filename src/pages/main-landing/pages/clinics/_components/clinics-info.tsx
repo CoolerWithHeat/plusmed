@@ -40,11 +40,8 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 		return (
 			<EmptyPlaceholder>
 				<EmptyPlaceholder.Title>
-					{t("common.empty.clinics.title")}
+					{t("common.empty-clinics.title")}
 				</EmptyPlaceholder.Title>
-				<EmptyPlaceholder.Description>
-					{t("common.empty.clinics.description")}
-				</EmptyPlaceholder.Description>
 			</EmptyPlaceholder>
 		);
 	}
