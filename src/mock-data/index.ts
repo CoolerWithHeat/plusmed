@@ -160,17 +160,10 @@ export const consultationPlans = [
 		currency: "so'm",
 	},
 	{
-		id: "1week",
-		label: "1 haftalik",
-		sublabel: "7 kun",
-		price: 450000,
-		currency: "so'm",
-	},
-	{
-		id: "2week",
-		label: "2 haftalik",
-		sublabel: "14 kun",
-		price: 800000,
+		id: "15day",
+		label: "15 kunlik",
+		sublabel: "Har daqiqasi",
+		price: 700000,
 		currency: "so'm",
 	},
 	{

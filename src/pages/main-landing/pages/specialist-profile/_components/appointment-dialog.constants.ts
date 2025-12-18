@@ -15,22 +15,3 @@ export const CAROUSEL_ITEM_CLASSES = {
 	wrapper: "-ml-2",
 	item: "pl-2",
 } as const;
-
-
-export const MONTH_SHORT_UZ = [
-	"Yan",
-	"Fev",
-	"Mar",
-	"Apr",
-	"May",
-	"Iyun",
-	"Iyul",
-	"Avg",
-	"Sen",
-	"Okt",
-	"Noy",
-	"Dek",
-] as const;
-
-
-export const DAY_SHORT_UZ = ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"] as const;
