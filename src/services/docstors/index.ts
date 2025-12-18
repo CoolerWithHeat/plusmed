@@ -63,6 +63,14 @@ interface DoctorAvailabilityParams {
 	date: string;
 }
 
+export interface TariffCard {
+	id: string;
+	label: string;
+	sublabel: string;
+	price: number;
+	currency: string;
+}
+
 export class DoctorsAPI {
 	public static async fetchDoctors(
 		params: Partial<IFetchDoctorsBySearchParams>,
@@ -155,6 +163,26 @@ export class DoctorsAPI {
 		return useQuery({
 			queryKey: ["doctor-availability", { params }],
 			queryFn: () => DoctorsAPI.getDoctorAvailability(params),
+		});
+	}
+
+	public static async getDoctorDefinitionsList(params: { specialityCode: string[] }) {
+		const response = await apiConfig.post("/common/getDoctorsDefinitionsList", params);
+		return response.data;
+	}
+
+	public static async getTariffCards(doctorId: string | number): Promise<ApiResponse<unknown>> {
+		const response = await apiConfig.get(`/doctor/getDoctorDefinitionList`, {
+			params: { doctorId },
+		});
+		return response.data;
+	}
+
+	public useFetchTariffCards(doctorId: string | number) {
+		return useQuery({
+			queryKey: ["doctor-tariff-cards", doctorId],
+			enabled: !!doctorId,
+			queryFn: () => DoctorsAPI.getTariffCards(doctorId),
 		});
 	}
 }

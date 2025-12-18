@@ -1,21 +1,33 @@
-import { DAY_SHORT_UZ, MONTH_SHORT_UZ, TIME_SLOT_INTERVAL_MINUTES } from "./appointment-dialog.constants";
+import { TIME_SLOT_INTERVAL_MINUTES } from "./appointment-dialog.constants";
+import type { TFunction } from "i18next";
+
+const MONTH_KEYS = [
+	"jan", "feb", "mar", "apr", "may", "jun",
+	"jul", "aug", "sep", "oct", "nov", "dec"
+] as const;
+
+const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
 
 /**
- * Formats a date to abbreviated month (Uzbek locale)
+ * Formats a date to abbreviated month (localized)
  * @param date - Date object to format
- * @returns Month abbreviation (e.g., "Yan", "Fev")
+ * @param t - i18next translation function
+ * @returns Month abbreviation (e.g., "Yan", "Jan", "Янв")
  */
-export const formatMonthShort = (date: Date): string => {
-	return MONTH_SHORT_UZ[date.getMonth()];
+export const formatMonthShort = (date: Date, t: TFunction): string => {
+	const monthKey = MONTH_KEYS[date.getMonth()];
+	return t(`common.months.${monthKey}`);
 };
 
 /**
- * Formats a date to abbreviated day of week (Uzbek locale)
+ * Formats a date to abbreviated day of week (localized)
  * @param date - Date object to format
- * @returns Day abbreviation (e.g., "Yak", "Dush")
+ * @param t - i18next translation function
+ * @returns Day abbreviation (e.g., "Yak", "Sun", "Вс")
  */
-export const formatDayShort = (date: Date): string => {
-	return DAY_SHORT_UZ[date.getDay()];
+export const formatDayShort = (date: Date, t: TFunction): string => {
+	const dayKey = DAY_KEYS[date.getDay()];
+	return t(`common.days.${dayKey}`);
 };
 
 /**
@@ -54,11 +66,10 @@ export const generateTimeSlots = (selectedDate: Date | null): string[] => {
 
 	for (let hour = 0; hour < 24; hour++) {
 		for (let minute = 0; minute < 60; minute += TIME_SLOT_INTERVAL_MINUTES) {
-			// Skip past time slots for today
 			if (isToday && (hour < currentHour || (hour === currentHour && minute <= currentMinute))) {
 				continue;
 			}
-
+			
 			const startHour = hour.toString().padStart(2, "0");
 			const startMinute = minute.toString().padStart(2, "0");
 			const endMinute = (minute + TIME_SLOT_INTERVAL_MINUTES).toString().padStart(2, "0");
