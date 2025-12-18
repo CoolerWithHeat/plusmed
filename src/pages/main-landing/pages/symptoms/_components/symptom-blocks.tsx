@@ -4,12 +4,14 @@ import CommonToggle from "./toggle-symptom-item";
 
 interface SymptomBlocksProps {
   selectedSymbol?: string;
+  showAll?: boolean
 }
 
 const apiService = new SymptomsService();
 
 export default function SymptomBlocks({
   selectedSymbol,
+  showAll
 }: SymptomBlocksProps) {
   const { data: symptoms, isLoading, error } =
     apiService.useFetchSymptomsList();
@@ -27,6 +29,6 @@ export default function SymptomBlocks({
   }
 
   return (
-    <CommonToggle list={symptoms} selectedSymbol={selectedSymbol} />
+    <CommonToggle list={symptoms} selectedSymbol={selectedSymbol} showAll={showAll}/>
   );
 }

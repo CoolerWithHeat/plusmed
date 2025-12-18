@@ -702,9 +702,10 @@
     "placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
   },
 
-  "terms": {
-    "agree": "Shaxsiy ma’lumotlarni qayta ishlashga roziman"
-  },
+  	"terms": {
+			"agreeStart": "Shaxsiy ma’lumotlarni ",
+			"agreeFinish": "qayta ishlatishga roziman"
+		},
 
   "actions": {
     "submit": "Kompaniya profilini yaratish",

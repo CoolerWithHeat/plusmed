@@ -747,7 +747,8 @@
 			"placeholder": "Provide a brief description of your company, products, and services"
 		},
 		"terms": {
-			"agree": "I agree to the processing of personal data"
+			"agreeStart": "I agree to ",
+			"agreeFinish": "the processing of personal data"
 		},
 		"actions": {
 			"submit": "Create Company Profile",
