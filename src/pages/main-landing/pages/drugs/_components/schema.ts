@@ -3,9 +3,9 @@
 import { z } from "zod";
 
 export const drugsSchema = z.object({
-    filteredBy: z.enum(["alphabet", "popular"]).optional(),
-    company: z.string().optional(),
-    country: z.string().optional(),
+    sort: z.enum(["1", "2"]).optional(),
+    producerCompany: z.string().optional(),
+    producerCountry: z.string().optional(),
 });
 
 export type IDrugsSchema = z.infer<typeof drugsSchema>;
