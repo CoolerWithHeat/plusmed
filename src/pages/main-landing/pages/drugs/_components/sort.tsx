@@ -16,13 +16,13 @@ interface SelectProfessionProps {
 }
 
 const SORT_DATA = [
-	{ value: "Alphabet", label: "alphabet", icon: ArrowUpAZ },
-	{ value: "Popular", label: "popular", icon: TrendingUp },
+	{ value: "1", label: "alphabet", icon: ArrowUpAZ },
+	{ value: "2", label: "popular", icon: TrendingUp },
 ]
 
 const Sort = ({
 	value,
-	defaultValue,
+	defaultValue = "alphabet",
 	onValueChange,
 }: SelectProfessionProps) => {
 
@@ -43,9 +43,9 @@ const Sort = ({
 					<SelectLabel>Filtered by</SelectLabel>
 					{
 						SORT_DATA.map((sort) => (
-							<SelectItem value={sort.label} key={sort.label}>
+							<SelectItem value={sort.value} key={sort.label}>
 								<div className="flex items-center gap-x-2">
-									<sort.icon className={value === sort.label ? "text-primary" : ""}/>
+									<sort.icon className={value === sort.value ? "text-primary" : ""}/>
 									<span>{sort.label}</span>
 								</div>
 							</SelectItem>

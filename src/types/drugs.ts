@@ -27,10 +27,11 @@ export interface Drug {
 }
 
 export interface DrugListParams {
-	search?: string;
+	name?: string;
 	categorySlug?: string;
 	producerCountry?: string;
 	producerCompany?: string;
+	sort?: "1" | "2";
 	page?: string;
 	limit?: string;
 }

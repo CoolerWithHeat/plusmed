@@ -1,12 +1,7 @@
 /** @format */
 
 import { Link } from "react-router-dom";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@/components/ui/input-group";
-import { MoveRight, Search } from "lucide-react";
+import { MoveRight } from "lucide-react";
 import { DrugsAPI } from "@/services/drugs";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "@/components/common/page-wrapper";
@@ -14,10 +9,9 @@ import {
 	Breadcrumb,
 	BreadcrumbItem,
 	BreadcrumbLink,
-	BreadcrumbList,
+	BreadcrumbList
 } from "@/components";
 import { AxiosError } from "axios";
-import { FullScreenLoader } from "@/components/loader";
 
 export interface DrugCategoryItem {
 	id: number;
@@ -48,15 +42,12 @@ const splitIntoColumns = (items: DrugCategoryItem[], numColumns: number) => {
 	return columns;
 };
 
-const Drugs = () => {
-	const { useGetDrugCategories } = new DrugsAPI();
+const { useGetDrugCategories } = new DrugsAPI();
+
+function Drugs (){
 	const { t } = useTranslation();
 
 	const { data: categoriesData, isLoading, error } = useGetDrugCategories();
-
-	if (isLoading) {
-		return <FullScreenLoader />;
-	}
 
 	const drugData = categoriesData?.data as DrugCategoriesData | undefined;
 
@@ -68,8 +59,7 @@ const Drugs = () => {
 		throw new Error("An error occurred !");
 	}
 
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	const sections: { key: DrugCategoryKey; title: any }[] = [
+	const sections: { key: DrugCategoryKey; title: string }[] = [
 		{ key: "for_what", title: t("landing-parts.pages.drugs.label1") },
 		{ key: "from_what", title: t("landing-parts.pages.drugs.label2") },
 		{ key: "how_works", title: t("landing-parts.pages.drugs.label3") },
@@ -95,17 +85,6 @@ const Drugs = () => {
 					<h1 className="font-semibold text-2xl">
 						{t("landing-parts.pages.drugs.title")}
 					</h1>
-					<div>
-						<InputGroup variant="filled" className="w-fit">
-							<InputGroupInput
-								variant="filled"
-								placeholder={t("landing-parts.pages.drugs.searchTitle")}
-							/>
-							<InputGroupAddon>
-								<Search />
-							</InputGroupAddon>
-						</InputGroup>
-					</div>
 				</div>
 				{sections.map(({ key, title }) => {
 					const currentItems = drugData[key] || [];

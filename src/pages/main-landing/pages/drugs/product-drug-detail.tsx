@@ -61,7 +61,7 @@ function ProductDrugDetailPage () {
                         <h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
                             {drugInfo?.data?.name}
                         </h1>
-                        <Badge variant={"secondary"} className="text-xl">{formatDateLocal(drugInfo?.data.lastUpdatedDate as string)}</Badge>
+                        <Badge variant={"secondary"} className="text-xl">{t("landing-parts.medicine.last-updated")}: {formatDateLocal(drugInfo?.data.lastUpdatedDate as string)}</Badge>
                     </div>
 				</div>
                 <div className="grid grid-cols-12 gap-6 items-center">

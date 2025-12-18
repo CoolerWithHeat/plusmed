@@ -10,8 +10,8 @@ const DrugCategories = ({
 }) => {
 	return (
 		<div>
-			<h3 className="text-gray-500 sticky -top-0 bg-white py-3">{title}</h3>
-			<ul className="space-y-1">
+			<h3 className="text-gray-500 sticky -top-0 bg-white py-3 font-semibold text-lg">{title}</h3>
+			<ul className="space-y-4">
 				{categories?.map((c) => (
 					<li key={c.id} className="">
 						<Link
