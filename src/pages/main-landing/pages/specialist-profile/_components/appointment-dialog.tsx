@@ -176,7 +176,7 @@ export default function AppointmentDialog({
     if (appointmentDialogDate) {
       backendOnSelectDate(appointmentDialogDate);
     }
-  }, [appointmentDialogDate, backendOnSelectDate]);
+  }, [appointmentDialogDate, backendOnSelectDate, adjustedConsultationPlans]);
 
   const handleOpenChange = useCallback(
     (isOpen: boolean) => {
