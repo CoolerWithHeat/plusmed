@@ -44,7 +44,7 @@ export const SelectCountry = ({
 					}
 				/>
 			</SelectTrigger>
-			<SelectContent align="end" className="max-h-72">
+			<SelectContent align="end" className="max-h-[67.5vh]">
 				<SelectGroup>
 					<SelectLabel>
 						{isLoading

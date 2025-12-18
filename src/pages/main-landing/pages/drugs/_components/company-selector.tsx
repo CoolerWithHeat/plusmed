@@ -26,9 +26,6 @@ export const SelectCompany = ({
 	const { t } = useTranslation();
 	const { data, isLoading } = useGetProducerCompanies();
     const allCompanies = data?.data.flat() || [];
-
-    console.log(allCompanies);
-    
     
 	return (
 		<Select
@@ -37,9 +34,9 @@ export const SelectCompany = ({
 			value={value}
 			disabled={isLoading}
 		>
-			<SelectTrigger className="lg:min-w-full lg:w-full w-fit line-clamp-1">
+			<SelectTrigger className="lg:min-w-full lg:w-full w-full overflow-hidden">
 				<SelectValue
-					className="min-w-52 w-full"
+					className="min-w-52 line-clamp-1"
 					placeholder={
 						isLoading
 							? t("common.loading")
