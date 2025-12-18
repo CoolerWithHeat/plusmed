@@ -9,7 +9,7 @@ import {
 	FormField,
 	FormItem,
 	FormLabel,
-	FormMessage
+	FormMessage,
 } from "@/components";
 import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
 import { Button } from "@/components/ui/button";
@@ -22,9 +22,9 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { drugsSchema, type IDrugsSchema } from "./schema";
-import { SelectCountry } from "./country-selector";
 import { SelectCompany } from "./company-selector";
+import { SelectCountry } from "./country-selector";
+import { drugsSchema, type IDrugsSchema } from "./schema";
 import Sort from "./sort";
 
 interface RefinerDrawerProps {
@@ -60,7 +60,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	function onApply(values: IDrugsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
 			(acc, [key, value]) => {
-				if (!!value) acc[key] = value;
+				if (value) acc[key] = value;
 				return acc;
 			},
 			{} as Record<string, string | number>,
