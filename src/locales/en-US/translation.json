@@ -28,6 +28,29 @@
 			"clearSearch": "Clear Search"
 		},
 		"yil": "year",
+		"months": {
+			"jan": "Jan",
+			"feb": "Feb",
+			"mar": "Mar",
+			"apr": "Apr",
+			"may": "May",
+			"jun": "Jun",
+			"jul": "Jul",
+			"aug": "Aug",
+			"sep": "Sep",
+			"oct": "Oct",
+			"nov": "Nov",
+			"dec": "Dec"
+		},
+		"days": {
+			"sun": "Sun",
+			"mon": "Mon",
+			"tue": "Tue",
+			"wed": "Wed",
+			"thu": "Thu",
+			"fri": "Fri",
+			"sat": "Sat"
+		},
 		"filter": {
 			"filterDrawerTitle": "Filters",
 			"specialistsRefiner": "Specialists refiner drawer",
@@ -190,6 +213,13 @@
 			"selected-specialty": "Selected specialty",
 			"symptoms-description": "Describe your symptoms",
 			"symptoms-placeholder": "What are you complaining about? Describe your symptoms and condition in detail...",
+			"consultation-cost-message": "A total of {{amount}} UZS will be charged from your card for a {{duration}}-minute medical consultation",
+			"select-card": "Select a card:",
+			"top-up": "Top up",
+			"top-up-card": "Top up card",
+			"select-payment-method": "Select payment method",
+			"enter-amount": "Enter amount",
+			"insufficient-balance": "Insufficient card balance",
 			"appointment-times": "Appointment times",
 			"available-times": "Available Times",
 			"no-available-times": "No available times for this date",

@@ -87,7 +87,7 @@ export function DoctorReviews() {
 								</div>
 							</Card>
 						))}
-			</div>
+			        </div>
 
 			{!isLoading && hasMore && (
 				<div className="flex justify-center mt-8">

@@ -28,6 +28,29 @@
     "continue": "Davom etish",
     "confirm": "Tasdiqlash",
     "yil": "yil",
+    "months": {
+      "jan": "Yan",
+      "feb": "Fev",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Iyun",
+      "jul": "Iyul",
+      "aug": "Avg",
+      "sep": "Sen",
+      "oct": "Okt",
+      "nov": "Noy",
+      "dec": "Dek"
+    },
+    "days": {
+      "sun": "Yak",
+      "mon": "Dush",
+      "tue": "Sesh",
+      "wed": "Chor",
+      "thu": "Pay",
+      "fri": "Jum",
+      "sat": "Shan"
+    },
     "search": {},
     "filter": {
       "filterDrawerTitle": "Filtrlar",
@@ -589,6 +612,13 @@
       "select-specialty": "Sizni nima bezovta qiladi?",
       "symptoms-description": "Shikoyatlaringizni tasvirlab bering",
       "symptoms-placeholder": "Simptomlaringizni yozing...",
+      "consultation-cost-message": "Kartangizdan {{duration}} daqiqalik tibbiy konsultatsiya uchun jami {{amount}} UZS yechib olinadi",
+      "select-card": "Karta tanlang:",
+      "top-up": "To'ldirish",
+      "top-up-card": "Kartani to'ldirish",
+      "select-payment-method": "To'lov usulini tanlang",
+      "enter-amount": "Summani kiriting",
+      "insufficient-balance": "Karta balansi yetarli emas",
       "about-doctor": {
         "title": "Shifokor haqida",
         "education": "Ta'lim",
