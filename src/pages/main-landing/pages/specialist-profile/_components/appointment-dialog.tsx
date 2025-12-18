@@ -12,6 +12,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogClose,
@@ -51,6 +52,7 @@ const { useGetTopSpecialities } = new SpecialitiesAPI();
 export default function AppointmentDialog({
   children,
   onConfirm,
+  localSetSelectedTimeSlot,
 }: AppointmentDialogProps) {
   const { t } = useTranslation();
 
@@ -60,6 +62,8 @@ export default function AppointmentDialog({
     setAppointmentDialogOpen,
     appointmentDialogDate,
     appointmentDialogTimeSlot,
+    setAppointmentDialogDate,
+    setAppointmentDialogTimeSlot,
   } = useDialogStore();
 
   const doctorName = selectedDoctor?.fullName || "Doctor";
@@ -74,30 +78,50 @@ export default function AppointmentDialog({
         "landing-parts.doctor-profile.minute"
       )} / ${selectedDoctor.fee.toLocaleString()} UZS`
     : `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
+  const hasDiscount = selectedDoctor?.oldFee && selectedDoctor.oldFee > selectedDoctor.fee;
+  const oldPrice = selectedDoctor?.oldFee || 0;
   const rating = selectedDoctor?.rating || 4.5;
 
-  // Filter languages based on doctor's consultation languages
+
   const doctorLanguages = LANGUAGES.filter((lang) =>
     selectedDoctor?.consultationLanguages?.some((docLang) =>
       lang.value.toLowerCase().startsWith(docLang.toLowerCase())
     )
   );
 
-  // Use backend time slot availability hook
+ 
   const doctorId = selectedDoctor?.id?.toString() || "";
   const { onSelectDate: backendOnSelectDate, timeSlots: backendTimeSlots } =
     useTimeSlotAvailability({ doctorId });
 
+  
+  const adjustedConsultationPlans = consultationPlans.map((plan) => {
+    if (!selectedDoctor?.fee) return plan;
+    
+    const perMinuteFee = selectedDoctor.fee;
+    
+    switch (plan.id) {
+      case "minute":
+        return { ...plan, price: perMinuteFee };
+      case "1day":
+        return { ...plan, price: perMinuteFee * 1440 };
+      case "3day":
+        return { ...plan, price: perMinuteFee * 4320 };
+      case "15day":
+        return { ...plan, price: perMinuteFee * 21600 };
+      case "1month":
+        return { ...plan, price: perMinuteFee * 43200 };
+      default:
+        return plan;
+    }
+  });
+
   const [currentStep, setCurrentStep] =
     useState<AppointmentStep>("select-time");
 
-  const [selectedPlan, setSelectedPlan] = useState(consultationPlans[0].id);
-  // State is synchronized with store values when dialog is open
-  const [selectedAppointmentDate, setSelectedAppointmentDate] =
-    useState<Date | null>(appointmentDialogDate || null);
-  const [appointmentTimeSlot, setAppointmentTimeSlot] = useState<string | null>(
-    appointmentDialogTimeSlot || null
-  );
+  const [selectedPlan, setSelectedPlan] = useState(adjustedConsultationPlans[0].id);
+  const selectedAppointmentDate = appointmentDialogDate;
+  const appointmentTimeSlot = appointmentDialogTimeSlot;
   const [selectedDuration, setSelectedDuration] = useState<number>(10);
 
   const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<number | null>(
@@ -107,6 +131,8 @@ export default function AppointmentDialog({
 
   const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
   const [currentCardSlide, setCurrentCardSlide] = useState(0);
+  const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
+  const [topUpAmount, setTopUpAmount] = useState("");
 
   useEffect(() => {
     if (!cardsCarouselApi) return;
@@ -127,32 +153,35 @@ export default function AppointmentDialog({
     });
   const specialties = specialtiesData?.data || [];
 
-  // Use backend time slots instead of generated ones
+  // Sync store date with hook's internal date to fetch correct time slots
+  useEffect(() => {
+    if (appointmentDialogDate) {
+      backendOnSelectDate(appointmentDialogDate);
+    }
+  }, [appointmentDialogDate, backendOnSelectDate]);
+
+
   const timeSlots = backendTimeSlots;
   const availableDates = generateAvailableDates(selectedAppointmentDate);
 
   const resetState = useCallback(() => {
     setCurrentStep("select-time");
-    setSelectedPlan(consultationPlans[0].id);
-    setSelectedAppointmentDate(appointmentDialogDate || null);
-    setAppointmentTimeSlot(appointmentDialogTimeSlot || null);
+    setSelectedPlan(adjustedConsultationPlans[0].id);
     setSelectedSpecialtyId(null);
     setSymptomsDescription("");
     setSelectedDuration(10);
     setCurrentCardSlide(0);
 
-    // Sync backend date to fetch slots for the selected date
+  
     if (appointmentDialogDate) {
       backendOnSelectDate(appointmentDialogDate);
     }
-  }, [appointmentDialogDate, appointmentDialogTimeSlot, backendOnSelectDate]);
+  }, [appointmentDialogDate, backendOnSelectDate, adjustedConsultationPlans]);
 
   const handleOpenChange = useCallback(
     (isOpen: boolean) => {
       setAppointmentDialogOpen(isOpen);
       if (isOpen) {
-        resetState();
-      } else {
         resetState();
       }
     },
@@ -253,7 +282,7 @@ export default function AppointmentDialog({
 
   const buttonLabels = getButtonLabels();
 
-  // Render functions for each step
+
   const renderDoctorInfo = () => (
     <DoctorInfoCard
       doctorName={doctorName}
@@ -288,9 +317,16 @@ export default function AppointmentDialog({
               </span>
             )}
           </div>
-          <p className="font-semibold font-montserrat text-base text-[#000D24]">
-            {consultationPrice}
-          </p>
+          <div className="flex flex-col items-end gap-1">
+            {hasDiscount && (
+              <p className="font-montserrat text-sm text-gray-400 line-through">
+                {oldPrice.toLocaleString()} UZS
+              </p>
+            )}
+            <p className="font-semibold font-montserrat text-base text-[#000D24]">
+              {consultationPrice}
+            </p>
+          </div>
         </div>
       </div>
 
@@ -316,7 +352,7 @@ export default function AppointmentDialog({
             )}
           />
           <CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
-            {consultationPlans.map((plan) => (
+            {adjustedConsultationPlans.map((plan) => (
               <CarouselItem
                 key={plan.id}
                 className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-1/3 min-w-0")}
@@ -382,8 +418,7 @@ export default function AppointmentDialog({
                   <button
                     type="button"
                     onClick={() => {
-                      setSelectedAppointmentDate(date);
-                      setAppointmentTimeSlot(null);
+                      setAppointmentDialogDate(date);
                       backendOnSelectDate(date);
                     }}
                     className={cn(
@@ -394,13 +429,13 @@ export default function AppointmentDialog({
                     )}
                   >
                     <p className="text-xs font-medium font-montserrat">
-                      {formatMonthShort(date)}
+                      {formatMonthShort(date, t)}
                     </p>
                     <p className="text-xl font-bold font-montserrat">
                       {date.getDate()}
                     </p>
                     <p className="text-xs font-montserrat">
-                      {formatDayShort(date)}
+                      {formatDayShort(date, t)}
                     </p>
                   </button>
                 </CarouselItem>
@@ -419,7 +454,10 @@ export default function AppointmentDialog({
                 key={slot.time}
                 type="button"
                 disabled={slot.isBooked}
-                onClick={() => setAppointmentTimeSlot(slot.time)}
+                onClick={() => {
+                  setAppointmentDialogTimeSlot(slot.time);
+                  localSetSelectedTimeSlot?.(slot.time);
+                }}
                 className={cn(
                   "py-3 px-2 rounded-xl text-center transition-all border-1 font-montserrat text-sm font-medium",
                   slot.isBooked
@@ -488,13 +526,32 @@ export default function AppointmentDialog({
     </>
   );
 
-  const renderConfirmationStep = () => (
-    <div className="px-5 pb-4">
-      <Carousel
-        setApi={setCardsCarouselApi}
-        className="w-full"
-        opts={{ align: "start" }}
-      >
+  const renderConfirmationStep = () => {
+    // Calculate total cost for the consultation
+    const totalCost = (selectedDoctor?.fee || 0) * selectedDuration;
+
+    return (
+      <div className="px-5 pb-4">
+        {/* Consultation Cost Summary */}
+        <div className="mb-6 p-4 bg-primary rounded-xl border border-blue-primary">
+          <p className="text-sm text-white font-montserrat leading-relaxed">
+            {t("landing-parts.doctor-profile.consultation-cost-message", {
+              duration: selectedDuration,
+              amount: totalCost.toLocaleString(),
+            })}
+          </p>
+        </div>
+
+        {/* Select Card Label */}
+        <h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-4">
+          {t("landing-parts.doctor-profile.select-card")}
+        </h4>
+
+        <Carousel
+          setApi={setCardsCarouselApi}
+          className="w-full"
+          opts={{ align: "start" }}
+        >
         <CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
           {userCards.map((card) => (
             <CarouselItem
@@ -516,7 +573,19 @@ export default function AppointmentDialog({
                       <p className="text-2xl font-bold font-montserrat mt-1">
                         {card.balance.toLocaleString()} {card.currency}
                       </p>
+                      {card.balance < totalCost && (
+                        <p className="text-xs text-yellow-300 mt-1">
+                           {t("landing-parts.doctor-profile.insufficient-balance")}
+                        </p>
+                      )}
                     </div>
+                    <Button
+                      type="button"
+                      onClick={() => setIsTopUpDialogOpen(true)}
+                      className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat"
+                    >
+                      {t("landing-parts.doctor-profile.top-up")}
+                    </Button>
                   </div>
                   <p className="text-xs opacity-70 mb-2">{card.holderName}</p>
                   <div className="flex items-center gap-2">
@@ -555,6 +624,90 @@ export default function AppointmentDialog({
         ))}
       </div>
 
+      {/* Top-up Payment Dialog */}
+      <Dialog open={isTopUpDialogOpen} onOpenChange={setIsTopUpDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <div className="flex justify-between items-center mb-4">
+            <h3 className="text-lg font-bold font-montserrat">
+              {t("landing-parts.doctor-profile.top-up-card")}
+            </h3>
+          </div>
+
+          <div className="mb-4">
+            <p className="text-sm font-semibold mb-3">
+              {t("landing-parts.doctor-profile.select-payment-method")}
+            </p>
+            <div className="grid grid-cols-4 gap-3">
+              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+                <img src="/payment-icons/payme.png" alt="Payme" className="w-full" />
+              </Button>
+              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+                <img src="/payment-icons/click.png" alt="Click" className="w-full" />
+              </Button>
+              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+                <img src="/payment-icons/ubank.png" alt="Ubank" className="w-full" />
+              </Button>
+              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+                <img src="/payment-icons/visa-mastercard.png" alt="Visa/Mastercard" className="w-full" />
+              </Button>
+              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+                <img src="/payment-icons/zoodpay.png" alt="Zoodpay" className="w-full" />
+              </Button>
+              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+                <div className="text-center">
+                  <div className="text-2xl">%</div>
+                  <div className="text-xs">Coupon</div>
+                </div>
+              </Button>
+              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+                <div className="text-center">
+                  <div className="text-2xl">$</div>
+                  <div className="text-xs">Cash</div>
+                </div>
+              </Button>
+            </div>
+          </div>
+
+          {/* Amount Input */}
+          <div className="mb-4">
+            <label className="text-sm font-semibold mb-2 block">
+              {t("landing-parts.doctor-profile.enter-amount")}
+            </label>
+            <Input
+              type="text"
+              value={topUpAmount}
+              onChange={(e) => setTopUpAmount(e.target.value)}
+              placeholder="0 UZS"
+              className="w-full h-12"
+            />
+            <div className="grid grid-cols-4 gap-2 mt-3">
+              {[50000, 70000, 100000, 130000, 150000, 170000, 200000].map((amount) => (
+                <Button
+                  key={amount}
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setTopUpAmount(amount.toString())}
+                  className="py-2 text-sm text-gray-600 hover:text-primary h-auto"
+                >
+                  {amount.toLocaleString()}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <Button
+            type="button"
+            onClick={() => {
+              setIsTopUpDialogOpen(false);
+              setTopUpAmount("");
+            }}
+            className="w-full !bg-gray-400 hover:!bg-gray-500 text-white rounded-lg h-12 font-semibold"
+          >
+            {t("landing-parts.doctor-profile.top-up")}
+          </Button>
+        </DialogContent>
+      </Dialog>
+
       <div className="mt-6 flex flex-col gap-3">
         <Button
           type="button"
@@ -573,7 +726,8 @@ export default function AppointmentDialog({
         </Button>
       </div>
     </div>
-  );
+    );
+  };
 
   const renderStepContent = () => {
     switch (currentStep) {

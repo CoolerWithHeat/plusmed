@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components";
 import { Button } from "@/components/ui/button";
 import {
+	Form,
 	FormControl,
 	FormDescription,
 	FormField,
@@ -34,7 +35,8 @@ const VerfyOtp = () => {
 				{t("auth.verfy_otp.text")} {}
 			</p>
 
-			<FormField
+			<Form {...form}>
+				<FormField
 				control={form.control}
 				name="otp"
 				render={({ field }) => (
@@ -62,6 +64,7 @@ const VerfyOtp = () => {
 					</FormItem>
 				)}
 			/>
+			</Form>
 			<p className="text-center text-base">
 				{t("auth.verfy_otp.expatriateTime")} <strong>2:39</strong>
 			</p>

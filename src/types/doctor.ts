@@ -3,6 +3,7 @@ export interface Doctor {
 	fullName: string;
 	gender: "0" | "1" | string; // "1" = male, "0" = female. Use mapGender() from @/components/common/gender-mapper to convert
 	fee: number;
+	oldFee?: number; // Original price before discount (optional)
 	speciality: string[];
 	specialityCodes: (
 		| "surgeon"
@@ -47,6 +48,7 @@ export interface StrictDoctor {
 	fullName: string;
 	gender: "0" | "1"; // "1" = male, "0" = female. Use mapGender() from @/components/common/gender-mapper
 	fee: number;
+	oldFee?: number; // Original price before discount (optional)
 	speciality: string[];
 	specialityCodes: string[];
 	activityType: string;
