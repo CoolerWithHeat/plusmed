@@ -17,7 +17,7 @@ interface IGetNewDrugsParams {
 }
 
 interface IGetDrugsByIngredientsParams {
-	drugId: number;
+	drugId: string;
 }
 
 interface IGetProducerCompaniesParams {
@@ -75,9 +75,9 @@ export class DrugsAPI {
 	}
 
 	public useFetchDrugInfo(params: DrugInfoParams) {
-		return useMutation<ApiResponse<Drug>>({
-			mutationFn: () => DrugsAPI.fetchDrugInfo(params),
-			mutationKey: ["drug-info", params.slug],
+		return useQuery<ApiResponse<Drug>>({
+			queryKey: ["drug-info", params.slug],
+			queryFn: () => DrugsAPI.fetchDrugInfo(params),
 		});
 	}
 
@@ -101,7 +101,7 @@ export class DrugsAPI {
 
 	public static async fetchDrugsByIngredients(
 		params: IGetDrugsByIngredientsParams,
-	): Promise<ApiResponse<Array<Drug>>> {
+	): Promise<ApiResponse<{object:Array<Drug>}>> {
 		const response = await apiConfig.get(
 			`/drug/getDrugsByActiveIngredient?drugId=${params.drugId}`,
 		);
@@ -109,7 +109,7 @@ export class DrugsAPI {
 	}
 
 	public useGetDrugsByIngredients(params: IGetDrugsByIngredientsParams) {
-		return useQuery<ApiResponse<Array<Drug>>>({
+		return useQuery<ApiResponse<{object:Array<Drug>}>>({
 			queryKey: ["drugs-by-ingredients", params.drugId],
 			queryFn: () => DrugsAPI.fetchDrugsByIngredients(params),
 			enabled: !!params.drugId,

@@ -1,14 +1,18 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Form, FormField, FormItem, FormLabel, FormMessage } from "@/components";
+import {
+	Form,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage
+} from "@/components";
 import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
 import { Button } from "@/components/ui/button";
-// import { DatePicker } from "@/components/ui/date-picker/date-picker";
-// import { Label } from "@/components/ui/label";
 import {
 	Sheet,
 	SheetContent,
@@ -19,8 +23,9 @@ import {
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { drugsSchema, type IDrugsSchema } from "./schema";
-import SelectFilterBy from "./filtered-by-selector";
 import { SelectCountry } from "./country-selector";
+import { SelectCompany } from "./company-selector";
+import Sort from "./sort";
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
@@ -33,27 +38,37 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const form = useForm<IDrugsSchema>({
 		resolver: zodResolver(drugsSchema),
 		defaultValues: {
-			filteredBy: (queryParams.filteredBy as "alphabet" | "popular") || "alphabet",
-			company: queryParams.company || "",
-			country: queryParams.country || "",
+			sort: (queryParams.sort as "1" | "2") || "1",
+			producerCompany: queryParams.producerCompany,
+			producerCountry: queryParams.producerCountry,
 		},
 	});
 
 	useEffect(() => {
 		form.reset({
-			filteredBy: (queryParams.filteredBy as "alphabet" | "popular") || "alphabet",
-			company: queryParams.company || "",
-			country: queryParams.country || "",
+			sort: (queryParams.sort as "1" | "2") || "1",
+			producerCompany: queryParams.producerCompany,
+			producerCountry: queryParams.producerCountry,
 		});
 	}, [queryParams, form]);
 
-	function onClear() {
+	const onClear = useCallback(() => {
 		form.reset();
 		clearQueryParams();
-	}
+	}, [form]);
 
-    console.log(form);
-    
+	function onApply(values: IDrugsSchema): void {
+		const filteredValues = Object.entries(values).reduce(
+			(acc, [key, value]) => {
+				if (!!value) acc[key] = value;
+				return acc;
+			},
+			{} as Record<string, string | number>,
+		);
+
+		addQueryParams(filteredValues);
+		console.log(JSON.stringify(values));
+	}
 
 	return (
 		<Sheet>
@@ -74,43 +89,43 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="grid flex-1 auto-rows-min gap-4 px-5">
+					<div className="relative grid flex-1 auto-rows-min gap-4 px-5 space-y-4">
 						<div className="grid gap-3">
 							<FormField
 								control={form.control}
-								name="filteredBy"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel className="font-sans font-semibold">
-											{t("landing-parts.specialists.profession-selector")}
-										</FormLabel>
-										<SelectFilterBy
-											value={field.value as string}
-											onValueChange={(selected) => {
-												field.onChange(selected as string);
-												addQueryParams({ filteredBy: selected });
-											}}
-											defaultValue={field.value as string}
-										/>
-										<FormMessage />
-									</FormItem>
-								)}
+								name="sort"
+								render={({ field }) => {
+									return (
+										<FormItem>
+											<FormLabel className="font-sans font-semibold">
+												{t("landing-parts.medicine.sort")}
+											</FormLabel>
+											<Sort
+												value={field.value as string}
+												onValueChange={(selected) => {
+													field.onChange(selected as string);
+												}}
+												defaultValue={field.value as string}
+											/>
+											<FormMessage />
+										</FormItem>
+									);
+								}}
 							/>
 						</div>
-                        <div className="grid gap-3">
+						<div className="grid gap-3">
 							<FormField
 								control={form.control}
-								name="filteredBy"
+								name="producerCountry"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="font-sans font-semibold">
-											{t("landing-parts.specialists.profession-selector")}
+											{t("landing-parts.medicine.country-selector")}
 										</FormLabel>
 										<SelectCountry
 											value={field.value as string}
 											onValueChange={(selected) => {
 												field.onChange(selected as string);
-												addQueryParams({ country: selected });
 											}}
 											defaultValue={field.value as string}
 										/>
@@ -119,7 +134,28 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								)}
 							/>
 						</div>
-						<div className="py-3 space-y-2">
+						<div className="grid gap-3">
+							<FormField
+								control={form.control}
+								name="producerCompany"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="font-sans font-semibold">
+											{t("landing-parts.medicine.company-selector")}
+										</FormLabel>
+										<SelectCompany
+											value={field.value as string}
+											onValueChange={(selected) => {
+												field.onChange(selected as string);
+											}}
+											defaultValue={field.value as string}
+										/>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+						</div>
+						<div className="w-full absolute top-auto bottom-0 py-3 space-y-2 px-5">
 							<Button
 								onClick={onClear}
 								variant="outline"
@@ -130,7 +166,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							</Button>
 							<Button
 								size="xl"
-								// onClick={form.handleSubmit(onApply)}
+								onClick={form.handleSubmit(onApply)}
 								className="w-full text-white bg-primary font-semibold"
 							>
 								{t("common.filter.apply")}

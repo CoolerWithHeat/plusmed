@@ -7,6 +7,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components";
+import { ArrowUpAZ, TrendingUp } from "lucide-react";
 
 interface SelectProfessionProps {
 	value: string;
@@ -14,9 +15,14 @@ interface SelectProfessionProps {
 	onValueChange: (value: string) => void;
 }
 
-const SelectFilterBy = ({
+const SORT_DATA = [
+	{ value: "1", label: "alphabet", icon: ArrowUpAZ },
+	{ value: "2", label: "popular", icon: TrendingUp },
+]
+
+const Sort = ({
 	value,
-	defaultValue,
+	defaultValue = "alphabet",
 	onValueChange,
 }: SelectProfessionProps) => {
 
@@ -35,12 +41,20 @@ const SelectFilterBy = ({
 			<SelectContent align="end" className="max-h-72">
 				<SelectGroup>
 					<SelectLabel>Filtered by</SelectLabel>
-                    <SelectItem value={"alphabet"}>alphabet</SelectItem>
-                    <SelectItem value={"popular"}>popular</SelectItem>
+					{
+						SORT_DATA.map((sort) => (
+							<SelectItem value={sort.value} key={sort.label}>
+								<div className="flex items-center gap-x-2">
+									<sort.icon className={value === sort.value ? "text-primary" : ""}/>
+									<span>{sort.label}</span>
+								</div>
+							</SelectItem>
+						))
+					}
 				</SelectGroup>
 			</SelectContent>
 		</Select>
 	);
 };
 
-export default SelectFilterBy
+export default Sort

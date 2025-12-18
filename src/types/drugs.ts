@@ -14,7 +14,7 @@ export interface Drug {
 	categorySlug?: string;
 	description?: string;
 	activeIngredient?: string;
-	producer?: string;
+	producerCompany?: string;
 	producerCountry?: string;
 	price?: number;
 	imageUrl?: string;
@@ -23,13 +23,15 @@ export interface Drug {
 	sideEffects?: string;
 	contraindications?: string;
 	lastUpdatedDate?: string;
+	atxCode?: string;
 }
 
 export interface DrugListParams {
-	search?: string;
+	name?: string;
 	categorySlug?: string;
 	producerCountry?: string;
 	producerCompany?: string;
+	sort?: "1" | "2";
 	page?: string;
 	limit?: string;
 }
@@ -40,8 +42,4 @@ export interface DrugInfoParams {
 
 export type ProducerCountry = string[]
 
-export interface ProducerCompany {
-	id: number;
-	name: string;
-	country?: string;
-}
+export type ProducerCompany = string[]
