@@ -26,32 +26,41 @@ import DragCard from "@/components/common/drug-card";
 import DrugCategories from "./_components/drug-categories";
 import { RefinerDrawer } from "./_components/refiner";
 import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
+import { useDebouncedValue } from "@/hooks/use-debounced.value";
 
+const { useFetchDrugsList, useGetDrugCategories } = new DrugsAPI();
 
 export default function DrugDetails() {
 	const { t } = useTranslation();
 	const { slug } = useParams<{ slug: string }>();
     const [currentCategory, setCurrentCategory] = useState<string>("")
 
-    const { take, page } = usePagination();
+	const { queryParams } = useQueryParamUtils();
 
-	const { useFetchDrugsList, useGetDrugCategories } = new DrugsAPI();
-
-	const { addQueryParams, queryParams, clearQueryParams } = useQueryParamUtils();
-
-	const [selectedDrug, setSelectedDrug] = useState<string>(
+	const [querySearch, setQuerySearch] = useState<string>(
 		queryParams.search,
 	);
 
+    const { take, page } = usePagination();
+	
 	const { data, error, mutateAsync } = useFetchDrugsList();
+	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
+		querySearch,
+		500,
+		{ leading: false },
+	);
+
 	useEffect(() => {
 		mutateAsync({
 			categorySlug: queryParams.search ? "" : slug,
-			search: queryParams.search,
+			name: debouncedSearchQuery || queryParams.search,
+			sort: queryParams.sort as "1" | "2",
+			producerCompany: queryParams.producerCompany,
+			producerCountry: queryParams.producerCountry,
             limit: take || initialPaginationParams.pageSize,
 			page: page || initialPaginationParams.page,
 		});
-	}, [slug, queryParams, mutateAsync]);
+	}, [slug, mutateAsync, debouncedSearchQuery, queryParams]);
 
     const { data:  categories, error: cError } = useGetDrugCategories()
 
@@ -80,14 +89,34 @@ export default function DrugDetails() {
 		{ key: "how_works", title: t("landing-parts.pages.drugs.label3") },
 	];
 
+
+	// useEffect(() => {
+	// 	mutateAsync({
+	// 		name: debouncedSearchQuery,
+    //         limit: take || initialPaginationParams.pageSize,
+	// 		page: page || initialPaginationParams.page,
+	// 	});
+	// }, [debouncedSearchQuery]);
+
     const onChangeValue = (e: React.ChangeEvent<HTMLInputElement>) => { 
         const value = e.target.value;
         if(!value.trim().length) {
-            clearQueryParams()
-        }
-        setSelectedDrug(value);
-        addQueryParams({ search: value });
+			setQuerySearch("")
+		}
+		setQuerySearch(value)
     }
+
+	function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+		if (event.key === "Enter") {
+			handleSearchSubmit();
+		}
+	}
+
+	function handleSearchSubmit(event?: React.FormEvent) {
+		event?.preventDefault();
+		setQuerySearch("");
+		cancelDebouncedSearch();
+	}
 
 	return (
 		<PageWrapper className="min-h-screen bg-background space-y-4">
@@ -116,7 +145,7 @@ export default function DrugDetails() {
 					</h1>
 				</div>
 				<form
-					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
+					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
 				>
 					<InputGroup
 						variant="filled"
@@ -129,9 +158,9 @@ export default function DrugDetails() {
 							placeholder={
 								t("landing-parts.pages.drugs.searchTitle") || "Shifokor qidirish"
 							}
-							value={selectedDrug}
+							value={querySearch}
 							onChange={onChangeValue}
-							// onKeyDown={handleKeyDown}
+							onKeyDown={handleKeyDown}
 						/>
 						<InputGroupAddon aria-disabled={true}>
 							<Search className="cursor-not-allowed" />
@@ -152,7 +181,7 @@ export default function DrugDetails() {
                         <RatePagination total={data?.data?.object?.length}/>
 					</div>
                     <div className="col-span-3 border  h-[97.5vh] overflow-y-auto rounded-lg mb-10">
-                        <div className="sticky top-0 px-4">
+                        <div className="sticky top-0 px-4 space-y-4">
                             <DrugCategories title={sections[0].title} categories={drugData?.for_what as DrugCategoryItem[]} />
                             <DrugCategories title={sections[1].title} categories={drugData?.from_what as DrugCategoryItem[]} />
                             <DrugCategories title={sections[2].title} categories={drugData?.how_works as DrugCategoryItem[]} />
