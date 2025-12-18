@@ -113,7 +113,6 @@ export default function DrugDetails() {
 					</h1>
 				</div>
 				<form
-					// onSubmit={handleSearchSubmit}
 					className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
 				>
 					<InputGroup

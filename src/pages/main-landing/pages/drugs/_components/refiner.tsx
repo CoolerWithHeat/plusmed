@@ -4,11 +4,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Form, FormField, FormItem, FormLabel, FormMessage } from "@/components";
+import {
+	Form,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from "@/components";
 import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
 import { Button } from "@/components/ui/button";
-// import { DatePicker } from "@/components/ui/date-picker/date-picker";
-// import { Label } from "@/components/ui/label";
 import {
 	Sheet,
 	SheetContent,
@@ -19,8 +23,9 @@ import {
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { drugsSchema, type IDrugsSchema } from "./schema";
-import SelectFilterBy from "./filtered-by-selector";
 import { SelectCountry } from "./country-selector";
+import Sort from "./sort";
+import { SelectCompany } from "./company-selector";
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
@@ -52,8 +57,18 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 		clearQueryParams();
 	}
 
-    console.log(form);
-    
+	function onApply(values: IDrugsSchema): void {
+		const filteredValues = Object.entries(values).reduce(
+			(acc, [key, value]) => {
+				acc[key] = value;
+
+				return acc;
+			},
+			{} as Record<string, string>,
+		);
+
+		addQueryParams(filteredValues);
+	}
 
 	return (
 		<Sheet>
@@ -74,7 +89,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="grid flex-1 auto-rows-min gap-4 px-5">
+					<div className="relative grid flex-1 auto-rows-min gap-4 px-5">
 						<div className="grid gap-3">
 							<FormField
 								control={form.control}
@@ -82,9 +97,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="font-sans font-semibold">
-											{t("landing-parts.specialists.profession-selector")}
+											{t("landing-parts.medicine.sort")}
 										</FormLabel>
-										<SelectFilterBy
+										<Sort
 											value={field.value as string}
 											onValueChange={(selected) => {
 												field.onChange(selected as string);
@@ -97,14 +112,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								)}
 							/>
 						</div>
-                        <div className="grid gap-3">
+						<div className="grid gap-3">
 							<FormField
 								control={form.control}
-								name="filteredBy"
+								name="country"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="font-sans font-semibold">
-											{t("landing-parts.specialists.profession-selector")}
+											{t("landing-parts.medicine.country-selector")}
 										</FormLabel>
 										<SelectCountry
 											value={field.value as string}
@@ -119,7 +134,29 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								)}
 							/>
 						</div>
-						<div className="py-3 space-y-2">
+						<div className="grid gap-3">
+							<FormField
+								control={form.control}
+								name="company"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="font-sans font-semibold">
+											{t("landing-parts.medicine.company-selector")}
+										</FormLabel>
+										<SelectCompany
+											value={field.value as string}
+											onValueChange={(selected) => {
+												field.onChange(selected as string);
+												addQueryParams({ company: selected });
+											}}
+											defaultValue={field.value as string}
+										/>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+						</div>
+						<div className="w-full absolute top-auto bottom-0 py-3 space-y-2 px-5">
 							<Button
 								onClick={onClear}
 								variant="outline"
@@ -130,7 +167,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							</Button>
 							<Button
 								size="xl"
-								// onClick={form.handleSubmit(onApply)}
+								onClick={form.handleSubmit(onApply)}
 								className="w-full text-white bg-primary font-semibold"
 							>
 								{t("common.filter.apply")}

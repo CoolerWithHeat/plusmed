@@ -40,8 +40,4 @@ export interface DrugInfoParams {
 
 export type ProducerCountry = string[]
 
-export interface ProducerCompany {
-	id: number;
-	name: string;
-	country?: string;
-}
+export type ProducerCompany = string[]
