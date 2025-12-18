@@ -23,6 +23,11 @@
   },
   "common": {
     "loading": "Yuklanmoqda...",
+    "cancel": "Bekor qilish",
+    "back": "Orqaga",
+    "continue": "Davom etish",
+    "confirm": "Tasdiqlash",
+    "yil": "yil",
     "search": {},
     "filter": {
       "filterDrawerTitle": "Filtrlar",
@@ -578,6 +583,12 @@
         "add-new-card": "Yangi karta qo'shish",
         "call-button": "Chaqiruv"
       },
+      "minute": "minut",
+      "book-appointment": "Ko'rikka yozilish",
+      "no-available-times": "Bu sana uchun mavjud vaqt yo'q",
+      "select-specialty": "Sizni nima bezovta qiladi?",
+      "symptoms-description": "Shikoyatlaringizni tasvirlab bering",
+      "symptoms-placeholder": "Simptomlaringizni yozing...",
       "about-doctor": {
         "title": "Shifokor haqida",
         "education": "Ta'lim",

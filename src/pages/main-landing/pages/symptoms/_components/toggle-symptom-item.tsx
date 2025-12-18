@@ -17,9 +17,9 @@ interface CommonToggleProps {
 }
 
 export default function CommonToggle({ list }: CommonToggleProps) {
-  const [expandedCategories, setExpandedCategories] = useState<{
-    [key: string]: boolean;
-  }>({});
+  const [expandedCategories, setExpandedCategories] = useState<
+    Record<string, boolean>
+  >({});
 
   const toggleCategory = (letter: string) => {
     setExpandedCategories((prev) => ({
@@ -31,30 +31,36 @@ export default function CommonToggle({ list }: CommonToggleProps) {
   return (
     <div className="grid grid-cols-4 gap-4">
       {list.map((item) => {
-        const isExpanded = expandedCategories[item.letter] || false;
-        const visibleLinks = isExpanded ? item.links : item.links.slice(0, 8);
+        const isExpanded = expandedCategories[item.letter] ?? false;
+        const visibleLinks = isExpanded
+          ? item.links
+          : item.links.slice(0, 8);
 
         return (
-          <li key={item.letter} className="list-none flex flex-col gap-2">
-            <div className="flex  justify-between items-center mr-6">
+          <li
+            key={item.letter}
+            className="list-none flex flex-col gap-2"
+          >
+            <div className="flex justify-between items-center mr-6">
               <h5 className="text-lg font-semibold">{item.letter}</h5>
+
               {isExpanded && (
                 <Button
                   variant="outline"
-                  className="!bg-transparent border-none text-base font-semibold p-0 hover:text-red-600 text-red-500 mr-6"
+                  className="!bg-transparent border-none text-base font-semibold p-0 hover:text-red-600 text-red-500"
                   onClick={() => toggleCategory(item.letter)}
                 >
-                  Закрыт
+                  Закрыть
                 </Button>
               )}
             </div>
 
-            <div className="flex flex-col  gap-2">
-              {visibleLinks.map ((link) => (
+            <div className="flex flex-col gap-2">
+              {visibleLinks.map((link) => (
                 <Link
                   key={link.slug}
                   to={`/symptoms/${link.slug}`}
-                  className="text-blue-600 hover:underline flex"
+                  className="text-blue-600 hover:underline"
                 >
                   {link.label}
                 </Link>
@@ -62,15 +68,13 @@ export default function CommonToggle({ list }: CommonToggleProps) {
             </div>
 
             {!isExpanded && item.links.length > 8 && (
-              <div className="mt-auto">
-                <Button
-                  variant="outline"
-                  className="!bg-transparent border-none text-base font-semibold p-0"
-                  onClick={() => toggleCategory(item.letter)}
-                >
-                  Показать еще ({item.links.length - 8})
-                </Button>
-              </div>
+              <Button
+                variant="outline"
+                className="!bg-transparent border-none text-base font-semibold p-0 self-start"
+                onClick={() => toggleCategory(item.letter)}
+              >
+                Показать ещё ({item.links.length - 8})
+              </Button>
             )}
           </li>
         );

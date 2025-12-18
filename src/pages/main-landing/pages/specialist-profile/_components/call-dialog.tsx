@@ -42,8 +42,18 @@ export default function CallDialog({
 	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
 	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
-	const consultationPrice = selectedDoctor ? `1 daq/ ${selectedDoctor.fee} UZS` : "1 daq/ 0 UZS";
+	const consultationPrice = selectedDoctor 
+		? `1 ${t("landing-parts.doctor-profile.minute")} / ${selectedDoctor.fee.toLocaleString()} UZS` 
+		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 	const rating = selectedDoctor?.rating || 4.5;
+
+	// Filter languages based on doctor's consultation languages
+	const doctorLanguages = LANGUAGES.filter((lang) =>
+		selectedDoctor?.consultationLanguages?.some((docLang) =>
+			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
+		),
+	);
+
 	const [selectedPlan, setSelectedPlan] = useState(consultationPlans[0].id);
 	const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
@@ -109,14 +119,18 @@ export default function CallDialog({
 					</p>
 					<div className="flex items-center justify-between">
 						<div className="flex gap-2">
-							{LANGUAGES.map((lang) => (
+						{doctorLanguages.length > 0 ? (
+							doctorLanguages.map((lang) => (
 								<img
 									key={lang.value}
 									src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
 									alt={lang.label}
 									className="w-7 h-7 p-1 bg-[#EDEDED] rounded-full object-cover"
 								/>
-							))}
+							))
+						) : (
+							<span className="text-sm text-gray-400">No languages specified</span>
+						)}
 						</div>
 						<p className="font-semibold font-montserrat text-base text-[#000D24]">
 							{consultationPrice}

@@ -212,6 +212,8 @@
 			},
 			"selected-time": "Selected Time",
 			"confirm-appointment": "Confirm Appointment",
+			"minute": "min",
+			"book-appointment": "Book Appointment",
 			"call-dialog": {
 				"consultation-rate": "1 minute medical consultation rate: 7,000 UZS",
 				"charge-per-minute": "7,000 UZS will be deducted from your account for each minute.",
