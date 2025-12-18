@@ -60,7 +60,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	function onApply(values: IDrugsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
 			(acc, [key, value]) => {
-				if (!!value) acc[key] = value;
+				if (value) acc[key] = value;
 				return acc;
 			},
 			{} as Record<string, string | number>,
@@ -89,7 +89,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="relative grid flex-1 auto-rows-min gap-4 px-5 space-y-4">
+					<div className="relative grid flex-1 auto-rows-min gap-4 px-5 space-y-2">
 						<div className="grid gap-3">
 							<FormField
 								control={form.control}
@@ -97,7 +97,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel className="font-sans font-semibold">
+											<FormLabel htmlFor="sort" className="font-sans font-semibold">
 												{t("landing-parts.medicine.sort")}
 											</FormLabel>
 											<Sort
@@ -112,8 +112,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									);
 								}}
 							/>
+							{/* <span className="text-xs text-gray-500">Ishlab chiqargan davlatni tanglang</span> */}
 						</div>
-						<div className="grid gap-3">
+						<div className="grid gap-1">
 							<FormField
 								control={form.control}
 								name="producerCountry"
@@ -133,6 +134,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									</FormItem>
 								)}
 							/>
+							<span className="text-xs text-gray-500">Ishlab chiqargan davlatni tanglang</span>
 						</div>
 						<div className="grid gap-3">
 							<FormField
@@ -154,6 +156,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									</FormItem>
 								)}
 							/>
+							<span className="text-xs text-gray-500">Ishlab chiqargan tashkilotni tanglang</span>
 						</div>
 						<div className="w-full absolute top-auto bottom-0 py-3 space-y-2 px-5">
 							<Button

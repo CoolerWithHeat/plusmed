@@ -32,9 +32,9 @@ const Sort = ({
 			defaultValue={defaultValue}
 			value={value}
 		>
-			<SelectTrigger className="lg:min-w-full lg:w-full w-fit">
+			<SelectTrigger className="lg:min-w-full lg:w-full w-full">
 				<SelectValue
-					className="min-w-52 w-full"
+					className="min-w-52 sm:min-w-52 w-full"
 					placeholder={"Filtered by"}
 				/>
 			</SelectTrigger>

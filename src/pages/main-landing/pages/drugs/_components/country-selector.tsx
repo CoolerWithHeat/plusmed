@@ -34,9 +34,9 @@ export const SelectCountry = ({
 			value={value}
 			disabled={isLoading}
 		>
-			<SelectTrigger className="lg:min-w-full lg:w-full w-fit">
+			<SelectTrigger className="lg:min-w-full lg:w-full w-full">
 				<SelectValue
-					className="min-w-52 w-full"
+					className="max-w-350 w-full"
 					placeholder={
 						isLoading
 							? t("common.loading")
@@ -44,7 +44,7 @@ export const SelectCountry = ({
 					}
 				/>
 			</SelectTrigger>
-			<SelectContent align="end" className="max-h-[67.5vh]">
+			<SelectContent align="end" className="max-h-[30vh] md:max-h-[67.5vh]">
 				<SelectGroup>
 					<SelectLabel>
 						{isLoading
