@@ -29,7 +29,6 @@
 			"clinicPlaceholder": "Search clinic"
 		},
 		"yil": "year",
-
 		"empty-clinics": {
 			"title": "Сlinics are not found"
 		},
@@ -695,8 +694,8 @@
 			"experens": "Work experience",
 			"password": "Password",
 			"password_reset": "Confirm password",
-			"select_an_expert_options" : "Select",
-			"fee":"Doctor's registration fee"
+			"select_an_expert_options": "Select",
+			"fee": "Doctor's registration fee"
 		},
 		"verfy_otp": {
 			"title": "Enter Code",
@@ -704,6 +703,62 @@
 			"givingNumber": "Please enter the code below.",
 			"expatriateTime": "Expiration time: ",
 			"submit_Button": "Verify"
+		}
+	},
+	"company-registration": {
+		"title": "Company Registration",
+		"companyType": {
+			"label": "Select company type",
+			"placeholder": "Select company type",
+			"clinics": "Clinics",
+			"pharmacies": "Pharmacies"
+		},
+		"companyName": {
+			"label": "Company Name"
+		},
+		"heading": {
+			"label": "Heading / Slogan"
+		},
+		"website": {
+			"label": "Website Address",
+			"placeholder": "example.com"
+		},
+		"officeAddress": {
+			"label": "Office Address"
+		},
+		"businessHours": {
+			"title": "Business Hours",
+			"from": "From",
+			"to": "To",
+			"error": "Opening time must be before closing time"
+		},
+		"phoneNumber": {
+			"label": "Phone Number"
+		},
+		"email": {
+			"label": "Enter your email",
+			"description": "Email will be used for account notifications and communications"
+		},
+		"legalInfo": {
+			"title": "Legal Information",
+			"inn": "INN (Tax Identification Number)",
+			"ogrn": "OGRN (Primary State Registration Number)",
+			"legalName": "Legal Name"
+		},
+		"description": {
+			"label": "Description",
+			"placeholder": "Provide a brief description of your company, products, and services"
+		},
+		"terms": {
+			"agree": "I agree to the processing of personal data"
+		},
+		"actions": {
+			"submit": "Create Company Profile",
+			"submitting": "Creating..."
+		},
+		"messages": {
+			"success": "Company profile created successfully!",
+			"error": "Failed to create company profile. Please try again"
 		}
 	},
 	"contacts-page": {

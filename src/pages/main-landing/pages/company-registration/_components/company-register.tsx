@@ -138,7 +138,7 @@ const CompanyRegister = () => {
 					className="flex flex-col w-full max-w-lg space-y-8"
 				>
 					<div className="flex justify-center text-2xl font-semibold font-montserrat">
-						<h1>Company registration</h1>
+						<h1>Company registration</h1>  
 					</div>
 
 					{isError && (

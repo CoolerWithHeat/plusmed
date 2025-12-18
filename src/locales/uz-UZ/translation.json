@@ -650,6 +650,76 @@
     "schedule-appointment": "Qabulga yozilish",
     "region": "Hudud"
   },
+ "company-registration": {
+  "title": "Kompaniyani ro‘yxatdan o‘tkazish",
+
+  "companyType": {
+    "label": "Kompaniya turini tanlang",
+    "placeholder": "Kompaniya turini tanlang",
+    "clinics": "Klinikalar",
+    "pharmacies": "Dorixonalar"
+  },
+
+  "companyName": {
+    "label": "Kompaniya nomi"
+  },
+
+  "heading": {
+    "label": "Sarlavha / Shior"
+  },
+
+  "website": {
+    "label": "Veb-sayt manzili",
+    "placeholder": "example.com"
+  },
+
+  "officeAddress": {
+    "label": "Ofis manzili"
+  },
+
+  "businessHours": {
+    "title": "Ish vaqti",
+    "from": "Dan",
+    "to": "Gacha",
+    "error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
+  },
+
+  "phoneNumber": {
+    "label": "Telefon raqami"
+  },
+
+  "email": {
+    "label": "Elektron pochtani kiriting",
+    "description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
+  },
+
+  "legalInfo": {
+    "title": "Yuridik ma’lumotlar",
+    "inn": "INN (Soliq identifikatsiya raqami)",
+    "ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
+    "legalName": "Yuridik nomi"
+  },
+
+  "description": {
+    "label": "Tavsif",
+    "placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
+  },
+
+  "terms": {
+    "agree": "Shaxsiy ma’lumotlarni qayta ishlashga roziman"
+  },
+
+  "actions": {
+    "submit": "Kompaniya profilini yaratish",
+    "submitting": "Yaratilmoqda..."
+  },
+
+  "messages": {
+    "success": "Kompaniya profili muvaffaqiyatli yaratildi!",
+    "error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
+  }
+},
+
   "auth": {
     "login": {
       "title": "Kirish",
