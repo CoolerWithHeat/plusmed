@@ -15,26 +15,66 @@ export function useTimeSlotAvailability({ doctorId }: UseTimeSlotAvailabilityPro
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
 
+	const dateString = selectedDate?.toISOString().split("T")[0] || new Date().toISOString().split("T")[0];
+	
 	const { data: availabilityData } = useFetchDoctorAvailability({
-		date:
-			selectedDate?.toISOString().split("T")[0] ||
-			new Date().toISOString().split("T")[0],
+		date: dateString,
 		doctorId: doctorId,
 	});
 
-
 	const availabilityInfo = Array.isArray(availabilityData) ? availabilityData[0] : null;
-	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || []).map(
-		(timeSlot: string) => ({
+	
+	
+	const now = new Date();
+	
+	
+	const todayAtMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+	const selectedDateAtMidnight = selectedDate 
+		? new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate())
+		: null;
+	
+	
+	const isToday = selectedDateAtMidnight !== null && 
+		todayAtMidnight.getTime() === selectedDateAtMidnight.getTime();
+	
+	const currentHour = now.getHours();
+	const currentMinute = now.getMinutes();
+	
+	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || [])
+		.filter((timeSlot: string) => {
+			// Only filter past slots if the selected date is TODAY
+			if (!isToday) {
+				return true; // For any other date (past or future), show all slots from backend
+			}
+			
+			// Parse the time slot (format: "HH:MM" or "HH:MM - HH:MM")
+			const timeMatch = timeSlot.match(/^(\d{2}):(\d{2})/);
+			if (!timeMatch) return true;
+			
+			const slotHour = parseInt(timeMatch[1], 10);
+			const slotMinute = parseInt(timeMatch[2], 10);
+			
+			// For TODAY only: Exclude if slot time has passed
+			if (slotHour < currentHour) return false;
+			if (slotHour === currentHour && slotMinute <= currentMinute) return false;
+			
+			return true;
+		})
+		.map((timeSlot: string) => ({
 			time: timeSlot,
 			isBooked: (availabilityInfo?.bookedTimeSlots || []).includes(timeSlot),
-		}),
-	);
+		}));
 
 	function onSelectDate(date: Date) {
 		setSelectedDate(date);
+		// Invalidate with the correct query key structure to trigger immediate refetch
 		queryClient.invalidateQueries({
-			queryKey: ["doctor-availability", doctorId, date.toISOString().split("T")[0]],
+			queryKey: ["doctor-availability", { 
+				params: { 
+					doctorId: doctorId, 
+					date: date.toISOString().split("T")[0] 
+				} 
+			}],
 		});
 	}
 

@@ -36,8 +36,8 @@ export default function UserProfile() {
 	const specializations = selectedDoctor.speciality;
 	const experience = `${selectedDoctor.experience} ${t("common.yil")}`;
 	const consultationPrice = {
-		duration: "1 daq",
-		amount: selectedDoctor.fee,
+		duration: `1 ${t("landing-parts.doctor-profile.minute")}`,
+		amount: selectedDoctor.fee.toLocaleString(),
 		currency: "UZS",
 	};
 
@@ -50,7 +50,7 @@ export default function UserProfile() {
 
 	return (
 		<div className="container pb-4 px-4 xl:px-6">
-			<AppointmentDialog>
+			<AppointmentDialog localSetSelectedTimeSlot={setSelectedTimeSlot}>
 				<div />
 			</AppointmentDialog>
 			<div className="mx-auto">

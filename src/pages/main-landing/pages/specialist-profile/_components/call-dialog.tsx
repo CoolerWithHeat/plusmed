@@ -1,5 +1,5 @@
 import { Phone, RefreshCw, Star, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import CardIcon from "@/components/icons/card-icon";
 import { Button } from "@/components/ui/button";
@@ -20,9 +20,9 @@ import {
 import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
 import {
-	consultationPlans,
 	userCards,
 } from "@/mock-data";
+import { DoctorsAPI, type TariffCard } from "@/services/docstors";
 import { useDoctorStore } from "../_store/doctor-store";
 
 interface CallDialogProps {
@@ -42,11 +42,38 @@ export default function CallDialog({
 	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
 	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
-	const consultationPrice = selectedDoctor ? `1 daq/ ${selectedDoctor.fee} UZS` : "1 daq/ 0 UZS";
+	const consultationPrice = selectedDoctor 
+		? `1 ${t("landing-parts.doctor-profile.minute")} / ${selectedDoctor.fee.toLocaleString()} UZS` 
+		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 	const rating = selectedDoctor?.rating || 4.5;
-	const [selectedPlan, setSelectedPlan] = useState(consultationPlans[0].id);
+
+	
+	const doctorLanguages = LANGUAGES.filter((lang) =>
+		selectedDoctor?.consultationLanguages?.some((docLang) =>
+			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
+		),
+	);
+
+	const doctorsAPI = new DoctorsAPI();
+	const { data: tariffData, isLoading: loadingTariffs } = doctorsAPI.useFetchTariffCards(
+		selectedDoctor?.id || ""
+	);
+
+	const consultationPlans: TariffCard[] = useMemo(() => {
+		if (!tariffData?.data) return [];
+		return Array.isArray(tariffData.data) ? tariffData.data : [];
+	}, [tariffData?.data]);
+
+	const [selectedPlan, setSelectedPlan] = useState<string>("");
 	const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
+
+	
+	useEffect(() => {
+		if (consultationPlans.length > 0 && !selectedPlan) {
+			setSelectedPlan(consultationPlans[0].id);
+		}
+	}, [consultationPlans, selectedPlan]);
 
 	useEffect(() => {
 		if (!cardsCarouselApi) return;
@@ -109,14 +136,18 @@ export default function CallDialog({
 					</p>
 					<div className="flex items-center justify-between">
 						<div className="flex gap-2">
-							{LANGUAGES.map((lang) => (
+						{doctorLanguages.length > 0 ? (
+							doctorLanguages.map((lang) => (
 								<img
 									key={lang.value}
 									src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
 									alt={lang.label}
 									className="w-7 h-7 p-1 bg-[#EDEDED] rounded-full object-cover"
 								/>
-							))}
+							))
+						) : (
+							<span className="text-sm text-gray-400">No languages specified</span>
+						)}
 						</div>
 						<p className="font-semibold font-montserrat text-base text-[#000D24]">
 							{consultationPrice}
@@ -136,7 +167,11 @@ export default function CallDialog({
 							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none z-30 rounded-full py-5"
 						/>
 						<CarouselContent className="-ml-2">
-							{consultationPlans.map((plan) => (
+					{loadingTariffs ? (
+						<div className="text-center py-6 text-gray-500">Loading...</div>
+					) : consultationPlans.length === 0 ? (
+						<div className="text-center py-6 text-gray-500">No tariff plans available</div>
+					) : consultationPlans.map((plan) => (
 								<CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
 									<button
 										type="button"

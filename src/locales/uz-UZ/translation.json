@@ -23,6 +23,34 @@
   },
   "common": {
     "loading": "Yuklanmoqda...",
+    "cancel": "Bekor qilish",
+    "back": "Orqaga",
+    "continue": "Davom etish",
+    "confirm": "Tasdiqlash",
+    "yil": "yil",
+    "months": {
+      "jan": "Yan",
+      "feb": "Fev",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "jun": "Iyun",
+      "jul": "Iyul",
+      "aug": "Avg",
+      "sep": "Sen",
+      "oct": "Okt",
+      "nov": "Noy",
+      "dec": "Dek"
+    },
+    "days": {
+      "sun": "Yak",
+      "mon": "Dush",
+      "tue": "Sesh",
+      "wed": "Chor",
+      "thu": "Pay",
+      "fri": "Jum",
+      "sat": "Shan"
+    },
     "search": {},
     "filter": {
       "filterDrawerTitle": "Filtrlar",
@@ -494,17 +522,14 @@
     "specialists": {
       "title": "Mutaxassisni tanlang",
       "gynecologist": "Ginekolog",
-      "pediatrician": "Pediatr",
       "urologist": "Urolog",
       "otorhinolaryngology": "ENT (Otorinolaringologiya)",
       "endocrinologist": "Endokrinolog",
       "dermatovenerologist": "Dermatovenerolog",
       "allergist": "Allergolog",
-      "neurologist": "Nevrolog",
       "psychologist": "Psixolog",
       "gastroenterologist": "Gastroenterolog",
       "therapist": "Terapevt",
-      "otolaryngologist": "Otorinolaringolog",
       "gynecologist-description": "Ayolning salomatligini nazorat qiluvchi mutaxassis",
       "pediatrician-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
       "urologist-description": "Genitourinar mutaxassisi",
@@ -520,11 +545,15 @@
       "all-specialists": "Barcha mutaxassislar",
       "profession": "Kasb",
       "profession-selector": "Kasb turini tanlang",
+      "no-doctors-search": "Qidiruv mezoningizga mos keladigan shifokor topilmadi.",
+			"no-doctors-search-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
       "search-doctor": "Shifokor qidirish"
     },
     "pharmacies": {
       "title": "Barcha dorixonalar",
       "work-hours": "Ish vaqti",
+      "search-pharmacy": "Dorilarni qidirish",
+      "no-pharmacies": "Dorixonalar topilmadi", 
       "address": "Manzil"
     },
     "pharmacies-details": {
@@ -578,6 +607,19 @@
         "add-new-card": "Yangi karta qo'shish",
         "call-button": "Chaqiruv"
       },
+      "minute": "minut",
+      "book-appointment": "Ko'rikka yozilish",
+      "no-available-times": "Bu sana uchun mavjud vaqt yo'q",
+      "select-specialty": "Sizni nima bezovta qiladi?",
+      "symptoms-description": "Shikoyatlaringizni tasvirlab bering",
+      "symptoms-placeholder": "Simptomlaringizni yozing...",
+      "consultation-cost-message": "Kartangizdan {{duration}} daqiqalik tibbiy konsultatsiya uchun jami {{amount}} UZS yechib olinadi",
+      "select-card": "Karta tanlang:",
+      "top-up": "To'ldirish",
+      "top-up-card": "Kartani to'ldirish",
+      "select-payment-method": "To'lov usulini tanlang",
+      "enter-amount": "Summani kiriting",
+      "insufficient-balance": "Karta balansi yetarli emas",
       "about-doctor": {
         "title": "Shifokor haqida",
         "education": "Ta'lim",
@@ -626,6 +668,77 @@
     "schedule-appointment": "Qabulga yozilish",
     "region": "Hudud"
   },
+ "company-registration": {
+  "title": "Kompaniyani ro‘yxatdan o‘tkazish",
+
+  "companyType": {
+    "label": "Kompaniya turini tanlang",
+    "placeholder": "Kompaniya turini tanlang",
+    "clinics": "Klinikalar",
+    "pharmacies": "Dorixonalar"
+  },
+
+  "companyName": {
+    "label": "Kompaniya nomi"
+  },
+
+  "heading": {
+    "label": "Sarlavha / Shior"
+  },
+
+  "website": {
+    "label": "Veb-sayt manzili",
+    "placeholder": "example.com"
+  },
+
+  "officeAddress": {
+    "label": "Ofis manzili"
+  },
+
+  "businessHours": {
+    "title": "Ish vaqti",
+    "from": "Dan",
+    "to": "Gacha",
+    "error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
+  },
+
+  "phoneNumber": {
+    "label": "Telefon raqami"
+  },
+
+  "email": {
+    "label": "Elektron pochtani kiriting",
+    "description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
+  },
+
+  "legalInfo": {
+    "title": "Yuridik ma’lumotlar",
+    "inn": "INN (Soliq identifikatsiya raqami)",
+    "ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
+    "legalName": "Yuridik nomi"
+  },
+
+  "description": {
+    "label": "Tavsif",
+    "placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
+  },
+
+  	"terms": {
+			"agreeStart": "Shaxsiy ma’lumotlarni ",
+			"agreeFinish": "qayta ishlatishga roziman"
+		},
+
+  "actions": {
+    "submit": "Kompaniya profilini yaratish",
+    "submitting": "Yaratilmoqda..."
+  },
+
+  "messages": {
+    "success": "Kompaniya profili muvaffaqiyatli yaratildi!",
+    "error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
+  }
+},
+
   "auth": {
     "login": {
       "title": "Kirish",
@@ -660,7 +773,9 @@
       "expert": "Mutaxassisligi",
       "experens": "Tajriba",
       "password": "Parol",
-      "password_reset": "Parolni tasdiqlang"
+      "password_reset": "Parolni tasdiqlang",
+      "select_an_expert_options" : "Tanlang",
+      "fee":"Shifokorning ro'yxatdan o'tish to'lovi"
     },
     "verfy_otp": {
       "title": "Kodni kiriting",

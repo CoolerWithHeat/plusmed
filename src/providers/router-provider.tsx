@@ -1,11 +1,8 @@
-/** @format */
-
 import { lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
-import Chat from "@/features/chat-app";
 import ComponentsView from "@/pages/components/view";
 import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
 import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
@@ -15,12 +12,12 @@ import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
-// Lazy pages
 const MainLanding = lazy(() => import("@/pages/main-landing"));
+
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
-const DrugsDetails = lazy(
-	() => import("@/pages/main-landing/pages/drugs/drug-details"),
-);
+const DrugsDetails = lazy(() => import("@/pages/main-landing/pages/drugs/drug-details"));
+const ProductDrugDetailPage = lazy(() => import("@/pages/main-landing/pages/drugs/product-drug-detail"));
+
 const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
 );
@@ -29,6 +26,9 @@ const PharmacyPage = lazy(
 );
 const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
+);
+const SymptomDetails = lazy(
+	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-detels"),
 );
 
 const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));
@@ -98,16 +98,19 @@ export function RouterProvider() {
 							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
 							<Route path="/specialists" element={<Specialists />} />
 							<Route path="/symptoms" element={<Symptoms />} />
+							<Route path="/symptoms/:id" element={<SymptomDetails />} />
 							<Route path="/clinics" element={<Clinics />} />
 							<Route path="/clinics/:id" element={<ClinicsDetails />} />
+
 							<Route path="/medicines" element={<Drugs />} />
 							<Route path="/medicines/:slug" element={<DrugsDetails />} />
+							<Route path="/medicine/:category/:drugId" element={<ProductDrugDetailPage />} />
+
 							<Route path="/news" element={<News />} />
 							<Route path="/news/:id" element={<NewsDetails />} />
 							<Route path="/company-registration" element={<CompanyRegistration />} />
 
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
-							<Route path="/doctor/messenger" element={<Chat />} />
 
 							<Route
 								path="/terms-of-use/docstors-public-offer"

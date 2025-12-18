@@ -5,7 +5,7 @@
 		"pharmacies": "Pharmacies",
 		"clinics": "Clinics",
 		"medicines": "Medicines",
-		"symptoms" : "Symptoms",
+		"symptoms": "Symptoms",
 		"news": "News",
 		"general-page": "General",
 		"credits-cards": "My Cards",
@@ -25,9 +25,33 @@
 		"continue": "Continue",
 		"confirm": "Confirm",
 		"search": {
-			"clearSearch": "Clear Search"
+			"clearSearch": "Clear Search",
+			"clinicPlaceholder": "Search clinic"
 		},
 		"yil": "year",
+		"months": {
+			"jan": "Jan",
+			"feb": "Feb",
+			"mar": "Mar",
+			"apr": "Apr",
+			"may": "May",
+			"jun": "Jun",
+			"jul": "Jul",
+			"aug": "Aug",
+			"sep": "Sep",
+			"oct": "Oct",
+			"nov": "Nov",
+			"dec": "Dec"
+		},
+		"days": {
+			"sun": "Sun",
+			"mon": "Mon",
+			"tue": "Tue",
+			"wed": "Wed",
+			"thu": "Thu",
+			"fri": "Fri",
+			"sat": "Sat"
+		},
 		"filter": {
 			"filterDrawerTitle": "Filters",
 			"specialistsRefiner": "Specialists refiner drawer",
@@ -116,17 +140,14 @@
 		"specialists": {
 			"title": "CHOOSE A SPECIALIST",
 			"gynecologist": "Gynecologist",
-			"pediatrician": "Pediatrician",
 			"urologist": "Urologist",
 			"otorhinolaryngology": "ENT (Otorhinolaryngology)",
 			"endocrinologist": "Endocrinologist",
 			"dermatovenerologist": "Dermatovenerologist",
 			"allergist": "Allergist",
-			"neurologist": "Neurologist",
 			"psychologist": "Psychologist",
 			"gastroenterologist": "Gastroenterologist",
 			"therapist": "Therapist",
-			"otolaryngologist": "Otolaryngologist",
 			"gynecologist-description": "A specialist who monitors a woman's health",
 			"pediatrician-description": "A specialist who monitors a child's health",
 			"urologist-description": "Genitourinary specialist",
@@ -190,6 +211,13 @@
 			"selected-specialty": "Selected specialty",
 			"symptoms-description": "Describe your symptoms",
 			"symptoms-placeholder": "What are you complaining about? Describe your symptoms and condition in detail...",
+			"consultation-cost-message": "A total of {{amount}} UZS will be charged from your card for a {{duration}}-minute medical consultation",
+			"select-card": "Select a card:",
+			"top-up": "Top up",
+			"top-up-card": "Top up card",
+			"select-payment-method": "Select payment method",
+			"enter-amount": "Enter amount",
+			"insufficient-balance": "Insufficient card balance",
 			"appointment-times": "Appointment times",
 			"available-times": "Available Times",
 			"no-available-times": "No available times for this date",
@@ -212,6 +240,8 @@
 			},
 			"selected-time": "Selected Time",
 			"confirm-appointment": "Confirm Appointment",
+			"minute": "min",
+			"book-appointment": "Book Appointment",
 			"call-dialog": {
 				"consultation-rate": "1 minute medical consultation rate: 7,000 UZS",
 				"charge-per-minute": "7,000 UZS will be deducted from your account for each minute.",
@@ -687,7 +717,9 @@
 			"expert": "Specialization",
 			"experens": "Work experience",
 			"password": "Password",
-			"password_reset": "Confirm password"
+			"password_reset": "Confirm password",
+			"select_an_expert_options": "Select",
+			"fee": "Doctor's registration fee"
 		},
 		"verfy_otp": {
 			"title": "Enter Code",
@@ -695,6 +727,63 @@
 			"givingNumber": "Please enter the code below.",
 			"expatriateTime": "Expiration time: ",
 			"submit_Button": "Verify"
+		}
+	},
+	"company-registration": {
+		"title": "Company Registration",
+		"companyType": {
+			"label": "Select company type",
+			"placeholder": "Select company type",
+			"clinics": "Clinics",
+			"pharmacies": "Pharmacies"
+		},
+		"companyName": {
+			"label": "Company Name"
+		},
+		"heading": {
+			"label": "Heading / Slogan"
+		},
+		"website": {
+			"label": "Website Address",
+			"placeholder": "example.com"
+		},
+		"officeAddress": {
+			"label": "Office Address"
+		},
+		"businessHours": {
+			"title": "Business Hours",
+			"from": "From",
+			"to": "To",
+			"error": "Opening time must be before closing time"
+		},
+		"phoneNumber": {
+			"label": "Phone Number"
+		},
+		"email": {
+			"label": "Enter your email",
+			"description": "Email will be used for account notifications and communications"
+		},
+		"legalInfo": {
+			"title": "Legal Information",
+			"inn": "INN (Tax Identification Number)",
+			"ogrn": "OGRN (Primary State Registration Number)",
+			"legalName": "Legal Name"
+		},
+		"description": {
+			"label": "Description",
+			"placeholder": "Provide a brief description of your company, products, and services"
+		},
+		"terms": {
+			"agreeStart": "I agree to ",
+			"agreeFinish": "the processing of personal data"
+		},
+		"actions": {
+			"submit": "Create Company Profile",
+			"submitting": "Creating..."
+		},
+		"messages": {
+			"success": "Company profile created successfully!",
+			"error": "Failed to create company profile. Please try again"
 		}
 	},
 	"contacts-page": {

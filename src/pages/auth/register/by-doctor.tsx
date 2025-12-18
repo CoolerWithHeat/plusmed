@@ -146,7 +146,7 @@ const ByDoctor = () => {
 				</div>
 
 				{/* Birth Date and Gender */}
-				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
+				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
 					<FormField
 						control={form.control}
 						name="date_of_birth"
@@ -170,7 +170,7 @@ const ByDoctor = () => {
 						control={form.control}
 						name="gender"
 						render={({ field }) => (
-							<FormItem className="w-full">
+							<FormItem className="w-full !bg-white">
 								<FormLabel className="font-semibold text-sm font-sans">
 									{t("auth.register_by_doctor.gender")}
 								</FormLabel>
@@ -236,7 +236,7 @@ const ByDoctor = () => {
 							<FormItem className="w-full">
 								<FormLabel className="font-semibold text-sm font-sans">
 									{t("auth.register_by_doctor.fee")}
-								</FormLabel>
+								</FormLabel> 
 								<FormControl>
 									<NumberInput
 										id="formatting"

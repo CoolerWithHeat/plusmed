@@ -44,8 +44,8 @@ export default function NewsPage() {
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto space-y-4">
-				<div className="*:my-2">
+			<div className="container mx-auto py-8 space-y-4">
+				<div className="">
 					<Breadcrumb>
 						<BreadcrumbList>
 							<BreadcrumbItem className="text-sm text-foreground">

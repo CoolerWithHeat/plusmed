@@ -1,29 +1,46 @@
-import { useState } from "react";
 import { SymptomsService } from "@/services/symptoms";
+import { MenuSquareIcon } from "lucide-react";
 
-// Тип для буквы алфавита
 interface Letter {
   label: string;
   slug: string;
 }
 
-const AlphabetList = () => {
-  const [, setSelectedLetter] = useState<string | null>(null);
+const AlphabetList = ({
+  selectedSymbol,
+  setSelectedSymbol,
+}: {
+  selectedSymbol: string;
+  setSelectedSymbol: (value: string) => void;
+  showAll?: boolean;
+  setShowAll?: () => void; 
+}) => {
+
   const { data: alphabet, isLoading } = new SymptomsService().useFetchAlphabetList();
 
   if (isLoading) return <p>Загрузка алфавита...</p>;
 
   return (
-    <div className=" flex justify-center items-center  ">
-
-      <ul className=" flex gap-6 bg-gray-200 p-2 px-4 rounded-xl font-semibold text-lg">
+    <div className="flex flex-col items-center gap-2">
+      <ul className="flex gap-6 bg-[#f2f6fb] p-2 px-4 rounded-xl font-semibold text-lg text-[#43799b]">
         {alphabet?.map((letterObj: Letter) => (
-          <li  key={letterObj.slug}  onClick={() => setSelectedLetter(letterObj.label)} >
+          <button
+            key={letterObj.slug}
+            type="button"
+            onClick={() => setSelectedSymbol(letterObj.label)}
+            className={selectedSymbol === letterObj.label ? "text-primary" : "hover:text-primary"}
+          >
             {letterObj.label}
-          </li>
+          </button>
         ))}
+         <button
+            type="button"
+            onClick={() => setSelectedSymbol("all")}
+            className={selectedSymbol === "all" ? "text-primary" : "hover:text-primary"}
+          >
+            <MenuSquareIcon />
+          </button>
       </ul>
-
     </div>
   );
 };
