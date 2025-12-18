@@ -2,7 +2,8 @@ import {
 	Breadcrumb,
 	BreadcrumbItem,
 	BreadcrumbLink,
-	BreadcrumbList
+	BreadcrumbList,
+	CarouselItem
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import {
@@ -21,9 +22,11 @@ import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from ".";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
-import DragCard from "@/components/common/drud-card";
+import DragCard from "@/components/common/drug-card";
 import DrugCategories from "./_components/drug-categories";
 import { RefinerDrawer } from "./_components/refiner";
+import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
+
 
 export default function DrugDetails() {
 	const { t } = useTranslation();
@@ -121,7 +124,7 @@ export default function DrugDetails() {
 						className="w-fit max-w-full"
 					>
 						<InputGroupInput
-							disabled={true}
+							disabled={false}
 							variant="filled"
 							placeholder={
 								t("landing-parts.pages.drugs.searchTitle") || "Shifokor qidirish"
@@ -143,7 +146,7 @@ export default function DrugDetails() {
 					<div className="col-span-9">
                         <div className="grid-cols-9 grid gap-4">
                             {data?.data?.object?.map((drug) => (
-                                <DragCard data={drug} key={drug.id} variant="row" />
+                                <DragCard data={drug} key={drug.id} variant="row" category={slug as string}/>
                             ))}
                         </div>
                         <RatePagination total={data?.data?.object?.length}/>
@@ -155,6 +158,19 @@ export default function DrugDetails() {
                             <DrugCategories title={sections[2].title} categories={drugData?.how_works as DrugCategoryItem[]} />
                         </div>
                     </div>
+				</div>
+
+				<div className="w-full space-y-4">
+					<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
+						{t("landing-parts.pages.drugs.newDrugs")}
+					</h1>
+					<AutoInfiniteCarousel>
+						{data?.data?.object?.slice(0, 20)?.map((drug) => (
+							<CarouselItem key={drug.id} className="pl-1 basis-1/3 sm:basis-1/4 md:basis-1/5 lg:basis-1/6">
+								<DragCard data={drug} key={drug.id} variant="col" category={slug as string}/>
+							</CarouselItem>
+						))}
+					</AutoInfiniteCarousel>
 				</div>
 			</div>
 		</PageWrapper>
