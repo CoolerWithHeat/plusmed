@@ -1,11 +1,8 @@
-/** @format */
-
 import { lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
-import Chat from "@/features/chat-app";
 import ComponentsView from "@/pages/components/view";
 import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
 import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
@@ -15,7 +12,6 @@ import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
-// Lazy pages
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
 const DrugsDetails = lazy(
@@ -107,7 +103,6 @@ export function RouterProvider() {
 							<Route path="/company-registration" element={<CompanyRegistration />} />
 
 							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
-							<Route path="/doctor/messenger" element={<Chat />} />
 
 							<Route
 								path="/terms-of-use/docstors-public-offer"
