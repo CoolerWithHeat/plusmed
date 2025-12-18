@@ -10,45 +10,77 @@ interface LinkItem {
 interface CategoryItem {
   letter: string;
   links: LinkItem[];
+  slug: string;
 }
 
 interface CommonToggleProps {
   list: CategoryItem[];
+  selectedSymbol?: string;
 }
 
-export default function CommonToggle({ list }: CommonToggleProps) {
-  const [expandedCategories, setExpandedCategories] = useState<
+const VISIBLE_LINKS_COUNT = 8;
+
+export default function CommonToggle({
+  list,
+  selectedSymbol,
+}: CommonToggleProps) {
+  const [expandedByLetter, setExpandedByLetter] = useState<
     Record<string, boolean>
   >({});
 
-  const toggleCategory = (letter: string) => {
-    setExpandedCategories((prev) => ({
+  const toggleByLetter = (letter: string) => {
+    setExpandedByLetter((prev) => ({
       ...prev,
       [letter]: !prev[letter],
     }));
   };
 
+  const currentSymbol = selectedSymbol
+    ? list.find((item) => item.letter === selectedSymbol)
+    : null;
+
+
+
+  if (currentSymbol) {
+    return (
+      <div className="flex flex-col gap-2">
+        <h5 className="text-lg font-semibold">{currentSymbol.letter}</h5>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+          {currentSymbol.links.map((link) => (
+            <Link
+              key={link.slug}
+              to={`/symptoms/${link.slug}`}
+              className="text-blue-600 hover:underline"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+
   return (
-    <div className="grid grid-cols-4 gap-4">
+    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
       {list.map((item) => {
-        const isExpanded = expandedCategories[item.letter] ?? false;
+        const isExpanded = expandedByLetter[item.letter] ?? false;
         const visibleLinks = isExpanded
           ? item.links
-          : item.links.slice(0, 8);
+          : item.links.slice(0, VISIBLE_LINKS_COUNT);
 
         return (
-          <li
-            key={item.letter}
-            className="list-none flex flex-col gap-2"
-          >
-            <div className="flex justify-between items-center mr-6">
+          <li key={item.letter} className="flex flex-col gap-2">
+            <div className="flex justify-between items-center">
               <h5 className="text-lg font-semibold">{item.letter}</h5>
 
               {isExpanded && (
                 <Button
+                  type="button"
                   variant="outline"
-                  className="!bg-transparent border-none text-base font-semibold p-0 hover:text-red-600 text-red-500"
-                  onClick={() => toggleCategory(item.letter)}
+                  className="!bg-transparent border-none text-base font-semibold p-0 text-red-500 hover:text-red-600"
+                  onClick={() => toggleByLetter(item.letter)}
                 >
                   Закрыть
                 </Button>
@@ -67,18 +99,19 @@ export default function CommonToggle({ list }: CommonToggleProps) {
               ))}
             </div>
 
-            {!isExpanded && item.links.length > 8 && (
+            {!isExpanded && item.links.length > VISIBLE_LINKS_COUNT && (
               <Button
+                type="button"
                 variant="outline"
                 className="!bg-transparent border-none text-base font-semibold p-0 self-start"
-                onClick={() => toggleCategory(item.letter)}
+                onClick={() => toggleByLetter(item.letter)}
               >
-                Показать ещё ({item.links.length - 8})
+                Показать ещё ({item.links.length - VISIBLE_LINKS_COUNT})
               </Button>
             )}
           </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

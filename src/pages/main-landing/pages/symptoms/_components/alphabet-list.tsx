@@ -1,29 +1,24 @@
-import { useState } from "react";
 import { SymptomsService } from "@/services/symptoms";
 
-// Тип для буквы алфавита
 interface Letter {
   label: string;
   slug: string;
 }
 
-const AlphabetList = () => {
-  const [, setSelectedLetter] = useState<string | null>(null);
+const AlphabetList = ({selectedSymbol, setSelectedSymbol}: {selectedSymbol: string, setSelectedSymbol: (value: string) => void}) => {
   const { data: alphabet, isLoading } = new SymptomsService().useFetchAlphabetList();
 
   if (isLoading) return <p>Загрузка алфавита...</p>;
 
   return (
     <div className=" flex justify-center items-center  ">
-
-      <ul className=" flex gap-6 bg-gray-200 p-2 px-4 rounded-xl font-semibold text-lg">
+      <ul className=" flex gap-6 bg-[#f2f6fb] p-2 px-4 rounded-xl font-semibold text-lg text-[#43799b]">
         {alphabet?.map((letterObj: Letter) => (
-          <li  key={letterObj.slug}  onClick={() => setSelectedLetter(letterObj.label)} >
+          <button type="button" key={letterObj.slug}  onClick={() => setSelectedSymbol(letterObj.label)} className={selectedSymbol === letterObj.label ? "text-primary " : ""}>
             {letterObj.label}
-          </li>
+          </button>
         ))}
       </ul>
-
     </div>
   );
 };

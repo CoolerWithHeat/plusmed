@@ -274,7 +274,7 @@ const Specialists = () => {
               <button
                 type="button"
                 onClick={clearSearch}
-                className="mt-4 px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+                className="mt-4 px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-red-400 transition-colors"
               >
                 {t("common.search.clearSearch") || "Qidiruvni tozalash"}
               </button>

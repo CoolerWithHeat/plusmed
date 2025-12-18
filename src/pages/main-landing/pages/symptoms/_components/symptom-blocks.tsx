@@ -2,23 +2,31 @@ import { FullScreenLoader } from "@/components/loader";
 import { SymptomsService } from "@/services/symptoms";
 import CommonToggle from "./toggle-symptom-item";
 
-const apiSerive = new SymptomsService()
+interface SymptomBlocksProps {
+  selectedSymbol?: string;
+}
 
-const SymptomBlocks = () => {
-  const { data: symptoms, isLoading, error } = apiSerive.useFetchSymptomsList();
+const apiService = new SymptomsService();
 
-  if (isLoading) return <FullScreenLoader/>;
-  if (error) return <p>Ошибка при загрузке симптомов</p>;
+export default function SymptomBlocks({
+  selectedSymbol,
+}: SymptomBlocksProps) {
+  const { data: symptoms, isLoading, error } =
+    apiService.useFetchSymptomsList();
+
+  if (isLoading) {
+    return <FullScreenLoader />;
+  }
+
+  if (error) {
+    return <p>Ошибка при загрузке симптомов</p>;
+  }
+
+  if (!symptoms || symptoms.length === 0) {
+    return <p>Нет симптомов для этой буквы</p>;
+  }
 
   return (
-    <div>
-      {symptoms?.length > 0 ? (
-        <CommonToggle list={symptoms}/>
-      ) : (
-        <p>Нет симптомов для этой буквы</p>
-      )}
-    </div>
+    <CommonToggle list={symptoms} selectedSymbol={selectedSymbol} />
   );
-};
-
-export default SymptomBlocks;
+}
