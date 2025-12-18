@@ -1,15 +1,11 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { ExpertCard } from "@/components/common/experts-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { experts } from "@/mock-data";
 import Carousels from "@/pages/main-landing/_components/carousels";
 import GeneralStats from "./_components/general-stats";
 import UserDialogram from "./_components/user-diogram";
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
-	const navigate = useNavigate();
 	return (
 		<div className="space-y-8">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
@@ -70,29 +66,6 @@ export default function GeneralDashboardStats() {
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.doctors")}
 				</h2>
-
-				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-					{experts.map((expert) => (
-						<ExpertCard
-							expertInfo={{
-								id: Number(expert.id),
-								fullName: expert.name,
-								profileImageUrl: expert.avatar,
-								rating: Number(expert.rating),
-								speciality: [expert.direction || ""],
-								experience: expert.experience ? parseInt(expert.experience) : 0,
-								fee: expert.priceLabel ? parseInt(expert.priceLabel.split(" ")[0]) : 0,
-							}}
-							className="border border-[rgba(0, 13, 36, 0.1)]"
-							key={expert.id}
-							onClick={() => navigate(`/specialists/${expert.id}`)}
-							actions={{
-								onChat: (id) => console.log("Chat:", id),
-								onCall: (id) => console.log("Call:", id),
-							}}
-						/>
-					))}
-				</div>
 			</div>
 		</div>
 	);
