@@ -128,7 +128,7 @@ export function RouterProvider() {
 							<Route path="/auth/login" element={<LoginPage />} />
 							<Route path="/auth/login-sms" element={<LoginSMS />} />
 							<Route path="/auth/sign-up" element={<SignUpPage />} />
-							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+							<Route path="/auth/verify-sms" element={<VerfyOtp />} />
 							<Route path="/auth/by-doctor" element={<ByDoctor />} />
 						</Route>
 

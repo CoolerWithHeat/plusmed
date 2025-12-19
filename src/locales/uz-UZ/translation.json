@@ -810,7 +810,7 @@
       "title": "Kodni kiriting",
       "text": "Tasdiqlash kodi **6556 raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.",
       "expatriateTime": "Amal qilish vaqti: ",
-      "submit_Button": "Tasdiqlash"
+      "verify_button": "Tasdiqlash"
     }
   }
 }

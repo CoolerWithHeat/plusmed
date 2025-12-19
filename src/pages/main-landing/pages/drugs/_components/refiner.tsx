@@ -22,9 +22,9 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { drugsSchema, type IDrugsSchema } from "./schema";
-import { SelectCountry } from "./country-selector";
 import { SelectCompany } from "./company-selector";
+import { SelectCountry } from "./country-selector";
+import { drugsSchema, type IDrugsSchema } from "./schema";
 import Sort from "./sort";
 
 interface RefinerDrawerProps {

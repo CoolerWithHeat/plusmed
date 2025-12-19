@@ -766,7 +766,9 @@
 			"title": "Введите код",
 			"text": "Код подтверждения отправлен на номер **6556. Пожалуйста, введите этот код ниже.",
 			"expatriateTime": "Срок действия: ",
-			"submit_Button": "Подтвердить"
+			"verify_button": "Подтвердить", 
+			"require_otp": "Require otp", 
+			"otp_min_length": "Min length 4"
 		}
 	},
 	"company-registration": {
