@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -18,6 +19,9 @@ const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 
+	  const [recaptchaToken, setRecaptchaToken] = useState<string>("");
+	const [failedAttempts, setFailedAttempts] = useState<number>(0); // Track failed attempts
+
 	const form = useForm<IOtpValidationSchema>({
 		mode: "onChange",
 		resolver: zodResolver(verifyOtpSchema(t)),
@@ -31,7 +35,7 @@ const VerfyOtp = () => {
 		<div className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
 			<h3 className="text-lg font-bold">{t("auth.verfy_otp.title")}</h3>
 			<p className="text-sm font-semibold text-foreground">
-				{t("auth.verfy_otp.text")} { }
+				{t("auth.verfy_otp.text")} {}
 			</p>
 
 			<Form {...form}>
@@ -40,14 +44,18 @@ const VerfyOtp = () => {
 						control={form.control}
 						name="otp"
 						render={({ field }) => (
-							<FormItem >
+							<FormItem>
 								<FormControl>
-									<InputOTP className="w-full flex items-center justify-center text-center" maxLength={4} {...field}>
+									<InputOTP
+										className="w-full flex items-center justify-center text-center"
+										maxLength={4}
+										{...field}
+									>
 										<InputOTPGroup>
-											<InputOTPSlot  index={0} />
-											<InputOTPSlot  index={1} />
-											<InputOTPSlot  index={2} />
-											<InputOTPSlot  index={3} />
+											<InputOTPSlot index={0} />
+											<InputOTPSlot index={1} />
+											<InputOTPSlot index={2} />
+											<InputOTPSlot index={3} />
 										</InputOTPGroup>
 									</InputOTP>
 								</FormControl>
