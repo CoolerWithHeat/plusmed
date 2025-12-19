@@ -733,7 +733,7 @@
 			"text": "A verification code has been sent to your number",
 			"givingNumber": "Please enter the code below.",
 			"expatriateTime": "Expiration time: ",
-			"submit_Button": "Verify"
+			"verify_button": "Verify"
 		}
 	},
 	"company-registration": {

@@ -17,6 +17,7 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { AuthService } from "@/services/auth/log-in";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { getCurrentTimeForOTP } from "@/utils/otp-utils";
 import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type LoginSchemaType, loginSchema } from "./schema";
@@ -60,7 +61,7 @@ export default function LoginPage() {
 			}
 
 			if (checkPhoneNumberRes.isPatient) {
-				console.log("Patient login started");
+				const otpTimeToken = getCurrentTimeForOTP();
 
 				const result = await patientLoginMutation(
 					{
@@ -76,6 +77,12 @@ export default function LoginPage() {
 				);
 
 				console.log("Patient login result:", result);
+
+				// Save to local storage
+				save({
+					mobilePhoneNumber: values.mobileNumber as string,
+					registeredDate: otpTimeToken,
+				});
 
 				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
 					toast.error(result.message || "User not registered");

@@ -1,7 +1,7 @@
 
 export interface TempRegisteredUser {
 	mobilePhoneNumber: string;
-	registeredDate: Date;
+	registeredDate: string;
 }
 
 const STORAGE_KEY = "tempRegistredUser";
