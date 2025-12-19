@@ -654,19 +654,22 @@ export default function AppointmentDialog({
             </p>
             <div className="grid grid-cols-4 gap-3">
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/payme.png" alt="Payme" className="w-full" />
+                <img src="/icons/payment-icon/payme.svg" alt="Payme" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/click.png" alt="Click" className="w-full" />
+                <img src="/icons/payment-icon/click.svg" alt="Click" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/ubank.png" alt="Ubank" className="w-full" />
+                <img src="/icons/payment-icon/uzum.svg" alt="Ubank" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/visa-mastercard.png" alt="Visa/Mastercard" className="w-full" />
+                <div className="flex gap-1 items-center justify-center">
+                  <img src="/icons/payment-icon/visa.svg" alt="Visa" className="w-1/2" />
+                  <img src="/icons/payment-icon/master-card.svg" alt="Mastercard" className="w-1/2" />
+                </div>
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/zoodpay.png" alt="Zoodpay" className="w-full" />
+                <img src="/icons/payment-icon/uzum.svg" alt="Zoodpay" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
                 <div className="text-center">

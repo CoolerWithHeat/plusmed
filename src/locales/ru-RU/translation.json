@@ -64,6 +64,7 @@
 			"byRating": "По рейтингу",
 			"byPrice": "По цене",
 			"byExperience": "По опыту",
+			"selectExperience": "Выберите опыт",
 			"byReview": "По отзывам",
 			"consultationPrice": "Цена консультации (1 мин / UZS)",
 			"consultationType": "Тип консультации",
@@ -71,6 +72,7 @@
 			"online": "Онлайн",
 			"doctorRating": "Рейтинг врача",
 			"clearAll": "Сбросить всё",
+			"clearSelection": "Сбросить выбор",
 			"apply": "Применить"
 		}
 	},

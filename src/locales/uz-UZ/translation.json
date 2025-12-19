@@ -58,6 +58,7 @@
       "byRating": "Reyting bo'yicha",
       "byPrice": "Narx bo'yicha",
       "byExperience": "Tajriba ",
+      "selectExperience": "Tajriba tanlang",
       "SelectExperience": " Tajriba tanlang",
       "byReview": "Sharhlar bo'yicha",
       "consultationPrice": "Konsultatsiya narxi (1 daqiqa / UZS)",
@@ -66,6 +67,7 @@
       "online": "Online",
       "doctorRating": "Shifokor reytingi",
       "clearAll": "Barchasini tozalash",
+      "clearSelection": "Tanlashni bekor qilish",
       "apply": "Qo'llash"
     }
   },
