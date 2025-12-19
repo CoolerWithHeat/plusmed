@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { AuthModal } from "@/components/auth-require/auth-dialog";
 import {
 	ExpertCard,
 	ExpertCardSkeleton,
 } from "@/components/common/experts-card";
+import { useAuthStore } from "@/stores/auth-store";
 import {
 	Carousel,
 	CarouselContent,
@@ -26,6 +29,24 @@ export function RelatedSpecialists({
 }: RelatedSpecialistsProps) {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
+	const { auth: { isAuthenticated } } = useAuthStore();
+	const [showAuthModal, setShowAuthModal] = useState(false);
+
+	const handleChat = (id: number) => {
+		if (!isAuthenticated) {
+			setShowAuthModal(true);
+			return;
+		}
+		console.log("Chat:", id);
+	};
+
+	const handleCall = (id: number) => {
+		if (!isAuthenticated) {
+			setShowAuthModal(true);
+			return;
+		}
+		console.log("Call:", id);
+	};
 
 	return (
 		<div className="bg-muted/30 py-8">
@@ -75,14 +96,15 @@ export function RelatedSpecialists({
 											expertInfo={specialist}
 											onClick={() => navigate(`/specialists/${specialist.id}`)}
 											actions={{
-												onChat: (id) => console.log("Chat:", id),
-												onCall: (id) => console.log("Call:", id),
+												onChat: handleChat,
+												onCall: handleCall,
 											}}
 										/>
 									</CarouselItem>
 								))}
 					</CarouselContent>
 				</Carousel>
+				<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
 			</div>
 		</div>
 	);

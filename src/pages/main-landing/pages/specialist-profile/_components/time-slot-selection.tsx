@@ -1,8 +1,11 @@
 import { CalendarX } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { useAuthStore } from "@/stores/auth-store";
 import { formatDateLocal } from "@/utils/date-format";
 import { useDialogStore } from "../_store/dialog-store";
 import type { TimeSlot } from "./time-slot.types";
@@ -26,8 +29,14 @@ export function TimeSlotSelection({
 }: TimeSlotSelectionProps) {
 	const { t } = useTranslation();
 	const { openAppointmentDialog, setAppointmentDialogDate, setAppointmentDialogTimeSlot } = useDialogStore();
+	const { auth: { isAuthenticated } } = useAuthStore();
+	const [showAuthModal, setShowAuthModal] = useState(false);
 
 	const handleTimeSlotClick = (time: string) => {
+		if (!isAuthenticated) {
+			setShowAuthModal(true);
+			return;
+		}
 		setSelectedTimeSlot(time);
 		setAppointmentDialogTimeSlot(time);
 		openAppointmentDialog(selectedDate, time);
@@ -37,7 +46,7 @@ export function TimeSlotSelection({
 
 	return (
 		<div className="w-full">
-			<div className="flex flex-col bg-white rounded-2xl p-6 w-full">
+			<div className="flex flex-col bg-white rounded-2xl p-6 w-full h-fit">
 				<div className="flex flex-col mb-6">
 					<div className="flex flex-col md:flex-row md:items-center md:justify-between">
 						<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
@@ -52,7 +61,7 @@ export function TimeSlotSelection({
 					</div>
 				</div>
 
-				<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-8">
+				<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-8 items-start">
 					<div className="flex justify-center md:justify-start flex-shrink-0">
 						<Calendar
 							mode="single"
@@ -69,7 +78,7 @@ export function TimeSlotSelection({
 						/>
 					</div>
 
-					<div className="flex-1 w-full">
+					<div className="flex-1 w-full max-h-[580px] pr-2">
 						{timeSlots.length > 0 ? (
 							<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
 								{timeSlots.map((slot) => {
@@ -104,6 +113,7 @@ export function TimeSlotSelection({
 					</div>
 				</div>
 			</div>
+			<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
 		</div>
 	);
 }

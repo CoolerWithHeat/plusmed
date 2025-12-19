@@ -10,6 +10,15 @@ import { useDoctorStore } from "../_store/doctor-store";
 const BreadcrumbDoctors = () => {
 	const { selectedDoctor } = useDoctorStore();
 
+	// Get the specialty code to preserve the filter in the breadcrumb
+	const specialtyCode = selectedDoctor?.specialityCodes?.[0] || "";
+	const specialtyName = selectedDoctor?.speciality?.[0] || "Mutaxassislar";
+	
+	// Build the specialists link with the profession query parameter
+	const specialistsLink = specialtyCode 
+		? `/specialists?profession=${specialtyCode}`
+		: "/specialists";
+
 	return (
 		<div className="container  px-12 py-2">
 			<Breadcrumb>
@@ -19,8 +28,8 @@ const BreadcrumbDoctors = () => {
 					</BreadcrumbItem>
 					<MoveRight size={12} />
 					<BreadcrumbItem className="text-sm text-foreground">
-						<BreadcrumbLink href="/specialists">
-							{selectedDoctor?.speciality?.[0] || "Urolog"}
+						<BreadcrumbLink href={specialistsLink}>
+							{specialtyName}
 						</BreadcrumbLink>
 					</BreadcrumbItem>
 					<MoveRight size={12} />

@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { FullScreenLoader } from "@/components/loader";
 import { initialPaginationParams } from "@/constants/pagination";
+import { AuthModalProvider } from "@/providers/auth/auth-modal-provider";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import DoctorAbout from "./_components/doctor-about";
@@ -70,17 +71,19 @@ const SpecialistsAccountPage = () => {
 	}
 
 	return (
-		<div >
-			<BreadcrumbDoctors />
-			<UserProfile />
-			<DoctorAbout />
-			<DoctorRating />
-			<DoctorReviews />
-			<RelatedSpecialists
-				specialists={relatedDoctorsData?.doctorList || []}
-				isLoading={isLoadingRelated}
-			/>
-		</div>
+		<AuthModalProvider>
+			<div >
+				<BreadcrumbDoctors />
+				<UserProfile />
+				<DoctorAbout />
+				<DoctorRating />
+				<DoctorReviews />
+				<RelatedSpecialists
+					specialists={relatedDoctorsData?.doctorList || []}
+					isLoading={isLoadingRelated}
+				/>
+			</div>
+		</AuthModalProvider>
 	);
 };
 

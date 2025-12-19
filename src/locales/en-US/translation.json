@@ -726,6 +726,10 @@
 		"select-region": "Select region"
 	},
 	"auth": {
+		"modal": {
+			"description": "Please login or register to get an online consultation",
+			"login": "Login"
+		},
 		"login": {
 			"title": "Login",
 			"text": "Enter your phone number and password to sign in",
