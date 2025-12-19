@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useMutation } from "@tanstack/react-query";
 import { apiConfig } from "../../axios";
 
@@ -17,7 +18,17 @@ interface ICheckPhoneNumberRes {
 	isRegistered: boolean;
 }
 
-interface CheckPhoneNumberParams extends Partial<ILoginParams> {}
+type CheckPhoneNumberParams = Partial<ILoginParams>;
+
+interface IVerifyOtpParams {
+	mobileNumber: string;
+	otp: string;
+}
+
+interface IVerifyOtpResponse {
+	token: string;
+	refreshToken?: string;
+}
 
 export class AuthService {
 	public static async patientLogin(
@@ -28,8 +39,9 @@ export class AuthService {
 		return response.data;
 	}
 
-	public static async verifyOtp(data: any): Promise<any> {
-		return await apiConfig.post("/v2/auth/verify-otp", data);
+	public static async verifyOtp(data: IVerifyOtpParams): Promise<IVerifyOtpResponse> {
+		const response = await apiConfig.post<IVerifyOtpResponse>("/v2/auth/verify-otp", data);
+		return response.data;
 	}
 
 	public usePatientLogin() {
