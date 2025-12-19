@@ -696,6 +696,10 @@
 				}
 			}
 		},
+		"treatments": {
+			"open-button": "All",
+			"close-button": "Close"
+		},
 		"symptom": {
 			"open-button": "All",
 			"close-button": "Close",

@@ -6,7 +6,7 @@ export class SymptomsService {
     public static async getAlphabetList() {
         const response = await apiConfig.get('/symptom/getAlphabetList');
         return response?.data; 
-    }
+    } 
 
     public useFetchAlphabetList() {
         return useQuery({

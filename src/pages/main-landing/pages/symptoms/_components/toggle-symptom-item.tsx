@@ -99,7 +99,7 @@ export default function CommonToggle({
                   >
                     {t("landing-parts.symptom.close-button")}
                   </Button>
-                )}
+                )} 
               </div>
 
               <div className="flex flex-col gap-2">

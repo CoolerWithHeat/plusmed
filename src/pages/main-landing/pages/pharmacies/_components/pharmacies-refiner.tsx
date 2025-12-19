@@ -18,12 +18,10 @@ export default function PharmaciesRefiner({
 	const { t } = useTranslation();
 	const [searchQuery, setSearchQuery] = useState<string>("");
 
-	// Use debounced value for search query
 	const [debouncedSearchQuery] = useDebouncedValue(searchQuery, 500, {
 		leading: false,
 	});
 
-	// Effect to trigger search when debounced value changes
 	useEffect(() => {
 		onSearch(debouncedSearchQuery);
 	}, [debouncedSearchQuery, onSearch]);

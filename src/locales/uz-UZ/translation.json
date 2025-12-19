@@ -684,6 +684,10 @@
 
       }
     },
+    	"treatments": {
+			"open-button": "Barchasi",
+			"close-button": "Yopish"
+		},
     "symptom": {
       "open-button": "Barchasi",
       "close-button": "Yopish",
