@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -18,9 +17,6 @@ import { type IOtpValidationSchema, verifyOtpSchema } from "./otp/schema";
 const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-
-	  const [recaptchaToken, setRecaptchaToken] = useState<string>("");
-	const [failedAttempts, setFailedAttempts] = useState<number>(0); // Track failed attempts
 
 	const form = useForm<IOtpValidationSchema>({
 		mode: "onChange",
