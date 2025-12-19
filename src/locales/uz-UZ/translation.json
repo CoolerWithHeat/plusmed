@@ -775,6 +775,10 @@
     }
   },
   "auth": {
+    "modal": {
+      "description": "Iltimos, onlayn konsultatsiya olish uchun tizimga kiring yoki ro'yxatdan o'ting",
+      "login": "Kirish"
+    },
     "login": {
       "title": "Kirish",
       "text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
