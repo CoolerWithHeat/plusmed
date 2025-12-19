@@ -701,6 +701,10 @@
 				}
 			}
 		},
+			"treatments": {
+			"open-button": "Показать все",
+			"close-button": "Закрыть"
+		},
 		"symptom": {
 			"open-button": "Показать все",
 			"close-button": "Закрыть",
