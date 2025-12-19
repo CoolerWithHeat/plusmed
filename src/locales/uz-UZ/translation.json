@@ -651,7 +651,15 @@
         "label2": "Nimadan ?",
         "label3": "Qanday ishlaydi ?"
       }
+    },
+    "symptom":{
+     "open-button":"Barchasi",
+     "close-button":"Yopish",
+      "error":"Yuklashda xatolik belgilari",
+      "notSimtoms":"Ushbu xarif uchun hech qanday alomatlar yo'q.",
+			"loading-alphabet":"Alifbo yuklanmoqda..."
     }
+
   },
   "dashboard": {
     "general": {
@@ -717,6 +725,10 @@
     "ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
     "legalName": "Yuridik nomi"
   },
+  "button": {
+			"UploadCer": "Sertifikatlarni yuklash",
+			"UploadLogo": "Logotip yuklash"
+		},
 
   "description": {
     "label": "Tavsif",

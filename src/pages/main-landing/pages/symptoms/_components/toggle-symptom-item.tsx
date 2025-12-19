@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 interface LinkItem {
   slug: string;
@@ -30,6 +31,7 @@ export default function CommonToggle({
   const [expandedByLetter, setExpandedByLetter] = useState<
     Record<string, boolean>
   >({});
+    const { t } = useTranslation();
 
   const toggleByLetter = (letter: string) => {
     setExpandedByLetter((prev) => ({
@@ -84,7 +86,7 @@ export default function CommonToggle({
                       className="!bg-transparent border-none text-base font-semibold p-0 self-start mr-6"
                       onClick={() => toggleByLetter(item.letter)}
                     >
-                      Показать ещё ({item.links.length - VISIBLE_LINKS_COUNT})
+                      {t("landing-parts.symptom.open-button")} ({item.links.length - VISIBLE_LINKS_COUNT})
                     </Button>
                   )}
 
@@ -95,7 +97,7 @@ export default function CommonToggle({
                     className="!bg-transparent border-none text-base font-semibold p-0 text-red-500 hover:text-red-600 mr-6"
                     onClick={() => toggleByLetter(item.letter)}
                   >
-                    Закрыть
+                    {t("landing-parts.symptom.close-button")}
                   </Button>
                 )}
               </div>

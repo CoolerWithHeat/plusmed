@@ -664,6 +664,13 @@
 				"label2": "From what ?",
 				"label3": "How works ?"
 			}
+		},
+		"symptom": {
+			"open-button": "All",
+			"close-button": "Close",
+			"error": "Error messages during loading",
+			"notSimtoms": "There are no symptoms for this letter.",
+			"loading-alphabet":"Loading alphabet..."
 		}
 	},
 	"dashboard": {
@@ -768,6 +775,10 @@
 			"inn": "INN (Tax Identification Number)",
 			"ogrn": "OGRN (Primary State Registration Number)",
 			"legalName": "Legal Name"
+		},
+		"button": {
+			"UploadCer": "Upload Certificates",
+			"UploadLogo": "Upload Logo"
 		},
 		"description": {
 			"label": "Description",
