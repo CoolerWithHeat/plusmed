@@ -26,11 +26,14 @@ export const SelectProfession = ({
 	const { t } = useTranslation();
 	const { data: doctorSpecialities, isLoading } = useGetDoctorSpecialities();
 
+	// Use value prop if provided, otherwise fall back to defaultValue
+	const currentValue = value || defaultValue || "";
+
 	return (
 		<Select
 			onValueChange={onValueChange}
 			defaultValue={defaultValue}
-			value={value}
+			value={currentValue}
 			disabled={isLoading}
 		>
 			<SelectTrigger className="lg:min-w-full lg:w-full w-fit">
@@ -56,11 +59,18 @@ export const SelectProfession = ({
 							{t("common.loading")}...
 						</SelectItem>
 					) : (
-						doctorSpecialities?.data?.map((speciality) => (
-							<SelectItem key={speciality.value} value={speciality.value}>
-								{speciality.label}
-							</SelectItem>
-						))
+						<>
+							{currentValue && (
+								<SelectItem value="__clear__" className="text-muted-foreground italic">
+									{t("common.filter.clearSelection") || "Tanlashni bekor qilish"}
+								</SelectItem>
+							)}
+							{doctorSpecialities?.data?.map((speciality) => (
+								<SelectItem key={speciality.value} value={speciality.value}>
+									{speciality.label}
+								</SelectItem>
+							))}
+						</>
 					)}
 				</SelectGroup>
 			</SelectContent>

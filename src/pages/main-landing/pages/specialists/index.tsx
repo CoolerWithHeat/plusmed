@@ -1,6 +1,6 @@
 import { AxiosError } from "axios";
 import { MoveRight, Search, UserX } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
@@ -35,48 +35,42 @@ const Specialists = () => {
   const { t } = useTranslation();
   const { addQueryParams, queryParams } = useQueryParamUtils();
 
-  const [selectedProfession, setSelectedProfession] = useState<string>(
-    queryParams.profesion
-  );
   const [searchQuery, setSearchQuery] = useState<string>("");
 
   const { page, take } = usePagination();
-
-  const today = new Date();
 
   const { mutateAsync, data, isPending, error } = useFetchDoctorsByFilter();
 
   const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
     searchQuery,
-    500, // 500ms delay
+    500, 
     { leading: false }
   );
 
   const {
     auth: { isAuthenticated },
   } = useAuthStore();
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const hasShownAuthModal = useRef(false);
 
+  // Memoize today to avoid recreating on every render
+  const today = useMemo(() => new Date(), []);
+
+  // Derive selected profession directly from query params
+  const selectedProfession = queryParams.profession || "";
+
+  // Handle auth modal on mount
   useEffect(() => {
-    if (!hasShownAuthModal.current) {
-      if (!isAuthenticated) {
-        setShowAuthModal(true);
-      }
+    if (!hasShownAuthModal.current && !isAuthenticated) {
       hasShownAuthModal.current = true;
     }
-
-    if (isAuthenticated && showAuthModal) {
-      setShowAuthModal(false);
-    }
-  }, [isAuthenticated, showAuthModal]);
+  }, [isAuthenticated]);
 
   // Effect to fetch data when query params change
   useEffect(() => {
     mutateAsync({
-      name: debouncedSearchQuery || "", // Use debounced value directly
+      name: debouncedSearchQuery || "",
       pageSize: Number(take),
-      isOnline: queryParams.consultation === "online",
+      isOnline: queryParams.consultation === "online" ? true : null,
       minFee: queryParams.priceFrom ? Number(queryParams.priceFrom) : 0,
       maxFee: queryParams.priceTo ? Number(queryParams.priceTo) : null,
       experience: queryParams.experience ? Number(queryParams.experience) : 0,
@@ -86,26 +80,16 @@ const Specialists = () => {
         ? formatDateDDMMYYYY(new Date(queryParams?.date))
         : formatDateDDMMYYYY(today),
       page: Number(page),
-      specialityCode: queryParams.profession ? [queryParams.profession] : [],
+      specialityCode: queryParams.profession && queryParams.profession.trim() !== "" ? [queryParams.profession] : [],
     });
   }, [debouncedSearchQuery, queryParams, page, take, today, mutateAsync]);
 
-  // Effect to sync selected profession with query params
-  useEffect(() => {
-    setSelectedProfession(queryParams.profession);
-  }, [queryParams.profession]);
-
-  // Effect to reset hasShownAuthModal when component mounts (agar kerak bo'lsa)
-  useEffect(() => {
-    return () => {
-      // Komponent unmount bo'lganda reset qilish
-      hasShownAuthModal.current = false;
-    };
-  }, []);
-
   function onValueChange(value: string) {
-    addQueryParams({ profession: value });
-    setSelectedProfession(value);
+    if (value === "__clear__") {
+      addQueryParams({ profession: undefined });
+    } else {
+      addQueryParams({ profession: value });
+    }
   }
 
   function handleSearchChange(event: React.ChangeEvent<HTMLInputElement>) {
