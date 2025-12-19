@@ -6,7 +6,7 @@ interface AuthState {
     auth: {
         user: UserInfo | null;
         setUser: (user: UserInfo | null) => void;
-        accessToken: string | null;  // Allow null here
+        accessToken: string | null;  
         setAccessToken: (accessToken: string) => void;
         resetAccessToken: () => void;
         reset: () => void;
