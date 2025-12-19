@@ -27,7 +27,7 @@ interface RouteProps {
 export const Navbar = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-	const [activeIndex, setActiveIndex] = useState<number | null>(null);
+	const [activeIndex, setActiveIndex] = useState<{ activetedIdx: number; pointerActivatedIdx: number | null }>({ activetedIdx: 0, pointerActivatedIdx: null });
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	const routeList: RouteProps[] = [
@@ -66,7 +66,7 @@ export const Navbar = () => {
 		setIsOpen(false);
 		navigate("/auth/login");
 	}
-
+	
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
 			<NavigationMenu className="mx-auto">
@@ -123,19 +123,19 @@ export const Navbar = () => {
 
 					<nav
 						className="hidden xl:flex gap-2"
-						onPointerLeave={() => setActiveIndex(null)}
+						onPointerLeave={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: null}))}
 					>
 						{routeList.map((route: RouteProps, idx) => (
 							<motion.div key={route.label} className="relative">
 								<Link
 									to={route.href}
-									onPointerEnter={() => setActiveIndex(idx)}
-									onClick={() => setActiveIndex(idx)}
+									onPointerEnter={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: idx }))}
+									onClick={() => setActiveIndex(prev => ({...prev, activetedIdx: idx}))}
 									className="relative px-4 py-3 text-sm text-foreground font-semibold"
 								>
 									<span className="relative z-20">{route.label}</span>
 								</Link>
-								{activeIndex === idx && (
+								{(activeIndex.activetedIdx === idx || activeIndex.pointerActivatedIdx === idx) && (
 									<motion.div
 										layoutId="active"
 										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)]"
