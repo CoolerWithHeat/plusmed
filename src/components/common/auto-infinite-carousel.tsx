@@ -1,14 +1,12 @@
 import Autoplay from "embla-carousel-autoplay";
 import {
 	Carousel,
-	CarouselContent,
-	CarouselNext,
-	CarouselPrevious,
+	CarouselContent
 } from "@/components/ui/carousel";
 import { useRef, type ReactNode } from "react";
 
 export function AutoInfiniteCarousel({ children, }: { children: ReactNode }) {
-	const plugin = useRef(Autoplay({ delay: 3000, stopOnInteraction: true }));
+	const plugin = useRef(Autoplay({ delay: 3500, stopOnInteraction: true }));
 
 	return (
 		<Carousel
@@ -24,10 +22,14 @@ export function AutoInfiniteCarousel({ children, }: { children: ReactNode }) {
                         slidesToScroll: 1,
                     },
                 },
+                startIndex: 0,
+                inViewThreshold: 0,
+                skipSnaps: true,
+                watchResize: true
 			}}
 		>
 			<CarouselContent className="gap-x-[15px] py-10 items-start">{children}</CarouselContent>
-			<CarouselPrevious
+			{/* <CarouselPrevious
 				iconSize={24}
 				variant={"customizable"}
 				className="left-0 md:-left-6 w-10 h-10 p-0  bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
@@ -36,7 +38,7 @@ export function AutoInfiniteCarousel({ children, }: { children: ReactNode }) {
 				iconSize={24}
 				variant={"customizable"}
 				className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
-			/>
+			/> */}
 		</Carousel>
 	);
 }

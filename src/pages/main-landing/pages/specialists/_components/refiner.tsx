@@ -107,7 +107,6 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 		);
 
 		addQueryParams(filteredValues);
-		console.log(JSON.stringify(values));
 	}
 
 	function onClear() {

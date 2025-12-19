@@ -39,21 +39,25 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 		resolver: zodResolver(drugsSchema),
 		defaultValues: {
 			sort: (queryParams.sort as "1" | "2") || "1",
-			producerCompany: queryParams.producerCompany,
-			producerCountry: queryParams.producerCountry,
+			producerCompany: undefined,
+			producerCountry: undefined,
 		},
 	});
 
 	useEffect(() => {
 		form.reset({
 			sort: (queryParams.sort as "1" | "2") || "1",
-			producerCompany: queryParams.producerCompany,
-			producerCountry: queryParams.producerCountry,
+			producerCompany: queryParams.producerCompany || "",
+			producerCountry: queryParams.producerCountry || "",
 		});
 	}, [queryParams, form]);
 
 	const onClear = useCallback(() => {
-		form.reset();
+		form.reset({
+			sort: "1",
+			producerCompany: undefined,
+			producerCountry: undefined,
+		});
 		clearQueryParams();
 	}, [form]);
 
@@ -67,7 +71,6 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 		);
 
 		addQueryParams(filteredValues);
-		console.log(JSON.stringify(values));
 	}
 
 	return (
@@ -89,7 +92,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="relative grid flex-1 auto-rows-min gap-4 px-5 space-y-4">
+					<div className="relative grid flex-1 auto-rows-min gap-4 px-5 space-y-2">
 						<div className="grid gap-3">
 							<FormField
 								control={form.control}
@@ -97,15 +100,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								render={({ field }) => {
 									return (
 										<FormItem>
-											<FormLabel className="font-sans font-semibold">
+											<FormLabel htmlFor="sort" className="font-sans font-semibold">
 												{t("landing-parts.medicine.sort")}
 											</FormLabel>
 											<Sort
-												value={field.value as string}
+												value={field.value as "1" | "2"}
 												onValueChange={(selected) => {
-													field.onChange(selected as string);
+													field.onChange(selected as "1" | "2");
 												}}
-												defaultValue={field.value as string}
 											/>
 											<FormMessage />
 										</FormItem>
@@ -113,7 +115,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								}}
 							/>
 						</div>
-						<div className="grid gap-3">
+						<div className="grid gap-1">
 							<FormField
 								control={form.control}
 								name="producerCountry"
@@ -127,12 +129,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 											onValueChange={(selected) => {
 												field.onChange(selected as string);
 											}}
-											defaultValue={field.value as string}
 										/>
 										<FormMessage />
 									</FormItem>
 								)}
 							/>
+							<span className="text-xs text-gray-500">
+								Ishlab chiqargan davlatni tanglang
+							</span>
 						</div>
 						<div className="grid gap-3">
 							<FormField
@@ -148,12 +152,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 											onValueChange={(selected) => {
 												field.onChange(selected as string);
 											}}
-											defaultValue={field.value as string}
 										/>
 										<FormMessage />
 									</FormItem>
 								)}
 							/>
+							<span className="text-xs text-gray-500">
+								Ishlab chiqargan tashkilotni tanglang
+							</span>
 						</div>
 						<div className="w-full absolute top-auto bottom-0 py-3 space-y-2 px-5">
 							<Button

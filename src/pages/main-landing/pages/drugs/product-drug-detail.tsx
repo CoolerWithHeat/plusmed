@@ -11,9 +11,10 @@ import DragCard from "@/components/common/drug-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { Badge } from "@/components/ui/badge";
 import { initialPaginationParams } from "@/constants/pagination";
+import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import { formatDateLocal } from "@/utils/date-format";
-import { MoveRight } from "lucide-react";
+import { HomeIcon, MoveRight } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -46,9 +47,12 @@ function ProductDrugDetailPage() {
 					<div className="flex flex-col gap-4">
 						<Breadcrumb>
 							<BreadcrumbList>
-								<BreadcrumbItem className="text-sm text-foreground">
-									<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
-								</BreadcrumbItem>
+								<BreadcrumbLink href="/">
+									<span className="hidden md:inline-block">
+										{t("navigationLinks.home")}
+									</span>
+									<HomeIcon className="inline-block md:hidden size-4" />
+								</BreadcrumbLink>
 								<MoveRight size={12} />
 								<BreadcrumbItem className="text-sm text-foreground">
 									<BreadcrumbLink href="/medicines">
@@ -61,26 +65,22 @@ function ProductDrugDetailPage() {
 										{category}
 									</BreadcrumbLink>
 								</BreadcrumbItem>
-								<MoveRight size={12} />
-								<BreadcrumbItem className="text-sm text-foreground">
-									{drugInfo?.data?.name}
-								</BreadcrumbItem>
 							</BreadcrumbList>
 						</Breadcrumb>
-						<div className="flex justify-between">
-							<div className="h-5 w-56 bg-gray-200 rounded-md py-4" />
+						<div className={"flex flex-col items-center gap-2 md:flex-row justify-between"}>
 							<div className="h-5 w-64 bg-gray-200 rounded-md py-4" />
+							<div className="h-3 w-48 bg-gray-200 rounded-md py-3" />
 						</div>
 					</div>
 					<div className="grid grid-cols-12 gap-6 items-center">
-						<div className="col-span-3 h-72 w-72 bg-gray-200 rounded-lg" />
-						<div className="col-span-9 space-y-4">
-							<div className="h-5 w-64 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-56 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-72 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-56 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-60 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-64 bg-gray-200 rounded-md py-2" />
+						<div className="col-span-12 md:col-span-3 h-80 bg-gray-200 rounded-lg" />
+						<div className="col-span-12 md:col-span-9 space-y-4">
+							<div className="h-5 w-96 md:w-64 bg-gray-200 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-56 bg-gray-200 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-72 bg-gray-200 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-56 bg-gray-200 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-60 bg-gray-200 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-64 bg-gray-200 rounded-md py-2" />
 						</div>
 					</div>
 				</div>
@@ -112,9 +112,14 @@ function ProductDrugDetailPage() {
 			<div className="container space-y-4 mx-auto py-8">
 				<div className="flex flex-col gap-4">
 					<Breadcrumb>
-						<BreadcrumbList>
+						<BreadcrumbList className="flex-nowrap">
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+								<BreadcrumbLink href="/">
+									<span className="hidden md:inline-block">
+										{t("navigationLinks.home")}
+									</span>
+									<HomeIcon className="inline-block md:hidden size-4" />
+								</BreadcrumbLink>
 							</BreadcrumbItem>
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">
@@ -124,49 +129,49 @@ function ProductDrugDetailPage() {
 							</BreadcrumbItem>
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href={`/medicines/${category}`}>
+								<BreadcrumbLink href={`/medicines/${category}`} className="text-nowrap">
 									{category}
 								</BreadcrumbLink>
 							</BreadcrumbItem>
 							<MoveRight size={12} />
-							<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbItem className="text-sm text-foreground line-clamp-1">
 								{drugInfo?.data?.name}
 							</BreadcrumbItem>
 						</BreadcrumbList>
 					</Breadcrumb>
-					<div className="flex justify-between">
-						<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
+					<div className={cn("flex justify-between items-center", "flex-col md:flex-row")}>
+						<h1 className={"text-foreground text-2xl font-semibold font-montserrat line-clamp-1"}>
 							{drugInfo?.data?.name}
 						</h1>
-						<Badge variant={"secondary"} className="text-xl">
+						<Badge variant={"secondary"} className="text-sm text-gray-500">
 							{t("landing-parts.medicine.last-updated")}:{" "}
 							{formatDateLocal(drugInfo?.data.lastUpdatedDate as string)}
 						</Badge>
 					</div>
 				</div>
 				<div className="grid grid-cols-12 gap-6 items-center">
-					<div className="col-span-3 h-80">
+					<div className="col-span-12 md:col-span-3 h-80">
 						<img
 							src={drugInfo?.data?.imageUrl}
 							alt={drugInfo?.data?.name}
 							className="w-full h-full object-contain"
 						/>
 					</div>
-					<div className="col-span-9">
+					<div className="col-span-12 md:col-span-9">
 						<ul className="space-y-2">
-							<li className="flex items-center gap-x-2">
+							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
 								<b className="font-semibold text-nowrap">
 									{t("landing-parts.medicine.category")}:{" "}
 								</b>
 								<span>{drugInfo?.data?.category}</span>
 							</li>
-							<li className="flex items-center gap-x-2">
+							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
 								<b className="font-semibold text-nowrap">
 									{t("landing-parts.medicine.country")}:{" "}
 								</b>
 								<span>{drugInfo?.data?.producerCountry}</span>
 							</li>
-							<li className="flex items-start gap-x-2 flex-wrap">
+							<li className="flex items-start gap-x-2 justify-between md:justify-normal flex-wrap">
 								<b className="font-semibold text-nowrap">
 									{t("landing-parts.medicine.activeIngredient")}:{" "}
 								</b>
@@ -179,7 +184,7 @@ function ProductDrugDetailPage() {
 								</div>
 								{/* <span>{drugInfo?.data?.activeIngredient ? drugInfo?.data?.activeIngredient : '-' }</span> */}
 							</li>
-							<li className="flex items-center gap-x-2">
+							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
 								<b className="font-semibold text-nowrap">
 									{t("landing-parts.medicine.manufacturer")}:{" "}
 								</b>
@@ -189,7 +194,7 @@ function ProductDrugDetailPage() {
 										: "-"}
 								</span>
 							</li>
-							<li className="flex items-center gap-x-2">
+							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
 								<b className="font-semibold text-nowrap">
 									{t("landing-parts.medicine.code_atx")}:{" "}
 								</b>
@@ -198,7 +203,7 @@ function ProductDrugDetailPage() {
 									{drugInfo?.data?.atxCode ? drugInfo?.data?.atxCode : "-"}
 								</Badge>
 							</li>
-							<li className="flex items-center gap-x-2">
+							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
 								<b className="font-semibold text-nowrap">
 									{t("landing-parts.medicine.package")}:{" "}
 								</b>
