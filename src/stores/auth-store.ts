@@ -18,7 +18,7 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>()((set) => {
 	const cookieState = getAuthToken();
-	const initToken = cookieState ? JSON.parse(cookieState) : "";
+	const initToken = cookieState || "";
 	return {
 		auth: {
 			isAuthenticated: false,
