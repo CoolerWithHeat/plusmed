@@ -257,7 +257,7 @@ function ProductDrugDetailPage() {
 			</div>
 			<div className="w-full px-10">
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
-					{t("landing-parts.pages.drugs.drugs-same")}
+					{t("landing-parts.drugs.drugs-same")}
 				</h1>
 				<AutoInfiniteCarousel dataLength={drugs?.data?.object.length || 0}>
 					{drugs?.data?.object?.slice(0, 20)?.map((drug) => (
@@ -281,7 +281,7 @@ function ProductDrugDetailPage() {
 			/>
 			<div className="w-full px-10">
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
-					{t("landing-parts.pages.drugs.drugs-new")}
+					{t("landing-parts.drugs.drugs-new")}
 				</h1>
 				<AutoInfiniteCarousel dataLength={newDrugs?.data.length || 0}>
 					{newDrugs?.data?.map((drug) => (
