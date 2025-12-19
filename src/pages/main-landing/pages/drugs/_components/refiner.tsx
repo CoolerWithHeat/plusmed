@@ -88,7 +88,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 				<SheetHeader className="px-4 py-4">
 					<SheetTitle>{t("common.filter.filterDrawerTitle")}</SheetTitle>
 					<SheetDescription className="sr-only">
-						Specialists refiner drawer
+						{t("pages.drugs.refiner.description")}
 					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
@@ -101,7 +101,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									return (
 										<FormItem>
 											<FormLabel htmlFor="sort" className="font-sans font-semibold">
-												{t("landing-parts.medicine.sort")}
+												{t("landing-parts.medicine.sort.title")}
 											</FormLabel>
 											<Sort
 												value={field.value as "1" | "2"}
@@ -122,7 +122,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="font-sans font-semibold">
-											{t("landing-parts.medicine.country-selector")}
+											{t("landing-parts.medicine.producerCountry.country-selector")}
 										</FormLabel>
 										<SelectCountry
 											value={field.value as string}
@@ -135,7 +135,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								)}
 							/>
 							<span className="text-xs text-gray-500">
-								Ishlab chiqargan davlatni tanglang
+								{t("landing-parts.medicine.producerCountry.selectCountry")}
 							</span>
 						</div>
 						<div className="grid gap-3">
@@ -145,7 +145,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="font-sans font-semibold">
-											{t("landing-parts.medicine.company-selector")}
+											{t("landing-parts.medicine.producerCompany.company-selector")}
 										</FormLabel>
 										<SelectCompany
 											value={field.value as string}
@@ -158,7 +158,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								)}
 							/>
 							<span className="text-xs text-gray-500">
-								Ishlab chiqargan tashkilotni tanglang
+								{t("landing-parts.medicine.producerCompany.selector-company")}
 							</span>
 						</div>
 						<div className="w-full absolute top-auto bottom-0 py-3 space-y-2 px-5">

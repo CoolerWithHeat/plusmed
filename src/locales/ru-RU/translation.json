@@ -654,6 +654,32 @@
 				}
 			}
 		},
+		"medicine": {
+           "last-updated":"Изменена",
+		   "category": "Категория",
+		   "country":"Cтрана",
+		   "activeIngredient":"Активное вещество",
+           "manufacturer":"Компания",
+		   "code_atx":"Код ATX",
+		   "package":"Количество в упаковке",
+
+			"sort": {
+				"title": "Cортировка лекарств",
+				"selectLabel": "Выбори",
+				"label1" : "Алфабит",
+				"label2" : "Популярный"
+			},
+			"producerCountry": {
+				"country-selector": "Выберите страну лекарства",
+				"selectCountry": "Выберите страну, где произведено лекарство",
+				"countries": "Cтраны"
+			},
+			"producerCompany": {
+				"company-selector": "Выберите производящую организацию",
+				"selector-company": "Выберите организацию, которая производит данное лекарство",
+				"companies": "Компания"
+			}
+		},
 		"pages": {
 			"drugs": {
 				"breadcrumb": {
@@ -664,7 +690,13 @@
 				"searchTitle": "Найти лекарства",
 				"label1": "Для чего ?",
 				"label2": "От чего ?",
-				"label3": "Как работает ?"
+				"label3": "Как работает ?",
+				"newDrugs": "Новые лекарства",
+				"sort-SelectLabel": "Отфильтровано по",
+				"refiner": {
+					"description": "Панель фильтрации специалистов",
+					"selectCountry": "Выберите страну производителя"
+				}
 			}
 		},
 		"symptom": {
@@ -672,7 +704,7 @@
 			"close-button": "Закрыть",
 			"error": "Ошибка при загрузке симптомов",
 			"notSimtoms": "Нет симптомов для этой буквы",
-			"loading-alphabet":"Загрузка алфавита..."
+			"loading-alphabet": "Загрузка алфавита..."
 		}
 	},
 	"dashboard": {
