@@ -18,7 +18,10 @@ export interface Drug {
 	producerCountry?: string;
 	price?: number;
 	imageUrl?: string;
-	instructions?: string;
+	instructions?: {
+		title: string,
+		body: string | null
+	}[];
 	dosage?: string;
 	sideEffects?: string;
 	contraindications?: string;

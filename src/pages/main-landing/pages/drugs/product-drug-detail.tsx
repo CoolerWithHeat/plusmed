@@ -1,4 +1,7 @@
 import {
+	Alert,
+	AlertDescription,
+	AlertTitle,
 	Breadcrumb,
 	BreadcrumbItem,
 	BreadcrumbLink,
@@ -14,12 +17,17 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import { formatDateLocal } from "@/utils/date-format";
-import { HomeIcon, MoveRight } from "lucide-react";
+import {
+	AlertCircleIcon,
+	HomeIcon,
+	MoveRight,
+} from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
+import DrugInstructionAccordion from "./_components/drug-instruction-accordion";
 
-const { useFetchDrugInfo, useFetchDrugsList } = new DrugsAPI();
+const { useFetchDrugInfo, useFetchDrugsList, useGetNewDrugs } = new DrugsAPI();
 
 function ProductDrugDetailPage() {
 	const { t } = useTranslation();
@@ -40,6 +48,9 @@ function ProductDrugDetailPage() {
 		});
 	}, [drugId]);
 
+	const { data: newDrugs } = useGetNewDrugs({ slug: category });
+
+	// skeleton loader
 	if (isPending) {
 		return (
 			<PageWrapper className="min-h-screen bg-background">
@@ -67,7 +78,11 @@ function ProductDrugDetailPage() {
 								</BreadcrumbItem>
 							</BreadcrumbList>
 						</Breadcrumb>
-						<div className={"flex flex-col items-center gap-2 md:flex-row justify-between"}>
+						<div
+							className={
+								"flex flex-col items-center gap-2 md:flex-row justify-between"
+							}
+						>
 							<div className="h-5 w-64 bg-gray-200 rounded-md py-4" />
 							<div className="h-3 w-48 bg-gray-200 rounded-md py-3" />
 						</div>
@@ -86,7 +101,7 @@ function ProductDrugDetailPage() {
 				</div>
 				<div className="w-full px-10">
 					<div className="h-5 w-56 bg-gray-200 rounded-md py-4" />
-					<AutoInfiniteCarousel>
+					<AutoInfiniteCarousel dataLength={6}>
 						{Array.from({ length: 10 })?.map((_, idx) => (
 							<CarouselItem
 								key={idx}
@@ -107,6 +122,12 @@ function ProductDrugDetailPage() {
 		);
 	}
 
+	const instructions = drugInfo?.data?.instructions?.map(({ title, body }) => {
+		const formatedBody = body?.replaceAll("\n", " ").trim();
+		return { title, body: body ? formatedBody : null };
+	});
+
+	// main render picture
 	return (
 		<PageWrapper className="min-h-screen bg-background">
 			<div className="container space-y-4 mx-auto py-8">
@@ -139,8 +160,17 @@ function ProductDrugDetailPage() {
 							</BreadcrumbItem>
 						</BreadcrumbList>
 					</Breadcrumb>
-					<div className={cn("flex justify-between items-center", "flex-col md:flex-row")}>
-						<h1 className={"text-foreground text-2xl font-semibold font-montserrat line-clamp-1"}>
+					<div
+						className={cn(
+							"flex justify-between items-center",
+							"flex-col md:flex-row",
+						)}
+					>
+						<h1
+							className={
+								"text-foreground text-xl md:text-2xl font-semibold font-montserrat line-clamp-1"
+							}
+						>
 							{drugInfo?.data?.name}
 						</h1>
 						<Badge variant={"secondary"} className="text-sm text-gray-500">
@@ -182,7 +212,6 @@ function ProductDrugDetailPage() {
 										</Badge>
 									))}
 								</div>
-								{/* <span>{drugInfo?.data?.activeIngredient ? drugInfo?.data?.activeIngredient : '-' }</span> */}
 							</li>
 							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
 								<b className="font-semibold text-nowrap">
@@ -198,7 +227,6 @@ function ProductDrugDetailPage() {
 								<b className="font-semibold text-nowrap">
 									{t("landing-parts.medicine.code_atx")}:{" "}
 								</b>
-								{/* <span></span> */}
 								<Badge variant={"outline"} className="text-sm">
 									{drugInfo?.data?.atxCode ? drugInfo?.data?.atxCode : "-"}
 								</Badge>
@@ -212,16 +240,54 @@ function ProductDrugDetailPage() {
 						</ul>
 					</div>
 				</div>
+				<div className="inline-block w-full mt-8">
+					<Alert className="border-none bg-amber-600/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400">
+						<AlertCircleIcon className="size-10 text-orange-300" />
+						<AlertTitle className="font-semibold">
+							Предупреждение:
+						</AlertTitle>
+						<AlertDescription className="text-amber-600">
+							Лекарственные средства, информация о которых представлена на сайте, могут
+							иметь противопоказания к их использованию. Перед использованием
+							необходимо ознакомиться с инструкцией по применению или получить
+							консультацию у специалистов
+						</AlertDescription>
+					</Alert>
+				</div>
 			</div>
 			<div className="w-full px-10">
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
-					{t("landing-parts.pages.drugs.newDrugs")}
+					{t("landing-parts.pages.drugs.drugs-same")}
 				</h1>
-				<AutoInfiniteCarousel>
+				<AutoInfiniteCarousel dataLength={drugs?.data?.object.length || 0}>
 					{drugs?.data?.object?.slice(0, 20)?.map((drug) => (
 						<CarouselItem
 							key={drug.id}
-							className="pl-10 basis-full sm:basis-1/2 lg:basis-1/6"
+							className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
+						>
+							<DragCard
+								data={drug}
+								key={drug.id}
+								variant="col"
+								category={category as string}
+							/>
+						</CarouselItem>
+					))}
+				</AutoInfiniteCarousel>
+			</div>
+			<DrugInstructionAccordion
+				data={instructions as { title: string; body: string }[]}
+				title={`Инструкция ${drugInfo?.data.name}`}
+			/>
+			<div className="w-full px-10">
+				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
+					{t("landing-parts.pages.drugs.drugs-new")}
+				</h1>
+				<AutoInfiniteCarousel dataLength={newDrugs?.data.length || 0}>
+					{newDrugs?.data?.map((drug) => (
+						<CarouselItem
+							key={drug.id}
+							className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
 						>
 							<DragCard
 								data={drug}

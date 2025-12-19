@@ -13,7 +13,7 @@ import type {
 import { apiConfig } from "../axios";
 
 interface IGetNewDrugsParams {
-	categorySlug?: string;
+	slug?: string;
 }
 
 interface IGetDrugsByIngredientsParams {
