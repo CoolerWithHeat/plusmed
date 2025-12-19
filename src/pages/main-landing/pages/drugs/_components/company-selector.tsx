@@ -42,7 +42,7 @@ export const SelectCompany = ({
 					<SelectLabel className="line-clamp-1">
 						{isLoading && !allCompanies.length
 							? t("common.loading")
-							: "Companies"}
+							: t("landing-parts.medicine.producerCompany.companies")}
 					</SelectLabel>
 
 					{isLoading && !allCompanies.length ? (

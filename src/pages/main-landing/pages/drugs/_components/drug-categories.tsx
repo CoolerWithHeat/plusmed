@@ -9,13 +9,13 @@ const DrugCategories = ({
 	categories: DrugCategoryItem[];
 }) => {
 	return (
-		<>
+		<div className="">
 			<h3 className="text-gray-500 sticky -top-0 bg-white py-3 font-semibold text-lg">{title}</h3>
 			<ul className="">
 				{categories?.map((c) => (
 					<li key={c.id} className="">
 						<Link
-							className="inline-flex w-full hover:cursor-pointer hover:text-primary text-nowrap"
+							className="inline-block w-full hover:cursor-pointer hover:text-primary text-nowrap"
 							to={`/medicines/${c.slug}`}
 						>
 							{c.name}
@@ -23,7 +23,7 @@ const DrugCategories = ({
 					</li>
 				))}
 			</ul>
-		</>
+		</div>
 	);
 };
 

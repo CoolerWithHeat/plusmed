@@ -41,7 +41,7 @@ export const SelectCountry = ({
 					<SelectLabel>
 						{isLoading && !allCountries.length
 							? t("common.loading")
-							: "Countries"}
+							: t("landing-parts.medicine.producerCountry.countries")}
 					</SelectLabel>
 
 					{isLoading && !allCountries.length ? (

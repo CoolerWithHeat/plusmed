@@ -1,5 +1,6 @@
 import { SymptomsService } from "@/services/symptoms";
-import { MenuSquareIcon } from "lucide-react";
+import { MenuSquareIcon } from "lucide-react"; 
+import { useTranslation } from "react-i18next";
 
 interface Letter {
   label: string;
@@ -16,14 +17,17 @@ const AlphabetList = ({
   setShowAll?: () => void; 
 }) => {
 
+     const { t } = useTranslation();
+
   const { data: alphabet, isLoading } = new SymptomsService().useFetchAlphabetList();
 
-  if (isLoading) return <p>Загрузка алфавита...</p>;
+  if (isLoading) return <p>{t("landing-parts.symptom.loading-alphabet")}</p>;
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <ul className="flex gap-6 bg-[#f2f6fb] p-2 px-4 rounded-xl font-semibold text-lg text-[#43799b]">
-        {alphabet?.map((letterObj: Letter) => (
+    <div className="flex flex-col ">
+   <div className="w-full bg-[#f2f6fb] rounded-xl overflow-x-auto scrollbar-hide px-2 ">
+       <ul className="flex gap-6 p-4 font-semibold text-lg text-[#43799b] w-max whitespace-nowrap xl:w-full xl:justify-center">
+        {alphabet?.map((letterObj: Letter) => (  
           <button
             key={letterObj.slug}
             type="button"
@@ -41,6 +45,7 @@ const AlphabetList = ({
             <MenuSquareIcon />
           </button>
       </ul>
+   </div>
     </div>
   );
 };
