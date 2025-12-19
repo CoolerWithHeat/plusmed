@@ -1,5 +1,3 @@
-
-// biome-ignore assist/source/organizeImports: <explanation>
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -20,7 +18,7 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { useEffect, useMemo, useState } from "react";
 import { DrugsAPI } from "@/services/drugs";
 import { AxiosError } from "axios";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from ".";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
@@ -31,6 +29,7 @@ import { RefinerDrawer } from "./_components/refiner";
 import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { cn } from "@/lib/utils";
+import { DrugCategoriesDrawer } from "./_components/drug-categories-drawer";
 
 const { useFetchDrugsList, useGetDrugCategories } = new DrugsAPI();
 
@@ -75,11 +74,10 @@ export default function DrugDetails() {
 	const drugData = categories?.data as DrugCategoriesData | undefined;
 	const { for_what, from_what, how_works } = drugData ?? {};
 
-	const categoriesList = useMemo(() => [
-		...(for_what ?? []),
-		...(from_what ?? []),
-		...(how_works ?? []),
-	], [for_what, from_what, how_works]);
+	const categoriesList = useMemo(
+		() => [...(for_what ?? []), ...(from_what ?? []), ...(how_works ?? [])],
+		[for_what, from_what, how_works],
+	);
 
 	const currentCategory = useMemo(() => {
 		const categoryItem = categoriesList.find((item) => item.slug === slug);
@@ -158,7 +156,10 @@ export default function DrugDetails() {
 					<div className="grid grid-cols-7 items-start gap-4">
 						<Card className="col-span-12 md:col-span-7 lg:col-span-5 rounded-full overflow-x-auto flex flex-row px-5 py-3 lg:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
 							{Array.from({ length: 9 }).map((_, idx) => (
-								<div className="h-3 w-[120px] bg-gray-200 rounded-sm py-2 sm:py-2 px-10" key={idx} />
+								<div
+									className="h-3 w-[120px] bg-gray-200 rounded-sm py-2 sm:py-2 px-10"
+									key={idx}
+								/>
 							))}
 						</Card>
 						<div className="col-span-12 md:col-span-7 lg:col-span-5">
@@ -205,11 +206,11 @@ export default function DrugDetails() {
 					<Breadcrumb>
 						<BreadcrumbList className="flex-nowrap">
 							<BreadcrumbLink href="/">
-									<span className="hidden md:inline-block">
-										{t("navigationLinks.home")}
-									</span>
-									<HomeIcon className="inline-block md:hidden size-4" />
-								</BreadcrumbLink>
+								<span className="hidden md:inline-block">
+									{t("navigationLinks.home")}
+								</span>
+								<HomeIcon className="inline-block md:hidden size-4" />
+							</BreadcrumbLink>
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">
 								<BreadcrumbLink href="/medicines">
@@ -248,22 +249,12 @@ export default function DrugDetails() {
 						</InputGroupAddon>
 					</InputGroup>
 					<div className="flex justify-end items-center gap-3 flex-shrink-0">
+						<DrugCategoriesDrawer categories={drugData as DrugCategoriesData} sections={sections}/>
 						<RefinerDrawer isLoading={false} />
 					</div>
 				</form>
 
 				<div className="grid grid-cols-7 items-start gap-4">
-					<Card className="col-span-12 md:col-span-7 lg:col-span-5 rounded-full overflow-x-auto flex flex-row px-5 py-2 lg:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-						{drugData?.for_what.map((c) => (
-							<Link
-								key={c.id}
-								className="inline-flex w-full hover:cursor-pointer hover:text-primary text-nowrap"
-								to={`/medicines/${c.slug}`}
-							>
-								{c.name}
-							</Link>
-						))}
-					</Card>
 					<div className="col-span-12 md:col-span-7 lg:col-span-5">
 						<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
 							{data?.data?.object?.map((drug) => (
@@ -277,8 +268,8 @@ export default function DrugDetails() {
 						</div>
 						<RatePagination total={data?.data?.object?.length} />
 					</div>
-					<div className="hidden lg:block md:col-span-2 border  h-[97.5vh] overflow-y-auto rounded-lg mb-1">
-						<div className="sticky top-0 px-4 space-y-4 overflow-x-hidden">
+					<div className="hidden lg:block md:col-span-2 border h-[97.5vh] overflow-y-auto overflow-x-hidden rounded-lg">
+						<div className="px-4">
 							<DrugCategories
 								title={sections[0].title}
 								categories={drugData?.for_what as DrugCategoryItem[]}
@@ -299,7 +290,7 @@ export default function DrugDetails() {
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
 					{t("landing-parts.pages.drugs.newDrugs")}
 				</h1>
-				<AutoInfiniteCarousel>
+				<AutoInfiniteCarousel dataLength={data?.data?.object?.length || 0}>
 					{data?.data?.object?.slice(0, 20)?.map((drug) => (
 						<CarouselItem
 							key={drug.id}
@@ -318,4 +309,3 @@ export default function DrugDetails() {
 		</PageWrapper>
 	);
 }
-	

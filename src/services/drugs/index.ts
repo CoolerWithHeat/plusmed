@@ -13,7 +13,7 @@ import type {
 import { apiConfig } from "../axios";
 
 interface IGetNewDrugsParams {
-	categorySlug?: string;
+	slug?: string;
 }
 
 interface IGetDrugsByIngredientsParams {
@@ -84,18 +84,18 @@ export class DrugsAPI {
 	public static async fetchNewDrugs(
 		params: IGetNewDrugsParams = {},
 	): Promise<ApiResponse<Array<Drug>>> {
-		const categorySlug = params.categorySlug || "all";
+		const categorySlug = params.slug;
 		const response = await apiConfig.get(
-			`/drug/getLastAddedDrugs?categorySlug=${categorySlug}`,
+			`/drug/getLastAddedDrugs?slug=${categorySlug}`,
 		);
 		return response.data;
 	}
 
 	public useGetNewDrugs(params: IGetNewDrugsParams = {}) {
 		return useQuery<ApiResponse<Array<Drug>>>({
-			queryKey: ["new-drugs", params.categorySlug],
+			queryKey: ["new-drugs", params.slug],
 			queryFn: () => DrugsAPI.fetchNewDrugs(params),
-			staleTime: 5 * 60 * 1000, // 5 minutes
+			staleTime: 5 * 60 * 1000,
 		});
 	}
 

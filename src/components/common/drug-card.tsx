@@ -10,7 +10,7 @@ const DragCard = ({ variant = "row", data, category }: { variant?: "row" | "col"
         <Card tabIndex={0} className={cn(
             variant === "row" ? "h-[150px] grid p-2 items-center border col-span-1" : "h-[11rem] col-span-1 flex flex-col p-4 items-center space-y-4 sm:h-[13rem]", 
             "hover:border-primary focus:ring-2 focus:ring-primary user-select-none cursor-pointer overflow-hidden",
-            "grid-cols-7 sm:grid-cols-7 lg:grid-cols-7"
+            "grid-cols-7 sm:grid-cols-7 lg:grid-cols-7 select-none"
             )} onClick={() => navigate(`/medicine/${category}/${data?.slug}`)}>
             <div className={cn(
                 variant === "row" && " col-span-2 w-25 h-25",
