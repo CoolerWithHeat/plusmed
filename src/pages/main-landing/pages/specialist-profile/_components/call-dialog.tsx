@@ -1,6 +1,7 @@
 import { Phone, RefreshCw, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import CardIcon from "@/components/icons/card-icon";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +12,7 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Input } from "@/components/ui/input";
 import {
 	Dialog,
 	DialogClose,
@@ -33,6 +35,7 @@ export default function CallDialog({
 	children,
 }: CallDialogProps) {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 
 	// Get doctor data from store
 	const { selectedDoctor } = useDoctorStore();
@@ -67,13 +70,22 @@ export default function CallDialog({
 	const [selectedPlan, setSelectedPlan] = useState<string>("");
 	const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
+	const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
+	const [topUpAmount, setTopUpAmount] = useState("");
 
 	
 	useEffect(() => {
 		if (consultationPlans.length > 0 && !selectedPlan) {
-			setSelectedPlan(consultationPlans[0].id);
+			setSelectedPlan(String(consultationPlans[0].id));
 		}
 	}, [consultationPlans, selectedPlan]);
+
+	// Calculate consultation cost
+	const selectedTariff = consultationPlans.find((plan) => String(plan.id) === selectedPlan);
+	const consultationDuration = selectedTariff?.duration || 10;
+	const totalCost = (selectedTariff?.price && selectedTariff.price > 0)
+		? selectedTariff.price
+		: (selectedDoctor?.fee || 0) * consultationDuration;
 
 	useEffect(() => {
 		if (!cardsCarouselApi) return;
@@ -168,27 +180,35 @@ export default function CallDialog({
 						/>
 						<CarouselContent className="-ml-2">
 					{loadingTariffs ? (
-						<div className="text-center py-6 text-gray-500">Loading...</div>
+					[1, 2, 3].map((index) => (
+							<CarouselItem key={index} className="pl-2 basis-1/3 min-w-0">
+								<div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
+									<div className="h-4 w-16 bg-gray-300 rounded"></div>
+									<div className="h-3 w-12 bg-gray-300 rounded"></div>
+									<div className="h-4 w-20 bg-gray-300 rounded"></div>
+								</div>
+							</CarouselItem>
+						))
 					) : consultationPlans.length === 0 ? (
 						<div className="text-center py-6 text-gray-500">No tariff plans available</div>
 					) : consultationPlans.map((plan) => (
 								<CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
 									<button
 										type="button"
-										onClick={() => setSelectedPlan(plan.id)}
+										onClick={() => setSelectedPlan(String(plan.id))}
 										className={cn(
-											"w-full py-3 px-1 rounded-xl text-center transition-all",
-											selectedPlan === plan.id
+											"w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
+											selectedPlan === String(plan.id)
 												? "bg-primary text-white"
 												: "bg-[#FFE4EA] text-primary",
 										)}
 									>
-										<p className="font-bold font-montserrat text-sm">{plan.label}</p>
-										<p className="text-xs font-montserrat opacity-80 mt-1">
-											{plan.sublabel}
+										<p className="font-bold font-montserrat text-sm mb-2">{plan.name}</p>
+										<p className="text-sm font-montserrat font-medium mb-3">
+											{plan.timeName}
 										</p>
-										<p className="font-bold font-montserrat text-[13px] mt-1">
-											{plan.price.toLocaleString()} {plan.currency}
+										<p className="font-bold font-montserrat text-sm">
+											{plan.price.toLocaleString()} so'm
 										</p>
 									</button>
 								</CarouselItem>
@@ -197,17 +217,9 @@ export default function CallDialog({
 					</Carousel>
 				</div>
 				<div className="px-5 pb-4">
-					<p className="text-xs text-[#000D24] font-montserrat leading-5">
-						{t("landing-parts.doctor-profile.call-dialog.consultation-rate")}
-					</p>
-					<p className="text-xs text-[#000D24] font-montserrat leading-5">
-						{t("landing-parts.doctor-profile.call-dialog.charge-per-minute")}
-					</p>
-					<p className="text-xs text-primary font-montserrat leading-5 mt-2">
-						{t("landing-parts.doctor-profile.call-dialog.average-call-cost")}
-					</p>
-				</div>
-				<div className="px-5 pb-4">
+					<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-4">
+						{t("landing-parts.doctor-profile.select-card")}
+					</h4>
 					<Carousel
 						setApi={setCardsCarouselApi}
 						className="w-full"
@@ -229,8 +241,21 @@ export default function CallDialog({
 													<p className="text-2xl font-bold font-montserrat mt-1">
 														{card.balance.toLocaleString()} {card.currency}
 													</p>
-												</div>
+												{card.balance < totalCost && (
+													<p className="text-xs text-yellow-300 mt-1">
+														{t("landing-parts.doctor-profile.insufficient-balance")}
+													</p>
+												)}
 											</div>
+											<Button
+												type="button"
+												onClick={() => setIsTopUpDialogOpen(true)}
+												className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat"
+											>
+												{t("landing-parts.doctor-profile.top-up")}
+											</Button>
+											</div>
+											
 											<p className="text-xs opacity-70 mb-2">{card.holderName}</p>
 											<div className="flex items-center gap-2">
 												<p className="font-mono text-base tracking-wider">
@@ -243,11 +268,15 @@ export default function CallDialog({
 								</CarouselItem>
 							))}
 							<CarouselItem className="pl-2 basis-full">
-								<div className="bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300">
-									<p className="text-primary font-medium font-montserrat text-lg">
-										{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
-									</p>
-								</div>
+							<button
+								type="button"
+								onClick={() => navigate("/dashboard/credit-cards")}
+								className="w-full bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300 hover:bg-gray-200 hover:border-primary transition-all cursor-pointer"
+							>
+								<p className="text-primary font-medium font-montserrat text-lg">
+									{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
+								</p>	
+							</button>
 							</CarouselItem>
 						</CarouselContent>
 					</Carousel>
@@ -265,6 +294,82 @@ export default function CallDialog({
 						))}
 					</div>
 				</div>
+				<Dialog open={isTopUpDialogOpen} onOpenChange={setIsTopUpDialogOpen}>
+					<DialogContent className="sm:max-w-md">
+						<div className="flex justify-between items-center mb-4">
+							<h3 className="text-lg font-bold font-montserrat">
+								{t("landing-parts.doctor-profile.top-up-card")}
+							</h3>
+						</div>
+						<div className="mb-4">
+							
+							<div className="grid grid-cols-4 gap-3">
+								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+									<img src="/payment-icons/payme.png" alt="Payme" className="w-full" />
+								</Button>
+								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+									<img src="/payment-icons/click.png" alt="Click" className="w-full" />
+								</Button>
+								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+									<img src="/payment-icons/ubank.png" alt="Ubank" className="w-full" />
+								</Button>
+								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+									<img src="/payment-icons/visa-mastercard.png" alt="Visa/Mastercard" className="w-full" />
+								</Button>
+								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+									<img src="/payment-icons/zoodpay.png" alt="Zoodpay" className="w-full" />
+								</Button>
+								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+									<div className="text-center">
+										<div className="text-2xl">%</div>
+										<div className="text-xs">Coupon</div>
+									</div>
+								</Button>
+								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+									<div className="text-center">
+										<div className="text-2xl">$</div>
+										<div className="text-xs">Cash</div>
+									</div>
+								</Button>
+							</div>
+						</div>
+						<div className="mb-4">
+							<label className="text-sm font-semibold mb-2 block">
+								{t("landing-parts.doctor-profile.enter-amount")}
+							</label>
+							<Input
+								type="text"
+								value={topUpAmount}
+								onChange={(e) => setTopUpAmount(e.target.value)}
+								placeholder="0 UZS"
+								className="w-full h-12"
+							/>
+							<div className="grid grid-cols-4 gap-2 mt-3">
+								{[50000, 70000, 100000, 130000, 150000, 170000, 200000].map((amount) => (
+									<Button
+										key={amount}
+										type="button"
+										variant="ghost"
+										onClick={() => setTopUpAmount(amount.toString())}
+										className="py-2 text-sm text-gray-600 hover:text-primary h-auto"
+									>
+										{amount.toLocaleString()}
+									</Button>
+								))}
+							</div>
+						</div>
+						<Button
+							type="button"
+							onClick={() => {
+								setIsTopUpDialogOpen(false);
+								setTopUpAmount("");
+							}}
+							className="w-full !bg-gray-400 hover:!bg-gray-500 text-white rounded-lg h-12 font-semibold"
+						>
+							{t("landing-parts.doctor-profile.top-up")}
+						</Button>
+					</DialogContent>
+				</Dialog>
 				<div className="p-5 pt-2">
 					<Button className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-medium text-base">
 						<Phone className="w-5 h-5 mr-2 text-white fill-white" />

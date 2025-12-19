@@ -1,5 +1,5 @@
 import { PhoneIcon, Share2Icon } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import CalendarIcon from "@/components/icons/calendar";
 import MessageIcon from "@/components/icons/message";
 import { Button } from "@/components/ui/button";
@@ -20,12 +20,18 @@ export default function UserProfileActions({
 }: UserProfileActionsProps) {
 	const { copyToClipboard } = useClipboard();
 	const location = useLocation();
+	const navigate = useNavigate();
 	const { openAppointmentDialog } = useDialogStore();
 
 	const handleShare = () => {
 		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
 		copyToClipboard(fullUrl, "landing-parts.doctor-profile.link-copied");
 		onShare?.();
+	};
+
+	const handleMessage = () => {
+		navigate("/dashboard/messages");
+		onMessage?.();
 	};
 
 	return (
@@ -40,7 +46,7 @@ export default function UserProfileActions({
 			<Button
 				size="icon-xl"
 				className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
-				onClick={onMessage}
+				onClick={handleMessage}
 			>
 				<MessageIcon />
 			</Button>

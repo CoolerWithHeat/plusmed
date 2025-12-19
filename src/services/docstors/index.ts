@@ -64,11 +64,12 @@ interface DoctorAvailabilityParams {
 }
 
 export interface TariffCard {
-	id: string;
-	label: string;
-	sublabel: string;
+	id: number;
+	name: string;
+	timeName: string;
+	description: string;
 	price: number;
-	currency: string;
+	duration: number;
 }
 
 export class DoctorsAPI {
