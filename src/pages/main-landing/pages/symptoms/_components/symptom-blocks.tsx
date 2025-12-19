@@ -1,6 +1,8 @@
 import { FullScreenLoader } from "@/components/loader";
 import { SymptomsService } from "@/services/symptoms";
 import CommonToggle from "./toggle-symptom-item";
+import { useTranslation } from "react-i18next";
+import { AxiosError } from "axios";
 
 interface SymptomBlocksProps {
   selectedSymbol?: string;
@@ -15,17 +17,17 @@ export default function SymptomBlocks({
 }: SymptomBlocksProps) {
   const { data: symptoms, isLoading, error } =
     apiService.useFetchSymptomsList();
-
+    const { t } = useTranslation();
   if (isLoading) {
     return <FullScreenLoader />;
   }
 
-  if (error) {
-    return <p>Ошибка при загрузке симптомов</p>;
-  }
 
   if (!symptoms || symptoms.length === 0) {
-    return <p>Нет симптомов для этой буквы</p>;
+    return <p>{t("landing-parts.symptom.notSimtoms")}</p>;
+  }
+  if (error instanceof AxiosError) {
+throw new Error(error?.response?.data?.message || t("landing-parts.symptom.error"))
   }
 
   return (

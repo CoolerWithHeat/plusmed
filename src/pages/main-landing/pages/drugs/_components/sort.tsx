@@ -8,17 +8,19 @@ import {
 	SelectValue,
 } from "@/components";
 import { ArrowUpAZ, TrendingUp } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface SelectProfessionProps {
 	value: string;
 	onValueChange: (value: string) => void;
 }
 
-const SORT_DATA = [
-	{ value: "1", label: "alphabet", icon: ArrowUpAZ },
-	{ value: "2", label: "popular", icon: TrendingUp },
-]
 const Sort = ({ value, onValueChange }: SelectProfessionProps) => {
+  const { t } = useTranslation();
+  const SORT_DATA = [
+    { value: "1", label: t("landing-parts.medicine.sort.label1"), icon: ArrowUpAZ },
+    { value: "2", label: t("landing-parts.medicine.sort.label2"), icon: TrendingUp },
+  ]
   return (
     <Select value={value} onValueChange={onValueChange}>
       <SelectTrigger className="w-full">
@@ -27,7 +29,7 @@ const Sort = ({ value, onValueChange }: SelectProfessionProps) => {
 
       <SelectContent align="end" className="max-h-72">
         <SelectGroup>
-          <SelectLabel>Filtered by</SelectLabel>
+          <SelectLabel>{t("landing-parts.medicine.sort.selectLabel")}</SelectLabel>
 
           {SORT_DATA.map((sort) => (
             <SelectItem value={sort.value} key={sort.value}>

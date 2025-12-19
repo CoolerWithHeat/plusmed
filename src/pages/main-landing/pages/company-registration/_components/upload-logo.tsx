@@ -4,9 +4,11 @@ import { CloudUpload, X } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { Button } from "@/components";
+import { useTranslation } from "react-i18next";
 
 const ImageDropzone = () => {
 	const [file, setFile] = useState<File | null>(null);
+	const { t } = useTranslation();
 
 	const onDrop = useCallback((acceptedFiles: File[]) => {
 		if (acceptedFiles.length > 0) {
@@ -34,7 +36,7 @@ const ImageDropzone = () => {
 			<input {...getInputProps()} />
 			<p className="flex items-center gap-2 ">
 				<CloudUpload className="h-10 w-10 text-white bg-primary border p-2 rounded-full" />
-				<span>Upload Logo</span>
+				<span>{t("company-registration.button.UploadLogo")}</span>
 			</p>
 
 			{file && (

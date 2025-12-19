@@ -546,14 +546,14 @@
       "profession": "Kasb",
       "profession-selector": "Kasb turini tanlang",
       "no-doctors-search": "Qidiruv mezoningizga mos keladigan shifokor topilmadi.",
-			"no-doctors-search-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
+      "no-doctors-search-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
       "search-doctor": "Shifokor qidirish"
     },
     "pharmacies": {
       "title": "Barcha dorixonalar",
       "work-hours": "Ish vaqti",
       "search-pharmacy": "Dorilarni qidirish",
-      "no-pharmacies": "Dorixonalar topilmadi", 
+      "no-pharmacies": "Dorixonalar topilmadi",
       "address": "Manzil"
     },
     "pharmacies-details": {
@@ -639,6 +639,31 @@
       "chat": "Chat",
       "call": "Qo'ng'iroq"
     },
+    "medicine": {
+      "last-updated": "O'zgartirildi",
+      "category": "Kategoriya",
+      "country": "Davlat",
+      "activeIngredient": "Faol moddasi",
+      "manufacturer": "Kompaniya",
+      "code_atx": "ATX kodi",
+      "package": "Qadoqdagi miqdor",
+      "sort": {
+        "title": "Dorilarni saralash",
+        "selectLabel": "Tanlang",
+        "label1": "Alifbo",
+        "label2": "Mashhur"
+      },
+      "producerCountry": {
+        "country-selector": "Dorining davlatini tanlang",
+        "selectCountry": "Dorining ishlab chiqarilgan davlatini tanlang",
+        "countries": "Davlatlar"
+      },
+      "producerCompany": {
+        "company-selector": "Ishlab chiqaruvchi kompaniyani tanlang",
+        "selector-company": "Ushbu dorini ishlab chiqaradigan kompaniyani tanlang",
+        "companies": "Kompaniyalar"
+      }
+    },
     "pages": {
       "drugs": {
         "breadcrumb": {
@@ -649,8 +674,22 @@
         "searchTitle": "Dorilarni qidirish",
         "label1": "Nima uchun ?",
         "label2": "Nimadan ?",
-        "label3": "Qanday ishlaydi ?"
+        "label3": "Qanday ishlaydi ?",
+        "newDrugs": "Yangi dorilar",
+"sort-SelectLabel": "Filtrlash natijasi bo‘yicha",
+"refiner": {
+    "description": "Mutaxassislarni filtrlash paneli",
+    "selectCountry": "Ishlab chiqaruvchi davlatini tanlang"
+}
+
       }
+    },
+    "symptom": {
+      "open-button": "Barchasi",
+      "close-button": "Yopish",
+      "error": "Yuklashda xatolik belgilari",
+      "notSimtoms": "Ushbu xarif uchun hech qanday alomatlar yo'q.",
+      "loading-alphabet": "Alifbo yuklanmoqda..."
     }
   },
   "dashboard": {
@@ -668,77 +707,67 @@
     "schedule-appointment": "Qabulga yozilish",
     "region": "Hudud"
   },
- "company-registration": {
-  "title": "Kompaniyani ro‘yxatdan o‘tkazish",
-
-  "companyType": {
-    "label": "Kompaniya turini tanlang",
-    "placeholder": "Kompaniya turini tanlang",
-    "clinics": "Klinikalar",
-    "pharmacies": "Dorixonalar"
+  "company-registration": {
+    "title": "Kompaniyani ro‘yxatdan o‘tkazish",
+    "companyType": {
+      "label": "Kompaniya turini tanlang",
+      "placeholder": "Kompaniya turini tanlang",
+      "clinics": "Klinikalar",
+      "pharmacies": "Dorixonalar"
+    },
+    "companyName": {
+      "label": "Kompaniya nomi"
+    },
+    "heading": {
+      "label": "Sarlavha / Shior"
+    },
+    "website": {
+      "label": "Veb-sayt manzili",
+      "placeholder": "example.com"
+    },
+    "officeAddress": {
+      "label": "Ofis manzili"
+    },
+    "businessHours": {
+      "title": "Ish vaqti",
+      "from": "Dan",
+      "to": "Gacha",
+      "error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
+    },
+    "phoneNumber": {
+      "label": "Telefon raqami"
+    },
+    "email": {
+      "label": "Elektron pochtani kiriting",
+      "description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
+    },
+    "legalInfo": {
+      "title": "Yuridik ma’lumotlar",
+      "inn": "INN (Soliq identifikatsiya raqami)",
+      "ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
+      "legalName": "Yuridik nomi"
+    },
+    "button": {
+      "UploadCer": "Sertifikatlarni yuklash",
+      "UploadLogo": "Logotip yuklash"
+    },
+    "description": {
+      "label": "Tavsif",
+      "placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
+    },
+    "terms": {
+      "agreeStart": "Shaxsiy ma’lumotlarni ",
+      "agreeFinish": "qayta ishlatishga roziman"
+    },
+    "actions": {
+      "submit": "Kompaniya profilini yaratish",
+      "submitting": "Yaratilmoqda..."
+    },
+    "messages": {
+      "success": "Kompaniya profili muvaffaqiyatli yaratildi!",
+      "error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
+    }
   },
-
-  "companyName": {
-    "label": "Kompaniya nomi"
-  },
-
-  "heading": {
-    "label": "Sarlavha / Shior"
-  },
-
-  "website": {
-    "label": "Veb-sayt manzili",
-    "placeholder": "example.com"
-  },
-
-  "officeAddress": {
-    "label": "Ofis manzili"
-  },
-
-  "businessHours": {
-    "title": "Ish vaqti",
-    "from": "Dan",
-    "to": "Gacha",
-    "error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
-  },
-
-  "phoneNumber": {
-    "label": "Telefon raqami"
-  },
-
-  "email": {
-    "label": "Elektron pochtani kiriting",
-    "description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
-  },
-
-  "legalInfo": {
-    "title": "Yuridik ma’lumotlar",
-    "inn": "INN (Soliq identifikatsiya raqami)",
-    "ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
-    "legalName": "Yuridik nomi"
-  },
-
-  "description": {
-    "label": "Tavsif",
-    "placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
-  },
-
-  	"terms": {
-			"agreeStart": "Shaxsiy ma’lumotlarni ",
-			"agreeFinish": "qayta ishlatishga roziman"
-		},
-
-  "actions": {
-    "submit": "Kompaniya profilini yaratish",
-    "submitting": "Yaratilmoqda..."
-  },
-
-  "messages": {
-    "success": "Kompaniya profili muvaffaqiyatli yaratildi!",
-    "error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
-  }
-},
-
   "auth": {
     "login": {
       "title": "Kirish",
@@ -774,14 +803,14 @@
       "experens": "Tajriba",
       "password": "Parol",
       "password_reset": "Parolni tasdiqlang",
-      "select_an_expert_options" : "Tanlang",
-      "fee":"Shifokorning ro'yxatdan o'tish to'lovi"
+      "select_an_expert_options": "Tanlang",
+      "fee": "Shifokorning ro'yxatdan o'tish to'lovi"
     },
     "verfy_otp": {
       "title": "Kodni kiriting",
       "text": "Tasdiqlash kodi **6556 raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.",
       "expatriateTime": "Amal qilish vaqti: ",
-      "submit_Button": "Tasdiqlash"
+      "verify_button": "Tasdiqlash"
     }
   }
 }
