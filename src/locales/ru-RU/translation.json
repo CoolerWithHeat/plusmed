@@ -214,8 +214,10 @@
 			"select-payment-method": "Выберите способ оплаты",
 			"enter-amount": "Введите сумму",
 			"insufficient-balance": "Недостаточный баланс карты",
-			"appointment-times": "Время приёма",			"available-times": "Доступное время",
-			"no-available-times": "Нет доступного времени для этой даты",			"updated": "Обновлено:",
+			"appointment-times": "Время приёма",
+			"available-times": "Доступное время",
+			"no-available-times": "Нет доступного времени для этой даты",
+			"updated": "Обновлено:",
 			"link-copied": "Ссылка скопирована!",
 			"rating": "Рейтинг",
 			"comments": "отзывов",
@@ -664,6 +666,13 @@
 				"label2": "От чего ?",
 				"label3": "Как работает ?"
 			}
+		},
+		"symptom": {
+			"open-button": "Показать все",
+			"close-button": "Закрыть",
+			"error": "Ошибка при загрузке симптомов",
+			"notSimtoms": "Нет симптомов для этой буквы",
+			"loading-alphabet":"Загрузка алфавита..."
 		}
 	},
 	"dashboard": {
@@ -772,10 +781,13 @@
 			"label": "Описание",
 			"placeholder": "Укажите краткое описание вашей компании, продуктов и услуг"
 		},
+		"button": {
+			"UploadCer": "Загрузить сертификат",
+			"UploadLogo": "Загрузить лого"
+		},
 		"terms": {
 			"agreeStart": "Я согласен на ",
 			"agreeFinish": "обработку персональных данных"
-
 		},
 		"actions": {
 			"submit": "Создать профиль компании",
