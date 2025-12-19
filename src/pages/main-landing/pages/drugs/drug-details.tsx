@@ -1,3 +1,5 @@
+
+// biome-ignore assist/source/organizeImports: <explanation>
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -15,7 +17,7 @@ import {
 import { HomeIcon, MoveRight, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DrugsAPI } from "@/services/drugs";
 import { AxiosError } from "axios";
 import { Link, useParams } from "react-router-dom";
@@ -35,7 +37,6 @@ const { useFetchDrugsList, useGetDrugCategories } = new DrugsAPI();
 export default function DrugDetails() {
 	const { t } = useTranslation();
 	const { slug } = useParams<{ slug: string }>();
-	const [currentCategory, setCurrentCategory] = useState<string>("");
 
 	const { queryParams } = useQueryParamUtils();
 
@@ -60,7 +61,7 @@ export default function DrugDetails() {
 			limit: take || initialPaginationParams.pageSize,
 			page: page || initialPaginationParams.page,
 		});
-	}, [slug, mutateAsync, debouncedSearchQuery, queryParams]);
+	}, [slug, mutateAsync, debouncedSearchQuery, queryParams, page, take]);
 
 	const { data: categories, error: cError } = useGetDrugCategories();
 
@@ -74,17 +75,16 @@ export default function DrugDetails() {
 	const drugData = categories?.data as DrugCategoriesData | undefined;
 	const { for_what, from_what, how_works } = drugData ?? {};
 
-	const categoriesList = [
+	const categoriesList = useMemo(() => [
 		...(for_what ?? []),
 		...(from_what ?? []),
 		...(how_works ?? []),
-	];
+	], [for_what, from_what, how_works]);
 
-	useEffect(() => {
+	const currentCategory = useMemo(() => {
 		const categoryItem = categoriesList.find((item) => item.slug === slug);
-		if(!categoryItem) return
-		setCurrentCategory(categoryItem.name);
-	}, [categoriesList, slug, queryParams.search]);
+		return categoryItem?.name ?? "";
+	}, [categoriesList, slug]);
 
 	const sections: { key: DrugCategoryKey; title: string }[] = [
 		{ key: "for_what", title: t("landing-parts.pages.drugs.label1") },
