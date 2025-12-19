@@ -82,12 +82,11 @@ export default function DrugDetails() {
 
 	useEffect(() => {
 		const categoryItem = categoriesList.find((item) => item.slug === slug);
-		if (categoryItem) {
-			setCurrentCategory(categoryItem.name);
-		}
+		if(!categoryItem) return
+		setCurrentCategory(categoryItem.name);
 	}, [categoriesList, slug, queryParams.search]);
 
-	const sections: { key: DrugCategoryKey; title: any }[] = [
+	const sections: { key: DrugCategoryKey; title: string }[] = [
 		{ key: "for_what", title: t("landing-parts.pages.drugs.label1") },
 		{ key: "from_what", title: t("landing-parts.pages.drugs.label2") },
 		{ key: "how_works", title: t("landing-parts.pages.drugs.label3") },
