@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { AxiosError } from "axios";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -15,12 +16,15 @@ import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { AuthService } from "@/services/auth/log-in";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type LoginSchemaType, loginSchema } from "./schema";
 
 const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
 	new AuthService();
+
+const { save } = new TempRegisteredUserStorage();
 
 export default function LoginPage() {
 	const { t } = useTranslation();
@@ -37,47 +41,65 @@ export default function LoginPage() {
 		resolver: zodResolver(loginSchemaInstance),
 	});
 
-	function onSubmit(values: LoginSchemaType) {
-		checkPhoneNumber({ mobileNumber: values.mobileNumber })
-			.then((checkPhoneNumberRes) => {
-				// Check on the invalid phone number
-				if (checkPhoneNumberRes.isInvalidNumber) {
-					toast.error("Invalid phone number");
+	async function onSubmit(values: LoginSchemaType) {
+		try {
+			const checkPhoneNumberRes = await checkPhoneNumber({
+				mobileNumber: values.mobileNumber,
+			});
+
+			// Check on the invalid phone number
+			if (checkPhoneNumberRes.isInvalidNumber) {
+				toast.error("Invalid phone number");
+				return;
+			}
+
+			if (!checkPhoneNumberRes.isRegistered) {
+				toast.error("User not registered");
+				navigate("/auth/sign-up");
+				return;
+			}
+
+			if (checkPhoneNumberRes.isPatient) {
+				console.log("Patient login started");
+
+				const result = await patientLoginMutation(
+					{
+						mobileNumber: values.mobileNumber,
+					},
+					{
+						onError: (err) => {
+							if (err instanceof AxiosError) {
+								console.error(err);
+							}
+						},
+					},
+				);
+
+				console.log("Patient login result:", result);
+
+				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
+					toast.error(result.message || "User not registered");
 					return;
 				}
 
-				// Check on the registared phone number
-				if (!checkPhoneNumberRes.isRegistered) {
-					if (checkPhoneNumberRes.isPatient) {
-						patientLoginMutation({ mobileNumber: values.mobileNumber })
-							.then((result) => {
-								if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
-									toast.error(result.message || "User not registered");
-									return;
-								}
-
-								if (
-									result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified
-								) {
-									toast.success(result?.message || "Device not verified");
-								}
-							})
-							.catch((error) => {
-								console.error("Patient login error:", error);
-								toast.error("Failed to login as patient");
-							});
-					} else {
-						// Handle non-patient case
-
-						doctorLoginMutation({
-							mobileNumber: values.mobileNumber
-						})
-					}
+				if (
+					result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified
+				) {
+					toast.success(result?.message || "Device not verified");
+					navigate("/auth/verify-sms");
 				}
-			})
-			.catch((error) => {
-				console.error("Phone check error:", error);
-			});
+			} else {
+				// Handle non-patient case
+				console.log("Doctor login started");
+				const result = await doctorLoginMutation({
+					mobileNumber: values.mobileNumber,
+				});
+				console.log("Doctor login result:", result);
+			}
+		} catch (error) {
+			console.error("Login error:", error);
+			toast.error("Failed to login");
+		}
 	}
 
 	const isLoading = checkPhoneNumberPending || isPending;
