@@ -33,28 +33,34 @@ export const LanguageSelector = ({
 	const { i18n, t } = useTranslation();
 	const [currentLanguage, setCurrentLanguage] = useState(() => {
 		const storedLanguage = localStorage.getItem("language");
-		return storedLanguage || i18n.language || "en";
+		console.log(storedLanguage, i18n.language, "--- get local storage");
+		return storedLanguage || "en-US";
 	});
+
+	// const [currentLanguage, setCurrentLanguage] = useState<"en-US" | "ru-RU" | "uz-UZ">("en-US")
+
+	useEffect(() => {
+		const langStore = localStorage.getItem("language");
+		if (!langStore) {
+			localStorage.setItem("language", currentLanguage);
+		}
+	}, [currentLanguage]);
 
 	const queryClient = useQueryClient();
 
 	useEffect(() => {
 		localStorage.setItem("language", currentLanguage);
 		i18n.changeLanguage(currentLanguage);
-	}, [currentLanguage, i18n]);
+	}, [currentLanguage]);
 
 	const handleChangeLanguage = useCallback(
-		(value: string) => {
-			const language = value || "en";
+		(value: "en-US" | "ru-RU" | "uz-UZ") => {
+			console.log(value);
 
-			if (handleChangeLanguageFunc) {
-				handleChangeLanguageFunc(value);
-			} else {
-				i18n.changeLanguage(language);
-				localStorage.setItem("language", language);
-			}
+			i18n.changeLanguage(value);
+			localStorage.setItem("language", value);
 
-			setCurrentLanguage(language);
+			setCurrentLanguage(value);
 			queryClient.refetchQueries();
 		},
 		[i18n, handleChangeLanguageFunc],
@@ -67,7 +73,7 @@ export const LanguageSelector = ({
 	}, [currentLanguage]);
 
 	return (
-		<DropdownMenu onOpenChange={() => handleChangeLanguage(currentLanguage)}>
+		<DropdownMenu>
 			<DropdownMenuTrigger
 				asChild
 				className={cn(
