@@ -10,15 +10,21 @@ export default function Map({ pharmacyInfo }: MapProps) {
 	const getCoordination = () => {
 		if (
 			!pharmacyInfo?.locationCoordinates ||
-			(pharmacyInfo.locationCoordinates as number[]).length === 0
+			!Array.isArray(pharmacyInfo.locationCoordinates) ||
+			pharmacyInfo.locationCoordinates.length < 2 ||
+			typeof pharmacyInfo.locationCoordinates[0] !== "number" ||
+			typeof pharmacyInfo.locationCoordinates[1] !== "number" ||
+			Number.isNaN(pharmacyInfo.locationCoordinates[0]) ||
+			Number.isNaN(pharmacyInfo.locationCoordinates[1]) ||
+			pharmacyInfo.locationCoordinates[0] === 0 ||
+			pharmacyInfo.locationCoordinates[1] === 0
 		) {
 			return mapConfig.officeCoordinates;
-		} else {
-			return [
-				pharmacyInfo.locationCoordinates[0],
-				pharmacyInfo.locationCoordinates[1],
-			];
 		}
+		return [
+			pharmacyInfo.locationCoordinates[0],
+			pharmacyInfo.locationCoordinates[1],
+		];
 	};
 
 	const coordinates = getCoordination() as number[];

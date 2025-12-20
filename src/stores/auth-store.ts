@@ -16,6 +16,7 @@ interface AuthState {
 }
 export const useAuthStore = create<AuthState>()((set) => {
 	const initToken = getAuthToken();
+	
 	return {
 		auth: {
 			isAuthenticated: false,

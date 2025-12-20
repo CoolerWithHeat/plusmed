@@ -17,11 +17,7 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import { formatDateLocal } from "@/utils/date-format";
-import {
-	AlertCircleIcon,
-	HomeIcon,
-	MoveRight,
-} from "lucide-react";
+import { AlertCircleIcon, HomeIcon, MoveRight } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
@@ -68,12 +64,6 @@ function ProductDrugDetailPage() {
 								<BreadcrumbItem className="text-sm text-foreground">
 									<BreadcrumbLink href="/medicines">
 										{t("navigationLinks.medicines")}
-									</BreadcrumbLink>
-								</BreadcrumbItem>
-								<MoveRight size={12} />
-								<BreadcrumbItem className="text-sm text-foreground">
-									<BreadcrumbLink href={`/medicines/${category}`}>
-										{category}
 									</BreadcrumbLink>
 								</BreadcrumbItem>
 							</BreadcrumbList>
@@ -151,12 +141,8 @@ function ProductDrugDetailPage() {
 							<MoveRight size={12} />
 							<BreadcrumbItem className="text-sm text-foreground">
 								<BreadcrumbLink href={`/medicines/${category}`} className="text-nowrap">
-									{category}
+									{drugInfo?.data?.name}
 								</BreadcrumbLink>
-							</BreadcrumbItem>
-							<MoveRight size={12} />
-							<BreadcrumbItem className="text-sm text-foreground line-clamp-1">
-								{drugInfo?.data?.name}
 							</BreadcrumbItem>
 						</BreadcrumbList>
 					</Breadcrumb>
@@ -190,74 +176,72 @@ function ProductDrugDetailPage() {
 					<div className="col-span-12 md:col-span-9">
 						<ul className="space-y-2">
 							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
-								<b className="font-semibold text-nowrap">
+								<b className="font-medium text-nowrap text-sm font-montserrat">
 									{t("landing-parts.medicine.category")}:{" "}
 								</b>
-								<span>{drugInfo?.data?.category}</span>
+								<span className="text-sm">{drugInfo?.data?.category}</span>
 							</li>
 							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
-								<b className="font-semibold text-nowrap">
+								<b className="font-medium text-nowrap text-sm font-montserrat">
 									{t("landing-parts.medicine.country")}:{" "}
 								</b>
-								<span>{drugInfo?.data?.producerCountry}</span>
+								<span className="text-sm">{drugInfo?.data?.producerCountry}</span>
 							</li>
 							<li className="flex items-start gap-x-2 justify-between md:justify-normal flex-wrap">
-								<b className="font-semibold text-nowrap">
+								<b className="font-medium text-nowrap text-sm font-montserrat">
 									{t("landing-parts.medicine.activeIngredient")}:{" "}
 								</b>
 								<div className="flex flex-wrap gap-2">
 									{activeIngredientArr?.map((ingr) => (
-										<Badge key={ingr} className="text-sm">
+										<Badge key={ingr} variant={"destructive"} className="text-xs px-2">
 											{ingr}
 										</Badge>
 									))}
 								</div>
 							</li>
 							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
-								<b className="font-semibold text-nowrap">
+								<b className="font-medium text-nowrap text-sm font-montserrat">
 									{t("landing-parts.medicine.manufacturer")}:{" "}
 								</b>
-								<span>
+								<span className="text-sm">
 									{drugInfo?.data?.producerCompany
 										? drugInfo?.data?.producerCompany
 										: "-"}
 								</span>
 							</li>
 							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
-								<b className="font-semibold text-nowrap">
+								<b className="font-medium text-nowrap text-sm font-montserrat">
 									{t("landing-parts.medicine.code_atx")}:{" "}
 								</b>
-								<Badge variant={"outline"} className="text-sm">
+								<Badge variant={"outline"} className="!px-2">
 									{drugInfo?.data?.atxCode ? drugInfo?.data?.atxCode : "-"}
 								</Badge>
 							</li>
 							<li className="flex items-center gap-x-2 justify-between md:justify-normal">
-								<b className="font-semibold text-nowrap">
+								<b className="font-medium text-nowrap text-sm font-montserrat">
 									{t("landing-parts.medicine.package")}:{" "}
 								</b>
-								<span className="">---</span>
+								<span className="text-sm">---</span>
 							</li>
 						</ul>
 					</div>
 				</div>
 				<div className="inline-block w-full mt-8">
-					<Alert className="border-none bg-amber-600/10 text-amber-600 dark:bg-amber-400/10 dark:text-amber-400">
+					<Alert className="border-none bg-amber-600/10 text-amber-600 justify-start dark:bg-amber-400/10 dark:text-amber-400">
 						<AlertCircleIcon className="size-10 text-orange-300" />
-						<AlertTitle className="font-semibold">
-							Предупреждение:
-						</AlertTitle>
-						<AlertDescription className="text-amber-600">
-							Лекарственные средства, информация о которых представлена на сайте, могут
-							иметь противопоказания к их использованию. Перед использованием
-							необходимо ознакомиться с инструкцией по применению или получить
-							консультацию у специалистов
+						<AlertTitle className="w-full font-semibold">{t("landing-parts.pages.drugs.alerts.warning.title")}</AlertTitle>
+						<AlertDescription className="w-full text-amber-600">
+							{t("landing-parts.pages.drugs.alerts.warning.message")}
 						</AlertDescription>
 					</Alert>
 				</div>
+				<DrugInstructionAccordion
+					data={instructions as { title: string; body: string }[]}
+				/>
 			</div>
-			<div className="w-full px-10">
+			<div className="w-full px-4 md:px-6 lg:px-8 xl:px-10">
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
-					{t("landing-parts.drugs.drugs-same")}
+					{t("landing-parts.pages.drugs.sameDrugs")}
 				</h1>
 				<AutoInfiniteCarousel dataLength={drugs?.data?.object.length || 0}>
 					{drugs?.data?.object?.slice(0, 20)?.map((drug) => (
@@ -275,13 +259,10 @@ function ProductDrugDetailPage() {
 					))}
 				</AutoInfiniteCarousel>
 			</div>
-			<DrugInstructionAccordion
-				data={instructions as { title: string; body: string }[]}
-				title={`Инструкция ${drugInfo?.data.name}`}
-			/>
-			<div className="w-full px-10">
+
+			<div className="w-full px-4 md:px-6 lg:px-8 xl:px-10">
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
-					{t("landing-parts.drugs.drugs-new")}
+					{t("landing-parts.pages.drugs.newDrugs")}
 				</h1>
 				<AutoInfiniteCarousel dataLength={newDrugs?.data.length || 0}>
 					{newDrugs?.data?.map((drug) => (

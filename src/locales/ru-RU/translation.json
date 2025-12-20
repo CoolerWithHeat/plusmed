@@ -1,4 +1,4 @@
-{
+﻿{
 	"navigationLinks": {
 		"home": "Главная",
 		"doctors": "Врачи",
@@ -27,8 +27,7 @@
 		"cancel": "Отменить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",
-		"search": {
+		"confirm": "Подтвердить",		"signOut": "Выйти",		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
 		},
@@ -73,8 +72,10 @@
 			"doctorRating": "Рейтинг врача",
 			"clearAll": "Сбросить всё",
 			"clearSelection": "Сбросить выбор",
-			"apply": "Применить"
-		}
+			"apply": "Применить",
+			"noYetExprience": "Нет опыта"
+		},
+		"year": "год"
 	},
 	"layout": {
 		"footer": {
@@ -227,6 +228,8 @@
 			"filter-by-ratings": "Фильтр по оценкам",
 			"rate-doctor": "Оцените врача",
 			"submit-feedback": "Оставить отзыв",
+			"write-review": "Написать отзыв",
+			"write-review-placeholder": "Поделитесь своим опытом о враче...",
 			"rating-submitted": "Ваша оценка успешно отправлена!",
 			"rating-error": "Произошла ошибка. Попробуйте еще раз.",
 			"rating-filter": {
@@ -657,19 +660,19 @@
 			}
 		},
 		"medicine": {
-           "last-updated":"Изменена",
-		   "category": "Категория",
-		   "country":"Cтрана",
-		   "activeIngredient":"Активное вещество",
-           "manufacturer":"Компания",
-		   "code_atx":"Код ATX",
-		   "package":"Количество в упаковке",
+			"last-updated": "Изменена",
+			"category": "Категория",
+			"country": "Cтрана",
+			"activeIngredient": "Активное вещество",
+			"manufacturer": "Компания",
+			"code_atx": "Код ATX",
+			"package": "Количество в упаковке",
 
 			"sort": {
 				"title": "Cортировка лекарств",
 				"selectLabel": "Выбори",
-				"label1" : "Алфабит",
-				"label2" : "Популярный"
+				"label1": "Алфабит",
+				"label2": "Популярный"
 			},
 			"producerCountry": {
 				"country-selector": "Выберите страну лекарства",
@@ -693,15 +696,23 @@
 				"label1": "Для чего ?",
 				"label2": "От чего ?",
 				"label3": "Как работает ?",
-				"newDrugs": "Новые лекарства",
+				"newDrugs": "Новые препараты",
 				"sort-SelectLabel": "Отфильтровано по",
 				"refiner": {
 					"description": "Панель фильтрации специалистов",
 					"selectCountry": "Выберите страну производителя"
+				},
+				"sameDrugs": "Похожие препараты",
+				"instruction": "Инструкция",
+				"alerts": {
+					"warning": {
+						"title": "Предупреждение",
+						"message": "Лекарственные средства, информация о которых представлена на сайте, могут иметь противопоказания к их использованию. Перед использованием необходимо ознакомиться с инструкцией по применению или получить консультацию у специалистов"
+					}
 				}
 			}
 		},
-			"treatments": {
+		"treatments": {
 			"open-button": "Показать все",
 			"close-button": "Закрыть"
 		},
@@ -773,12 +784,16 @@
 			"fee": "Плата за регистрацию у врача"
 		},
 		"verfy_otp": {
-			"title": "Введите код",
-			"text": "Код подтверждения отправлен на номер **6556. Пожалуйста, введите этот код ниже.",
-			"expatriateTime": "Срок действия: ",
-			"verify_button": "Подтвердить", 
-			"require_otp": "Require otp", 
-			"otp_min_length": "Min length 4"
+			"title": "Подтверждение кода",
+			"text": [
+				"Код подтверждения",
+				" был отправлен на ваш номер. Пожалуйста, введите код ниже."
+			],
+			"expatriateTime": "Время действия: ",
+			"verify_button": "Подтвердить"
+		},
+		"validators": {
+			"requiredPhone": "Номер телефона не введён"
 		}
 	},
 	"company-registration": {

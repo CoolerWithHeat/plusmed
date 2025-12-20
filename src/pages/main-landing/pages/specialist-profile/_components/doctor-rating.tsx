@@ -3,11 +3,14 @@ import { Star } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
 import { DoctorsAPI } from "@/services/docstors";
+import { useAuthStore } from "@/stores/auth-store";
 import { useDoctorStore } from "../_store/doctor-store";
+import { ReviewDialog } from "./review-dialog";
 
 const { useFetchDoctorFeedbacks, useSubmitDoctorRating } = new DoctorsAPI();
 
@@ -22,9 +25,16 @@ interface RatingFilter {
 export function DoctorRating() {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
+	const { auth: { isAuthenticated } } = useAuthStore();
+
+	console.log("isAuthenticated:", isAuthenticated);
+
 	const { selectedDoctor, selectedRatingFilter, setSelectedRatingFilter } =
 		useDoctorStore();
 	const [userRating, setUserRating] = useState<number>(4);
+	const [showAuthModal, setShowAuthModal] = useState(false);
+	const [showReviewModal, setShowReviewModal] = useState(false);
+	const [reviewText, setReviewText] = useState("");
 
 	const { data: feedbacksData } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
@@ -63,7 +73,6 @@ export function DoctorRating() {
 
 	const handleFilterChange = (value: string) => {
 		const rating = Number(value);
-		// Toggle filter: if same rating is clicked, clear filter
 		if (selectedRatingFilter === rating) {
 			setSelectedRatingFilter(undefined);
 		} else {
@@ -74,16 +83,29 @@ export function DoctorRating() {
 	const handleRatingSubmit = () => {
 		if (!selectedDoctor) return;
 
+		if (!isAuthenticated) {
+			setShowAuthModal(true);
+			return;
+		}
+
+		setShowReviewModal(true);
+	};
+
+	const handleReviewSubmit = () => {
+		if (!selectedDoctor) return;
+
 		submitRating(
 			{
 				doctorId: selectedDoctor.id,
 				rating: userRating,
+				comment: reviewText,
 			},
 			{
 				onSuccess: () => {
 					toast.success(t("landing-parts.doctor-profile.rating-submitted"));
-					// Invalidate feedbacks to refetch
 					queryClient.invalidateQueries({ queryKey: ["doctor-feedbacks"] });
+					setShowReviewModal(false);
+					setReviewText("");
 				},
 				onError: () => {
 					toast.error(t("landing-parts.doctor-profile.rating-error"));
@@ -193,6 +215,17 @@ export function DoctorRating() {
 					</Button>
 				</div>
 			</div>
+			<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
+			
+			<ReviewDialog
+				open={showReviewModal}
+				onOpenChange={setShowReviewModal}
+				rating={userRating}
+				reviewText={reviewText}
+				onReviewTextChange={setReviewText}
+				onSubmit={handleReviewSubmit}
+				isSubmitting={isSubmitting}
+			/>
 		</div>
 	);
 }

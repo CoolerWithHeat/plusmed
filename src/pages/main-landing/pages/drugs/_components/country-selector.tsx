@@ -34,6 +34,7 @@ export const SelectCountry = ({
 			<SelectTrigger className="lg:min-w-full lg:w-full w-full">
 				<SelectValue
 					className="max-w-350 w-full"
+					placeholder={t("landing-parts.medicine.producerCountry.countries")}
 				/>
 			</SelectTrigger>
 			<SelectContent align="end" className="max-h-[30vh] md:max-h-[67.5vh]">

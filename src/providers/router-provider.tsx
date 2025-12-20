@@ -1,5 +1,3 @@
-import { lazy } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
@@ -10,6 +8,8 @@ import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-poli
 import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
+import { lazy } from "react";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));

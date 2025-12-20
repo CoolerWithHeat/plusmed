@@ -1,16 +1,47 @@
 import { apiConfig } from "@/services/axios";
+import type { UserInfo } from "@/types/auth-user";
+import { useMutation } from "@tanstack/react-query";
 
 interface GetConfirmationOtp {
-    number: string;
+	number: string;
+}
+
+interface IVerifyOtpParams {
+	mobileNumber: string;
+	otp: string;
+	recaptchaToken: string;
+}
+
+export interface VerifiedOtpResponse extends UserInfo {
+	token?: string
+}
+
+interface IVerifyOtpResponse {
+	data: VerifiedOtpResponse;
+	message: string;
+	statusName: string;
+	status: number;
 }
 
 export class VerifyOtpService {
-    public verifyOtp() {
+	public static async verifyOtp(
+		data: IVerifyOtpParams,
+	): Promise<IVerifyOtpResponse> {
+		const url = "/common/otp_validation";
 
-    }
+		const response = await apiConfig.post<IVerifyOtpResponse>(url, data);
 
-    public getConfirmaionOtp(params: GetConfirmationOtp) {
-        const url = '/common/getOtp2';
-        return apiConfig.get(`${url}`, { params })
-    }
+		return response.data;
+	}
+
+	public useVerifyOtp() {
+		return useMutation({
+			mutationFn: (data: IVerifyOtpParams) => VerifyOtpService.verifyOtp(data),
+		});
+	}
+
+	public getConfirmaionOtp(params: GetConfirmationOtp) {
+		const url = "/common/otp_validation";
+		return apiConfig.get(`${url}`, { params });
+	}
 }
