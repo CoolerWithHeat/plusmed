@@ -75,7 +75,7 @@ export default function LoginPage() {
 						},
 					},
 				);
-				// Save to local storage
+				
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
@@ -89,7 +89,6 @@ export default function LoginPage() {
 	
 				if (result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified) {
 					toast.success(result?.message || "Device not verified");
-					// login bganda otiw kk.
 					navigate("/auth/verify-sms");
 				}
 			} else {
