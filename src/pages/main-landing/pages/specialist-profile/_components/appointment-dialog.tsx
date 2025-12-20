@@ -74,7 +74,7 @@ export default function AppointmentDialog({
     selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
   const specializations = selectedDoctor?.speciality || [];
   const experience = selectedDoctor
-    ? `${selectedDoctor.experience} ${t("common.yil")}`
+    ? `${selectedDoctor.experience} ${t("common.year")}`
     : "";
   const consultationPrice = selectedDoctor
     ? `1 ${t(
