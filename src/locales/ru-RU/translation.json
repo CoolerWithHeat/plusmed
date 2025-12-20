@@ -64,6 +64,7 @@
 			"byRating": "По рейтингу",
 			"byPrice": "По цене",
 			"byExperience": "По опыту",
+			"selectExperience": "Выберите опыт",
 			"byReview": "По отзывам",
 			"consultationPrice": "Цена консультации (1 мин / UZS)",
 			"consultationType": "Тип консультации",
@@ -71,6 +72,7 @@
 			"online": "Онлайн",
 			"doctorRating": "Рейтинг врача",
 			"clearAll": "Сбросить всё",
+			"clearSelection": "Сбросить выбор",
 			"apply": "Применить"
 		}
 	},
@@ -214,8 +216,10 @@
 			"select-payment-method": "Выберите способ оплаты",
 			"enter-amount": "Введите сумму",
 			"insufficient-balance": "Недостаточный баланс карты",
-			"appointment-times": "Время приёма",			"available-times": "Доступное время",
-			"no-available-times": "Нет доступного времени для этой даты",			"updated": "Обновлено:",
+			"appointment-times": "Время приёма",
+			"available-times": "Доступное время",
+			"no-available-times": "Нет доступного времени для этой даты",
+			"updated": "Обновлено:",
 			"link-copied": "Ссылка скопирована!",
 			"rating": "Рейтинг",
 			"comments": "отзывов",
@@ -652,6 +656,32 @@
 				}
 			}
 		},
+		"medicine": {
+           "last-updated":"Изменена",
+		   "category": "Категория",
+		   "country":"Cтрана",
+		   "activeIngredient":"Активное вещество",
+           "manufacturer":"Компания",
+		   "code_atx":"Код ATX",
+		   "package":"Количество в упаковке",
+
+			"sort": {
+				"title": "Cортировка лекарств",
+				"selectLabel": "Выбори",
+				"label1" : "Алфабит",
+				"label2" : "Популярный"
+			},
+			"producerCountry": {
+				"country-selector": "Выберите страну лекарства",
+				"selectCountry": "Выберите страну, где произведено лекарство",
+				"countries": "Cтраны"
+			},
+			"producerCompany": {
+				"company-selector": "Выберите производящую организацию",
+				"selector-company": "Выберите организацию, которая производит данное лекарство",
+				"companies": "Компания"
+			}
+		},
 		"pages": {
 			"drugs": {
 				"breadcrumb": {
@@ -662,8 +692,25 @@
 				"searchTitle": "Найти лекарства",
 				"label1": "Для чего ?",
 				"label2": "От чего ?",
-				"label3": "Как работает ?"
+				"label3": "Как работает ?",
+				"newDrugs": "Новые лекарства",
+				"sort-SelectLabel": "Отфильтровано по",
+				"refiner": {
+					"description": "Панель фильтрации специалистов",
+					"selectCountry": "Выберите страну производителя"
+				}
 			}
+		},
+			"treatments": {
+			"open-button": "Показать все",
+			"close-button": "Закрыть"
+		},
+		"symptom": {
+			"open-button": "Показать все",
+			"close-button": "Закрыть",
+			"error": "Ошибка при загрузке симптомов",
+			"notSimtoms": "Нет симптомов для этой буквы",
+			"loading-alphabet": "Загрузка алфавита..."
 		}
 	},
 	"dashboard": {
@@ -683,6 +730,10 @@
 		"select-region": "Выберите регион"
 	},
 	"auth": {
+		"modal": {
+			"description": "Пожалуйста, войдите или зарегистрируйтесь, чтобы получить онлайн-консультацию",
+			"login": "Войти"
+		},
 		"login": {
 			"title": "Вход",
 			"text": "Введите номер телефона и пароль для авторизации",
@@ -725,7 +776,9 @@
 			"title": "Введите код",
 			"text": "Код подтверждения отправлен на номер **6556. Пожалуйста, введите этот код ниже.",
 			"expatriateTime": "Срок действия: ",
-			"submit_Button": "Подтвердить"
+			"verify_button": "Подтвердить", 
+			"require_otp": "Require otp", 
+			"otp_min_length": "Min length 4"
 		}
 	},
 	"company-registration": {
@@ -772,10 +825,13 @@
 			"label": "Описание",
 			"placeholder": "Укажите краткое описание вашей компании, продуктов и услуг"
 		},
+		"button": {
+			"UploadCer": "Загрузить сертификат",
+			"UploadLogo": "Загрузить лого"
+		},
 		"terms": {
 			"agreeStart": "Я согласен на ",
 			"agreeFinish": "обработку персональных данных"
-
 		},
 		"actions": {
 			"submit": "Создать профиль компании",

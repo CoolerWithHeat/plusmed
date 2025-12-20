@@ -13,14 +13,12 @@ import { DrugsAPI } from "@/services/drugs";
 const { useGetProducerCountries } = new DrugsAPI();
 
 interface SelectProfessionProps {
-	value: string;
-	defaultValue: string;
+	value?: string;
 	onValueChange: (value: string) => void;
 }
 
 export const SelectCountry = ({
 	value,
-	defaultValue,
 	onValueChange,
 }: SelectProfessionProps) => {
 	const { t } = useTranslation();
@@ -30,35 +28,29 @@ export const SelectCountry = ({
 	return (
 		<Select
 			onValueChange={onValueChange}
-			defaultValue={defaultValue}
 			value={value}
 			disabled={isLoading}
 		>
-			<SelectTrigger className="lg:min-w-full lg:w-full w-fit">
+			<SelectTrigger className="lg:min-w-full lg:w-full w-full">
 				<SelectValue
-					className="min-w-52 w-full"
-					placeholder={
-						isLoading
-							? t("common.loading")
-							: "Select countries"
-					}
+					className="max-w-350 w-full"
 				/>
 			</SelectTrigger>
-			<SelectContent align="end" className="max-h-[67.5vh]">
+			<SelectContent align="end" className="max-h-[30vh] md:max-h-[67.5vh]">
 				<SelectGroup>
 					<SelectLabel>
-						{isLoading
+						{isLoading && !allCountries.length
 							? t("common.loading")
-							: "Countries"}
+							: t("landing-parts.medicine.producerCountry.countries")}
 					</SelectLabel>
 
-					{isLoading ? (
+					{isLoading && !allCountries.length ? (
 						<SelectItem value="loading" disabled>
 							{t("common.loading")}...
 						</SelectItem>
 					) : (
 						allCountries.map((country) => (
-							<SelectItem key={country} value={country}>
+							<SelectItem key={country} value={country || "Australia"}>
 								{country}
 							</SelectItem>
 						))

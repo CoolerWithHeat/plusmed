@@ -33,6 +33,8 @@ const SymptomDetails = lazy(
 
 const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));
 
+const Treatments = lazy(() => import("@/pages/main-landing/pages/treatments"));
+
 const SpecialistsAccountPage = lazy(
 	() => import("@/pages/main-landing/pages/specialist-profile"),
 );
@@ -101,6 +103,7 @@ export function RouterProvider() {
 							<Route path="/symptoms/:id" element={<SymptomDetails />} />
 							<Route path="/clinics" element={<Clinics />} />
 							<Route path="/clinics/:id" element={<ClinicsDetails />} />
+							<Route path="/treatments" element={<Treatments />} />
 
 							<Route path="/medicines" element={<Drugs />} />
 							<Route path="/medicines/:slug" element={<DrugsDetails />} />
@@ -128,7 +131,7 @@ export function RouterProvider() {
 							<Route path="/auth/login" element={<LoginPage />} />
 							<Route path="/auth/login-sms" element={<LoginSMS />} />
 							<Route path="/auth/sign-up" element={<SignUpPage />} />
-							<Route path="/auth/verfy-sms" element={<VerfyOtp />} />
+							<Route path="/auth/verify-sms" element={<VerfyOtp />} />
 							<Route path="/auth/by-doctor" element={<ByDoctor />} />
 						</Route>
 

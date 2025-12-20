@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -7,12 +8,14 @@ interface LogoProps {
 }
 
 export function Logo({ width = 150, height = 32, className }: LogoProps) {
+	const navigate = useNavigate();
 	return (
 		<svg
+			onClick={() => navigate("/")}
 			width={width}
 			height={height}
 			viewBox="0 0 150 32"
-			className={cn("", className)}
+			className={cn("cursor-pointer", className)}
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg"
 		>

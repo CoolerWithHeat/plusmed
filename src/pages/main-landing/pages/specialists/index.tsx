@@ -1,8 +1,9 @@
 import { AxiosError } from "axios";
 import { MoveRight, Search, UserX } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { ExpertCard } from "@/components/common/experts-card";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { H2 } from "@/components/typography";
@@ -27,56 +28,67 @@ import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
 import { ExpertCardLoadingGrid } from "./_components/specialists-loading";
+import { SpecialitiesAPI } from "@/services/specialities";
 
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
+const { useGetDoctorSpecialities } = new SpecialitiesAPI();
 
 const Specialists = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { addQueryParams, queryParams } = useQueryParamUtils();
 
-  const [selectedProfession, setSelectedProfession] = useState<string>(
-    queryParams.profesion
-  );
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const { page, take } = usePagination();
 
-  const today = new Date();
-
   const { mutateAsync, data, isPending, error } = useFetchDoctorsByFilter();
+  
+  // Fetch specialties to get the name of the selected specialty
+  const { data: doctorSpecialities } = useGetDoctorSpecialities();
 
   const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
     searchQuery,
-    500, // 500ms delay
+    500, 
     { leading: false }
   );
 
   const {
     auth: { isAuthenticated },
   } = useAuthStore();
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const hasShownAuthModal = useRef(false);
 
+  // Memoize today to avoid recreating on every render
+  const today = useMemo(() => new Date(), []);
+
+  
+  const selectedProfession = queryParams.profession || "";
+  
+  
+  const selectedSpecialtyName = useMemo(() => {
+    if (!selectedProfession || !doctorSpecialities?.data) {
+      return null;
+    }
+    const specialty = doctorSpecialities.data.find(
+      (spec) => spec.value === selectedProfession
+    );
+    return specialty?.label || null;
+  }, [selectedProfession, doctorSpecialities]);
+
+  
   useEffect(() => {
-    if (!hasShownAuthModal.current) {
-      if (!isAuthenticated) {
-        setShowAuthModal(true);
-      }
+    if (!hasShownAuthModal.current && !isAuthenticated) {
       hasShownAuthModal.current = true;
     }
+  }, [isAuthenticated]);
 
-    if (isAuthenticated && showAuthModal) {
-      setShowAuthModal(false);
-    }
-  }, [isAuthenticated, showAuthModal]);
-
-  // Effect to fetch data when query params change
+  
   useEffect(() => {
     mutateAsync({
-      name: debouncedSearchQuery || "", // Use debounced value directly
+      name: debouncedSearchQuery || "",
       pageSize: Number(take),
-      isOnline: queryParams.consultation === "online",
+      isOnline: queryParams.consultation === "online" ? true : null,
       minFee: queryParams.priceFrom ? Number(queryParams.priceFrom) : 0,
       maxFee: queryParams.priceTo ? Number(queryParams.priceTo) : null,
       experience: queryParams.experience ? Number(queryParams.experience) : 0,
@@ -86,39 +98,26 @@ const Specialists = () => {
         ? formatDateDDMMYYYY(new Date(queryParams?.date))
         : formatDateDDMMYYYY(today),
       page: Number(page),
-      specialityCode: queryParams.profession ? [queryParams.profession] : [],
+      specialityCode: queryParams.profession && queryParams.profession.trim() !== "" ? [queryParams.profession] : [],
     });
   }, [debouncedSearchQuery, queryParams, page, take, today, mutateAsync]);
 
-  // Effect to sync selected profession with query params
-  useEffect(() => {
-    setSelectedProfession(queryParams.profession);
-  }, [queryParams.profession]);
-
-  // Effect to reset hasShownAuthModal when component mounts (agar kerak bo'lsa)
-  useEffect(() => {
-    return () => {
-      // Komponent unmount bo'lganda reset qilish
-      hasShownAuthModal.current = false;
-    };
-  }, []);
-
   function onValueChange(value: string) {
-    addQueryParams({ profession: value });
-    setSelectedProfession(value);
+    if (value === "__clear__") {
+      addQueryParams({ profession: undefined });
+    } else {
+      addQueryParams({ profession: value });
+    }
   }
 
   function handleSearchChange(event: React.ChangeEvent<HTMLInputElement>) {
     const value = event.target.value;
     setSearchQuery(value);
-    // Debounced search will trigger API call automatically
   }
 
   function handleSearchSubmit(event?: React.FormEvent) {
     event?.preventDefault();
-    // Cancel any pending debounced updates and immediately trigger search
     cancelDebouncedSearch();
-    // No need to update query params, just trigger refetch
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -131,6 +130,22 @@ const Specialists = () => {
     setSearchQuery("");
     cancelDebouncedSearch();
   }
+
+  const handleChat = (id: number) => {
+    if (!isAuthenticated) {
+      setShowAuthModal(true);
+      return;
+    }
+    console.log("Chat:", id);
+  };
+
+  const handleCall = (id: number) => {
+    if (!isAuthenticated) {
+      setShowAuthModal(true);
+      return;
+    }
+    console.log("Call:", id);
+  };
 
   // Handle loading state first
   if (isPending) {
@@ -145,9 +160,23 @@ const Specialists = () => {
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <MoveRight size={12} />
-              <BreadcrumbItem className="text-sm text-foreground">
-                {t("navigationLinks.doctors")}
-              </BreadcrumbItem>
+              {selectedSpecialtyName ? (
+                <>
+                  <BreadcrumbItem className="text-sm text-foreground">
+                    <BreadcrumbLink href="/specialists">
+                      {t("navigationLinks.doctors")}
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <MoveRight size={12} />
+                  <BreadcrumbItem className="text-sm text-foreground">
+                    {selectedSpecialtyName}
+                  </BreadcrumbItem>
+                </>
+              ) : (
+                <BreadcrumbItem className="text-sm text-foreground">
+                  {t("navigationLinks.doctors")}
+                </BreadcrumbItem>
+              )}
             </BreadcrumbList>
           </Breadcrumb>
 
@@ -214,9 +243,23 @@ const Specialists = () => {
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <MoveRight size={12} />
-                <BreadcrumbItem className="text-sm text-foreground">
-                  {t("navigationLinks.doctors")}
-                </BreadcrumbItem>
+                {selectedSpecialtyName ? (
+                  <>
+                    <BreadcrumbItem className="text-sm text-foreground">
+                      <BreadcrumbLink href="/specialists">
+                        {t("navigationLinks.doctors")}
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <MoveRight size={12} />
+                    <BreadcrumbItem className="text-sm text-foreground">
+                      {selectedSpecialtyName}
+                    </BreadcrumbItem>
+                  </>
+                ) : (
+                  <BreadcrumbItem className="text-sm text-foreground">
+                    {t("navigationLinks.doctors")}
+                  </BreadcrumbItem>
+                )}
               </BreadcrumbList>
             </Breadcrumb>
 
@@ -298,9 +341,23 @@ const Specialists = () => {
                   </BreadcrumbLink>
                 </BreadcrumbItem>
                 <MoveRight size={12} />
-                <BreadcrumbItem className="text-sm text-foreground">
-                  {t("navigationLinks.doctors")}
-                </BreadcrumbItem>
+                {selectedSpecialtyName ? (
+                  <>
+                    <BreadcrumbItem className="text-sm text-foreground">
+                      <BreadcrumbLink href="/specialists">
+                        {t("navigationLinks.doctors")}
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <MoveRight size={12} />
+                    <BreadcrumbItem className="text-sm text-foreground">
+                      {selectedSpecialtyName}
+                    </BreadcrumbItem>
+                  </>
+                ) : (
+                  <BreadcrumbItem className="text-sm text-foreground">
+                    {t("navigationLinks.doctors")}
+                  </BreadcrumbItem>
+                )}
               </BreadcrumbList>
             </Breadcrumb>
 
@@ -343,8 +400,8 @@ const Specialists = () => {
               <ExpertCard
                 key={expert.id}
                 actions={{
-                  onChat: (id) => console.log("Chat:", id),
-                  onCall: (id) => console.log("Call:", id),
+                  onChat: handleChat,
+                  onCall: handleCall,
                 }}
                 onClick={() => navigate(`/specialists/${expert.id}`)}
                 className="border border-[rgba(0, 13, 36, 0.1)]"
@@ -352,6 +409,7 @@ const Specialists = () => {
               />
             ))}
           </div>
+          <AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
         </div>
       </section>
     </AuthModalProvider>

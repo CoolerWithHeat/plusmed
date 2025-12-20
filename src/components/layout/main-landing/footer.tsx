@@ -137,7 +137,7 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
-									to="/drugs"
+									to="/medicines"
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.medicines")}

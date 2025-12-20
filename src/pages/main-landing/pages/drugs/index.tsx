@@ -156,7 +156,7 @@ function Drugs() {
 						);
 					})}
 				</div>
-			</PageWrapper>
+			</PageWrapper> 
 		);
 	}
 }

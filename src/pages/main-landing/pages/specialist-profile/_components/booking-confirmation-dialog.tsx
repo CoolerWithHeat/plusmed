@@ -1,9 +1,8 @@
 import { X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
-import type { CarouselApi } from "@/components/ui/carousel";
 import {
 	Dialog,
 	DialogClose,
@@ -43,7 +42,6 @@ export default function BookingConfirmationDialog({
 	const [currentStep, setCurrentStep] = useState<BookingStep>("select-specialty");
 	const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<number | null>(null);
 	const [symptomsDescription, setSymptomsDescription] = useState("");
-	const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
 	
 	const { data: specialtiesData, isLoading: isLoadingSpecialties } = useGetTopSpecialities({
@@ -69,21 +67,6 @@ export default function BookingConfirmationDialog({
 		[setBookingDialogOpen, resetState]
 	);
 
-	
-	useEffect(() => {
-		if (!carouselApi) return;
-
-		const onSelect = () => {
-			
-		};
-
-		carouselApi.on("select", onSelect);
-		return () => {
-			carouselApi.off("select", onSelect);
-		};
-	}, [carouselApi]);
-
-	
 	const handleCancel = useCallback(() => {
 		if (currentStep === "confirm-booking") {
 			setCurrentStep("select-specialty");
@@ -119,7 +102,6 @@ export default function BookingConfirmationDialog({
 					selectedSpecialtyId={selectedSpecialtyId}
 					isLoading={isLoadingSpecialties}
 					onSelectSpecialty={setSelectedSpecialtyId}
-					setCarouselApi={setCarouselApi}
 				/>
 			</div>
 		</div>

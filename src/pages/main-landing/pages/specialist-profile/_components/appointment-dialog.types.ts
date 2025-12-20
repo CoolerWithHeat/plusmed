@@ -16,9 +16,7 @@ export interface BookingData {
 export interface AppointmentDialogProps {
 	children: React.ReactNode;
 	onConfirm?: (data: AppointmentData) => void;
-  localSetSelectedTimeSlot?: (timeSlot: string | null) => void;
-	children: React.ReactNode;
-	onConfirm?: (data: BookingData) => void;
+	localSetSelectedTimeSlot?: (timeSlot: string | null) => void;
 }
 
 export type BookingStep = "select-specialty" | "confirm-booking";

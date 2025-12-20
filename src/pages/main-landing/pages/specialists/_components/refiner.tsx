@@ -8,7 +8,7 @@ import {
 	StarIcon,
 	UserStarIcon,
 } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
@@ -45,6 +45,38 @@ import type { ISpecialistsSchema } from "./scheme";
 import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
 
+// Helper function to count active filters
+function countActiveFilters(queryParams: Record<string, string>): number {
+	let count = 0;
+	
+	// Count profession filter
+	if (queryParams.profession) count++;
+	
+	// Count experience filter (exclude default value "0")
+	if (queryParams.experience && queryParams.experience !== "0") count++;
+	
+	// Count price filters
+	if (queryParams.priceFrom) count++;
+	if (queryParams.priceTo) count++;
+	
+	// Count consultation type (exclude default "offline")
+	if (queryParams.consultation && queryParams.consultation !== "offline") count++;
+	
+	// Count rating filter (exclude 0)
+	if (queryParams.rating && Number(queryParams.rating) > 0) count++;
+	
+	// Count sort (exclude default "1")
+	if (queryParams.sort && queryParams.sort !== "1") count++;
+	
+	// Count date filter (exclude today)
+	if (queryParams.date) {
+		const today = new Date().toISOString().split('T')[0];
+		const selectedDate = new Date(queryParams.date).toISOString().split('T')[0];
+		if (selectedDate !== today) count++;
+	}
+	
+	return count;
+}
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
@@ -53,6 +85,12 @@ interface RefinerDrawerProps {
 export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
+	
+	// Calculate active filter count
+	const activeFilterCount = countActiveFilters(queryParams);
+	
+	// State to control sheet open/close
+	const [open, setOpen] = useState(false);
 
 	const form = useForm<ISpecialistsSchema>({
 		resolver: zodResolver(specialistsSchema),
@@ -93,7 +131,8 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	function onApply(values: ISpecialistsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
 			(acc, [key, value]) => {
-				if (value !== "" && value !== 0) {
+				// Include the value if it's not empty and not a default value
+				if (value !== "" && value !== 0 && value !== "0") {
 					if (value instanceof Date) {
 						acc[key] = value.toISOString();
 					} else {
@@ -107,23 +146,41 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 		);
 
 		addQueryParams(filteredValues);
-		console.log(JSON.stringify(values));
+		setOpen(false); // Close the sheet after applying
 	}
 
 	function onClear() {
-		form.reset();
+		// Clear all filters by resetting to defaults
+		const defaultValues: ISpecialistsSchema = {
+			profession: "",
+			experience: "",
+			priceFrom: "",
+			priceTo: "",
+			consultation: "offline",
+			rating: 0,
+			date: new Date(),
+			sort: "1",
+		};
+		
+		form.reset(defaultValues);
 		clearQueryParams();
+		setOpen(false); // Close the sheet after clearing
 	}
 
 	return (
-		<Sheet>
+		<Sheet open={open} onOpenChange={setOpen}>
 			<SheetTrigger disabled={isLoading} asChild >
 				<Button
 					variant="outline"
 					disabled={isLoading}
-					className="w-10 h-9 p-0 rounded-sm"
+					className="relative w-10 h-9 p-0 rounded-sm"
 				>
 					<RefinerIcon />
+					{activeFilterCount > 0 && (
+						<span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+							{activeFilterCount}
+						</span>
+					)}
 				</Button>
 			</SheetTrigger>
 			<SheetContent className="sm:w-500 p-0">
@@ -148,7 +205,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 											value={field.value as string}
 											onValueChange={(selected) => {
 												field.onChange(selected as string);
-												addQueryParams({ profession: selected });
+												// Don't update query params here - only on apply button
 											}}
 											defaultValue={field.value as string}
 										/>

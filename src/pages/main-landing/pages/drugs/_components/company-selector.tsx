@@ -13,14 +13,12 @@ import { DrugsAPI } from "@/services/drugs";
 const { useGetProducerCompanies } = new DrugsAPI();
 
 interface SelectProfessionProps {
-	value: string;
-	defaultValue: string;
+	value?: string;
 	onValueChange: (value: string) => void;
 }
 
 export const SelectCompany = ({
 	value,
-	defaultValue,
 	onValueChange,
 }: SelectProfessionProps) => {
 	const { t } = useTranslation();
@@ -30,36 +28,30 @@ export const SelectCompany = ({
 	return (
 		<Select
 			onValueChange={onValueChange}
-			defaultValue={defaultValue}
 			value={value}
 			disabled={isLoading}
 		>
 			<SelectTrigger className="lg:min-w-full lg:w-full w-full overflow-hidden">
 				<SelectValue
 					className="min-w-52 line-clamp-1"
-					placeholder={
-						isLoading
-							? t("common.loading")
-							: "Select companies"
-					}
                     aria-valuetext={value}
 				/>
 			</SelectTrigger>
 			<SelectContent align="end" className="max-h-[60vh] max-w-[28.75rem]">
 				<SelectGroup>
 					<SelectLabel className="line-clamp-1">
-						{isLoading
+						{isLoading && !allCompanies.length
 							? t("common.loading")
-							: "Companies"}
+							: t("landing-parts.medicine.producerCompany.companies")}
 					</SelectLabel>
 
-					{isLoading ? (
+					{isLoading && !allCompanies.length ? (
 						<SelectItem value="loading" disabled>
 							{t("common.loading")}...
 						</SelectItem>
 					) : (
 						allCompanies.map((company) => (
-							<SelectItem key={company} value={company}>
+							<SelectItem key={company} value={company || "Tenzor"}>
 								{company}
 							</SelectItem>
 						))

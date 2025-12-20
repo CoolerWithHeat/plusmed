@@ -66,6 +66,7 @@
 			"online": "Online",
 			"doctorRating": "Doctor rating",
 			"clearAll": "Clear all",
+			"clearSelection": "Clear selection",
 			"apply": "Apply"
 		}
 	},
@@ -652,6 +653,31 @@
 				}
 			}
 		},
+		"medicine": {
+			"last-updated": "Last updated",
+			"category": "Category",
+			"country": "Country",
+			"activeIngredient": "Active ingredient",
+			"manufacturer": "Manufacturer",
+			"code_atx": "ATX code",
+			"package": "Package quantity",
+			"sort": {
+				"title": "Medicine sorting",
+				"selectLabel": "Select",
+				"label1": "Alphabet",
+				"label2": "Popular"
+			},
+			"producerCountry": {
+				"country-selector": "Select medicine country",
+				"selectCountry": "Select the country where the medicine is produced",
+				"countries": "Countries"
+			},
+			"producerCompany": {
+				"company-selector": "Select producing company",
+				"selector-company": "Select the company that produces this medicine",
+				"companies": "Companies"
+			}
+		},
 		"pages": {
 			"drugs": {
 				"breadcrumb": {
@@ -662,8 +688,25 @@
 				"searchTitle": "Find drugs",
 				"label1": "For what ?",
 				"label2": "From what ?",
-				"label3": "How works ?"
+				"label3": "How works ?",
+				"newDrugs": "New drugs",
+				"sort-SelectLabel": "Filtered by",
+				"refiner": {
+					"description": "Specialists filter panel",
+					"selectCountry": "Select the manufacturer country"
+				}
 			}
+		},
+		"treatments": {
+			"open-button": "All",
+			"close-button": "Close"
+		},
+		"symptom": {
+			"open-button": "All",
+			"close-button": "Close",
+			"error": "Error messages during loading",
+			"notSimtoms": "There are no symptoms for this letter.",
+			"loading-alphabet": "Loading alphabet..."
 		}
 	},
 	"dashboard": {
@@ -683,6 +726,10 @@
 		"select-region": "Select region"
 	},
 	"auth": {
+		"modal": {
+			"description": "Please login or register to get an online consultation",
+			"login": "Login"
+		},
 		"login": {
 			"title": "Login",
 			"text": "Enter your phone number and password to sign in",
@@ -726,7 +773,7 @@
 			"text": "A verification code has been sent to your number",
 			"givingNumber": "Please enter the code below.",
 			"expatriateTime": "Expiration time: ",
-			"submit_Button": "Verify"
+			"verify_button": "Verify"
 		}
 	},
 	"company-registration": {
@@ -768,6 +815,10 @@
 			"inn": "INN (Tax Identification Number)",
 			"ogrn": "OGRN (Primary State Registration Number)",
 			"legalName": "Legal Name"
+		},
+		"button": {
+			"UploadCer": "Upload Certificates",
+			"UploadLogo": "Upload Logo"
 		},
 		"description": {
 			"label": "Description",

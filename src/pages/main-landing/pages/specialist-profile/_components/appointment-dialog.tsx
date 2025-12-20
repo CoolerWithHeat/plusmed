@@ -1,6 +1,7 @@
 import { RefreshCw, X } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import CardIcon from "@/components/icons/card-icon";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { LANGUAGES } from "@/constants/locale";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
 import { cn } from "@/lib/utils";
-import { consultationPlans, userCards } from "@/mock-data";
+import { userCards } from "@/mock-data";
+import { DoctorsAPI, type TariffCard } from "@/services/docstors";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useDialogStore } from "../_store/dialog-store";
 import { useDoctorStore } from "../_store/doctor-store";
@@ -55,6 +57,7 @@ export default function AppointmentDialog({
   localSetSelectedTimeSlot,
 }: AppointmentDialogProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const { selectedDoctor } = useDoctorStore();
   const {
@@ -94,32 +97,20 @@ export default function AppointmentDialog({
   const { onSelectDate: backendOnSelectDate, timeSlots: backendTimeSlots } =
     useTimeSlotAvailability({ doctorId });
 
-  
-  const adjustedConsultationPlans = consultationPlans.map((plan) => {
-    if (!selectedDoctor?.fee) return plan;
-    
-    const perMinuteFee = selectedDoctor.fee;
-    
-    switch (plan.id) {
-      case "minute":
-        return { ...plan, price: perMinuteFee };
-      case "1day":
-        return { ...plan, price: perMinuteFee * 1440 };
-      case "3day":
-        return { ...plan, price: perMinuteFee * 4320 };
-      case "15day":
-        return { ...plan, price: perMinuteFee * 21600 };
-      case "1month":
-        return { ...plan, price: perMinuteFee * 43200 };
-      default:
-        return plan;
-    }
-  });
+  const doctorsAPI = new DoctorsAPI();
+  const { data: tariffData, isLoading: loadingTariffs } = doctorsAPI.useFetchTariffCards(
+    selectedDoctor?.id || ""
+  );
+
+  const consultationPlans: TariffCard[] = useMemo(() => {
+    if (!tariffData?.data) return [];
+    return Array.isArray(tariffData.data) ? tariffData.data : [];
+  }, [tariffData?.data]);
 
   const [currentStep, setCurrentStep] =
     useState<AppointmentStep>("select-time");
 
-  const [selectedPlan, setSelectedPlan] = useState(adjustedConsultationPlans[0].id);
+  const [selectedPlan, setSelectedPlan] = useState<string>("");
   const selectedAppointmentDate = appointmentDialogDate;
   const appointmentTimeSlot = appointmentDialogTimeSlot;
   const [selectedDuration, setSelectedDuration] = useState<number>(10);
@@ -166,7 +157,9 @@ export default function AppointmentDialog({
 
   const resetState = useCallback(() => {
     setCurrentStep("select-time");
-    setSelectedPlan(adjustedConsultationPlans[0].id);
+    if (consultationPlans.length > 0) {
+      setSelectedPlan(String(consultationPlans[0].id));
+    }
     setSelectedSpecialtyId(null);
     setSymptomsDescription("");
     setSelectedDuration(10);
@@ -176,7 +169,7 @@ export default function AppointmentDialog({
     if (appointmentDialogDate) {
       backendOnSelectDate(appointmentDialogDate);
     }
-  }, [appointmentDialogDate, backendOnSelectDate]);
+  }, [appointmentDialogDate, backendOnSelectDate, consultationPlans]);
 
   const handleOpenChange = useCallback(
     (isOpen: boolean) => {
@@ -352,33 +345,47 @@ export default function AppointmentDialog({
             )}
           />
           <CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
-            {adjustedConsultationPlans.map((plan) => (
-              <CarouselItem
-                key={plan.id}
-                className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-1/3 min-w-0")}
-              >
-                <button
-                  type="button"
-                  onClick={() => setSelectedPlan(plan.id)}
-                  className={cn(
-                    "w-full py-3 px-1 rounded-xl text-center transition-all",
-                    selectedPlan === plan.id
-                      ? "bg-primary text-white"
-                      : "bg-[#FFE4EA] text-primary"
-                  )}
+            {loadingTariffs ? (
+              [1, 2, 3].map((index) => (
+                  <CarouselItem key={index} className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-1/3 min-w-0")}>
+                    <div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
+                      <div className="h-4 w-16 bg-gray-300 rounded"></div>
+                      <div className="h-3 w-12 bg-gray-300 rounded"></div>
+                      <div className="h-4 w-20 bg-gray-300 rounded"></div>
+                    </div>
+                  </CarouselItem>
+                ))
+            ) : consultationPlans.length === 0 ? (
+              <div className="text-center py-6 text-gray-500">No tariff plans available</div>
+            ) : (
+              consultationPlans.map((plan) => (
+                <CarouselItem
+                  key={plan.id}
+                  className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-1/3 min-w-0")}
                 >
-                  <p className="font-bold font-montserrat text-sm">
-                    {plan.label}
-                  </p>
-                  <p className="text-xs font-montserrat opacity-80 mt-1">
-                    {plan.sublabel}
-                  </p>
-                  <p className="font-bold font-montserrat text-[13px] mt-1">
-                    {plan.price.toLocaleString()} {plan.currency}
-                  </p>
-                </button>
-              </CarouselItem>
-            ))}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPlan(String(plan.id))}
+                    className={cn(
+                      "w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
+                      selectedPlan === String(plan.id)
+                        ? "bg-primary text-white"
+                        : "bg-[#FFE4EA] text-primary"
+                    )}
+                  >
+                    <p className="font-bold font-montserrat text-sm mb-2">
+                      {plan.name}
+                    </p>
+                    <p className="text-sm font-montserrat font-medium mb-3">
+                      {plan.timeName}
+                    </p>
+                    <p className="font-bold font-montserrat text-sm">
+                      {plan.price.toLocaleString()} so'm
+                    </p>
+                  </button>
+                </CarouselItem>
+              ))
+            )}
           </CarouselContent>
         </Carousel>
       </div>
@@ -527,22 +534,26 @@ export default function AppointmentDialog({
   );
 
   const renderConfirmationStep = () => {
-    // Calculate total cost for the consultation
-    const totalCost = (selectedDoctor?.fee || 0) * selectedDuration;
+    
+    const selectedTariff = consultationPlans.find((plan) => String(plan.id) === selectedPlan);
+    
+    
+    const consultationDuration = selectedTariff?.duration || selectedDuration;
+    const totalCost = (selectedTariff?.price && selectedTariff.price > 0) 
+      ? selectedTariff.price 
+      : (selectedDoctor?.fee || 0) * consultationDuration;
 
     return (
       <div className="px-5 pb-4">
-        {/* Consultation Cost Summary */}
         <div className="mb-6 p-4 bg-primary rounded-xl border border-blue-primary">
           <p className="text-sm text-white font-montserrat leading-relaxed">
             {t("landing-parts.doctor-profile.consultation-cost-message", {
-              duration: selectedDuration,
+              duration: consultationDuration,
               amount: totalCost.toLocaleString(),
             })}
           </p>
         </div>
 
-        {/* Select Card Label */}
         <h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-4">
           {t("landing-parts.doctor-profile.select-card")}
         </h4>
@@ -601,11 +612,15 @@ export default function AppointmentDialog({
           <CarouselItem
             className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-full")}
           >
-            <div className="bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300">
+            <button
+              type="button"
+              onClick={() => navigate("/dashboard/credit-cards")}
+              className="w-full bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300 hover:bg-gray-200 hover:border-primary transition-all cursor-pointer"
+            >
               <p className="text-primary font-medium font-montserrat text-lg">
                 {t("landing-parts.doctor-profile.call-dialog.add-new-card")}
               </p>
-            </div>
+            </button>
           </CarouselItem>
         </CarouselContent>
       </Carousel>
@@ -639,19 +654,22 @@ export default function AppointmentDialog({
             </p>
             <div className="grid grid-cols-4 gap-3">
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/payme.png" alt="Payme" className="w-full" />
+                <img src="/icons/payment-icon/payme.svg" alt="Payme" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/click.png" alt="Click" className="w-full" />
+                <img src="/icons/payment-icon/click.svg" alt="Click" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/ubank.png" alt="Ubank" className="w-full" />
+                <img src="/icons/payment-icon/uzum.svg" alt="Ubank" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/visa-mastercard.png" alt="Visa/Mastercard" className="w-full" />
+                <div className="flex gap-1 items-center justify-center">
+                  <img src="/icons/payment-icon/visa.svg" alt="Visa" className="w-1/2" />
+                  <img src="/icons/payment-icon/master-card.svg" alt="Mastercard" className="w-1/2" />
+                </div>
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/payment-icons/zoodpay.png" alt="Zoodpay" className="w-full" />
+                <img src="/icons/payment-icon/uzum.svg" alt="Zoodpay" className="w-full" />
               </Button>
               <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
                 <div className="text-center">
