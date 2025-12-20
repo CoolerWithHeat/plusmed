@@ -27,6 +27,7 @@ export interface Drug {
 	contraindications?: string;
 	lastUpdatedDate?: string;
 	atxCode?: string;
+	address?: string
 }
 
 export interface DrugListParams {
