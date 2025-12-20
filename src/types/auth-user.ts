@@ -1,6 +1,50 @@
+export type ActivityType = "Councellor" | "Doctor";
+
+export type Speciality = "Gynecologist" | "Pediatrician";
+
+export type DoctorEducationLevel =
+	| "doctor"
+	| "candidate"
+	| "professor"
+	| "dotsent"
+	| "category_the_highest";
+
 export interface UserInfo {
 	accountNo: string;
 	email: string;
 	role: string[];
 	exp: number;
+
+	id: number;
+	fullName: string;
+	aboutSelf: string;
+
+	activityType: ActivityType;
+	speciality: Speciality[];
+	doctorEducationLevels: DoctorEducationLevel[];
+
+	gender: number;
+	dob: string;
+
+	experience: number;
+	fee: number;
+	oldFee: number;
+
+	mobileNumber: string;
+
+	city: string;
+	street1: string;
+
+	language: string;
+	consultationLanguages: string[];
+
+	certificate: string;
+	profileImageUrl: string;
+
+	isActive: boolean;
+	isLeader: boolean;
+	isOnline: boolean;
+	isOTPVerified: boolean;
+
+	message?: string;
 }
