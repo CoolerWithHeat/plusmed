@@ -268,7 +268,9 @@
 				"show-less": "Show less"
 			},
 			"related-specialists": {
-				"title": "Most experienced urological disease specialists"
+				"title": "Most experienced specialists",
+				"prefix": "Most experienced",
+				"suffix": "specialists"
 			}
 		},
 		"faq": {
