@@ -27,8 +27,7 @@
 		"cancel": "Отменить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",
-		"search": {
+		"confirm": "Подтвердить",		"signOut": "Выйти",		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
 		},
@@ -229,6 +228,8 @@
 			"filter-by-ratings": "Фильтр по оценкам",
 			"rate-doctor": "Оцените врача",
 			"submit-feedback": "Оставить отзыв",
+			"write-review": "Написать отзыв",
+			"write-review-placeholder": "Поделитесь своим опытом о враче...",
 			"rating-submitted": "Ваша оценка успешно отправлена!",
 			"rating-error": "Произошла ошибка. Попробуйте еще раз.",
 			"rating-filter": {
