@@ -11,11 +11,15 @@ import {
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
-import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
 import { SpecialitiesAPI } from "@/services/specialities";
+import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
 import { useDialogStore } from "../_store/dialog-store";
 import { useDoctorStore } from "../_store/doctor-store";
-import type { BookingConfirmationDialogProps, BookingStep, ButtonLabels } from "./appointment-dialog.types";
+import type {
+	BookingConfirmationDialogProps,
+	BookingStep,
+	ButtonLabels,
+} from "./appointment-dialog.types";
 import { DoctorInfoCard } from "./doctor-info-card";
 import { SpecialtyCarousel } from "./specialty-carousel";
 
@@ -33,24 +37,30 @@ export default function BookingConfirmationDialog({
 
 	// Derived doctor information
 	const doctorName = selectedDoctor?.fullName || "Doctor";
-	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
+	const doctorImage =
+		selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
-	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
+	const experience = selectedDoctor
+		? `${selectedDoctor.experience} ${t("common.yil")}`
+		: "";
 	const rating = selectedDoctor?.rating || 4.5;
 
-
-	const [currentStep, setCurrentStep] = useState<BookingStep>("select-specialty");
-	const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<number | null>(null);
+	const [currentStep, setCurrentStep] =
+		useState<BookingStep>("select-specialty");
+	const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<number | null>(
+		null,
+	);
 	const [symptomsDescription, setSymptomsDescription] = useState("");
 
-	
-	const { data: specialtiesData, isLoading: isLoadingSpecialties } = useGetTopSpecialities({
-		platform: ClientFetcherEnum.web,
-	});
+	const { data: specialtiesData, isLoading: isLoadingSpecialties } =
+		useGetTopSpecialities({
+			platform: ClientFetcherEnum.web,
+		});
 	const specialties = specialtiesData?.data || [];
-	const selectedSpecialty = specialties.find((s) => s.id === selectedSpecialtyId);
+	const selectedSpecialty = specialties.find(
+		(s) => s.id === selectedSpecialtyId,
+	);
 
-	
 	const resetState = useCallback(() => {
 		setCurrentStep("select-specialty");
 		setSelectedSpecialtyId(null);
@@ -64,7 +74,7 @@ export default function BookingConfirmationDialog({
 				resetState();
 			}
 		},
-		[setBookingDialogOpen, resetState]
+		[setBookingDialogOpen, resetState],
 	);
 
 	const handleCancel = useCallback(() => {
@@ -85,12 +95,17 @@ export default function BookingConfirmationDialog({
 			});
 			handleOpenChange(false);
 		}
-	}, [currentStep, selectedSpecialtyId, symptomsDescription, onConfirm, handleOpenChange]);
+	}, [
+		currentStep,
+		selectedSpecialtyId,
+		symptomsDescription,
+		onConfirm,
+		handleOpenChange,
+	]);
 
-	
-	const isNextDisabled = currentStep === "select-specialty" && !selectedSpecialtyId;
+	const isNextDisabled =
+		currentStep === "select-specialty" && !selectedSpecialtyId;
 
-	
 	const renderSelectSpecialtyStep = () => (
 		<div className="px-5 pb-4">
 			<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">
@@ -109,7 +124,6 @@ export default function BookingConfirmationDialog({
 
 	const renderConfirmBookingStep = () => (
 		<div className="px-5 pb-4 space-y-4">
-			
 			{selectedSpecialty && (
 				<div className="flex items-center gap-3 p-3 bg-primary/5 rounded-xl border border-primary/20">
 					<img
@@ -128,7 +142,6 @@ export default function BookingConfirmationDialog({
 				</div>
 			)}
 
-		
 			<div>
 				<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">
 					{t("landing-parts.doctor-profile.symptoms-description")}
