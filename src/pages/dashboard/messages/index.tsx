@@ -119,8 +119,8 @@ export default function MessagesPage() {
 	);
 
 	return (
-			<div className="flex w-full overflow-hidden bg-background rounded-lg">
-				<div className="w-80 shrink-0 hidden md:block">
+			<div className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
+				<div className="w-80 shrink-0 hidden md:block h-full">
 					<ConversationList
 						conversations={mockConversations}
 						activeId={activeConversation}
@@ -128,7 +128,7 @@ export default function MessagesPage() {
 					/>
 				</div>
 
-				<div className="flex-1 min-w-0">
+				<div className="flex-1 min-w-0 h-full">
 					{activeContact && (
 						<ChatArea
 							contactName={activeContact.name}

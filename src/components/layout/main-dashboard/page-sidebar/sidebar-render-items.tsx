@@ -53,11 +53,12 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 								<Link
 									to={menuItem.disabled ? "#" : (menuItem.url as string)}
 									className={cn(
-										"relative flex cursor-pointer items-center gap-3 rounded-xl px-4 py-3 my-1 transition-all duration-200",
+										"relative flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-3 my-1 transition-all duration-200",
 										"text-gray-600 hover:text-primary",
 										!menuItem.disabled && "hover:bg-primary/5",
 										isActive && "bg-primary text-white hover:bg-primary hover:text-white",
 										menuItem.disabled && "cursor-not-allowed opacity-50",
+										"group",
 									)}
 									aria-disabled={menuItem.disabled}
 									onClick={(event) => handleItemClick(menuItem, event)}
@@ -65,14 +66,14 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 									{IconComponent && (
 										<span
 											className={cn(
-												"flex-shrink-0 transition-colors",
-												isActive ? "text-white" : "text-gray-600",
+												"flex items-center justify-center flex-shrink-0 transition-colors",
+												isActive ? "text-white" : "text-gray-600 group-hover:text-primary",
 											)}
 										>
 											<IconComponent width={20} height={20} />
 										</span>
 									)}
-									<span className="font-medium text-sm">{menuItem.title}</span>
+									<span className="font-medium text-sm flex items-center">{menuItem.title}</span>
 									{menuItem.children && (
 										<Button
 											size="icon"
@@ -102,10 +103,11 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 											return (
 												<Link
 													className={cn(
-														"relative my-1 flex cursor-pointer items-center gap-3 rounded-xl px-4 py-2.5 text-[14px] transition-all duration-200",
+														"relative my-1 flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2.5 text-[14px] transition-all duration-200",
 														"text-gray-600 hover:text-primary hover:bg-primary/5",
 														childIsActive &&
 															"bg-primary text-white hover:bg-primary hover:text-white",
+														"group",
 													)}
 													to={child.url as string}
 													key={child.id}
@@ -118,14 +120,14 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 													{ChildIcon && (
 														<span
 															className={cn(
-																"flex-shrink-0 transition-colors",
-																childIsActive ? "text-white" : "text-gray-600",
+																"flex items-center justify-center flex-shrink-0 transition-colors",
+																childIsActive ? "text-white" : "text-gray-600 group-hover:text-primary",
 															)}
 														>
 															<ChildIcon width={18} height={18} />
 														</span>
 													)}
-													{child.title}
+													<span className="flex items-center">{child.title}</span>
 												</Link>
 											);
 										})}
