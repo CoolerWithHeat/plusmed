@@ -46,40 +46,6 @@ import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
 import { Badge } from "@/components/ui/badge";
 
-// Helper function to count active filters
-function countActiveFilters(queryParams: Record<string, string>): number {
-	let count = 0;
-
-	// Count profession filter
-	if (queryParams.profession) count++;
-
-	// Count experience filter (exclude default value "0")
-	if (queryParams.experience && queryParams.experience !== "0") count++;
-
-	// Count price filters
-	if (queryParams.priceFrom) count++;
-	if (queryParams.priceTo) count++;
-
-	// Count consultation type (exclude default "offline")
-	if (queryParams.consultation && queryParams.consultation !== "offline")
-		count++;
-
-	// Count rating filter (exclude 0)
-	if (queryParams.rating && Number(queryParams.rating) > 0) count++;
-
-	// Count sort (exclude default "1")
-	if (queryParams.sort && queryParams.sort !== "1") count++;
-
-	// Count date filter (exclude today)
-	if (queryParams.date) {
-		const today = new Date().toISOString().split("T")[0];
-		const selectedDate = new Date(queryParams.date).toISOString().split("T")[0];
-		if (selectedDate !== today) count++;
-	}
-
-	return count;
-}
-
 interface RefinerDrawerProps {
 	isLoading: boolean;
 }
@@ -89,9 +55,6 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { t } = useTranslation();
 
 	const [activeQuery, setActiveQuery] = useState(0);
-
-	// Calculate active filter count
-	const activeFilterCount = countActiveFilters(queryParams);
 
 	// State to control sheet open/close
 	const [open, setOpen] = useState(false);

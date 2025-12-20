@@ -44,7 +44,7 @@ export default function CallDialog({
 	const doctorName = selectedDoctor?.fullName || "Doctor";
 	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
-	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
+	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.year")}` : "";
 	const consultationPrice = selectedDoctor 
 		? `1 ${t("landing-parts.doctor-profile.minute")} / ${selectedDoctor.fee.toLocaleString()} UZS` 
 		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;

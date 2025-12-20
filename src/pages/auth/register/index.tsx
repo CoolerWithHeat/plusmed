@@ -37,7 +37,7 @@ export default function SignUpPage() {
 		resolver: zodResolver(registerSchemaInstance),
 	});
 
-	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } =
+	const { mutateAsync: checkPhoneNumber } =
 		useCheckPhoneNumber();
 	const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
 

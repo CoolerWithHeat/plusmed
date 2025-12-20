@@ -17,10 +17,10 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import { formatDateLocal } from "@/utils/date-format";
-import { AlertCircleIcon, HomeIcon, MoveRight } from "lucide-react";
+import { AlertCircleIcon, ExternalLink, HomeIcon, MoveRight, SquareArrowOutUpRight, Link as LinkIcon } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import DrugInstructionAccordion from "./_components/drug-instruction-accordion";
 
 const { useFetchDrugInfo, useFetchDrugsList, useGetNewDrugs } = new DrugsAPI();
@@ -222,6 +222,14 @@ function ProductDrugDetailPage() {
 									{t("landing-parts.medicine.package")}:{" "}
 								</b>
 								<span className="text-sm">---</span>
+							</li>
+							<li >
+								<Link className="inline-flex items-center gap-x-1 group" to={drugInfo?.data?.address as string} target="_blank">
+									{/* <Badge variant={"secondary"} className="!px-2 space-x-2">
+									</Badge> */}
+										<b className="font-semibold text-nowrap text-sm font-montserrat">{t("layout.footer.address")}</b>
+										<LinkIcon className="opacity-0 size-4 group-hover:opacity-100" />
+								</Link>
 							</li>
 						</ul>
 					</div>
