@@ -83,7 +83,7 @@ export function ExpertCard({
 								{t("landing-parts.expert-card.experience")}
 							</span>
 							<span className="font-medium">
-								{expertInfo?.experience} {t("common.yil")}
+								{expertInfo?.experience} {t("common.year")}
 							</span>
 						</div>
 						<div className="font-semibold text-gray-900 shrink-0">

@@ -28,7 +28,6 @@
 			"clearSearch": "Clear Search",
 			"clinicPlaceholder": "Search clinic"
 		},
-		"yil": "year",
 		"months": {
 			"jan": "Jan",
 			"feb": "Feb",
@@ -67,8 +66,10 @@
 			"doctorRating": "Doctor rating",
 			"clearAll": "Clear all",
 			"clearSelection": "Clear selection",
-			"apply": "Apply"
-		}
+			"apply": "Apply",
+			"noYetExprience": "No yet experience"
+		},
+		"year": "year"
 	},
 	"actions": {
 		"login": "Log In",
@@ -694,6 +695,14 @@
 				"refiner": {
 					"description": "Specialists filter panel",
 					"selectCountry": "Select the manufacturer country"
+				},
+				"sameDrugs": "Same drugs",
+				"instruction": "Instructions",
+				"alerts": {
+					"warning": {
+						"title": "Warning",
+						"message": "Medicines presented on the website may have contraindications. Before use, read the instructions or consult a specialist."
+					}
 				}
 			}
 		},
@@ -769,11 +778,16 @@
 			"fee": "Doctor's registration fee"
 		},
 		"verfy_otp": {
-			"title": "Enter Code",
-			"text": "A verification code has been sent to your number",
-			"givingNumber": "Please enter the code below.",
+			"title": "Verify code",
+			"text": [
+				"Verification code",
+				" was sent to your number. Please enter the code below."
+			],
 			"expatriateTime": "Expiration time: ",
 			"verify_button": "Verify"
+		},
+		"validators": {
+			"requiredPhone": "Phone number not entered"
 		}
 	},
 	"company-registration": {

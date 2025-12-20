@@ -44,37 +44,39 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import type { ISpecialistsSchema } from "./scheme";
 import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
+import { Badge } from "@/components/ui/badge";
 
 // Helper function to count active filters
 function countActiveFilters(queryParams: Record<string, string>): number {
 	let count = 0;
-	
+
 	// Count profession filter
 	if (queryParams.profession) count++;
-	
+
 	// Count experience filter (exclude default value "0")
 	if (queryParams.experience && queryParams.experience !== "0") count++;
-	
+
 	// Count price filters
 	if (queryParams.priceFrom) count++;
 	if (queryParams.priceTo) count++;
-	
+
 	// Count consultation type (exclude default "offline")
-	if (queryParams.consultation && queryParams.consultation !== "offline") count++;
-	
+	if (queryParams.consultation && queryParams.consultation !== "offline")
+		count++;
+
 	// Count rating filter (exclude 0)
 	if (queryParams.rating && Number(queryParams.rating) > 0) count++;
-	
+
 	// Count sort (exclude default "1")
 	if (queryParams.sort && queryParams.sort !== "1") count++;
-	
+
 	// Count date filter (exclude today)
 	if (queryParams.date) {
-		const today = new Date().toISOString().split('T')[0];
-		const selectedDate = new Date(queryParams.date).toISOString().split('T')[0];
+		const today = new Date().toISOString().split("T")[0];
+		const selectedDate = new Date(queryParams.date).toISOString().split("T")[0];
 		if (selectedDate !== today) count++;
 	}
-	
+
 	return count;
 }
 
@@ -85,10 +87,12 @@ interface RefinerDrawerProps {
 export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
-	
+
+	const [activeQuery, setActiveQuery] = useState(0);
+
 	// Calculate active filter count
 	const activeFilterCount = countActiveFilters(queryParams);
-	
+
 	// State to control sheet open/close
 	const [open, setOpen] = useState(false);
 
@@ -117,15 +121,17 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
 			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		});
+
+		setActiveQuery(Object.keys(queryParams).length);
 	}, [queryParams, form]);
 
 	const EXPERIENCE_OPTIONS = [
-		{ label: "Har qanday tajriba", value: "0" },
-		{ label: `1 + ${t("common.yil")}`, value: "1" },
-		{ label: `3 + ${t("common.yil")}`, value: "3" },
-		{ label: `5 + ${t("common.yil")}`, value: "5" },
-		{ label: `10 + ${t("common.yil")}`, value: "10" },
-		{ label: `15 + ${t("common.yil")}`, value: "15" },
+		{ label: `${t("common.filter.noYetExprience")}`, value: "0" },
+		{ label: `1 + ${t("common.year")}`, value: "1" },
+		{ label: `3 + ${t("common.year")}`, value: "3" },
+		{ label: `5 + ${t("common.year")}`, value: "5" },
+		{ label: `10 + ${t("common.year")}`, value: "10" },
+		{ label: `15 + ${t("common.year")}`, value: "15" },
 	] as const;
 
 	function onApply(values: ISpecialistsSchema): void {
@@ -161,7 +167,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			date: new Date(),
 			sort: "1",
 		};
-		
+
 		form.reset(defaultValues);
 		clearQueryParams();
 		setOpen(false); // Close the sheet after clearing
@@ -169,18 +175,18 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 
 	return (
 		<Sheet open={open} onOpenChange={setOpen}>
-			<SheetTrigger disabled={isLoading} asChild >
+			<SheetTrigger disabled={isLoading} asChild>
 				<Button
 					variant="outline"
 					disabled={isLoading}
 					className="relative w-10 h-9 p-0 rounded-sm"
 				>
 					<RefinerIcon />
-					{activeFilterCount > 0 && (
-						<span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
-							{activeFilterCount}
-						</span>
-					)}
+					{activeQuery ? (
+						<Badge className="absolute -top-2 -right-2 w-[17.5px] h-[17.5px] rounded-full flex items-center justify-center font-montserrat">
+							{activeQuery}
+						</Badge>
+					) : null}
 				</Button>
 			</SheetTrigger>
 			<SheetContent className="sm:w-500 p-0">
@@ -275,16 +281,21 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							</div>
 						</div>
 						<div className="grid gap-4">
-							<FormField control={form.control} name="experience" render={({ field }) => (
+							<FormField
+								control={form.control}
+								name="experience"
+								render={({ field }) => (
 									<FormItem>
-										<FormLabel className="font-semibold font-sans">{t("common.filter.byExperience")}</FormLabel>
+										<FormLabel className="font-semibold font-sans">
+											{t("common.filter.byExperience")}
+										</FormLabel>
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
 												<SelectTrigger
 													className="w-full py-2 rounded-sm"
 													id="select-experience"
 												>
-													<SelectValue placeholder={t("common.filter.selectExperience")}/>
+													<SelectValue placeholder={t("common.filter.selectExperience")} />
 												</SelectTrigger>
 											</FormControl>
 											<SelectContent>
@@ -356,7 +367,10 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							</div>
 						</div>
 						<div className="grid gap-3 py-2">
-							<Label htmlFor="radio " className="font-semibold"> {t("common.filter.consultationType")}</Label>
+							<Label htmlFor="radio " className="font-semibold">
+								{" "}
+								{t("common.filter.consultationType")}
+							</Label>
 							<FormField
 								control={form.control}
 								name="consultation"

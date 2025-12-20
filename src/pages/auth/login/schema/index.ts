@@ -5,9 +5,9 @@ import { z } from "zod";
 export function authSchema(t: TFunction) {
 	return z.object({
 		mobileNumber: z
-			.string({ error: t("Telefon raqam kiritilmadi") })
+			.string({ error: t("auth.validators.requiredPhone") })
 			.refine((data) => isValidPhoneNumber(data), {
-				message: t("Telefon raqam noto'g'ri"),
+				message: `${t("auth.validators.requiredPhone")}`,
 			}),
 	});
 }

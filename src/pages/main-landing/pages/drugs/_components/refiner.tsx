@@ -1,7 +1,7 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
@@ -26,6 +26,7 @@ import { SelectCompany } from "./company-selector";
 import { SelectCountry } from "./country-selector";
 import { drugsSchema, type IDrugsSchema } from "./schema";
 import Sort from "./sort";
+import { Badge } from "@/components/ui/badge";
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
@@ -34,6 +35,8 @@ interface RefinerDrawerProps {
 export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
+
+	const [activeQuery, setActiveQuery] = useState(1)
 
 	const form = useForm<IDrugsSchema>({
 		resolver: zodResolver(drugsSchema),
@@ -50,6 +53,8 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			producerCompany: queryParams.producerCompany || "",
 			producerCountry: queryParams.producerCountry || "",
 		});
+
+		setActiveQuery(Object.keys(queryParams).length)
 	}, [queryParams, form]);
 
 	const onClear = useCallback(() => {
@@ -79,9 +84,12 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 				<Button
 					variant="outline"
 					disabled={isLoading}
-					className="w-10 h-9 p-0 rounded-sm"
+					className="relative w-10 h-9 p-0 rounded-sm"
 				>
 					<RefinerIcon />
+					{
+						activeQuery ? <Badge className="absolute -top-2 -right-2 w-[17.5px] h-[17.5px] rounded-full flex items-center justify-center font-montserrat">{activeQuery}</Badge> : null
+					}
 				</Button>
 			</SheetTrigger>
 			<SheetContent className="sm:w-500 p-0">
