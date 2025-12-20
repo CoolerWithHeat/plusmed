@@ -35,6 +35,7 @@ export const SelectCompany = ({
 				<SelectValue
 					className="min-w-52 line-clamp-1"
                     aria-valuetext={value}
+					placeholder={t("landing-parts.medicine.producerCompany.companies")}
 				/>
 			</SelectTrigger>
 			<SelectContent align="end" className="max-h-[60vh] max-w-[28.75rem]">
