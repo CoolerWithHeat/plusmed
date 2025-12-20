@@ -1,3 +1,4 @@
+import type { VerifiedOtpResponse } from "../otp";
 
 export interface TempRegisteredUser {
 	mobilePhoneNumber: string;
@@ -21,6 +22,11 @@ export class TempRegisteredUserStorage {
 		} catch {
 			return null;
 		}
+	}
+
+	saveUserInfo(user: VerifiedOtpResponse) {
+		delete user.token
+		localStorage.setItem("logined_user", JSON.stringify(user))
 	}
 
 	clear(): void {
