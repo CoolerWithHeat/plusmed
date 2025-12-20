@@ -11,6 +11,7 @@ import { Button } from "./button";
 import { Command, CommandGroup, CommandItem, CommandList } from "./command";
 import { Input } from "./input";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { useLocale } from "@/hooks/use-locale";
 
 export const phoneVariants = cva(
 	"flex items-center h-10 rounded-md text-sm font-normal w-full",
@@ -40,6 +41,8 @@ type PhoneInputProps = Omit<
 		variant?: PhoneVariantProps["variant"];
 	};
 
+const localesMap: Record<string, typeof en> = { en, ru };
+
 const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 	React.forwardRef<React.ElementRef<typeof RPNInput.default>, PhoneInputProps>(
 		(
@@ -53,13 +56,8 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 			},
 			ref,
 		) => {
-			const { i18n } = useTranslation();
-
 			const [activeSeparator, setActiveSeparator] = React.useState<boolean>(false);
-			const locale = React.useMemo(
-				() => (i18n.language === "ru" ? ru : en),
-				[i18n.language],
-			);
+			const { currentLanguage } = useLocale()
 
 			return (
 				<RPNInput.default
@@ -68,7 +66,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					limitMaxLength
 					className={cn(phoneVariants({ variant }), containerClassName)}
 					flagComponent={FlagComponent}
-					labels={locale}
+					labels={localesMap[currentLanguage.split("-")[0]]}
 					addInternationalOption={false}
 					focusInputOnCountrySelection
 					onFocus={() => setActiveSeparator(true)}
