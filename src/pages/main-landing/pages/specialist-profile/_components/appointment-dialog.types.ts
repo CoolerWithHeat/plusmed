@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type AppointmentStep = "select-time" | "select-specialty" | "confirm-booking";
 
 export interface AppointmentData {
@@ -20,6 +22,14 @@ export interface AppointmentDialogProps {
 }
 
 export type BookingStep = "select-specialty" | "confirm-booking";
+
+export type BookingConfirmationDialogProps = {
+	children: ReactNode;
+	onConfirm: (parms: {
+		specialtyId: number,
+		symptoms: string,
+	}) => void;
+}
 
 export interface ButtonLabels {
 	cancel: string;
