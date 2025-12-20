@@ -36,8 +36,9 @@ export function ChatArea({
 		.slice(0, 2);
 
 	return (
-		<div className="flex flex-col bg-background">
-			<div className="flex items-center gap-3 p-4 bg-card border-b border-border shadow-soft">
+		<div className="flex flex-col h-full bg-background">
+			{/* Header */}
+			<div className="flex items-center gap-3 p-4 bg-card border-b border-border shadow-soft shrink-0">
 				<Avatar className="h-10 w-10 ring-2 ring-background">
 					<AvatarImage src={contactAvatar} alt={contactName} />
 					<AvatarFallback className="bg-primary/10 text-primary font-medium">
@@ -49,8 +50,8 @@ export function ChatArea({
 				</div>
 			</div>
 
-			{/* Messages */}
-			<ScrollArea className="flex-1 scrollbar-thin">
+			{/* Messages - Scrollable Area */}
+			<ScrollArea className="flex-1 overflow-y-auto">
 				<div className="p-4 space-y-4">
 					{/* Date Separator */}
 					{dateSeparator && (
@@ -77,7 +78,10 @@ export function ChatArea({
 				</div>
 			</ScrollArea>
 
-			<ChatInput onSendMessage={onSendMessage} />
+			{/* Input Area */}
+			<div className="shrink-0">
+				<ChatInput onSendMessage={onSendMessage} />
+			</div>
 		</div>
 	);
 }
