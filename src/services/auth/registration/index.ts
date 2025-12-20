@@ -21,6 +21,7 @@ interface IDoctorRegistrationResponse {
 }
 
 export class RegistrationAPI {
+	// doctor register fetcher
 	public static async doctorRegistration(
 		params: IDoctorRegistrationParams,
 	): Promise<ApiResponse<IDoctorRegistrationResponse>> {
@@ -34,4 +35,5 @@ export class RegistrationAPI {
 				RegistrationAPI.doctorRegistration(params),
 		});
 	}
+
 }
