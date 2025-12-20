@@ -15,7 +15,7 @@ export default function DashboardLayout() {
 			</div>
 			<main className="relative flex w-full flex-col h-screen overflow-y-auto overflow-x-hidden gap-3">
 				<Header />
-				<div className="mx-4">
+				<div className="mx-1.5">
 					<Outlet />
 				</div>
 			</main>
