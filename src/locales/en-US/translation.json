@@ -24,6 +24,7 @@
 		"back": "Back",
 		"continue": "Continue",
 		"confirm": "Confirm",
+		"signOut": "Sign out",
 		"search": {
 			"clearSearch": "Clear Search",
 			"clinicPlaceholder": "Search clinic"

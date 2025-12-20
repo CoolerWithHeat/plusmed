@@ -17,6 +17,7 @@ import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { toast } from "sonner";
 import { setAuthToken } from "@/utils/token-service";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { useAuthStore } from "@/stores/auth-store";
 
 const { useVerifyOtp } = new VerifyOtpService();
 const { clear, saveUserInfo } = new TempRegisteredUserStorage()
@@ -24,6 +25,7 @@ const { clear, saveUserInfo } = new TempRegisteredUserStorage()
 const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
+	const {auth: {setAccessToken}} = useAuthStore()
 
 	const form = useForm<IOtpValidationSchema>({
 		mode: "onChange",
@@ -58,7 +60,8 @@ const VerfyOtp = () => {
 						clear()
 						toast.success(res.message || "Successfully login!")
 						saveUserInfo(res.data)
-						navigate("/dashboard/general")
+						navigate("/dashboard/general");
+						setAccessToken(res.data?.token as string)
 					}
 				},
 				onError: (err) => {

@@ -25,6 +25,9 @@ export function DoctorRating() {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 	const { auth: { isAuthenticated } } = useAuthStore();
+
+	console.log("isAuthenticated:", isAuthenticated);
+
 	const { selectedDoctor, selectedRatingFilter, setSelectedRatingFilter } =
 		useDoctorStore();
 	const [userRating, setUserRating] = useState<number>(4);

@@ -103,7 +103,17 @@ export default function LoginPage() {
 				console.log("Doctor login started");
 				const result = await doctorLoginMutation({
 					mobileNumber: values.mobileNumber,
-				});
+				}, {
+          onError: (err) => {
+            if (err instanceof AxiosError) {
+              if (err.response?.data?.statusName === AuthLoginStatusCodeEnum.internal_error) {
+                toast.error(err.response?.data?.error || "Doctor not registered");
+                
+                return;
+              }
+            }
+          },
+        });
 
 				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
 					toast.error(result.message || "Doctor not registered");

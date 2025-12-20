@@ -3,6 +3,7 @@ import type { FC } from "react";
 import { Button } from "@/components/ui/button";
 import { useSidebar } from "@/stores/sidebar-store";
 import { LanguageSelector } from "../language-selector";
+import { UserMenu } from "./user-menu";
 
 const Header: FC = () => {
 	const sidebarStore = useSidebar();
@@ -23,6 +24,7 @@ const Header: FC = () => {
 				<div className="block responsive-mobile:hidden">
 					<LanguageSelector />
 				</div>
+				<UserMenu />
 			</div>
 		</header>
 	);

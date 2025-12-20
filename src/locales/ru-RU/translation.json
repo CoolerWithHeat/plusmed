@@ -27,8 +27,7 @@
 		"cancel": "Отменить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",
-		"search": {
+		"confirm": "Подтвердить",		"signOut": "Выйти",		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
 		},

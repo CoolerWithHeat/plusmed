@@ -41,7 +41,7 @@ export default function UserProfile() {
 		currency: "UZS",
 	};
 
-	// Filter languages based on doctor's consultation languages
+	
 	const doctorLanguages = LANGUAGES.filter((lang) =>
 		selectedDoctor.consultationLanguages?.some((docLang) =>
 			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
