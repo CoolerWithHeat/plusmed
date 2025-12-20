@@ -13,34 +13,17 @@ interface LoginResponse {
 }
 
 interface ICheckPhoneNumberRes {
-	isPatient: boolean;
-	isInvalidNumber: boolean;
-	isRegistered: boolean;
+	isPatient: boolean; // true
+	isInvalidNumber: boolean; // false
+	isRegistered: boolean; // false
 }
 
 type CheckPhoneNumberParams = Partial<ILoginParams>;
 
-interface IVerifyOtpParams {
-	mobileNumber: string;
-	otp: string;
-}
-
-interface IVerifyOtpResponse {
-	token: string;
-	refreshToken?: string;
-}
-
 export class AuthService {
-	public static async patientLogin(
-		data: ILoginParams,
-	): Promise<LoginResponse> {
+	public static async patientLogin(data: ILoginParams): Promise<LoginResponse> {
 		const url = "/v2/auth/login";
 		const response = await apiConfig.post<LoginResponse>(url, data);
-		return response.data;
-	}
-
-	public static async verifyOtp(data: IVerifyOtpParams): Promise<IVerifyOtpResponse> {
-		const response = await apiConfig.post<IVerifyOtpResponse>("/v2/auth/verify-otp", data);
 		return response.data;
 	}
 
@@ -70,7 +53,7 @@ export class AuthService {
 	}
 
 	public static async doctorLogin(params: ILoginParams) {
-		const url = '/v2/auth/loginDoctor';
+		const url = "/v2/auth/loginDoctor";
 		const response = await apiConfig.post<LoginResponse>(url, params);
 		return response.data;
 	}
