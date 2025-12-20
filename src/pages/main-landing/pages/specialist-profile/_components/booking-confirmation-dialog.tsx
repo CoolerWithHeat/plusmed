@@ -41,7 +41,7 @@ export default function BookingConfirmationDialog({
 		selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
 	const experience = selectedDoctor
-		? `${selectedDoctor.experience} ${t("common.yil")}`
+		? `${selectedDoctor.experience} ${t("common.year")}`
 		: "";
 	const rating = selectedDoctor?.rating || 4.5;
 
