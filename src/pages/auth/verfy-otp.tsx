@@ -71,15 +71,17 @@ const VerfyOtp = () => {
 		);
 	}
 
+	const [ descriptionStart, descriptionEnd ] = t('auth.verfy_otp.text', { returnObjects: true }) as string[]
+
 	return (
 		<div className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
-			<h3 className="text-xl font-semibold leading-6">Verificate code</h3>
+			<h3 className="text-xl font-semibold leading-6">{t("auth.verfy_otp.title")}</h3>
 			<p className="text-xs font-medium text-foreground">
-				Tasdiqlash kodi{" "}
+				{descriptionStart}{" "}
 				<span className="text-primary">
 					{mobileNumber.replace(mobileNumber.slice(0, 9), "***")}
 				</span>{" "}
-				raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting.
+				{descriptionEnd}
 			</p>
 
 			<Form {...form}>
@@ -89,11 +91,11 @@ const VerfyOtp = () => {
 						name="otp"
 						render={({ field }) => (
 							<FormItem className="flex flex-col items-center">
-								<FormControl>
+								<FormControl className="mb-5">
 									<Input
 										type="text"
 										placeholder="Enter code"
-										className="w-full text-center tracking-widest"
+										className="w-full text-start tracking-widest"
 										{...field}
 									/>
 								</FormControl>

@@ -127,8 +127,8 @@ export default function SignUpPage() {
 						type="submit"
 						size={"xl"}
 						className="w-full rounded-xl text-base font-semibold  !mt-6"
-						// disabled={isLoading}
-						// isLoading={isLoading}
+						disabled={isPending}
+						isLoading={isPending}
 					>
 						{/* {t("auth.register.registerButton")} */}
 						Register
