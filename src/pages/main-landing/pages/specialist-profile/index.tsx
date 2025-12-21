@@ -46,11 +46,12 @@ const SpecialistsAccountPage = () => {
 
 		if (!specialityCodes?.length) return;
 
+		// Only fetch doctors from the first/primary specialty to match the breadcrumb
 		mutateAsync({
 			pageSize: +initialPaginationParams.pageSize,
 			date: formatDateDDMMYYYY(new Date()),
 			page: +initialPaginationParams.page,
-			specialityCode: specialityCodes,
+			specialityCode: [specialityCodes[0]],
 		});
 	}, [doctorData?.data?.specialityCodes, mutateAsync]);
 
@@ -81,6 +82,7 @@ const SpecialistsAccountPage = () => {
 				<RelatedSpecialists
 					specialists={relatedDoctorsData?.doctorList || []}
 					isLoading={isLoadingRelated}
+					specialtyName={doctorData?.data?.speciality?.[0]}
 				/>
 			</div>
 		</AuthModalProvider>

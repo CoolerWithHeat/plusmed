@@ -5,5 +5,6 @@ export enum AuthLoginStatusCodeEnum {
 	user_already_registered = "user_already_registered",
 	too_many_send_opts = "TOO_MANY_SEND_OPTS",
 	user_wrong_otp = "user_wrong_otp",
-	user_logged_in = "user_logged_in"
+	user_logged_in = "user_logged_in", 
+	"internal_error" = "internal_error"
 }
