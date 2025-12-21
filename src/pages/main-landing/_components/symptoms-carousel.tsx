@@ -1,9 +1,19 @@
 import { useTranslation } from "react-i18next";
 import { H3 } from "@/components/typography";
 import Carousels from "./carousels";
+import { SpecialitiesAPI } from "@/services/specialities";
+import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
+import type { ISpecialities } from "@/types/specialities";
+
+const { useGetTopSpecialities } = new SpecialitiesAPI()
 
 const SymptomsCarousel = () => {
 	const { t } = useTranslation();
+
+	const { data: specialists, isLoading } = useGetTopSpecialities({
+		platform: ClientFetcherEnum.web,
+	});
+
 
 	return (
 		<section className="w-full px-4 py-20 md:px-6 lg:px-8">
@@ -11,7 +21,7 @@ const SymptomsCarousel = () => {
 				<H3 className="font-montserrat uppercase leading-10">
 					{t("landing-parts.specialists-carousel.title")}
 				</H3>
-				<Carousels />
+				<Carousels specialists={specialists?.data as Array<ISpecialities>} isLoading={isLoading} />
 			</div>
 		</section>
 	);

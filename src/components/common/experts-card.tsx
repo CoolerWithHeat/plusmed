@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
 import type { Doctor } from "@/types/doctor";
 import { Button } from "..";
+import { Link } from "react-router-dom";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {
 	expertInfo: Partial<Doctor>;
@@ -23,6 +24,7 @@ export function ExpertCard({
 	...rest
 }: ExpertCardProps) {
 	const { t } = useTranslation();
+	
 	return (
 		<div
 			{...rest}
@@ -113,6 +115,7 @@ export function ExpertCard({
 						actions?.onCall?.(expertInfo?.id);
 					}}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border gap-2 rounded-lg text-primary text-sm"
+					disabled={expertInfo?.mobileNumber ? false : true}
 				>
 					<Phone size={14} className="text-primary fill-primary" />
 					<span>Call</span>

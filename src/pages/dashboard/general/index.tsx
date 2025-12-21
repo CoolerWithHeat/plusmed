@@ -4,15 +4,24 @@ import Carousels from "@/pages/main-landing/_components/carousels";
 import GeneralStats from "./_components/general-stats";
 import UserDialogram from "./_components/user-diogram";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { SpecialitiesAPI } from "@/services/specialities";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
+import { useNavigate } from "react-router-dom";
+import type { ISpecialities } from "@/types/specialities";
 
-
+// get logined user info in local storage
 const { getUserInfo } = new TempRegisteredUserStorage()
+// get all specialities by API
+const { useGetAllSpecialities } = new SpecialitiesAPI()
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
+	const navigate = useNavigate()
 
 	const user = getUserInfo() ? JSON.parse(JSON.stringify(getUserInfo())) : null;
-	console.log(user);
+
+	const { data: specialties, isLoading } = useGetAllSpecialities();
 	
 	return (
 		<div className="space-y-8">
@@ -32,21 +41,22 @@ export default function GeneralDashboardStats() {
 
 				<div className="relative z-10 text-white flex flex-col lg:flex-row justify-between items-start lg:items-center  px-10 py-7  space-y-6 lg:space-y-0 ">
 					<div className="flex gap-3">
-						<Avatar className="w-20 h-20">
-							<AvatarImage src={user.profileImageUrl || "https://github.com/shadcn.png"} alt="@shadcn" />
+						<Avatar className="relative w-20 h-20 overflow-visible">
+							<AvatarImage className={cn("rounded-full", user?.isOnline ? "border-4 border-green-500" : "")} src={user.profileImageUrl || "https://github.com/shadcn.png"} alt="@shadcn" />
 							<AvatarFallback>CN</AvatarFallback>
+							{user?.isOnline && <Badge className="absolute bottom-0 right-2 w-[17.5px] h-[17.5px] rounded-full flex items-center justify-center font-montserrat bg-green-500" />}
 						</Avatar>
 						<GeneralStats user={user}/>
 					</div>
 
-					<UserDialogram
+					{/* <UserDialogram
 						userInfo={{
 							bloodPressure: 20,
 							heartRate: 10,
 							height: 200,
 							weight: 200,
 						}}
-					/>
+					/> */}
 
 					<div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">
 						<p className="text-sm text-[#FFFFFFB2]">
@@ -56,6 +66,7 @@ export default function GeneralDashboardStats() {
 						<button
 							type="button"
 							className="w-100 rounded-sm bg-white h-8 text-black text-sm font-semibold"
+							onClick={() => navigate("/dashboard/credit-cards")}
 						>
 							{t("dashboard.general.recharge")}
 						</button>
@@ -67,7 +78,7 @@ export default function GeneralDashboardStats() {
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.quick")}
 				</h2>
-				<Carousels />
+				<Carousels specialists={specialties?.data as Array<ISpecialities>} isLoading={isLoading} />
 			</div>
 
 			<div className="space-y-4">
