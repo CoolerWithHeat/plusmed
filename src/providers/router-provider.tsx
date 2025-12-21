@@ -28,7 +28,7 @@ const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
 );
 const SymptomDetails = lazy(
-	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-detels"),
+	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-details"),
 );
 
 const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));
