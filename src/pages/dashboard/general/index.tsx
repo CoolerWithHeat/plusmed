@@ -3,9 +3,17 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Carousels from "@/pages/main-landing/_components/carousels";
 import GeneralStats from "./_components/general-stats";
 import UserDialogram from "./_components/user-diogram";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+
+
+const { getUserInfo } = new TempRegisteredUserStorage()
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
+
+	const user = getUserInfo() ? JSON.parse(JSON.stringify(getUserInfo())) : null;
+	console.log(user);
+	
 	return (
 		<div className="space-y-8">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
@@ -15,7 +23,7 @@ export default function GeneralDashboardStats() {
 					<div className="relative rounded-half">
 						<div className=" rounded-half absolute -inset-6 bg-gradient-to-b from-white/80 to-white/60  blur-3xl w-[70px] h-[190px] -rotate-45"></div>
 						<img
-							src="/images/stat-vector.svg"
+							src={"/images/stat-vector.svg"}
 							alt=""
 							className="relative w-20 h-40"
 						/>
@@ -25,10 +33,10 @@ export default function GeneralDashboardStats() {
 				<div className="relative z-10 text-white flex flex-col lg:flex-row justify-between items-start lg:items-center  px-10 py-7  space-y-6 lg:space-y-0 ">
 					<div className="flex gap-3">
 						<Avatar className="w-20 h-20">
-							<AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+							<AvatarImage src={user.profileImageUrl || "https://github.com/shadcn.png"} alt="@shadcn" />
 							<AvatarFallback>CN</AvatarFallback>
 						</Avatar>
-						<GeneralStats />
+						<GeneralStats user={user}/>
 					</div>
 
 					<UserDialogram
