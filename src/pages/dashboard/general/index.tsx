@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Carousels from "@/pages/main-landing/_components/carousels";
 import GeneralStats from "./_components/general-stats";
-import UserDialogram from "./_components/user-diogram";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { Badge } from "@/components/ui/badge";
