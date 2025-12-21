@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { useSearchParams } from "react-router-dom";
 
 const mockConversations = [
 	{
@@ -96,6 +97,10 @@ const mockMessages = [
 ];
 
 export default function MessagesPage() {
+	const [searchParams] = useSearchParams();
+	const doctorId = searchParams.get("doctorId");
+	console.log(doctorId);
+	
 	const [activeConversation, setActiveConversation] = useState("1");
 	const [messages, setMessages] = useState(mockMessages);
 
@@ -119,26 +124,26 @@ export default function MessagesPage() {
 	);
 
 	return (
-			<div className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
-				<div className="w-80 shrink-0 hidden md:block h-full">
-					<ConversationList
-						conversations={mockConversations}
-						activeId={activeConversation}
-						onSelect={setActiveConversation}
-					/>
-				</div>
-
-				<div className="flex-1 min-w-0 h-full">
-					{activeContact && (
-						<ChatArea
-							contactName={activeContact.name}
-							contactAvatar={activeContact.avatar}
-							messages={messages}
-							dateSeparator="10 November"
-							onSendMessage={handleSendMessage}
-						/>
-					)}
-				</div>
+		<div className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
+			<div className="w-80 shrink-0 hidden md:block h-full">
+				<ConversationList
+					conversations={mockConversations}
+					activeId={activeConversation}
+					onSelect={setActiveConversation}
+				/>
 			</div>
+
+			<div className="flex-1 min-w-0 h-full">
+				{activeContact && (
+					<ChatArea
+						contactName={activeContact.name}
+						contactAvatar={activeContact.avatar}
+						messages={messages}
+						dateSeparator="10 November"
+						onSendMessage={handleSendMessage}
+					/>
+				)}
+			</div>
+		</div>
 	);
 }

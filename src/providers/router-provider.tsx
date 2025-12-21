@@ -8,8 +8,8 @@ import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-poli
 import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
-import { lazy } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { lazy, useEffect } from "react";
+import { Route, BrowserRouter as Router, Routes, useLocation } from "react-router-dom";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
@@ -28,7 +28,7 @@ const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
 );
 const SymptomDetails = lazy(
-	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-detels"),
+	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-details"),
 );
 
 const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));

@@ -25,7 +25,7 @@ const { clear, saveUserInfo } = new TempRegisteredUserStorage()
 const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-	const {auth: {setAccessToken}} = useAuthStore()
+	const {auth: { setAccessToken }} = useAuthStore()
 
 	const form = useForm<IOtpValidationSchema>({
 		mode: "onChange",
@@ -49,7 +49,6 @@ const VerfyOtp = () => {
 			},
 			{
 				onSuccess: (res) => {
-					console.log(res, "--- get otp res");
 					if (res.statusName === AuthLoginStatusCodeEnum.user_wrong_otp) {
 						toast.warning(res.message || "Wrong OTP code!");
 						return;

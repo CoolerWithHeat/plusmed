@@ -20,17 +20,24 @@ interface RelatedSpecialistsProps {
 	title?: string;
 	specialists: Doctor[];
 	isLoading?: boolean;
+	specialtyName?: string;
 }
 
 export function RelatedSpecialists({
 	title,
 	specialists,
 	isLoading = false,
+	specialtyName,
 }: RelatedSpecialistsProps) {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const { auth: { isAuthenticated } } = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
+
+	// Build dynamic title using the specialty name
+	const dynamicTitle = specialtyName 
+		? `${t("landing-parts.doctor-profile.related-specialists.prefix")} ${specialtyName.toLowerCase()} ${t("landing-parts.doctor-profile.related-specialists.suffix")}`
+		: t("landing-parts.doctor-profile.related-specialists.title");
 
 	const handleChat = (id: number) => {
 		if (!isAuthenticated) {
@@ -60,7 +67,7 @@ export function RelatedSpecialists({
 				>
 					<div className="flex items-center justify-between mb-6">
 						<h2 className="text-lg font-semibold text-foreground">
-							{title || t("landing-parts.doctor-profile.related-specialists.title")}
+							{title || dynamicTitle}
 						</h2>
 						<div className="flex gap-2">
 							<CarouselPrevious

@@ -44,13 +44,13 @@ const Specialists = () => {
   const { page, take } = usePagination();
 
   const { mutateAsync, data, isPending, error } = useFetchDoctorsByFilter();
-  
+
   // Fetch specialties to get the name of the selected specialty
   const { data: doctorSpecialities } = useGetDoctorSpecialities();
 
   const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
     searchQuery,
-    500, 
+    500,
     { leading: false }
   );
 
@@ -62,10 +62,9 @@ const Specialists = () => {
   // Memoize today to avoid recreating on every render
   const today = useMemo(() => new Date(), []);
 
-  
   const selectedProfession = queryParams.profession || "";
-  
-  
+
+
   const selectedSpecialtyName = useMemo(() => {
     if (!selectedProfession || !doctorSpecialities?.data) {
       return null;
@@ -76,14 +75,14 @@ const Specialists = () => {
     return specialty?.label || null;
   }, [selectedProfession, doctorSpecialities]);
 
-  
+
   useEffect(() => {
     if (!hasShownAuthModal.current && !isAuthenticated) {
       hasShownAuthModal.current = true;
     }
   }, [isAuthenticated]);
 
-  
+
   useEffect(() => {
     mutateAsync({
       name: debouncedSearchQuery || "",
@@ -136,7 +135,11 @@ const Specialists = () => {
       setShowAuthModal(true);
       return;
     }
-    console.log("Chat:", id);
+
+    navigate({
+      pathname: "/dashboard/messages",
+      search: `?doctorId=${id}`,
+    });
   };
 
   const handleCall = (id: number) => {
@@ -302,15 +305,15 @@ const Specialists = () => {
             <EmptyPlaceholder.Title>
               {searchQuery
                 ? t("landing-parts.specialists.no-doctors-search") ||
-                  "Hech qanday shifokor topilmadi"
+                "Hech qanday shifokor topilmadi"
                 : t("landing-parts.specialists.no-doctors")}
             </EmptyPlaceholder.Title>
             <EmptyPlaceholder.Description>
               {searchQuery
                 ? t(
-                    "landing-parts.specialists.no-doctors-search-description"
-                  ) ||
-                  `${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
+                  "landing-parts.specialists.no-doctors-search-description"
+                ) ||
+                `${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
                 : t("landing-parts.specialists.no-doctors-description")}
             </EmptyPlaceholder.Description>
             {searchQuery && (

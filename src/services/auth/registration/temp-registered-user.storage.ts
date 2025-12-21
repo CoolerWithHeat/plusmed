@@ -29,6 +29,17 @@ export class TempRegisteredUserStorage {
 		localStorage.setItem("logined_user", JSON.stringify(user))
 	}
 
+	getUserInfo(): VerifiedOtpResponse | null {
+		if (typeof window === "undefined") return null;
+		const raw = localStorage.getItem("logined_user");
+		if (!raw) return null;
+		try {
+			return JSON.parse(raw) as VerifiedOtpResponse;
+		} catch {
+			return null;
+		}
+	}
+
 	clear(): void {
 		if (typeof window === "undefined") return;
 		localStorage.removeItem(STORAGE_KEY);

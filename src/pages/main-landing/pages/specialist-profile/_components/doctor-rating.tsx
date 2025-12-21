@@ -83,10 +83,10 @@ export function DoctorRating() {
 	const handleRatingSubmit = () => {
 		if (!selectedDoctor) return;
 
-		if (!isAuthenticated) {
-			setShowAuthModal(true);
-			return;
-		}
+		// if (!isAuthenticated) {
+		// 	setShowAuthModal(true);
+		// 	return;
+		// }
 
 		setShowReviewModal(true);
 	};
