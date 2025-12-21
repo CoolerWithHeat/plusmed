@@ -12,14 +12,15 @@ interface UserDialogramProps {
 	userInfo: Partial<UserInfo>;
 }
 
+
 export default function UserDialogram({ userInfo }: UserDialogramProps) {
 	const { t } = useTranslation();
 
 	return (
-		<div className="flex flex-row gap-4">
-			<div className="flex flex-col items-center">
+		<div className="basis-1/4 flex flex-row justify-between gap-4">
+			<div className=" flex flex-col items-center">
 				<div className="h-10 w-10 bg-[#FFFFFF1A] rounded-full mb-1 flex items-center justify-center">
-					<img src="/icons/ruler.svg" alt="" />
+					<img src={"/icons/ruler.svg"} alt="" />
 				</div>
 				<span className="font-semibold text-base">
 					{userInfo?.height || "-"} {UserEnumMensurements.height}
