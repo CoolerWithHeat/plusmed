@@ -5,7 +5,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
 import type { Doctor } from "@/types/doctor";
 import { Button } from "..";
-import { Link } from "react-router-dom";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {
 	expertInfo: Partial<Doctor>;
