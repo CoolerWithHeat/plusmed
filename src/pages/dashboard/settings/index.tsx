@@ -15,7 +15,7 @@ const sidebarNavItems = [
 		href: "/dashboard/settings/appearance",
 		icon: <Palette size={18} />,
 	},
-	{
+	{ 
 		title: "Notifications",
 		href: "/dashboard/settings/notifications",
 		icon: <Bell size={18} />,

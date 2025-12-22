@@ -749,6 +749,35 @@
 			"all": "All",
 			"search": "Search appointments"
 		},
+		"linkedDevices": {
+			"devices": {
+				"title": "Registered User Devices",
+				"description": "View all registered devices and their details",
+				"empty": "No registered devices found",
+				"deleteTitle": "Delete Device",
+				"deleteBody": "Are you sure you want to delete this device?",
+				"deleteAction": "Delete",
+				"cancelAction": "Cancel",
+				"deleteSuccess": "Device deleted successfully",
+				"deleteAria": "Delete device"
+			},
+			"displayForm": {
+				"sidebar": "Sidebar",
+				"description": "Select the items you want to display in the sidebar.",
+				"errorRequired": "You have to select at least one item.",
+				"items": {
+					"recents": "Recents",
+					"home": "Home",
+					"applications": "Applications",
+					"desktop": "Desktop",
+					"downloads": "Downloads",
+					"documents": "Documents"
+				},
+				"updateButton": "Update display",
+				"display" : "Display",
+				"desc" : "Turn items on or off to control what's displayed in the app."
+			}
+		},
 		"schedule-appointment": "Schedule Appointment",
 		"region": "Region",
 		"select-region": "Select region"

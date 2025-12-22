@@ -742,6 +742,36 @@
 			"all": "Barcha",
 			"search": "Qabulni qidirish"
 		},
+		"linkedDevices": {
+			"devices": {
+				"title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
+				"description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
+				"empty": "Ro‘yxatdan o‘tgan qurilmalar topilmadi",
+				"deleteTitle": "Qurilmani o‘chirish",
+				"deleteBody": "Ushbu qurilmani o‘chirmoqchi ekaningizga ishonchingiz komilmi?",
+				"deleteAction": "O‘chirish",
+				"cancelAction": "Bekor qilish",
+				"deleteSuccess": "Qurilma muvaffaqiyatli o‘chirildi",
+				"deleteAria": "Qurilmani o‘chirish"
+			},
+			"displayForm": {
+				"sidebar": "Yon panel",
+				"description": "Yon panelda ko‘rsatmoqchi bo‘lgan elementlarni tanlang.",
+				"errorRequired": "Kamida bitta elementni tanlashingiz kerak.",
+				"items": {
+					"recents": "So‘nggi",
+					"home": "Bosh sahifa",
+					"applications": "Ilovalar",
+					"desktop": "Ish stoli",
+					"downloads": "Yuklamalar",
+					"documents": "Hujjatlar"
+				},
+				"updateButton": "Ko‘rsatishni yangilash",
+				"display": "Ko‘rsatish",
+				"desc": "Ilovada nima ko‘rsatilishini boshqarish uchun elementlarni yoqing yoki o‘chiring."
+			}
+			
+		},
 		"schedule-appointment": "Qabulga yozilish",
 		"region": "Hudud"
 	},
@@ -899,8 +929,7 @@
 			"verify_button": "Tasdiqlash",
 			"resend_code": "Kodni qayta yuborish",
 			"code_resent": "Kod qayta yuborildi",
-"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi"
-
+			"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi"
 		},
 		"validators": {
 			"requiredPhone": "Telefon raqam kiritilmagan."
