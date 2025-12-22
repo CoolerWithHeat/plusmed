@@ -12,18 +12,16 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Input } from "@/components/ui/input";
 import {
 	Dialog,
 	DialogClose,
 	DialogContent,
 	DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
-import {
-	userCards,
-} from "@/mock-data";
+import { userCards } from "@/mock-data";
 import { DoctorsAPI, type TariffCard } from "@/services/docstors";
 import { useDoctorStore } from "../_store/doctor-store";
 
@@ -31,26 +29,24 @@ interface CallDialogProps {
 	children: React.ReactNode;
 }
 
-export default function CallDialog({
-	children,
-}: CallDialogProps) {
+export default function CallDialog({ children }: CallDialogProps) {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 
-	// Get doctor data from store
 	const { selectedDoctor } = useDoctorStore();
 
-	// Derive doctor info from store
 	const doctorName = selectedDoctor?.fullName || "Doctor";
-	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
+	const doctorImage =
+		selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
-	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.year")}` : "";
-	const consultationPrice = selectedDoctor 
-		? `1 ${t("landing-parts.doctor-profile.minute")} / ${selectedDoctor.fee.toLocaleString()} UZS` 
+	const experience = selectedDoctor
+		? `${selectedDoctor.experience} ${t("common.year")}`
+		: "";
+	const consultationPrice = selectedDoctor
+		? `1 ${t("landing-parts.doctor-profile.minute")} / ${selectedDoctor.fee.toLocaleString()} UZS`
 		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 	const rating = selectedDoctor?.rating || 4.5;
 
-	
 	const doctorLanguages = LANGUAGES.filter((lang) =>
 		selectedDoctor?.consultationLanguages?.some((docLang) =>
 			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
@@ -58,9 +54,8 @@ export default function CallDialog({
 	);
 
 	const doctorsAPI = new DoctorsAPI();
-	const { data: tariffData, isLoading: loadingTariffs } = doctorsAPI.useFetchTariffCards(
-		selectedDoctor?.id || ""
-	);
+	const { data: tariffData, isLoading: loadingTariffs } =
+		doctorsAPI.useFetchTariffCards(selectedDoctor?.id || "");
 
 	const consultationPlans: TariffCard[] = useMemo(() => {
 		if (!tariffData?.data) return [];
@@ -73,7 +68,6 @@ export default function CallDialog({
 	const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
 	const [topUpAmount, setTopUpAmount] = useState("");
 
-	
 	useEffect(() => {
 		if (consultationPlans.length > 0 && !selectedPlan) {
 			setSelectedPlan(String(consultationPlans[0].id));
@@ -81,11 +75,14 @@ export default function CallDialog({
 	}, [consultationPlans, selectedPlan]);
 
 	// Calculate consultation cost
-	const selectedTariff = consultationPlans.find((plan) => String(plan.id) === selectedPlan);
+	const selectedTariff = consultationPlans.find(
+		(plan) => String(plan.id) === selectedPlan,
+	);
 	const consultationDuration = selectedTariff?.duration || 10;
-	const totalCost = (selectedTariff?.price && selectedTariff.price > 0)
-		? selectedTariff.price
-		: (selectedDoctor?.fee || 0) * consultationDuration;
+	const totalCost =
+		selectedTariff?.price && selectedTariff.price > 0
+			? selectedTariff.price
+			: (selectedDoctor?.fee || 0) * consultationDuration;
 
 	useEffect(() => {
 		if (!cardsCarouselApi) return;
@@ -148,18 +145,18 @@ export default function CallDialog({
 					</p>
 					<div className="flex items-center justify-between">
 						<div className="flex gap-2">
-						{doctorLanguages.length > 0 ? (
-							doctorLanguages.map((lang) => (
-								<img
-									key={lang.value}
-									src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
-									alt={lang.label}
-									className="w-7 h-7 p-1 bg-[#EDEDED] rounded-full object-cover"
-								/>
-							))
-						) : (
-							<span className="text-sm text-gray-400">No languages specified</span>
-						)}
+							{doctorLanguages.length > 0 ? (
+								doctorLanguages.map((lang) => (
+									<img
+										key={lang.value}
+										src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
+										alt={lang.label}
+										className="w-7 h-7 p-1 bg-[#EDEDED] rounded-full object-cover"
+									/>
+								))
+							) : (
+								<span className="text-sm text-gray-400">No languages specified</span>
+							)}
 						</div>
 						<p className="font-semibold font-montserrat text-base text-[#000D24]">
 							{consultationPrice}
@@ -179,40 +176,44 @@ export default function CallDialog({
 							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none z-30 rounded-full py-5"
 						/>
 						<CarouselContent className="-ml-2">
-					{loadingTariffs ? (
-					[1, 2, 3].map((index) => (
-							<CarouselItem key={index} className="pl-2 basis-1/3 min-w-0">
-								<div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
-									<div className="h-4 w-16 bg-gray-300 rounded"></div>
-									<div className="h-3 w-12 bg-gray-300 rounded"></div>
-									<div className="h-4 w-20 bg-gray-300 rounded"></div>
+							{loadingTariffs ? (
+								[1, 2, 3].map((index) => (
+									<CarouselItem key={index} className="pl-2 basis-1/3 min-w-0">
+										<div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
+											<div className="h-4 w-16 bg-gray-300 rounded"></div>
+											<div className="h-3 w-12 bg-gray-300 rounded"></div>
+											<div className="h-4 w-20 bg-gray-300 rounded"></div>
+										</div>
+									</CarouselItem>
+								))
+							) : consultationPlans.length === 0 ? (
+								<div className="text-center py-6 text-gray-500">
+									No tariff plans available
 								</div>
-							</CarouselItem>
-						))
-					) : consultationPlans.length === 0 ? (
-						<div className="text-center py-6 text-gray-500">No tariff plans available</div>
-					) : consultationPlans.map((plan) => (
-								<CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
-									<button
-										type="button"
-										onClick={() => setSelectedPlan(String(plan.id))}
-										className={cn(
-											"w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
-											selectedPlan === String(plan.id)
-												? "bg-primary text-white"
-												: "bg-[#FFE4EA] text-primary",
-										)}
-									>
-										<p className="font-bold font-montserrat text-sm mb-2">{plan.name}</p>
-										<p className="text-sm font-montserrat font-medium mb-3">
-											{plan.timeName}
-										</p>
-										<p className="font-bold font-montserrat text-sm">
-											{plan.price.toLocaleString()} so'm
-										</p>
-									</button>
-								</CarouselItem>
-							))}
+							) : (
+								consultationPlans.map((plan) => (
+									<CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
+										<button
+											type="button"
+											onClick={() => setSelectedPlan(String(plan.id))}
+											className={cn(
+												"w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
+												selectedPlan === String(plan.id)
+													? "bg-primary text-white"
+													: "bg-[#FFE4EA] text-primary",
+											)}
+										>
+											<p className="font-bold font-montserrat text-sm mb-2">{plan.name}</p>
+											<p className="text-sm font-montserrat font-medium mb-3">
+												{plan.timeName}
+											</p>
+											<p className="font-bold font-montserrat text-sm">
+												{plan.price.toLocaleString()} so'm
+											</p>
+										</button>
+									</CarouselItem>
+								))
+							)}
 						</CarouselContent>
 					</Carousel>
 				</div>
@@ -241,21 +242,21 @@ export default function CallDialog({
 													<p className="text-2xl font-bold font-montserrat mt-1">
 														{card.balance.toLocaleString()} {card.currency}
 													</p>
-												{card.balance < totalCost && (
-													<p className="text-xs text-yellow-300 mt-1">
-														{t("landing-parts.doctor-profile.insufficient-balance")}
-													</p>
-												)}
+													{card.balance < totalCost && (
+														<p className="text-xs text-yellow-300 mt-1">
+															{t("landing-parts.doctor-profile.insufficient-balance")}
+														</p>
+													)}
+												</div>
+												<Button
+													type="button"
+													onClick={() => setIsTopUpDialogOpen(true)}
+													className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat"
+												>
+													{t("landing-parts.doctor-profile.top-up")}
+												</Button>
 											</div>
-											<Button
-												type="button"
-												onClick={() => setIsTopUpDialogOpen(true)}
-												className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat"
-											>
-												{t("landing-parts.doctor-profile.top-up")}
-											</Button>
-											</div>
-											
+
 											<p className="text-xs opacity-70 mb-2">{card.holderName}</p>
 											<div className="flex items-center gap-2">
 												<p className="font-mono text-base tracking-wider">
@@ -268,15 +269,15 @@ export default function CallDialog({
 								</CarouselItem>
 							))}
 							<CarouselItem className="pl-2 basis-full">
-							<button
-								type="button"
-								onClick={() => navigate("/dashboard/credit-cards")}
-								className="w-full bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300 hover:bg-gray-200 hover:border-primary transition-all cursor-pointer"
-							>
-								<p className="text-primary font-medium font-montserrat text-lg">
-									{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
-								</p>	
-							</button>
+								<button
+									type="button"
+									onClick={() => navigate("/dashboard/credit-cards")}
+									className="w-full bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300 hover:bg-gray-200 hover:border-primary transition-all cursor-pointer"
+								>
+									<p className="text-primary font-medium font-montserrat text-lg">
+										{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
+									</p>
+								</button>
 							</CarouselItem>
 						</CarouselContent>
 					</Carousel>
@@ -302,30 +303,58 @@ export default function CallDialog({
 							</h3>
 						</div>
 						<div className="mb-4">
-							
 							<div className="grid grid-cols-4 gap-3">
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+								<Button
+									variant="outline"
+									className="p-3 bg-gray-50 hover:bg-gray-100 h-auto"
+								>
 									<img src="/payment-icons/payme.png" alt="Payme" className="w-full" />
 								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+								<Button
+									variant="outline"
+									className="p-3 bg-gray-50 hover:bg-gray-100 h-auto"
+								>
 									<img src="/payment-icons/click.png" alt="Click" className="w-full" />
 								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+								<Button
+									variant="outline"
+									className="p-3 bg-gray-50 hover:bg-gray-100 h-auto"
+								>
 									<img src="/payment-icons/ubank.png" alt="Ubank" className="w-full" />
 								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<img src="/payment-icons/visa-mastercard.png" alt="Visa/Mastercard" className="w-full" />
+								<Button
+									variant="outline"
+									className="p-3 bg-gray-50 hover:bg-gray-100 h-auto"
+								>
+									<img
+										src="/payment-icons/visa-mastercard.png"
+										alt="Visa/Mastercard"
+										className="w-full"
+									/>
 								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<img src="/payment-icons/zoodpay.png" alt="Zoodpay" className="w-full" />
+								<Button
+									variant="outline"
+									className="p-3 bg-gray-50 hover:bg-gray-100 h-auto"
+								>
+									<img
+										src="/payment-icons/zoodpay.png"
+										alt="Zoodpay"
+										className="w-full"
+									/>
 								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+								<Button
+									variant="outline"
+									className="p-3 bg-gray-50 hover:bg-gray-100 h-auto"
+								>
 									<div className="text-center">
 										<div className="text-2xl">%</div>
 										<div className="text-xs">Coupon</div>
 									</div>
 								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
+								<Button
+									variant="outline"
+									className="p-3 bg-gray-50 hover:bg-gray-100 h-auto"
+								>
 									<div className="text-center">
 										<div className="text-2xl">$</div>
 										<div className="text-xs">Cash</div>
@@ -345,17 +374,19 @@ export default function CallDialog({
 								className="w-full h-12"
 							/>
 							<div className="grid grid-cols-4 gap-2 mt-3">
-								{[50000, 70000, 100000, 130000, 150000, 170000, 200000].map((amount) => (
-									<Button
-										key={amount}
-										type="button"
-										variant="ghost"
-										onClick={() => setTopUpAmount(amount.toString())}
-										className="py-2 text-sm text-gray-600 hover:text-primary h-auto"
-									>
-										{amount.toLocaleString()}
-									</Button>
-								))}
+								{[50000, 70000, 100000, 130000, 150000, 170000, 200000].map(
+									(amount) => (
+										<Button
+											key={amount}
+											type="button"
+											variant="ghost"
+											onClick={() => setTopUpAmount(amount.toString())}
+											className="py-2 text-sm text-gray-600 hover:text-primary h-auto"
+										>
+											{amount.toLocaleString()}
+										</Button>
+									),
+								)}
 							</div>
 						</div>
 						<Button
