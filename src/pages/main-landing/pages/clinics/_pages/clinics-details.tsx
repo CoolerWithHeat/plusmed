@@ -44,7 +44,7 @@ export default function ClinicsDetails() {
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto space-y-5">
+			<div className="container mx-auto space-y-6 py-8">
 				<Breadcrumb>
 					<BreadcrumbList>
 						<BreadcrumbItem className="text-sm text-foreground">
@@ -67,9 +67,9 @@ export default function ClinicsDetails() {
 					</BreadcrumbList>
 				</Breadcrumb>
 
-				<div className="flex flex-row justify-between items-center">
+				<div className="flex flex-row justify-between items-center ">
 					<h1 className="font-sans font-semibold text-xl">{data?.data?.name}</h1>
-					<p className="font-sans text-sm text-[#000D2480]">
+					<p className="font-sans text-sm text-[#000D2480] ">
 						{t("landing-parts.clinics-details.updated")}{" "}
 						<span>{formatDateLocal(data?.data?.lastUpdatedDate as string)}</span>
 					</p>

@@ -1,15 +1,17 @@
 import { Input } from "@/components";
 import { MessageCircleMore, Search } from "lucide-react";
 import AppointmentRefiner from "./_components/appointment-refiner";
+import { useTranslation } from "react-i18next";
 
 export default function MakeAppointmentPage() {
+   const { t } = useTranslation();
   return (
     <div className="bg-background border border-gray-200 p-4 rounded-xl space-y-5">
       <div className="flex justify-between">
         <form className="relative w-[324px]">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Shifokor qidirish"
+            placeholder={t("dashboard.make-appointment.search")}
             className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
           />
         </form>
