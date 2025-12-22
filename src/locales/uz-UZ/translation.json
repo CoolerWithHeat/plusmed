@@ -729,8 +729,25 @@
 		},
 		"schedule-appointment": "Qabulga yozilish",
 		"region": "Hudud"
-	},
-	"company-registration": {
+	},	"creditCards": {
+		"manageCards": "To'lov kartalaringizni boshqaring",
+		"topUp": "To'ldirish",
+		"onlineConsultation": "Onlayn konsultatsiya",
+		"cardNumberCopied": "Karta raqami nusxalandi!",
+		"addNewCard": "Yangi karta qo'shish",
+		"insuranceCard": "APEX sug'urta kartasi",
+		"cardName": "Karta nomi",
+		"cardNamePlaceholder": "Karta nomini kiriting",
+		"cardNumber": "Karta raqami",
+		"cardNumberPlaceholder": "7634 8364 ____ ____",
+		"expiryDate": "Yaroqlilik muddati",
+		"expiryDatePlaceholder": "10/2_",
+		"mfo": "M F O",
+		"mfoPlaceholder": "MFO ni kiriting",
+		"transitAccount": "Tranzit hisob raqami",
+		"transitAccountPlaceholder": "Tranzit hisob raqamini kiriting",
+		"save": "Saqlash"
+	},	"company-registration": {
 		"title": "Kompaniyani ro‘yxatdan o‘tkazish",
 		"companyType": {
 			"label": "Kompaniya turini tanlang",
