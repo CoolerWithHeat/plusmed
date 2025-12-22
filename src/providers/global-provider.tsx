@@ -23,7 +23,7 @@ function GlobalProvider(props: Props) {
 	const { children } = props;
 
 	const safeParams: Record<string, string> = {};
-	
+
 	if (params) {
 		Object.entries(params).forEach(([key, value]) => {
 			if (value !== undefined && value !== null) {
@@ -31,6 +31,8 @@ function GlobalProvider(props: Props) {
 			}
 		});
 	}
+
+	if (!children) return null;
 
 	return (
 		<QueryClientProvider client={queryClient}>
@@ -42,6 +44,7 @@ function GlobalProvider(props: Props) {
 							position="top"
 							theme="light"
 							buttonPosition="bottom-left"
+							client={queryClient}
 						/>
 						<TooltipProvider>{children}</TooltipProvider>
 					</DirectionProvider>
