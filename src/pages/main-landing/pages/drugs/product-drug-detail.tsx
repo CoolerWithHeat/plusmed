@@ -1,4 +1,13 @@
 import {
+	AlertCircleIcon,
+	HomeIcon,
+	Link as LinkIcon,
+	MoveRight,
+} from "lucide-react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useParams } from "react-router-dom";
+import {
 	Alert,
 	AlertDescription,
 	AlertTitle,
@@ -17,10 +26,6 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import { formatDateLocal } from "@/utils/date-format";
-import { AlertCircleIcon, ExternalLink, HomeIcon, MoveRight, SquareArrowOutUpRight, Link as LinkIcon } from "lucide-react";
-import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
 import DrugInstructionAccordion from "./_components/drug-instruction-accordion";
 
 const { useFetchDrugInfo, useFetchDrugsList, useGetNewDrugs } = new DrugsAPI();
@@ -223,12 +228,18 @@ function ProductDrugDetailPage() {
 								</b>
 								<span className="text-sm">---</span>
 							</li>
-							<li >
-								<Link className="inline-flex items-center gap-x-1 group" to={drugInfo?.data?.address as string} target="_blank">
+							<li>
+								<Link
+									className="inline-flex items-center gap-x-1 group"
+									to={drugInfo?.data?.address as string}
+									target="_blank"
+								>
 									{/* <Badge variant={"secondary"} className="!px-2 space-x-2">
 									</Badge> */}
-										<b className="font-semibold text-nowrap text-sm font-montserrat">{t("layout.footer.address")}</b>
-										<LinkIcon className="opacity-0 size-4 group-hover:opacity-100" />
+									<b className="font-semibold text-nowrap text-sm font-montserrat">
+										{t("layout.footer.address")}
+									</b>
+									<LinkIcon className="opacity-0 size-4 group-hover:opacity-100" />
 								</Link>
 							</li>
 						</ul>
@@ -237,7 +248,9 @@ function ProductDrugDetailPage() {
 				<div className="inline-block w-full mt-8">
 					<Alert className="border-none bg-amber-600/10 text-amber-600 justify-start dark:bg-amber-400/10 dark:text-amber-400">
 						<AlertCircleIcon className="size-10 text-orange-300" />
-						<AlertTitle className="w-full font-semibold">{t("landing-parts.pages.drugs.alerts.warning.title")}</AlertTitle>
+						<AlertTitle className="w-full font-semibold">
+							{t("landing-parts.pages.drugs.alerts.warning.title")}
+						</AlertTitle>
 						<AlertDescription className="w-full text-amber-600">
 							{t("landing-parts.pages.drugs.alerts.warning.message")}
 						</AlertDescription>
