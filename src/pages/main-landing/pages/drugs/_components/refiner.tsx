@@ -64,7 +64,16 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			producerCountry: undefined,
 		});
 		clearQueryParams();
-	}, [form]);
+	}, [form, clearQueryParams]);
+
+	// Watch all form values to determine if filters are applied
+	const watchedValues = form.watch();
+	
+	// Check if any filter has a non-default value
+	const isFilterEmpty = 
+		watchedValues.sort === "1" &&
+		!watchedValues.producerCompany &&
+		!watchedValues.producerCountry;
 
 	function onApply(values: IDrugsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
@@ -174,14 +183,16 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								onClick={onClear}
 								variant="outline"
 								size="xl"
-								className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary"
+								disabled={isFilterEmpty}
+								className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed"
 							>
 								{t("common.filter.clearAll")}
 							</Button>
 							<Button
 								size="xl"
 								onClick={form.handleSubmit(onApply)}
-								className="w-full text-white bg-primary font-semibold"
+								disabled={isFilterEmpty}
+								className="w-full text-white bg-primary font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
 							>
 								{t("common.filter.apply")}
 							</Button>

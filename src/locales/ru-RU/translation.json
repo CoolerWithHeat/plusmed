@@ -1,4 +1,8 @@
 ﻿{
+	"signOutDialog": {
+		"title": "Выход",
+		"description": "Вы уверены, что хотите выйти? Вам нужно будет снова войти, чтобы получить доступ к своему аккаунту."
+	},
 	"navigationLinks": {
 		"home": "Главная",
 		"doctors": "Врачи",
@@ -27,7 +31,8 @@
 		"cancel": "Отменить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",		"signOut": "Выйти",		"search": {
+		"confirm": "Подтвердить",		"signOut": "Выйти",		"user": "Пользователь",
+		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
 		},

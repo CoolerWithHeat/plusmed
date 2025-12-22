@@ -1,4 +1,8 @@
 {
+	"signOutDialog": {
+		"title": "Sign out",
+		"description": "Are you sure you want to sign out? You will need to sign in again to access your account."
+	},
 	"navigationLinks": {
 		"home": "Home",
 		"doctors": "Doctors",
@@ -25,6 +29,7 @@
 		"continue": "Continue",
 		"confirm": "Confirm",
 		"signOut": "Sign out",
+		"user": "User",
 		"search": {
 			"clearSearch": "Clear Search",
 			"clinicPlaceholder": "Search clinic"
