@@ -735,6 +735,10 @@
 			"quick": "Quick Access",
 			"doctors": "My doctors"
 		},
+
+		"make-appointment": {
+            
+		},
 		"schedule-appointment": "Schedule Appointment",
 		"region": "Region",
 		"select-region": "Select region"

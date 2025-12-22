@@ -118,7 +118,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 		<Dialog open={open} onOpenChange={onOpenChange}>
 			{
 				modalType === "login_modal" && (
-					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-white">
+					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-background">
 						<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
 							<DialogDescription className="text-center text-gray-600 text-base leading-relaxed">
 								{t("auth.modal.description")}
@@ -163,7 +163,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 			}
 			{
 				modalType === "verify_modal" && (
-					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-white">
+					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-background">
 						<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
 							<DialogDescription className="text-center text-gray-600 text-base leading-relaxed space-y-2">
 								{/* {t("auth.modal.description")} */}

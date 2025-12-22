@@ -102,8 +102,8 @@ export default function Faqs() {
 								<AccordionTrigger
 									trigger={
 										<div className="flex-shrink-0">
-											<div className="w-5 h-5 lg:w-10 lg:h-10 rounded-full flex items-center justify-center transition-colors duration-200 bg-primary">
-												<ChevronRight className="w-5 h-5 lg:w-6 lg:h-6 text-white transition-transform duration-500 ease-out group-data-[state=open]:rotate-90" />
+											<div className="w-5 h-5 lg:w-10 lg:h-10 rounded-full flex items-center justify-center transition-colors duration-200 bg-[hsl(348,81%,94%)]">
+												<ChevronRight className="w-5 h-5 lg:w-6 lg:h-6 text-primary transition-transform duration-500 ease-out group-data-[state=open]:rotate-90" />
 											</div>
 										</div>
 									}

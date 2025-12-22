@@ -2,6 +2,12 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import {
+  TooltipContent,
+  TooltipTrigger,
+  Tooltip,
+} from "@radix-ui/react-tooltip";
 
 interface LinkItem {
   slug: string;
@@ -31,7 +37,7 @@ export default function CommonToggle({
   const [expandedByLetter, setExpandedByLetter] = useState<
     Record<string, boolean>
   >({});
-    const { t } = useTranslation();
+  const { t } = useTranslation();
 
   const toggleByLetter = (letter: string) => {
     setExpandedByLetter((prev) => ({
@@ -86,7 +92,17 @@ export default function CommonToggle({
                       className="!bg-transparent border-none text-base font-semibold p-0 self-start mr-6"
                       onClick={() => toggleByLetter(item.letter)}
                     >
-                      {t("landing-parts.symptom.open-button")} ({item.links.length - VISIBLE_LINKS_COUNT})
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button type="button" className="ml-2">
+                            <ChevronDown className="text-black" />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>{t("landing-parts.symptom.open-button")}</p>
+                        </TooltipContent>
+                      </Tooltip>
+                      ({item.links.length - VISIBLE_LINKS_COUNT})
                     </Button>
                   )}
 
@@ -97,9 +113,19 @@ export default function CommonToggle({
                     className="!bg-transparent border-none text-base font-semibold p-0 text-red-500 hover:text-red-600 mr-6"
                     onClick={() => toggleByLetter(item.letter)}
                   >
-                    {t("landing-parts.symptom.close-button")}
+                        <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button type="button" className="ml-2">
+                            <ChevronUp className="" />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>{t("landing-parts.symptom.close-button")}</p>
+                        </TooltipContent>
+                      </Tooltip>
+                
                   </Button>
-                )} 
+                )}
               </div>
 
               <div className="flex flex-col gap-2">
