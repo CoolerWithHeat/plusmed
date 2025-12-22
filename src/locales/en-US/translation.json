@@ -741,9 +741,45 @@
 			"quick": "Quick Access",
 			"doctors": "My doctors"
 		},
-
 		"make-appointment": {
-            
+			"new-requests": "New Requests",
+			"upcoming": "Upcoming",
+			"rejected": "Rejected",
+			"cancelled": "Cancelled",
+			"past": "Past",
+			"all": "All",
+			"search": "Search appointments",
+			"no-appointments": "No appointments found",
+			"no-appointments-description": "No appointments found for your search"
+		},
+		"linkedDevices": {
+			"devices": {
+				"title": "Registered User Devices",
+				"description": "View all registered devices and their details",
+				"empty": "No registered devices found",
+				"deleteTitle": "Delete Device",
+				"deleteBody": "Are you sure you want to delete this device?",
+				"deleteAction": "Delete",
+				"cancelAction": "Cancel",
+				"deleteSuccess": "Device deleted successfully",
+				"deleteAria": "Delete device"
+			},
+			"displayForm": {
+				"sidebar": "Sidebar",
+				"description": "Select the items you want to display in the sidebar.",
+				"errorRequired": "You have to select at least one item.",
+				"items": {
+					"recents": "Recents",
+					"home": "Home",
+					"applications": "Applications",
+					"desktop": "Desktop",
+					"downloads": "Downloads",
+					"documents": "Documents"
+				},
+				"updateButton": "Update display",
+				"display" : "Display",
+				"desc" : "Turn items on or off to control what's displayed in the app."
+			}
 		},
 		"schedule-appointment": "Schedule Appointment",
 		"region": "Region",
@@ -860,17 +896,20 @@
 			"pharmacies": "Pharmacies"
 		},
 		"companyName": {
-			"label": "Company Name"
+			"label": "Company",
+			"placeholder": "Company Name"
 		},
 		"heading": {
-			"label": "Heading / Slogan"
+			"label": "Heading / Slogan",
+			"placeholder": "Write a headline / slogan"
 		},
 		"website": {
 			"label": "Website Address",
 			"placeholder": "example.com"
 		},
 		"officeAddress": {
-			"label": "Office Address"
+			"label": "Office Address",
+			"placeholder": "Write a office Address"
 		},
 		"businessHours": {
 			"title": "Business Hours",
@@ -889,7 +928,10 @@
 			"title": "Legal Information",
 			"inn": "INN (Tax Identification Number)",
 			"ogrn": "OGRN (Primary State Registration Number)",
-			"legalName": "Legal Name"
+			"legalName": "Legal Name",
+			"placeholderLegalName": "e.g., ООО \"Company Name\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
 		},
 		"button": {
 			"UploadCer": "Upload Certificates",
@@ -910,6 +952,21 @@
 		"messages": {
 			"success": "Company profile created successfully!",
 			"error": "Failed to create company profile. Please try again"
+		},
+		"error": {
+			"companyTypeRequired": "Company type is required",
+			"companyNameMin": "Company name must be at least 2 characters",
+			"headingOptional": "Heading",
+			"websiteInvalid": "Please enter a valid URL",
+			"officeAddressMin": "Office address must be at least 5 characters",
+			"phoneInvalid": "Phone number is invalid",
+			"emailInvalid": "Please enter a valid email address",
+			"innMin": "INN must be at least 10 digits",
+			"innMax": "INN must not exceed 12 digits",
+			"ogrnMin": "OGRN must be at least 13 digits",
+			"legalNameMin": "Legal name must be at least 2 characters",
+			"descriptionMin": "Description must be at least 20 characters",
+			"acceptTermsRequired": "You must accept the terms and conditions"
 		}
 	},
 	"contacts-page": {

@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import "../config/i18n";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { useParams } from "react-router-dom";
+import { ConfirmProvider } from "@/contexts/confirm-modal/confirm-provider";
 import { DirectionProvider } from "./direction-provider";
 import { FontProvider } from "./font-provider";
 import { ThemeProvider } from "./theme-provider";
@@ -36,20 +37,22 @@ function GlobalProvider(props: Props) {
 
 	return (
 		<QueryClientProvider client={queryClient}>
-			<ThemeProvider>
-				<FontProvider>
-					<DirectionProvider>
-						<Toaster richColors={true} theme="light" />
-						<ReactQueryDevtools
-							position="top"
-							theme="light"
-							buttonPosition="bottom-left"
-							client={queryClient}
-						/>
-						<TooltipProvider>{children}</TooltipProvider>
-					</DirectionProvider>
-				</FontProvider>
-			</ThemeProvider>
+			<ConfirmProvider>
+				<ThemeProvider>
+					<FontProvider>
+						<DirectionProvider>
+							<Toaster richColors={true} theme="light" />
+							<ReactQueryDevtools
+								position="top"
+								theme="light"
+								buttonPosition="bottom-left"
+								client={queryClient}
+							/>
+							<TooltipProvider>{children}</TooltipProvider>
+						</DirectionProvider>
+					</FontProvider>
+				</ThemeProvider>
+			</ConfirmProvider>
 		</QueryClientProvider>
 	);
 }

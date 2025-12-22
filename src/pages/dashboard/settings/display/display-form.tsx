@@ -12,31 +12,32 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
+import { useTranslation } from "react-i18next";
 
-const items = [
+export const getItems = (t: (key: string) => string) => [
 	{
 		id: "recents",
-		label: "Recents",
+		label: t("dashboard.linkedDevices.displayForm.items.recents"),
 	},
 	{
 		id: "home",
-		label: "Home",
+		label: t("dashboard.linkedDevices.displayForm.items.home"),
 	},
 	{
 		id: "applications",
-		label: "Applications",
+		label: t("dashboard.linkedDevices.displayForm.items.applications"),
 	},
 	{
 		id: "desktop",
-		label: "Desktop",
+		label: t("dashboard.linkedDevices.displayForm.items.desktop"),
 	},
 	{
 		id: "downloads",
-		label: "Downloads",
+		label: t("dashboard.linkedDevices.displayForm.items.downloads"),
 	},
 	{
 		id: "documents",
-		label: "Documents",
+		label: t("dashboard.linkedDevices.displayForm.items.documents"),
 	},
 ] as const;
 
@@ -48,12 +49,13 @@ const displayFormSchema = z.object({
 
 type DisplayFormValues = z.infer<typeof displayFormSchema>;
 
-// This can come from your database or API.
 const defaultValues: Partial<DisplayFormValues> = {
 	items: ["recents", "home"],
 };
 
 export function DisplayForm() {
+		const { t } = useTranslation();
+		  const items = getItems(t);
 	const form = useForm<DisplayFormValues>({
 		resolver: zodResolver(displayFormSchema),
 		defaultValues,
@@ -71,9 +73,9 @@ export function DisplayForm() {
 					render={() => (
 						<FormItem>
 							<div className="mb-4">
-								<FormLabel className="text-base">Sidebar</FormLabel>
+								<FormLabel className="text-base">{t("dashboard.linkedDevices.displayForm.sidebar")}</FormLabel>
 								<FormDescription>
-									Select the items you want to display in the sidebar.
+									{t("dashboard.linkedDevices.displayForm.description")}
 								</FormDescription>
 							</div>
 							{items.map((item) => (
@@ -106,7 +108,7 @@ export function DisplayForm() {
 						</FormItem>
 					)}
 				/>
-				<Button type="submit">Update display</Button>
+				<Button type="submit">{t("dashboard.linkedDevices.displayForm.updateButton")}</Button>
 			</form>
 		</Form>
 	);
