@@ -9,8 +9,9 @@ export function handleVerifyOtpSubmitUtil(
     setAccessToken: (t: string) => void;
     saveUserInfo: (d: any) => void;
     clear: () => void;
+    isReset?: boolean
   },
-) {
+): { isSend: boolean } {
   const {
     mutateAsync,
     mobileNumber,
@@ -32,7 +33,7 @@ export function handleVerifyOtpSubmitUtil(
       onSuccess: (res: any) => {
         if (res.statusName === "user_wrong_otp") {
           toast.warning(res.message || "Wrong OTP code!");
-          return;
+          return { isSend: false };
         }
 
         if (res.statusName === "user_logged_in") {
@@ -46,4 +47,6 @@ export function handleVerifyOtpSubmitUtil(
       },
     },
   );
+
+  return { isSend: true };
 }

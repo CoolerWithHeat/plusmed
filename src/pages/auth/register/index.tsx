@@ -17,10 +17,10 @@ import {
 } from "@/components";
 import { AuthService } from "@/services/auth/log-in";
 import { toast } from "sonner";
-import { createOtpExpireTime } from "@/utils/otp-utils";
 import { AxiosError } from "axios";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { createOtpExpireTime } from "@/hooks/use-verification-expired";
 
 const { save } = new TempRegisteredUserStorage();
 
@@ -58,7 +58,7 @@ export default function SignUpPage() {
 				return;
 			}
 
-			const otpTimeToken: number = createOtpExpireTime();
+			const otpTimeToken: number = createOtpExpireTime({durationInSeconds: 150});
 
 			const result = await patientLoginMutation(
 				{

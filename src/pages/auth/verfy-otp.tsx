@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Input} from "@/components";
+import { Input } from "@/components";
 import { Button } from "@/components/ui/button";
 import {
 	Form,
@@ -18,6 +18,9 @@ import { toast } from "sonner";
 import { setAuthToken } from "@/utils/token-service";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { useAuthStore } from "@/stores/auth-store";
+import { handleLoginSubmitUtil, handleVerifyOtpSubmitUtil } from "@/utils/auth";
+import { useVerifycationExpired } from "@/hooks/use-verification-expired";
+import type { AuthSchemaType } from "./login/schema";
 
 const { useVerifyOtp } = new VerifyOtpService();
 const { clear, saveUserInfo } = new TempRegisteredUserStorage()
@@ -25,10 +28,12 @@ const { clear, saveUserInfo } = new TempRegisteredUserStorage()
 const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-	const {auth: { setAccessToken }} = useAuthStore()
+	const { auth: { setAccessToken } } = useAuthStore()
+
+	const { timeLeft, isExpired, restart } = useVerifycationExpired(150);
 
 	const form = useForm<IOtpValidationSchema>({
-		mode: "onChange",
+		mode: "onSubmit",
 		resolver: zodResolver(verifyOtpSchema(t)),
 	});
 
@@ -40,37 +45,35 @@ const VerfyOtp = () => {
 
 	const mobileNumber = tempRegisterData?.mobilePhoneNumber;
 
-	function onSubmit(values: IOtpValidationSchema) {
-		mutateAsync(
-			{
-				mobileNumber: mobileNumber,
-				otp: values.otp,
-				recaptchaToken: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
-			},
-			{
-				onSuccess: (res) => {
-					if (res.statusName === AuthLoginStatusCodeEnum.user_wrong_otp) {
-						toast.warning(res.message || "Wrong OTP code!");
-						return;
-					}
-
-					if (res.statusName === AuthLoginStatusCodeEnum.user_logged_in) {
-						setAuthToken(res.data?.token as string)
-						clear()
-						toast.success(res.message || "Successfully login!")
-						saveUserInfo(res.data)
-						navigate("/dashboard/general");
-						setAccessToken(res.data?.token as string)
-					}
-				},
-				onError: (err) => {
-					console.log(err, "--- get otp err");
-				},
-			},
-		);
+	function onVerifyOtpSubmit(values: IOtpValidationSchema) {
+		handleVerifyOtpSubmitUtil(values, {
+			mutateAsync,
+			mobileNumber,
+			toast,
+			navigate,
+			setAuthToken,
+			setAccessToken,
+			saveUserInfo,
+			clear,
+		});
 	}
 
-	const [ descriptionStart, descriptionEnd ] = t('auth.verfy_otp.text', { returnObjects: true }) as string[]
+	function onResetOtpSubmit(values: IOtpValidationSchema) {
+		const isSend = handleVerifyOtpSubmitUtil(values, {
+			mutateAsync,
+			mobileNumber,
+			toast,
+			navigate,
+			setAuthToken,
+			setAccessToken,
+			saveUserInfo,
+			clear,
+			isReset: true
+		});
+
+		if (isSend) restart()
+	}
+	const [descriptionStart, descriptionEnd] = t('auth.verfy_otp.text', { returnObjects: true }) as string[]
 
 	return (
 		<div className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
@@ -84,7 +87,7 @@ const VerfyOtp = () => {
 			</p>
 
 			<Form {...form}>
-				<form onSubmit={form.handleSubmit(onSubmit)}>
+				<form onSubmit={form.handleSubmit(onVerifyOtpSubmit)}>
 					<FormField
 						control={form.control}
 						name="otp"
@@ -96,6 +99,7 @@ const VerfyOtp = () => {
 										placeholder="Enter code"
 										className="w-full text-start tracking-widest"
 										{...field}
+										disabled={isExpired}
 									/>
 								</FormControl>
 
@@ -104,16 +108,32 @@ const VerfyOtp = () => {
 						)}
 					/>
 					<p className="text-center text-sm">
-						{t("auth.verfy_otp.expatriateTime")} <strong>2:39</strong>
+						{t("auth.verfy_otp.expatriateTime")} <strong>{timeLeft}</strong>
 					</p>
-					<Button
-						onClick={() => navigate("")}
-						size={"xl"}
-						className="w-full rounded-xl text-base font-semibold  !mt-6 "
-					>
-						{t("auth.verfy_otp.verify_button")}
-					</Button>
+					<div className="space-y-2 mt-6">
+						<Button
+							onClick={() => navigate("")}
+							size={"xl"}
+							className="w-full rounded-xl text-base font-semibold"
+							type="submit"
+						>
+							{t("auth.verfy_otp.verify_button")}
+						</Button>
+					</div>
 				</form>
+				{
+					isExpired && (
+						<Button
+							size={"xl"}
+							className="w-full rounded-xl text-base font-semibold"
+							variant={"ghost"}
+							onClick={() => onResetOtpSubmit(form.getValues())}
+							type={"button"}
+						>
+							Qayta yuborish
+						</Button>
+					)
+				}
 			</Form>
 		</div>
 	);

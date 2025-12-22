@@ -1,6 +1,6 @@
 import { apiConfig } from "@/services/axios";
 import type { UserInfo } from "@/types/auth-user";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 interface GetConfirmationOtp {
 	number: string;
@@ -43,5 +43,16 @@ export class VerifyOtpService {
 	public getConfirmaionOtp(params: GetConfirmationOtp) {
 		const url = "/common/otp_validation";
 		return apiConfig.get(`${url}`, { params });
+	}
+
+	public static async resetOtp(params: IVerifyOtpParams) {
+		return apiConfig.post("/common/otpResend", params);
+	}
+	public useResetOtp() {
+		return useMutation({
+			mutationKey: ["reset-otp"],
+			mutationFn: (params: IVerifyOtpParams) =>
+				VerifyOtpService.resetOtp(params),
+		});
 	}
 }

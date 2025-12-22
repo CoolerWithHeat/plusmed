@@ -14,21 +14,6 @@ type OTPVerificationResult = {
   currentTime: string;
   remainingTime: string;
 };
-// crete OTP expire time in milliseconds
-export function createOtpExpireTime(durationInSeconds = 120): number {
-  return Date.now() + durationInSeconds * 1000;
-}
-// get remaining time in mm:ss format
-export function getRemainingOtpTime(expireAt: number): string {
-  const diff = expireAt - Date.now();
-
-  if (diff <= 0) return "00:00";
-
-  const minutes = Math.floor(diff / 1000 / 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-}
 
 // More comprehensive OTP time utility functions
 const otpTimeUtils = {

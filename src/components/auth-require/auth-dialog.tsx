@@ -13,7 +13,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import { createOtpExpireTime, getRemainingOtpTime } from "@/utils/otp-utils";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { useState } from "react";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
@@ -23,6 +22,7 @@ import { setAuthToken } from "@/utils/token-service";
 import { useAuthStore } from "@/stores/auth-store";
 import { Input } from "../ui/input";
 import { handleLoginSubmitUtil, handleVerifyOtpSubmitUtil } from "@/utils/auth";
+import { createOtpExpireTime, useVerifycationExpired } from "@/hooks/use-verification-expired";
 
 interface AuthModalProps {
 	open: boolean;
@@ -35,10 +35,11 @@ const { useVerifyOtp } = new VerifyOtpService();
 
 const { save, clear, saveUserInfo } = new TempRegisteredUserStorage();
 
-
 export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 	const [modalType, setModalType] = useState<"login_modal" | "verify_modal">("login_modal");
 	const { auth: { setAccessToken } } = useAuthStore()
+
+	const { timeLeft, isExpired, restart } = useVerifycationExpired(150);
 
 	const { t } = useTranslation();
 	const navigate = useNavigate();
@@ -68,7 +69,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 			toast,
 			save,
 			setModalType,
-			createOtpExpireTime,
+			createOtpExpireTime: () => createOtpExpireTime({ durationInSeconds: 150 }),
 		});
 	}
 
@@ -93,6 +94,22 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 			saveUserInfo,
 			clear,
 		});
+	}
+
+	function onResetOtpSubmit(values: IOtpValidationSchema) {
+		const isSend = handleVerifyOtpSubmitUtil(values, {
+			mutateAsync,
+			mobileNumber,
+			toast,
+			navigate,
+			setAuthToken,
+			setAccessToken,
+			saveUserInfo,
+			clear,
+			isReset: true
+		});
+
+		if (isSend) restart()
 	}
 
 	const isLoading = checkPhoneNumberPending || isPending;
@@ -148,7 +165,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 				modalType === "verify_modal" && (
 					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-white">
 						<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
-							<DialogDescription className="text-center text-gray-600 text-base leading-relaxed">
+							<DialogDescription className="text-center text-gray-600 text-base leading-relaxed space-y-2">
 								{/* {t("auth.modal.description")} */}
 								<h3 className="text-xl font-semibold leading-6">{t("auth.verfy_otp.title")}</h3>
 								<p className="text-xs font-medium text-foreground">
@@ -183,15 +200,30 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 										)}
 									/>
 									<p className="text-center text-sm">
-										{t("auth.verfy_otp.expatriateTime")} <strong>2:39</strong>
+										{t("auth.verfy_otp.expatriateTime")} <strong>{timeLeft}</strong>
 									</p>
-									<Button
-										onClick={() => navigate("")}
-										size={"xl"}
-										className="w-full rounded-xl text-base font-semibold  !mt-6 "
-									>
-										{t("auth.verfy_otp.verify_button")}
-									</Button>
+									<div className="space-y-2 !mt-5">
+										<Button
+											size={"xl"}
+											className="w-full rounded-xl text-base font-semibold "
+											disabled={isExpired}
+										>
+											{t("auth.verfy_otp.verify_button")}
+										</Button>
+										{
+											isExpired && (
+												<Button
+													size={"xl"}
+													className="w-full rounded-xl text-base font-semibold "
+													variant={"ghost"}
+													onClick={() => onResetOtpSubmit(verifyOtpForm.getValues())}
+													type={"button"}
+												>
+													Qayta yuborish
+												</Button>
+											)
+										}
+									</div>
 								</form>
 							</Form>
 						</div>

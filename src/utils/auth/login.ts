@@ -11,7 +11,7 @@ export async function handleLoginSubmitUtil(
     toast: any;
     save: (data: any) => void;
     setModalType: (v: "login_modal" | "verify_modal") => void;
-    createOtpExpireTime: () => string;
+    createOtpExpireTime: () => number;
   },
 ) {
   const {
@@ -26,8 +26,7 @@ export async function handleLoginSubmitUtil(
   } = deps;
 
   try {
-    const otpTimeToken = createOtpExpireTime(); // 1.5 minutes expiration
-
+    const otpTimeToken = createOtpExpireTime();
     const checkRes = await checkPhoneNumber({
       mobileNumber: values.mobileNumber,
     });
