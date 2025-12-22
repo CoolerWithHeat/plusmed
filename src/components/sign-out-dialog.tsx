@@ -1,5 +1,7 @@
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/stores/auth-store";
+import { removeAuthToken, removeRefreshToken } from "@/utils/token-service";
 import { ConfirmDialog } from "./confirm-dialog";
 
 interface SignOutDialogProps {
@@ -8,12 +10,24 @@ interface SignOutDialogProps {
 }
 
 export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
+	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const { auth } = useAuthStore();
 
 	const handleSignOut = () => {
+		// Clear auth store state
 		auth.reset();
-		// Preserve current location for redirect after sign-in
+		auth.setIsAuthenticated(false);
+		
+		// Clear all auth tokens
+		removeAuthToken();
+		removeRefreshToken();
+		
+		// Clear user info from localStorage
+		localStorage.removeItem("logined_user");
+		localStorage.removeItem("tempRegistredUser");
+		
+		// Navigate to login page
 		navigate("/auth/login", { replace: true });
 	};
 
@@ -21,9 +35,9 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
 		<ConfirmDialog
 			open={open}
 			onOpenChange={onOpenChange}
-			title="Sign out"
-			desc="Are you sure you want to sign out? You will need to sign in again to access your account."
-			confirmText="Sign out"
+			title={t("signOutDialog.title")}
+			desc={t("signOutDialog.description")}
+			confirmText={t("common.signOut")}
 			handleConfirm={handleSignOut}
 			className="sm:max-w-sm"
 		/>

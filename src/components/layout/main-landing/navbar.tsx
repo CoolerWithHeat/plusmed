@@ -18,6 +18,11 @@ import { buttonVariants } from "@/lib/helpers/button-variants";
 import { Logo } from "../../common/logo";
 import { Button } from "../../ui/button";
 import { LanguageSelector } from "../language-selector";
+import { UserMenu } from "../main-dashboard/user-menu";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { useAuthStore } from "@/stores/auth-store";
+
+const { getUserInfo } = new TempRegisteredUserStorage();
 
 interface RouteProps {
 	href: string;
@@ -27,6 +32,9 @@ interface RouteProps {
 export const Navbar = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
+	const { auth: { isAuthenticated } } = useAuthStore();
+	const user = getUserInfo();
+	const isLoggedIn = isAuthenticated && user;
 	const [activeIndex, setActiveIndex] = useState<{ activetedIdx: number; pointerActivatedIdx: number | null }>({ activetedIdx: 0, pointerActivatedIdx: null });
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
@@ -102,19 +110,27 @@ export const Navbar = () => {
 										</Link>
 									))}
 									<div className="flex flex-col gap-4 w-full px-4 mt-6">
-										<Button
-											variant="ghost"
-											className="font-semibold w-max-content mx-auto font-sans text-lg"
-											onClick={handleSignUp}
-										>
-											{t("actions.sign-up")}
-										</Button>
-										<Button
-											className="w-max-content mx-auto font-sans text-lg"
-											onClick={handleSignIn}
-										>
-											{t("actions.login")}
-										</Button>
+										{isLoggedIn ? (
+											<div className="flex justify-center">
+												<UserMenu />
+											</div>
+										) : (
+											<>
+												<Button
+													variant="ghost"
+													className="font-semibold w-max-content mx-auto font-sans text-lg"
+													onClick={handleSignUp}
+												>
+													{t("actions.sign-up")}
+												</Button>
+												<Button
+													className="w-max-content mx-auto font-sans text-lg"
+													onClick={handleSignIn}
+												>
+													{t("actions.login")}
+												</Button>
+											</>
+										)}
 									</div>
 								</nav>
 							</SheetContent>
@@ -151,18 +167,24 @@ export const Navbar = () => {
 							</motion.div>
 						))}
 					</nav>
-					<div className="hidden xl:flex gap-2">
+					<div className="hidden xl:flex gap-2 items-center">
 						<LanguageSelector className="justify-end" />
-						<Button
-							variant="ghost"
-							className="font-semibold"
-							onClick={() => navigate("/auth/sign-up")}
-						>
-							{t("actions.sign-up")}
-						</Button>
-						<Button onClick={() => navigate("/auth/login")}>
-							{t("actions.login")}
-						</Button>
+						{isLoggedIn ? (
+							<UserMenu />
+						) : (
+							<>
+								<Button
+									variant="ghost"
+									className="font-semibold"
+									onClick={() => navigate("/auth/sign-up")}
+								>
+									{t("actions.sign-up")}
+								</Button>
+								<Button onClick={() => navigate("/auth/login")}>
+									{t("actions.login")}
+								</Button>
+							</>
+						)}
 					</div>
 				</NavigationMenuList>
 			</NavigationMenu>

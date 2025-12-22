@@ -79,7 +79,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 									</div>
 									<div className="flex justify-between items-end">
 										<div className="text-sm">
-											{formData.expiryDate || "__/__"}
+											{formData.expiryDate || "__ /__"}
 										</div>
 									</div>
 								</div>
