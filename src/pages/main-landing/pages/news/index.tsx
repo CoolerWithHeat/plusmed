@@ -64,7 +64,7 @@ export default function NewsPage() {
 					{t("navigationLinks.news")}
 				</h2>
 				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-					{newsData?.data?.object.map((news) => (
+					{newsData?.data?.object?.map((news) => (
 						<Card
 							onClick={() => navigate(`/news/${news.id}`)}
 							key={news.id}
