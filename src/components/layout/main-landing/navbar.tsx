@@ -130,6 +130,7 @@ export const Navbar = () => {
 								<Link
 									to={route.href}
 									onPointerEnter={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: idx }))}
+									onPointerLeave={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: null }))}
 									onClick={() => setActiveIndex(prev => ({...prev, activetedIdx: idx}))}
 									className="relative px-4 py-3 text-sm text-foreground font-semibold"
 								>

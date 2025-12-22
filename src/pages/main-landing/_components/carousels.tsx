@@ -78,7 +78,7 @@ export default function Carousels({
 									</div>
 									<h5
 										title={specialty.name}
-										className="text-center w-full line-clamp-2 px-3 pt-2 text-xs text-text-saturation transition-colors duration-300 font-medium font-montserrat mt-1 text-wrap break-words word-break"
+										className="text-center w-full line-clamp-2 px-3 pt-2 text-sm text-text-saturation transition-colors duration-300 font-medium font-montserrat mt-1 text-wrap break-words word-break"
 									>
 										{specialty.name}
 									</h5>
