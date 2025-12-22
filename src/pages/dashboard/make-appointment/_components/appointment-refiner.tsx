@@ -8,12 +8,13 @@ export interface TabItem {
 }
 
 export const getTabs = (t: (key: string) => string): TabItem[] => [
+    { label: t("dashboard.make-appointment.all"), value: "all" },
   { label: t("dashboard.make-appointment.new-requests"), value: "income" },
   { label: t("dashboard.make-appointment.upcoming"), value: "upcoming" },
   { label: t("dashboard.make-appointment.rejected"), value: "rejected" },
   { label: t("dashboard.make-appointment.cancelled"), value: "cancelled" },
   { label: t("dashboard.make-appointment.past"), value: "past" },
-  { label: t("dashboard.make-appointment.all"), value: "all" },
+
 ];
 
 
@@ -71,7 +72,7 @@ const AppointmentRefiner: React.FC<SelectProps> = ({ selected, defaultSelected, 
           >
             {tab.label}
           </button>
-        ))}
+        ))} 
 
 
       </div>
