@@ -24,7 +24,7 @@ export default function CreditsCardsPage() {
 			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 				{/* Primary Card */}
 				<div className="relative group max-w-xl">
-					<div className="transition-transform duration-300 hover:scale-105 relative">
+					<div className="transition-transform duration-300 relative">
 						<CardIcon className="w-full h-auto drop-shadow-xl" />
 						
 						{/* Card Content Overlay */}
