@@ -1,82 +1,98 @@
+import type { TFunction } from "i18next";
 import { useEffect, useRef, useState } from "react";
-import TabContent from "../page/page-select";
 import { useTranslation } from "react-i18next";
 
-export interface TabItem {
+export interface TabConfig {
   label: string;
   value: string;
 }
 
-export const getTabs = (t: (key: string) => string): TabItem[] => [
-  { label: t("dashboard.make-appointment.new-requests"), value: "income" },
-  { label: t("dashboard.make-appointment.upcoming"), value: "upcoming" },
-  { label: t("dashboard.make-appointment.rejected"), value: "rejected" },
-  { label: t("dashboard.make-appointment.cancelled"), value: "cancelled" },
-  { label: t("dashboard.make-appointment.past"), value: "past" },
-  { label: t("dashboard.make-appointment.all"), value: "all" },
+export const getTabConfigs = (translate: TFunction): TabConfig[] => [
+  { label: translate("dashboard.make-appointment.all"), value: "all" },
+  { label: translate("dashboard.make-appointment.new-requests"), value: "newRequests" },
+  { label: translate("dashboard.make-appointment.upcoming"), value: "upcoming" },
+  { label: translate("dashboard.make-appointment.rejected"), value: "rejected" },
+  { label: translate("dashboard.make-appointment.cancelled"), value: "cancelled" },
+  { label: translate("dashboard.make-appointment.past"), value: "past" },
 ];
 
-
-interface SelectProps {
-  selected?: string;
-  defaultSelected?: string;
-  onSelected?: (tab: string) => void;
+interface AppointmentRefinerProps {
+  selectedTab?: string;
+  defaultTab?: string;
+  onTabChange?: (tabValue: string) => void;
 }
 
-const AppointmentRefiner: React.FC<SelectProps> = ({ selected, defaultSelected, onSelected }) => {
+const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({ 
+  selectedTab, 
+  defaultTab, 
+  onTabChange 
+}) => {
   const { t } = useTranslation();
-  const TABS = getTabs(t);
-  const [active, setActive] = useState<string>(selected || defaultSelected || TABS[0].value);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [style, setStyle] = useState({ width: 0, left: 0 });
+  const tabConfigs = getTabConfigs(t);
+  
+  const [activeTab, setActiveTab] = useState<string>(
+    selectedTab || defaultTab || tabConfigs[0].value
+  );
+  
+  const tabsContainerRef = useRef<HTMLDivElement>(null);
+  const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [activeTabIndicatorStyle, setActiveTabIndicatorStyle] = useState({ 
+    width: 0, 
+    left: 0 
+  });
 
   useEffect(() => {
-    if (selected && selected !== active) {
-      setActive(selected);
+    if (selectedTab && selectedTab !== activeTab) {
+      setActiveTab(selectedTab);
     }
-  }, [selected]);
+  }, [selectedTab, activeTab]);
 
   useEffect(() => {
-    const btn = btnRefs.current[active];
-    if (btn) {
-      setStyle({
-        width: btn.offsetWidth,
-        left: btn.offsetLeft,
+    const activeTabButton = tabButtonRefs.current[activeTab];
+    if (activeTabButton) {
+      setActiveTabIndicatorStyle({
+        width: activeTabButton.offsetWidth,
+        left: activeTabButton.offsetLeft,
       });
     }
-  }, [active]);
+  }, [activeTab]);
 
-  const handleSelect = (tabValue: string) => {
-    setActive(tabValue);
-    onSelected?.(tabValue);
+  const handleTabClick = (tabValue: string) => {
+    setActiveTab(tabValue);
+    onTabChange?.(tabValue);
   };
 
   return (
     <div className="space-y-4">
-      <div ref={containerRef} className="relative flex gap-1 bg-gray-100 rounded-xl p-1 w-fit" >
-        <div className="absolute top-1 h-[calc(100%-0.5rem)] bg-white rounded-lg transition-all duration-300" style={{ width: style.width, left: style.left }} />
+      <div 
+        ref={tabsContainerRef} 
+        className="relative flex gap-1 bg-gray-100 rounded-xl p-1 w-fit"
+      >
+        <div 
+          className="absolute top-1 h-[calc(100%-0.5rem)] bg-white rounded-lg transition-all duration-300" 
+          style={{ 
+            width: activeTabIndicatorStyle.width, 
+            left: activeTabIndicatorStyle.left 
+          }} 
+        />
 
-        {TABS.map((tab) => (
+        {tabConfigs.map((tab) => (
           <button
             type="button"
             key={tab.value}
-            ref={(el) => {
-              btnRefs.current[tab.value] = el;
+            ref={(element) => {
+              tabButtonRefs.current[tab.value] = element;
             }}
-            onClick={() => handleSelect(tab.value)}
-            className={`relative px-5 py-2 text-sm whitespace-nowrap ${
-              active === tab.value ? "text-black" : "text-gray-500"
-            }`}
+            onClick={() => handleTabClick(tab.value)}
+            className={`
+              relative px-5 py-2 text-sm whitespace-nowrap 
+              ${activeTab === tab.value ? "text-black" : "text-gray-500"}
+            `}
           >
             {tab.label}
           </button>
         ))}
-
-
       </div>
-
-      <TabContent active={active} />
     </div>
   );
 };
