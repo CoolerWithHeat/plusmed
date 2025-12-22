@@ -740,7 +740,9 @@
 			"cancelled": "Bekor qilingan",
 			"past": "O'tgan",
 			"all": "Barcha",
-			"search": "Qabulni qidirish"
+			"search": "Qabulni qidirish",
+			"no-appointments": "Qabullar topilmadi",
+			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi"
 		},
 		"linkedDevices": {
 			"devices": {
