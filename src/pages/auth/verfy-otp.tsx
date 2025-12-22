@@ -13,16 +13,14 @@ import {
 } from "@/components/ui/form";
 import { type IOtpValidationSchema, verifyOtpSchema } from "./otp/schema";
 import { VerifyOtpService } from "@/services/auth/otp";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
-import { toast } from "sonner";
 import { setAuthToken } from "@/utils/token-service";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { useAuthStore } from "@/stores/auth-store";
-import { handleLoginSubmitUtil, handleVerifyOtpSubmitUtil } from "@/utils/auth";
+import { handleVerifyOtpSubmitUtil } from "@/utils/auth";
 import { useVerifycationExpired } from "@/hooks/use-verification-expired";
-import type { AuthSchemaType } from "./login/schema";
+import { toast } from "sonner";
 
-const { useVerifyOtp } = new VerifyOtpService();
+const { useVerifyOtp, useResetOtp } = new VerifyOtpService();
 const { clear, saveUserInfo } = new TempRegisteredUserStorage()
 
 const VerfyOtp = () => {
@@ -38,6 +36,7 @@ const VerfyOtp = () => {
 	});
 
 	const { mutateAsync } = useVerifyOtp();
+	const { mutateAsync: resetOtpMutateAsync } = useResetOtp();
 
 	const tempRegisterData =
 		localStorage.getItem("tempRegistredUser") &&
@@ -45,11 +44,10 @@ const VerfyOtp = () => {
 
 	const mobileNumber = tempRegisterData?.mobilePhoneNumber;
 
-	function onVerifyOtpSubmit(values: IOtpValidationSchema) {
-		handleVerifyOtpSubmitUtil(values, {
+	async function onVerifyOtpSubmit(values: IOtpValidationSchema) {
+		await handleVerifyOtpSubmitUtil(values, {
 			mutateAsync,
 			mobileNumber,
-			toast,
 			navigate,
 			setAuthToken,
 			setAccessToken,
@@ -58,21 +56,21 @@ const VerfyOtp = () => {
 		});
 	}
 
-	function onResetOtpSubmit(values: IOtpValidationSchema) {
-		const isSend = handleVerifyOtpSubmitUtil(values, {
-			mutateAsync,
-			mobileNumber,
-			toast,
-			navigate,
-			setAuthToken,
-			setAccessToken,
-			saveUserInfo,
-			clear,
-			isReset: true
-		});
+	async function onResetOtpSubmit() {
+		try {
+			await resetOtpMutateAsync({
+			  mobileNumber: mobileNumber,
+			  recaptchaToken: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
+			});
 
-		if (isSend) restart()
+			restart();
+			toast.success(t("auth.verfy_otp.code_resent"));
+		} catch (err) {
+			toast.error(t("auth.verfy_otp.resend_failed"));
+		}
 	}
+
+
 	const [descriptionStart, descriptionEnd] = t('auth.verfy_otp.text', { returnObjects: true }) as string[]
 
 	return (
@@ -127,10 +125,10 @@ const VerfyOtp = () => {
 							size={"xl"}
 							className="w-full rounded-xl text-base font-semibold"
 							variant={"ghost"}
-							onClick={() => onResetOtpSubmit(form.getValues())}
+							onClick={() => onResetOtpSubmit()}
 							type={"button"}
 						>
-							Qayta yuborish
+							{t("auth.verfy_otp.resend_code")}
 						</Button>
 					)
 				}

@@ -20,7 +20,7 @@ import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-reg
 import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type AuthSchemaType, authSchema } from "./schema";
-import { createOtpExpireTime, useVerifycationExpired } from "@/hooks/use-verification-expired";
+import { createOtpExpireTime } from "@/hooks/use-verification-expired";
 
 const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
 	new AuthService();

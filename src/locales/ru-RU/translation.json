@@ -811,10 +811,14 @@
 				" был отправлен на ваш номер. Пожалуйста, введите код ниже."
 			],
 			"expatriateTime": "Время действия: ",
-			"verify_button": "Подтвердить"
+			"verify_button": "Подтвердить",
+			"resend_code": "Отправить код повторно",
+			"code_resent": "Код повторно отправлен",
+			"resend_failed": "Не удалось отправить код"
 		},
 		"validators": {
-			"requiredPhone": "Номер телефона не введён"
+			"requiredPhone": "Номер телефона не введён",
+			"requiredOtpCode": ""
 		}
 	},
 	"company-registration": {

@@ -6,13 +6,13 @@ interface ILoginParams {
 	mobileNumber: string;
 }
 
-interface LoginResponse {
+export interface LoginResponse {
 	statusName: string;
 	message?: string;
 	status: string;
 }
 
-interface ICheckPhoneNumberRes {
+export interface ICheckPhoneNumberRes {
 	isPatient: boolean; // true
 	isInvalidNumber: boolean; // false
 	isRegistered: boolean; // false

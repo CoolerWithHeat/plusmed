@@ -9,7 +9,7 @@ import CompanyRegistration from "@/pages/main-landing/pages/company-registration
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
 import { lazy } from "react";
-import { Route, BrowserRouter as Router, Routes, ScrollRestoration } from "react-router-dom";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 import ScrollToTop from "@/components/scroll-to-top";
 
@@ -85,7 +85,6 @@ export function RouterProvider() {
 	return (
 		<Router>
 			<ScrollToTop />
-			{/* <ScrollRestoration /> */}
 			<Routes>
 				<Route element={<ErrorBoundaryLayout />}>
 					<Route element={<SuspenseLayout />}>

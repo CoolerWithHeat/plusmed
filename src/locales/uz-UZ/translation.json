@@ -855,7 +855,11 @@
 			"title": "Kodni tasdiqlash",
 			"text":["Tasdiqlash kodi", " raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."],
 			"expatriateTime": "Amal qilish vaqti: ",
-			"verify_button": "Tasdiqlash"
+			"verify_button": "Tasdiqlash",
+			"resend_code": "Kodni qayta yuborish",
+			"code_resent": "Kod qayta yuborildi",
+"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi"
+
 		},
     "validators": {
 			"requiredPhone": "Telefon raqam kiritilmagan."

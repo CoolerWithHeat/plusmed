@@ -31,7 +31,7 @@ interface AuthModalProps {
 
 const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
 	new AuthService();
-const { useVerifyOtp } = new VerifyOtpService();
+const { useVerifyOtp, useResetOtp } = new VerifyOtpService();
 
 const { save, clear, saveUserInfo } = new TempRegisteredUserStorage();
 
@@ -66,7 +66,6 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 			patientLoginMutation,
 			doctorLoginMutation,
 			navigate,
-			toast,
 			save,
 			setModalType,
 			createOtpExpireTime: () => createOtpExpireTime({ durationInSeconds: 150 }),
@@ -74,6 +73,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 	}
 
 	const { mutateAsync } = useVerifyOtp();
+	const { mutateAsync: resetOtpMutateAsync } = useResetOtp();
 
 	const tempRegisterData =
 		localStorage.getItem("tempRegistredUser") &&
@@ -87,7 +87,6 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 		handleVerifyOtpSubmitUtil(values, {
 			mutateAsync,
 			mobileNumber,
-			toast,
 			navigate,
 			setAuthToken,
 			setAccessToken,
@@ -96,21 +95,20 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 		});
 	}
 
-	function onResetOtpSubmit(values: IOtpValidationSchema) {
-		const isSend = handleVerifyOtpSubmitUtil(values, {
-			mutateAsync,
-			mobileNumber,
-			toast,
-			navigate,
-			setAuthToken,
-			setAccessToken,
-			saveUserInfo,
-			clear,
-			isReset: true
-		});
+	async function onResetOtpSubmit() {
+		try {
+			await resetOtpMutateAsync({
+			  mobileNumber: mobileNumber,
+			  recaptchaToken: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
+			});
 
-		if (isSend) restart()
+			restart(); // 🔥 timer qayta boshlanadi
+			toast.success(t("auth.verfy_otp.code_resent"));
+		} catch (err) {
+			toast.error(t("auth.verfy_otp.resend_failed"));
+		}
 	}
+
 
 	const isLoading = checkPhoneNumberPending || isPending;
 
@@ -166,7 +164,6 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-background">
 						<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
 							<DialogDescription className="text-center text-gray-600 text-base leading-relaxed space-y-2">
-								{/* {t("auth.modal.description")} */}
 								<h3 className="text-xl font-semibold leading-6">{t("auth.verfy_otp.title")}</h3>
 								<p className="text-xs font-medium text-foreground">
 									{descriptionStart}{" "}
@@ -216,10 +213,10 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 													size={"xl"}
 													className="w-full rounded-xl text-base font-semibold "
 													variant={"ghost"}
-													onClick={() => onResetOtpSubmit(verifyOtpForm.getValues())}
+													onClick={() => onResetOtpSubmit()}
 													type={"button"}
 												>
-													Qayta yuborish
+													{t("auth.verfy_otp.resend_code")}
 												</Button>
 											)
 										}
@@ -230,7 +227,6 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 					</DialogContent>
 				)
 			}
-
 		</Dialog>
 	);
 }

@@ -811,8 +811,11 @@
 				"Verification code",
 				" was sent to your number. Please enter the code below."
 			],
-			"expatriateTime": "Expiration time: ",
-			"verify_button": "Verify"
+			"expatriateTime": "Expiration time:",
+			"verify_button": "Verify",
+			"resend_code": "Resend code",
+			"code_resent": "Code resent",
+			"resend_failed": "Resend failed"
 		},
 		"validators": {
 			"requiredPhone": "Phone number not entered"

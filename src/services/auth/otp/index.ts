@@ -1,14 +1,14 @@
 import { apiConfig } from "@/services/axios";
 import type { UserInfo } from "@/types/auth-user";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 
 interface GetConfirmationOtp {
 	number: string;
 }
 
-interface IVerifyOtpParams {
+export interface IVerifyOtpParams {
 	mobileNumber: string;
-	otp: string;
+	otp?: string;
 	recaptchaToken: string;
 }
 
@@ -16,7 +16,7 @@ export interface VerifiedOtpResponse extends UserInfo {
 	token?: string
 }
 
-interface IVerifyOtpResponse {
+export interface IVerifyOtpResponse {
 	data: VerifiedOtpResponse;
 	message: string;
 	statusName: string;
