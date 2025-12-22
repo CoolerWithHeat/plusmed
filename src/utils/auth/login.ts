@@ -1,15 +1,15 @@
 import { AxiosError } from "axios";
 import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { toast } from "sonner";
-import type { ICheckPhoneNumberRes, LoginResponse } from "@/services/auth/log-in";
+import type { ICheckPhoneNumberRes, ILoginParams, LoginResponse } from "@/services/auth/log-in";
 import type { TempRegisteredUser } from "@/services/auth/registration/temp-registered-user.storage";
 
 export async function handleLoginSubmitUtil(
   values: { mobileNumber: string },
   deps: {
-    checkPhoneNumber: (params: { mobileNumber: string }) => Promise<ICheckPhoneNumberRes>;
-    patientLoginMutation: (params: { mobileNumber: string }) => Promise<LoginResponse>;
-    doctorLoginMutation: (params: { mobileNumber: string }) => Promise<LoginResponse>;
+    checkPhoneNumber: (params: ILoginParams) => Promise<ICheckPhoneNumberRes>;
+    patientLoginMutation: (params: ILoginParams) => Promise<LoginResponse>;
+    doctorLoginMutation: (params: ILoginParams) => Promise<LoginResponse>;
     navigate: (path: string) => void;
     save: (data: TempRegisteredUser) => void;
     setModalType: (v: "login_modal" | "verify_modal") => void;
