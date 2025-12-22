@@ -2,7 +2,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { apiConfig } from "../../axios";
 
-interface ILoginParams {
+export interface ILoginParams {
 	mobileNumber: string;
 }
 
