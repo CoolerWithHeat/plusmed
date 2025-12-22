@@ -13,13 +13,13 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogClose,
   DialogContent,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { LANGUAGES } from "@/constants/locale";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
@@ -45,9 +45,9 @@ import {
   generateAvailableDates,
   isSameDay,
 } from "./appointment-dialog.utils";
-import { useTimeSlotAvailability } from "./use-time-slot-availability";
 import { DoctorInfoCard } from "./doctor-info-card";
 import { SpecialtyCarousel } from "./specialty-carousel";
+import { useTimeSlotAvailability } from "./use-time-slot-availability";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
 
