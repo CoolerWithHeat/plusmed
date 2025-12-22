@@ -25,17 +25,18 @@ function useVerifycationExpired(durationInSeconds: number) {
     );
     const [isExpired, setIsExpired] = useState(false);
 
+    console.log(currentTime, 'expire at:', expireTimeRef.current, 'time left:', timeLeft, 'isExpired:', isExpired);
+
     useEffect(() => {
         const intervalId = setInterval(() => {
             const time = getRemainingOtpTime(expireTimeRef.current);
             setTimeLeft(time);
-        }, 1000);
 
-        if (currentTime >= expireTimeRef.current) {
-            setIsExpired(true);
-            setTimeLeft("00:00");
-            clearInterval(intervalId);
-        }
+            if (time === "00:00") {
+                setIsExpired(true);
+                clearInterval(intervalId);
+            }
+        }, 1000);
 
         return () => clearInterval(intervalId);
     }, []);

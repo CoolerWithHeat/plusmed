@@ -22,8 +22,10 @@ import { cn } from "@/lib/utils";
 import { DoctorsAPI } from "@/services/docstors";
 import { useSidebar } from "@/stores/sidebar-store";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { SpecialitiesAPI } from "@/services/specialities";
 
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
+const { useGetAllSpecialities } = new SpecialitiesAPI();
 
 export default function ScheduleAppointmentPage() {
 	const { t } = useTranslation();
@@ -118,6 +120,16 @@ export default function ScheduleAppointmentPage() {
 						sidebarStore?.isOpen ? "lg:grid-cols-3" : "lg:grid-cols-3 xl:grid-cols-4",
 					)}
 				></div>
+			</div>
+			<div className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4">
+				{
+					Array.from({ length: 18 }).map((_, index) => (
+						<div
+							key={index}
+							className="col-span-3 w-full h-24 md:h-32 lg:h-36 rounded-2xl bg-gray-200 animate-pulse"
+						/>
+					))
+				}
 			</div>
 		</div>
 	);
