@@ -11,7 +11,7 @@ export async function handleLoginSubmitUtil(
     toast: any;
     save: (data: any) => void;
     setModalType: (v: "login_modal" | "verify_modal") => void;
-    getCurrentTimeForOTP: () => string;
+    createOtpExpireTime: () => string;
   },
 ) {
   const {
@@ -22,11 +22,11 @@ export async function handleLoginSubmitUtil(
     toast,
     save,
     setModalType,
-    getCurrentTimeForOTP,
+    createOtpExpireTime,
   } = deps;
 
   try {
-    const otpTimeToken = getCurrentTimeForOTP();
+    const otpTimeToken = createOtpExpireTime(); // 1.5 minutes expiration
 
     const checkRes = await checkPhoneNumber({
       mobileNumber: values.mobileNumber,

@@ -17,7 +17,7 @@ import {
 } from "@/components";
 import { AuthService } from "@/services/auth/log-in";
 import { toast } from "sonner";
-import { getCurrentTimeForOTP } from "@/utils/otp-utils";
+import { createOtpExpireTime } from "@/utils/otp-utils";
 import { AxiosError } from "axios";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { AuthLoginStatusCodeEnum } from "@/enums/auth";
@@ -58,8 +58,7 @@ export default function SignUpPage() {
 				return;
 			}
 
-			const otpTimeToken = getCurrentTimeForOTP();
-			console.log(otpTimeToken);
+			const otpTimeToken: number = createOtpExpireTime();
 
 			const result = await patientLoginMutation(
 				{
@@ -77,6 +76,7 @@ export default function SignUpPage() {
 			save({
 				mobilePhoneNumber: value.mobileNumber as string,
 				registeredDate: otpTimeToken,
+				expireDate: otpTimeToken,
 			});
 
 			if ( result.statusName === AuthLoginStatusCodeEnum.too_many_send_opts ) {

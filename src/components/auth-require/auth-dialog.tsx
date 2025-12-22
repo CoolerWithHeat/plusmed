@@ -13,7 +13,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import { getCurrentTimeForOTP } from "@/utils/otp-utils";
+import { createOtpExpireTime, getRemainingOtpTime } from "@/utils/otp-utils";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { useState } from "react";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "../ui/form";
@@ -68,7 +68,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 			toast,
 			save,
 			setModalType,
-			getCurrentTimeForOTP,
+			createOtpExpireTime,
 		});
 	}
 
