@@ -16,12 +16,9 @@ interface TariffPlanCarouselProps {
 	emptyText?: string;
 }
 
-const CAROUSEL_NAV_CLASSES = "w-10 h-10 p-0 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full z-30 py-5";
+const CAROUSEL_NAV_CLASSES = "w-8h-8 bg-[hsl(349,43%,85%)] hover:shadow-none rounded-full z-30 flex items-center justify-center";
 
-/**
- * Reusable tariff plan carousel with loading skeleton
- * Used in appointment-dialog and call-dialog
- */
+
 export function TariffPlanCarousel({
 	plans,
 	isLoading,
@@ -61,17 +58,17 @@ export function TariffPlanCarousel({
 						type="button"
 						onClick={() => onSelectPlan(String(plan.id))}
 						className={cn(
-							"w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
+							"w-full py-1.5 px-1.5 rounded-xl text-center transition-all flex flex-col items-center justify-center min-h-12",
 							selectedPlan === String(plan.id)
 								? "bg-primary text-white"
 								: "bg-[#FFE4EA] text-primary"
 						)}
 					>
-						<p className="font-bold font-montserrat text-sm mb-2">{plan.name}</p>
-						<p className="text-sm font-montserrat font-medium mb-3">
+						<p className="font-bold font-montserrat text-xs mb-1">{plan.name}</p>
+						<p className="text-xs font-montserrat font-medium mb-1">
 							{plan.timeName}
 						</p>
-						<p className="font-bold font-montserrat text-sm">
+						<p className="font-bold font-montserrat text-xs">
 							{plan.price.toLocaleString()} so'm
 						</p>
 					</button>
@@ -83,12 +80,12 @@ export function TariffPlanCarousel({
 	return (
 		<Carousel className="w-full" opts={{ align: "start", slidesToScroll: 1 }}>
 			<CarouselPrevious
-				iconSize={24}
+				iconSize={18}
 				variant="customizable"
 				className={cn(CAROUSEL_NAV_CLASSES, "left-0 md:-left-4")}
 			/>
 			<CarouselNext
-				iconSize={24}
+				iconSize={18}
 				variant="customizable"
 				className={cn(CAROUSEL_NAV_CLASSES, "right-0 md:-right-2")}
 			/>
