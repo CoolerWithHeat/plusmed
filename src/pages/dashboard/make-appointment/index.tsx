@@ -1,6 +1,8 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
+import CalendarIcon from "@/components/icons/calendar";
 import {
 	InputGroup,
 	InputGroupAddon,
@@ -78,18 +80,30 @@ export default function MakeAppointmentPage() {
 					/>
 				</div>
 			</div>
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
-				{isLoading ? (
+			{isLoading ? (
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
 					<AppointmentCardSkeleton />
-				) : (
-					data?.appointmentResponses?.map((appointment) => (
+				</div>
+			) : data?.appointmentResponses?.length ? (
+				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
+					{data.appointmentResponses.map((appointment) => (
 						<AppointmentCard
 							key={appointment.appointmentId}
 							appointment={appointment}
 						/>
-					))
-				)}
-			</div>
+					))}
+				</div>
+			) : (
+				<EmptyPlaceholder>
+					<EmptyPlaceholder.Icon icon={<CalendarIcon className="fill-foreground" />} />
+					<EmptyPlaceholder.Title>
+						{t("dashboard.make-appointment.no-appointments")}
+					</EmptyPlaceholder.Title>
+					<EmptyPlaceholder.Description>
+						{t("dashboard.make-appointment.no-appointments-description")}
+					</EmptyPlaceholder.Description>
+				</EmptyPlaceholder>
+			)}
 		</div>
 	);
 }

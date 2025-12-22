@@ -749,7 +749,9 @@
 			"cancelled": "Отменённые",
 			"past": "Прошедшие",
 			"all": "Все",
-			"search": "Искать приемы"
+			"search": "Искать приемы", 
+			"no-appointments": "Нет приемов",
+			"no-appointments-description": "Нет приемов для вашего поиска"
 		},
 		"schedule-appointment": "Запись на прием",
 		"region": "Регион",

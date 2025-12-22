@@ -747,7 +747,9 @@
 			"cancelled": "Cancelled",
 			"past": "Past",
 			"all": "All",
-			"search": "Search appointments"
+			"search": "Search appointments",
+			"no-appointments": "No appointments found",
+			"no-appointments-description": "No appointments found for your search"
 		},
 		"schedule-appointment": "Schedule Appointment",
 		"region": "Region",
