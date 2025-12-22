@@ -739,6 +739,25 @@
 		"region": "Region",
 		"select-region": "Select region"
 	},
+	"creditCards": {
+		"manageCards": "Manage your payment cards",
+		"topUp": "Top Up",
+		"onlineConsultation": "Online consultation",
+		"cardNumberCopied": "Card number copied!",
+		"addNewCard": "Add New Card",
+		"insuranceCard": "APEX insurance card",
+		"cardName": "Card name",
+		"cardNamePlaceholder": "Enter card name",
+		"cardNumber": "Card number",
+		"cardNumberPlaceholder": "7634 8364 ____ ____",
+		"expiryDate": "Expiry date",
+		"expiryDatePlaceholder": "10/2_",
+		"mfo": "M F O",
+		"mfoPlaceholder": "Enter MFO",
+		"transitAccount": "Transit account number",
+		"transitAccountPlaceholder": "Enter transit account number",
+		"save": "Save"
+	},
 	"auth": {
 		"modal": {
 			"description": "Please login or register to get an online consultation",

@@ -742,6 +742,25 @@
 		"region": "Регион",
 		"select-region": "Выберите регион"
 	},
+	"creditCards": {
+		"manageCards": "Управляйте своими платежными картами",
+		"topUp": "Пополнить",
+		"onlineConsultation": "Онлайн консультация",
+		"cardNumberCopied": "Номер карты скопирован!",
+		"addNewCard": "Добавить новую карту",
+		"insuranceCard": "Страховая карта APEX",
+		"cardName": "Название карты",
+		"cardNamePlaceholder": "Введите название карты",
+		"cardNumber": "Номер карты",
+		"cardNumberPlaceholder": "7634 8364 ____ ____",
+		"expiryDate": "Срок действия",
+		"expiryDatePlaceholder": "10/2_",
+		"mfo": "М Ф О",
+		"mfoPlaceholder": "Введите МФО",
+		"transitAccount": "Транзитный счет",
+		"transitAccountPlaceholder": "Введите номер транзитного счета",
+		"save": "Сохранить"
+	},
 	"auth": {
 		"modal": {
 			"description": "Пожалуйста, войдите или зарегистрируйтесь, чтобы получить онлайн-консультацию",
