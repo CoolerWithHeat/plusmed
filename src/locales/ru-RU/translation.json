@@ -31,7 +31,10 @@
 		"cancel": "Отменить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",		"signOut": "Выйти",		"user": "Пользователь",
+		"confirm": "Подтвердить",
+		"signOut": "Выйти",
+		"user": "Пользователь",
+		"leader": "Лидер",
 		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
@@ -764,7 +767,31 @@
 		"mfoPlaceholder": "Введите МФО",
 		"transitAccount": "Транзитный счет",
 		"transitAccountPlaceholder": "Введите номер транзитного счета",
-		"save": "Сохранить"
+		"save": "Сохранить",
+		"insuranceNumber": "Номер страховки",
+		"insuranceNumberPlaceholder": "Введите номер страховки",
+		"verifyCard": "Подтвердите вашу карту",
+		"otpSentTo": "SMS код отправлен на {{phone}}",
+		"smsCode": "SMS код",
+		"enterSmsCode": "Введите SMS код",
+		"verify": "Подтвердить",
+		"resendCode": "Отправить повторно",
+		"errors": {
+			"insuranceNumberRequired": "Номер страховки обязателен",
+			"cardNameRequired": "Название карты обязательно",
+			"cardNumberInvalid": "Неверный номер карты",
+			"expiryDateInvalid": "Неверный срок действия",
+			"mfoRequired": "МФО обязателен",
+			"transitAccountRequired": "Транзитный счет обязателен",
+			"addCardFailed": "Не удалось добавить карту",
+			"verificationFailed": "Ошибка подтверждения",
+			"resendFailed": "Не удалось отправить код повторно"
+		},
+		"success": {
+			"insuranceCardAdded": "Страховая карта успешно добавлена",
+			"cardVerified": "Карта успешно подтверждена",
+			"codeSent": "Код подтверждения отправлен"
+		}
 	},
 	"auth": {
 		"modal": {
