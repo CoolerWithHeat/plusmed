@@ -16,6 +16,17 @@ interface ExpertCardActions {
 	onCall?: (id: number) => void;
 }
 
+function LeaderBadge() {
+	const { t } = useTranslation();
+	return (
+		<div className="absolute -top-3 -right-3 z-10">
+			<div className="bg-primary text-white text-[9px] font-bold w-8 h-8 rounded-full shadow-lg flex items-center justify-center border-2 border-white">
+				{t("common.leader", "Lider")}
+			</div>
+		</div>
+	);
+}
+
 export function ExpertCard({
 	expertInfo,
 	actions,
@@ -23,6 +34,7 @@ export function ExpertCard({
 	...rest
 }: ExpertCardProps) {
 	const { t } = useTranslation();
+	const isLeader = expertInfo?.isLeader;
 	
 	return (
 		<div
@@ -33,20 +45,26 @@ export function ExpertCard({
 			)}
 		>
 			<div className="flex gap-3">
-				<Avatar className="w-16 h-16 rounded-2xl shrink-0">
-					<AvatarImage
-						src={expertInfo?.profileImageUrl}
-						alt={expertInfo?.fullName}
-						className="object-cover"
-					/>
-					<AvatarFallback className="rounded-2xl bg-gray-200 text-gray-600 font-medium">
-						{expertInfo?.fullName
-							?.split(" ")
-							.map((n) => n[0])
-							.slice(0, 2)
-							.join("")}
-					</AvatarFallback>
-				</Avatar>
+				<div className="relative shrink-0">
+					{isLeader && <LeaderBadge />}
+					<Avatar className={cn(
+						"w-16 h-16 rounded-2xl",
+						isLeader && "ring-2 ring-primary ring-offset-2"
+					)}>
+						<AvatarImage
+							src={expertInfo?.profileImageUrl}
+							alt={expertInfo?.fullName}
+							className="object-cover"
+						/>
+						<AvatarFallback className="rounded-2xl bg-gray-200 text-gray-600 font-medium">
+							{expertInfo?.fullName
+								?.split(" ")
+								.map((n) => n[0])
+								.slice(0, 2)
+								.join("")}
+						</AvatarFallback>
+					</Avatar>
+				</div>
 				<div className="flex-1 flex flex-col justify-center min-w-0">
 					<div className="flex items-center justify-between gap-2">
 						<h3 className="text-base font-semibold text-gray-900 truncate">

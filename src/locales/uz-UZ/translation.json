@@ -33,6 +33,7 @@
 		"confirm": "Tasdiqlash",
 		"signOut": "Chiqish",
 		"user": "Foydalanuvchi",
+		"leader": "Lider",
 		"yil": "yil",
 		"months": {
 			"jan": "Yan",
@@ -794,7 +795,31 @@
 		"mfoPlaceholder": "MFO ni kiriting",
 		"transitAccount": "Tranzit hisob raqami",
 		"transitAccountPlaceholder": "Tranzit hisob raqamini kiriting",
-		"save": "Saqlash"
+		"save": "Saqlash",
+		"insuranceNumber": "Sug'urta raqami",
+		"insuranceNumberPlaceholder": "Sug'urta raqamini kiriting",
+		"verifyCard": "Kartangizni tasdiqlang",
+		"otpSentTo": "SMS kod {{phone}} raqamiga yuborildi",
+		"smsCode": "SMS kod",
+		"enterSmsCode": "SMS kodni kiriting",
+		"verify": "Tasdiqlash",
+		"resendCode": "Qayta yuborish",
+		"errors": {
+			"insuranceNumberRequired": "Sug'urta raqami kiritilishi shart",
+			"cardNameRequired": "Karta nomi kiritilishi shart",
+			"cardNumberInvalid": "Karta raqami noto'g'ri",
+			"expiryDateInvalid": "Yaroqlilik muddati noto'g'ri",
+			"mfoRequired": "MFO kiritilishi shart",
+			"transitAccountRequired": "Tranzit hisob raqami kiritilishi shart",
+			"addCardFailed": "Karta qo'shishda xatolik yuz berdi",
+			"verificationFailed": "Tasdiqlashda xatolik yuz berdi",
+			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi"
+		},
+		"success": {
+			"insuranceCardAdded": "Sug'urta kartasi muvaffaqiyatli qo'shildi",
+			"cardVerified": "Karta muvaffaqiyatli tasdiqlandi",
+			"codeSent": "Tasdiqlash kodi yuborildi"
+		}
 	},
 	"company-registration": {
 		"title": "Kompaniyani ro‘yxatdan o‘tkazish",
