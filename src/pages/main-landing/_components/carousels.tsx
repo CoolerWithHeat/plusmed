@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import {
 	Card,
 	CardContent,
@@ -9,9 +10,15 @@ import {
 } from "@/components";
 import type { ISpecialities } from "@/types/specialities";
 import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
-import { useNavigate } from "react-router-dom";
 
-export default function Carousels({ specialists, isLoading }: { specialists: Array<ISpecialities>; isLoading: boolean }) {
+export default function Carousels({
+	specialists,
+	isLoading,
+}: {
+	specialists: Array<ISpecialities>;
+	isLoading: boolean;
+	carouselControlVariant?: "customizable" | "default";
+}) {
 	const navigate = useNavigate();
 
 	if (isLoading) {
@@ -30,63 +37,68 @@ export default function Carousels({ specialists, isLoading }: { specialists: Arr
 	}
 
 	return (
-		<div>
-			<div className="relative">
-				<Carousel
-					className="w-full"
-					opts={{
-						align: "start",
-						loop: true,
-						slidesToScroll: "auto",
-						axis: "x",
-						breakpoints: {
-							"(min-width: 768px)": {
-								slidesToScroll: 1,
-							},
+		<div className="relative">
+			<Carousel
+				className="w-full"
+				opts={{
+					align: "start",
+					loop: true,
+					slidesToScroll: "auto",
+					axis: "x",
+					breakpoints: {
+						"(min-width: 768px)": {
+							slidesToScroll: 1,
 						},
-					}}
-				>
-					<CarouselContent className="-ml-2 md:-ml-4 gap-x-5 pl-4 md:pl-8 last:pl-5">
-						{specialists.map((specialty) => (
-							<CarouselItem key={specialty.id} className="select-none basis-auto w-[120px] h-[120px] pl-2 md:pl-4 my-2">
-								<Card onClick={() => navigate({
-									pathname: "/specialists",
-									search: `?profession=${specialty.code}`,
-								})}
-									className="w-[120px] h-[120px] rounded-3xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4">
-									<CardContent className="p-0 flex flex-col items-center justify-between h-full">
-										<div className="w-10 h-10  flex items-center justify-center rounded-full transition-colors duration-300">
-											<img
-												src={getIconForSpecialtyCode(specialty.code)}
-												alt={specialty.name}
-												className="w-full h-full object-cover"
-												loading="lazy"
-											/>
-										</div>
-										<h5
-											title={specialty.name}
-											className="text-center w-full line-clamp-2 text-xs text-text-saturation transition-colors duration-300 font-medium font-montserrat mt-1 text-wrap px-1"
-										>
-											{specialty.name}
-										</h5>
-									</CardContent>
-								</Card>
-							</CarouselItem>
-						))}
-					</CarouselContent>
+					},
+				}}
+			>
+				<CarouselContent className="-ml-2 md:-ml-4 gap-x-5 pl-4 md:pl-8 last:pl-5">
+					{specialists.map((specialty) => (
+						<CarouselItem
+							key={specialty.id}
+							className="select-none basis-auto w-[120px] h-[125px] pl-2 md:pl-4 my-2"
+						>
+							<Card
+								onClick={() =>
+									navigate({
+										pathname: "/specialists",
+										search: `?profession=${specialty.code}`,
+									})
+								}
+								className="w-[120px] h-[125px] rounded-xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4"
+							>
+								<CardContent className="p-0 flex flex-col items-center justify-between h-full">
+									<div className="w-10 h-10  flex items-center justify-center rounded-full transition-colors duration-300">
+										<img
+											src={getIconForSpecialtyCode(specialty.code)}
+											alt={specialty.name}
+											className="w-full h-full object-cover"
+											loading="lazy"
+										/>
+									</div>
+									<h5
+										title={specialty.name}
+										className="text-center w-full line-clamp-2 px-3 pt-2 text-sm text-text-saturation transition-colors duration-300 font-medium font-montserrat mt-1 text-wrap break-words word-break"
+									>
+										{specialty.name}
+									</h5>
+								</CardContent>
+							</Card>
+						</CarouselItem>
+					))}
+				</CarouselContent>
 
-					<CarouselPrevious
-						iconSize={24}
-						variant={"customizable"}
-						className="left-0 md:-left-6 w-10 h-10 p-0  bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
-					/>
-					<CarouselNext
-						iconSize={24}
-						variant={"customizable"}
-						className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
-					/>
-				</Carousel>
-			</div>
+				<CarouselPrevious
+					iconSize={24}
+					variant={"customizable"}
+					className="left-0 md:-left-6 w-10 h-10 p-0  bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+				/>
+				<CarouselNext
+					iconSize={24}
+					variant={"customizable"}
+					className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+				/>
+			</Carousel>
 		</div>
 	);
 }

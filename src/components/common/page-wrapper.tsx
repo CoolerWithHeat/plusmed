@@ -5,5 +5,5 @@ interface PageWrapperProps {
 	className?: string;
 }
 export default function PageWrapper({ children }: PageWrapperProps) {
-	return <div className="py-2">{children}</div>;
+	return <div className="py-6">{children}</div>;
 }

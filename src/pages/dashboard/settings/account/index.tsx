@@ -1,7 +1,7 @@
 import { ContentSection } from '../_components/content-section'
 import { AccountForm } from './account-form'
 
-export function SettingsAccount() {
+export default function SettingsAccount() {
   return (
     <ContentSection
       title='Account'
