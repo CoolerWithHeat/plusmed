@@ -2,7 +2,12 @@
 import { useState } from "react";
 import { TreatmentsService } from "@/services/treatments";
 import { useTranslation } from "react-i18next";
-
+import {
+  TooltipContent,
+  TooltipTrigger,
+  Tooltip,
+} from "@radix-ui/react-tooltip";
+import { ChevronUp } from "lucide-react";
 
 interface TreatmentListProps {
   selectedLetter: string;
@@ -16,7 +21,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
     isLoading,
     error,
   } = new TreatmentsService().useFetchTreatmentsList();
-     const { t } = useTranslation();
+  const { t } = useTranslation();
 
   const [expandedLetter, setExpandedLetter] = useState<string | null>(null);
 
@@ -66,15 +71,36 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
               <div className="flex justify-between mr-4">
                 <h4 className="font-semibold text-lg">{treatment.letter}</h4>
                 {links.length > VISIBLE_LINKS_COUNT && (
-                  <button type="button"   className="text-base font-semibold mt-1"
-                    onClick={() => setExpandedLetter(isExpanded ? null : treatment.letter)
-                    }>
+                  <button
+                    type="button"
+                    className="text-base font-semibold mt-1"
+                    onClick={() =>
+                      setExpandedLetter(isExpanded ? null : treatment.letter)
+                    }
+                  >
                     {isExpanded ? (
-                      <button className="text-primary " type="button">
-                        {t("landing-parts.treatments.close-button")}
-                      </button>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <button type="button" className="ml-2">
+                            <ChevronUp className="text-primary" />
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p > {t("landing-parts.treatments.close-button")}</p>
+                        </TooltipContent>
+                      </Tooltip>
                     ) : (
-                      <button type={"button"}>{t("landing-parts.treatments.open-button")} ({hiddenCount})</button>
+                      <Tooltip>
+                        <TooltipTrigger asChild  className="flex gap-1">
+                          <button type="button" className="ml-2">
+                            <ChevronUp className="" /> (
+                            {hiddenCount})
+                          </button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p> {t("landing-parts.treatments.open-button")}</p>
+                        </TooltipContent>
+                      </Tooltip>
                     )}
                   </button>
                 )}
