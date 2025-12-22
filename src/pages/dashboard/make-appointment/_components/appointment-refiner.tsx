@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import TabContent from "../page/page-select";
+import { useTranslation } from "react-i18next";
 
 export interface TabItem {
   label: string;
   value: string;
 }
 
-export const TABS: TabItem[] = [
-  { label: "Yangi so'rovlar", value: "income" }, 
-  { label: "Kelgusi", value: "kelgusi" },
-  { label: "Rad etilgan", value: "rad" },
-  { label: "Bekor qilingan", value: "bekor" },
-  { label: "O'tgan", value: "otgan" },
-  { label: "Barcha", value: "barcha" },
+export const getTabs = (t: (key: string) => string): TabItem[] => [
+  { label: t("dashboard.make-appointment.new-requests"), value: "income" },
+  { label: t("dashboard.make-appointment.upcoming"), value: "upcoming" },
+  { label: t("dashboard.make-appointment.rejected"), value: "rejected" },
+  { label: t("dashboard.make-appointment.cancelled"), value: "cancelled" },
+  { label: t("dashboard.make-appointment.past"), value: "past" },
+  { label: t("dashboard.make-appointment.all"), value: "all" },
 ];
+
 
 interface SelectProps {
   selected?: string;
@@ -22,6 +24,8 @@ interface SelectProps {
 }
 
 const AppointmentRefiner: React.FC<SelectProps> = ({ selected, defaultSelected, onSelected }) => {
+  const { t } = useTranslation();
+  const TABS = getTabs(t);
   const [active, setActive] = useState<string>(selected || defaultSelected || TABS[0].value);
   const containerRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -50,14 +54,9 @@ const AppointmentRefiner: React.FC<SelectProps> = ({ selected, defaultSelected, 
 
   return (
     <div className="space-y-4">
-      <div
-        ref={containerRef}
-        className="relative flex gap-1 bg-gray-100 rounded-xl p-1 w-fit"
-      >
-        <div
-          className="absolute top-1 h-[calc(100%-0.5rem)] bg-white rounded-lg transition-all duration-300"
-          style={{ width: style.width, left: style.left }}
-        />
+      <div ref={containerRef} className="relative flex gap-1 bg-gray-100 rounded-xl p-1 w-fit" >
+        <div className="absolute top-1 h-[calc(100%-0.5rem)] bg-white rounded-lg transition-all duration-300" style={{ width: style.width, left: style.left }} />
+
         {TABS.map((tab) => (
           <button
             type="button"
@@ -73,6 +72,8 @@ const AppointmentRefiner: React.FC<SelectProps> = ({ selected, defaultSelected, 
             {tab.label}
           </button>
         ))}
+
+
       </div>
 
       <TabContent active={active} />

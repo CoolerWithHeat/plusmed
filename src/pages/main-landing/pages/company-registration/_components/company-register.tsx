@@ -132,10 +132,8 @@ const CompanyRegister = () => {
   return (
     <div className="flex justify-center py-10">
       <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col w-full max-w-lg space-y-8"
-        >
+        <form onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col w-full max-w-lg space-y-8" >
           <div className="flex justify-center text-2xl font-semibold font-montserrat">
             <h1>{t("company-registration.title")}</h1>
           </div>
@@ -148,7 +146,7 @@ const CompanyRegister = () => {
               Error: {error?.message || "Failed to submit form"}
             </div>
           )}
-
+{/* тип компани */}
           <FormField
             control={form.control}
             name="companyType"
@@ -160,10 +158,7 @@ const CompanyRegister = () => {
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className="w-full !bg-white">
-                      <SelectValue
-                        placeholder={t(
-                          "company-registration.companyType.placeholder"
-                        )}
+                      <SelectValue placeholder={t("company-registration.companyType.placeholder" )}
                         className="!bg-white"
                       />
                     </SelectTrigger>
@@ -186,7 +181,7 @@ const CompanyRegister = () => {
               </FormItem>
             )}
           />
-
+          {/* названия компани */}
           <FormField
             control={form.control}
             name="companyName"
@@ -197,9 +192,11 @@ const CompanyRegister = () => {
                 </FormLabel>
                 <FormControl>
                   <Input
+
                     className="bg-white"
                     id="company-name"
                     type="text"
+                     placeholder={t("company-registration.companyName.placeholder")}
                     {...field}
                   />
                 </FormControl>
@@ -207,17 +204,18 @@ const CompanyRegister = () => {
               </FormItem>
             )}
           />
-
+            {/* Heading / SloganHeading / Slogan */}
           <FormField
             control={form.control}
             name="heading"
             render={({ field }) => (
               <FormItem>
                 <FormLabel htmlFor="heading">
-                  {t("company-registration.heading.label")}
+                  {t("company-registration.heading.placeholder")}
                 </FormLabel>
                 <FormControl>
                   <Input
+                    placeholder={t("company-registration.heading.placeholder")}
                     id="heading"
                     className="bg-white"
                     type="text"
@@ -268,7 +266,7 @@ const CompanyRegister = () => {
                   {t("company-registration.officeAddress.label")}
                 </FormLabel>
                 <FormControl className="bg-white">
-                  <Input id="office-address" type="text" {...field} />
+                  <Input id="office-address" placeholder= {t("company-registration.officeAddress.placeholder")} type="text" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -335,6 +333,8 @@ const CompanyRegister = () => {
                 </FormLabel>
                 <FormControl className="bg-white">
                   <PhoneInput
+                  placeholder="99 999 99 99"
+
                     className="w-full "
                     variant={"outline"}
                     {...field}
@@ -392,6 +392,7 @@ const CompanyRegister = () => {
                       id="inn"
                       type="text"
                       inputMode="numeric"
+                       placeholder={t("company-registration.legalInfo.placeholderINN")}
                       {...field}
                     />
                   </FormControl>
@@ -409,7 +410,7 @@ const CompanyRegister = () => {
                     {t("company-registration.legalInfo.ogrn")}
                   </FormLabel>
                   <FormControl className="bg-white">
-                    <Input id="ogrn" type="text" {...field} />
+                    <Input id="ogrn" type="text" {...field}  placeholder={t("company-registration.legalInfo.placeholderOGRN")}/>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -428,7 +429,7 @@ const CompanyRegister = () => {
                     <Input
                       id="legal-name"
                       type="text"
-                      placeholder='e.g., ООО "Company Name"'
+                      placeholder={t("company-registration.legalInfo.placeholderLegalName")}
                       {...field}
                     />
                   </FormControl>

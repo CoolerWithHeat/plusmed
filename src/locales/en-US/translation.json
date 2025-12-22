@@ -735,9 +735,14 @@
 			"quick": "Quick Access",
 			"doctors": "My doctors"
 		},
-
 		"make-appointment": {
-            
+			"new-requests": "New Requests",
+			"upcoming": "Upcoming",
+			"rejected": "Rejected",
+			"cancelled": "Cancelled",
+			"past": "Past",
+			"all": "All",
+			"search": "Search appointments"
 		},
 		"schedule-appointment": "Schedule Appointment",
 		"region": "Region",
@@ -827,17 +832,20 @@
 			"pharmacies": "Pharmacies"
 		},
 		"companyName": {
-			"label": "Company Name"
+			"label": "Company",
+			"placeholder": "Company Name"
 		},
 		"heading": {
-			"label": "Heading / Slogan"
+			"label": "Heading / Slogan",
+			"placeholder": "Write a headline / slogan"
 		},
 		"website": {
 			"label": "Website Address",
 			"placeholder": "example.com"
 		},
 		"officeAddress": {
-			"label": "Office Address"
+			"label": "Office Address",
+			"placeholder": "Write a office Address"
 		},
 		"businessHours": {
 			"title": "Business Hours",
@@ -856,7 +864,10 @@
 			"title": "Legal Information",
 			"inn": "INN (Tax Identification Number)",
 			"ogrn": "OGRN (Primary State Registration Number)",
-			"legalName": "Legal Name"
+			"legalName": "Legal Name",
+			"placeholderLegalName": "e.g., ООО \"Company Name\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
 		},
 		"button": {
 			"UploadCer": "Upload Certificates",
@@ -877,6 +888,21 @@
 		"messages": {
 			"success": "Company profile created successfully!",
 			"error": "Failed to create company profile. Please try again"
+		},
+		"error": {
+			"companyTypeRequired": "Company type is required",
+			"companyNameMin": "Company name must be at least 2 characters",
+			"headingOptional": "Heading",
+			"websiteInvalid": "Please enter a valid URL",
+			"officeAddressMin": "Office address must be at least 5 characters",
+			"phoneInvalid": "Phone number is invalid",
+			"emailInvalid": "Please enter a valid email address",
+			"innMin": "INN must be at least 10 digits",
+			"innMax": "INN must not exceed 12 digits",
+			"ogrnMin": "OGRN must be at least 13 digits",
+			"legalNameMin": "Legal name must be at least 2 characters",
+			"descriptionMin": "Description must be at least 20 characters",
+			"acceptTermsRequired": "You must accept the terms and conditions"
 		}
 	},
 	"contacts-page": {
