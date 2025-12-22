@@ -7,7 +7,7 @@ export interface TabItem {
 }
 
 export const TABS: TabItem[] = [
-  { label: "Yangi so'rovlar", value: "income" },
+  { label: "Yangi so'rovlar", value: "income" }, 
   { label: "Kelgusi", value: "kelgusi" },
   { label: "Rad etilgan", value: "rad" },
   { label: "Bekor qilingan", value: "bekor" },

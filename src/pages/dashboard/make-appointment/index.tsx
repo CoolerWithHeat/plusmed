@@ -4,7 +4,7 @@ import AppointmentRefiner from "./_components/appointment-refiner";
 
 export default function MakeAppointmentPage() {
   return (
-    <div className="bg-white border border-gray-200 p-4 rounded-xl space-y-5">
+    <div className="bg-background border border-gray-200 p-4 rounded-xl space-y-5">
       <div className="flex justify-between">
         <form className="relative w-[324px]">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
