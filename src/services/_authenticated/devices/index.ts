@@ -9,7 +9,7 @@ export class DevicesService {
 		return response.data;
 	}
 
-	public static async deleteTrustedDevice(id: string) {
+	public static async deleteTrustedDevice(id: number) {
 		const response = await apiConfig.delete(`/agent/${id}`);
 		return response.data;
 	}
@@ -23,7 +23,7 @@ export class DevicesService {
 
 	public useDeleteTrustedDevice() {
 		return useMutation({
-			mutationFn: (id: string) => DevicesService.deleteTrustedDevice(id),
+			mutationFn: (id: number) => DevicesService.deleteTrustedDevice(id),
 		});
 	}
 }

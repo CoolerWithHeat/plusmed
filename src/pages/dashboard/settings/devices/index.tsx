@@ -1,17 +1,51 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import { Globe, Monitor, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { Card } from "@/components";
+import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
 import { DevicesService } from "@/services/_authenticated/devices";
 import type { IDevice } from "@/types/_authentificated/devices";
 import { ContentSection } from "../_components/content-section";
 
-const { useFetchDevices } = new DevicesService();
+const { useFetchDevices, useDeleteTrustedDevice } = new DevicesService();
 export default function LinkedDevices() {
 	const { data: devices, isLoading } = useFetchDevices();
+	const { mutateAsync: deleteDevice, isPending } = useDeleteTrustedDevice();
+	const queryClient = useQueryClient();
 
-	if (isLoading) return <div>Loading...</div>;
+	const confirm = useConfirm();
+	const { t } = useTranslation();
 
 	const handleDelete = (id: number) => {
-		console.log(id);
+		confirm({
+			title: "Delete Device",
+			body: "Are you sure you want to delete this device?",
+			actionButton: "Delete",
+			cancelButton: "Cancel",
+			isPending,
+		}).then(() => {
+			deleteDevice(id, {
+				onSuccess: (res) => {
+					queryClient.invalidateQueries({
+						queryKey: ["devices"],
+					});
+
+					if (res.status === 400 && !res.success) {
+						toast.error(res.message);
+						return;
+					}
+
+					toast.success(t("Device deleted successfully"));
+				},
+				onError: (err) => {
+					if (err instanceof AxiosError) {
+						toast.error(err.response?.data.message);
+					}
+				},
+			});
+		});
 	};
 
 	return (
@@ -20,15 +54,23 @@ export default function LinkedDevices() {
 			desc="View all registered devices and their details"
 		>
 			<Card className="overflow-hidden p-0">
-				<div className="divide-y">
-					{devices?.data?.map((device) => (
-						<RegisteredDeviceCard
-							key={device.id}
-							{...device}
-							onDelete={handleDelete}
-						/>
-					))}
-				</div>
+				{isLoading ? (
+					<DevicesLoadingSkeleton />
+				) : devices?.data && devices.data.length > 0 ? (
+					<div className="divide-y">
+						{devices.data.map((device) => (
+							<RegisteredDeviceCard
+								key={device.id}
+								{...device}
+								onDelete={handleDelete}
+							/>
+						))}
+					</div>
+				) : (
+					<div className="py-8 text-center">
+						<p className="text-muted-foreground">No registered devices found</p>
+					</div>
+				)}
 			</Card>
 		</ContentSection>
 	);
@@ -86,6 +128,35 @@ function RegisteredDeviceCard({
 					<Trash2 className="h-4 w-4" />
 				</button>
 			</div>
+		</div>
+	);
+}
+
+function DevicesLoadingSkeleton() {
+	return (
+		<div className="divide-y">
+			{[...Array(3)].map((_, index) => (
+				<div
+					key={index}
+					className="flex items-center justify-between gap-4 py-3 px-4 border-b animate-pulse"
+				>
+					<div className="flex items-center gap-3 flex-1 min-w-0">
+						<div className="h-4 w-4 bg-muted rounded shrink-0" />
+						<div className="flex flex-col gap-0.5 min-w-0 flex-1">
+							<div className="h-4 bg-muted rounded w-3/4" />
+							<div className="flex items-center gap-3">
+								<div className="h-3 w-16 bg-muted rounded" />
+								<div className="h-3 w-24 bg-muted rounded" />
+							</div>
+						</div>
+					</div>
+
+					<div className="flex items-center gap-3 shrink-0">
+						<div className="h-3 w-24 bg-muted rounded" />
+						<div className="h-8 w-8 bg-muted rounded" />
+					</div>
+				</div>
+			))}
 		</div>
 	);
 }

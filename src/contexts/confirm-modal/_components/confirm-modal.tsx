@@ -5,7 +5,6 @@ import {
 	Dialog,
 	DialogContent,
 	DialogDescription,
-	DialogFooter,
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
@@ -55,24 +54,22 @@ export const ConfirmModal = memo(function ConfirmModal({
 					</div>
 				)}
 
-				<DialogFooter className="flex gap-3 border-t p-4">
+				<div className="flex gap-3 w-full p-4 items-center justify-center">
 					<Button
 						variant="outline"
 						disabled={params.cancelActionDisabled}
 						onClick={onCancel}
-						className="w-full"
 						isLoading={params.isPending}
 					>
 						{params.cancelButton}
 					</Button>
 					<Button
-						className="w-full"
 						onClick={onConfirm}
 						isLoading={params.isPending}
 					>
 						{params.actionButton || "Confirm"}
 					</Button>
-				</DialogFooter>
+				</div>
 			</DialogContent>
 		</Dialog>
 	);
