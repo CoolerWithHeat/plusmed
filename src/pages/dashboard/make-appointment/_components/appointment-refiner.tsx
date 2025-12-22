@@ -8,12 +8,11 @@ export interface TabConfig {
 }
 
 export const getTabConfigs = (translate: TFunction): TabConfig[] => [
-  { label: translate("dashboard.make-appointment.all"), value: "all" },
-  { label: translate("dashboard.make-appointment.new-requests"), value: "newRequests" },
-  { label: translate("dashboard.make-appointment.upcoming"), value: "upcoming" },
-  { label: translate("dashboard.make-appointment.rejected"), value: "rejected" },
-  { label: translate("dashboard.make-appointment.cancelled"), value: "cancelled" },
-  { label: translate("dashboard.make-appointment.past"), value: "past" },
+  { label: translate("dashboard.make-appointment.new-requests"), value: "PENDING" },
+  { label: translate("dashboard.make-appointment.upcoming"), value: "APPROVED" },
+  { label: translate("dashboard.make-appointment.rejected"), value: "REJECTED" },
+  { label: translate("dashboard.make-appointment.cancelled"), value: "CANCELED" },
+  { label: translate("dashboard.make-appointment.past"), value: "COMPLETE" },
 ];
 
 interface AppointmentRefinerProps {
