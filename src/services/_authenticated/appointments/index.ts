@@ -1,5 +1,4 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
 import type { IAppointment } from "@/types/_authentificated/appointment";
 
@@ -7,10 +6,6 @@ interface IAppointmentParams {
 	status: string;
 	page: string;
 	pageSize: string;
-}
-
-interface IAppointmentResponse {
-	appointmentResponses: Array<IAppointment>;
 }
 
 interface IInfiniteQueryParams {
@@ -22,7 +17,15 @@ export class AppointmentsService {
 	private static readonly APPOINTMENT_LIST_URL = "/doctor/appointment-list";
 
 	// Static method for regular pagination
-	public static async fetchAppointments(params: IAppointmentParams): Promise<ApiResponse<IAppointmentResponse>> {
+	public static async fetchAppointments(params: IAppointmentParams): Promise<{
+		success: boolean;
+		message?: string;
+		timestamp?: string;
+		statusName?: string;
+		totalPages?: number;
+
+		appointmentResponses: Array<IAppointment>;
+	}> {
 		const { status, page, pageSize } = params;
 
 		const url = `${AppointmentsService.APPOINTMENT_LIST_URL}/${status}`;
@@ -57,7 +60,15 @@ export class AppointmentsService {
 
 	// Hook for regular pagination
 	public useFetchAppointments(params: IAppointmentParams) {
-		return useQuery<ApiResponse<IAppointmentResponse>>({
+		return useQuery<{
+			success: boolean;
+			message?: string;
+			timestamp?: string;
+			statusName?: string;
+			totalPages?: number;
+
+			appointmentResponses: Array<IAppointment>;
+		}>({
 			queryKey: ["appointments", params],
 			queryFn: () => AppointmentsService.fetchAppointments(params),
 		});

@@ -10,6 +10,7 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { AppointmentsService } from "@/services/_authenticated/appointments";
+import { AppointmentCard } from "./_components/appointment-card";
 import AppointmentRefiner from "./_components/appointment-refiner";
 
 const { useFetchAppointments } = new AppointmentsService();
@@ -17,7 +18,7 @@ const { useFetchAppointments } = new AppointmentsService();
 export default function MakeAppointmentPage() {
 	const { t } = useTranslation();
 	const { page, take } = usePagination();
-	const [status, setStatus] = useState<string>("APPROVED");
+	const [status, setStatus] = useState<string>("PENDING");
 
 	const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -71,14 +72,23 @@ export default function MakeAppointmentPage() {
 
 				<div className="hidden lg:block">
 					<AppointmentRefiner
-						defaultTab="APPROVED"
+						defaultTab="PENDING"
 						selectedTab={status}
 						onTabChange={(value) => setStatus(value)}
 					/>
 				</div>
 			</div>
 			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
-				{isLoading ? <AppointmentCardSkeleton /> : null}
+				{isLoading ? (
+					<AppointmentCardSkeleton />
+				) : (
+					data?.appointmentResponses?.map((appointment) => (
+						<AppointmentCard
+							key={appointment.appointmentId}
+							appointment={appointment}
+						/>
+					))
+				)}
 			</div>
 		</div>
 	);
