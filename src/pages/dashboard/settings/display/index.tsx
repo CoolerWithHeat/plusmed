@@ -1,12 +1,16 @@
 
 import { ContentSection } from '../_components/content-section'
 import { DisplayForm } from './display-form'
+import { useTranslation } from "react-i18next";
+
 
 export default function SettingsDisplay() {
+  		const { t } = useTranslation();
+
   return (
     <ContentSection
-      title='Display'
-      desc="Turn items on or off to control what's displayed in the app."
+      title={t('dashboard.linkedDevices.displayForm.display')}
+      desc={t('dashboard.linkedDevices.displayForm.desc')}
     >
       <DisplayForm />
     </ContentSection>

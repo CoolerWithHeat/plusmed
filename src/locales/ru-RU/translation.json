@@ -31,7 +31,12 @@
 		"cancel": "Отменить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",		"signOut": "Выйти",		"user": "Пользователь",
+		"confirm": "Подтвердить",
+		"signOut": "Выйти",
+		"user": "Пользователь",
+
+		"leader": "Лидер",
+
 		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
@@ -674,7 +679,6 @@
 			"manufacturer": "Компания",
 			"code_atx": "Код ATX",
 			"package": "Количество в упаковке",
-
 			"sort": {
 				"title": "Cортировка лекарств",
 				"selectLabel": "Выбори",
@@ -743,6 +747,46 @@
 			"quick": "Быстрый переход",
 			"doctors": "Мои врачи"
 		},
+		"make-appointment": {
+			"new-requests": "Новые заявки",
+			"upcoming": "Предстоящие",
+			"rejected": "Отклонённые",
+			"cancelled": "Отменённые",
+			"past": "Прошедшие",
+			"all": "Все",
+			"search": "Искать приемы", 
+			"no-appointments": "Нет приемов",
+			"no-appointments-description": "Нет приемов для вашего поиска"
+		},
+		"linkedDevices": {
+			"devices": {
+				"title": "Зарегистрированные устройства пользователя",
+				"description": "Просмотр всех зарегистрированных устройств и их данных",
+				"empty": "Зарегистрированные устройства не найдены",
+				"deleteTitle": "Удалить устройство",
+				"deleteBody": "Вы уверены, что хотите удалить это устройство?",
+				"deleteAction": "Удалить",
+				"cancelAction": "Отмена",
+				"deleteSuccess": "Устройство успешно удалено",
+				"deleteAria": "Удалить устройство"
+			},
+			"displayForm": {
+				"sidebar": "Боковая панель",
+				"description": "Выберите элементы, которые хотите отображать на боковой панели.",
+				"errorRequired": "Вы должны выбрать хотя бы один элемент.",
+				"items": {
+					"recents": "Недавние",
+					"home": "Главная",
+					"applications": "Приложения",
+					"desktop": "Рабочий стол",
+					"downloads": "Загрузки",
+					"documents": "Документы"
+				},
+				"updateButton": "Обновить отображение",
+				"display": "Отображение",
+				"desc": "Включайте или выключайте элементы, чтобы контролировать, что отображается в приложении."
+			}
+		},
 		"schedule-appointment": "Запись на прием",
 		"region": "Регион",
 		"select-region": "Выберите регион"
@@ -764,7 +808,31 @@
 		"mfoPlaceholder": "Введите МФО",
 		"transitAccount": "Транзитный счет",
 		"transitAccountPlaceholder": "Введите номер транзитного счета",
-		"save": "Сохранить"
+		"save": "Сохранить",
+		"insuranceNumber": "Номер страховки",
+		"insuranceNumberPlaceholder": "Введите номер страховки",
+		"verifyCard": "Подтвердите вашу карту",
+		"otpSentTo": "SMS код отправлен на {{phone}}",
+		"smsCode": "SMS код",
+		"enterSmsCode": "Введите SMS код",
+		"verify": "Подтвердить",
+		"resendCode": "Отправить повторно",
+		"errors": {
+			"insuranceNumberRequired": "Номер страховки обязателен",
+			"cardNameRequired": "Название карты обязательно",
+			"cardNumberInvalid": "Неверный номер карты",
+			"expiryDateInvalid": "Неверный срок действия",
+			"mfoRequired": "МФО обязателен",
+			"transitAccountRequired": "Транзитный счет обязателен",
+			"addCardFailed": "Не удалось добавить карту",
+			"verificationFailed": "Ошибка подтверждения",
+			"resendFailed": "Не удалось отправить код повторно"
+		},
+		"success": {
+			"insuranceCardAdded": "Страховая карта успешно добавлена",
+			"cardVerified": "Карта успешно подтверждена",
+			"codeSent": "Код подтверждения отправлен"
+		}
 	},
 	"auth": {
 		"modal": {
@@ -835,17 +903,20 @@
 			"pharmacies": "Аптеки"
 		},
 		"companyName": {
-			"label": "Название компании"
+			"label": "Компания",
+			"placeholder": "Напишите название компании"
 		},
 		"heading": {
-			"label": "Заголовок / Слоган"
+			"label": "Заголовок / Слоган",
+			"placeholder": "Напишите Заголовок / Слоган"
 		},
 		"website": {
 			"label": "Адрес сайта",
 			"placeholder": "example.com"
 		},
 		"officeAddress": {
-			"label": "Адрес офиса"
+			"label": "Адрес офиса",
+			"placeholder": "Напишите aдрес офиса"
 		},
 		"businessHours": {
 			"title": "Часы работы",
@@ -864,7 +935,10 @@
 			"title": "Юридическая информация",
 			"inn": "ИНН (Идентификационный номер налогоплательщика)",
 			"ogrn": "ОГРН (Основной государственный регистрационный номер)",
-			"legalName": "Юридическое название"
+			"legalName": "Юридическое название",
+			"placeholderLegalName": "e.g., ООО \"Название компании\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
 		},
 		"description": {
 			"label": "Описание",
@@ -885,6 +959,21 @@
 		"messages": {
 			"success": "Профиль компании успешно создан!",
 			"error": "Не удалось создать профиль компании. Пожалуйста, попробуйте снова"
+		},
+		"error": {
+			"companyTypeRequired": "Тип компании обязателен",
+			"companyNameMin": "Название компании должно содержать минимум 2 символа",
+			"headingOptional": "Заголовок",
+			"websiteInvalid": "Пожалуйста, введите корректный URL",
+			"officeAddressMin": "Адрес офиса должен содержать минимум 5 символов",
+			"phoneInvalid": "Неверный номер телефона",
+			"emailInvalid": "Пожалуйста, введите корректный email адрес",
+			"innMin": "ИНН должен содержать минимум 10 цифр",
+			"innMax": "ИНН не должен превышать 12 цифр",
+			"ogrnMin": "ОГРН должен содержать минимум 13 цифр",
+			"legalNameMin": "Юридическое название должно содержать минимум 2 символа",
+			"descriptionMin": "Описание должно содержать минимум 20 символов",
+			"acceptTermsRequired": "Вы должны принять условия и правила"
 		}
 	},
 	"contacts-page": {

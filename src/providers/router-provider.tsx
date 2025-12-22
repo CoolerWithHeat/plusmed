@@ -86,6 +86,9 @@ const SettingsNotificationsPage = lazy(
 const SettingsDisplayPage = lazy(
 	() => import("@/pages/dashboard/settings/display"),
 );
+const SettingsDevicesPage = lazy(
+	() => import("@/pages/dashboard/settings/devices"),
+);
 // Errors
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
@@ -201,6 +204,10 @@ export function RouterProvider() {
 									<Route
 										path="display"
 										element={<SettingsDisplayPage />}
+									/>
+									<Route
+										path="devices"
+										element={<SettingsDevicesPage />}
 									/>
 								</Route>
 							</Route>
