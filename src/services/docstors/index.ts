@@ -1,5 +1,5 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type { Doctor, GetDoctorsResponse } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
@@ -12,8 +12,8 @@ interface IFetchDoctorsBySearchParams {
 	maxFee: number | null;
 	minFee: number | null;
 	name: string;
-	page: number;
-	pageSize: number;
+	page: string | number;
+	pageSize: string | number;
 	rating: number;
 	sort: number;
 	specialityCode: Array<string>;
@@ -85,6 +85,30 @@ export class DoctorsAPI {
 			mutationKey: ["doctors-get-all"],
 			mutationFn: (params: Partial<IFetchDoctorsBySearchParams>) =>
 				DoctorsAPI.fetchDoctors(params),
+		});
+	}
+
+	public useFetchDoctorsByFilterInfiniteScroll(
+		filters: Partial<IFetchDoctorsBySearchParams>,
+	) {
+		return useInfiniteQuery({
+			queryKey: ["doctors-get-all-inifinite", filters],
+			queryFn: ({ pageParam }) =>
+				DoctorsAPI.fetchDoctors({
+					...filters,
+					page: pageParam,
+				}),
+			getNextPageParam: (lastPage: GetDoctorsResponse) => {
+				let currentPage = Number(lastPage.page || 1);
+				const totalPages = Number(lastPage.totalPages);
+				console.log(currentPage, totalPages);
+				if (currentPage < totalPages) {
+					currentPage += 1
+				}
+				
+				return currentPage < totalPages ? currentPage : undefined;
+			},
+			initialPageParam: 1,
 		});
 	}
 
@@ -167,12 +191,19 @@ export class DoctorsAPI {
 		});
 	}
 
-	public static async getDoctorDefinitionsList(params: { specialityCode: string[] }) {
-		const response = await apiConfig.post("/common/getDoctorsDefinitionsList", params);
+	public static async getDoctorDefinitionsList(params: {
+		specialityCode: string[];
+	}) {
+		const response = await apiConfig.post(
+			"/common/getDoctorsDefinitionsList",
+			params,
+		);
 		return response.data;
 	}
 
-	public static async getTariffCards(doctorId: string | number): Promise<ApiResponse<unknown>> {
+	public static async getTariffCards(
+		doctorId: string | number,
+	): Promise<ApiResponse<unknown>> {
 		const response = await apiConfig.get(`/doctor/getDoctorDefinitionList`, {
 			params: { doctorId },
 		});

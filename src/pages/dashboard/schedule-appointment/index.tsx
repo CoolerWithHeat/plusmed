@@ -1,136 +1,112 @@
-import { Search } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { H2 } from "@/components/typography";
-import {
-	InputGroup,
-	InputGroupAddon,
-	InputGroupInput,
-} from "@/components/ui/input-group";
-import {
-	Select,
-	SelectContent,
-	SelectGroup,
-	SelectItem,
-	SelectLabel,
-	SelectTrigger,
-	SelectValue,
-} from "@/components/ui/select";
-import { usePagination } from "@/hooks/pagination/use-pagination";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { DoctorsAPI } from "@/services/docstors";
-import { useSidebar } from "@/stores/sidebar-store";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
-import { SpecialitiesAPI } from "@/services/specialities";
+import { SpecialistCard } from "./_components/specialist-card";
+import { SpecialistFilter } from "./_components/filter";
+import PageWrapper from "@/components/common/page-wrapper";
+import { useDebouncedValue } from "@/hooks/use-debounced.value";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import type { Doctor } from "@/types/doctor";
 
-const { useFetchDoctorsByFilter } = new DoctorsAPI();
-const { useGetAllSpecialities } = new SpecialitiesAPI();
+const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
 
 export default function ScheduleAppointmentPage() {
 	const { t } = useTranslation();
-	const { addQueryParams, queryParams } = useQueryParamUtils();
-	const selectedProfession = queryParams.profession || "";
-	const sidebarStore = useSidebar();
+	const loadMoreRef = useRef<HTMLDivElement | null>(null);
+	const [searchQuery, setSearchQuery] = useState<string>("");
+	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
+		searchQuery,
+		500,
+		{ leading: false }
+	);
 
-	const { page, take } = usePagination();
+	const { queryParams } = useQueryParamUtils()
 
-	const { mutateAsync } = useFetchDoctorsByFilter();
-
-	useEffect(() => {
-		const today = new Date();
-		mutateAsync({
-			name: "",
-			pageSize: Number(take),
+	const filters = useMemo(
+		() => ({
+			name: debouncedSearchQuery,
+			pageSize: 18,
+			page: 1,
 			isOnline: null,
 			minFee: 0,
 			maxFee: null,
 			experience: 0,
 			rating: 0,
 			sort: 1,
-			date: formatDateDDMMYYYY(today),
-			page: Number(page),
+			date: formatDateDDMMYYYY(new Date()),
 			specialityCode: queryParams.profession ? [queryParams.profession] : [],
-		});
-	}, [queryParams, mutateAsync, page, take]);
+		}),
+		[debouncedSearchQuery, queryParams.profession]
+	);
 
-	function onProfessionChange(value: string) {
-		addQueryParams({ profession: value });
-	}
+	const {
+		data,
+		fetchNextPage,
+		hasPreviousPage,
+		fetchStatus,
+		hasNextPage,
+		isFetchingNextPage,
+		isLoading,
+	} = useFetchDoctorsByFilterInfiniteScroll(filters);
+
+	useEffect(() => {
+		if (!loadMoreRef.current) return;
+		
+		const observer = new IntersectionObserver(
+			(entries) => {
+				console.log(entries, entries[0].isIntersecting, hasNextPage, hasPreviousPage, " --- intersection observer entries --- ");
+				
+				const first = entries[0];
+				if (first.isIntersecting && hasNextPage && !isFetchingNextPage) {
+					console.log(fetchStatus, " --- fetch status --- ");
+					fetchNextPage();
+				}
+			},
+			{
+				root: null,
+				rootMargin: "0px",
+				threshold: 0,
+			}
+		);
+
+		observer.observe(loadMoreRef.current);
+
+		return () => {
+			observer.disconnect();
+		};
+	}, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+
+	const doctors = data?.pages.flatMap((page) => page.doctorList) ?? [];
+
 	return (
-		<div className="space-y-4">
-			<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-				{t("dashboard.schedule-appointment")}
-			</H2>
-
-			<div className="flex flex-col gap-3">
-				<div className="flex flex-col md:flex-row items-start md:justify-between md:items-center gap-4">
-					<div>
-						<InputGroup variant="filled" className="w-fit">
-							<InputGroupInput
-								variant="filled"
-								placeholder={
-									t("landing-parts.specialists.search-doctor") || "Shifokor qidirish"
-								}
-							/>
-							<InputGroupAddon>
-								<Search />
-							</InputGroupAddon>
-						</InputGroup>
-					</div>
-					<div className="flex flex-col md:flex-row gap-3">
-						{/* Profession Select */}
-						<Select
-							onValueChange={onProfessionChange}
-							defaultValue={selectedProfession}
-							value={selectedProfession}
-						>
-							<SelectTrigger className="w-full md:w-[300px] bg-input">
-								<SelectValue
-									placeholder={
-										t("landing-parts.specialists.profession-selector") ||
-										"Kasb turini tanlang"
-									}
-								/>
-							</SelectTrigger>
-							<SelectContent align="end" className="max-h-72">
-								<SelectGroup>
-									<SelectLabel>
-										{t("landing-parts.specialists.profession") || "Kasb"}
-									</SelectLabel>
-									<SelectItem value="urolog">Urolog</SelectItem>
-									<SelectItem value="kardiolog">Kardiolog</SelectItem>
-									<SelectItem value="nevrolog">Nevrolog</SelectItem>
-									<SelectItem value="pediatr">Pediatr</SelectItem>
-									<SelectItem value="terapevt">Terapevt</SelectItem>
-									<SelectItem value="ginekolog">Ginekolog</SelectItem>
-									<SelectItem value="dermatolog">Dermatolog</SelectItem>
-									<SelectItem value="endokrinolog">Endokrinolog</SelectItem>
-									<SelectItem value="oftalmolog">Oftalmolog</SelectItem>
-									<SelectItem value="lor">LOR</SelectItem>
-								</SelectGroup>
-							</SelectContent>
-						</Select>
-					</div>
-				</div>
-
-				<div
-					className={cn(
-						"grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6",
-						sidebarStore?.isOpen ? "lg:grid-cols-3" : "lg:grid-cols-3 xl:grid-cols-4",
-					)}
-				></div>
+		<PageWrapper className="relative">
+			<div id={"page__header__"} className="space-y-4">
+				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+					{t("dashboard.schedule-appointment")}
+				</H2>
+				<SpecialistFilter searchQuery={searchQuery} setSearchQuery={setSearchQuery} debouncedSearchQuery={debouncedSearchQuery} cancelDebouncedSearch={cancelDebouncedSearch} />
 			</div>
-			<div className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4">
+			<div id="page__main__" className={cn("sticky top-0 left-0 w-full", "grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4")}>
 				{
-					Array.from({ length: 18 }).map((_, index) => (
-						<div
-							key={index}
-							className="col-span-3 w-full h-24 md:h-32 lg:h-36 rounded-2xl bg-gray-200 animate-pulse"
-						/>
+					!isLoading && doctors?.map((specialist) => (
+						<SpecialistCard key={specialist?.id} specialist={specialist as Doctor} />
 					))
 				}
+				{
+					isLoading && (
+						<div className={cn("col-span-3 md:col-span-6 lg:col-span-9", "flex justify-center items-center")}>
+							<p className="text-gray-500">{t("common.loading")}...</p>
+						</div>
+					)
+				}
+				<div
+					ref={loadMoreRef}
+					className="col-span-3 md:col-span-6 lg:col-span-9 h-10"
+				/>
 			</div>
-		</div>
+		</PageWrapper>
 	);
 }
