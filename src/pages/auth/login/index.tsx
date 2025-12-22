@@ -17,10 +17,10 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { AuthService } from "@/services/auth/log-in";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { getCurrentTimeForOTP } from "@/utils/otp-utils";
 import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type AuthSchemaType, authSchema } from "./schema";
+import { createOtpExpireTime } from "@/hooks/use-verification-expired";
 
 const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
 	new AuthService();
@@ -43,7 +43,7 @@ export default function LoginPage() {
 	
 	async function onSubmit(values: AuthSchemaType) {
 		try {
-			const otpTimeToken = getCurrentTimeForOTP();
+			const otpTimeToken: number = createOtpExpireTime({ durationInSeconds: 150 });
 			const checkPhoneNumberRes = await checkPhoneNumber({
 				mobileNumber: values.mobileNumber,
 			});
@@ -79,6 +79,7 @@ export default function LoginPage() {
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
+					expireDate: otpTimeToken,
 				});
 	
 				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {

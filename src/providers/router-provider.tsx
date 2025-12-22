@@ -1,6 +1,9 @@
+import { lazy } from "react";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
+import ScrollToTop from "@/components/scroll-to-top";
 import ComponentsView from "@/pages/components/view";
 import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
 import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
@@ -8,16 +11,17 @@ import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-poli
 import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
-import { lazy } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
-import ScrollToTop from "@/components/scroll-to-top";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
-const DrugsDetails = lazy(() => import("@/pages/main-landing/pages/drugs/drug-details"));
-const ProductDrugDetailPage = lazy(() => import("@/pages/main-landing/pages/drugs/product-drug-detail"));
+const DrugsDetails = lazy(
+	() => import("@/pages/main-landing/pages/drugs/drug-details"),
+);
+const ProductDrugDetailPage = lazy(
+	() => import("@/pages/main-landing/pages/drugs/product-drug-detail"),
+);
 
 const PharmaciesPage = lazy(
 	() => import("@/pages/main-landing/pages/pharmacies"),
@@ -70,6 +74,18 @@ const MakeAppointmentPage = lazy(
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
 
+const SettingsAccountPage = lazy(
+	() => import("@/pages/dashboard/settings/account"),
+);
+const SettingsAppearancePage = lazy(
+	() => import("@/pages/dashboard/settings/appearance"),
+);
+const SettingsNotificationsPage = lazy(
+	() => import("@/pages/dashboard/settings/notifications"),
+);
+const SettingsDisplayPage = lazy(
+	() => import("@/pages/dashboard/settings/display"),
+);
 // Errors
 const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
@@ -109,7 +125,10 @@ export function RouterProvider() {
 
 							<Route path="/medicines" element={<Drugs />} />
 							<Route path="/medicines/:slug" element={<DrugsDetails />} />
-							<Route path="/medicine/:category/:drugId" element={<ProductDrugDetailPage />} />
+							<Route
+								path="/medicine/:category/:drugId"
+								element={<ProductDrugDetailPage />}
+							/>
 
 							<Route path="/news" element={<News />} />
 							<Route path="/news/:id" element={<NewsDetails />} />
@@ -155,13 +174,35 @@ export function RouterProvider() {
 									path="/dashboard/payment-history"
 									element={<PaymentHistoryPage />}
 								/>
-								<Route path="/dashboard/settings" element={<SettingsPage />} />
 								<Route
 									path="/dashboard/appointment"
 									element={<MakeAppointmentPage />}
 								/>
 								<Route path="/dashboard/records" element={<RecordsPage />} />
 								<Route path="/dashboard/visits" element={<VisitsPage />} />
+
+								<Route path="/dashboard/settings" element={<SettingsPage />}>
+									<Route
+										index
+										element={<SettingsAccountPage />}
+									/>
+									<Route
+										path="account"
+										element={<SettingsAccountPage />}
+									/>
+									<Route
+										path="appearance"
+										element={<SettingsAppearancePage />}
+									/>
+									<Route
+										path="notifications"
+										element={<SettingsNotificationsPage />}
+									/>
+									<Route
+										path="display"
+										element={<SettingsDisplayPage />}
+									/>
+								</Route>
 							</Route>
 						</Route>
 						<Route path="*" element={<NotFound />} />

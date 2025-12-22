@@ -19,19 +19,19 @@ const DragCard = ({ variant = "row", data, category }: { variant?: "row" | "col"
                 <img src={data?.imageUrl} alt={data?.name} className={"w-full h-full sm:object-contain md:object-cover lg:object-cover xl:object-contain"} />
             </div>
             <div className={cn(variant === "row" ?  'col-span-5 space-y-1 sm:col-span-5' : 'w-full space-y-2')}>
-                <h3 className={cn(variant === "row" ? "text-lg" : "text-md text-center", "font-semibold text-wrap line-clamp-2")}>{data?.name}</h3>
+                <h3 className={cn(variant === "row" ? "text-lg" : "text-md text-center", "font-semibold text-wrap line-clamp-2")} title={data?.name}>{data?.name}</h3>
                 <ul className={variant === "row" ? "space-y-1" : "hidden"}>
                     <li className="flex items-center ">
                         <b className="text-sm font-semibold text-nowrap">Страна производитель:</b>
-                        <span className="text-sm line-clamp-1">{data?.producerCountry}</span>
+                        <span className="text-sm line-clamp-1" title={data?.producerCountry}>{data?.producerCountry}</span>
                     </li>
                     <li className="flex items-start">
                         <b className="text-sm font-semibold text-nowrap">Активное вещество: </b>
-                        <span className="text-sm line-clamp-1">{data?.activeIngredient ? data?.activeIngredient : '-' }</span>
+                        <span className="text-sm line-clamp-1" title={data?.activeIngredient}>{data?.activeIngredient ? data?.activeIngredient : '-' }</span>
                     </li>
                     <li className="flex items-center">
                         <b className="text-sm font-semibold">Категория:</b>
-                        <span className="text-sm line-clamp-1">{data?.category}</span>
+                        <span className="text-sm line-clamp-1" title={data?.category}>{data?.category}</span>
                     </li>
                 </ul>
             </div>

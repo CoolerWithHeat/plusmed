@@ -1,20 +1,27 @@
-export function handleVerifyOtpSubmitUtil(
+import type {
+  IVerifyOtpParams,
+  IVerifyOtpResponse,
+  VerifiedOtpResponse,
+} from "@/services/auth/otp";
+import { toast } from "sonner";
+
+interface VerifyOtpDeps {
+  mutateAsync: (data: IVerifyOtpParams) => Promise<IVerifyOtpResponse>;
+  mobileNumber: string;
+  navigate: (path: string) => void;
+  setAuthToken: (t: string) => void;
+  setAccessToken: (t: string) => void;
+  saveUserInfo: (d: VerifiedOtpResponse) => void;
+  clear: () => void;
+}
+
+export async function handleVerifyOtpSubmitUtil(
   values: { otp: string },
-  deps: {
-    mutateAsync: any;
-    mobileNumber: string;
-    toast: any;
-    navigate: (path: string) => void;
-    setAuthToken: (t: string) => void;
-    setAccessToken: (t: string) => void;
-    saveUserInfo: (d: any) => void;
-    clear: () => void;
-  },
-) {
+  deps: VerifyOtpDeps,
+): Promise<boolean> {
   const {
     mutateAsync,
     mobileNumber,
-    toast,
     navigate,
     setAuthToken,
     setAccessToken,
@@ -22,28 +29,32 @@ export function handleVerifyOtpSubmitUtil(
     clear,
   } = deps;
 
-  mutateAsync(
-    {
+  try {
+    const res = await mutateAsync({
       mobileNumber,
       otp: values.otp,
       recaptchaToken: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
-    },
-    {
-      onSuccess: (res: any) => {
-        if (res.statusName === "user_wrong_otp") {
-          toast.warning(res.message || "Wrong OTP code!");
-          return;
-        }
+    });
 
-        if (res.statusName === "user_logged_in") {
-          setAuthToken(res.data.token);
-          setAccessToken(res.data.token);
-          saveUserInfo(res.data);
-          clear();
-          toast.success(res.message || "Successfully login!");
-          navigate("/dashboard/general");
-        }
-      },
-    },
-  );
+    if (res.statusName === "user_wrong_otp") {
+      toast.warning(res.message || "Wrong OTP code!");
+      return false;
+    }
+
+    if (res.statusName === "user_logged_in") {
+      setAuthToken(res?.data?.token as string);
+      setAccessToken(res?.data?.token as string);
+      saveUserInfo(res?.data);
+      clear();
+      toast.success(res.message || "Successfully login!");
+      navigate("/dashboard/general");
+      return true;
+    }
+
+    return false;
+  } catch (error) {
+    console.error("Verify OTP error:", error);
+    toast.error("OTP verification failed");
+    return false;
+  }
 }

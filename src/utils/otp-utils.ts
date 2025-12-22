@@ -15,11 +15,6 @@ type OTPVerificationResult = {
   remainingTime: string;
 };
 
-export function getCurrentTimeForOTP(): string {
-  const now = new Date();
-  return format(now, 'mm:ss');
-}
-
 // More comprehensive OTP time utility functions
 const otpTimeUtils = {
   // Get current time in mm:ss format

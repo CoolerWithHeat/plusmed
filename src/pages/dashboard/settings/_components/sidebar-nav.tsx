@@ -22,7 +22,7 @@ type SidebarNavProps = React.HTMLAttributes<HTMLElement> & {
 export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 	const { pathname } = useLocation();
 	const navigate = useNavigate();
-	const [val, setVal] = useState(pathname ?? "/settings");
+	const [val, setVal] = useState(pathname);
 
 	const handleSelect = (e: string) => {
 		setVal(e);
@@ -32,7 +32,7 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 	return (
 		<>
 			<div className="p-1 md:hidden">
-				<Select value={val} onValueChange={handleSelect}>
+				<Select defaultValue={items[0].href} value={val} onValueChange={handleSelect}>
 					<SelectTrigger className="h-12 sm:w-48">
 						<SelectValue placeholder="Theme" />
 					</SelectTrigger>
@@ -52,7 +52,7 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 			<ScrollArea
 				orientation="horizontal"
 				type="always"
-				className="hidden w-full min-w-40 bg-background px-1 py-2 md:block"
+				className="hidden w-full min-w-40 bg-background px-1 py-2 md:block rounded-lg"
 			>
 				<nav
 					className={cn(

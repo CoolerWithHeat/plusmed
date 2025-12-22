@@ -1,4 +1,8 @@
 {
+	"signOutDialog": {
+		"title": "Chiqish",
+		"description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
+	},
 	"navigationLinks": {
 		"home": "Bosh sahifa",
 		"doctors": "Shifokorlar",
@@ -27,6 +31,8 @@
 		"back": "Orqaga",
 		"continue": "Davom etish",
 		"confirm": "Tasdiqlash",
+		"signOut": "Chiqish",
+		"user": "Foydalanuvchi",
 		"yil": "yil",
 		"months": {
 			"jan": "Yan",
@@ -890,7 +896,11 @@
 				" raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
 			],
 			"expatriateTime": "Amal qilish vaqti: ",
-			"verify_button": "Tasdiqlash"
+			"verify_button": "Tasdiqlash",
+			"resend_code": "Kodni qayta yuborish",
+			"code_resent": "Kod qayta yuborildi",
+"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi"
+
 		},
 		"validators": {
 			"requiredPhone": "Telefon raqam kiritilmagan."

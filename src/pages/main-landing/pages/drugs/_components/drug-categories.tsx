@@ -17,6 +17,7 @@ const DrugCategories = ({
 						<Link
 							className="inline-block w-full hover:cursor-pointer hover:text-primary text-nowrap"
 							to={`/medicines/${c.slug}`}
+							title={c?.name}
 						>
 							{c.name}
 						</Link>

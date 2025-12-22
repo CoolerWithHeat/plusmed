@@ -1,4 +1,8 @@
 ﻿{
+	"signOutDialog": {
+		"title": "Выход",
+		"description": "Вы уверены, что хотите выйти? Вам нужно будет снова войти, чтобы получить доступ к своему аккаунту."
+	},
 	"navigationLinks": {
 		"home": "Главная",
 		"doctors": "Врачи",
@@ -27,8 +31,7 @@
 		"cancel": "Отменить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",
-		"signOut": "Выйти",
+		"confirm": "Подтвердить",		"signOut": "Выйти",		"user": "Пользователь",
 		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
@@ -821,10 +824,14 @@
 				" был отправлен на ваш номер. Пожалуйста, введите код ниже."
 			],
 			"expatriateTime": "Время действия: ",
-			"verify_button": "Подтвердить"
+			"verify_button": "Подтвердить",
+			"resend_code": "Отправить код повторно",
+			"code_resent": "Код повторно отправлен",
+			"resend_failed": "Не удалось отправить код"
 		},
 		"validators": {
-			"requiredPhone": "Номер телефона не введён"
+			"requiredPhone": "Номер телефона не введён",
+			"requiredOtpCode": ""
 		}
 	},
 	"company-registration": {
