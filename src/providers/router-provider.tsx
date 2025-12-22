@@ -11,6 +11,7 @@ import { PrivateRoute } from "@/routes/private-route";
 import { lazy } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
+import ScrollToTop from "@/components/scroll-to-top";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 
@@ -28,7 +29,7 @@ const Specialists = lazy(
 	() => import("@/pages/main-landing/pages/specialists"),
 );
 const SymptomDetails = lazy(
-	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-detels"),
+	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-details"),
 );
 
 const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));
@@ -83,6 +84,7 @@ const NewsDetails = lazy(
 export function RouterProvider() {
 	return (
 		<Router>
+			<ScrollToTop />
 			<Routes>
 				<Route element={<ErrorBoundaryLayout />}>
 					<Route element={<SuspenseLayout />}>

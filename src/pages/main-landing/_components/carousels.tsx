@@ -7,18 +7,12 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components";
-import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
-import { SpecialitiesAPI } from "@/services/specialities";
+import type { ISpecialities } from "@/types/specialities";
 import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
+import { useNavigate } from "react-router-dom";
 
-const { useGetTopSpecialities } = new SpecialitiesAPI();
-
-export default function Carousels() {
-	const { data, isLoading } = useGetTopSpecialities({
-		platform: ClientFetcherEnum.web,
-	});
-
-	const specialties = data?.data || [];
+export default function Carousels({ specialists, isLoading }: { specialists: Array<ISpecialities>; isLoading: boolean }) {
+	const navigate = useNavigate();
 
 	if (isLoading) {
 		return (
@@ -27,7 +21,7 @@ export default function Carousels() {
 					{[...Array(9)].map((_, idx) => (
 						<div
 							key={idx}
-							className="w-[152px] h-[188px] rounded-3xl bg-gray-200 animate-pulse"
+							className="w-[120px] h-[120px] rounded-3xl bg-gray-200 animate-pulse"
 						/>
 					))}
 				</div>
@@ -52,25 +46,29 @@ export default function Carousels() {
 						},
 					}}
 				>
-					<CarouselContent className="-ml-2 md:-ml-4">
-						{specialties.map((specialty) => (
-							<CarouselItem key={specialty.id} className="pl-2 md:pl-4 basis-auto my-2">
-								<Card className="w-[152px] h-[188px] rounded-3xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4">
-									<CardContent className="flex flex-col items-center justify-center h-full">
-										<div className="w-16 h-16 flex items-center justify-center rounded-full transition-colors duration-300">
+					<CarouselContent className="-ml-2 md:-ml-4 gap-x-5 pl-4 md:pl-8 last:pl-5">
+						{specialists.map((specialty) => (
+							<CarouselItem key={specialty.id} className="select-none basis-auto w-[120px] h-[120px] pl-2 md:pl-4 my-2">
+								<Card onClick={() => navigate({
+									pathname: "/specialists",
+									search: `?profession=${specialty.code}`,
+								})}
+									className="w-[120px] h-[120px] rounded-3xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4">
+									<CardContent className="p-0 flex flex-col items-center justify-between h-full">
+										<div className="w-10 h-10  flex items-center justify-center rounded-full transition-colors duration-300">
 											<img
 												src={getIconForSpecialtyCode(specialty.code)}
 												alt={specialty.name}
-												className="w-10 h-10 object-contain"
+												className="w-full h-full object-cover"
 												loading="lazy"
 											/>
 										</div>
-										<p
+										<h5
 											title={specialty.name}
-											className="text-center w-full line-clamp-2 text-base text-text-saturation leading-tight transition-colors duration-300 font-medium font-montserrat mt-1"
+											className="text-center w-full line-clamp-2 text-xs text-text-saturation transition-colors duration-300 font-medium font-montserrat mt-1 text-wrap px-1"
 										>
 											{specialty.name}
-										</p>
+										</h5>
 									</CardContent>
 								</Card>
 							</CarouselItem>

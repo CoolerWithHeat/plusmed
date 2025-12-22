@@ -44,7 +44,7 @@ export default function PharmacyPage() {
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto space-y-5">
+			<div className="container mx-auto space-y-5 py-8">
 				<Breadcrumb>
 					<BreadcrumbList>
 						<BreadcrumbItem className="text-sm text-foreground">
