@@ -26,6 +26,7 @@ const sidebarNavItems = [
     title: 'Display',
     href: '/settings/display',
     icon: <Monitor size={18} />,
+	disabled: true,
   },
 ]
 
