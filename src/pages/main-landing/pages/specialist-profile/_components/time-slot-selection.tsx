@@ -42,7 +42,7 @@ export function TimeSlotSelection({
 		openAppointmentDialog(selectedDate, time);
 	};
 
-
+	console.log(timeSlots, selectedDate);
 
 	return (
 		<div className="w-full">
