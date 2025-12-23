@@ -20,7 +20,8 @@
 		"payment-history": "История платежей",
 		"prescriptions": "Мои рецепты",
 		"settings": "Настройки",
-		"users": "Пользователи"
+		"users": "Пользователи",
+		"feedbacks": "Мои отзывы"
 	},
 	"actions": {
 		"login": "Войти",

@@ -19,7 +19,7 @@ export const useAuthStore = create<AuthState>()((set) => {
 	
 	return {
 		auth: {
-			isAuthenticated: initToken ? true : false,
+			isAuthenticated: !!initToken,
 			setIsAuthenticated: (isAuthenticated) =>
 				set((state) => ({ ...state, auth: { ...state.auth, isAuthenticated } })),
 			user: null,
