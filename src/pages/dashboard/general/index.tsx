@@ -99,17 +99,18 @@ export default function GeneralDashboardStats() {
 				</div>
 			</div>
 
-			<div className="space-y-2 mx-5">
+			<div className="space-y-2">
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.quick")}
 				</h2>
 				<Carousels
 					specialists={specialties?.data as Array<ISpecialities>}
 					isLoading={isLoading}
+					navPosition="top-right"
 				/>
 			</div>
 
-			<div className="space-y-4 mx-5">
+			<div className="space-y-4">
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.doctors")}
 				</h2>
