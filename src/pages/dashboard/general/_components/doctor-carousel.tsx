@@ -46,11 +46,11 @@ export default function DoctorCarousel({
 					slidesToScroll: 1,
 				}}
 			>
-				<CarouselContent className="-ml-4 pl-4">
+				<CarouselContent className="-ml-2">
 					{doctors.map((doctor) => (
 						<CarouselItem
 							key={doctor.id}
-							className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-4 my-2"
+							className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-2 my-2"
 						>
 							<ExpertCard
 								expertInfo={doctor}
@@ -69,18 +69,18 @@ export default function DoctorCarousel({
 				</CarouselContent>
 
 				{doctors.length > 3 && (
-					<>
+					<div className="absolute -top-14 right-0 flex gap-2">
 						<CarouselPrevious
-							iconSize={24}
+							iconSize={20}
 							variant={"customizable"}
-							className="left-0 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full"
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
 						/>
 						<CarouselNext
-							iconSize={24}
+							iconSize={20}
 							variant={"customizable"}
-							className="right-0 md:-right-2 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full"
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
 						/>
-					</>
+					</div>
 				)}
 			</Carousel>
 		</div>
