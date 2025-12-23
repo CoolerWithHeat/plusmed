@@ -57,10 +57,10 @@ export default function DoctorCarousel({
 								onClick={() => navigate(`/specialists/${doctor.id}`)}
 								actions={{
 									onChat: (id) => {
-										navigate(`/specialists/${id}?action=chat`);
+										navigate(`/dashboard/messages?doctorId=${id}`);
 									},
 									onCall: (id) => {
-										navigate(`/specialists/${id}?action=call`);
+										navigate(`/dashboard/messages?doctorId=${id}`);
 									},
 								}}
 							/>

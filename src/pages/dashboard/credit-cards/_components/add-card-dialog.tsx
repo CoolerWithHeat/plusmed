@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
 import {
 	Dialog,
 	DialogContent,
@@ -30,7 +33,7 @@ const CARD_BACKGROUNDS = Array.from(
 	(_, i) => `/images/card_background_${i + 1}.png`
 );
 
-const OTP_TIMER_SECONDS = 120; // 2 minutes
+const OTP_TIMER_SECONDS = 120; 
 
 interface AddCardDialogProps {
 	open: boolean;
@@ -39,25 +42,43 @@ interface AddCardDialogProps {
 
 type DialogStep = "form" | "otp";
 
-interface FormData {
-	cardName: string;
-	cardNumber: string;
-	expiryDate: string;
-	mfo: string;
-	transitAccount: string;
-	isInsurance: boolean;
-	insuranceNumber: string;
-}
+const createCardFormSchema = (t: (key: string) => string) => z.object({
+	cardName: z.string().min(1, t("creditCards.errors.cardNameRequired")).max(20),
+	cardNumber: z.string().length(16, t("creditCards.errors.cardNumberInvalid")),
+	expiryDate: z.string().length(5, t("creditCards.errors.expiryDateInvalid")),
+	mfo: z.string().min(1, t("creditCards.errors.mfoRequired")),
+	transitAccount: z.string().min(1, t("creditCards.errors.transitAccountRequired")),
+	isInsurance: z.boolean(),
+	insuranceNumber: z.string().optional(),
+}).superRefine((data, ctx) => {
+	// If insurance is checked, validate insurance number
+	if (data.isInsurance && !data.insuranceNumber?.trim()) {
+		ctx.addIssue({
+			code: z.ZodIssueCode.custom,
+			message: t("creditCards.errors.insuranceNumberRequired"),
+			path: ["insuranceNumber"],
+		});
+	}
 
-const initialFormData: FormData = {
-	cardName: "",
-	cardNumber: "",
-	expiryDate: "",
-	mfo: "",
-	transitAccount: "",
-	isInsurance: false,
-	insuranceNumber: "",
-};
+	if (!data.isInsurance) {
+		if (!data.cardName?.trim()) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message: t("creditCards.errors.cardNameRequired"),
+				path: ["cardName"],
+			});
+		}
+		if (data.cardNumber?.length !== 16) {
+			ctx.addIssue({
+				code: z.ZodIssueCode.custom,
+				message: t("creditCards.errors.cardNumberInvalid"),
+				path: ["cardNumber"],
+			});
+		}
+	}
+});
+
+type CardFormData = z.infer<ReturnType<typeof createCardFormSchema>>;
 
 export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 	const { t } = useTranslation();
@@ -65,42 +86,55 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 	const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 	const [selectedBackground, setSelectedBackground] = useState(0);
 	const [step, setStep] = useState<DialogStep>("form");
-	const [formData, setFormData] = useState<FormData>(initialFormData);
-	const [otpCode, setOtpCode] = useState("");
 	const [cardId, setCardId] = useState<number | null>(null);
 	const [maskedPhone, setMaskedPhone] = useState("");
 	const [timer, setTimer] = useState(OTP_TIMER_SECONDS);
 	const [isTimerRunning, setIsTimerRunning] = useState(false);
-	const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>(
-		{}
-	);
+	const [otpCode, setOtpCode] = useState("");
 
-	// API hooks
+	const form = useForm<CardFormData>({
+		resolver: zodResolver(createCardFormSchema(t)),
+		defaultValues: {
+			cardName: "",
+			cardNumber: "",
+			expiryDate: "",
+			mfo: "",
+			transitAccount: "",
+			isInsurance: false,
+			insuranceNumber: "",
+		},
+		mode: "onChange",
+	});
+
+	const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = form;
+	const isInsurance = watch("isInsurance");
+	const cardNumber = watch("cardNumber");
+	const cardName = watch("cardName");
+	const expiryDate = watch("expiryDate");
+	
 	const creditCardsApi = new CreditCardsAPI();
 	const addCardMutation = creditCardsApi.useAddCard();
 	const verifyCardMutation = creditCardsApi.useVerifyCard();
 	const getVerificationCodeMutation = creditCardsApi.useGetVerificationCode();
 	const addInsuranceCardMutation = creditCardsApi.useAddInsuranceCard();
 
-	// Check if user is a patient (can add insurance cards)
 	const isPatient = auth.user?.role?.includes(GlobalRoleEnum.PATIENT);
 
-	// Reset state when dialog closes
+	
 	useEffect(() => {
 		if (!open) {
 			setStep("form");
-			setFormData(initialFormData);
+			reset();
 			setOtpCode("");
 			setCardId(null);
 			setMaskedPhone("");
 			setTimer(OTP_TIMER_SECONDS);
 			setIsTimerRunning(false);
-			setErrors({});
 			setSelectedBackground(0);
 		}
-	}, [open]);
+	}, [open, reset]);
 
-	// Timer effect
+
 	useEffect(() => {
 		let interval: ReturnType<typeof setInterval>;
 		if (isTimerRunning && timer > 0) {
@@ -113,7 +147,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		return () => clearInterval(interval);
 	}, [isTimerRunning, timer]);
 
-	// Carousel effect
+	
 	useEffect(() => {
 		if (!carouselApi) return;
 
@@ -126,14 +160,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 			carouselApi.off("select", onSelect);
 		};
 	}, [carouselApi]);
-
-	const handleInputChange = (field: keyof FormData, value: string | boolean) => {
-		setFormData((prev) => ({ ...prev, [field]: value }));
-		// Clear error when user starts typing
-		if (errors[field]) {
-			setErrors((prev) => ({ ...prev, [field]: undefined }));
-		}
-	};
 
 	const formatCardNumber = (value: string) => {
 		const cleaned = value.replace(/\D/g, "");
@@ -157,68 +183,23 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		return `${mins}:${secs.toString().padStart(2, "0")}`;
 	};
 
-	const validateForm = useCallback((): boolean => {
-		const newErrors: Partial<Record<keyof FormData, string>> = {};
-
-		if (formData.isInsurance) {
-			// Validate insurance card
-			if (!formData.insuranceNumber.trim()) {
-				newErrors.insuranceNumber = t(
-					"creditCards.errors.insuranceNumberRequired"
-				);
-			}
-		} else {
-			// Validate regular card
-			if (!formData.cardName.trim()) {
-				newErrors.cardName = t("creditCards.errors.cardNameRequired");
-			}
-			if (!formData.cardNumber || formData.cardNumber.length !== 16) {
-				newErrors.cardNumber = t("creditCards.errors.cardNumberInvalid");
-			}
-			if (!formData.expiryDate || formData.expiryDate.length !== 5) {
-				newErrors.expiryDate = t("creditCards.errors.expiryDateInvalid");
-			}
-			if (!formData.mfo.trim()) {
-				newErrors.mfo = t("creditCards.errors.mfoRequired");
-			}
-			if (!formData.transitAccount.trim()) {
-				newErrors.transitAccount = t(
-					"creditCards.errors.transitAccountRequired"
-				);
-			}
-		}
-
-		setErrors(newErrors);
-		return Object.keys(newErrors).length === 0;
-	}, [formData, t]);
-
-	const handleSubmit = async (e: React.FormEvent) => {
-		e.preventDefault();
-
-		if (!validateForm()) {
-			return;
-		}
-
+	const onSubmit = async (data: CardFormData) => {
 		try {
-			if (formData.isInsurance) {
-				// Add insurance card (no SMS verification needed)
+			if (data.isInsurance) {
 				await addInsuranceCardMutation.mutateAsync({
-					series: formData.insuranceNumber,
+					series: data.insuranceNumber || "",
 				});
 				toast.success(t("creditCards.success.insuranceCardAdded"));
 				onOpenChange(false);
 			} else {
-				// Add regular card
 				const response = await addCardMutation.mutateAsync({
-					cardNumber: formData.cardNumber,
-					expireDate: formData.expiryDate.replace("/", ""),
-					cardName: formData.cardName,
+					cardNumber: data.cardNumber,
+					expireDate: data.expiryDate.replace("/", ""),
+					cardName: data.cardName,
 					image: CARD_BACKGROUNDS[selectedBackground],
-					mfo: formData.mfo,
-					tranzit: formData.transitAccount,
+					mfo: data.mfo,
+					tranzit: data.transitAccount,
 				});
-
-				// Move to OTP step
 				setCardId(response.data.id);
 				setMaskedPhone(response.data.maskedPhoneNumber);
 				setStep("otp");
@@ -275,9 +256,9 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 				</DialogHeader>
 
 				{step === "form" ? (
-					<form onSubmit={handleSubmit} className="space-y-4">
+					<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 						{/* Card Preview Carousel */}
-						{!formData.isInsurance && (
+						{!isInsurance && (
 							<div className="relative">
 								<Carousel
 									setApi={setCarouselApi}
@@ -295,16 +276,16 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 													/>
 													<div className="absolute inset-0 p-3 flex flex-col justify-between text-white">
 														<div className="font-semibold text-sm truncate">
-															{formData.cardName || "Card Name"}
+															{cardName || "Card Name"}
 														</div>
 														<div className="space-y-0.5">
 															<div className="text-sm font-mono tracking-wider">
 																{formatCardNumber(
-																	formData.cardNumber.padEnd(16, "_")
+																	cardNumber.padEnd(16, "_")
 																)}
 															</div>
 															<div className="text-xs">
-																{formData.expiryDate || "__ __"}
+																{expiryDate || "__ __"}
 															</div>
 														</div>
 													</div>
@@ -329,9 +310,9 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 							<div className="flex items-center space-x-2">
 								<Checkbox
 									id="insurance"
-									checked={formData.isInsurance}
+									checked={isInsurance}
 									onCheckedChange={(checked) =>
-										handleInputChange("isInsurance", checked as boolean)
+										setValue("isInsurance", checked as boolean, { shouldValidate: true })
 									}
 								/>
 								<label
@@ -345,7 +326,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 
 						{/* Form Fields */}
 						<div className="space-y-3">
-							{formData.isInsurance ? (
+							{isInsurance ? (
 								
 								<div className="space-y-1">
 									<Label htmlFor="insuranceNumber" className="text-xs">
@@ -353,16 +334,13 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 									</Label>
 									<Input
 										id="insuranceNumber"
-										value={formData.insuranceNumber}
-										onChange={(e) =>
-											handleInputChange("insuranceNumber", e.target.value)
-										}
+										{...register("insuranceNumber")}
 										placeholder={t("creditCards.insuranceNumberPlaceholder")}
 										className={cn("h-9", errors.insuranceNumber && "border-red-500")}
 									/>
 									{errors.insuranceNumber && (
 										<p className="text-xs text-red-500">
-											{errors.insuranceNumber}
+											{errors.insuranceNumber.message}
 										</p>
 									)}
 								</div>
@@ -376,10 +354,10 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 										</Label>
 										<Input
 											id="cardName"
-											value={formData.cardName}
+											{...register("cardName")}
 											onChange={(e) => {
 												if (e.target.value.length <= 20) {
-													handleInputChange("cardName", e.target.value);
+													setValue("cardName", e.target.value, { shouldValidate: true });
 												}
 											}}
 											placeholder={t("creditCards.cardNamePlaceholder")}
@@ -387,7 +365,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 											className={cn("h-9", errors.cardName && "border-red-500")}
 										/>
 										{errors.cardName && (
-											<p className="text-xs text-red-500">{errors.cardName}</p>
+											<p className="text-xs text-red-500">{errors.cardName.message}</p>
 										)}
 									</div>
 
@@ -398,11 +376,11 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 											</Label>
 											<Input
 												id="cardNumber"
-												value={formatCardNumber(formData.cardNumber)}
+												value={formatCardNumber(cardNumber)}
 												onChange={(e) => {
 													const cleaned = e.target.value.replace(/\D/g, "");
 													if (cleaned.length <= 16) {
-														handleInputChange("cardNumber", cleaned);
+														setValue("cardNumber", cleaned, { shouldValidate: true });
 													}
 												}}
 												placeholder="0000 0000 0000 0000"
@@ -411,7 +389,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 											/>
 											{errors.cardNumber && (
 												<p className="text-xs text-red-500">
-													{errors.cardNumber}
+													{errors.cardNumber.message}
 												</p>
 											)}
 										</div>
@@ -422,14 +400,11 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 											</Label>
 											<Input
 												id="expiryDate"
-												value={formData.expiryDate}
+												value={expiryDate}
 												onChange={(e) => {
 													const rawValue = e.target.value;
 													const cleaned = rawValue.replace(/\D/g, "");
-													handleInputChange(
-														"expiryDate",
-														formatExpiryDate(cleaned)
-													);
+													setValue("expiryDate", formatExpiryDate(cleaned), { shouldValidate: true });
 												}}
 												placeholder="MM/YY"
 												maxLength={5}
@@ -437,7 +412,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 											/>
 											{errors.expiryDate && (
 												<p className="text-xs text-red-500">
-													{errors.expiryDate}
+													{errors.expiryDate.message}
 												</p>
 											)}
 										</div>
@@ -447,15 +422,12 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 										<Label htmlFor="mfo" className="text-xs">{t("creditCards.mfo")}</Label>
 										<Input
 											id="mfo"
-											value={formData.mfo}
-											onChange={(e) =>
-												handleInputChange("mfo", e.target.value)
-											}
+											{...register("mfo")}
 											placeholder={t("creditCards.mfoPlaceholder")}
 											className={cn("h-9", errors.mfo && "border-red-500")}
 										/>
 										{errors.mfo && (
-											<p className="text-xs text-red-500">{errors.mfo}</p>
+											<p className="text-xs text-red-500">{errors.mfo.message}</p>
 										)}
 									</div>
 
@@ -465,16 +437,13 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 										</Label>
 										<Input
 											id="transitAccount"
-											value={formData.transitAccount}
-											onChange={(e) =>
-												handleInputChange("transitAccount", e.target.value)
-											}
+											{...register("transitAccount")}
 											placeholder={t("creditCards.transitAccountPlaceholder")}
 											className={cn("h-9", errors.transitAccount && "border-red-500")}
 										/>
 										{errors.transitAccount && (
 											<p className="text-xs text-red-500">
-												{errors.transitAccount}
+												{errors.transitAccount.message}
 											</p>
 										)}
 									</div>

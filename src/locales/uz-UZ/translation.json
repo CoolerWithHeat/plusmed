@@ -79,7 +79,13 @@
 			"apply": "Qo'llash",
 			"noYetExprience": "Hech qanday tajriba yo'q"
 		},
-		"year": "yil"
+		"year": "yil",
+		"emptyStates": {
+			"news": {
+				"title": "Yangiliklar yo'q",
+				"description": "Hozirda ko'rsatish uchun yangiliklar mavjud emas. Iltimos, keyinroq tekshiring."
+			}
+		}
 	},
 	"layout": {
 		"footer": {
