@@ -287,17 +287,13 @@ export const routes: RouteConfig[] = [
 		roles: ["admin", "patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Doctors",
-		icon: "users",
 	},
 	{
 		path: "/dashboard/feedbacks",
 		element: <FeedbacksPage />,
-		roles: ["admin"],
+		roles: ["admin", 'doctor', 'patient'],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Feedbacks",
-		icon: "message-square",
 	},
 	{
 		path: "/dashboard/doctors/:doctorId",
@@ -312,18 +308,13 @@ export const routes: RouteConfig[] = [
 		roles: ["admin", "doctor", "patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Messages",
-		icon: "mail",
-		isComingSoon: true,
 	},
 	{
 		path: "/dashboard/credit-cards",
 		element: <CreditsCardsPage />,
-		roles: ["patient"],
+		roles: ["patient", 'doctor'],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Credit Cards",
-		icon: "credit-card",
 	},
 	{
 		path: "/dashboard/documents",
@@ -331,8 +322,6 @@ export const routes: RouteConfig[] = [
 		roles: ["admin", "doctor", "patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Documents",
-		icon: "file-text",
 	},
 	{
 		path: "/dashboard/prescriptions",
@@ -340,8 +329,6 @@ export const routes: RouteConfig[] = [
 		roles: ["doctor", "patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Prescriptions",
-		icon: "clipboard",
 	},
 	{
 		path: "/dashboard/payment-history",
@@ -349,8 +336,6 @@ export const routes: RouteConfig[] = [
 		roles: ["patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Payment History",
-		icon: "dollar-sign",
 	},
 	{
 		path: "/dashboard/appointment",
@@ -358,8 +343,6 @@ export const routes: RouteConfig[] = [
 		roles: ["patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Make Appointment",
-		icon: "calendar",
 	},
 	{
 		path: "/dashboard/records",
@@ -367,8 +350,6 @@ export const routes: RouteConfig[] = [
 		roles: ["patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Medical Records",
-		icon: "folder",
 	},
 	{
 		path: "/dashboard/visits",
@@ -376,8 +357,6 @@ export const routes: RouteConfig[] = [
 		roles: ["patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Visits History",
-		icon: "clock",
 	},
 
 	// Settings nested routes
@@ -387,46 +366,38 @@ export const routes: RouteConfig[] = [
 		roles: ["admin", "doctor", "patient"],
 		requiresAuth: true,
 		layout: "dashboard",
-		title: "Settings",
-		icon: "settings",
 		children: [
 			{
 				path: "",
 				element: <SettingsAccountPage />,
 				roles: ["admin", "doctor", "patient"],
 				index: true,
-				title: "Account",
 			},
 			{
 				path: "account",
 				element: <SettingsAccountPage />,
 				roles: ["admin", "doctor", "patient"],
-				title: "Account",
 			},
 			{
 				path: "appearance",
 				element: <SettingsAppearancePage />,
 				roles: ["admin", "doctor", "patient"],
-				title: "Appearance",
 			},
 			{
 				path: "notifications",
 				element: <SettingsNotificationsPage />,
 				roles: ["admin", "doctor", "patient"],
-				title: "Notifications",
 			},
 			{
 				path: "display",
 				element: <SettingsDisplayPage />,
 				roles: ["admin"],
-				title: "Display",
 				isComingSoon: true,
 			},
 			{
 				path: "devices",
 				element: <SettingsDevicesPage />,
 				roles: ["admin", "doctor"],
-				title: "Devices",
 			},
 		],
 	},
@@ -439,7 +410,5 @@ export const routes: RouteConfig[] = [
 		requiresAuth: true,
 		layout: "dashboard",
 		isMaintenance: true,
-		title: "Analytics",
-		icon: "bar-chart",
 	},
 ];

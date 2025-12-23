@@ -12,7 +12,5 @@ export interface RouteConfig {
 	layout?: "auth" | "dashboard" | "main-landing" | "none";
 	children?: RouteConfig[];
 	index?: boolean;
-	title?: string;
-	icon?: string;
 }
 
