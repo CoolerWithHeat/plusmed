@@ -1,6 +1,7 @@
 import { Card } from "@/components";
 import { RatePagination } from "@/components/ui/rate-pagination";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { initialPaginationParams } from "@/constants/pagination";
+import { usePagination } from "@/hooks/pagination/use-pagination";
 import { ReviewCardSkeleton } from "@/pages/main-landing/pages/specialist-profile/_components/doctor-reviews";
 import { useDoctorStore } from "@/pages/main-landing/pages/specialist-profile/_store/doctor-store";
 import { DoctorsAPI } from "@/services/docstors";
@@ -11,12 +12,14 @@ const { useFetchDoctorFeedbacks } = new DoctorsAPI()
 
 export const DoctorFeedbacks = ({ className }: { className?: string }) => {
     const { selectedDoctor, selectedRatingFilter } = useDoctorStore()
-    const { queryParams } = useQueryParamUtils()
+   
+
+    const { page, take } = usePagination()
 
     const { data: feedbacksData, isLoading } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
-		page: +queryParams.page || 1,
-		size: queryParams.take || 8,
+		page: page || initialPaginationParams.page,
+		size: take || '8',
 		isPublic: true,
 		rating: selectedRatingFilter,
 	});
@@ -58,7 +61,7 @@ export const DoctorFeedbacks = ({ className }: { className?: string }) => {
 						</Card>
 					))}
 			</div>
-            <RatePagination total={totalReviews} dataPerPage={["4", "8", "12"]} defaultTakeSize="8"/>
+            <RatePagination total={totalReviews} dataPerPage={["4", "8", "12"]}/>
         </div>
     )
 }

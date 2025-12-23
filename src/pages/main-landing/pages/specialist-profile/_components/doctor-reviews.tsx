@@ -38,8 +38,8 @@ export function DoctorReviews() {
 
 	const { data: feedbacksData, isLoading } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
-		page: 0,
-		size: isExpanded ? 20 : 10,
+		page: "0",
+		size: isExpanded ? "20" : "10",
 		isPublic: true,
 		rating: selectedRatingFilter,
 	});

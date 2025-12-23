@@ -34,10 +34,11 @@ export function DoctorRating({ className, canBringToDoctorFeedback }: { classNam
 	const [showReviewModal, setShowReviewModal] = useState(false);
 	const [reviewText, setReviewText] = useState("");
 
+	// TODO --- Baxrom
 	const { data: feedbacksData, isLoading } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
-		page: 0,
-		size: 1,
+		page: "0",
+		size: "1",
 		isPublic: true,
 	});
 
