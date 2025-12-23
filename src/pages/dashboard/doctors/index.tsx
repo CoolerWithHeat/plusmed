@@ -12,10 +12,12 @@ import { DoctorsAPI } from "@/services/docstors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
+import { useNavigate } from "react-router-dom";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
 
 export default function DoctorsPage() {
+	const navigate = useNavigate()
 	const { t } = useTranslation();
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchQuery, setSearchQuery] = useState<string>("");
@@ -108,6 +110,7 @@ export default function DoctorsPage() {
 						<ExpertCard
 							expertInfo={specialist as Doctor}
 							className="border border-[rgba(0, 13, 36, 0.1)]"
+							onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
 						/>
 					</div>
 				))}
