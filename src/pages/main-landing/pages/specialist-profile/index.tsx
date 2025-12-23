@@ -75,16 +75,20 @@ const SpecialistsAccountPage = () => {
 	return (
 		<AuthModalProvider>
 			<PageWrapper>
-				<BreadcrumbDoctors />
-				<UserProfile />
-				<DoctorAbout />
-				<DoctorRating />
-				<DoctorReviews />
-				<RelatedSpecialists
-					specialists={relatedDoctorsData?.doctorList || []}
-					isLoading={isLoadingRelated}
-					specialtyName={doctorData?.data?.speciality?.[0]}
-				/>
+				<div className="container mx-auto space-y-4">
+					<BreadcrumbDoctors />
+					<UserProfile />
+					<DoctorAbout />
+					<DoctorRating />
+					<DoctorReviews />
+				</div>
+				<div className="px-10">
+					<RelatedSpecialists
+						specialists={relatedDoctorsData?.doctorList || []}
+						isLoading={isLoadingRelated}
+						specialtyName={doctorData?.data?.speciality?.[0]}
+					/>
+				</div>
 			</PageWrapper>
 		</AuthModalProvider>
 	);

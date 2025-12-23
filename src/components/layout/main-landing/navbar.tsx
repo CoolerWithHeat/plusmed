@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import MenuIcon from "@/components/icons/menu";
@@ -74,6 +74,10 @@ export const Navbar = () => {
 		setIsOpen(false);
 		navigate("/auth/login");
 	}
+
+	useEffect(() => {
+
+	}, [])
 	
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">

@@ -31,7 +31,7 @@ const usePagination = () => {
 	);
 
 	const page = queryParams.page || "1";
-	const take = queryParams.take || "20";
+	const take = queryParams.take || queryParams.size || "20";
 
 	const setPage = useCallback(
 		(value: string) => addQueryParams({ page: value }),

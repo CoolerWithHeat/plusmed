@@ -57,7 +57,7 @@ export function RelatedSpecialists({
 
 	return (
 		<div className="bg-muted/30 py-8">
-			<div className="px-10">
+			<div className="">
 				<Carousel
 					opts={{
 						align: "start",

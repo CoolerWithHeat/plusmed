@@ -27,7 +27,7 @@ interface IFetchDoctorsFindOne {
 interface IFetchDoctorFeedbacksParams {
 	doctorId: number;
 	page: number;
-	size: number;
+	size: number | string;
 	isPublic: boolean;
 	rating?: number;
 }
