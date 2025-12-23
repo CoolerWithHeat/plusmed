@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { Input } from "@/components";
 import GenderSelect from "@/components/common/gender-select";
+import PageWrapper from "@/components/common/page-wrapper";
 import SpecialitySelector from "@/components/common/speciality-select";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
@@ -26,7 +27,6 @@ import {
 	type RegisterByDoctorFormData,
 	registerByDoctorSchema,
 } from "./schema";
-import PageWrapper from "@/components/common/page-wrapper";
 
 const { useRegistration } = new RegistrationAPI();
 
@@ -66,9 +66,17 @@ const ByDoctor = () => {
 			},
 			{
 				onSuccess: (response) => {
+					if (
+						response.statusName ===
+						AuthLoginStatusCodeEnum.doctor_speciality_cant_be_more_than_5
+					) {
+						toast.error(response.message);
+						return;
+					}
+
 					if (response.statusName === AuthLoginStatusCodeEnum.successfully_added) {
 						toast.success(response.data.message);
-						navigate(`/auth/verfy-sms`);
+						navigate(`/auth/verify-sms`);
 						localStorage.setItem(
 							"tempRegistredUser",
 							JSON.stringify({
@@ -238,7 +246,7 @@ const ByDoctor = () => {
 								<FormItem className="w-full">
 									<FormLabel className="font-semibold text-sm font-sans">
 										{t("auth.register_by_doctor.fee")}
-									</FormLabel> 
+									</FormLabel>
 									<FormControl>
 										<NumberInput
 											id="formatting"

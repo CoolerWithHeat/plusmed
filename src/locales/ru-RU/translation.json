@@ -84,7 +84,13 @@
 			"apply": "Применить",
 			"noYetExprience": "Нет опыта"
 		},
-		"year": "год"
+		"year": "год",
+		"emptyStates": {
+			"news": {
+				"title": "Новостей нет",
+				"description": "В настоящее время нет новостей для отображения. Пожалуйста, проверьте позже."
+			}
+		}
 	},
 	"layout": {
 		"footer": {
@@ -859,7 +865,16 @@
 		},
 		"schedule-appointment": "Запись на прием",
 		"region": "Регион",
-		"select-region": "Выберите регион"
+		"select-region": "Выберите регион", 
+		"feedbacks": {
+			"patient_name": "Имя пациента", 
+			"doctor_name": "Имя врача", 
+			"rating": "Рейтинг", 
+			"feedback_text": "Отзыв",
+			"created_date": "Дата создания", 
+			"empty_description": "У вас нет отзывов", 
+			"empty_title": "Отзывы не найдены"
+		}
 	},
 	"creditCards": {
 		"manageCards": "Управляйте своими платежными картами",

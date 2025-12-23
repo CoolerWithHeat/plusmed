@@ -1,5 +1,5 @@
-import { SpecialitiesAPI } from "@/services/specialities";
 import { cn } from "@/lib/utils";
+import { SpecialitiesAPI } from "@/services/specialities";
 
 const { useGetDoctorSpecialities } = new SpecialitiesAPI();
 

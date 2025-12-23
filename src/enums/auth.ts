@@ -6,5 +6,6 @@ export enum AuthLoginStatusCodeEnum {
 	too_many_send_opts = "TOO_MANY_SEND_OPTS",
 	user_wrong_otp = "user_wrong_otp",
 	user_logged_in = "user_logged_in", 
-	"internal_error" = "internal_error"
+	"internal_error" = "internal_error", 
+	doctor_speciality_cant_be_more_than_5 = "doctor_speciality_cant_be_more_than_5",
 }

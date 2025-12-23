@@ -1,17 +1,17 @@
+import { AxiosError } from "axios";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { H2 } from "@/components/typography";
-import { cn } from "@/lib/utils";
-import { DoctorsAPI } from "@/services/docstors";
-import { formatDateDDMMYYYY } from "@/utils/date-format";
-import { SpecialistFilterPanel } from "./_components/filter-panel";
+import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
+import { H2 } from "@/components/typography";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import type { Doctor } from "@/types/doctor";
-import { ExpertCard } from "@/components/common/experts-card";
-import { AxiosError } from "axios";
+import { cn } from "@/lib/utils";
 import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_components/specialists-loading";
+import { DoctorsAPI } from "@/services/docstors";
+import type { Doctor } from "@/types/doctor";
+import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { SpecialistFilterPanel } from "./_components/filter-panel";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
 
@@ -22,10 +22,10 @@ export default function DoctorsPage() {
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,
 		500,
-		{ leading: false }
+		{ leading: false },
 	);
 
-	const { queryParams } = useQueryParamUtils()
+	const { queryParams } = useQueryParamUtils();
 
 	const filters = useMemo(
 		() => ({
@@ -41,7 +41,7 @@ export default function DoctorsPage() {
 			date: formatDateDDMMYYYY(new Date()),
 			specialityCode: queryParams.profession ? [queryParams.profession] : [],
 		}),
-		[debouncedSearchQuery, queryParams.profession]
+		[debouncedSearchQuery, queryParams.profession],
 	);
 
 	const {
@@ -50,7 +50,7 @@ export default function DoctorsPage() {
 		hasNextPage,
 		isFetchingNextPage,
 		isLoading,
-		error
+		error,
 	} = useFetchDoctorsByFilterInfiniteScroll(filters);
 
 	useEffect(() => {
@@ -67,7 +67,7 @@ export default function DoctorsPage() {
 				root: null,
 				rootMargin: "250px",
 				threshold: 0,
-			}
+			},
 		);
 
 		observer.observe(loadMoreRef.current);
@@ -89,23 +89,33 @@ export default function DoctorsPage() {
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 					{t("dashboard.doctors.title")}
 				</H2>
-				<SpecialistFilterPanel searchQuery={searchQuery} setSearchQuery={setSearchQuery} debouncedSearchQuery={debouncedSearchQuery} cancelDebouncedSearch={cancelDebouncedSearch} />
+				<SpecialistFilterPanel
+					searchQuery={searchQuery}
+					setSearchQuery={setSearchQuery}
+					debouncedSearchQuery={debouncedSearchQuery}
+					cancelDebouncedSearch={cancelDebouncedSearch}
+				/>
 			</div>
-			<div id="page__main__" className={cn("sticky top-0 left-0 w-full", "grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4")}>
-				{
-					doctors?.map((specialist) => (
-						<div className="col-span-3" key={specialist?.id}>
-							<ExpertCard expertInfo={specialist as Doctor} className="border border-[rgba(0, 13, 36, 0.1)]"/>
-						</div>
-					))
-				}
-				{
-					isLoading && (
-						<div className="col-span-3 md:col-span-6 lg:col-span-9">
-							<ExpertCardLoadingGrid count={18} />
-						</div>
-					)
-				}
+			<div
+				id="page__main__"
+				className={cn(
+					"sticky top-0 left-0 w-full",
+					"grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4",
+				)}
+			>
+				{doctors?.map((specialist) => (
+					<div className="col-span-3" key={specialist?.id}>
+						<ExpertCard
+							expertInfo={specialist as Doctor}
+							className="border border-[rgba(0, 13, 36, 0.1)]"
+						/>
+					</div>
+				))}
+				{isLoading && (
+					<div className="col-span-3 md:col-span-6 lg:col-span-9">
+						<ExpertCardLoadingGrid count={18} />
+					</div>
+				)}
 				<div
 					ref={loadMoreRef}
 					className="col-span-3 md:col-span-6 lg:col-span-9 h-10"

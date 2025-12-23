@@ -29,6 +29,7 @@ export function registerByDoctorSchema(t: TFunction) {
 
 			specialization: z
 				.array(z.string())
+				.max(5, t("auth.register_by_doctor.specialization_max"))
 				.min(1, t("auth.register_by_doctor.specialization_required")),
 			
 			fee: z.number().optional(),
