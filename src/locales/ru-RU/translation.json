@@ -860,7 +860,19 @@
 					"description": "Ваша дата рождения используется для расчёта возраста.",
 					"required": "Пожалуйста, выберите дату рождения."
 				},
-				"submit": "Обновить аккаунт"
+				"submit": "Обновить аккаунт",
+				"healthForm": {
+					"title": "Информация о здоровье",
+					"heightLabel": "Рост",
+					"heightPlaceholder": "186 см",
+					"weightLabel": "Вес",
+					"weightPlaceholder": "102 кг",
+					"heartRateLabel": "Пульс",
+					"heartRatePlaceholder": "120 уд/мин",
+					"bloodPressureLabel": "Артериальное давление",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Сохранить"
+				}
 			}
 		},
 		"prescriptions": {
@@ -873,7 +885,6 @@
 			"startDateLabel": "Дата начала",
 			"durationLabel": "Длительность",
 			"durationValue": "недели",
-
 			"prescriptionsForm": {
 				"newButton": "+ Новый рецепт",
 				"title": "Добавить лекарства",
