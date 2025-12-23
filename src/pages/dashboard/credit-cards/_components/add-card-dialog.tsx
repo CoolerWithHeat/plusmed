@@ -51,7 +51,6 @@ const createCardFormSchema = (t: (key: string) => string) => z.object({
 	isInsurance: z.boolean(),
 	insuranceNumber: z.string().optional(),
 }).superRefine((data, ctx) => {
-	// If insurance is checked, validate insurance number
 	if (data.isInsurance && !data.insuranceNumber?.trim()) {
 		ctx.addIssue({
 			code: z.ZodIssueCode.custom,
