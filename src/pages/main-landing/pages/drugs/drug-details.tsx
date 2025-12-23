@@ -1,3 +1,8 @@
+import { AxiosError } from "axios";
+import { HomeIcon, MoveRight, Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -6,30 +11,25 @@ import {
 	Card,
 	CarouselItem,
 } from "@/components";
+import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
+import DragCard from "@/components/common/drug-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupInput,
 } from "@/components/ui/input-group";
-import { HomeIcon, MoveRight, Search } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { useEffect, useMemo, useState } from "react";
-import { DrugsAPI } from "@/services/drugs";
-import { AxiosError } from "axios";
-import { useParams } from "react-router-dom";
-import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from ".";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
-import DragCard from "@/components/common/drug-card";
-import DrugCategories from "./_components/drug-categories";
-import { RefinerDrawer } from "./_components/refiner";
-import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
+import { DrugsAPI } from "@/services/drugs";
+import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from ".";
+import DrugCategories from "./_components/drug-categories";
 import { DrugCategoriesDrawer } from "./_components/drug-categories-drawer";
+import { RefinerDrawer } from "./_components/refiner";
 
 const { useFetchDrugsList, useGetDrugCategories } = new DrugsAPI();
 
@@ -249,7 +249,10 @@ export default function DrugDetails() {
 						</InputGroupAddon>
 					</InputGroup>
 					<div className="flex justify-end items-center gap-3 flex-shrink-0">
-						<DrugCategoriesDrawer categories={drugData as DrugCategoriesData} sections={sections}/>
+						<DrugCategoriesDrawer
+							categories={drugData as DrugCategoriesData}
+							sections={sections}
+						/>
 						<RefinerDrawer isLoading={false} />
 					</div>
 				</form>

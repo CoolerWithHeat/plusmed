@@ -866,6 +866,15 @@
 		"select-region": "Select region",
 		"doctors": {
 			"title": "Doctors"
+		}, 
+		"feedbacks": {
+			"patient_name": "Patient name", 
+			"doctor_name": "Doctor name", 
+			"rating": "Rating", 
+			"feedback_text": "Feedback text",
+			"created_date": "Created date", 
+			"empty_description": "You have no feedbacks", 
+			"empty_title": "Feedbacks not found"
 		}
 	},
 	"creditCards": {

@@ -57,7 +57,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
 		});
 
-		setActiveQuery(Object.keys(queryParams).length);
+		const activeParams = [queryParams.isPublic, queryParams.rating];
+
+		setActiveQuery(activeParams.filter(Boolean).length);
 	}, [queryParams, form]);
 
 	// Watch all form values to determine if filters are applied

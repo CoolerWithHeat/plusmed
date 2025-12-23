@@ -25,6 +25,7 @@ export default function Feedbacks() {
 	const [feedbacksData, setFeedbacksData] = useState<IFeedback[]>([]);
 	const { data, mutateAsync, isPending } = useFetchPatientFeedbacks();
 	const { queryParams } = useQueryParamUtils();
+	const [total, setTotal] = useState(0);
 
 	const { page, take } = usePagination();
 
@@ -38,11 +39,12 @@ export default function Feedbacks() {
 			isPublic: queryParams.isPublic ? Boolean(queryParams.isPublic) : undefined,
 			rating: queryParams.rating ? Number(queryParams.rating) : undefined,
 		});
-	}, [page, take, queryParams]);
+	}, [page, take]);
 
 	useEffect(() => {
 		if (data) {
 			setFeedbacksData(data.data.feedbacks);
+			setTotal(data.data.count);
 		}
 	}, [data]);
 
@@ -116,7 +118,7 @@ export default function Feedbacks() {
 					}}
 				/>
 			</div>
-			<RatePagination total={feedbacksData?.length} />
+			<RatePagination total={total} />
 		</PageWrapper>
 	);
 }
