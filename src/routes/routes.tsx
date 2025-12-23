@@ -1,10 +1,7 @@
-// @/config/routes.ts
-
 import { lazy } from "react";
 import type { RouteConfig } from "@/config/configure-route";
 import ComponentsView from "@/pages/components/view";
 
-// Lazy load all pages
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
 const DrugsDetails = lazy(
@@ -35,7 +32,6 @@ const ClinicsDetails = lazy(
 	() => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"),
 );
 const LoginPage = lazy(() => import("@/pages/auth/login"));
-const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
 const SignUpPage = lazy(() => import("@/pages/auth/register"));
 const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
 const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
@@ -240,13 +236,6 @@ export const routes: RouteConfig[] = [
 	{
 		path: "/auth/login",
 		element: <LoginPage />,
-		roles: ["guest"],
-		requiresAuth: false,
-		layout: "auth",
-	},
-	{
-		path: "/auth/login-sms",
-		element: <LoginSMS />,
 		roles: ["guest"],
 		requiresAuth: false,
 		layout: "auth",
