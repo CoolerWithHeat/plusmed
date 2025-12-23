@@ -15,13 +15,37 @@ export interface AddCardParams {
 }
 
 export interface AddCardResponse {
-	id: number;
-	maskedPhoneNumber: string;
+	id: number | string;
+	maskedPhoneNumber?: string;
+	number?: string;
+	expireDate?: string;
+	verify?: boolean;
+	active?: number;
+	balance?: number;
+	owner?: string;
+	name?: string;
+	image?: string;
+	defaultCard?: number;
+	cardType?: string;
 }
 
 export interface VerifyCardParams {
 	id: number;
 	code: string;
+}
+
+export interface VerifyCardResponse {
+	number: string;
+	expireDate: string;
+	id: string;
+	verify: boolean;
+	active: number;
+	balance: number;
+	owner: string;
+	name: string;
+	image: string;
+	defaultCard: number;
+	cardType: string;
 }
 
 export interface GetVerificationCodeParams {
@@ -63,9 +87,16 @@ export class CreditCardsAPI {
 	}
 
 	public useAddCard() {
+		const queryClient = useQueryClient();
 		return useMutation({
 			mutationFn: (data: AddCardParams) => CreditCardsAPI.addCard(data),
 			mutationKey: ["add-card"],
+			onSuccess: (response) => {
+				// If card is already verified, invalidate the cards list to show it immediately
+				if (response?.data?.verify) {
+					queryClient.invalidateQueries({ queryKey: creditCardsKeys.list() });
+				}
+			},
 		});
 	}
 
@@ -91,8 +122,8 @@ export class CreditCardsAPI {
 	
 	public static async verifyCard(
 		data: VerifyCardParams
-	): Promise<ApiResponse<null>> {
-		const response = await apiConfig.post<ApiResponse<null>>(
+	): Promise<ApiResponse<VerifyCardResponse>> {
+		const response = await apiConfig.post<ApiResponse<VerifyCardResponse>>(
 			"/plasticCard/verifyCard",
 			data
 		);
@@ -105,6 +136,7 @@ export class CreditCardsAPI {
 			mutationFn: (data: VerifyCardParams) => CreditCardsAPI.verifyCard(data),
 			mutationKey: ["verify-card"],
 			onSuccess: () => {
+				// Invalidate cards list to refetch and show the new card
 				queryClient.invalidateQueries({ queryKey: creditCardsKeys.list() });
 			},
 		});
