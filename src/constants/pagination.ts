@@ -5,5 +5,5 @@ export const paiginationLimit = {
 
 export const initialPaginationParams = {
 	page: "1",
-	pageSize: "20",
+	pageSize: "8",
 };

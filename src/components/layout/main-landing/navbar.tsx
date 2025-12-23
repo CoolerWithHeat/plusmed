@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import MenuIcon from "@/components/icons/menu";
 import {
 	NavigationMenu,
@@ -27,6 +27,7 @@ const { getUserInfo } = new TempRegisteredUserStorage();
 interface RouteProps {
 	href: string;
 	label: string;
+	idx?: string
 }
 
 export const Navbar = () => {
@@ -34,8 +35,9 @@ export const Navbar = () => {
 	const { t } = useTranslation();
 	const { auth: { isAuthenticated } } = useAuthStore();
 	const user = getUserInfo();
+	const location = useLocation()
 	const isLoggedIn = isAuthenticated && user;
-	const [activeIndex, setActiveIndex] = useState<{ activetedIdx: number; pointerActivatedIdx: number | null }>({ activetedIdx: 0, pointerActivatedIdx: null });
+	const [activeIndex, setActiveIndex] = useState<{ activetedIdx: string; pointerActivatedIdx: string | null }>({ activetedIdx: "", pointerActivatedIdx: null });
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	const routeList: RouteProps[] = [
@@ -74,6 +76,14 @@ export const Navbar = () => {
 		setIsOpen(false);
 		navigate("/auth/login");
 	}
+
+	useEffect(() => {
+		setActiveIndex({
+			activetedIdx: location.pathname,
+			pointerActivatedIdx: null
+		});
+
+	}, [location]);
 	
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
@@ -145,14 +155,14 @@ export const Navbar = () => {
 							<motion.div key={route.label} className="relative">
 								<Link
 									to={route.href}
-									onPointerEnter={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: idx }))}
+									onPointerEnter={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: route.href }))}
 									onPointerLeave={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: null }))}
-									onClick={() => setActiveIndex(prev => ({...prev, activetedIdx: idx}))}
+									onClick={() => setActiveIndex(prev => ({...prev, activetedIdx: route.href}))}
 									className="relative px-4 py-3 text-sm text-foreground font-semibold"
 								>
 									<span className="relative z-20">{route.label}</span>
 								</Link>
-								{(activeIndex.activetedIdx === idx || activeIndex.pointerActivatedIdx === idx) && (
+								{(activeIndex.activetedIdx === route.href || activeIndex.pointerActivatedIdx === route.href) && (
 									<motion.div
 										layoutId="active"
 										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)]"

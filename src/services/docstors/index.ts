@@ -26,8 +26,8 @@ interface IFetchDoctorsFindOne {
 
 interface IFetchDoctorFeedbacksParams {
 	doctorId: number;
-	page: number;
-	size: number;
+	page: string;
+	size: string;
 	isPublic: boolean;
 	rating?: number;
 }
@@ -137,7 +137,7 @@ export class DoctorsAPI {
 		if (!apiData) {
 			return { feedbacks: [], totalElements: 0 };
 		}
-
+		
 		return {
 			feedbacks: apiData.feedbacks.map((feedback, index) => ({
 				id: feedback.id || index,

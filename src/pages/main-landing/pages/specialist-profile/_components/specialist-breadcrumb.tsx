@@ -20,7 +20,7 @@ const BreadcrumbDoctors = () => {
 		: "/specialists";
 
 	return (
-		<div className="container  px-12 py-2">
+		<div className="">
 			<Breadcrumb>
 				<BreadcrumbList>
 					<BreadcrumbItem className="text-sm text-foreground">

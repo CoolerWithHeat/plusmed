@@ -51,6 +51,13 @@ export async function handleVerifyOtpSubmitUtil(
       return true;
     }
 
+    if (res.statusName === "user_not_registered") {
+        clear();
+        toast.error(res.message || "User cannot login!")
+        navigate("/auth/sign-up")
+        return false;
+    }
+
     return false;
   } catch (error) {
     console.error("Verify OTP error:", error);
