@@ -735,6 +735,9 @@
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Запись на прием",
+		"region": "Регион",
+		"select-region": "Выберите регион",
 		"general": {
 			"hello": "Здравствуйте",
 			"height": "Рост",
@@ -843,7 +846,7 @@
 					"required": "Пожалуйста, введите имя.",
 					"min2": "Имя должно содержать не менее 2 символов.",
 					"max30": "Имя не должно быть длиннее 30 символов.",
-					"placeholderText" : "Установите дату"
+					"placeholderText": "Установите дату"
 				},
 				"dob": {
 					"label": "Дата рождения",
@@ -853,9 +856,34 @@
 				"submit": "Обновить аккаунт"
 			}
 		},
-		"schedule-appointment": "Запись на прием",
-		"region": "Регион",
-		"select-region": "Выберите регион"
+		"prescriptions": {
+			"title": "Мои рецепты",
+			"doctor": "Доктор Клаус Хайсс",
+			"diagnosisTitle": "Диагноз",
+			"diagnosisDesc": "Летаю летаю летаю",
+			"medicine": "Парацетамол",
+			"dosageLabel": "Дозировка",
+			"startDateLabel": "Дата начала",
+			"durationLabel": "Длительность",
+			"durationValue": "недели",
+
+			"prescriptionsForm": {
+				"newButton": "+ Новый рецепт",
+				"title": "Добавить лекарства",
+				"doctorNameLabel": "Имя врача",
+				"doctorNamePlaceholder": "Педро Дуарте",
+				"diagnosisLabel": "Основной диагноз",
+				"diagnosisPlaceholder": "например: Полная потеря зрения",
+				"medicineLabel": "Лекарства",
+				"medicinePlaceholder": "например: Парацетамол",
+				"dosageLabel": "Дозировка",
+				"dosagePlaceholder": "Введите число",
+				"timeLabel": "Время приёма",
+				"startDateLabel": "Дата начала приёма лекарств",
+				"cancelButton": "Отмена",
+				"saveButton": "Сохранить изменения"
+			}
+		}
 	},
 	"creditCards": {
 		"manageCards": "Управляйте своими платежными картами",
