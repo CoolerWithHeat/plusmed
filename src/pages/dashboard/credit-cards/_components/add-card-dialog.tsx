@@ -210,11 +210,17 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 					mfo: data.mfo,
 					tranzit: data.transitAccount as string,
 				});
-				setCardId(response.data.id);
-				setMaskedPhone(response.data.maskedPhoneNumber);
-				setStep("otp");
-				setTimer(OTP_TIMER_SECONDS);
-				setIsTimerRunning(true);
+			
+				if (response.data.verify) {
+					toast.success(t("creditCards.success.cardAdded"));
+					onOpenChange(false);
+				} else {
+					setCardId(response.data.id as number);
+					setMaskedPhone(response.data.maskedPhoneNumber || "");
+					setStep("otp");
+					setTimer(OTP_TIMER_SECONDS);
+					setIsTimerRunning(true);
+				}
 			}
 		} catch {
 			toast.error(t("creditCards.errors.addCardFailed"));
@@ -230,17 +236,17 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 				code: otpCode,
 			});
 			
-			// Show success message
+			
 			if (response?.data) {
 				toast.success(t("creditCards.success.cardVerified"));
 			} else {
 				toast.success(t("creditCards.success.cardAdded"));
 			}
 			
-			// Close dialog
+			
 			onOpenChange(false);
 		} catch (error: unknown) {
-			// Handle specific error messages if available
+			
 			const errorMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || t("creditCards.errors.verificationFailed");
 			toast.error(errorMessage);
 		}

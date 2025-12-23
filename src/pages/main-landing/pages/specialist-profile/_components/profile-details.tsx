@@ -52,9 +52,9 @@ export default function UserProfile() {
 			<AppointmentDialog localSetSelectedTimeSlot={setSelectedTimeSlot}>
 				<div />
 			</AppointmentDialog>
-			<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-6">
+			<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-6 p-0">
 					<div className="w-full flex flex-col items-start">
-						<div className="bg-white rounded-2xl w-full max-w-300 space-y-4 p-6">
+						<div className="bg-white rounded-2xl w-full max-w-300 space-y-4 ">
 							<h1 className="text-lg sm:text-lg md:text-xl font-bold font-montserrat leading-tight mb-6 text-left">
 								{name}
 							</h1>

@@ -15,8 +15,18 @@ export interface AddCardParams {
 }
 
 export interface AddCardResponse {
-	id: number;
-	maskedPhoneNumber: string;
+	id: number | string;
+	maskedPhoneNumber?: string;
+	number?: string;
+	expireDate?: string;
+	verify?: boolean;
+	active?: number;
+	balance?: number;
+	owner?: string;
+	name?: string;
+	image?: string;
+	defaultCard?: number;
+	cardType?: string;
 }
 
 export interface VerifyCardParams {
@@ -77,9 +87,16 @@ export class CreditCardsAPI {
 	}
 
 	public useAddCard() {
+		const queryClient = useQueryClient();
 		return useMutation({
 			mutationFn: (data: AddCardParams) => CreditCardsAPI.addCard(data),
 			mutationKey: ["add-card"],
+			onSuccess: (response) => {
+				// If card is already verified, invalidate the cards list to show it immediately
+				if (response?.data?.verify) {
+					queryClient.invalidateQueries({ queryKey: creditCardsKeys.list() });
+				}
+			},
 		});
 	}
 
