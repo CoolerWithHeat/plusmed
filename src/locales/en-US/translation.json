@@ -76,7 +76,13 @@
 			"apply": "Apply",
 			"noYetExprience": "No yet experience"
 		},
-		"year": "year"
+		"year": "year",
+		"emptyStates": {
+			"news": {
+				"title": "No news available",
+				"description": "There are currently no news articles to display. Please check back later."
+			}
+		}
 	},
 	"actions": {
 		"login": "Log In",
