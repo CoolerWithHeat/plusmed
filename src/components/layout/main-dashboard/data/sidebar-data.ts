@@ -27,12 +27,12 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						icon: DashboardGeneralIcon,
 						id: "general",
 					},
-					{
-						title: t("navigationLinks.schedule-appointment"),
-						url: "/dashboard/schedule-appointment",
-						icon: DoctorIcon,
-						id: "schedule-appointment",
-					},
+					// {
+					// 	title: t("navigationLinks.schedule-appointment"),
+					// 	url: "/dashboard/schedule-appointment",
+					// 	icon: DoctorIcon,
+					// 	id: "schedule-appointment",
+					// },
 					{
 						title: t("navigationLinks.appointment"),
 						url: "/dashboard/appointment",
@@ -68,6 +68,12 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						url: "/dashboard/feedbacks",
 						icon: MessageSquareMore,
 						id: "feedbacks",
+					},
+					{
+						title: t("navigationLinks.doctors"),
+						url: "/dashboard/doctors",
+						icon: DoctorIcon,
+						id: "doctors",
 					},
 					{
 						title: t("navigationLinks.payment-history"),

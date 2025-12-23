@@ -26,6 +26,7 @@ import {
 	type RegisterByDoctorFormData,
 	registerByDoctorSchema,
 } from "./schema";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { useRegistration } = new RegistrationAPI();
 
@@ -89,235 +90,237 @@ const ByDoctor = () => {
 	};
 
 	return (
-		<Form {...form}>
-			<form
-				onSubmit={form.handleSubmit(onSubmit)}
-				className="max-w-350 xl:max-w-600 xl:w-full mx-auto p-0 flex flex-col space-y-3 xl:gap-[7px] h-auto mt-20"
-			>
-				<div className="space-y-2">
-					<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
-					<p className="text-sm font-semibold text-foreground">
-						{t("auth.register.text")}
-					</p>
-				</div>
-
-				{/* Phone and Full Name */}
-				<div className="flex flex-col space-y-2 xl:space-y-0 xl:flex-row justify-between items-center gap-4">
-					<FormField
-						control={form.control}
-						name="fullName"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.fullname")}
-								</FormLabel>
-								<FormControl>
-									<Input
-										placeholder={t("auth.register_by_doctor.fullname")}
-										variant="secondary"
-										{...field}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-
-					<FormField
-						control={form.control}
-						name="phone"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register.inputPhone")}
-								</FormLabel>
-								<FormControl>
-									<PhoneInput
-										variant="outline"
-										value={field.value}
-										onChange={field.onChange}
-										onBlur={field.onBlur}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-				</div>
-
-				{/* Birth Date and Gender */}
-				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
-					<FormField
-						control={form.control}
-						name="date_of_birth"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.birhtDay")}
-								</FormLabel>
-								<FormControl>
-									<DatePicker
-										variant="secondary"
-										selected={field.value}
-										onSelect={field.onChange}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-					<FormField
-						control={form.control}
-						name="gender"
-						render={({ field }) => (
-							<FormItem className="w-full !bg-white">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.gender")}
-								</FormLabel>
-								<FormControl>
-									<GenderSelect value={field.value} onChange={field.onChange} />
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-				</div>
-
-				<FormField
-					control={form.control}
-					name="specialization"
-					render={({ field }) => (
-						<FormItem className="w-full">
-							<FormLabel className="font-semibold text-sm font-sans">
-								{t("auth.register_by_doctor.expert")}
-							</FormLabel>
-							<FormControl>
-								<SpecialitySelector
-									value={field.value}
-									onValueChange={field.onChange}
-								/>
-							</FormControl>
-							<FormMessage className="text-xs" />
-						</FormItem>
-					)}
-				/>
-
-				{/* exprience and fee */}
-				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
-					<FormField
-						control={form.control}
-						name="experience"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.experens")}
-								</FormLabel>
-								<FormControl>
-									<NumberInput
-										id="formatting"
-										className="w-full"
-										placeholder="3"
-										thousandSeparator={","}
-										variant="default"
-										value={field.value}
-										onValueChange={(value) => field.onChange(value)}
-										onBlur={field.onBlur}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-
-					<FormField
-						control={form.control}
-						name="fee"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.fee")}
-								</FormLabel> 
-								<FormControl>
-									<NumberInput
-										id="formatting"
-										className="w-full"
-										placeholder="3"
-										thousandSeparator={","}
-										variant="default"
-										value={field.value}
-										onValueChange={(value) => field.onChange(value)}
-										onBlur={field.onBlur}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-				</div>
-
-				{/* Password and Confirm Password */}
-				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
-					<FormField
-						control={form.control}
-						name="password"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.password")}
-								</FormLabel>
-								<FormControl>
-									<PasswordInput
-										placeholder={t("auth.login.inputPlaceholder")}
-										className="w-full"
-										{...field}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-					<FormField
-						control={form.control}
-						name="confirmPassword"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.password_reset")}
-								</FormLabel>
-								<FormControl>
-									<PasswordInput
-										placeholder={t("auth.register_by_doctor.password_reset")}
-										className="w-full"
-										{...field}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-				</div>
-
-				<Button
-					type="submit"
-					size={"xl"}
-					className="w-full rounded-xl text-base font-semibold !mt-6"
-					disabled={
-						!form.formState.isValid || form.formState.isSubmitting || isPending
-					}
+		<PageWrapper>
+			<Form {...form}>
+				<form
+					onSubmit={form.handleSubmit(onSubmit)}
+					className="max-w-350 xl:max-w-600 xl:w-full mx-auto p-0 flex flex-col space-y-3 xl:gap-[7px] h-auto mt-20"
 				>
-					{t("auth.register.createAccaunt")}
-				</Button>
-				<Button
-					type="button"
-					onClick={() => navigate("/auth/login")}
-					variant={"outline"}
-					size={"xl"}
-					className="rounded-xl text-foreground text-base font-medium !mb-5 xl:mb-0"
-				>
-					{t("auth.register.loginButton")}
-				</Button>
-			</form>
-		</Form>
+					<div className="space-y-2">
+						<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
+						<p className="text-sm font-semibold text-foreground">
+							{t("auth.register.text")}
+						</p>
+					</div>
+
+					{/* Phone and Full Name */}
+					<div className="flex flex-col space-y-2 xl:space-y-0 xl:flex-row justify-between items-center gap-4">
+						<FormField
+							control={form.control}
+							name="fullName"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.fullname")}
+									</FormLabel>
+									<FormControl>
+										<Input
+											placeholder={t("auth.register_by_doctor.fullname")}
+											variant="secondary"
+											{...field}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="phone"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register.inputPhone")}
+									</FormLabel>
+									<FormControl>
+										<PhoneInput
+											variant="outline"
+											value={field.value}
+											onChange={field.onChange}
+											onBlur={field.onBlur}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+					</div>
+
+					{/* Birth Date and Gender */}
+					<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
+						<FormField
+							control={form.control}
+							name="date_of_birth"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.birhtDay")}
+									</FormLabel>
+									<FormControl>
+										<DatePicker
+											variant="secondary"
+											selected={field.value}
+											onSelect={field.onChange}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name="gender"
+							render={({ field }) => (
+								<FormItem className="w-full !bg-white">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.gender")}
+									</FormLabel>
+									<FormControl>
+										<GenderSelect value={field.value} onChange={field.onChange} />
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+					</div>
+
+					<FormField
+						control={form.control}
+						name="specialization"
+						render={({ field }) => (
+							<FormItem className="w-full">
+								<FormLabel className="font-semibold text-sm font-sans">
+									{t("auth.register_by_doctor.expert")}
+								</FormLabel>
+								<FormControl>
+									<SpecialitySelector
+										value={field.value}
+										onValueChange={field.onChange}
+									/>
+								</FormControl>
+								<FormMessage className="text-xs" />
+							</FormItem>
+						)}
+					/>
+
+					{/* exprience and fee */}
+					<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
+						<FormField
+							control={form.control}
+							name="experience"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.experens")}
+									</FormLabel>
+									<FormControl>
+										<NumberInput
+											id="formatting"
+											className="w-full"
+											placeholder="3"
+											thousandSeparator={","}
+											variant="default"
+											value={field.value}
+											onValueChange={(value) => field.onChange(value)}
+											onBlur={field.onBlur}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="fee"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.fee")}
+									</FormLabel> 
+									<FormControl>
+										<NumberInput
+											id="formatting"
+											className="w-full"
+											placeholder="3"
+											thousandSeparator={","}
+											variant="default"
+											value={field.value}
+											onValueChange={(value) => field.onChange(value)}
+											onBlur={field.onBlur}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+					</div>
+
+					{/* Password and Confirm Password */}
+					<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
+						<FormField
+							control={form.control}
+							name="password"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.password")}
+									</FormLabel>
+									<FormControl>
+										<PasswordInput
+											placeholder={t("auth.login.inputPlaceholder")}
+											className="w-full"
+											{...field}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+						<FormField
+							control={form.control}
+							name="confirmPassword"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.password_reset")}
+									</FormLabel>
+									<FormControl>
+										<PasswordInput
+											placeholder={t("auth.register_by_doctor.password_reset")}
+											className="w-full"
+											{...field}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+					</div>
+
+					<Button
+						type="submit"
+						size={"xl"}
+						className="w-full rounded-xl text-base font-semibold !mt-6"
+						disabled={
+							!form.formState.isValid || form.formState.isSubmitting || isPending
+						}
+					>
+						{t("auth.register.createAccaunt")}
+					</Button>
+					<Button
+						type="button"
+						onClick={() => navigate("/auth/login")}
+						variant={"outline"}
+						size={"xl"}
+						className="rounded-xl text-foreground text-base font-medium !mb-5 xl:mb-0"
+					>
+						{t("auth.register.loginButton")}
+					</Button>
+				</form>
+			</Form>
+		</PageWrapper>
 	);
 };
 

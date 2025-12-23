@@ -842,6 +842,9 @@
 				"submit": "Hisobni yangilash"
 			}
 		},
+		"doctors": {
+			"title": "Shifokorlar"
+		},
 		"schedule-appointment": "Qabulga yozilish",
 		"region": "Hudud", 
 		"feedbacks": {

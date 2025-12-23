@@ -1,4 +1,4 @@
-import { Bell, Monitor, Network, Palette, Wrench } from "lucide-react";
+import { Bell, Monitor, Palette, Wrench } from "lucide-react";
 import { Outlet } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
 import { Main } from "./_components/main";
@@ -16,7 +16,7 @@ const sidebarNavItems = [
 		href: "/dashboard/settings/appearance",
 		icon: <Palette size={18} />,
 	},
-	{ 
+	{
 		title: "Notifications",
 		href: "/dashboard/settings/notifications",
 		icon: <Bell size={18} />,
@@ -25,11 +25,6 @@ const sidebarNavItems = [
 		title: "Display",
 		href: "/dashboard/settings/display",
 		icon: <Monitor size={18} />,
-	},
-	{
-		title: "Devices",
-		href: "/dashboard/settings/devices",
-		icon: <Network size={18} />,
 	},
 ];
 

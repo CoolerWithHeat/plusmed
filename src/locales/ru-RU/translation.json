@@ -853,6 +853,9 @@
 				"submit": "Обновить аккаунт"
 			}
 		},
+		"doctors": {
+			"title": "Врачи"
+		},
 		"schedule-appointment": "Запись на прием",
 		"region": "Регион",
 		"select-region": "Выберите регион"

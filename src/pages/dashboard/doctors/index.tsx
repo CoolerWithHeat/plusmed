@@ -4,16 +4,18 @@ import { H2 } from "@/components/typography";
 import { cn } from "@/lib/utils";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
-import { SpecialistCard } from "./_components/specialist-card";
-import { SpecialistFilter } from "./_components/filter";
+import { SpecialistFilterPanel } from "./_components/filter-panel";
 import PageWrapper from "@/components/common/page-wrapper";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import type { Doctor } from "@/types/doctor";
+import { ExpertCard } from "@/components/common/experts-card";
+import { AxiosError } from "axios";
+import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_components/specialists-loading";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
 
-export default function ScheduleAppointmentPage() {
+export default function DoctorsPage() {
 	const { t } = useTranslation();
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchQuery, setSearchQuery] = useState<string>("");
@@ -45,29 +47,25 @@ export default function ScheduleAppointmentPage() {
 	const {
 		data,
 		fetchNextPage,
-		hasPreviousPage,
-		fetchStatus,
 		hasNextPage,
 		isFetchingNextPage,
 		isLoading,
+		error
 	} = useFetchDoctorsByFilterInfiniteScroll(filters);
 
 	useEffect(() => {
 		if (!loadMoreRef.current) return;
-		
+
 		const observer = new IntersectionObserver(
 			(entries) => {
-				console.log(entries, entries[0].isIntersecting, hasNextPage, hasPreviousPage, " --- intersection observer entries --- ");
-				
 				const first = entries[0];
 				if (first.isIntersecting && hasNextPage && !isFetchingNextPage) {
-					console.log(fetchStatus, " --- fetch status --- ");
 					fetchNextPage();
 				}
 			},
 			{
 				root: null,
-				rootMargin: "0px",
+				rootMargin: "250px",
 				threshold: 0,
 			}
 		);
@@ -81,24 +79,30 @@ export default function ScheduleAppointmentPage() {
 
 	const doctors = data?.pages.flatMap((page) => page.doctorList) ?? [];
 
+	if ((error as unknown as AxiosError) instanceof AxiosError) {
+		throw new Error("An error occurred !");
+	}
+
 	return (
 		<PageWrapper className="relative">
 			<div id={"page__header__"} className="space-y-4">
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-					{t("dashboard.schedule-appointment")}
+					{t("dashboard.doctors.title")}
 				</H2>
-				<SpecialistFilter searchQuery={searchQuery} setSearchQuery={setSearchQuery} debouncedSearchQuery={debouncedSearchQuery} cancelDebouncedSearch={cancelDebouncedSearch} />
+				<SpecialistFilterPanel searchQuery={searchQuery} setSearchQuery={setSearchQuery} debouncedSearchQuery={debouncedSearchQuery} cancelDebouncedSearch={cancelDebouncedSearch} />
 			</div>
 			<div id="page__main__" className={cn("sticky top-0 left-0 w-full", "grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4")}>
 				{
-					!isLoading && doctors?.map((specialist) => (
-						<SpecialistCard key={specialist?.id} specialist={specialist as Doctor} />
+					doctors?.map((specialist) => (
+						<div className="col-span-3" key={specialist?.id}>
+							<ExpertCard expertInfo={specialist as Doctor} />
+						</div>
 					))
 				}
 				{
 					isLoading && (
-						<div className={cn("col-span-3 md:col-span-6 lg:col-span-9", "flex justify-center items-center")}>
-							<p className="text-gray-500">{t("common.loading")}...</p>
+						<div className="col-span-3 md:col-span-6 lg:col-span-9">
+							<ExpertCardLoadingGrid count={18} />
 						</div>
 					)
 				}

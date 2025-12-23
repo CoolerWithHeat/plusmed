@@ -29,6 +29,7 @@ import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
 import { ExpertCardLoadingGrid } from "./_components/specialists-loading";
 import { SpecialitiesAPI } from "@/services/specialities";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
 const { useGetDoctorSpecialities } = new SpecialitiesAPI();
@@ -153,7 +154,7 @@ const Specialists = () => {
   // Handle loading state first
   if (isPending) {
     return (
-      <section className="container mx-auto  space-y-4 py-10 ">
+      <PageWrapper className="container mx-auto  space-y-4 py-10 ">
         <div className="flex flex-col gap-4">
           <Breadcrumb>
             <BreadcrumbList>
@@ -223,7 +224,7 @@ const Specialists = () => {
         </form>
 
         <ExpertCardLoadingGrid count={12} />
-      </section>
+      </PageWrapper>
     );
   }
 
@@ -235,7 +236,7 @@ const Specialists = () => {
   // Handle empty data state
   if (!data?.doctorList?.length) {
     return (
-      <section className="overflow-hidden py-5">
+      <PageWrapper className="overflow-hidden py-5">
         <div className="container mx-auto space-y-4">
           <div className="flex flex-col gap-4">
             <Breadcrumb>
@@ -327,13 +328,13 @@ const Specialists = () => {
             )}
           </EmptyPlaceholder>
         </div>
-      </section>
+      </PageWrapper>
     );
   }
 
   return (
     <AuthModalProvider>
-      <section className="overflow-hidden py-8">
+      <PageWrapper className="overflow-hidden py-8">
         <div className="container mx-auto space-y-4">
           <div className="flex flex-col gap-4">
             <Breadcrumb>
@@ -414,7 +415,7 @@ const Specialists = () => {
           </div>
           <AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
         </div>
-      </section>
+      </PageWrapper>
     </AuthModalProvider>
   );
 };

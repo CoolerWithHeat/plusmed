@@ -21,6 +21,7 @@ import { AxiosError } from "axios";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { AuthLoginStatusCodeEnum } from "@/enums/auth";
 import { createOtpExpireTime } from "@/hooks/use-verification-expired";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { save } = new TempRegisteredUserStorage();
 
@@ -96,7 +97,7 @@ export default function SignUpPage() {
 	}
 
 	return (
-		<div className="max-w-350 xl:w-full mx-auto p-0 flex flex-col space-y-3 mt-20">
+		<PageWrapper className="max-w-350 xl:w-full mx-auto p-0 flex flex-col space-y-3 mt-20">
 			<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
 			<p className="text-sm font-medium text-foreground">
 				{t("auth.register.text")}
@@ -159,6 +160,6 @@ export default function SignUpPage() {
 					</Link>
 				</div>
 			</Form>
-		</div>
+		</PageWrapper>
 	);
 }

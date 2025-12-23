@@ -36,7 +36,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
 
-	const [activeQuery, setActiveQuery] = useState(1)
+	const [activeQuery, setActiveQuery] = useState<number>(0)
 
 	const form = useForm<IDrugsSchema>({
 		resolver: zodResolver(drugsSchema),
@@ -64,16 +64,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			producerCountry: undefined,
 		});
 		clearQueryParams();
-	}, [form, clearQueryParams]);
-
-	// Watch all form values to determine if filters are applied
-	const watchedValues = form.watch();
-	
-	// Check if any filter has a non-default value
-	const isFilterEmpty = 
-		watchedValues.sort === "1" &&
-		!watchedValues.producerCompany &&
-		!watchedValues.producerCountry;
+	}, [form]);
 
 	function onApply(values: IDrugsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
@@ -183,16 +174,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								onClick={onClear}
 								variant="outline"
 								size="xl"
-								disabled={isFilterEmpty}
-								className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed"
+								className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary"
 							>
 								{t("common.filter.clearAll")}
 							</Button>
 							<Button
 								size="xl"
 								onClick={form.handleSubmit(onApply)}
-								disabled={isFilterEmpty}
-								className="w-full text-white bg-primary font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+								className="w-full text-white bg-primary font-semibold"
 							>
 								{t("common.filter.apply")}
 							</Button>
