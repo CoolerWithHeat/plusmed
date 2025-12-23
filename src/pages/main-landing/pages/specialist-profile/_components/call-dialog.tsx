@@ -90,68 +90,81 @@ export default function CallDialog({ children }: CallDialogProps) {
 			<DialogTrigger asChild>{children}</DialogTrigger>
 			<DialogContent
 				showCloseButton={false}
-				className="sm:max-w-[460px]  p-0 gap-0 rounded-2xl overflow-hidden"
+				className="sm:max-w-[400px] p-0 gap-0 rounded-3xl overflow-hidden border-none shadow-xl"
 			>
-				<div className="flex justify-end p-3 pb-0">
-					<DialogClose className="rounded-full p-1 hover:bg-gray-100 transition-colors">
-						<X className="w-5 h-5 text-gray-500" />
+				{/* Header with close button */}
+				<div className="flex justify-end px-4 pt-3 pb-0">
+					<DialogClose className="rounded-full p-1.5 hover:bg-gray-100 transition-colors">
+						<X className="w-4 h-4 text-gray-500" />
 					</DialogClose>
 				</div>
-				<div className="px-5 pb-4">
-					<div className="flex gap-4">
+
+				{/* Doctor Info Section */}
+				<div className="px-5 pb-3">
+					<div className="flex gap-3">
 						<img
 							src={doctorImage}
 							alt={doctorName}
-							className="w-[96px] h-[96px] rounded-xl object-cover"
+							className="w-20 h-20 rounded-xl object-cover flex-shrink-0 shadow-sm"
 						/>
-						<div className="flex-1">
-							<div className="flex items-center justify-between pb-2 border-b">
-								<h3 className="font-bold font-montserrat text-lg text-[#000D24]">
+						<div className="flex-1 min-w-0">
+							<div className="flex items-start justify-between gap-2 mb-2">
+								<h3 className="font-bold font-montserrat text-base text-[#000D24] leading-tight truncate">
 									{doctorName}
 								</h3>
-								<div className="flex items-center gap-1">
-									<span className="text-sm font-medium">{rating}</span>
-									<Star className="w-4 h-4 fill-danger text-danger" />
+								<div className="flex items-center gap-0.5 bg-danger/10 px-2 py-0.5 rounded-full flex-shrink-0">
+									<span className="text-xs font-semibold text-danger">{rating}</span>
+									<Star className="w-3 h-3 fill-danger text-danger" />
 								</div>
 							</div>
-							<div className="flex flex-col mt-2">
-								<p className="text-xs text-text-secondary font-montserrat font-semibold mt-1">
-									{t("landing-parts.doctor-profile.specialization")}{" "}
-									<span className="text-[#000D24]">{specializations.join(", ")}</span>
+							<div className="space-y-1.5">
+								<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
+									<span className="font-semibold">{t("landing-parts.doctor-profile.specialization")}:</span>{" "}
+									<span className="text-[#000D24] font-medium">{specializations.join(", ")}</span>
 								</p>
-								<p className="text-xs mt-2 text-text-secondary font-montserrat font-semibold">
-									{t("landing-parts.doctor-profile.experience")}{" "}
-									<span className="text-[#000D24]">{experience}</span>
+								<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
+									<span className="font-semibold">{t("landing-parts.doctor-profile.experience")}:</span>{" "}
+									<span className="text-[#000D24] font-medium">{experience}</span>
 								</p>
 							</div>
 						</div>
 					</div>
 				</div>
-				<div className="px-5 pb-4">
-					<p className="text-sm text-gray-500 font-montserrat mb-3">
+
+				{/* Consultation Language & Price Section */}
+				<div className="px-5 pb-3 border-b border-gray-100">
+					<p className="text-xs text-gray-600 font-montserrat mb-2 font-medium">
 						{t("landing-parts.doctor-profile.consultation-language")}
 					</p>
-					<div className="flex items-center justify-between">
-						<div className="flex gap-2">
+					<div className="flex items-center justify-between gap-3">
+						<div className="flex gap-1.5 flex-wrap">
 							{doctorLanguages.length > 0 ? (
 								doctorLanguages.map((lang) => (
-									<img
+									<div
 										key={lang.value}
-										src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
-										alt={lang.label}
-										className="w-7 h-7 p-1 bg-[#EDEDED] rounded-full object-cover"
-									/>
+										className="w-6 h-6 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center shadow-sm"
+									>
+										<img
+											src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
+											alt={lang.label}
+											className="w-full h-full object-cover"
+										/>
+									</div>
 								))
 							) : (
-								<span className="text-sm text-gray-400">No languages specified</span>
+								<span className="text-xs text-gray-400 italic">
+									{t("landing-parts.doctor-profile.no-languages")}
+								</span>
 							)}
 						</div>
-						<p className="font-semibold font-montserrat text-base text-[#000D24]">
-							{consultationPrice}
-						</p>
+						<div className="text-right flex-shrink-0">
+							<p className="font-bold font-montserrat text-sm text-primary whitespace-nowrap">
+								{consultationPrice}
+							</p>
+						</div>
 					</div>
 				</div>
-				<div className="px-5 pb-6 overflow-hidden">
+				<div className="px-5 py-4 bg-gray-50/50">
 					<TariffPlanCarousel
 						plans={consultationPlans}
 						isLoading={loadingTariffs}
@@ -159,8 +172,10 @@ export default function CallDialog({ children }: CallDialogProps) {
 						onSelectPlan={setSelectedPlan}
 					/>
 				</div>
-				<div className="px-5 pb-4">
-					<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-4">
+
+				{/* Payment Card Section */}
+				<div className="px-5 py-4">
+					<h4 className="text-sm font-bold font-montserrat text-[#000D24] mb-3">
 						{t("landing-parts.doctor-profile.select-card")}
 					</h4>
 					<PaymentCardCarousel
@@ -179,9 +194,10 @@ export default function CallDialog({ children }: CallDialogProps) {
 					onOpenChange={setIsTopUpDialogOpen}
 				/>
 				
-				<div className="p-5 pt-2">
-					<Button className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-medium text-base">
-						<Phone className="w-5 h-5 mr-2 text-white fill-white" />
+				{/* Call Button */}
+				<div className="px-5 pb-5 pt-2">
+					<Button className="w-full !bg-primary hover:!bg-primary active:!bg-primary rounded-xl h-11 text-white font-montserrat font-semibold text-sm  transition-all duration-200">
+						<Phone className="w-4 h-4 mr-2 text-white fill-white" />
 						{t("landing-parts.doctor-profile.call-dialog.call-button")}
 					</Button>
 				</div>

@@ -31,10 +31,7 @@ interface PaymentCardCarouselProps {
 	className?: string;
 }
 
-/**
- * Reusable payment card carousel component
- * Displays user's payment cards with balance and top-up option
- */
+
 export function PaymentCardCarousel({
 	totalCost = 0,
 	onTopUp,
@@ -56,7 +53,7 @@ export function PaymentCardCarousel({
 			>
 				<CarouselContent className="-ml-2">
 					{cards.map((card) => (
-						<CarouselItem key={card.id} className="pl-2 basis-full">
+						<CarouselItem key={card.id} className="pl-2">
 							<PaymentCard
 								card={card}
 								totalCost={totalCost}
@@ -64,7 +61,7 @@ export function PaymentCardCarousel({
 							/>
 						</CarouselItem>
 					))}
-					<CarouselItem className="pl-2 basis-full">
+					<CarouselItem className="pl-2">
 						<AddNewCardButton
 							onClick={() => navigate("/dashboard/credit-cards")}
 						/>
@@ -72,7 +69,6 @@ export function PaymentCardCarousel({
 				</CarouselContent>
 			</Carousel>
 
-			{/* Pagination Dots */}
 			<div className="flex justify-center gap-2 mt-4">
 				{[...Array(cards.length + 1)].map((_, index) => (
 					<button
@@ -103,20 +99,26 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 	const { t } = useTranslation();
 
 	return (
-		<div className="relative rounded-2xl p-5 text-white min-h-44 overflow-hidden">
-			{/* Card Background */}
+		<div className="relative rounded-2xl p-5 text-white min-h-40 w-full">
 			<div className="absolute inset-0">
 				<CardIcon />
 			</div>
-			
-			{/* Card Content */}
 			<div className="relative z-10 h-full flex flex-col">
 				<div className="flex justify-between items-start flex-1">
 					<div>
+						{onTopUp && (
+							<Button
+								type="button"
+								onClick={onTopUp}
+								className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat mb-3"
+							>
+								{t("landing-parts.doctor-profile.top-up")}
+							</Button>
+						)}
 						<p className="text-xs opacity-70">
 							{t("landing-parts.doctor-profile.call-dialog.total-balance")}
 						</p>
-						<p className="text-2xl font-bold font-montserrat mt-1">
+						<p className="text-md font-md font-montserrat mt-1">
 							{card.balance.toLocaleString()} {card.currency}
 						</p>
 						{card.balance < totalCost && (
@@ -125,15 +127,6 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 							</p>
 						)}
 					</div>
-					{onTopUp && (
-						<Button
-							type="button"
-							onClick={onTopUp}
-							className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat"
-						>
-							{t("landing-parts.doctor-profile.top-up")}
-						</Button>
-					)}
 				</div>
 
 				<p className="text-sm opacity-80 mt-auto">{card.holderName}</p>

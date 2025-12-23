@@ -215,6 +215,7 @@
 			"specialization": "Specialization:",
 			"experience": "Experience:",
 			"consultation-language": "Consultation language",
+			"no-languages": "No languages specified",
 			"consultation-price": "Consultation price",
 			"select-specialty": "What bothers you?",
 			"selected-specialty": "Selected specialty",

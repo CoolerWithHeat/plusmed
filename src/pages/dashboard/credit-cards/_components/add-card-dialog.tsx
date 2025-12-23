@@ -316,7 +316,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 									<CarouselNext type="button" className="right-[-16px] h-8 w-8" />
 								</Carousel>
 
-								{/* Pagination - show current/total instead of dots */}
 								<div className="flex justify-center items-center gap-1 mt-2 text-xs text-muted-foreground">
 									<span className="font-medium text-primary">{selectedBackground + 1}</span>
 									<span>/</span>
