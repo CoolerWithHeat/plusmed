@@ -225,14 +225,24 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		if (!cardId || !otpCode) return;
 
 		try {
-			await verifyCardMutation.mutateAsync({
+			const response = await verifyCardMutation.mutateAsync({
 				id: cardId,
 				code: otpCode,
 			});
-			toast.success(t("creditCards.success.cardVerified"));
+			
+			// Show success message
+			if (response?.data) {
+				toast.success(t("creditCards.success.cardVerified"));
+			} else {
+				toast.success(t("creditCards.success.cardAdded"));
+			}
+			
+			// Close dialog
 			onOpenChange(false);
-		} catch {
-			toast.error(t("creditCards.errors.verificationFailed"));
+		} catch (error: unknown) {
+			// Handle specific error messages if available
+			const errorMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || t("creditCards.errors.verificationFailed");
+			toast.error(errorMessage);
 		}
 	};
 
