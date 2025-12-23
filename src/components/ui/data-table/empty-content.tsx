@@ -16,7 +16,7 @@ export const EmptyContent: FC<Props> = ({ empty }) => {
 	return (
 		<div
 			className={
-				'z-20 col-[1/2] border my-2 bg-background rounded-md row-[1/2] flex h-300 flex-col items-center justify-center text-center'
+				'z-20 col-[1/2] space-y-2 border my-2 bg-background rounded-md row-[1/2] flex h-300 flex-col items-center justify-center text-center'
 			}
 		>
 			{empty?.icon ? (
@@ -34,7 +34,7 @@ export const EmptyContent: FC<Props> = ({ empty }) => {
 			<h3 className="my-2 font-medium lg:text-lg text-base">
 				{empty?.title ? empty?.title : t('Maʼlumotlar roʻyxati topilmadi')}
 			</h3>
-			<p className="text-[#90A4AE] lg:text-base text-sm">
+			<p className="text-[hsl(200,16%,62%)] lg:text-base text-sm">
 				{empty?.subtitle
 					? empty?.subtitle
 					: t("siz hali hech qanday malumot qo'shmagansiz")}

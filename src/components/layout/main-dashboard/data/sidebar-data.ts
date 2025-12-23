@@ -1,6 +1,11 @@
 import { CalendarIcon } from "@radix-ui/react-icons";
 import type { TFunction } from "i18next";
-import { HistoryIcon, MessageCircleIcon, Settings } from "lucide-react";
+import {
+	HistoryIcon,
+	MessageCircleIcon,
+	MessageSquareMore,
+	Settings,
+} from "lucide-react";
 import { nanoid } from "nanoid";
 import Balance from "@/components/icons/dashboard/balance";
 import DoctorIcon from "@/components/icons/dashboard/doctor";
@@ -61,7 +66,7 @@ export const sidebarData = (t: TFunction): SidebarData => {
 					{
 						title: t("navigationLinks.feedbacks"),
 						url: "/dashboard/feedbacks",
-						icon: RecipeIcon,
+						icon: MessageSquareMore,
 						id: "feedbacks",
 					},
 					{

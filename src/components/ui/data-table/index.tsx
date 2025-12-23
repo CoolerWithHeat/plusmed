@@ -98,9 +98,9 @@ const MemoizedTableHeader = React.memo(
 								? null
 								: flexRender(header.column.columnDef.header, header.getContext())}
 							{fixedColumn[i]?.fixed === "left" ? (
-								<span className="-z-[2] absolute top-0 right-0 h-full w-full bg-inherit shadow-[20px_0px_34px_-26px_rgba(50,80,100,0.9)] lg:shadow-none" />
+								<span className="-z-[2] absolute top-0 right-0 h-full w-full bg-inherit lg:shadow-none" />
 							) : (
-								<span className="-z-[1] absolute top-0 right-0 h-full w-full bg-inherit shadow-[20px_0px_34px_-26px_rgba(34,60,80,0.8)] lg:shadow-none" />
+								<span className="-z-[1] absolute top-0 right-0 h-full w-full bg-inherit lg:shadow-none" />
 							)}
 						</TableSpan>
 					</TableHead>
