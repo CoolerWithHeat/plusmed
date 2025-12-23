@@ -11,6 +11,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "./select";
+import { initialPaginationParams } from "@/constants/pagination";
 
 interface RatePaginationProps {
 	readonly total: number | undefined;
@@ -90,18 +91,20 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 
 	if (total <= 10) return null;
 
+	console.log(take, initialPaginationParams.pageSize, "--- pagination ");
+	
 	return (
 		<div className="flex flex-col items-center justify-between gap-4 sm:flex-row py-2">
 			{isRowsAdjustable && (
 				<div className="flex items-center gap-2">
 					<div className="w-24">
 						<Select
-							value={`${take}`}
-							defaultValue="20"
+							value={take || initialPaginationParams.pageSize}
+							defaultValue={initialPaginationParams.pageSize || "20"}
 							onValueChange={(value) => setRowsPerPage(value)}
 						>
 							<SelectTrigger className="h-10 rounded-md">
-								<SelectValue defaultValue={take} />
+								<SelectValue defaultValue={initialPaginationParams.pageSize || take} />
 							</SelectTrigger>
 							<SelectContent>
 								{rowsPerPageOptions?.map((option) => (

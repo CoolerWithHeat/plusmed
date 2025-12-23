@@ -46,7 +46,7 @@ export function TimeSlotSelection({
 
 	return (
 		<div className="w-full">
-			<div className="flex flex-col bg-white rounded-2xl p-6 w-full h-fit">
+			<div className="flex flex-col bg-white rounded-2xl w-full h-fit p-4 px-6">
 				<div className="flex flex-col mb-6">
 					<div className="flex flex-col md:flex-row md:items-center md:justify-between">
 						<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
@@ -62,7 +62,7 @@ export function TimeSlotSelection({
 				</div>
 
 				<div className="flex flex-col md:flex-row lg:flex-col xl:flex-row gap-8 items-start">
-					<div className="flex justify-center md:justify-start flex-shrink-0">
+					<div className="flex justify-center md:justify-start flex-shrink-0 w-full md:w-auto">
 						<Calendar
 							mode="single"
 							selected={selectedDate}
@@ -74,7 +74,7 @@ export function TimeSlotSelection({
 								setSelectedTimeSlot(null);
 							}
 						}}
-							className="rounded-xl border border-gray-200 shadow-sm p-3"
+							className="rounded-xl border border-gray-200 shadow-sm p-3 w-full inline-block"
 						/>
 					</div>
 

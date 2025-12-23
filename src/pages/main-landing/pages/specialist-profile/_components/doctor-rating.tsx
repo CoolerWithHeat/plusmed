@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
 import { DoctorsAPI } from "@/services/docstors";
-import { useAuthStore } from "@/stores/auth-store";
+// import { useAuthStore } from "@/stores/auth-store";
 import { useDoctorStore } from "../_store/doctor-store";
 import { ReviewDialog } from "./review-dialog";
 
@@ -22,12 +22,10 @@ interface RatingFilter {
 	rating: number;
 }
 
-export function DoctorRating() {
+export function DoctorRating({ className, canBringToDoctorFeedback }: { className?: string, canBringToDoctorFeedback?: boolean }) {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
-	const { auth: { isAuthenticated } } = useAuthStore();
-
-	console.log("isAuthenticated:", isAuthenticated);
+	// const { auth: { isAuthenticated } } = useAuthStore();
 
 	const { selectedDoctor, selectedRatingFilter, setSelectedRatingFilter } =
 		useDoctorStore();
@@ -36,10 +34,11 @@ export function DoctorRating() {
 	const [showReviewModal, setShowReviewModal] = useState(false);
 	const [reviewText, setReviewText] = useState("");
 
-	const { data: feedbacksData } = useFetchDoctorFeedbacks({
+	// TODO --- Baxrom
+	const { data: feedbacksData, isLoading } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
-		page: 0,
-		size: 1,
+		page: "0",
+		size: "1",
 		isPublic: true,
 	});
 
@@ -123,7 +122,7 @@ export function DoctorRating() {
 	const totalReviews = feedbacksData?.totalElements || 0;
 
 	return (
-		<div className="container grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6">
+		<div className={cn("grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6", className)}>
 			<div className="flex flex-col justify-start h-full">
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.rating")}
@@ -190,33 +189,37 @@ export function DoctorRating() {
 				</div>
 			</div>
 
-			<div className="flex flex-col h-full">
-				<h3 className="text-lg font-semibold text-foreground mb-4">
-					{t("landing-parts.doctor-profile.rate-doctor")}
-				</h3>
-				<div className="bg-neutral-subtitle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
-					<div className="w-full flex justify-between items-center px-4">
-						<Rating
-							value={userRating}
-							onValueChange={setUserRating}
-							variant="destructive"
-							size={40}
-							precision={1}
-							className="justify-between w-full gap-0"
-						/>
+			{
+				canBringToDoctorFeedback && (
+					<div className="flex flex-col h-full">
+						<h3 className="text-lg font-semibold text-foreground mb-4">
+							{t("landing-parts.doctor-profile.rate-doctor")}
+						</h3>
+						<div className="bg-neutral-subtitle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
+							<div className="w-full flex justify-between items-center px-4">
+								<Rating
+									value={userRating}
+									onValueChange={setUserRating}
+									variant="destructive"
+									size={40}
+									precision={1}
+									className="justify-between w-full gap-0"
+								/>
+							</div>
+							<Button
+								onClick={handleRatingSubmit}
+								disabled={isSubmitting}
+								className="w-full rounded-xl py-2.5 text-base font-medium bg-danger hover:bg-danger/90 text-white"
+								size="lg"
+								isLoading={isSubmitting}
+							>
+								{t("landing-parts.doctor-profile.submit-feedback")}
+							</Button>
+						</div>
 					</div>
-					<Button
-						onClick={handleRatingSubmit}
-						disabled={isSubmitting}
-						className="w-full rounded-xl py-2.5 text-base font-medium bg-danger hover:bg-danger/90 text-white"
-						size="lg"
-					>
-						{isSubmitting ? "..." : t("landing-parts.doctor-profile.submit-feedback")}
-					</Button>
-				</div>
-			</div>
+				)
+			}
 			<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
-			
 			<ReviewDialog
 				open={showReviewModal}
 				onOpenChange={setShowReviewModal}

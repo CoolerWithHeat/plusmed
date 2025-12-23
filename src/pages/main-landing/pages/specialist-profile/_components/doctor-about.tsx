@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useDoctorStore } from "../_store/doctor-store";
 
-export default function DoctorAbout() {
+export default function DoctorAbout({ className }: {className?: string}) {
 	const { t } = useTranslation();
 	const { selectedDoctor } = useDoctorStore();
 
@@ -14,7 +14,7 @@ export default function DoctorAbout() {
 	const education = selectedDoctor?.education;
 
 	return (
-		<div className="container px-12 py-6">
+		<div className={className}>
 			{aboutSelf && (
 				<div className="mb-8">
 					<h2 className="text-bold sm:text-base md:text-lg font-bold font-montserrat leading-tight mb-4 text-specialist-text">
