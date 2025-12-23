@@ -30,7 +30,6 @@
 		"confirm": "Confirm",
 		"signOut": "Sign out",
 		"user": "User",
-		"leader": "Leader",
 		"search": {
 			"clearSearch": "Clear Search",
 			"clinicPlaceholder": "Search clinic"
@@ -748,11 +747,17 @@
 			"cancelled": "Cancelled",
 			"past": "Past",
 			"all": "All",
-			"search": "Search appointments",
-			"no-appointments": "No appointments found",
-			"no-appointments-description": "No appointments found for your search"
+			"search": "Search appointments"
 		},
 		"linkedDevices": {
+			"all": {
+				"titleAccount": "Account",
+				"titleAppearance": "Appearance",
+				"titleNotifications": "Notifications",
+				"titleDisplay": "Display",
+				"titleDevices": "Devices"
+				
+			},
 			"devices": {
 				"title": "Registered User Devices",
 				"description": "View all registered devices and their details",
@@ -777,8 +782,75 @@
 					"documents": "Documents"
 				},
 				"updateButton": "Update display",
-				"display" : "Display",
-				"desc" : "Turn items on or off to control what's displayed in the app."
+				"display": "Display",
+				"desc": "Turn items on or off to control what's displayed in the app."
+			},
+			"notifications": {
+				"settings": "Settings",
+				"account": "Manage your account settings and set e-mail preferences.",
+				"notifications": "Notifications",
+				"notificationsDesc": "Configure how you receive notifications.",
+				"title": "Notify me about...",
+				"types": {
+					"all": "All new messages",
+					"mentions": "Direct messages and mentions",
+					"none": "Nothing"
+				},
+				"errors": {
+					"typeRequired": "Please select a notification type."
+				},
+				"emailSection": {
+					"title": "Email Notifications",
+					"labelCommunication": "Communication emails",
+					"descCommunication": "Receive emails about your account activity.",
+					"labelMarketing": "Marketing emails",
+					"descMarketing": "Receive emails about new products, features, and more.",
+					"labelSocial": "Social emails",
+					"descSocial": "Receive emails for friend requests, follows, and more.",
+					"labelSecurity": "Security emails",
+					"descSecurity": "Receive emails about your account activity and security."
+				},
+				"mobile": {
+					"label": "Use different settings for my mobile devices",
+					"description": "You can manage your mobile notifications in the",
+					"link": "mobile settings",
+					"descriptionEnd": "page."
+				},
+				"submit": "Update notifications"
+			},
+			"appearance": {
+				"title": "Appearance",
+				"desc": "Customize the appearance of the app. Automatically switch between day and night themes.",
+				"font": {
+					"label": "Font",
+					"description": "Set the font you want to use in the dashboard."
+				},
+				"theme": {
+					"label": "Theme",
+					"description": "Select the theme for the dashboard.",
+					"light": "Light",
+					"dark": "Dark"
+				},
+				"submit": "Update preferences"
+			},
+			"account": {
+				"title": "Account",
+				"desc": "Update your account settings. Set your preferred language and timezone.",
+				"name": {
+					"label": "Name",
+					"placeholder": "Your name",
+					"description": "This is the name that will be displayed on your profile and in emails.",
+					"required": "Please enter your name.",
+					"min2": "Name must be at least 2 characters.",
+					"max30": "Name must not be longer than 30 characters.",
+					"placeholderText" : "Set the date"
+				},
+				"dob": {
+					"label": "Date of birth",
+					"description": "Your date of birth is used to calculate your age.",
+					"required": "Please select your date of birth."
+				},
+				"submit": "Update account"
 			}
 		},
 		"schedule-appointment": "Schedule Appointment",
@@ -802,31 +874,7 @@
 		"mfoPlaceholder": "Enter MFO",
 		"transitAccount": "Transit account number",
 		"transitAccountPlaceholder": "Enter transit account number",
-		"save": "Save",
-		"insuranceNumber": "Insurance number",
-		"insuranceNumberPlaceholder": "Enter insurance number",
-		"verifyCard": "Verify your card",
-		"otpSentTo": "SMS code sent to {{phone}}",
-		"smsCode": "SMS code",
-		"enterSmsCode": "Enter SMS code",
-		"verify": "Verify",
-		"resendCode": "Resend code",
-		"errors": {
-			"insuranceNumberRequired": "Insurance number is required",
-			"cardNameRequired": "Card name is required",
-			"cardNumberInvalid": "Invalid card number",
-			"expiryDateInvalid": "Invalid expiry date",
-			"mfoRequired": "MFO is required",
-			"transitAccountRequired": "Transit account is required",
-			"addCardFailed": "Failed to add card",
-			"verificationFailed": "Verification failed",
-			"resendFailed": "Failed to resend code"
-		},
-		"success": {
-			"insuranceCardAdded": "Insurance card added successfully",
-			"cardVerified": "Card verified successfully",
-			"codeSent": "Verification code sent"
-		}
+		"save": "Save"
 	},
 	"auth": {
 		"modal": {

@@ -772,8 +772,74 @@
 				"updateButton": "Ko‘rsatishni yangilash",
 				"display": "Ko‘rsatish",
 				"desc": "Ilovada nima ko‘rsatilishini boshqarish uchun elementlarni yoqing yoki o‘chiring."
+			},
+			"notifications": {
+				"title": "Quyidagilar haqida xabardor qiling...",
+				"settings": "Sozlamalar",
+				"account": "Hisob sozlamalarini boshqaring va elektron pochta parametrlarini sozlang.",
+				"notifications": "Bildirishnomalar",
+				"notificationsDesc": "Bildirishnomalarni qanday qabul qilishni sozlang.",
+				"types": {
+					"all": "Barcha yangi xabarlar",
+					"mentions": "Shaxsiy xabarlar va eslatmalar",
+					"none": "Hech narsa"
+				},
+				"errors": {
+					"typeRequired": "Iltimos, bildirishnoma turini tanlang."
+				},
+				"emailSection": {
+					"title": "Email bildirishnomalari",
+					"labelCommunication": "Aloqa xatlari",
+					"descCommunication": "Hisob faolligi",
+					"labelMarketing": "Marketing xatlari",
+					"descMarketing": "Yangiliklar va yangilanishlar",
+					"labelSocial": "Ijtimoiy xatlar",
+					"descSocial": "Ijtimoiy faollik",
+					"labelSecurity": "Xavfsizlik xatlari",
+					"descSecurity": "Xavfsizlik ogohlantirishlari"
+				},
+				"mobile": {
+					"label": "Mobil qurilmalar uchun alohida sozlamalardan foydalanish",
+					"description": "Mobil bildirishnomalarni",
+					"link": "mobil sozlamalar",
+					"descriptionEnd": "bo‘limida boshqarishingiz mumkin."
+				},
+				"submit": "Bildirishnomalarni yangilash"
+			},
+			"appearance": {
+				"title": "Tashqi ko‘rinish",
+				"desc": "Ilova tashqi ko‘rinishini sozlang. Kunduzgi va tungi mavzular o‘rtasida avtomatik almashish.",
+				"font": {
+					"label": "Shrift",
+					"description": "Boshqaruv panelida foydalaniladigan shriftni tanlang."
+				},
+				"theme": {
+					"label": "Mavzu",
+					"description": "Boshqaruv paneli uchun mavzuni tanlang.",
+					"light": "Yorug‘",
+					"dark": "Qorong‘i"
+				},
+				"submit": "Sozlamalarni yangilash"
+			},
+			"account": {
+				"title": "Hisob",
+				"desc": "Hisob sozlamalaringizni yangilang. Tanlangan til va vaqt zonangizni o'rnating.",
+				"name": {
+					"label": "Ism",
+					"placeholder": "Ismingiz",
+					"description": "Bu ism profilingizda va elektron pochta xabarlarida ko‘rsatiladi.",
+					"required": "Iltimos, ismingizni kiriting.",
+					"min2": "Ism kamida 2 ta belgidan iborat bo‘lishi kerak.",
+					"max30": "Ism 30 tadan uzun bo‘lmasligi kerak.",
+					"placeholderText" : "Sanani belgilang"
+				},
+				"dob": {
+					"label": "Tug‘ilgan sana",
+					"description": "Tug‘ilgan sanangiz yoshni hisoblash uchun ishlatiladi.",
+					"required": "Iltimos, tug‘ilgan sanani tanlang."
+				},
+				"submit": "Hisobni yangilash"
 			}
-			
 		},
 		"schedule-appointment": "Qabulga yozilish",
 		"region": "Hudud"
