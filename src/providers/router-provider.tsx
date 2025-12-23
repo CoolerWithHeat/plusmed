@@ -1,17 +1,18 @@
-import { lazy } from "react";
+import { lazy, useEffect } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import ScrollToTop from "@/components/scroll-to-top";
 import ComponentsView from "@/pages/components/view";
-import Feedbacks from "@/pages/dashboard/feedbacks";
 import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
 import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
 import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-policy";
 import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
+import { AuthService } from "@/services/auth/log-in";
+import { useAuthStore } from "@/stores/auth-store";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
@@ -100,7 +101,18 @@ const NewsDetails = lazy(
 	() => import("@/pages/main-landing/pages/news/news-details"),
 );
 
+const { getLoginUser } = new AuthService();
+
 export function RouterProvider() {
+	const user = getLoginUser();
+	const {
+		auth: { setUser },
+	} = useAuthStore();
+
+	useEffect(() => {
+		if (user) setUser(user);
+	}, [user]);
+
 	return (
 		<Router>
 			<ScrollToTop />
@@ -162,11 +174,8 @@ export function RouterProvider() {
 						<Route element={<PrivateRoute allowedRoles={[]} />}>
 							<Route element={<DashboardLayout />}>
 								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
-								<Route
-									path="/dashboard/doctors"
-									element={<DoctorsPage />}
-								/>
-								<Route path="/dashboard/feedbacks" element={<Feedbacks />} />
+								<Route path="/dashboard/doctors" element={<DoctorsPage />} />
+								<Route path="/dashboard/feedbacks" element={<FeedbacksPage />} />
 								<Route path="/dashboard/messages" element={<MessagesPage />} />
 								<Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
 								<Route path="/dashboard/documents" element={<Documents />} />
