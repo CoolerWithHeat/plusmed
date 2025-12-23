@@ -44,7 +44,9 @@ export function HealthForm() {
 	return (
 		<Card className="border">
 			<CardContent>
-                <CardTitle className="text-lg font-semibold mb-6">Health information</CardTitle>
+				<CardTitle className="text-lg font-semibold mb-6">
+					Health information
+				</CardTitle>
 				<Form {...form}>
 					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
 						<div className="grid grid-cols-2 gap-6">
@@ -57,11 +59,7 @@ export function HealthForm() {
 										<FormLabel className="text-sm font-medium text-foreground">
 											Height
 										</FormLabel>
-										<Input
-											{...field}
-											className="bg-muted text-foreground border-0 focus-visible:ring-1"
-											placeholder="186 sm"
-										/>
+										<Input {...field} placeholder="186 sm" />
 										<FormMessage />
 									</FormItem>
 								)}
@@ -76,11 +74,7 @@ export function HealthForm() {
 										<FormLabel className="text-sm font-medium text-foreground">
 											Weight
 										</FormLabel>
-										<Input
-											{...field}
-											className="bg-muted text-foreground border-0 focus-visible:ring-1"
-											placeholder="102 kg"
-										/>
+										<Input {...field} placeholder="102 kg" />
 										<FormMessage />
 									</FormItem>
 								)}
@@ -95,11 +89,7 @@ export function HealthForm() {
 										<FormLabel className="text-sm font-medium text-foreground">
 											Heart rate
 										</FormLabel>
-										<Input
-											{...field}
-											className="bg-muted text-foreground border-0 focus-visible:ring-1"
-											placeholder="120 p/m"
-										/>
+										<Input {...field} placeholder="120 p/m" />
 										<FormMessage />
 									</FormItem>
 								)}
@@ -114,11 +104,7 @@ export function HealthForm() {
 										<FormLabel className="text-sm font-medium text-foreground">
 											Blood pressure
 										</FormLabel>
-										<Input
-											{...field}
-											className="bg-muted text-foreground border-0 focus-visible:ring-1"
-											placeholder="56"
-										/>
+										<Input {...field} placeholder="56" />
 										<FormMessage />
 									</FormItem>
 								)}
@@ -132,7 +118,7 @@ export function HealthForm() {
 								disabled={isSubmitting}
 								className="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-lg font-semibold"
 							>
-								{isSubmitting ? "Saving..." : "Save All"}
+								Saqlash
 							</Button>
 						</div>
 					</form>
