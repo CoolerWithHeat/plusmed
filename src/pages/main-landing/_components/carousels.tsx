@@ -14,10 +14,12 @@ import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
 export default function Carousels({
 	specialists,
 	isLoading,
+	navPosition = "sides",
 }: {
 	specialists: Array<ISpecialities>;
 	isLoading: boolean;
 	carouselControlVariant?: "customizable" | "default";
+	navPosition?: "sides" | "top-right";
 }) {
 	const navigate = useNavigate();
 
@@ -88,16 +90,33 @@ export default function Carousels({
 					))}
 				</CarouselContent>
 
-				<CarouselPrevious
-					iconSize={24}
-					variant={"customizable"}
-					className="left-0 md:-left-6 w-10 h-10 p-0  bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
-				/>
-				<CarouselNext
-					iconSize={24}
-					variant={"customizable"}
-					className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
-				/>
+				{navPosition === "top-right" ? (
+					<div className="absolute -top-12 right-0 flex gap-2">
+						<CarouselPrevious
+							iconSize={20}
+							variant={"customizable"}
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
+						/>
+						<CarouselNext
+							iconSize={20}
+							variant={"customizable"}
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
+						/>
+					</div>
+				) : (
+					<>
+						<CarouselPrevious
+							iconSize={24}
+							variant={"customizable"}
+							className="left-0 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+						/>
+						<CarouselNext
+							iconSize={24}
+							variant={"customizable"}
+							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+						/>
+					</>
+				)}
 			</Carousel>
 		</div>
 	);

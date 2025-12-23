@@ -12,7 +12,7 @@ export default function CreditsCardsPage() {
 	const [isAddCardDialogOpen, setIsAddCardDialogOpen] = useState(false);
 
 	return (
-		<PageWrapper className="space-y-6 p-6 bg-baground rounded-lg">
+		<PageWrapper className="space-y-6 bg-background rounded-lg px-4">
 			<div>
 				<h1 className="text-2xl font-semibold mb-2">
 					{t("navigationLinks.credits-cards")}
