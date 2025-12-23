@@ -113,7 +113,7 @@ export default function UserProfile() {
 												/>
 											))
 										) : (
-											<span className="text-sm text-gray-400">No languages specified</span>
+											<span className="text-sm text-gray-400">{t("landing-parts.doctor-profile.no-languages")}</span>
 										)}
 									</div>
 								</div>

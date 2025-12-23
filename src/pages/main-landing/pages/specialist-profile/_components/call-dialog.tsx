@@ -142,7 +142,7 @@ export default function CallDialog({ children }: CallDialogProps) {
 								doctorLanguages.map((lang) => (
 									<div
 										key={lang.value}
-										className="w-6 h-6 rounded-md bg-gray-100 overflow-hidden flex items-center justify-center shadow-sm"
+										className="w-6 h-6 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center shadow-sm"
 									>
 										<img
 											src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
@@ -164,8 +164,6 @@ export default function CallDialog({ children }: CallDialogProps) {
 						</div>
 					</div>
 				</div>
-
-				{/* Tariff Plans Section */}
 				<div className="px-5 py-4 bg-gray-50/50">
 					<TariffPlanCarousel
 						plans={consultationPlans}

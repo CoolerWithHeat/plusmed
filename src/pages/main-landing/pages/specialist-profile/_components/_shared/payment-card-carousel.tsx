@@ -101,7 +101,7 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 	return (
 		<div className="relative rounded-2xl p-5 text-white min-h-40 w-full">
 			<div className="absolute inset-0">
-				<CardIcon className="w-full" />
+				<CardIcon />
 			</div>
 			<div className="relative z-10 h-full flex flex-col">
 				<div className="flex justify-between items-start flex-1">
@@ -118,7 +118,7 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 						<p className="text-xs opacity-70">
 							{t("landing-parts.doctor-profile.call-dialog.total-balance")}
 						</p>
-						<p className="text-xl font-bold font-montserrat mt-1">
+						<p className="text-md font-md font-montserrat mt-1">
 							{card.balance.toLocaleString()} {card.currency}
 						</p>
 						{card.balance < totalCost && (

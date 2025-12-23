@@ -5,12 +5,17 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Carousels from "@/pages/main-landing/_components/carousels";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { DoctorsAPI } from "@/services/docstors";
 import { SpecialitiesAPI } from "@/services/specialities";
+import type { Doctor } from "@/types/doctor";
 import type { ISpecialities } from "@/types/specialities";
+import DoctorCarousel from "./_components/doctor-carousel";
 import GeneralStats from "./_components/general-stats";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 const { useGetAllSpecialities } = new SpecialitiesAPI();
+const { useFetchFavouriteDoctors, useFetchLeaders } = new DoctorsAPI();
+
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
@@ -19,6 +24,28 @@ export default function GeneralDashboardStats() {
 	const user = getUserInfo() ? JSON.parse(JSON.stringify(getUserInfo())) : null;
 
 	const { data: specialties, isLoading } = useGetAllSpecialities();
+
+	
+	const { 
+		data: favoriteDoctors, 
+		isLoading: isLoadingFavorites,
+		isFetched: isFavoritesFetched 
+	} = useFetchFavouriteDoctors();
+
+	const { 
+		data: leaderDoctorsData, 
+		isLoading: isLoadingLeaders 
+	} = useFetchLeaders(10, 1, true);
+
+
+	const hasFavoriteDoctors = isFavoritesFetched && Array.isArray(favoriteDoctors) && favoriteDoctors.length > 0;
+	const leaderDoctors: Doctor[] = (leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)) 
+		? leaderDoctorsData.object 
+		: [];
+	
+	const displayDoctors: Doctor[] = hasFavoriteDoctors ? favoriteDoctors : leaderDoctors;
+	const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
+
 
 	return (
 		<div className="space-y-8">
@@ -81,10 +108,14 @@ export default function GeneralDashboardStats() {
 				/>
 			</div>
 
-			<div className="space-y-4">
+			<div className="space-y-4 mx-5">
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.doctors")}
 				</h2>
+				<DoctorCarousel 
+					doctors={displayDoctors} 
+					isLoading={isDoctorsLoading} 
+				/>
 			</div>
 		</div>
 	);

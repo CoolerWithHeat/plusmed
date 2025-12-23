@@ -215,6 +215,7 @@
 			"specialization": "Специализация:",
 			"experience": "Опыт:",
 			"consultation-language": "Язык консультации",
+			"no-languages": "Языки не указаны",
 			"consultation-price": "Стоимость консультации",
 			"select-specialty": "Что вас беспокоит?",
 			"selected-specialty": "Выбранная специализация",

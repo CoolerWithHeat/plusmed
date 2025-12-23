@@ -16,7 +16,7 @@ interface TariffPlanCarouselProps {
 	emptyText?: string;
 }
 
-const CAROUSEL_NAV_CLASSES = "w-8h-8 bg-[hsl(349,43%,85%)] hover:shadow-none rounded-full z-30 flex items-center justify-center";
+const CAROUSEL_NAV_CLASSES = "w-8 h-8 bg-[hsl(349,43%,85%)] hover:shadow-none rounded-full z-30 flex items-center justify-center";
 
 
 export function TariffPlanCarousel({
