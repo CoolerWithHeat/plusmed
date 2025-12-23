@@ -1,6 +1,5 @@
-import { CheckCircle, Phone, Star, XCircle } from "lucide-react";
+import { Phone, Star } from "lucide-react";
 import type React from "react";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import type { IAppointment } from "@/types/_authentificated/appointment";
@@ -14,49 +13,9 @@ interface AppointmentCardProps {
 
 export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 	appointment,
-	onMessageClick,
-	onCallClick,
 	className = "",
 }) => {
 	const { t } = useTranslation();
-	const [imageError, setImageError] = useState(false);
-
-	// Status configuration based on the new data
-	const getStatusConfig = () => {
-		if (
-			appointment.isCanceled ||
-			appointment.status === "REJECTED" ||
-			appointment.status === "CANCELLED"
-		) {
-			return {
-				color: "text-red-600 bg-red-50",
-				text: "Cancelled",
-				icon: <XCircle className="w-3 h-3" />,
-			};
-		}
-
-		if (appointment.status === "COMPLETED") {
-			return {
-				color: "text-green-600 bg-green-50",
-				text: "Completed",
-				icon: <CheckCircle className="w-3 h-3" />,
-			};
-		}
-
-		if (appointment.status === "CONFIRMED") {
-			return {
-				color: "text-blue-600 bg-blue-50",
-				text: "Confirmed",
-				icon: null,
-			};
-		}
-
-		return {
-			color: "text-yellow-600 bg-yellow-50",
-			text: "Pending",
-			icon: null,
-		};
-	};
 
 	return (
 		<div
@@ -71,11 +30,13 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 						className="w-12 h-12 rounded-full object-cover border"
 						src={appointment.patientImage || "/api/placeholder/48/48"}
 						alt={appointment.patientName}
-						onError={() => setImageError(true)}
 					/>
 				</div>
 				<div className="flex-1 min-w-0">
-					<h3 className="font-medium text-gray-900 truncate">
+					<h3
+						title={appointment.patientName}
+						className="font-medium text-gray-900 cursor-pointer truncate"
+					>
 						{appointment.patientName}
 					</h3>
 					<div className="flex items-center gap-2 text-sm text-gray-600">
@@ -96,7 +57,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 					{/* Doctor Name */}
 					<div className="flex items-center gap-2">
 						<h2 className="text-lg font-semibold text-gray-900 truncate">
-							Dr. {appointment.doctorName}
+							{appointment.doctorName}
 						</h2>
 					</div>
 

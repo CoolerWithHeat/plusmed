@@ -1,17 +1,18 @@
-import { lazy } from "react";
+import { lazy, useEffect } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import ScrollToTop from "@/components/scroll-to-top";
 import ComponentsView from "@/pages/components/view";
-import Feedbacks from "@/pages/dashboard/feedbacks";
 import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
 import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
 import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-policy";
 import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
+import { AuthService } from "@/services/auth/log-in";
+import { useAuthStore } from "@/stores/auth-store";
 import { ErrorBoundaryLayout } from "./error-boundary-layout";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
@@ -59,7 +60,9 @@ const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 // Dashboard
 const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
 const DoctorsPage = lazy(() => import("@/pages/dashboard/doctors"));
-const DoctorInformationPage = lazy(() => import("@/pages/dashboard/doctor-info"));
+const DoctorInformationPage = lazy(
+	() => import("@/pages/dashboard/doctor-info"),
+);
 const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
 const Documents = lazy(() => import("@/pages/dashboard/documents"));
@@ -73,7 +76,7 @@ const MakeAppointmentPage = lazy(
 );
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
-// const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
+const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
 const SettingsAccountPage = lazy(
 	() => import("@/pages/dashboard/settings/account"),
 );
@@ -100,7 +103,18 @@ const NewsDetails = lazy(
 	() => import("@/pages/main-landing/pages/news/news-details"),
 );
 
+const { getLoginUser } = new AuthService();
+
 export function RouterProvider() {
+	const user = getLoginUser();
+	const {
+		auth: { setUser },
+	} = useAuthStore();
+
+	useEffect(() => {
+		if (user) setUser(user);
+	}, [user]);
+
 	return (
 		<Router>
 			<ScrollToTop />
@@ -164,7 +178,7 @@ export function RouterProvider() {
 								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
 								<Route path="/dashboard/doctors" element={<DoctorsPage />} />
 								<Route path="/dashboard/doctors/:id" element={<DoctorInformationPage />} />
-								<Route path="/dashboard/feedbacks" element={<Feedbacks />} />
+								<Route path="/dashboard/feedbacks" element={<FeedbacksPage />} />
 								<Route path="/dashboard/messages" element={<MessagesPage />} />
 								<Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
 								<Route path="/dashboard/documents" element={<Documents />} />
