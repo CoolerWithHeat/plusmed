@@ -50,7 +50,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 		popoverPlacement = "bottom",
 		disabled = false,
 		inputClassName,
-		placeholderText = t("Sanani belgilang"),
+		placeholderText = t("dashboard.linkedDevices.account.name.placeholderText"),
 		calendarDisabled,
 		inputId,
 		removeFromQuery,

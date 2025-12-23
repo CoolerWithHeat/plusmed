@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
-import type { ApiResponse } from "@/api-response";
+import type { ApiResponse, PaginatedResponse } from "@/api-response";
 import type { Doctor, GetDoctorsResponse } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import { apiConfig } from "../axios";
@@ -216,6 +216,42 @@ export class DoctorsAPI {
 			queryKey: ["doctor-tariff-cards", doctorId],
 			enabled: !!doctorId,
 			queryFn: () => DoctorsAPI.getTariffCards(doctorId),
+		});
+	}
+
+	public static async getFavouriteDoctors(): Promise<Doctor[]> {
+		const params = {
+			page: 1,
+			pageSize: 500,
+			isFavourite: true,
+		};
+
+		const response = await apiConfig.post(`/common/searchDoctor`, params);
+		return response.data?.doctorList || [];
+	}
+
+	public useFetchFavouriteDoctors() {
+		return useQuery({
+			queryKey: ["favourite-doctors"],
+			queryFn: () => DoctorsAPI.getFavouriteDoctors(),
+		});
+	}
+
+	public static async getLeaders(
+		pageSize = 10,
+		page = 1,
+	): Promise<PaginatedResponse<Doctor>> {
+		const response = await apiConfig.get(
+			`/doctor/getLeaders?size=${pageSize}&page=${page}`,
+		);
+		return response.data;
+	}
+
+	public useFetchLeaders(pageSize = 10, page = 1, enabled = true) {
+		return useQuery({
+			queryKey: ["leader-doctors", pageSize, page],
+			queryFn: () => DoctorsAPI.getLeaders(pageSize, page),
+			enabled: enabled,
 		});
 	}
 }

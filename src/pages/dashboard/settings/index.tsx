@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
 import { Main } from "./_components/main";
 import { SidebarNav } from "./_components/sidebar-nav";
+import { useTranslation } from "react-i18next";
 
 const sidebarNavItems = [
 	{
@@ -28,12 +29,13 @@ const sidebarNavItems = [
 ];
 
 export default function SettingsPage() {
+	const { t } = useTranslation();
 	return (
 		<Main fixed className="bg-background rounded-lg">
 			<div className="space-y-3">
-				<h1 className="text-xl font-bold tracking-tight md:text-2xl">Settings</h1>
+				<h1 className="text-xl font-bold tracking-tight md:text-2xl">{t("dashboard.linkedDevices.notifications.settings")}</h1>
 				<p className="text-muted-foreground text-sm">
-					Manage your account settings and set e-mail preferences.
+					{t("dashboard.linkedDevices.notifications.account")}
 				</p>
 			</div>
 			<Separator className="my-3 lg:my-4" />

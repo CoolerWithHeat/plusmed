@@ -4,82 +4,91 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import {
-	Form,
-	FormControl,
-	FormDescription,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 
-const accountFormSchema = z.object({
-	name: z
-		.string()
-		.min(1, "Please enter your name.")
-		.min(2, "Name must be at least 2 characters.")
-		.max(30, "Name must not be longer than 30 characters."),
-	dob: z.date("Please select your date of birth."),
-});
+const accountFormSchema = (t: TFunction) => z.object({
+  name: z
+    .string()
+    .min(1, t("dashboard.linkedDevices.account.name.required"))
+    .min(2, t("dashboard.linkedDevices.account.name.min2"))
+    .max(30, t("dashboard.linkedDevices.account.name.max30")),
+  dob: z.date( t("dashboard.linkedDevices.account.dob.required")),
+})
 
-type AccountFormValues = z.infer<typeof accountFormSchema>;
+type AccountFormValues = z.infer<ReturnType<typeof accountFormSchema>>;
 
-// This can come from your database or API.
 const defaultValues: Partial<AccountFormValues> = {
-	name: "",
+  name: "",
 };
 
 export function AccountForm() {
-	const form = useForm<AccountFormValues>({
-		resolver: zodResolver(accountFormSchema),
-		defaultValues,
-	});
+  const { t } = useTranslation();
+  const form = useForm<AccountFormValues>({
+    resolver: zodResolver(accountFormSchema(t)),
+    defaultValues,
+  });
 
-	function onSubmit(data: AccountFormValues) {
-		console.log(data);
-	}
+  function onSubmit(data: AccountFormValues) {
+    console.log(data);
+  }
 
-	return (
-		<Form {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-				<FormField
-					control={form.control}
-					name="name"
-					render={({ field }) => (
-						<FormItem>
-							<FormLabel>Name</FormLabel>
-							<FormControl>
-								<Input placeholder="Your name" {...field} />
-							</FormControl>
-							<FormDescription>
-								This is the name that will be displayed on your profile and in emails.
-							</FormDescription>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
-				<FormField
-					control={form.control}
-					name="dob"
-					render={({ field }) => (
-						<FormItem className="flex flex-col">
-							<FormLabel>Date of birth</FormLabel>
-							<DatePicker
-								variant="secondary"
-								selected={field.value}
-								onSelect={field.onChange}
-							/>
-							<FormDescription>
-								Your date of birth is used to calculate your age.
-							</FormDescription>
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
 
-				<Button type="submit">Update account</Button>
-			</form>
-		</Form>
-	);
+        <FormField
+          control={form.control}
+          name="name"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t("dashboard.linkedDevices.account.name.label")}</FormLabel>
+              <FormControl>
+                <Input
+                  placeholder={t("dashboard.linkedDevices.account.name.placeholder")}
+                  {...field}
+                />
+              </FormControl>
+              <FormDescription>
+                {t("dashboard.linkedDevices.account.name.description")}
+              </FormDescription>
+          
+              <FormMessage/>
+            </FormItem>
+          )}
+        />
+
+    
+        <FormField
+          control={form.control}
+          name="dob"
+          render={({ field }) => (
+            <FormItem className="flex flex-col">
+              <FormLabel>{t("dashboard.linkedDevices.account.dob.label")}</FormLabel>
+              <DatePicker
+                variant="secondary"
+                selected={field.value}
+                onSelect={field.onChange}
+              />
+              <FormDescription>
+                {t("dashboard.linkedDevices.account.dob.description")}
+              </FormDescription>
+              <FormMessage/>
+            </FormItem>
+          )}
+        />
+
+        <Button type="submit">{t("dashboard.linkedDevices.account.submit")}</Button>
+      </form>
+    </Form>
+  );
 }

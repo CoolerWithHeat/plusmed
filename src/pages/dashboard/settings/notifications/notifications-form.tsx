@@ -11,10 +11,12 @@ import {
 	FormField,
 	FormItem,
 	FormLabel,
-	FormMessage,
+	FormMessage,   
 } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
+import { useTranslation } from "react-i18next";
+
 
 const notificationsFormSchema = z.object({
 	type: z.enum(["all", "mentions", "none"], {
@@ -39,6 +41,8 @@ const defaultValues: Partial<NotificationsFormValues> = {
 };
 
 export function NotificationsForm() {
+	  		const { t } = useTranslation();
+
 	const form = useForm<NotificationsFormValues>({
 		resolver: zodResolver(notificationsFormSchema),
 		defaultValues,
@@ -55,7 +59,7 @@ export function NotificationsForm() {
 					name="type"
 					render={({ field }) => (
 						<FormItem className="relative space-y-3">
-							<FormLabel>Notify me about...</FormLabel>
+							<FormLabel>{t("dashboard.linkedDevices.notifications.title")}</FormLabel>
 							<FormControl>
 								<RadioGroup
 									onValueChange={field.onChange}
@@ -66,21 +70,21 @@ export function NotificationsForm() {
 										<FormControl>
 											<RadioGroupItem value="all" />
 										</FormControl>
-										<FormLabel className="font-normal">All new messages</FormLabel>
+										<FormLabel className="font-normal">{t("dashboard.linkedDevices.notifications.types.all")}</FormLabel>
 									</FormItem>
 									<FormItem className="flex items-center">
 										<FormControl>
 											<RadioGroupItem value="mentions" />
 										</FormControl>
 										<FormLabel className="font-normal">
-											Direct messages and mentions
+											{t("dashboard.linkedDevices.notifications.types.mentions")}
 										</FormLabel>
 									</FormItem>
 									<FormItem className="flex items-center">
 										<FormControl>
 											<RadioGroupItem value="none" />
 										</FormControl>
-										<FormLabel className="font-normal">Nothing</FormLabel>
+										<FormLabel className="font-normal">{t("dashboard.linkedDevices.notifications.types.none")}</FormLabel>
 									</FormItem>
 								</RadioGroup>
 							</FormControl>
@@ -89,7 +93,7 @@ export function NotificationsForm() {
 					)}
 				/>
 				<div className="relative">
-					<h3 className="mb-4 text-lg font-medium">Email Notifications</h3>
+					<h3 className="mb-4 text-lg font-medium">{t("dashboard.linkedDevices.notifications.title")}</h3>
 					<div className="space-y-4">
 						<FormField
 							control={form.control}
@@ -97,9 +101,9 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">Communication emails</FormLabel>
+										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelCommunication")}</FormLabel>
 										<FormDescription>
-											Receive emails about your account activity.
+											{t("dashboard.linkedDevices.notifications.emailSection.descCommunication")}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -114,9 +118,9 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">Marketing emails</FormLabel>
+										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelMarketing")}</FormLabel>
 										<FormDescription>
-											Receive emails about new products, features, and more.
+										{t("dashboard.linkedDevices.notifications.emailSection.descMarketing")}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -131,9 +135,9 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">Social emails</FormLabel>
+										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelSocial")}</FormLabel>
 										<FormDescription>
-											Receive emails for friend requests, follows, and more.
+											{t("dashboard.linkedDevices.notifications.emailSection.descSocial")}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -148,9 +152,9 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">Security emails</FormLabel>
+										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelSecurity")}</FormLabel>
 										<FormDescription>
-											Receive emails about your account activity and security.
+											{t("dashboard.linkedDevices.notifications.emailSection.descSecurity")}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -175,22 +179,22 @@ export function NotificationsForm() {
 								<Checkbox checked={field.value} onCheckedChange={field.onChange} />
 							</FormControl>
 							<div className="space-y-1 leading-none">
-								<FormLabel>Use different settings for my mobile devices</FormLabel>
+								<FormLabel>{t("dashboard.linkedDevices.notifications.mobile.label")}</FormLabel>
 								<FormDescription>
-									You can manage your mobile notifications in the{" "}
+									{t("dashboard.linkedDevices.notifications.mobile.description")}{" "}
 									<Link
 										to="/dashboard/settings"
 										className="underline decoration-dashed underline-offset-4 hover:decoration-solid"
 									>
-										mobile settings
+										{t("dashboard.linkedDevices.notifications.mobile.link")} {" "}
 									</Link>
-									page.
+									{t("dashboard.linkedDevices.notifications.mobile.descriptionEnd")}
 								</FormDescription>
 							</div>
 						</FormItem>
 					)}
 				/>
-				<Button type="submit">Update notifications</Button>
+				<Button type="submit">{t("dashboard.linkedDevices.notifications.submit")}</Button>
 			</form>
 		</Form>
 	);

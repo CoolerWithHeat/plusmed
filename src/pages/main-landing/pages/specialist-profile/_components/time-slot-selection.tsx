@@ -78,7 +78,7 @@ export function TimeSlotSelection({
 						/>
 					</div>
 
-					<div className="flex-1 w-full max-h-[580px] overflow-y-auto pr-2">
+					<div className="flex-1 w-full max-h-[580px] overflow-y-auto p-2">
 						{timeSlots.length > 0 ? (
 							<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
 								{timeSlots.map((slot) => {
