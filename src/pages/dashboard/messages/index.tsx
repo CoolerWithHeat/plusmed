@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 import { useSearchParams } from "react-router-dom";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const mockConversations = [
 	{
@@ -124,7 +125,7 @@ export default function MessagesPage() {
 	);
 
 	return (
-		<div className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
+		<PageWrapper className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
 			<div className="w-80 shrink-0 hidden md:block h-full">
 				<ConversationList
 					conversations={mockConversations}
@@ -144,6 +145,6 @@ export default function MessagesPage() {
 					/>
 				)}
 			</div>
-		</div>
+		</PageWrapper>
 	);
 }

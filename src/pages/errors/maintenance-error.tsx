@@ -1,8 +1,9 @@
+import PageWrapper from "@/components/common/page-wrapper";
 import { Button } from "@/components/ui/button";
 
 export default function MaintenanceError() {
 	return (
-		<div className="h-svh">
+		<PageWrapper className="h-svh">
 			<div className="m-auto flex h-full w-full flex-col items-center justify-center gap-2">
 				<h1 className="text-[7rem] leading-tight font-bold">503</h1>
 				<span className="font-medium">Website is under maintenance!</span>
@@ -14,6 +15,6 @@ export default function MaintenanceError() {
 					<Button variant="outline">Learn more</Button>
 				</div>
 			</div>
-		</div>
+		</PageWrapper>
 	);
 }

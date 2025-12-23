@@ -4,6 +4,7 @@ import CardIcon from "@/components/icons/card-icon";
 import { Copy, Plus } from "lucide-react";
 import { useClipboard } from "@/hooks/use-copy";
 import { AddCardDialog } from "./_components/add-card-dialog";
+import PageWrapper from "@/components/common/page-wrapper";
 
 export default function CreditsCardsPage() {
 	const { t } = useTranslation();
@@ -11,7 +12,7 @@ export default function CreditsCardsPage() {
 	const [isAddCardDialogOpen, setIsAddCardDialogOpen] = useState(false);
 
 	return (
-		<div className="space-y-6 p-6">
+		<PageWrapper className="space-y-6 p-6">
 			<div>
 				<h1 className="text-2xl font-semibold mb-2">
 					{t("navigationLinks.credits-cards")}
@@ -86,6 +87,6 @@ export default function CreditsCardsPage() {
 				open={isAddCardDialogOpen}
 				onOpenChange={setIsAddCardDialogOpen}
 			/>
-		</div>
+		</PageWrapper>
 	);
 }

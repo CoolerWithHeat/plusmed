@@ -67,7 +67,7 @@ export function ExpertCard({
 				</div>
 				<div className="flex-1 flex flex-col justify-center min-w-0">
 					<div className="flex items-center justify-between gap-2">
-						<h3 className="text-base font-semibold text-gray-900 truncate">
+						<h3 className="text-base font-semibold text-gray-900 truncate" title={expertInfo.fullName}>
 							{expertInfo?.fullName}
 						</h3>
 						<div className="flex items-center gap-1 text-red-500 font-semibold shrink-0">

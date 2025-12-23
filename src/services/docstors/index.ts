@@ -93,20 +93,21 @@ export class DoctorsAPI {
 	) {
 		return useInfiniteQuery({
 			queryKey: ["doctors-get-all-inifinite", filters],
-			queryFn: ({ pageParam }) =>
-				DoctorsAPI.fetchDoctors({
+			queryFn: ({ pageParam }) => {
+				return DoctorsAPI.fetchDoctors({
 					...filters,
 					page: pageParam,
-				}),
-			getNextPageParam: (lastPage: GetDoctorsResponse) => {
-				let currentPage = Number(lastPage.page || 1);
-				const totalPages = Number(lastPage.totalPages);
-				console.log(currentPage, totalPages);
+				});
+			},
+			getNextPageParam: (lastPage, allPages) => {
+				const currentPage = allPages.length;
+				const totalPages: number = lastPage.totalPages || 1;
+
 				if (currentPage < totalPages) {
-					currentPage += 1
+					return currentPage + 1;
 				}
-				
-				return currentPage < totalPages ? currentPage : undefined;
+
+				return null;
 			},
 			initialPageParam: 1,
 		});

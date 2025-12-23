@@ -58,9 +58,7 @@ const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 
 // Dashboard
 const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
-const ScheduleAppointmentPage = lazy(
-	() => import("@/pages/dashboard/schedule-appointment"),
-);
+const DoctorsPage = lazy(() => import("@/pages/dashboard/doctors"));
 const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
 const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
 const Documents = lazy(() => import("@/pages/dashboard/documents"));
@@ -165,8 +163,8 @@ export function RouterProvider() {
 							<Route element={<DashboardLayout />}>
 								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
 								<Route
-									path="/dashboard/schedule-appointment"
-									element={<ScheduleAppointmentPage />}
+									path="/dashboard/doctors"
+									element={<DoctorsPage />}
 								/>
 								<Route path="/dashboard/feedbacks" element={<Feedbacks />} />
 								<Route path="/dashboard/messages" element={<MessagesPage />} />

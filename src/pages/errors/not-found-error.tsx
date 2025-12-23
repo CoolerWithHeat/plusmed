@@ -1,10 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import PageWrapper from "@/components/common/page-wrapper";
 
 export default function NotFoundError() {
 	const navigate = useNavigate();
 	return (
-		<div className="h-svh">
+		<PageWrapper className="h-svh">
 			<div className="m-auto flex h-full w-full flex-col items-center justify-center gap-2">
 				<h1 className="text-[7rem] leading-tight font-bold">404</h1>
 				<span className="font-medium">Oops! Page Not Found!</span>
@@ -19,6 +20,6 @@ export default function NotFoundError() {
 					<Button onClick={() => navigate("/")}>Back to Home</Button>
 				</div>
 			</div>
-		</div>
+		</PageWrapper>
 	);
 }

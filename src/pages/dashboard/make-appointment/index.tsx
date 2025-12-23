@@ -14,6 +14,7 @@ import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { AppointmentsService } from "@/services/_authenticated/appointments";
 import { AppointmentCard } from "./_components/appointment-card";
 import AppointmentRefiner from "./_components/appointment-refiner";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { useFetchAppointments } = new AppointmentsService();
 
@@ -55,7 +56,7 @@ export default function MakeAppointmentPage() {
 	}
 
 	return (
-		<div className="bg-background border border-gray-200 p-4 rounded-xl space-y-5">
+		<PageWrapper className="bg-background border border-gray-200 p-4 rounded-xl space-y-5">
 			<div className="flex justify-between gap-2">
 				<form onSubmit={handleSearchSubmit} className="relative">
 					<InputGroup variant="filled" className="w-fit max-w-full">
@@ -104,7 +105,7 @@ export default function MakeAppointmentPage() {
 					</EmptyPlaceholder.Description>
 				</EmptyPlaceholder>
 			)}
-		</div>
+		</PageWrapper>
 	);
 }
 
