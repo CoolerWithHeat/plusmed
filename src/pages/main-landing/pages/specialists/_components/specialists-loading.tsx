@@ -18,7 +18,7 @@ export function ExpertCardLoadingGrid({
 			)}
 		>
 			{Array.from({ length: count }).map((_, index) => (
-				<ExpertCardSkeleton key={index} />
+				<ExpertCardSkeleton key={index} className="border border-[rgba(0, 13, 36, 0.1)]" />
 			))}
 		</div>
 	);
