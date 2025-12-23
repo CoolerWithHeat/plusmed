@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useMutation } from "@tanstack/react-query";
+import type { UserInfo } from "@/types/auth-user";
 import { apiConfig } from "../../axios";
 
 export interface ILoginParams {
@@ -62,5 +63,11 @@ export class AuthService {
 		return useMutation<LoginResponse, Error, ILoginParams>({
 			mutationFn: (data: ILoginParams) => AuthService.doctorLogin(data),
 		});
+	}
+
+	public getLoginUser(): UserInfo | null {
+		const loginedUser = localStorage.getItem("logined_user");
+		if (!loginedUser) return null;
+		return JSON.parse(loginedUser) as UserInfo;
 	}
 }

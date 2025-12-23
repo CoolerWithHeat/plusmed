@@ -1,4 +1,4 @@
-import type * as React from "react";
+import React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -99,6 +99,21 @@ function TableCaption({
 	);
 }
 
+const TableSpan = React.forwardRef<
+	HTMLTableCellElement,
+	React.TdHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+	<span
+		ref={ref}
+		className={cn(
+			"block h-full w-full bg-inherit p-2 align-middle [&:has([role=checkbox])]:pr-0",
+			className,
+		)}
+		{...props}
+	/>
+));
+TableSpan.displayName = "TableSpan";
+
 export {
 	Table,
 	TableHeader,
@@ -108,4 +123,5 @@ export {
 	TableRow,
 	TableCell,
 	TableCaption,
+	TableSpan,
 };

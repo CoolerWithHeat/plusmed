@@ -1,5 +1,5 @@
-import { TIME_SLOT_INTERVAL_MINUTES } from "./appointment-dialog.constants";
 import type { TFunction } from "i18next";
+import { TIME_SLOT_INTERVAL_MINUTES } from "./appointment-dialog.constants";
 
 const MONTH_KEYS = [
 	"jan", "feb", "mar", "apr", "may", "jun",
