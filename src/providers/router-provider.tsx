@@ -74,8 +74,7 @@ const MakeAppointmentPage = lazy(
 );
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
-const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
-
+// const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
 const SettingsAccountPage = lazy(
 	() => import("@/pages/dashboard/settings/account"),
 );
