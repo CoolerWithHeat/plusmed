@@ -76,7 +76,13 @@
 			"apply": "Apply",
 			"noYetExprience": "No yet experience"
 		},
-		"year": "year"
+		"year": "year",
+		"emptyStates": {
+			"news": {
+				"title": "No news available",
+				"description": "There are currently no news articles to display. Please check back later."
+			}
+		}
 	},
 	"actions": {
 		"login": "Log In",
@@ -215,6 +221,7 @@
 			"specialization": "Specialization:",
 			"experience": "Experience:",
 			"consultation-language": "Consultation language",
+			"no-languages": "No languages specified",
 			"consultation-price": "Consultation price",
 			"select-specialty": "What bothers you?",
 			"selected-specialty": "Selected specialty",

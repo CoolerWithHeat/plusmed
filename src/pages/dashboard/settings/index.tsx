@@ -1,9 +1,9 @@
-import { Bell, Monitor, Network, Palette, Wrench } from "lucide-react";
+import { Bell, Monitor, NetworkIcon, Palette, Wrench } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
 import { Main } from "./_components/main";
 import { SidebarNav } from "./_components/sidebar-nav";
-import { useTranslation } from "react-i18next";
 
 const sidebarNavItems = [
 	{
@@ -16,7 +16,7 @@ const sidebarNavItems = [
 		href: "/dashboard/settings/appearance",
 		icon: <Palette size={18} />,
 	},
-	{ 
+	{
 		title: "Notifications",
 		href: "/dashboard/settings/notifications",
 		icon: <Bell size={18} />,
@@ -29,7 +29,7 @@ const sidebarNavItems = [
 	{
 		title: "Devices",
 		href: "/dashboard/settings/devices",
-		icon: <Network size={18} />,
+		icon: <NetworkIcon size={18} />,
 	},
 ];
 
@@ -38,7 +38,9 @@ export default function SettingsPage() {
 	return (
 		<Main fixed className="bg-background rounded-lg">
 			<div className="space-y-3">
-				<h1 className="text-xl font-bold tracking-tight md:text-2xl">{t("dashboard.linkedDevices.notifications.settings")}</h1>
+				<h1 className="text-xl font-bold tracking-tight md:text-2xl">
+					{t("dashboard.linkedDevices.notifications.settings")}
+				</h1>
 				<p className="text-muted-foreground text-sm">
 					{t("dashboard.linkedDevices.notifications.account")}
 				</p>
@@ -48,7 +50,7 @@ export default function SettingsPage() {
 				<aside className="top-0 lg:sticky lg:w-1/5">
 					<SidebarNav items={sidebarNavItems} />
 				</aside>
-				<div className="flex w-full overflow-y-hidden p-1">
+				<div className="flex w-full overflow-y-hidden">
 					<Outlet />
 				</div>
 			</div>

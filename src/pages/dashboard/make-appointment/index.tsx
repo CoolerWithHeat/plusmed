@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import PageWrapper from "@/components/common/page-wrapper";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import CalendarIcon from "@/components/icons/calendar";
 import {
@@ -55,7 +56,7 @@ export default function MakeAppointmentPage() {
 	}
 
 	return (
-		<div className="bg-background border border-gray-200 p-4 rounded-xl space-y-5">
+		<PageWrapper className="bg-background border border-gray-200 p-4 rounded-xl space-y-5">
 			<div className="flex justify-between gap-2">
 				<form onSubmit={handleSearchSubmit} className="relative">
 					<InputGroup variant="filled" className="w-fit max-w-full">
@@ -95,7 +96,9 @@ export default function MakeAppointmentPage() {
 				</div>
 			) : (
 				<EmptyPlaceholder>
-					<EmptyPlaceholder.Icon icon={<CalendarIcon className="fill-foreground" />} />
+					<EmptyPlaceholder.Icon
+						icon={<CalendarIcon className="fill-foreground" />}
+					/>
 					<EmptyPlaceholder.Title>
 						{t("dashboard.make-appointment.no-appointments")}
 					</EmptyPlaceholder.Title>
@@ -104,7 +107,7 @@ export default function MakeAppointmentPage() {
 					</EmptyPlaceholder.Description>
 				</EmptyPlaceholder>
 			)}
-		</div>
+		</PageWrapper>
 	);
 }
 

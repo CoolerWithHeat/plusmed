@@ -1,8 +1,8 @@
 import PageWrapper from "@/components/common/page-wrapper";
 import { H4 } from "@/components/typography";
-import PrescriptionsAdd from "./_components/prescriptions-add";
 import { useTranslation } from "react-i18next";
 import AddMedicines from "./_components/add-medicines";
+import PrescriptionsAdd from "./_components/prescriptions-add";
 
 export default function PrescriptionsPage() {
   const { t } = useTranslation();

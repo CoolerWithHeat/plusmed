@@ -3,6 +3,7 @@ import { useState } from "react";
 import { TreatmentsService } from "@/services/treatments";
 import AlphabetList from "./_components/alphabet-list";
 import TreatmentsList from "./_components/treatments-list";
+import PageWrapper from "@/components/common/page-wrapper";
 
 export default function Treatments() {
   const { data: alphabetData, isLoading, error } =
@@ -15,13 +16,13 @@ export default function Treatments() {
   if (!alphabetData || alphabetData.length === 0) return <p>Алфавита нет</p>;
 
   return (
-    <div className="container py-8 space-y-4">
+    <PageWrapper className="container py-8 space-y-4">
       <AlphabetList
         alphabetData={alphabetData}
         selectedLetter={selectedLetter}
         setSelectedLetter={setSelectedLetter}
       />
       <TreatmentsList selectedLetter={selectedLetter} />
-    </div>
+    </PageWrapper>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AlphabetList from "./_components/alphabet-list";
 import SymptomsBlock from "./_components/symptom-blocks";
+import PageWrapper from "@/components/common/page-wrapper";
 
 
 export default function Symptoms() {
@@ -8,9 +9,9 @@ export default function Symptoms() {
   const [showAll, setShowAll] = useState<boolean>(false);
 
   return (
-    <div className=" container mx-auto py-8 space-y-4">
+    <PageWrapper className=" container mx-auto py-8 space-y-4">
       <AlphabetList setSelectedSymbol={setSelectedSymbol} selectedSymbol={selectedSymbol as string} setShowAll={() => setShowAll(true)} showAll={showAll}/>
       <SymptomsBlock selectedSymbol={selectedSymbol as string} showAll={showAll} />
-    </div>
+    </PageWrapper>
   );
 }

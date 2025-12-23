@@ -38,8 +38,6 @@ export default function AddMedicines() {
           </DialogHeader>
 
           <div className="grid gap-4">
-          
-         
             <div className="grid gap-3">
               <Label htmlFor="name-1">
                 {t("dashboard.prescriptions.prescriptionsForm.medicineLabel")}
@@ -61,7 +59,7 @@ export default function AddMedicines() {
                 )}
                 min={1}
                 max={100}
-                variant='default'
+                variant="default"
                 defaultValue={10}
               />
             </div>

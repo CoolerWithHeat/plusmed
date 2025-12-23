@@ -13,6 +13,7 @@ import UserProfile from "./_components/profile-details";
 import { RelatedSpecialists } from "./_components/related-specialists";
 import BreadcrumbDoctors from "./_components/specialist-breadcrumb";
 import { useDoctorStore } from "./_store/doctor-store";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
@@ -73,18 +74,22 @@ const SpecialistsAccountPage = () => {
 
 	return (
 		<AuthModalProvider>
-			<div >
-				<BreadcrumbDoctors />
-				<UserProfile />
-				<DoctorAbout />
-				<DoctorRating />
-				<DoctorReviews />
-				<RelatedSpecialists
-					specialists={relatedDoctorsData?.doctorList || []}
-					isLoading={isLoadingRelated}
-					specialtyName={doctorData?.data?.speciality?.[0]}
-				/>
-			</div>
+			<PageWrapper>
+				<div className="container mx-auto space-y-4">
+					<BreadcrumbDoctors />
+					<UserProfile doctorId={id as string}/>
+					<DoctorAbout />
+					<DoctorRating />
+					<DoctorReviews />
+				</div>
+				<div className="px-10">
+					<RelatedSpecialists
+						specialists={relatedDoctorsData?.doctorList || []}
+						isLoading={isLoadingRelated}
+						specialtyName={doctorData?.data?.speciality?.[0]}
+					/>
+				</div>
+			</PageWrapper>
 		</AuthModalProvider>
 	);
 };

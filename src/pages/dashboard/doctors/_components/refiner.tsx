@@ -35,7 +35,6 @@ import { Label } from "@/components/ui/label";
 import {
 	Sheet,
 	SheetContent,
-	SheetDescription,
 	SheetHeader,
 	SheetTitle,
 	SheetTrigger,
@@ -43,7 +42,6 @@ import {
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { Badge } from "@/components/ui/badge";
 import { specialistsSchema, type ISpecialistsSchema } from "@/pages/main-landing/pages/specialists/_components/scheme";
-import { ProfesionFilter } from "./profesion-filter";
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
@@ -98,9 +96,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 
 	// Watch all form values to determine if filters are applied
 	const watchedValues = form.watch();
-	
+
 	// Check if any filter has a non-default value
-	const isFilterEmpty = 
+	const isFilterEmpty =
 		!watchedValues.profession &&
 		!watchedValues.experience &&
 		!watchedValues.priceFrom &&
@@ -167,34 +165,46 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			<SheetContent className="sm:w-500 p-0">
 				<SheetHeader className="px-4 py-4">
 					<SheetTitle>{t("common.filter.filterDrawerTitle")}</SheetTitle>
-					<SheetDescription className="sr-only">
-						Specialists refiner drawer
-					</SheetDescription>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="grid flex-1 auto-rows-min gap-4 px-5">
-						<div className="grid gap-3">
+					<div className="grid flex-1 auto-rows-min gap-4 px-2 md:px-3 lg:px-5">
+						<div className="grid gap-4">
 							<FormField
 								control={form.control}
-								name="profession"
+								name="experience"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel className="font-sans font-semibold">
-											{t("landing-parts.specialists.profession-selector")}
+										<FormLabel className="font-semibold font-sans">
+											{t("common.filter.byExperience")}
 										</FormLabel>
-										<ProfesionFilter
-											value={field.value as string}
-											onValueChange={(selected) => {
-												field.onChange(selected as string);
-												// Don't update query params here - only on apply button
-											}}
-											defaultValue={field.value as string}
-										/>
+										<Select onValueChange={field.onChange} value={field.value}>
+											<FormControl>
+												<SelectTrigger
+													className="w-full py-2 rounded-sm"
+													id="select-experience"
+												>
+													<SelectValue placeholder={t("common.filter.selectExperience")} />
+												</SelectTrigger>
+											</FormControl>
+											<SelectContent>
+												<SelectGroup>
+													{EXPERIENCE_OPTIONS?.map((experience) => (
+														<SelectItem key={experience.value} value={experience.value}>
+															{experience.label}
+														</SelectItem>
+													))}
+												</SelectGroup>
+											</SelectContent>
+										</Select>
 										<FormMessage />
 									</FormItem>
 								)}
 							/>
-
+						</div>
+						<div className="grid gap-3">
+								<FormLabel className="font-semibold font-sans">
+									{t("common.filter.byRating")}
+								</FormLabel>
 							<div className="flex items-center gap-2 w-full">
 								<FormField
 									control={form.control}
@@ -254,39 +264,6 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									}}
 								/>
 							</div>
-						</div>
-						<div className="grid gap-4">
-							<FormField
-								control={form.control}
-								name="experience"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel className="font-semibold font-sans">
-											{t("common.filter.byExperience")}
-										</FormLabel>
-										<Select onValueChange={field.onChange} value={field.value}>
-											<FormControl>
-												<SelectTrigger
-													className="w-full py-2 rounded-sm"
-													id="select-experience"
-												>
-													<SelectValue placeholder={t("common.filter.selectExperience")} />
-												</SelectTrigger>
-											</FormControl>
-											<SelectContent>
-												<SelectGroup>
-													{EXPERIENCE_OPTIONS?.map((experience) => (
-														<SelectItem key={experience.value} value={experience.value}>
-															{experience.label}
-														</SelectItem>
-													))}
-												</SelectGroup>
-											</SelectContent>
-										</Select>
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
 						</div>
 						<div className="flex flex-col gap-3 py-1">
 							<Label htmlFor="select-sum" className=" font-semibold">

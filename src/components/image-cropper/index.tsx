@@ -21,7 +21,7 @@ import "react-image-crop/dist/ReactCrop.css";
 import { CropIcon, Trash2Icon } from "lucide-react";
 import type { FileWithPath } from "react-dropzone";
 
- type FileWithPreview = FileWithPath & {
+export type FileWithPreview = FileWithPath & {
 	preview: string;
 };
 

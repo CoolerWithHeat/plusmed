@@ -35,9 +35,6 @@ interface TopUpDialogProps {
 	className?: string;
 }
 
-/**
- * Reusable top-up dialog component with payment methods and amount selection
- */
 export function TopUpDialog({
 	open,
 	onOpenChange,
