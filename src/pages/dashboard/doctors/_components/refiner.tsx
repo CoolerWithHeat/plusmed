@@ -167,7 +167,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 					<SheetTitle>{t("common.filter.filterDrawerTitle")}</SheetTitle>
 				</SheetHeader>
 				<Form {...form}>
-					<div className="grid flex-1 auto-rows-min gap-4 px-5">
+					<div className="grid flex-1 auto-rows-min gap-4 px-2 md:px-3 lg:px-5">
 						<div className="grid gap-4">
 							<FormField
 								control={form.control}

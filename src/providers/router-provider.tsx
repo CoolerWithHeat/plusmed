@@ -5,6 +5,7 @@ import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import ScrollToTop from "@/components/scroll-to-top";
 import ComponentsView from "@/pages/components/view";
+import Feedbacks from "@/pages/dashboard/feedbacks";
 import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
 import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
 import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-policy";
@@ -71,6 +72,7 @@ const MakeAppointmentPage = lazy(
 );
 const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
 const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
+const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
 
 const SettingsAccountPage = lazy(
 	() => import("@/pages/dashboard/settings/account"),
@@ -164,6 +166,7 @@ export function RouterProvider() {
 									path="/dashboard/doctors"
 									element={<DoctorsPage />}
 								/>
+								<Route path="/dashboard/feedbacks" element={<Feedbacks />} />
 								<Route path="/dashboard/messages" element={<MessagesPage />} />
 								<Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
 								<Route path="/dashboard/documents" element={<Documents />} />
@@ -183,30 +186,12 @@ export function RouterProvider() {
 								<Route path="/dashboard/visits" element={<VisitsPage />} />
 
 								<Route path="/dashboard/settings" element={<SettingsPage />}>
-									<Route
-										index
-										element={<SettingsAccountPage />}
-									/>
-									<Route
-										path="account"
-										element={<SettingsAccountPage />}
-									/>
-									<Route
-										path="appearance"
-										element={<SettingsAppearancePage />}
-									/>
-									<Route
-										path="notifications"
-										element={<SettingsNotificationsPage />}
-									/>
-									<Route
-										path="display"
-										element={<SettingsDisplayPage />}
-									/>
-									<Route
-										path="devices"
-										element={<SettingsDevicesPage />}
-									/>
+									<Route index element={<SettingsAccountPage />} />
+									<Route path="account" element={<SettingsAccountPage />} />
+									<Route path="appearance" element={<SettingsAppearancePage />} />
+									<Route path="notifications" element={<SettingsNotificationsPage />} />
+									<Route path="display" element={<SettingsDisplayPage />} />
+									<Route path="devices" element={<SettingsDevicesPage />} />
 								</Route>
 							</Route>
 						</Route>

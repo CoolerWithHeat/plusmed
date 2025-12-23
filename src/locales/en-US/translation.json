@@ -20,7 +20,8 @@
 		"payment-history": "Payment History",
 		"prescriptions": "My Prescriptions",
 		"settings": "Settings",
-		"users": "Users"
+		"users": "Users", 
+		"feedbacks": "My Feedbacks"
 	},
 	"common": {
 		"loading": "Loading...",

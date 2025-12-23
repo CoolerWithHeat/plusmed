@@ -28,13 +28,13 @@ export const ProfesionFilter = ({
 							type="button"
 							className={cn(
 								"px-2 py-1 rounded-full text-sm text-nowrap border",
-								currentValue === specialist.label
+								currentValue === specialist.value
 									? "bg-primary text-white border-primary"
 									: "bg-white text-gray-600 border-gray-300 hover:bg-gray-100"
 							)}
-							onClick={() => onValueChange(specialist.label)}
+							onClick={() => onValueChange(specialist.value)}
 						>
-							{specialist.value}
+							{specialist.label}
 						</button>
 					</div>
 				))

@@ -67,7 +67,7 @@ export const SpecialistFilterPanel = ({ debouncedSearchQuery, cancelDebouncedSea
         <div className="flex flex-col gap-4">
             <form
                 onSubmit={handleSearchSubmit}
-                className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full pr-1"
+                className="flex items-center justify-between gap-2 w-full pr-1"
             >
                 <InputGroup
                     variant="filled"
