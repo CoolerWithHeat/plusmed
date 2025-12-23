@@ -1,16 +1,19 @@
 import type { VerifiedOtpResponse } from "@/services/auth/otp";
 import { phoneNumberAutoFormat } from "@/utils/phone-number-formatter";
+import { Pen } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function GeneralStats({ user }: {user: VerifiedOtpResponse | null}) {
 	const { t } = useTranslation();
-	
+	const navigate = useNavigate()
+
 	return (
-		<div className=" flex flex-col w-200 ">
-			<h2 className="text-2xl select-none">
+		<div className=" flex flex-col w-200 space-y-1">
+			<h2 className="text-2xl select-none inline-flex items-center gap-x-2 font-montserrat">
 				<span className="font-medium">{t("dashboard.general.hello")}{", "}</span>
 				<span className="text-2xl font-semibold"> {user?.fullName || "Hasanjon"}!</span>
+				<Pen className="size-5 text-gray-300 ml-2 " role="button" onClick={() => navigate("/dashboard/settings")}/>
 			</h2>
 			<p className="text-gray-300 font-montserrat">ID: {user?.id}</p>
 			<Link to={`tel:${user?.mobileNumber}`} className="font-montserrat">{phoneNumberAutoFormat(user?.mobileNumber.slice(1) as string)}</Link>

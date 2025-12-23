@@ -1,9 +1,7 @@
-import { RefreshCw, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 
-import CardIcon from "@/components/icons/card-icon";
 import { Button } from "@/components/ui/button";
 import {
   Carousel,
@@ -13,7 +11,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogClose,
@@ -29,6 +26,7 @@ import { DoctorsAPI, type TariffCard } from "@/services/docstors";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useDialogStore } from "../_store/dialog-store";
 import { useDoctorStore } from "../_store/doctor-store";
+import { PaymentCardCarousel, TopUpDialog } from "./_shared";
 import {
   APPOINTMENT_DURATION_OPTIONS,
   CAROUSEL_ITEM_CLASSES,
@@ -45,9 +43,9 @@ import {
   generateAvailableDates,
   isSameDay,
 } from "./appointment-dialog.utils";
-import { useTimeSlotAvailability } from "./use-time-slot-availability";
 import { DoctorInfoCard } from "./doctor-info-card";
 import { SpecialtyCarousel } from "./specialty-carousel";
+import { useTimeSlotAvailability } from "./use-time-slot-availability";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
 
@@ -57,7 +55,7 @@ export default function AppointmentDialog({
   localSetSelectedTimeSlot,
 }: AppointmentDialogProps) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+
 
   const { selectedDoctor } = useDoctorStore();
   const {
@@ -123,7 +121,6 @@ export default function AppointmentDialog({
   const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
   const [currentCardSlide, setCurrentCardSlide] = useState(0);
   const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
-  const [topUpAmount, setTopUpAmount] = useState("");
 
   useEffect(() => {
     if (!cardsCarouselApi) return;
@@ -558,173 +555,20 @@ export default function AppointmentDialog({
           {t("landing-parts.doctor-profile.select-card")}
         </h4>
 
-        <Carousel
-          setApi={setCardsCarouselApi}
-          className="w-full"
-          opts={{ align: "start" }}
-        >
-        <CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
-          {userCards.map((card) => (
-            <CarouselItem
-              key={card.id}
-              className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-full")}
-            >
-              <div className="relative rounded-2xl p-5 text-white min-h-44 overflow-hidden">
-                <div className="absolute inset-0">
-                  <CardIcon />
-                </div>
-                <div className="relative z-10">
-                  <div className="flex justify-between items-start mb-5">
-                    <div>
-                      <p className="text-xs opacity-70">
-                        {t(
-                          "landing-parts.doctor-profile.call-dialog.total-balance"
-                        )}
-                      </p>
-                      <p className="text-2xl font-bold font-montserrat mt-1">
-                        {card.balance.toLocaleString()} {card.currency}
-                      </p>
-                      {card.balance < totalCost && (
-                        <p className="text-xs text-yellow-300 mt-1">
-                           {t("landing-parts.doctor-profile.insufficient-balance")}
-                        </p>
-                      )}
-                    </div>
-                    <Button
-                      type="button"
-                      onClick={() => setIsTopUpDialogOpen(true)}
-                      className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat"
-                    >
-                      {t("landing-parts.doctor-profile.top-up")}
-                    </Button>
-                  </div>
-                  <p className="text-xs opacity-70 mb-2">{card.holderName}</p>
-                  <div className="flex items-center gap-2">
-                    <p className="font-mono text-base tracking-wider">
-                      {card.cardNumber}
-                    </p>
-                    <RefreshCw className="w-4 h-4 opacity-70" />
-                  </div>
-                </div>
-              </div>
-            </CarouselItem>
-          ))}
-          <CarouselItem
-            className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-full")}
-          >
-            <button
-              type="button"
-              onClick={() => navigate("/dashboard/credit-cards")}
-              className="w-full bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300 hover:bg-gray-200 hover:border-primary transition-all cursor-pointer"
-            >
-              <p className="text-primary font-medium font-montserrat text-lg">
-                {t("landing-parts.doctor-profile.call-dialog.add-new-card")}
-              </p>
-            </button>
-          </CarouselItem>
-        </CarouselContent>
-      </Carousel>
+        <PaymentCardCarousel
+          totalCost={totalCost}
+          onTopUp={() => setIsTopUpDialogOpen(true)}
+          carouselApi={cardsCarouselApi}
+          setCarouselApi={setCardsCarouselApi}
+          currentSlide={currentCardSlide}
+          onSlideChange={setCurrentCardSlide}
+          cards={userCards}
+        />
 
-      <div className="flex justify-center gap-2 mt-4">
-        {[...Array(userCards.length + 1)].map((_, index) => (
-          <button
-            type="button"
-            key={index}
-            onClick={() => cardsCarouselApi?.scrollTo(index)}
-            className={cn(
-              "w-2.5 h-2.5 rounded-full transition-all",
-              currentCardSlide === index ? "bg-primary w-5" : "bg-gray-300"
-            )}
-          />
-        ))}
-      </div>
-
-      {/* Top-up Payment Dialog */}
-      <Dialog open={isTopUpDialogOpen} onOpenChange={setIsTopUpDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-bold font-montserrat">
-              {t("landing-parts.doctor-profile.top-up-card")}
-            </h3>
-          </div>
-
-          <div className="mb-4">
-            <p className="text-sm font-semibold mb-3">
-              {t("landing-parts.doctor-profile.select-payment-method")}
-            </p>
-            <div className="grid grid-cols-4 gap-3">
-              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/icons/payment-icon/payme.svg" alt="Payme" className="w-full" />
-              </Button>
-              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/icons/payment-icon/click.svg" alt="Click" className="w-full" />
-              </Button>
-              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/icons/payment-icon/uzum.svg" alt="Ubank" className="w-full" />
-              </Button>
-              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <div className="flex gap-1 items-center justify-center">
-                  <img src="/icons/payment-icon/visa.svg" alt="Visa" className="w-1/2" />
-                  <img src="/icons/payment-icon/master-card.svg" alt="Mastercard" className="w-1/2" />
-                </div>
-              </Button>
-              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <img src="/icons/payment-icon/uzum.svg" alt="Zoodpay" className="w-full" />
-              </Button>
-              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <div className="text-center">
-                  <div className="text-2xl">%</div>
-                  <div className="text-xs">Coupon</div>
-                </div>
-              </Button>
-              <Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-                <div className="text-center">
-                  <div className="text-2xl">$</div>
-                  <div className="text-xs">Cash</div>
-                </div>
-              </Button>
-            </div>
-          </div>
-
-          {/* Amount Input */}
-          <div className="mb-4">
-            <label className="text-sm font-semibold mb-2 block">
-              {t("landing-parts.doctor-profile.enter-amount")}
-            </label>
-            <Input
-              type="text"
-              value={topUpAmount}
-              onChange={(e) => setTopUpAmount(e.target.value)}
-              placeholder="0 UZS"
-              className="w-full h-12"
-            />
-            <div className="grid grid-cols-4 gap-2 mt-3">
-              {[50000, 70000, 100000, 130000, 150000, 170000, 200000].map((amount) => (
-                <Button
-                  key={amount}
-                  type="button"
-                  variant="ghost"
-                  onClick={() => setTopUpAmount(amount.toString())}
-                  className="py-2 text-sm text-gray-600 hover:text-primary h-auto"
-                >
-                  {amount.toLocaleString()}
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          <Button
-            type="button"
-            onClick={() => {
-              setIsTopUpDialogOpen(false);
-              setTopUpAmount("");
-            }}
-            className="w-full !bg-gray-400 hover:!bg-gray-500 text-white rounded-lg h-12 font-semibold"
-          >
-            {t("landing-parts.doctor-profile.top-up")}
-          </Button>
-        </DialogContent>
-      </Dialog>
+        <TopUpDialog
+          open={isTopUpDialogOpen}
+          onOpenChange={setIsTopUpDialogOpen}
+        />
 
       <div className="mt-6 flex flex-col gap-3">
         <Button

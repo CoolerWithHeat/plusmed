@@ -1,18 +1,19 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { useMutation } from "@tanstack/react-query";
+import type { UserInfo } from "@/types/auth-user";
 import { apiConfig } from "../../axios";
 
-interface ILoginParams {
+export interface ILoginParams {
 	mobileNumber: string;
 }
 
-interface LoginResponse {
+export interface LoginResponse {
 	statusName: string;
 	message?: string;
 	status: string;
 }
 
-interface ICheckPhoneNumberRes {
+export interface ICheckPhoneNumberRes {
 	isPatient: boolean; // true
 	isInvalidNumber: boolean; // false
 	isRegistered: boolean; // false
@@ -62,5 +63,11 @@ export class AuthService {
 		return useMutation<LoginResponse, Error, ILoginParams>({
 			mutationFn: (data: ILoginParams) => AuthService.doctorLogin(data),
 		});
+	}
+
+	public getLoginUser(): UserInfo | null {
+		const loginedUser = localStorage.getItem("logined_user");
+		if (!loginedUser) return null;
+		return JSON.parse(loginedUser) as UserInfo;
 	}
 }

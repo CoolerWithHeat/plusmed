@@ -1,6 +1,11 @@
 import { CalendarIcon } from "@radix-ui/react-icons";
 import type { TFunction } from "i18next";
-import { HistoryIcon, MessageCircleIcon, Settings } from "lucide-react";
+import {
+	HistoryIcon,
+	MessageCircleIcon,
+	MessageSquareMore,
+	Settings,
+} from "lucide-react";
 import { nanoid } from "nanoid";
 import Balance from "@/components/icons/dashboard/balance";
 import DoctorIcon from "@/components/icons/dashboard/doctor";
@@ -22,12 +27,12 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						icon: DashboardGeneralIcon,
 						id: "general",
 					},
-					{
-						title: t("navigationLinks.schedule-appointment"),
-						url: "/dashboard/schedule-appointment",
-						icon: DoctorIcon,
-						id: "schedule-appointment",
-					},
+					// {
+					// 	title: t("navigationLinks.schedule-appointment"),
+					// 	url: "/dashboard/schedule-appointment",
+					// 	icon: DoctorIcon,
+					// 	id: "schedule-appointment",
+					// },
 					{
 						title: t("navigationLinks.appointment"),
 						url: "/dashboard/appointment",
@@ -57,6 +62,18 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						url: "/dashboard/prescriptions",
 						icon: RecipeIcon,
 						id: "prescriptions",
+					},
+					{
+						title: t("navigationLinks.feedbacks"),
+						url: "/dashboard/feedbacks",
+						icon: MessageSquareMore,
+						id: "feedbacks",
+					},
+					{
+						title: t("navigationLinks.doctors"),
+						url: "/dashboard/doctors",
+						icon: DoctorIcon,
+						id: "doctors",
 					},
 					{
 						title: t("navigationLinks.payment-history"),

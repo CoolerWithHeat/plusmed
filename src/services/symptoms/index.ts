@@ -14,7 +14,9 @@ interface ISymptomParamsDoctorsByCategory {
 	name: string;
 }
 
-interface ISymptomParamsDoctorsByCategoryResult extends ISpecialities {}
+interface ISymptomParamsDoctorsByCategoryResult extends ISpecialities {
+	foo: string;
+}
 
 export class SymptomsService {
 	// Получение алфавита
@@ -59,7 +61,7 @@ export class SymptomsService {
 
 	public static async fetchSymptomDetailDoctors(
 		params: Partial<ISymptomParamsDoctorsByCategory>,
-	): Promise<ApiResponse<ISymptomParamsDoctorsByCategory>> {
+	): Promise<ApiResponse<ISymptomParamsDoctorsByCategoryResult>> {
 		const response = await apiConfig.post("/symptom/getDoctorList", params);
 		return response?.data;
 	}

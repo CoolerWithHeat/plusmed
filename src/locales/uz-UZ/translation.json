@@ -1,4 +1,8 @@
 {
+	"signOutDialog": {
+		"title": "Chiqish",
+		"description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
+	},
 	"navigationLinks": {
 		"home": "Bosh sahifa",
 		"doctors": "Shifokorlar",
@@ -15,7 +19,8 @@
 		"documents": "Mening hujjatlarim",
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
-		"settings": "Sozlamalar"
+		"settings": "Sozlamalar", 
+		"feedbacks": "Mening fikrlarim"
 	},
 	"actions": {
 		"login": "Kirish",
@@ -27,6 +32,9 @@
 		"back": "Orqaga",
 		"continue": "Davom etish",
 		"confirm": "Tasdiqlash",
+		"signOut": "Chiqish",
+		"user": "Foydalanuvchi",
+		"leader": "Lider",
 		"yil": "yil",
 		"months": {
 			"jan": "Yan",
@@ -69,9 +77,15 @@
 			"clearAll": "Barchasini tozalash",
 			"clearSelection": "Tanlashni bekor qilish",
 			"apply": "Qo'llash",
-      "noYetExprience": "Hech qanday tajriba yo'q"
+			"noYetExprience": "Hech qanday tajriba yo'q"
 		},
-    "year": "yil"
+		"year": "yil",
+		"emptyStates": {
+			"news": {
+				"title": "Yangiliklar yo'q",
+				"description": "Hozirda ko'rsatish uchun yangiliklar mavjud emas. Iltimos, keyinroq tekshiring."
+			}
+		}
 	},
 	"layout": {
 		"footer": {
@@ -586,6 +600,7 @@
 			"specialization": "Yo'nalishi:",
 			"experience": "Tajriba:",
 			"consultation-language": "Qabul tili",
+			"no-languages": "Tillar ko'rsatilmagan",
 			"consultation-price": "Konsultatsiya narxi",
 			"appointment-times": "Qabul vaqtlari",
 			"updated": "Yangilangan:",
@@ -693,9 +708,9 @@
 					"description": "Mutaxassislarni filtrlash paneli",
 					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang"
 				},
-        "sameDrugs": "O'xshash dorilar",
-        "instruction": "Qo'llanma",
-        "alerts": {
+				"sameDrugs": "O'xshash dorilar",
+				"instruction": "Qo'llanma",
+				"alerts": {
 					"warning": {
 						"title": "Ogohlantirish",
 						"message": "Saytda keltirilgan dori vositalari foydalanish uchun qarshi ko‘rsatmalarga ega bo‘lishi mumkin. Ishlatishdan oldin qo‘llanma bilan tanishing yoki mutaxassisdan maslahat oling."
@@ -727,8 +742,170 @@
 			"quick": "Tezkor o‘tish",
 			"doctors": "Mening shifokorlarim"
 		},
+		"make-appointment": {
+			"new-requests": "Yangi so'rovlar",
+			"upcoming": "Kelgusi",
+			"rejected": "Rad etilgan",
+			"cancelled": "Bekor qilingan",
+			"past": "O'tgan",
+			"all": "Barcha",
+			"search": "Qabulni qidirish",
+			"no-appointments": "Qabullar topilmadi",
+			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi"
+		},
+		"linkedDevices": {
+			"devices": {
+				"title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
+				"description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
+				"empty": "Ro‘yxatdan o‘tgan qurilmalar topilmadi",
+				"deleteTitle": "Qurilmani o‘chirish",
+				"deleteBody": "Ushbu qurilmani o‘chirmoqchi ekaningizga ishonchingiz komilmi?",
+				"deleteAction": "O‘chirish",
+				"cancelAction": "Bekor qilish",
+				"deleteSuccess": "Qurilma muvaffaqiyatli o‘chirildi",
+				"deleteAria": "Qurilmani o‘chirish"
+			},
+			"displayForm": {
+				"sidebar": "Yon panel",
+				"description": "Yon panelda ko‘rsatmoqchi bo‘lgan elementlarni tanlang.",
+				"errorRequired": "Kamida bitta elementni tanlashingiz kerak.",
+				"items": {
+					"recents": "So‘nggi",
+					"home": "Bosh sahifa",
+					"applications": "Ilovalar",
+					"desktop": "Ish stoli",
+					"downloads": "Yuklamalar",
+					"documents": "Hujjatlar"
+				},
+				"updateButton": "Ko‘rsatishni yangilash",
+				"display": "Ko‘rsatish",
+				"desc": "Ilovada nima ko‘rsatilishini boshqarish uchun elementlarni yoqing yoki o‘chiring."
+			},
+			"notifications": {
+				"title": "Quyidagilar haqida xabardor qiling...",
+				"settings": "Sozlamalar",
+				"account": "Hisob sozlamalarini boshqaring va elektron pochta parametrlarini sozlang.",
+				"notifications": "Bildirishnomalar",
+				"notificationsDesc": "Bildirishnomalarni qanday qabul qilishni sozlang.",
+				"types": {
+					"all": "Barcha yangi xabarlar",
+					"mentions": "Shaxsiy xabarlar va eslatmalar",
+					"none": "Hech narsa"
+				},
+				"errors": {
+					"typeRequired": "Iltimos, bildirishnoma turini tanlang."
+				},
+				"emailSection": {
+					"title": "Email bildirishnomalari",
+					"labelCommunication": "Aloqa xatlari",
+					"descCommunication": "Hisob faolligi",
+					"labelMarketing": "Marketing xatlari",
+					"descMarketing": "Yangiliklar va yangilanishlar",
+					"labelSocial": "Ijtimoiy xatlar",
+					"descSocial": "Ijtimoiy faollik",
+					"labelSecurity": "Xavfsizlik xatlari",
+					"descSecurity": "Xavfsizlik ogohlantirishlari"
+				},
+				"mobile": {
+					"label": "Mobil qurilmalar uchun alohida sozlamalardan foydalanish",
+					"description": "Mobil bildirishnomalarni",
+					"link": "mobil sozlamalar",
+					"descriptionEnd": "bo‘limida boshqarishingiz mumkin."
+				},
+				"submit": "Bildirishnomalarni yangilash"
+			},
+			"appearance": {
+				"title": "Tashqi ko‘rinish",
+				"desc": "Ilova tashqi ko‘rinishini sozlang. Kunduzgi va tungi mavzular o‘rtasida avtomatik almashish.",
+				"font": {
+					"label": "Shrift",
+					"description": "Boshqaruv panelida foydalaniladigan shriftni tanlang."
+				},
+				"theme": {
+					"label": "Mavzu",
+					"description": "Boshqaruv paneli uchun mavzuni tanlang.",
+					"light": "Yorug‘",
+					"dark": "Qorong‘i"
+				},
+				"submit": "Sozlamalarni yangilash"
+			},
+			"account": {
+				"title": "Hisob",
+				"desc": "Hisob sozlamalaringizni yangilang. Tanlangan til va vaqt zonangizni o'rnating.",
+				"name": {
+					"label": "Ism",
+					"placeholder": "Ismingiz",
+					"description": "Bu ism profilingizda va elektron pochta xabarlarida ko‘rsatiladi.",
+					"required": "Iltimos, ismingizni kiriting.",
+					"min2": "Ism kamida 2 ta belgidan iborat bo‘lishi kerak.",
+					"max30": "Ism 30 tadan uzun bo‘lmasligi kerak.",
+					"placeholderText" : "Sanani belgilang"
+				},
+				"dob": {
+					"label": "Tug‘ilgan sana",
+					"description": "Tug‘ilgan sanangiz yoshni hisoblash uchun ishlatiladi.",
+					"required": "Iltimos, tug‘ilgan sanani tanlang."
+				},
+				"submit": "Hisobni yangilash"
+			}
+		},
+		"doctors": {
+			"title": "Shifokorlar"
+		},
 		"schedule-appointment": "Qabulga yozilish",
-		"region": "Hudud"
+		"region": "Hudud", 
+		"feedbacks": {
+			"patient_name": "Mijoz ismi", 
+			"doctor_name": "Shifokor ismi", 
+			"rating": "Rating", 
+			"feedback_text": "Sharh",
+			"created_date": "Yaratilgan sana", 
+			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas", 
+			"empty_title": "Sharhlar topilmadi"
+		}
+	},
+	"creditCards": {
+		"manageCards": "To'lov kartalaringizni boshqaring",
+		"topUp": "To'ldirish",
+		"onlineConsultation": "Onlayn konsultatsiya",
+		"cardNumberCopied": "Karta raqami nusxalandi!",
+		"addNewCard": "Yangi karta qo'shish",
+		"insuranceCard": "APEX sug'urta kartasi",
+		"cardName": "Karta nomi",
+		"cardNamePlaceholder": "Karta nomini kiriting",
+		"cardNumber": "Karta raqami",
+		"cardNumberPlaceholder": "7634 8364 ____ ____",
+		"expiryDate": "Yaroqlilik muddati",
+		"expiryDatePlaceholder": "10/2_",
+		"mfo": "M F O",
+		"mfoPlaceholder": "MFO ni kiriting",
+		"transitAccount": "Tranzit hisob raqami",
+		"transitAccountPlaceholder": "Tranzit hisob raqamini kiriting",
+		"save": "Saqlash",
+		"insuranceNumber": "Sug'urta raqami",
+		"insuranceNumberPlaceholder": "Sug'urta raqamini kiriting",
+		"verifyCard": "Kartangizni tasdiqlang",
+		"otpSentTo": "SMS kod {{phone}} raqamiga yuborildi",
+		"smsCode": "SMS kod",
+		"enterSmsCode": "SMS kodni kiriting",
+		"verify": "Tasdiqlash",
+		"resendCode": "Qayta yuborish",
+		"errors": {
+			"insuranceNumberRequired": "Sug'urta raqami kiritilishi shart",
+			"cardNameRequired": "Karta nomi kiritilishi shart",
+			"cardNumberInvalid": "Karta raqami noto'g'ri",
+			"expiryDateInvalid": "Yaroqlilik muddati noto'g'ri",
+			"mfoRequired": "MFO kiritilishi shart",
+			"transitAccountRequired": "Tranzit hisob raqami kiritilishi shart",
+			"addCardFailed": "Karta qo'shishda xatolik yuz berdi",
+			"verificationFailed": "Tasdiqlashda xatolik yuz berdi",
+			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi"
+		},
+		"success": {
+			"insuranceCardAdded": "Sug'urta kartasi muvaffaqiyatli qo'shildi",
+			"cardVerified": "Karta muvaffaqiyatli tasdiqlandi",
+			"codeSent": "Tasdiqlash kodi yuborildi"
+		}
 	},
 	"company-registration": {
 		"title": "Kompaniyani ro‘yxatdan o‘tkazish",
@@ -739,17 +916,20 @@
 			"pharmacies": "Dorixonalar"
 		},
 		"companyName": {
-			"label": "Kompaniya nomi"
+			"label": "Kompaniya ",
+			"placeholder": "Kompaniya nomi"
 		},
 		"heading": {
-			"label": "Sarlavha / Shior"
+			"label": "Sarlavha / Shior",
+			"placeholder": "Sarlavha / Shior yozing"
 		},
 		"website": {
 			"label": "Veb-sayt manzili",
 			"placeholder": "example.com"
 		},
 		"officeAddress": {
-			"label": "Ofis manzili"
+			"label": "Ofis manzili",
+			"placeholder": "Ofis manzilini yozing "
 		},
 		"businessHours": {
 			"title": "Ish vaqti",
@@ -768,7 +948,10 @@
 			"title": "Yuridik ma’lumotlar",
 			"inn": "INN (Soliq identifikatsiya raqami)",
 			"ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
-			"legalName": "Yuridik nomi"
+			"legalName": "Yuridik nomi",
+			"placeholderLegalName": "e.g., ООО \"Companya nomi\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
 		},
 		"button": {
 			"UploadCer": "Sertifikatlarni yuklash",
@@ -789,6 +972,21 @@
 		"messages": {
 			"success": "Kompaniya profili muvaffaqiyatli yaratildi!",
 			"error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
+		},
+		"error": {
+			"companyTypeRequired": "Kompaniya turi majburiy",
+			"companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo‘lishi kerak",
+			"headingOptional": "Sarlavha",
+			"websiteInvalid": "Iltimos, to‘g‘ri URL kiriting",
+			"officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo‘lishi kerak",
+			"phoneInvalid": "Telefon raqam noto‘g‘ri",
+			"emailInvalid": "Iltimos, to‘g‘ri email manzil kiriting",
+			"innMin": "INN kamida 10 ta raqamdan iborat bo‘lishi kerak",
+			"innMax": "INN 12 ta raqamdan oshmasligi kerak",
+			"ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo‘lishi kerak",
+			"legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo‘lishi kerak",
+			"descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo‘lishi kerak",
+			"acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
 		}
 	},
 	"auth": {
@@ -819,7 +1017,7 @@
 			"or": "yoki",
 			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
 			"loginWithApple": "Apple bilan ro'yxatdan o'tish",
-      "registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish"
+			"registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish"
 		},
 		"register_by_doctor": {
 			"fullname": "To'liq ism sharif",
@@ -836,11 +1034,17 @@
 		},
 		"verfy_otp": {
 			"title": "Kodni tasdiqlash",
-			"text":["Tasdiqlash kodi", " raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."],
+			"text": [
+				"Tasdiqlash kodi",
+				" raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
+			],
 			"expatriateTime": "Amal qilish vaqti: ",
-			"verify_button": "Tasdiqlash"
+			"verify_button": "Tasdiqlash",
+			"resend_code": "Kodni qayta yuborish",
+			"code_resent": "Kod qayta yuborildi",
+			"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi"
 		},
-    "validators": {
+		"validators": {
 			"requiredPhone": "Telefon raqam kiritilmagan."
 		}
 	}

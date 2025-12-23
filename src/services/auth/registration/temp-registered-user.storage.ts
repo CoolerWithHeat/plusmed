@@ -2,7 +2,8 @@ import type { VerifiedOtpResponse } from "../otp";
 
 export interface TempRegisteredUser {
 	mobilePhoneNumber: string;
-	registeredDate: string;
+	registeredDate?: string | number;
+	expireDate?: number;
 }
 
 const STORAGE_KEY = "tempRegistredUser";

@@ -36,7 +36,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
 
-	const [activeQuery, setActiveQuery] = useState(1)
+	const [activeQuery, setActiveQuery] = useState<number>(0)
 
 	const form = useForm<IDrugsSchema>({
 		resolver: zodResolver(drugsSchema),

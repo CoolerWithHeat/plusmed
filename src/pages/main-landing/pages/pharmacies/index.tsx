@@ -15,6 +15,7 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { PharmaciesAPI } from "@/services/pharmacies";
 import PharmaciesRefiner from "./_components/pharmacies-refiner";
 import PharmacyList from "./_components/pharmacy-list";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { useFetchPharmaciesBySearch } = new PharmaciesAPI();
 
@@ -51,28 +52,28 @@ export default function Pharmacies() {
 	}
 
 	return (
-			<div className="container mx-auto space-y-4 py-8">
-				<div className="">
-					<Breadcrumb>
-						<BreadcrumbList>
-							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
-							</BreadcrumbItem>
-							<MoveRight size={12} />
-							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/pharmacies">
-									{t("navigationLinks.pharmacies")}
-								</BreadcrumbLink>
-							</BreadcrumbItem>
-						</BreadcrumbList>
-					</Breadcrumb>
-				</div>
-				<h2 className="text-foreground text-xl font-semibold font-montserrat ">
-					{t("landing-parts.pharmacies.title")}
-				</h2>
-				<PharmaciesRefiner onSearch={setSearchQuery} />
-				<PharmacyList pharmacies={data?.object || []} isLoading={isPending} />
-				<RatePagination total={data?.totalPages || 0} />
+		<PageWrapper className="container mx-auto space-y-4 py-8">
+			<div className="">
+				<Breadcrumb>
+					<BreadcrumbList>
+						<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+						</BreadcrumbItem>
+						<MoveRight size={12} />
+						<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbLink href="/pharmacies">
+								{t("navigationLinks.pharmacies")}
+							</BreadcrumbLink>
+						</BreadcrumbItem>
+					</BreadcrumbList>
+				</Breadcrumb>
 			</div>
+			<h2 className="text-foreground text-xl font-semibold font-montserrat ">
+				{t("landing-parts.pharmacies.title")}
+			</h2>
+			<PharmaciesRefiner onSearch={setSearchQuery} />
+			<PharmacyList pharmacies={data?.object || []} isLoading={isPending} />
+			<RatePagination total={data?.totalPages || 0} />
+		</PageWrapper>
 	);
 }

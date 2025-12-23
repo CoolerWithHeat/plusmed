@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useMutation, useQuery } from "@tanstack/react-query";
-import type { ApiResponse } from "@/api-response";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
+import type { ApiResponse, PaginatedResponse } from "@/api-response";
 import type { Doctor, GetDoctorsResponse } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import { apiConfig } from "../axios";
@@ -12,8 +12,8 @@ interface IFetchDoctorsBySearchParams {
 	maxFee: number | null;
 	minFee: number | null;
 	name: string;
-	page: number;
-	pageSize: number;
+	page: string | number;
+	pageSize: string | number;
 	rating: number;
 	sort: number;
 	specialityCode: Array<string>;
@@ -85,6 +85,31 @@ export class DoctorsAPI {
 			mutationKey: ["doctors-get-all"],
 			mutationFn: (params: Partial<IFetchDoctorsBySearchParams>) =>
 				DoctorsAPI.fetchDoctors(params),
+		});
+	}
+
+	public useFetchDoctorsByFilterInfiniteScroll(
+		filters: Partial<IFetchDoctorsBySearchParams>,
+	) {
+		return useInfiniteQuery({
+			queryKey: ["doctors-get-all-inifinite", filters],
+			queryFn: ({ pageParam }) => {
+				return DoctorsAPI.fetchDoctors({
+					...filters,
+					page: pageParam,
+				});
+			},
+			getNextPageParam: (lastPage, allPages) => {
+				const currentPage = allPages.length;
+				const totalPages: number = lastPage.totalPages || 1;
+
+				if (currentPage < totalPages) {
+					return currentPage + 1;
+				}
+
+				return null;
+			},
+			initialPageParam: 1,
 		});
 	}
 
@@ -167,12 +192,19 @@ export class DoctorsAPI {
 		});
 	}
 
-	public static async getDoctorDefinitionsList(params: { specialityCode: string[] }) {
-		const response = await apiConfig.post("/common/getDoctorsDefinitionsList", params);
+	public static async getDoctorDefinitionsList(params: {
+		specialityCode: string[];
+	}) {
+		const response = await apiConfig.post(
+			"/common/getDoctorsDefinitionsList",
+			params,
+		);
 		return response.data;
 	}
 
-	public static async getTariffCards(doctorId: string | number): Promise<ApiResponse<unknown>> {
+	public static async getTariffCards(
+		doctorId: string | number,
+	): Promise<ApiResponse<unknown>> {
 		const response = await apiConfig.get(`/doctor/getDoctorDefinitionList`, {
 			params: { doctorId },
 		});
@@ -184,6 +216,42 @@ export class DoctorsAPI {
 			queryKey: ["doctor-tariff-cards", doctorId],
 			enabled: !!doctorId,
 			queryFn: () => DoctorsAPI.getTariffCards(doctorId),
+		});
+	}
+
+	public static async getFavouriteDoctors(): Promise<Doctor[]> {
+		const params = {
+			page: 1,
+			pageSize: 500,
+			isFavourite: true,
+		};
+
+		const response = await apiConfig.post(`/common/searchDoctor`, params);
+		return response.data?.doctorList || [];
+	}
+
+	public useFetchFavouriteDoctors() {
+		return useQuery({
+			queryKey: ["favourite-doctors"],
+			queryFn: () => DoctorsAPI.getFavouriteDoctors(),
+		});
+	}
+
+	public static async getLeaders(
+		pageSize = 10,
+		page = 1,
+	): Promise<PaginatedResponse<Doctor>> {
+		const response = await apiConfig.get(
+			`/doctor/getLeaders?size=${pageSize}&page=${page}`,
+		);
+		return response.data;
+	}
+
+	public useFetchLeaders(pageSize = 10, page = 1, enabled = true) {
+		return useQuery({
+			queryKey: ["leader-doctors", pageSize, page],
+			queryFn: () => DoctorsAPI.getLeaders(pageSize, page),
+			enabled: enabled,
 		});
 	}
 }
