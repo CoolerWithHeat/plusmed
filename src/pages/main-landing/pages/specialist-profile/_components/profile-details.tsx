@@ -17,7 +17,6 @@ export default function UserProfile() {
 	const { selectedDoctor } = useDoctorStore();
 	const { id } = useParams<{ id: string }>() as { id: string };
 
-
 	const {
 		selectedDate,
 		selectedTimeSlot,
@@ -49,14 +48,13 @@ export default function UserProfile() {
 	);
 
 	return (
-		<div className="container pb-4 px-4 xl:px-6">
+		<div className="">
 			<AppointmentDialog localSetSelectedTimeSlot={setSelectedTimeSlot}>
 				<div />
 			</AppointmentDialog>
-			<div className="mx-auto">
-				<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-8">
+			<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-6">
 					<div className="w-full flex flex-col items-start">
-						<div className="bg-white rounded-2xl w-full max-w-300 p-6">
+						<div className="bg-white rounded-2xl w-full max-w-300 space-y-4 p-6">
 							<h1 className="text-lg sm:text-lg md:text-xl font-bold font-montserrat leading-tight mb-6 text-left">
 								{name}
 							</h1>
@@ -139,9 +137,8 @@ export default function UserProfile() {
 						timeSlots={timeSlots}
 						selectedTimeSlot={selectedTimeSlot}
 						setSelectedTimeSlot={setSelectedTimeSlot}
-					lastUpdatedDate={selectedDoctor?.lastUpdatedDate}
-				/>
-				</div>
+						lastUpdatedDate={selectedDoctor?.lastUpdatedDate}
+					/>
 			</div>
 		</div>
 	);

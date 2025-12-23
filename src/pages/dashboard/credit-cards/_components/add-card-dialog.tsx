@@ -1,18 +1,12 @@
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import type { TFunction } from "i18next";
+import { Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import * as z from "zod";
-import {
-	Dialog,
-	DialogContent,
-	DialogHeader,
-	DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
 	Carousel,
 	type CarouselApi,
@@ -21,19 +15,26 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+	Dialog,
+	DialogContent,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { GlobalRoleEnum } from "@/enums/roles";
 import { cn } from "@/lib/utils";
 import { CreditCardsAPI } from "@/services/credit-cards";
 import { useAuthStore } from "@/stores/auth-store";
-import { GlobalRoleEnum } from "@/enums/roles";
-import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
 
 const CARD_BACKGROUNDS = Array.from(
 	{ length: 15 },
-	(_, i) => `/images/card_background_${i + 1}.png`
+	(_, i) => `/images/card_background_${i + 1}.png`,
 );
 
-const OTP_TIMER_SECONDS = 120; 
+const OTP_TIMER_SECONDS = 120;
 
 interface AddCardDialogProps {
 	open: boolean;
@@ -42,40 +43,46 @@ interface AddCardDialogProps {
 
 type DialogStep = "form" | "otp";
 
-const createCardFormSchema = (t: (key: string) => string) => z.object({
-	cardName: z.string().min(1, t("creditCards.errors.cardNameRequired")).max(20),
-	cardNumber: z.string().length(16, t("creditCards.errors.cardNumberInvalid")),
-	expiryDate: z.string().length(5, t("creditCards.errors.expiryDateInvalid")),
-	mfo: z.string().min(1, t("creditCards.errors.mfoRequired")),
-	transitAccount: z.string().min(1, t("creditCards.errors.transitAccountRequired")),
-	isInsurance: z.boolean(),
-	insuranceNumber: z.string().optional(),
-}).superRefine((data, ctx) => {
-	if (data.isInsurance && !data.insuranceNumber?.trim()) {
-		ctx.addIssue({
-			code: z.ZodIssueCode.custom,
-			message: t("creditCards.errors.insuranceNumberRequired"),
-			path: ["insuranceNumber"],
-		});
-	}
+const createCardFormSchema = (t: TFunction) =>
+	z
+		.object({
+			cardName: z
+				.string()
+				.min(1, t("creditCards.errors.cardNameRequired"))
+				.max(20),
+			cardNumber: z.string().length(16, t("creditCards.errors.cardNumberInvalid")),
+			expiryDate: z.string().length(5, t("creditCards.errors.expiryDateInvalid")),
+			mfo: z.string().min(1, t("creditCards.errors.mfoRequired")),
+			transitAccount: z.string().optional(),
+			isInsurance: z.boolean(),
+			insuranceNumber: z.string().optional(),
+		})
+		.superRefine((data, ctx) => {
+			if (data.isInsurance && !data.insuranceNumber?.trim()) {
+				ctx.addIssue({
+					code: z.ZodIssueCode.custom,
+					message: t("creditCards.errors.insuranceNumberRequired"),
+					path: ["insuranceNumber"],
+				});
+			}
 
-	if (!data.isInsurance) {
-		if (!data.cardName?.trim()) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				message: t("creditCards.errors.cardNameRequired"),
-				path: ["cardName"],
-			});
-		}
-		if (data.cardNumber?.length !== 16) {
-			ctx.addIssue({
-				code: z.ZodIssueCode.custom,
-				message: t("creditCards.errors.cardNumberInvalid"),
-				path: ["cardNumber"],
-			});
-		}
-	}
-});
+			if (!data.isInsurance) {
+				if (!data.cardName?.trim()) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						message: t("creditCards.errors.cardNameRequired"),
+						path: ["cardName"],
+					});
+				}
+				if (data.cardNumber?.length !== 16) {
+					ctx.addIssue({
+						code: z.ZodIssueCode.custom,
+						message: t("creditCards.errors.cardNumberInvalid"),
+						path: ["cardNumber"],
+					});
+				}
+			}
+		});
 
 type CardFormData = z.infer<ReturnType<typeof createCardFormSchema>>;
 
@@ -105,12 +112,19 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		mode: "onChange",
 	});
 
-	const { register, handleSubmit, watch, setValue, reset, formState: { errors } } = form;
+	const {
+		register,
+		handleSubmit,
+		watch,
+		setValue,
+		reset,
+		formState: { errors },
+	} = form;
 	const isInsurance = watch("isInsurance");
 	const cardNumber = watch("cardNumber");
 	const cardName = watch("cardName");
 	const expiryDate = watch("expiryDate");
-	
+
 	const creditCardsApi = new CreditCardsAPI();
 	const addCardMutation = creditCardsApi.useAddCard();
 	const verifyCardMutation = creditCardsApi.useVerifyCard();
@@ -119,7 +133,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 
 	const isPatient = auth.user?.role?.includes(GlobalRoleEnum.PATIENT);
 
-	
 	useEffect(() => {
 		if (!open) {
 			setStep("form");
@@ -133,7 +146,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		}
 	}, [open, reset]);
 
-
 	useEffect(() => {
 		let interval: ReturnType<typeof setInterval>;
 		if (isTimerRunning && timer > 0) {
@@ -146,7 +158,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		return () => clearInterval(interval);
 	}, [isTimerRunning, timer]);
 
-	
 	useEffect(() => {
 		if (!carouselApi) return;
 
@@ -197,7 +208,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 					cardName: data.cardName,
 					image: CARD_BACKGROUNDS[selectedBackground],
 					mfo: data.mfo,
-					tranzit: data.transitAccount,
+					tranzit: data.transitAccount as string,
 				});
 				setCardId(response.data.id);
 				setMaskedPhone(response.data.maskedPhoneNumber);
@@ -279,13 +290,9 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 														</div>
 														<div className="space-y-0.5">
 															<div className="text-sm font-mono tracking-wider">
-																{formatCardNumber(
-																	cardNumber.padEnd(16, "_")
-																)}
+																{formatCardNumber(cardNumber.padEnd(16, "_"))}
 															</div>
-															<div className="text-xs">
-																{expiryDate || "__ __"}
-															</div>
+															<div className="text-xs">{expiryDate || "__ __"}</div>
 														</div>
 													</div>
 												</div>
@@ -297,14 +304,15 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 								</Carousel>
 
 								<div className="flex justify-center items-center gap-1 mt-2 text-xs text-muted-foreground">
-									<span className="font-medium text-primary">{selectedBackground + 1}</span>
+									<span className="font-medium text-primary">
+										{selectedBackground + 1}
+									</span>
 									<span>/</span>
 									<span>{CARD_BACKGROUNDS.length}</span>
 								</div>
 							</div>
 						)}
 
-						
 						{isPatient && (
 							<div className="flex items-center space-x-2">
 								<Checkbox
@@ -326,7 +334,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 						{/* Form Fields */}
 						<div className="space-y-3">
 							{isInsurance ? (
-								
 								<div className="space-y-1">
 									<Label htmlFor="insuranceNumber" className="text-xs">
 										{t("creditCards.insuranceNumber")}
@@ -344,9 +351,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 									)}
 								</div>
 							) : (
-								
 								<>
-									
 									<div className="space-y-1">
 										<Label htmlFor="cardName" className="text-xs">
 											{t("creditCards.cardName")}
@@ -387,9 +392,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 												className={cn("h-9", errors.cardNumber && "border-red-500")}
 											/>
 											{errors.cardNumber && (
-												<p className="text-xs text-red-500">
-													{errors.cardNumber.message}
-												</p>
+												<p className="text-xs text-red-500">{errors.cardNumber.message}</p>
 											)}
 										</div>
 
@@ -403,22 +406,24 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 												onChange={(e) => {
 													const rawValue = e.target.value;
 													const cleaned = rawValue.replace(/\D/g, "");
-													setValue("expiryDate", formatExpiryDate(cleaned), { shouldValidate: true });
+													setValue("expiryDate", formatExpiryDate(cleaned), {
+														shouldValidate: true,
+													});
 												}}
 												placeholder="MM/YY"
 												maxLength={5}
 												className={cn("h-9", errors.expiryDate && "border-red-500")}
 											/>
 											{errors.expiryDate && (
-												<p className="text-xs text-red-500">
-													{errors.expiryDate.message}
-												</p>
+												<p className="text-xs text-red-500">{errors.expiryDate.message}</p>
 											)}
 										</div>
 									</div>
 
 									<div className="space-y-1">
-										<Label htmlFor="mfo" className="text-xs">{t("creditCards.mfo")}</Label>
+										<Label htmlFor="mfo" className="text-xs">
+											{t("creditCards.mfo")}
+										</Label>
 										<Input
 											id="mfo"
 											{...register("mfo")}
@@ -450,7 +455,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 							)}
 						</div>
 
-						
 						<Button
 							type="submit"
 							disabled={isLoading}
@@ -464,7 +468,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 						</Button>
 					</form>
 				) : (
-					
 					<div className="space-y-4">
 						<div className="text-center space-y-1">
 							<h3 className="text-base font-semibold">
@@ -475,21 +478,21 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 							</p>
 						</div>
 
-						
 						<div className="text-center">
 							<span
 								className={cn(
 									"text-xl font-mono",
-									timer <= 30 ? "text-red-500" : "text-primary"
+									timer <= 30 ? "text-red-500" : "text-primary",
 								)}
 							>
 								{formatTime(timer)}
 							</span>
 						</div>
 
-						
 						<div className="space-y-1">
-							<Label htmlFor="otpCode" className="text-xs">{t("creditCards.smsCode")}</Label>
+							<Label htmlFor="otpCode" className="text-xs">
+								{t("creditCards.smsCode")}
+							</Label>
 							<Input
 								id="otpCode"
 								value={otpCode}
@@ -532,7 +535,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 								</Button>
 							)}
 
-							
 							<Button
 								type="button"
 								variant="ghost"
