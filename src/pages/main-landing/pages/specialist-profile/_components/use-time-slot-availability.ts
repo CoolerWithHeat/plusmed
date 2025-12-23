@@ -24,9 +24,7 @@ export function useTimeSlotAvailability({ doctorId }: UseTimeSlotAvailabilityPro
 
 	const availabilityInfo = Array.isArray(availabilityData) ? availabilityData[0] : null;
 	
-	
 	const now = new Date();
-	
 	
 	const todayAtMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 	const selectedDateAtMidnight = selectedDate 
@@ -71,7 +69,7 @@ export function useTimeSlotAvailability({ doctorId }: UseTimeSlotAvailabilityPro
 		queryClient.invalidateQueries({
 			queryKey: ["doctor-availability", { 
 				params: { 
-					doctorId: doctorId, 
+					doctorId: doctorId,
 					date: date.toISOString().split("T")[0] 
 				} 
 			}],

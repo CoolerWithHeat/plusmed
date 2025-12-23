@@ -14,7 +14,7 @@ import { DoctorFeedbacks } from "./_components/feedbacks";
 const { useFetchDoctorInfo } = new DoctorsAPI();
 
 const DoctorInformationPage = () => {
-    const { doctorId } = useParams<{ doctorId: string }>();
+    const { id } = useParams<{ id: string }>();
     const { setSelectedDoctor } = useDoctorStore();
 
     const {
@@ -22,7 +22,7 @@ const DoctorInformationPage = () => {
         isLoading,
         error,
     } = useFetchDoctorInfo({
-        id: doctorId || "5646417",
+        id: id || "5646417",
         date: formatDateDDMMYYYY(new Date()),
     });
 
@@ -50,7 +50,7 @@ const DoctorInformationPage = () => {
 
     return (
         <PageWrapper className="space-y-4 bg-background rounded-lg">
-            <UserProfile />
+            <UserProfile doctorId={id as string} className="p-6"/>
             <DoctorAbout className="px-4"/>
             <DoctorRating className="px-4" canBringToDoctorFeedback={false}/>
             {/* <DoctorReviews /> */}

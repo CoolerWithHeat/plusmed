@@ -177,11 +177,8 @@ export function RouterProvider() {
 							<Route element={<DashboardLayout />}>
 								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
 								<Route path="/dashboard/doctors" element={<DoctorsPage />} />
+								<Route path="/dashboard/doctors/:id" element={<DoctorInformationPage />} />
 								<Route path="/dashboard/feedbacks" element={<FeedbacksPage />} />
-								<Route
-									path="/dashboard/doctors/:doctorId"
-									element={<DoctorInformationPage />}
-								/>
 								<Route path="/dashboard/messages" element={<MessagesPage />} />
 								<Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
 								<Route path="/dashboard/documents" element={<Documents />} />

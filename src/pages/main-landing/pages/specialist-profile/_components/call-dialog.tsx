@@ -109,7 +109,7 @@ export default function CallDialog({ children }: CallDialogProps) {
 						/>
 						<div className="flex-1 min-w-0">
 							<div className="flex items-start justify-between gap-2 mb-2">
-								<h3 className="font-bold font-montserrat text-base text-[#000D24] leading-tight truncate">
+								<h3 className="font-bold font-montserrat text-base text-[#000D24] leading-tight text-wrap">
 									{doctorName}
 								</h3>
 								<div className="flex items-center gap-0.5 bg-danger/10 px-2 py-0.5 rounded-full flex-shrink-0">

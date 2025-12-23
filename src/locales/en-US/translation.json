@@ -20,7 +20,7 @@
 		"payment-history": "Payment History",
 		"prescriptions": "My Prescriptions",
 		"settings": "Settings",
-		"users": "Users", 
+		"users": "Users",
 		"feedbacks": "My Feedbacks"
 	},
 	"common": {
@@ -737,6 +737,9 @@
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Schedule Appointment",
+		"region": "Region",
+		"select-region": "Select region",
 		"general": {
 			"hello": "Hello",
 			"height": "Height",
@@ -764,7 +767,6 @@
 				"titleNotifications": "Notifications",
 				"titleDisplay": "Display",
 				"titleDevices": "Devices"
-				
 			},
 			"devices": {
 				"title": "Registered User Devices",
@@ -851,7 +853,7 @@
 					"required": "Please enter your name.",
 					"min2": "Name must be at least 2 characters.",
 					"max30": "Name must not be longer than 30 characters.",
-					"placeholderText" : "Set the date"
+					"placeholderText": "Set the date"
 				},
 				"dob": {
 					"label": "Date of birth",
@@ -861,20 +863,32 @@
 				"submit": "Update account"
 			}
 		},
-		"schedule-appointment": "Schedule Appointment",
-		"region": "Region",
-		"select-region": "Select region",
-		"doctors": {
-			"title": "Doctors"
-		}, 
-		"feedbacks": {
-			"patient_name": "Patient name", 
-			"doctor_name": "Doctor name", 
-			"rating": "Rating", 
-			"feedback_text": "Feedback text",
-			"created_date": "Created date", 
-			"empty_description": "You have no feedbacks", 
-			"empty_title": "Feedbacks not found"
+		"prescriptions": {
+			"title": "My prescriptions",
+			"doctor": "Dr. Klaus Heiss",
+			"diagnosisTitle": "Diagnosis",
+			"diagnosisDesc": "You have successfully canceled your appointment",
+			"medicine": "Paracetamol",
+			"dosageLabel": "Dosage",
+			"startDateLabel": "Start Date",
+			"durationLabel": "Duration",
+			"durationValue": "weeks",
+			"prescriptionsForm": {
+				"newButton": "+ New prescription",
+				"title": "Add prescription",
+				"doctorNameLabel": "Doctor name",
+				"doctorNamePlaceholder": "Pedro Duarte",
+				"diagnosisLabel": "Primary diagnosis",
+				"diagnosisPlaceholder": "e.g. Complete loss of vision",
+				"medicineLabel": "Medicines",
+				"medicinePlaceholder": "e.g. Paracetamol",
+				"dosageLabel": "Dosage",
+				"dosagePlaceholder": "Enter number",
+				"timeLabel": "Time of intake",
+				"startDateLabel": "Medication start date",
+				"cancelButton": "Cancel",
+				"saveButton": "Save changes"
+			}
 		}
 	},
 	"creditCards": {
