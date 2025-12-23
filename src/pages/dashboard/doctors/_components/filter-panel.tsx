@@ -10,7 +10,7 @@ import { RefinerDrawer } from "./refiner";
 
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
 
-export const SpecialistFilter = ({ debouncedSearchQuery, cancelDebouncedSearch, setSearchQuery, searchQuery }: { debouncedSearchQuery: string; cancelDebouncedSearch: () => void; setSearchQuery: (value: string) => void, searchQuery: string }) => {
+export const SpecialistFilterPanel = ({ debouncedSearchQuery, cancelDebouncedSearch, setSearchQuery, searchQuery }: { debouncedSearchQuery: string; cancelDebouncedSearch: () => void; setSearchQuery: (value: string) => void, searchQuery: string }) => {
     const { t } = useTranslation();
     const { addQueryParams, queryParams } = useQueryParamUtils();
 
@@ -22,8 +22,6 @@ export const SpecialistFilter = ({ debouncedSearchQuery, cancelDebouncedSearch, 
     const selectedProfession = queryParams.profession || "";
 
     useEffect(() => {
-        console.log(debouncedSearchQuery, " --- get debounce search doctor");
-
         mutateAsync({
             name: debouncedSearchQuery,
             pageSize: "18",
@@ -66,37 +64,37 @@ export const SpecialistFilter = ({ debouncedSearchQuery, cancelDebouncedSearch, 
     }
 
     return (
-        <form
-            onSubmit={handleSearchSubmit}
-            className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full"
-        >
-            <InputGroup
-                variant="filled"
-                aria-disabled={true}
-                className="w-fit max-w-full"
+        <div className="flex flex-col gap-4">
+            <form
+                onSubmit={handleSearchSubmit}
+                className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full pr-1"
             >
-                <InputGroupInput
+                <InputGroup
                     variant="filled"
-                    placeholder={
-                        t("landing-parts.specialists.search-doctor") ||
-                        "Shifokor qidirish"
-                    }
-                    value={searchQuery}
-                    onChange={handleSearchChange}
-                    onKeyDown={handleKeyDown}
-                />
-                <InputGroupAddon aria-disabled={true} onClick={handleSearchSubmit}>
-                    <Search role="button" />
-                </InputGroupAddon>
-            </InputGroup>
-            <div className="flex items-center gap-3 flex-shrink-0">
-                <ProfesionFilter
-                    value={selectedProfession}
-                    defaultValue={queryParams.profession}
-                    onValueChange={(value) => onValueChange(value)}
-                />
+                    aria-disabled={true}
+                    className="w-fit max-w-full"
+                >
+                    <InputGroupInput
+                        variant="filled"
+                        placeholder={
+                            t("landing-parts.specialists.search-doctor") ||
+                            "Shifokor qidirish"
+                        }
+                        value={searchQuery}
+                        onChange={handleSearchChange}
+                        onKeyDown={handleKeyDown}
+                    />
+                    <InputGroupAddon aria-disabled={true} onClick={handleSearchSubmit}>
+                        <Search role="button" />
+                    </InputGroupAddon>
+                </InputGroup>
                 <RefinerDrawer isLoading={false} />
-            </div>
-        </form>
+            </form>
+            <ProfesionFilter
+                value={selectedProfession}
+                defaultValue={queryParams.profession}
+                onValueChange={(value) => onValueChange(value)}
+            />
+        </div>
     )
 }

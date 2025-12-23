@@ -21,6 +21,7 @@ import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type AuthSchemaType, authSchema } from "./schema";
 import { createOtpExpireTime } from "@/hooks/use-verification-expired";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
 	new AuthService();
@@ -136,7 +137,7 @@ export default function LoginPage() {
 	const isLoading = checkPhoneNumberPending || isPending;
 
 	return (
-		<div className="max-w-350 mx-auto p-0 flex flex-col space-y-3 mt-20 xl:mt-0">
+		<PageWrapper className="max-w-350 mx-auto p-0 flex flex-col space-y-3 mt-20 xl:mt-0">
 			<h3 className="text-lg font-bold">{t("auth.login.title")}</h3>
 			<p className="text-sm font-semibold text-foreground">
 				{t("auth.login.text")}
@@ -190,6 +191,6 @@ export default function LoginPage() {
 				<WithGoogle />
 				<WithAppleId />
 			</Form>
-		</div>
+		</PageWrapper>
 	);
 }

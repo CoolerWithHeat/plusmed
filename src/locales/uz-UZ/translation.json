@@ -775,6 +775,9 @@
 			}
 			
 		},
+		"doctors": {
+			"title": "Shifokorlar"
+		},
 		"schedule-appointment": "Qabulga yozilish",
 		"region": "Hudud"
 	},

@@ -783,7 +783,10 @@
 		},
 		"schedule-appointment": "Schedule Appointment",
 		"region": "Region",
-		"select-region": "Select region"
+		"select-region": "Select region",
+		"doctors": {
+			"title": "Doctors"
+		}
 	},
 	"creditCards": {
 		"manageCards": "Manage your payment cards",

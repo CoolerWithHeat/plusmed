@@ -19,6 +19,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { handleVerifyOtpSubmitUtil } from "@/utils/auth";
 import { useVerifycationExpired } from "@/hooks/use-verification-expired";
 import { toast } from "sonner";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { useVerifyOtp, useResetOtp } = new VerifyOtpService();
 const { clear, saveUserInfo } = new TempRegisteredUserStorage()
@@ -74,7 +75,7 @@ const VerfyOtp = () => {
 	const [descriptionStart, descriptionEnd] = t('auth.verfy_otp.text', { returnObjects: true }) as string[]
 
 	return (
-		<div className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
+		<PageWrapper className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
 			<h3 className="text-xl font-semibold leading-6">{t("auth.verfy_otp.title")}</h3>
 			<p className="text-xs font-medium text-foreground">
 				{descriptionStart}{" "}
@@ -133,7 +134,7 @@ const VerfyOtp = () => {
 					)
 				}
 			</Form>
-		</div>
+		</PageWrapper>
 	);
 };
 

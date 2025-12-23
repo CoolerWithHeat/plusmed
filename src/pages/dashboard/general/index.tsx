@@ -8,6 +8,7 @@ import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-reg
 import { SpecialitiesAPI } from "@/services/specialities";
 import type { ISpecialities } from "@/types/specialities";
 import GeneralStats from "./_components/general-stats";
+import PageWrapper from "@/components/common/page-wrapper";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 const { useGetAllSpecialities } = new SpecialitiesAPI();
@@ -21,7 +22,7 @@ export default function GeneralDashboardStats() {
 	const { data: specialties, isLoading } = useGetAllSpecialities();
 
 	return (
-		<div className="space-y-8">
+		<PageWrapper className="space-y-8">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
 				<div className="absolute inset-0 flex justify-between items-start">
 					<div className="w-64 h-6 rounded-half bg-gradient-to-b from-white/20 to-white blur-2xl"></div>
@@ -86,6 +87,6 @@ export default function GeneralDashboardStats() {
 					{t("dashboard.general.doctors")}
 				</h2>
 			</div>
-		</div>
+		</PageWrapper>
 	);
 }
