@@ -84,7 +84,7 @@ export default function DoctorsPage() {
 	}
 
 	return (
-		<PageWrapper className="relative">
+		<PageWrapper className="relative bg-background rounded-lg px-4">
 			<div id={"page__header__"} className="space-y-4">
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 					{t("dashboard.doctors.title")}
@@ -95,7 +95,7 @@ export default function DoctorsPage() {
 				{
 					doctors?.map((specialist) => (
 						<div className="col-span-3" key={specialist?.id}>
-							<ExpertCard expertInfo={specialist as Doctor} />
+							<ExpertCard expertInfo={specialist as Doctor} className="border border-[rgba(0, 13, 36, 0.1)]"/>
 						</div>
 					))
 				}
