@@ -19,7 +19,8 @@
 		"documents": "Mening hujjatlarim",
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
-		"settings": "Sozlamalar"
+		"settings": "Sozlamalar", 
+		"feedbacks": "Mening fikrlarim"
 	},
 	"actions": {
 		"login": "Kirish",
@@ -776,7 +777,14 @@
 			
 		},
 		"schedule-appointment": "Qabulga yozilish",
-		"region": "Hudud"
+		"region": "Hudud", 
+		"feedbacks": {
+			"patient_name": "Mijoz ismi", 
+			"doctor_name": "Shifokor ismi", 
+			"rating": "Rating", 
+			"feedback_text": "Sharh",
+			"created_date": "Yaratilgan sana"
+		}
 	},
 	"creditCards": {
 		"manageCards": "To'lov kartalaringizni boshqaring",

@@ -59,6 +59,12 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						id: "prescriptions",
 					},
 					{
+						title: t("navigationLinks.feedbacks"),
+						url: "/dashboard/feedbacks",
+						icon: RecipeIcon,
+						id: "feedbacks",
+					},
+					{
 						title: t("navigationLinks.payment-history"),
 						url: "/dashboard/payment-history",
 						icon: HistoryIcon,
