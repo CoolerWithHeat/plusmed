@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import { getIconForSpecialtyCode } from "@/utils/specialty-icon-mapper";
-import { CAROUSEL_ITEM_CLASSES, CAROUSEL_NAV_BUTTON_CLASSES } from "./appointment-dialog.constants";
 
 interface Specialty {
 	id: number;
@@ -53,28 +52,21 @@ export function SpecialtyCarousel({
 				align: "start",
 				loop: true,
 				slidesToScroll: "auto",
+				axis: "x",
+				breakpoints: {
+					"(min-width: 768px)": {
+						slidesToScroll: 1,
+					},
+				},
 			}}
 			setApi={setCarouselApi}
 		>
-			<CarouselPrevious
-				iconSize={20}
-				variant="customizable"
-				className={cn(
-					CAROUSEL_NAV_BUTTON_CLASSES.small,
-					"left-0 md:-left-4"
-				)}
-			/>
-			<CarouselNext
-				iconSize={20}
-				variant="customizable"
-				className={cn(
-					CAROUSEL_NAV_BUTTON_CLASSES.small,
-					"right-0 md:-right-2"
-				)}
-			/>
-			<CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
+			<CarouselContent className="-ml-2 gap-x-2">
 				{specialties.map((specialty) => (
-					<CarouselItem key={specialty.id} className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-auto")}>
+					<CarouselItem
+						key={specialty.id}
+						className="select-none basis-auto w-[120px] h-[125px] pl-2 my-2"
+					>
 						<button
 							type="button"
 							onClick={() => onSelectSpecialty(specialty.id)}
@@ -82,33 +74,44 @@ export function SpecialtyCarousel({
 						>
 							<Card
 								className={cn(
-									"w-[120px] h-[140px] rounded-3xl border transition-all duration-300 cursor-pointer py-4",
+									"w-[120px] h-[125px] rounded-xl border transition-all duration-300 cursor-pointer group py-4",
 									selectedSpecialtyId === specialty.id
 										? "border-primary bg-primary/5 shadow-md"
 										: "border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background"
 								)}
 							>
-								<CardContent className="flex flex-col items-center justify-center h-full">
-									<div className="w-16 h-16 flex items-center justify-center rounded-full transition-colors duration-300">
+								<CardContent className="p-0 flex flex-col items-center justify-between h-full">
+									<div className="w-10 h-10 flex items-center justify-center rounded-full transition-colors duration-300">
 										<img
 											src={getIconForSpecialtyCode(specialty.code)}
 											alt={specialty.name}
-											className="w-10 h-10 object-contain"
+											className="w-full h-full object-cover"
 											loading="lazy"
 										/>
 									</div>
-									<p
+									<h5
 										title={specialty.name}
-										className="text-center w-full line-clamp-2 text-sm text-text-saturation leading-tight transition-colors duration-300 font-medium font-montserrat mt-1"
+										className="text-center w-full line-clamp-2 px-3 pt-2 text-sm text-text-saturation transition-colors duration-300 font-medium font-montserrat mt-1 text-wrap break-words word-break"
 									>
 										{specialty.name}
-									</p>
+									</h5>
 								</CardContent>
 							</Card>
 						</button>
 					</CarouselItem>
 				))}
 			</CarouselContent>
+
+			<CarouselPrevious
+				iconSize={24}
+				variant={"customizable"}
+				className="left-2 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+			/>
+			<CarouselNext
+				iconSize={24}
+				variant={"customizable"}
+				className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+			/>
 		</Carousel>
 	);
 }

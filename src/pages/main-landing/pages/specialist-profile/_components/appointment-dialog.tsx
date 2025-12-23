@@ -141,7 +141,6 @@ export default function AppointmentDialog({
     });
   const specialties = specialtiesData?.data || [];
 
-  // Sync store date with hook's internal date to fetch correct time slots
   useEffect(() => {
     if (appointmentDialogDate) {
       backendOnSelectDate(appointmentDialogDate);
