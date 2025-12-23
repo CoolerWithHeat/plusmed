@@ -860,7 +860,19 @@
 					"description": "Your date of birth is used to calculate your age.",
 					"required": "Please select your date of birth."
 				},
-				"submit": "Update account"
+				"submit": "Update account",
+				"healthForm": {
+					"title": "Health",
+					"heightLabel": "Height",
+					"heightPlaceholder": "186 cm",
+					"weightLabel": "Weight",
+					"weightPlaceholder": "102 kg",
+					"heartRateLabel": "Heart rate",
+					"heartRatePlaceholder": "120 bpm",
+					"bloodPressureLabel": "Blood pressure",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Save"
+				}
 			}
 		},
 		"prescriptions": {
