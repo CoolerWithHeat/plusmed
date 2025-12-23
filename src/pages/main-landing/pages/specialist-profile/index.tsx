@@ -46,7 +46,7 @@ const SpecialistsAccountPage = () => {
 
 		if (!specialityCodes?.length) return;
 
-		// Only fetch doctors from the first/primary specialty to match the breadcrumb
+		
 		mutateAsync({
 			pageSize: +initialPaginationParams.pageSize,
 			date: formatDateDDMMYYYY(new Date()),

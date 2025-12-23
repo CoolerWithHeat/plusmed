@@ -11,5 +11,5 @@ scan({
 createRoot(document.getElementById("root")!).render(
 	<GlobalProvider>
 		<RouterProvider />
-	</GlobalProvider>,
+	</GlobalProvider>
 );

@@ -78,13 +78,14 @@ export interface StrictDoctor {
 }
 
 export interface GetDoctorsResponse {
-	doctorList: Array<Doctor>;
-	maxPrice: number;
-	minPrice: number;
-	reviewCount: number;
-	size: number;
-	sizeByAboutSelf: number;
-	totalElements: number;
-	totalPages: number;
-	doctorListByAboutSelf: Array<string>;
+	doctorList?: Array<Doctor>;
+	maxPrice?: number;
+	minPrice?: number;
+	reviewCount?: number;
+	size?: number;
+	sizeByAboutSelf?: number;
+	totalElements?: number;
+	totalPages?: number;
+	doctorListByAboutSelf?: Array<string>;
+	page?: number | string;
 }

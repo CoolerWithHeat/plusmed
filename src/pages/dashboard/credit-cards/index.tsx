@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import CardIcon from "@/components/icons/card-icon";
-import { Copy, CreditCard, Plus } from "lucide-react";
+import { Copy, Plus } from "lucide-react";
 import { useClipboard } from "@/hooks/use-copy";
 import { AddCardDialog } from "./_components/add-card-dialog";
 
@@ -45,10 +45,6 @@ export default function CreditsCardsPage() {
 
 							{/* Bottom Section */}
 							<div className="space-y-3">
-								<div className="flex items-center gap-2">
-									<span className="font-semibold text-base">PlusMedDiscount</span>
-									 <CreditCard className="w-6 h-6" />
-								</div>
 								<div className="flex items-center justify-between">
 									<div className="flex items-center gap-2">
 										<span className="text-base font-mono tracking-wider">1111 2963 6819 0616</span>
@@ -80,7 +76,7 @@ export default function CreditsCardsPage() {
 					<div className="w-12 h-12 rounded-full bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
 						<Plus />
 					</div>
-					<span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
+					<span className="text-xl font-medium text-muted-foreground group-hover:text-foreground transition-colors">
 						{t("creditCards.addNewCard")}
 					</span>
 				</button>

@@ -30,6 +30,7 @@
 		"confirm": "Confirm",
 		"signOut": "Sign out",
 		"user": "User",
+		"leader": "Leader",
 		"search": {
 			"clearSearch": "Clear Search",
 			"clinicPlaceholder": "Search clinic"
@@ -801,7 +802,31 @@
 		"mfoPlaceholder": "Enter MFO",
 		"transitAccount": "Transit account number",
 		"transitAccountPlaceholder": "Enter transit account number",
-		"save": "Save"
+		"save": "Save",
+		"insuranceNumber": "Insurance number",
+		"insuranceNumberPlaceholder": "Enter insurance number",
+		"verifyCard": "Verify your card",
+		"otpSentTo": "SMS code sent to {{phone}}",
+		"smsCode": "SMS code",
+		"enterSmsCode": "Enter SMS code",
+		"verify": "Verify",
+		"resendCode": "Resend code",
+		"errors": {
+			"insuranceNumberRequired": "Insurance number is required",
+			"cardNameRequired": "Card name is required",
+			"cardNumberInvalid": "Invalid card number",
+			"expiryDateInvalid": "Invalid expiry date",
+			"mfoRequired": "MFO is required",
+			"transitAccountRequired": "Transit account is required",
+			"addCardFailed": "Failed to add card",
+			"verificationFailed": "Verification failed",
+			"resendFailed": "Failed to resend code"
+		},
+		"success": {
+			"insuranceCardAdded": "Insurance card added successfully",
+			"cardVerified": "Card verified successfully",
+			"codeSent": "Verification code sent"
+		}
 	},
 	"auth": {
 		"modal": {
