@@ -9,6 +9,7 @@ const { useGetTopSpecialities } = new SpecialitiesAPI();
 
 interface SpecialitySelectorProps {
 	value: string[];
+	max?: number;
 	onValueChange: (values: string[]) => void;
 }
 
