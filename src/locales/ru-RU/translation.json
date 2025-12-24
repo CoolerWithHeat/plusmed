@@ -768,6 +768,13 @@
 			"no-appointments-description": "Нет приемов для вашего поиска"
 		},
 		"linkedDevices": {
+			"all": {
+				"titleAccount": "Аккаунт",
+				"titleAppearance": "Внешний вид",
+				"titleNotifications": "Уведомления",
+				"titleDisplay": "Отображение",
+				"titleDevices": "Устройства"
+			},
 			"devices": {
 				"title": "Зарегистрированные устройства пользователя",
 				"description": "Просмотр всех зарегистрированных устройств и их данных",

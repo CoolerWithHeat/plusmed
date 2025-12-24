@@ -756,6 +756,13 @@
 			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi"
 		},
 		"linkedDevices": {
+			"all": {
+				"titleAccount": "Hisob",
+				"titleAppearance": "Tashqi ko‘rinish",
+				"titleNotifications": "Bildirishnomalar",
+				"titleDisplay": "Ko‘rinish",
+				"titleDevices": "Qurilmalar"
+			},
 			"devices": {
 				"title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
 				"description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
@@ -861,6 +868,10 @@
 					"bloodPressurePlaceholder": "56",
 					"saveButton": "Saqlash"
 				}
+			},
+			"gender" : {
+				"man":"Erkak",
+				"women":"Ayol"
 			}
 		},
 		"feedbacks": {

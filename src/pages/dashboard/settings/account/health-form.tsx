@@ -50,7 +50,7 @@ export function HealthForm() {
 					{t("dashboard.linkedDevices.account.healthForm.title")}	
 				</CardTitle>
 				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 ">
 						<div className="grid grid-cols-2 gap-6">
 							
 							<FormField
@@ -116,7 +116,7 @@ export function HealthForm() {
 								disabled={isSubmitting}
 								className="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-lg font-semibold"
 							>
-											{t("dashboard.linkedDevices.account.healthForm.saveButton")}
+							{t("dashboard.linkedDevices.account.healthForm.saveButton")}
 							</Button>
 						</div>
 					</form>

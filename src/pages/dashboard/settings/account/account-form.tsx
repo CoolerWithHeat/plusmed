@@ -14,7 +14,7 @@ import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import {
 	Form,
 	FormControl,
-	FormDescription,
+	// FormDescription,
 	FormField,
 	FormItem,
 	FormLabel,
@@ -160,21 +160,19 @@ export function AccountForm() {
 					}}
 				/>
 
-				<FormField
+			<div className="flex gap-2 ">
+					<FormField
 					control={form.control}
 					name="name"
 					render={({ field }) => (
-						<FormItem>
-							<FormLabel>{t("dashboard.linkedDevices.account.name.label")}</FormLabel>
+						<FormItem className="w-full">
+							<FormLabel className="font-semibold text-sm font-sans">{t("dashboard.linkedDevices.account.name.label")}</FormLabel>
 							<FormControl>
 								<Input
 									placeholder={t("dashboard.linkedDevices.account.name.placeholder")}
 									{...field}
 								/>
 							</FormControl>
-							<FormDescription>
-								{t("dashboard.linkedDevices.account.name.description")}
-							</FormDescription>
 
 							<FormMessage />
 						</FormItem>
@@ -202,6 +200,7 @@ export function AccountForm() {
 					)}
 				/>
 
+			</div>
 				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
 					<FormField
 						control={form.control}
