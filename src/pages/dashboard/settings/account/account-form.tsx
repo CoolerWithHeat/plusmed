@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { TFunction } from "i18next";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { type FileWithPath, useDropzone } from "react-dropzone";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -21,6 +21,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { SettingsService } from "@/services/_authenticated/settings";
+import { useAuthStore } from "@/stores/auth-store";
+
+const { useUpdateDoctorProfile } = new SettingsService();
 
 const accountFormSchema = (t: TFunction) =>
 	z.object({
@@ -51,14 +55,28 @@ export function AccountForm() {
 	const { t } = useTranslation();
 	const [imageCropperOpen, setImageCropperOpen] = useState(false);
 	const [selectedFile, setSelectedFile] = useState<FileWithPreview | null>(null);
+	const {
+		auth: { user },
+	} = useAuthStore();
+
+	const { mutateAsync } = useUpdateDoctorProfile();
 
 	const form = useForm<AccountFormValues>({
 		resolver: zodResolver(accountFormSchema(t)),
 		defaultValues,
 	});
 
+	useEffect(() => {
+		form.reset({
+			name: user?.fullName,
+			dob: new Date(user?.dob as string),
+			gender: user?.gender === 1 ? "male" : "female",
+			phone: user?.mobileNumber as string
+		})
+	}, [user])
+
 	function onSubmit(data: AccountFormValues) {
-		console.log(data);
+		console.log(data)
 	}
 
 	const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
@@ -180,7 +198,8 @@ export function AccountForm() {
 					<FormField
 						control={form.control}
 						name="gender"
-						render={({ field }) => (
+						render={({ field }) => {
+							return (
 							<FormItem className="w-full !bg-white">
 								<FormLabel className="font-semibold text-sm font-sans">
 									{t("auth.register_by_doctor.gender")}
@@ -190,7 +209,8 @@ export function AccountForm() {
 								</FormControl>
 								<FormMessage className="text-xs" />
 							</FormItem>
-						)}
+						)
+						}}
 					/>
 				</div>
 

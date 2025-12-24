@@ -54,7 +54,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 									to={menuItem.disabled ? "#" : (menuItem.url as string)}
 									className={cn(
 										"relative flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-3 my-1 transition-all duration-200",
-										"text-gray-600 hover:text-primary",
+										"text-gray-600 hover:text-primary dark:text-gray-400",
 										!menuItem.disabled && "hover:bg-primary/5",
 										isActive && "bg-primary text-white hover:bg-primary hover:text-white",
 										menuItem.disabled && "cursor-not-allowed opacity-50",

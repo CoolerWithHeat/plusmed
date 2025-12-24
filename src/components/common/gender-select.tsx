@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Gender = "male" | "female";
 
@@ -11,11 +11,16 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
   value: propValue,
   onChange,
 }) => {
+
   const [value, setValue] = useState<Gender>(propValue || "male");
 
-  const handleSelect = (v: Gender) => {
-    setValue(v);
-    if (onChange) onChange(v);
+  useEffect(() => {
+    if (propValue && propValue !== value) setValue(propValue)
+  }, [propValue])
+
+  const handleSelect = (selectedGender: Gender) => {
+    setValue(selectedGender);
+    if (onChange) onChange(selectedGender);
   };
 
   return (
