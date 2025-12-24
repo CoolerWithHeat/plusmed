@@ -30,7 +30,7 @@ export const ProfesionFilter = ({
 								"px-2 py-1 rounded-full text-sm text-nowrap border",
 								currentValue === specialist.value
 									? "bg-primary text-white border-primary"
-									: "bg-white text-gray-600 border-gray-300 hover:bg-gray-100"
+									: "bg-background text-gray-600 border-gray-300 hover:bg-gray-100"
 							)}
 							onClick={() => onValueChange(specialist.value)}
 						>

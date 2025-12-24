@@ -1,9 +1,175 @@
+import { Button, Form, FormField, FormItem, FormLabel, FormMessage } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
+import { Credenza, CredenzaContent } from "@/components/ui/credenza";
+import { DocumentsApi, type IDocument } from "@/services/documents";
+import { FileXCorner, Plus } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { DocumentSchema, type IDocumentSchema } from "../doctor-info/_components/schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslation } from "react-i18next";
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
+import { Dropzone, DropzoneContent, DropzoneEmptyState } from "@/components/ui/file-upload/drop-zone";
+import { AcceptedFileCard } from "@/components/ui/file-upload/accepted-file-card";
+import type { ExtendedColumnDef } from "@/components/types/data-table";
+import { DataTable } from "@/components/ui/data-table";
+
+const { useDoctorDocuments } = new DocumentsApi()
+
+interface ICreateDocumentCredenzaProps {
+	open: boolean,
+	setOpen: (state: boolean) => void
+}
+
+const CreateDocumentCredenza = ({ open, setOpen }: ICreateDocumentCredenzaProps) => {
+	const { t } = useTranslation()
+	const [files, setFiles] = useState<File[] | undefined>(undefined)
+
+	const form = useForm<IDocumentSchema>({
+		resolver: zodResolver(DocumentSchema(t)),
+		defaultValues: {
+			name: "",
+			file: undefined
+		},
+		mode: "onSubmit"
+	})
+
+	const handleDrop = (files: File[]) => {
+		setFiles(files);
+
+		if (!files.length) return;
+
+		form.setValue("file", files[0]);
+	};
+
+	const onSubmit = (values: IDocumentSchema) => {
+		console.log(values);
+	}
+
+	return (
+		<Credenza open={open} onOpenChange={(openState: boolean) => setOpen(openState)} >
+			<CredenzaContent className="w-fit">
+				<h3 className="text-xl font-semibold">Document qo'shish</h3>
+				<div className="relative h-full">
+					<Form {...form}>
+						<form onSubmit={form.handleSubmit(onSubmit)} className="relative h-full grid flex-1 auto-rows-min gap-4">
+							<FormField
+								control={form.control}
+								name="name"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel>{t("dashboard.myDocuments.documentName")}</FormLabel>
+										<InputGroup>
+											<InputGroupInput {...field} />
+										</InputGroup>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+
+							<FormField
+								control={form.control}
+								name="file"
+								render={() => (
+									<FormItem>
+										<FormLabel>{t("dashboard.myDocuments.addDocument")}</FormLabel>
+
+										<Dropzone
+											accept={{ 'image/*': [] }}
+											maxFiles={10}
+											maxSize={1024 * 1024 * 10}
+											minSize={1024}
+											onDrop={handleDrop}
+											onError={console.error}
+											files={files}
+										>
+											<DropzoneEmptyState />
+											<DropzoneContent />
+										</Dropzone>
+										<div className="grid grid-cols-3 mt-2">
+											{
+												files?.map(file => (
+													<AcceptedFileCard key={file.name} file={files[0]} />
+												))
+											}
+										</div>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
+							<div className="absolute w-full bottom-0 flex flex-col space-y-2">
+								<Button className="py-4" variant={"outline"} type="reset">Reset</Button>
+								<Button className="py-4" type="submit">Qo'shish</Button>
+							</div>
+						</form>
+					</Form>
+				</div>
+			</CredenzaContent>
+		</Credenza>
+	)
+
+}
 
 export default function Documents() {
+	const { t } = useTranslation()
+	const [open, setOpen] = useState<boolean>(false)
+
+	const { data, isLoading } = useDoctorDocuments()
+
+	const columns: ExtendedColumnDef<IDocument, string>[] = [
+		{
+			accessorKey: "id",
+			header: "ID",
+			cell: ({ row }) => row.index + 1,
+			cellId: "0",
+		},
+		{
+			accessorKey: "imageThumbnailUrl",
+			header: "Xujjat",
+			cell: ({ row }) => {
+				const imageUrl = row.getValue("imageThumbnailUrl");
+				return (
+					<img
+						src={imageUrl as string}
+						alt="User avatar"
+						className="h-10 w-10 object-contain"
+					/>
+				);
+			},
+			cellId: "1",
+		},
+		{
+			accessorKey: "document_name",
+			header: "Xujjat nomi",
+			cell: ({ row }) => row.original.documentName,
+			cellId: "2",
+		}
+	];
+
 	return (
-		<PageWrapper className="flex items-center justify-center h-96">
-			<h1 className="text-2xl font-semibold text-gray-600">My Documents</h1>
+		<PageWrapper className="px-4 bg-background rounded-lg space-y-4">
+			<div className="flex items-center justify-between">
+				<h1 className="text-xl font-semibold text-gray-600">My Documents</h1>
+				<Button onClick={() => setOpen(true)}>
+					<Plus className="size-4 text-primary-foreground" />
+					<span>Qo'shish</span>
+				</Button>
+			</div>
+			<DataTable
+				columns={columns}
+				data={data?.data as IDocument[]}
+				isLoading={isLoading}
+				empty={{
+					icon: (
+						<Button size="icon-xl" variant="outline" className="rounded-full">
+							<FileXCorner size={20} />
+						</Button>
+					),
+					title: t("dashboard.feedbacks.empty_title"),
+					subtitle: t("dashboard.feedbacks.empty_description"),
+				}}
+			/>
+			<CreateDocumentCredenza open={open} setOpen={setOpen} />
 		</PageWrapper>
 	);
 }

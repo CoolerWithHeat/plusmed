@@ -101,16 +101,17 @@ export function ImageCropper({
 	return (
 		<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
 			<DialogTrigger>
-				<Avatar className="size-36 cursor-pointer ring-offset-2 ring-2 ring-slate-200">
+				<Avatar className="size-24 cursor-pointer ring-offset-2 ring-2 ring-slate-200">
 					<AvatarImage
 						src={croppedImage ? croppedImage : selectedFile?.preview}
 						alt="@shadcn"
+						className="w-full h-full object-cover"
 					/>
 					<AvatarFallback>CN</AvatarFallback>
 				</Avatar>
 			</DialogTrigger>
 			<DialogContent className="p-0 gap-0">
-				<div className="p-6 size-full">
+				<div className="p-8 size-full">
 					<ReactCrop
 						crop={crop}
 						onChange={(_, percentCrop) => setCrop(percentCrop)}
@@ -121,7 +122,7 @@ export function ImageCropper({
 						<Avatar className="size-full rounded-none">
 							<AvatarImage
 								ref={imgRef}
-								className="size-full rounded-none "
+								className="size-full rounded-none object-cover"
 								alt="Image Cropper Shell"
 								src={selectedFile?.preview}
 								onLoad={onImageLoad}

@@ -30,6 +30,7 @@
 	"common": {
 		"loading": "Загрузка...",
 		"cancel": "Отменить",
+		"delete": "Удалить",
 		"back": "Назад",
 		"continue": "Продолжить",
 		"confirm": "Подтвердить",
@@ -742,6 +743,9 @@
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Запись на прием",
+		"region": "Регион",
+		"select-region": "Выберите регион",
 		"general": {
 			"hello": "Здравствуйте",
 			"height": "Рост",
@@ -765,6 +769,13 @@
 			"no-appointments-description": "Нет приемов для вашего поиска"
 		},
 		"linkedDevices": {
+			"all": {
+				"titleAccount": "Аккаунт",
+				"titleAppearance": "Внешний вид",
+				"titleNotifications": "Уведомления",
+				"titleDisplay": "Отображение",
+				"titleDevices": "Устройства"
+			},
 			"devices": {
 				"title": "Зарегистрированные устройства пользователя",
 				"description": "Просмотр всех зарегистрированных устройств и их данных",
@@ -850,22 +861,55 @@
 					"required": "Пожалуйста, введите имя.",
 					"min2": "Имя должно содержать не менее 2 символов.",
 					"max30": "Имя не должно быть длиннее 30 символов.",
-					"placeholderText" : "Установите дату"
+					"placeholderText": "Установите дату"
 				},
 				"dob": {
 					"label": "Дата рождения",
 					"description": "Ваша дата рождения используется для расчёта возраста.",
 					"required": "Пожалуйста, выберите дату рождения."
 				},
-				"submit": "Обновить аккаунт"
+				"submit": "Обновить аккаунт",
+				"healthForm": {
+					"title": "Информация о здоровье",
+					"heightLabel": "Рост",
+					"heightPlaceholder": "186 см",
+					"weightLabel": "Вес",
+					"weightPlaceholder": "102 кг",
+					"heartRateLabel": "Пульс",
+					"heartRatePlaceholder": "120 уд/мин",
+					"bloodPressureLabel": "Артериальное давление",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Сохранить"
+				}
 			}
 		},
-		"doctors": {
-			"title": "Врачи"
-		},
-		"schedule-appointment": "Запись на прием",
-		"region": "Регион",
-		"select-region": "Выберите регион"
+		"prescriptions": {
+			"title": "Мои рецепты",
+			"doctor": "Доктор Клаус Хайсс",
+			"diagnosisTitle": "Диагноз",
+			"diagnosisDesc": "Летаю летаю летаю",
+			"medicine": "Парацетамол",
+			"dosageLabel": "Дозировка",
+			"startDateLabel": "Дата начала",
+			"durationLabel": "Длительность",
+			"durationValue": "недели",
+			"prescriptionsForm": {
+				"newButton": "+ Новый рецепт",
+				"title": "Добавить лекарства",
+				"doctorNameLabel": "Имя врача",
+				"doctorNamePlaceholder": "Педро Дуарте",
+				"diagnosisLabel": "Основной диагноз",
+				"diagnosisPlaceholder": "например: Полная потеря зрения",
+				"medicineLabel": "Лекарства",
+				"medicinePlaceholder": "например: Парацетамол",
+				"dosageLabel": "Дозировка",
+				"dosagePlaceholder": "Введите число",
+				"timeLabel": "Время приёма",
+				"startDateLabel": "Дата начала приёма лекарств",
+				"cancelButton": "Отмена",
+				"saveButton": "Сохранить изменения"
+			}
+		}
 	},
 	"creditCards": {
 		"manageCards": "Управляйте своими платежными картами",
@@ -873,6 +917,15 @@
 		"onlineConsultation": "Онлайн консультация",
 		"cardNumberCopied": "Номер карты скопирован!",
 		"addNewCard": "Добавить новую карту",
+		"pendingVerification": "Ожидает подтверждения",
+		"edit": "Редактировать",
+		"delete": "Удалить",
+		"editCard": "Редактировать карту",
+		"deleteCardTitle": "Удалить карту",
+		"deleteCardDescription": "Вы уверены, что хотите удалить карту {{cardName}}? Это действие нельзя отменить.",
+		"cardNotActivated": "Ваша карта не активирована",
+		"pleaseActivateCard": "Пожалуйста, активируйте её",
+		"enterCode": "Введите код",
 		"insuranceCard": "Страховая карта APEX",
 		"cardName": "Название карты",
 		"cardNamePlaceholder": "Введите название карты",
@@ -902,12 +955,16 @@
 			"transitAccountRequired": "Транзитный счет обязателен",
 			"addCardFailed": "Не удалось добавить карту",
 			"verificationFailed": "Ошибка подтверждения",
-			"resendFailed": "Не удалось отправить код повторно"
+			"resendFailed": "Не удалось отправить код повторно",
+			"editCardFailed": "Не удалось отредактировать карту",
+			"removeCardFailed": "Не удалось удалить карту"
 		},
 		"success": {
 			"insuranceCardAdded": "Страховая карта успешно добавлена",
 			"cardVerified": "Карта успешно подтверждена",
-			"codeSent": "Код подтверждения отправлен"
+			"codeSent": "Код подтверждения отправлен",
+			"cardUpdated": "Карта успешно обновлена",
+			"cardRemoved": "Карта успешно удалена"
 		}
 	},
 	"auth": {

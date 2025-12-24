@@ -20,12 +20,13 @@
 		"payment-history": "Payment History",
 		"prescriptions": "My Prescriptions",
 		"settings": "Settings",
-		"users": "Users", 
+		"users": "Users",
 		"feedbacks": "My Feedbacks"
 	},
 	"common": {
 		"loading": "Loading...",
 		"cancel": "Cancel",
+		"delete": "Delete",
 		"back": "Back",
 		"continue": "Continue",
 		"confirm": "Confirm",
@@ -737,6 +738,9 @@
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Schedule Appointment",
+		"region": "Region",
+		"select-region": "Select region",
 		"general": {
 			"hello": "Hello",
 			"height": "Height",
@@ -764,7 +768,6 @@
 				"titleNotifications": "Notifications",
 				"titleDisplay": "Display",
 				"titleDevices": "Devices"
-				
 			},
 			"devices": {
 				"title": "Registered User Devices",
@@ -851,21 +854,54 @@
 					"required": "Please enter your name.",
 					"min2": "Name must be at least 2 characters.",
 					"max30": "Name must not be longer than 30 characters.",
-					"placeholderText" : "Set the date"
+					"placeholderText": "Set the date"
 				},
 				"dob": {
 					"label": "Date of birth",
 					"description": "Your date of birth is used to calculate your age.",
 					"required": "Please select your date of birth."
 				},
-				"submit": "Update account"
+				"submit": "Update account",
+				"healthForm": {
+					"title": "Health",
+					"heightLabel": "Height",
+					"heightPlaceholder": "186 cm",
+					"weightLabel": "Weight",
+					"weightPlaceholder": "102 kg",
+					"heartRateLabel": "Heart rate",
+					"heartRatePlaceholder": "120 bpm",
+					"bloodPressureLabel": "Blood pressure",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Save"
+				}
 			}
 		},
-		"schedule-appointment": "Schedule Appointment",
-		"region": "Region",
-		"select-region": "Select region",
-		"doctors": {
-			"title": "Doctors"
+		"prescriptions": {
+			"title": "My prescriptions",
+			"doctor": "Dr. Klaus Heiss",
+			"diagnosisTitle": "Diagnosis",
+			"diagnosisDesc": "You have successfully canceled your appointment",
+			"medicine": "Paracetamol",
+			"dosageLabel": "Dosage",
+			"startDateLabel": "Start Date",
+			"durationLabel": "Duration",
+			"durationValue": "weeks",
+			"prescriptionsForm": {
+				"newButton": "+ New prescription",
+				"title": "Add prescription",
+				"doctorNameLabel": "Doctor name",
+				"doctorNamePlaceholder": "Pedro Duarte",
+				"diagnosisLabel": "Primary diagnosis",
+				"diagnosisPlaceholder": "e.g. Complete loss of vision",
+				"medicineLabel": "Medicines",
+				"medicinePlaceholder": "e.g. Paracetamol",
+				"dosageLabel": "Dosage",
+				"dosagePlaceholder": "Enter number",
+				"timeLabel": "Time of intake",
+				"startDateLabel": "Medication start date",
+				"cancelButton": "Cancel",
+				"saveButton": "Save changes"
+			}
 		}
 	},
 	"creditCards": {
@@ -874,6 +910,15 @@
 		"onlineConsultation": "Online consultation",
 		"cardNumberCopied": "Card number copied!",
 		"addNewCard": "Add New Card",
+		"pendingVerification": "Pending Verification",
+		"edit": "Edit",
+		"delete": "Delete",
+		"editCard": "Edit Card",
+		"deleteCardTitle": "Delete Card",
+		"deleteCardDescription": "Are you sure you want to delete {{cardName}}? This action cannot be undone.",
+		"cardNotActivated": "Your card is not activated",
+		"pleaseActivateCard": "Please activate it",
+		"enterCode": "Enter code",
 		"insuranceCard": "APEX insurance card",
 		"cardName": "Card name",
 		"cardNamePlaceholder": "Enter card name",
@@ -885,7 +930,35 @@
 		"mfoPlaceholder": "Enter MFO",
 		"transitAccount": "Transit account number",
 		"transitAccountPlaceholder": "Enter transit account number",
-		"save": "Save"
+		"save": "Save",
+		"insuranceNumber": "Insurance number",
+		"insuranceNumberPlaceholder": "Enter insurance number",
+		"verifyCard": "Verify your card",
+		"otpSentTo": "SMS code sent to {{phone}}",
+		"smsCode": "SMS code",
+		"enterSmsCode": "Enter SMS code",
+		"verify": "Verify",
+		"resendCode": "Resend code",
+		"errors": {
+			"insuranceNumberRequired": "Insurance number is required",
+			"cardNameRequired": "Card name is required",
+			"cardNumberInvalid": "Invalid card number",
+			"expiryDateInvalid": "Invalid expiry date",
+			"mfoRequired": "MFO is required",
+			"transitAccountRequired": "Transit account is required",
+			"addCardFailed": "Failed to add card",
+			"verificationFailed": "Verification failed",
+			"resendFailed": "Failed to resend code",
+			"editCardFailed": "Failed to update card",
+			"removeCardFailed": "Failed to remove card"
+		},
+		"success": {
+			"insuranceCardAdded": "Insurance card added successfully",
+			"cardVerified": "Card verified successfully",
+			"codeSent": "Verification code sent",
+			"cardUpdated": "Card updated successfully",
+			"cardRemoved": "Card removed successfully"
+		}
 	},
 	"auth": {
 		"modal": {

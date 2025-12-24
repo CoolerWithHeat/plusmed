@@ -19,13 +19,10 @@ function getRemainingOtpTime(expireAt: number): string {
 
 function useVerifycationExpired(durationInSeconds: number) {
     const expireTimeRef = useRef<number>(createOtpExpireTime({ durationInSeconds }));
-    const currentTime = Date.now()
     const [timeLeft, setTimeLeft] = useState<string>(
         getRemainingOtpTime(expireTimeRef.current)
     );
     const [isExpired, setIsExpired] = useState(false);
-
-    console.log(currentTime, 'expire at:', expireTimeRef.current, 'time left:', timeLeft, 'isExpired:', isExpired);
 
     useEffect(() => {
         const intervalId = setInterval(() => {
@@ -55,4 +52,4 @@ function useVerifycationExpired(durationInSeconds: number) {
     };
 }
 
-export {useVerifycationExpired, createOtpExpireTime, getRemainingOtpTime }
+export { createOtpExpireTime, getRemainingOtpTime, useVerifycationExpired };

@@ -20,7 +20,7 @@ import {
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { StatusCodeEnum } from "@/enums/status-code";
 import { RegistrationAPI } from "@/services/auth/registration";
 import { formatDateLocal } from "@/utils/date-format";
 import {
@@ -68,13 +68,13 @@ const ByDoctor = () => {
 				onSuccess: (response) => {
 					if (
 						response.statusName ===
-						AuthLoginStatusCodeEnum.doctor_speciality_cant_be_more_than_5
+						StatusCodeEnum.doctor_speciality_cant_be_more_than_5
 					) {
 						toast.error(response.message);
 						return;
 					}
 
-					if (response.statusName === AuthLoginStatusCodeEnum.successfully_added) {
+					if (response.statusName === StatusCodeEnum.successfully_added) {
 						toast.success(response.data.message);
 						navigate(`/auth/verify-sms`);
 						localStorage.setItem(
@@ -84,7 +84,7 @@ const ByDoctor = () => {
 							}),
 						);
 					} else if (
-						response.statusName === AuthLoginStatusCodeEnum.user_already_registered
+						response.statusName === StatusCodeEnum.user_already_registered
 					) {
 						toast.info(response.message);
 						navigate("/auth.login");
@@ -180,7 +180,7 @@ const ByDoctor = () => {
 							control={form.control}
 							name="gender"
 							render={({ field }) => (
-								<FormItem className="w-full !bg-white">
+								<FormItem className="w-full !bg-background">
 									<FormLabel className="font-semibold text-sm font-sans">
 										{t("auth.register_by_doctor.gender")}
 									</FormLabel>

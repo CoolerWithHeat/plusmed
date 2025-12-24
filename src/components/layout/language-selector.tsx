@@ -1,8 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { localeMap } from "@/config/i18n-config";
 import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
+import { SettingsService } from "@/services/_authenticated/settings";
+import { getAuthToken } from "@/utils/token-service";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -23,6 +26,8 @@ export const useLanguageChange = (callback: () => void) => {
 	}, [callback]);
 };
 
+const { useChangeLanguage } = new SettingsService();
+
 export const LanguageSelector = ({
 	className,
 	handleChangeLanguageFunc,
@@ -37,7 +42,7 @@ export const LanguageSelector = ({
 		return storedLanguage || "en-US";
 	});
 
-	// const [currentLanguage, setCurrentLanguage] = useState<"en-US" | "ru-RU" | "uz-UZ">("en-US")
+	const { mutateAsync } = useChangeLanguage();
 
 	useEffect(() => {
 		const langStore = localStorage.getItem("language");
@@ -55,7 +60,9 @@ export const LanguageSelector = ({
 
 	const handleChangeLanguage = useCallback(
 		(value: "en-US" | "ru-RU" | "uz-UZ") => {
-			console.log(value);
+			if (getAuthToken()) {
+				mutateAsync({ language: localeMap[value] });
+			}
 
 			i18n.changeLanguage(value);
 			localStorage.setItem("language", value);
@@ -78,7 +85,7 @@ export const LanguageSelector = ({
 				asChild
 				className={cn(
 					`flex gap-1 w-12 h-8 rounded-md cursor-pointer 
-     items-center justify-center border border-gray-50
+     items-center justify-center border 
      transition-all duration-200 ease-in-out
      hover:bg-primary/50`,
 					className,
@@ -92,10 +99,7 @@ export const LanguageSelector = ({
 					/>
 				</div>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent
-				className="min-w-10 rounded-sm border-gray-100"
-				align="center"
-			>
+			<DropdownMenuContent className="min-w-10 rounded-sm" align="center">
 				<DropdownMenuGroup>
 					{LANGUAGES.map((lang) => (
 						<DropdownMenuItem

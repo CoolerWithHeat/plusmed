@@ -12,10 +12,13 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/ui/input"; 
 import { type HealthFormValues, healthFormSchema } from "./health-schema";
+import { useTranslation } from "react-i18next";
+
 
 export function HealthForm() {
+	const { t } = useTranslation();
 	const [isSubmitting, setIsSubmitting] = useState(false);
 
 	const form = useForm<HealthFormValues>({
@@ -31,9 +34,8 @@ export function HealthForm() {
 	const onSubmit = async (values: HealthFormValues) => {
 		setIsSubmitting(true);
 		try {
-			// Handle form submission
 			console.log("Form values:", values);
-			// You can send this to an API endpoint here
+		
 		} catch (error) {
 			console.error("Error submitting form:", error);
 		} finally {
@@ -45,19 +47,19 @@ export function HealthForm() {
 		<Card className="border">
 			<CardContent>
 				<CardTitle className="text-lg font-semibold mb-6">
-					Health information
+					{t("dashboard.linkedDevices.account.healthForm.title")}	
 				</CardTitle>
 				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 ">
 						<div className="grid grid-cols-2 gap-6">
-							{/* Height Field */}
+							
 							<FormField
 								control={form.control}
 								name="height"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="text-sm font-medium text-foreground">
-											Height
+											{t("dashboard.linkedDevices.account.healthForm.heightLabel")}	
 										</FormLabel>
 										<Input {...field} placeholder="186 sm" />
 										<FormMessage />
@@ -65,14 +67,13 @@ export function HealthForm() {
 								)}
 							/>
 
-							{/* Weight Field */}
 							<FormField
 								control={form.control}
 								name="weight"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="text-sm font-medium text-foreground">
-											Weight
+											{t("dashboard.linkedDevices.account.healthForm.weightLabel")}
 										</FormLabel>
 										<Input {...field} placeholder="102 kg" />
 										<FormMessage />
@@ -80,14 +81,13 @@ export function HealthForm() {
 								)}
 							/>
 
-							{/* Heart Rate Field */}
 							<FormField
 								control={form.control}
 								name="heartRate"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="text-sm font-medium text-foreground">
-											Heart rate
+											{t("dashboard.linkedDevices.account.healthForm.heartRateLabel")}
 										</FormLabel>
 										<Input {...field} placeholder="120 p/m" />
 										<FormMessage />
@@ -95,14 +95,13 @@ export function HealthForm() {
 								)}
 							/>
 
-							{/* Blood Pressure Field */}
 							<FormField
 								control={form.control}
 								name="bloodPressure"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="text-sm font-medium text-foreground">
-											Blood pressure
+											{t("dashboard.linkedDevices.account.healthForm.bloodPressureLabel")}
 										</FormLabel>
 										<Input {...field} placeholder="56" />
 										<FormMessage />
@@ -111,14 +110,13 @@ export function HealthForm() {
 							/>
 						</div>
 
-						{/* Save All Button */}
 						<div className="flex justify-start pt-4">
 							<Button
 								type="submit"
 								disabled={isSubmitting}
 								className="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-lg font-semibold"
 							>
-								Saqlash
+							{t("dashboard.linkedDevices.account.healthForm.saveButton")}
 							</Button>
 						</div>
 					</form>
