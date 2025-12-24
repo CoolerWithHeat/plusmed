@@ -78,7 +78,7 @@ export const LanguageSelector = ({
 				asChild
 				className={cn(
 					`flex gap-1 w-12 h-8 rounded-md cursor-pointer 
-     items-center justify-center border border-gray-50
+     items-center justify-center border 
      transition-all duration-200 ease-in-out
      hover:bg-primary/50`,
 					className,
@@ -93,7 +93,7 @@ export const LanguageSelector = ({
 				</div>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent
-				className="min-w-10 rounded-sm border-gray-100"
+				className="min-w-10 rounded-sm"
 				align="center"
 			>
 				<DropdownMenuGroup>

@@ -15,29 +15,34 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { buttonVariants } from "@/lib/helpers/button-variants";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { useAuthStore } from "@/stores/auth-store";
 import { Logo } from "../../common/logo";
 import { Button } from "../../ui/button";
 import { LanguageSelector } from "../language-selector";
 import { UserMenu } from "../main-dashboard/user-menu";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { useAuthStore } from "@/stores/auth-store";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 
 interface RouteProps {
 	href: string;
 	label: string;
-	idx?: string
+	idx?: string;
 }
 
 export const Navbar = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-	const { auth: { isAuthenticated } } = useAuthStore();
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
 	const user = getUserInfo();
-	const location = useLocation()
+	const location = useLocation();
 	const isLoggedIn = isAuthenticated && user;
-	const [activeIndex, setActiveIndex] = useState<{ activetedIdx: string; pointerActivatedIdx: string | null }>({ activetedIdx: "", pointerActivatedIdx: null });
+	const [activeIndex, setActiveIndex] = useState<{
+		activetedIdx: string;
+		pointerActivatedIdx: string | null;
+	}>({ activetedIdx: "", pointerActivatedIdx: null });
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	const routeList: RouteProps[] = [
@@ -80,11 +85,10 @@ export const Navbar = () => {
 	useEffect(() => {
 		setActiveIndex({
 			activetedIdx: location.pathname,
-			pointerActivatedIdx: null
+			pointerActivatedIdx: null,
 		});
-
 	}, [location]);
-	
+
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
 			<NavigationMenu className="mx-auto">
@@ -147,22 +151,32 @@ export const Navbar = () => {
 						</Sheet>
 					</span>
 
-					<nav
-						className="hidden xl:flex gap-2"
-						onPointerLeave={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: null}))}
-					>
-						{routeList.map((route: RouteProps, idx) => (
-							<motion.div key={route.label} className="relative">
+					<nav className="hidden xl:flex gap-2">
+						{routeList.map((route: RouteProps, _idx) => (
+							<motion.div
+								key={route.label}
+								className="relative"
+								onPointerEnter={() =>
+									setActiveIndex((prev) => ({
+										...prev,
+										pointerActivatedIdx: route.href,
+									}))
+								}
+								onPointerLeave={() =>
+									setActiveIndex((prev) => ({ ...prev, pointerActivatedIdx: null }))
+								}
+							>
 								<Link
 									to={route.href}
-									onPointerEnter={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: route.href }))}
-									onPointerLeave={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: null }))}
-									onClick={() => setActiveIndex(prev => ({...prev, activetedIdx: route.href}))}
-									className="relative px-4 py-3 text-sm text-foreground font-semibold"
+									onClick={() =>
+										setActiveIndex((prev) => ({ ...prev, activetedIdx: route.href }))
+									}
+									className="relative px-4 py-1 text-sm text-foreground font-semibold block"
 								>
 									<span className="relative z-20">{route.label}</span>
 								</Link>
-								{(activeIndex.activetedIdx === route.href || activeIndex.pointerActivatedIdx === route.href) && (
+								{(activeIndex.activetedIdx === route.href ||
+									activeIndex.pointerActivatedIdx === route.href) && (
 									<motion.div
 										layoutId="active"
 										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)]"
@@ -177,6 +191,7 @@ export const Navbar = () => {
 							</motion.div>
 						))}
 					</nav>
+
 					<div className="hidden xl:flex gap-2 items-center">
 						<LanguageSelector className="justify-end" />
 						{isLoggedIn ? (

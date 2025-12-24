@@ -1,3 +1,5 @@
+import type { UserRole } from "@/config/configure-route";
+
 export type ActivityType = "Councellor" | "Doctor";
 
 export type Speciality = "Gynecologist" | "Pediatrician";
@@ -12,7 +14,7 @@ export type DoctorEducationLevel =
 export interface UserInfo {
 	accountNo: string;
 	email: string;
-	role: string[];
+	role: UserRole;
 	exp: number;
 
 	id: number;

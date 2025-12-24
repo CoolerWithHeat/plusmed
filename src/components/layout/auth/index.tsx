@@ -1,8 +1,12 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Logo } from "@/components/common/logo";
 import { LanguageSelector } from "@/components/layout/language-selector";
 
-const AuthLayout = () => {
+interface AuthLayoutProps {
+	children: React.ReactNode;
+}
+
+const AuthLayout = ({ children }: AuthLayoutProps) => {
 	return (
 		<div className="w-full min-h-screen bg-background flex justify-between">
 			<img
@@ -17,7 +21,7 @@ const AuthLayout = () => {
 					</Link>
 					<LanguageSelector className="justify-start" />
 				</div>
-				<Outlet />
+				{children}
 			</div>
 		</div>
 	);
