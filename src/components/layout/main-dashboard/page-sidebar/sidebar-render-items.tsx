@@ -20,19 +20,23 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 	const toggleItem = (itemId: string) =>
 		setOpenItems((prev) => ({ ...prev, [itemId]: !prev[itemId] }));
 
+	// Check if any child is active for auto-expanding
+	const isChildActive = (menuItem: BaseNavItem) =>
+		menuItem.children?.some((child) => location.pathname === child.url);
+
 	const handleItemClick = (menuItem: BaseNavItem, event: React.MouseEvent) => {
 		if (menuItem.disabled) {
 			event.preventDefault();
 			return;
 		}
 
-		// If item has children, toggle the open state
+		// Toggle parent if it has children
 		if (menuItem?.children) {
 			event.preventDefault();
 			toggleItem(menuItem.id);
 		}
 
-		// Close sidebar in mobile view after navigation
+		// Close sidebar in mobile view after navigation (only for leaf items)
 		if (isMobile && sidebarStore?.isOpen && !menuItem?.children) {
 			sidebarStore?.setIsOpen(false);
 		}
@@ -44,8 +48,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 				<div key={sidebarRoute.id}>
 					{sidebarRoute.items.map((menuItem) => {
 						const isActive = location.pathname === menuItem.url;
-
-						const isOpen = openItems[menuItem.id] || false;
+						const isOpen = openItems[menuItem.id] || isChildActive(menuItem);
 						const IconComponent = menuItem.icon;
 
 						return (
@@ -54,14 +57,10 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 									to={menuItem.disabled ? "#" : (menuItem.url as string)}
 									className={cn(
 										"relative flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-3 my-1 transition-all duration-200",
-										// Light mode colors
 										"text-gray-600 hover:text-primary dark:text-gray-300",
-										// Background states
 										!menuItem.disabled && "hover:bg-primary/5 dark:hover:bg-primary/10",
-										// Active state for both light and dark
 										isActive &&
 											"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white",
-										// Disabled state
 										menuItem.disabled && "cursor-not-allowed opacity-50 dark:opacity-40",
 										"group",
 									)}
@@ -96,35 +95,28 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 												toggleItem(menuItem.id);
 											}}
 										>
-											{isOpen ? (
-												<ChevronDownIcon size={16} />
-											) : (
-												<ChevronRightIcon size={16} />
-											)}
+											{isOpen ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}
 										</Button>
 									)}
 								</Link>
 
-								{menuItem.children && isOpen ? (
+								{menuItem.children && isOpen && (
 									<div className="ml-6 border-l-2 border-gray-200 dark:border-gray-700 pl-4">
-										{menuItem?.children?.map((child) => {
+										{menuItem.children.map((child) => {
 											const childIsActive = location.pathname === child.url;
 											const ChildIcon = child.icon;
 											return (
 												<Link
+													to={child.url as string}
+													key={child.id}
 													className={cn(
 														"relative my-1 flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2.5 text-[14px] transition-all duration-200",
-														// Text colors
 														"text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary/90",
-														// Background states
 														"hover:bg-primary/5 dark:hover:bg-primary/10",
-														// Active state
 														childIsActive &&
 															"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white",
 														"group",
 													)}
-													to={child.url as string}
-													key={child.id}
 													onClick={() => {
 														if (isMobile && sidebarStore?.isOpen) {
 															sidebarStore?.setIsOpen(false);
@@ -150,7 +142,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 											);
 										})}
 									</div>
-								) : null}
+								)}
 							</div>
 						);
 					})}
@@ -159,4 +151,5 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 		</nav>
 	);
 }
+
 export const RenderItems = memo(RenderItemsComponent);

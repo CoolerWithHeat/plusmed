@@ -12,13 +12,12 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
   value: propValue,
   onChange,
 }) => {
-
-  const {t} = useTranslation()
+  const { t } = useTranslation();
   const [value, setValue] = useState<Gender>(propValue || "male");
 
   useEffect(() => {
-    if (propValue && propValue !== value) setValue(propValue)
-  }, [propValue])
+    if (propValue && propValue !== value) setValue(propValue);
+  }, [propValue]);
 
   const handleSelect = (selectedGender: Gender) => {
     setValue(selectedGender);
@@ -44,7 +43,9 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
             aria-selected={value === "male"}
             onClick={() => handleSelect("male")}
             className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-l-md ${
-              value === "male" ? "text-primary dark:text-primary" : "text-gray-600 dark:text-gray-400"
+              value === "male"
+                ? "text-primary dark:text-primary"
+                : "text-gray-600 dark:text-gray-400"
             }`}
           >
             {t("register_by_doctor.gender_male")}
@@ -56,7 +57,9 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
             aria-selected={value === "female"}
             onClick={() => handleSelect("female")}
             className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-r-md ${
-              value === "female" ? "text-pink-600 dark:text-pink-400" : "text-gray-600 dark:text-gray-400"
+              value === "female"
+                ? "text-pink-600 dark:text-pink-400"
+                : "text-gray-600 dark:text-gray-400"
             }`}
           >
             {t("gender.female")}

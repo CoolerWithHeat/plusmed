@@ -48,6 +48,7 @@ export function PrivateRoute({
     return <Navigate to="/auth/login" replace />;
   }
 
+
   if (requiresAuth && allowedRoles.length > 0) {
     const userRole = user?.role as UserRole;
     
