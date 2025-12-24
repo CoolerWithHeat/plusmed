@@ -151,7 +151,7 @@ export const Navbar = () => {
 						className="hidden xl:flex gap-2"
 						onPointerLeave={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: null}))}
 					>
-						{routeList.map((route: RouteProps, idx) => (
+						{routeList.map((route: RouteProps) => (
 							<motion.div key={route.label} className="relative">
 								<Link
 									to={route.href}

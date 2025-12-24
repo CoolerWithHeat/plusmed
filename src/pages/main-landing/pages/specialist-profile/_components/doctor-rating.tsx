@@ -22,10 +22,9 @@ interface RatingFilter {
 	rating: number;
 }
 
-export function DoctorRating({ className, canBringToDoctorFeedback }: { className?: string, canBringToDoctorFeedback?: boolean }) {
+export function DoctorRating({ className, canBringToDoctorFeedback = true }: { className?: string, canBringToDoctorFeedback?: boolean }) {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
-	// const { auth: { isAuthenticated } } = useAuthStore();
 
 	const { selectedDoctor, selectedRatingFilter, setSelectedRatingFilter } =
 		useDoctorStore();
@@ -35,7 +34,7 @@ export function DoctorRating({ className, canBringToDoctorFeedback }: { classNam
 	const [reviewText, setReviewText] = useState("");
 
 	// TODO --- Baxrom
-	const { data: feedbacksData, isLoading } = useFetchDoctorFeedbacks({
+	const { data: feedbacksData } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
 		page: "0",
 		size: "1",
