@@ -1,9 +1,9 @@
 import { PhoneIcon, Share2Icon } from "lucide-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AuthModal } from "@/components/auth-require/auth-dialog";
 import CalendarIcon from "@/components/icons/calendar";
 import MessageIcon from "@/components/icons/message";
-import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
 import { useAuthStore } from "@/stores/auth-store";
@@ -25,7 +25,9 @@ export default function UserProfileActions({
 	const location = useLocation();
 	const navigate = useNavigate();
 	const { openAppointmentDialog } = useDialogStore();
-	const { auth: { isAuthenticated } } = useAuthStore();
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
 
 	const handleShare = () => {

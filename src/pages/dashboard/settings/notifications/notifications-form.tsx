@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -11,12 +12,10 @@ import {
 	FormField,
 	FormItem,
 	FormLabel,
-	FormMessage,   
+	FormMessage,
 } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
-import { useTranslation } from "react-i18next";
-
 
 const notificationsFormSchema = z.object({
 	type: z.enum(["all", "mentions", "none"], {
@@ -41,7 +40,7 @@ const defaultValues: Partial<NotificationsFormValues> = {
 };
 
 export function NotificationsForm() {
-	  		const { t } = useTranslation();
+	const { t } = useTranslation();
 
 	const form = useForm<NotificationsFormValues>({
 		resolver: zodResolver(notificationsFormSchema),
@@ -70,7 +69,9 @@ export function NotificationsForm() {
 										<FormControl>
 											<RadioGroupItem value="all" />
 										</FormControl>
-										<FormLabel className="font-normal">{t("dashboard.linkedDevices.notifications.types.all")}</FormLabel>
+										<FormLabel className="font-normal">
+											{t("dashboard.linkedDevices.notifications.types.all")}
+										</FormLabel>
 									</FormItem>
 									<FormItem className="flex items-center">
 										<FormControl>
@@ -84,7 +85,9 @@ export function NotificationsForm() {
 										<FormControl>
 											<RadioGroupItem value="none" />
 										</FormControl>
-										<FormLabel className="font-normal">{t("dashboard.linkedDevices.notifications.types.none")}</FormLabel>
+										<FormLabel className="font-normal">
+											{t("dashboard.linkedDevices.notifications.types.none")}
+										</FormLabel>
 									</FormItem>
 								</RadioGroup>
 							</FormControl>
@@ -93,7 +96,9 @@ export function NotificationsForm() {
 					)}
 				/>
 				<div className="relative">
-					<h3 className="mb-4 text-lg font-medium">{t("dashboard.linkedDevices.notifications.title")}</h3>
+					<h3 className="mb-4 text-lg font-medium">
+						{t("dashboard.linkedDevices.notifications.title")}
+					</h3>
 					<div className="space-y-4">
 						<FormField
 							control={form.control}
@@ -101,9 +106,15 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelCommunication")}</FormLabel>
+										<FormLabel className="text-base">
+											{t(
+												"dashboard.linkedDevices.notifications.emailSection.labelCommunication",
+											)}
+										</FormLabel>
 										<FormDescription>
-											{t("dashboard.linkedDevices.notifications.emailSection.descCommunication")}
+											{t(
+												"dashboard.linkedDevices.notifications.emailSection.descCommunication",
+											)}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -118,9 +129,15 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelMarketing")}</FormLabel>
+										<FormLabel className="text-base">
+											{t(
+												"dashboard.linkedDevices.notifications.emailSection.labelMarketing",
+											)}
+										</FormLabel>
 										<FormDescription>
-										{t("dashboard.linkedDevices.notifications.emailSection.descMarketing")}
+											{t(
+												"dashboard.linkedDevices.notifications.emailSection.descMarketing",
+											)}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -135,7 +152,9 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelSocial")}</FormLabel>
+										<FormLabel className="text-base">
+											{t("dashboard.linkedDevices.notifications.emailSection.labelSocial")}
+										</FormLabel>
 										<FormDescription>
 											{t("dashboard.linkedDevices.notifications.emailSection.descSocial")}
 										</FormDescription>
@@ -152,9 +171,15 @@ export function NotificationsForm() {
 							render={({ field }) => (
 								<FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
 									<div className="space-y-0.5">
-										<FormLabel className="text-base">{t("dashboard.linkedDevices.notifications.emailSection.labelSecurity")}</FormLabel>
+										<FormLabel className="text-base">
+											{t(
+												"dashboard.linkedDevices.notifications.emailSection.labelSecurity",
+											)}
+										</FormLabel>
 										<FormDescription>
-											{t("dashboard.linkedDevices.notifications.emailSection.descSecurity")}
+											{t(
+												"dashboard.linkedDevices.notifications.emailSection.descSecurity",
+											)}
 										</FormDescription>
 									</div>
 									<FormControl>
@@ -179,14 +204,16 @@ export function NotificationsForm() {
 								<Checkbox checked={field.value} onCheckedChange={field.onChange} />
 							</FormControl>
 							<div className="space-y-1 leading-none">
-								<FormLabel>{t("dashboard.linkedDevices.notifications.mobile.label")}</FormLabel>
+								<FormLabel>
+									{t("dashboard.linkedDevices.notifications.mobile.label")}
+								</FormLabel>
 								<FormDescription>
 									{t("dashboard.linkedDevices.notifications.mobile.description")}{" "}
 									<Link
 										to="/dashboard/settings"
 										className="underline decoration-dashed underline-offset-4 hover:decoration-solid"
 									>
-										{t("dashboard.linkedDevices.notifications.mobile.link")} {" "}
+										{t("dashboard.linkedDevices.notifications.mobile.link")}{" "}
 									</Link>
 									{t("dashboard.linkedDevices.notifications.mobile.descriptionEnd")}
 								</FormDescription>
@@ -194,7 +221,9 @@ export function NotificationsForm() {
 						</FormItem>
 					)}
 				/>
-				<Button type="submit">{t("dashboard.linkedDevices.notifications.submit")}</Button>
+				<Button type="submit">
+					{t("dashboard.linkedDevices.notifications.submit")}
+				</Button>
 			</form>
 		</Form>
 	);

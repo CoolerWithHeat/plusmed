@@ -1,7 +1,7 @@
-import { PackageOpen } from 'lucide-react';
-import type { FC, ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Button } from '../button';
+import { PackageOpen } from "lucide-react";
+import type { FC, ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { Button } from "../button";
 
 interface Props {
 	readonly empty?: {
@@ -16,7 +16,7 @@ export const EmptyContent: FC<Props> = ({ empty }) => {
 	return (
 		<div
 			className={
-				'z-20 col-[1/2] space-y-2 border my-2 bg-background rounded-md row-[1/2] flex h-300 flex-col items-center justify-center text-center'
+				"z-20 col-[1/2] space-y-2 border my-2 bg-background rounded-md row-[1/2] flex h-300 flex-col items-center justify-center text-center"
 			}
 		>
 			{empty?.icon ? (
@@ -32,7 +32,7 @@ export const EmptyContent: FC<Props> = ({ empty }) => {
 				</Button>
 			)}
 			<h3 className="my-2 font-medium lg:text-lg text-base">
-				{empty?.title ? empty?.title : t('Maʼlumotlar roʻyxati topilmadi')}
+				{empty?.title ? empty?.title : t("Maʼlumotlar roʻyxati topilmadi")}
 			</h3>
 			<p className="text-[hsl(200,16%,62%)] lg:text-base text-sm">
 				{empty?.subtitle

@@ -13,4 +13,3 @@ export interface RouteConfig {
 	children?: RouteConfig[];
 	index?: boolean;
 }
-

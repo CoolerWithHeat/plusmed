@@ -95,7 +95,11 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 												toggleItem(menuItem.id);
 											}}
 										>
-											{isOpen ? <ChevronDownIcon size={16} /> : <ChevronRightIcon size={16} />}
+											{isOpen ? (
+												<ChevronDownIcon size={16} />
+											) : (
+												<ChevronRightIcon size={16} />
+											)}
 										</Button>
 									)}
 								</Link>

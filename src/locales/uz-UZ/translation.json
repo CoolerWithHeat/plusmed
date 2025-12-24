@@ -870,9 +870,9 @@
 					"saveButton": "Saqlash"
 				}
 			},
-			"gender" : {
-				"man":"Erkak",
-				"women":"Ayol"
+			"gender": {
+				"man": "Erkak",
+				"women": "Ayol"
 			}
 		},
 		"feedbacks": {
@@ -882,7 +882,7 @@
 			"feedback_text": "Sharh",
 			"created_date": "Yaratilgan sana",
 			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
-			"empty_title": "Sharhlar topilmadi", 
+			"empty_title": "Sharhlar topilmadi",
 			"public_feedbacks": "Ommaviy fikrlar"
 		},
 		"prescriptions": {

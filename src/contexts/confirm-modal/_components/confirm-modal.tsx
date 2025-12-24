@@ -63,10 +63,7 @@ export const ConfirmModal = memo(function ConfirmModal({
 					>
 						{params.cancelButton}
 					</Button>
-					<Button
-						onClick={onConfirm}
-						isLoading={params.isPending}
-					>
+					<Button onClick={onConfirm} isLoading={params.isPending}>
 						{params.actionButton || "Confirm"}
 					</Button>
 				</div>

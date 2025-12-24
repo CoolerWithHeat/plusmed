@@ -1,38 +1,55 @@
-import { Button, Form, FormField, FormItem, FormLabel, FormMessage } from "@/components";
-import PageWrapper from "@/components/common/page-wrapper";
-import { Credenza, CredenzaContent } from "@/components/ui/credenza";
-import { DocumentsApi, type IDocument } from "@/services/documents";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { FileXCorner, Plus } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { DocumentSchema, type IDocumentSchema } from "../doctor-info/_components/schema";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "react-i18next";
-import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
-import { Dropzone, DropzoneContent, DropzoneEmptyState } from "@/components/ui/file-upload/drop-zone";
-import { AcceptedFileCard } from "@/components/ui/file-upload/accepted-file-card";
+import {
+	Button,
+	Form,
+	FormField,
+	FormItem,
+	FormLabel,
+	FormMessage,
+} from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
+import { Credenza, CredenzaContent } from "@/components/ui/credenza";
 import { DataTable } from "@/components/ui/data-table";
+import { AcceptedFileCard } from "@/components/ui/file-upload/accepted-file-card";
+import {
+	Dropzone,
+	DropzoneContent,
+	DropzoneEmptyState,
+} from "@/components/ui/file-upload/drop-zone";
+import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
+import { DocumentsApi, type IDocument } from "@/services/documents";
+import {
+	DocumentSchema,
+	type IDocumentSchema,
+} from "../doctor-info/_components/schema";
 
-const { useDoctorDocuments } = new DocumentsApi()
+const { useDoctorDocuments } = new DocumentsApi();
 
 interface ICreateDocumentCredenzaProps {
-	open: boolean,
-	setOpen: (state: boolean) => void
+	open: boolean;
+	setOpen: (state: boolean) => void;
 }
 
-const CreateDocumentCredenza = ({ open, setOpen }: ICreateDocumentCredenzaProps) => {
-	const { t } = useTranslation()
-	const [files, setFiles] = useState<File[] | undefined>(undefined)
+const CreateDocumentCredenza = ({
+	open,
+	setOpen,
+}: ICreateDocumentCredenzaProps) => {
+	const { t } = useTranslation();
+	const [files, setFiles] = useState<File[] | undefined>(undefined);
 
 	const form = useForm<IDocumentSchema>({
 		resolver: zodResolver(DocumentSchema(t)),
 		defaultValues: {
 			name: "",
-			file: undefined
+			file: undefined,
 		},
-		mode: "onSubmit"
-	})
+		mode: "onSubmit",
+	});
 
 	const handleDrop = (files: File[]) => {
 		setFiles(files);
@@ -44,15 +61,21 @@ const CreateDocumentCredenza = ({ open, setOpen }: ICreateDocumentCredenzaProps)
 
 	const onSubmit = (values: IDocumentSchema) => {
 		console.log(values);
-	}
+	};
 
 	return (
-		<Credenza open={open} onOpenChange={(openState: boolean) => setOpen(openState)} >
+		<Credenza
+			open={open}
+			onOpenChange={(openState: boolean) => setOpen(openState)}
+		>
 			<CredenzaContent className="w-fit">
 				<h3 className="text-xl font-semibold">Document qo'shish</h3>
 				<div className="relative h-full">
 					<Form {...form}>
-						<form onSubmit={form.handleSubmit(onSubmit)} className="relative h-full grid flex-1 auto-rows-min gap-4">
+						<form
+							onSubmit={form.handleSubmit(onSubmit)}
+							className="relative h-full grid flex-1 auto-rows-min gap-4"
+						>
 							<FormField
 								control={form.control}
 								name="name"
@@ -75,7 +98,7 @@ const CreateDocumentCredenza = ({ open, setOpen }: ICreateDocumentCredenzaProps)
 										<FormLabel>{t("dashboard.myDocuments.addDocument")}</FormLabel>
 
 										<Dropzone
-											accept={{ 'image/*': [] }}
+											accept={{ "image/*": [] }}
 											maxFiles={10}
 											maxSize={1024 * 1024 * 10}
 											minSize={1024}
@@ -87,34 +110,35 @@ const CreateDocumentCredenza = ({ open, setOpen }: ICreateDocumentCredenzaProps)
 											<DropzoneContent />
 										</Dropzone>
 										<div className="grid grid-cols-3 mt-2">
-											{
-												files?.map(file => (
-													<AcceptedFileCard key={file.name} file={files[0]} />
-												))
-											}
+											{files?.map((file) => (
+												<AcceptedFileCard key={file.name} file={files[0]} />
+											))}
 										</div>
 										<FormMessage />
 									</FormItem>
 								)}
 							/>
 							<div className="absolute w-full bottom-0 flex flex-col space-y-2">
-								<Button className="py-4" variant={"outline"} type="reset">Reset</Button>
-								<Button className="py-4" type="submit">Qo'shish</Button>
+								<Button className="py-4" variant={"outline"} type="reset">
+									Reset
+								</Button>
+								<Button className="py-4" type="submit">
+									Qo'shish
+								</Button>
 							</div>
 						</form>
 					</Form>
 				</div>
 			</CredenzaContent>
 		</Credenza>
-	)
-
-}
+	);
+};
 
 export default function Documents() {
-	const { t } = useTranslation()
-	const [open, setOpen] = useState<boolean>(false)
+	const { t } = useTranslation();
+	const [open, setOpen] = useState<boolean>(false);
 
-	const { data, isLoading } = useDoctorDocuments()
+	const { data, isLoading } = useDoctorDocuments();
 
 	const columns: ExtendedColumnDef<IDocument, string>[] = [
 		{
@@ -143,7 +167,7 @@ export default function Documents() {
 			header: "Xujjat nomi",
 			cell: ({ row }) => row.original.documentName,
 			cellId: "2",
-		}
+		},
 	];
 
 	return (

@@ -36,7 +36,9 @@ export default function ClinicDetailsGuidance({ clinic }: ClinicGuidanceProps) {
 
 			<h2 className="text-sm font-bold font-sans">
 				{t("landing-parts.clinics-details.work-hours")}:{" "}
-				<span className="ml-1 font-montserrat font-normal">{clinic?.mode || "-"}</span>
+				<span className="ml-1 font-montserrat font-normal">
+					{clinic?.mode || "-"}
+				</span>
 			</h2>
 
 			<div className="border-t w-full" />

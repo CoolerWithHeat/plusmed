@@ -58,5 +58,5 @@ export interface UserInfo {
 	doctorEducationLevelsMap: Array<{
 		value: string;
 		label: string;
-	}>
+	}>;
 }

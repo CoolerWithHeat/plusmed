@@ -12,4 +12,4 @@ export const localeMap = {
 	"uz-UZ": "uz",
 	"ru-RU": "ru",
 	"en-US": "en",
-}
+};

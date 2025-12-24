@@ -137,7 +137,7 @@ export class DoctorsAPI {
 		if (!apiData) {
 			return { feedbacks: [], totalElements: 0 };
 		}
-		
+
 		return {
 			feedbacks: apiData.feedbacks.map((feedback, index) => ({
 				id: feedback.id || index,

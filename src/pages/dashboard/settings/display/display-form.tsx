@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -12,34 +13,34 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
-import { useTranslation } from "react-i18next";
 
-export const getItems = (t: (key: string) => string) => [
-	{
-		id: "recents",
-		label: t("dashboard.linkedDevices.displayForm.items.recents"),
-	},
-	{
-		id: "home",
-		label: t("dashboard.linkedDevices.displayForm.items.home"),
-	},
-	{
-		id: "applications",
-		label: t("dashboard.linkedDevices.displayForm.items.applications"),
-	},
-	{
-		id: "desktop",
-		label: t("dashboard.linkedDevices.displayForm.items.desktop"),
-	},
-	{
-		id: "downloads",
-		label: t("dashboard.linkedDevices.displayForm.items.downloads"),
-	},
-	{
-		id: "documents",
-		label: t("dashboard.linkedDevices.displayForm.items.documents"),
-	},
-] as const;
+export const getItems = (t: (key: string) => string) =>
+	[
+		{
+			id: "recents",
+			label: t("dashboard.linkedDevices.displayForm.items.recents"),
+		},
+		{
+			id: "home",
+			label: t("dashboard.linkedDevices.displayForm.items.home"),
+		},
+		{
+			id: "applications",
+			label: t("dashboard.linkedDevices.displayForm.items.applications"),
+		},
+		{
+			id: "desktop",
+			label: t("dashboard.linkedDevices.displayForm.items.desktop"),
+		},
+		{
+			id: "downloads",
+			label: t("dashboard.linkedDevices.displayForm.items.downloads"),
+		},
+		{
+			id: "documents",
+			label: t("dashboard.linkedDevices.displayForm.items.documents"),
+		},
+	] as const;
 
 const displayFormSchema = z.object({
 	items: z.array(z.string()).refine((value) => value.some((item) => item), {
@@ -54,8 +55,8 @@ const defaultValues: Partial<DisplayFormValues> = {
 };
 
 export function DisplayForm() {
-		const { t } = useTranslation();
-		  const items = getItems(t);
+	const { t } = useTranslation();
+	const items = getItems(t);
 	const form = useForm<DisplayFormValues>({
 		resolver: zodResolver(displayFormSchema),
 		defaultValues,
@@ -73,7 +74,9 @@ export function DisplayForm() {
 					render={() => (
 						<FormItem>
 							<div className="mb-4">
-								<FormLabel className="text-base">{t("dashboard.linkedDevices.displayForm.sidebar")}</FormLabel>
+								<FormLabel className="text-base">
+									{t("dashboard.linkedDevices.displayForm.sidebar")}
+								</FormLabel>
 								<FormDescription>
 									{t("dashboard.linkedDevices.displayForm.description")}
 								</FormDescription>
@@ -108,7 +111,9 @@ export function DisplayForm() {
 						</FormItem>
 					)}
 				/>
-				<Button type="submit">{t("dashboard.linkedDevices.displayForm.updateButton")}</Button>
+				<Button type="submit">
+					{t("dashboard.linkedDevices.displayForm.updateButton")}
+				</Button>
 			</form>
 		</Form>
 	);

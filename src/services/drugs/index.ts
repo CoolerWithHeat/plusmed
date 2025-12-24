@@ -42,7 +42,7 @@ export class DrugsAPI {
 
 	public static async fetchDrugsList(
 		params: DrugListParams,
-	): Promise<ApiResponse<{object:Array<Drug>}>> {
+	): Promise<ApiResponse<{ object: Array<Drug> }>> {
 		const response = await apiConfig.post("/drug/seo-drug-list", params);
 		return response.data;
 	}
@@ -101,7 +101,7 @@ export class DrugsAPI {
 
 	public static async fetchDrugsByIngredients(
 		params: IGetDrugsByIngredientsParams,
-	): Promise<ApiResponse<{object:Array<Drug>}>> {
+	): Promise<ApiResponse<{ object: Array<Drug> }>> {
 		const response = await apiConfig.get(
 			`/drug/getDrugsByActiveIngredient?drugId=${params.drugId}`,
 		);
@@ -109,7 +109,7 @@ export class DrugsAPI {
 	}
 
 	public useGetDrugsByIngredients(params: IGetDrugsByIngredientsParams) {
-		return useQuery<ApiResponse<{object:Array<Drug>}>>({
+		return useQuery<ApiResponse<{ object: Array<Drug> }>>({
 			queryKey: ["drugs-by-ingredients", params.drugId],
 			queryFn: () => DrugsAPI.fetchDrugsByIngredients(params),
 			enabled: !!params.drugId,

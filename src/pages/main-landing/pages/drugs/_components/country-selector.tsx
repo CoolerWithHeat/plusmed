@@ -23,14 +23,10 @@ export const SelectCountry = ({
 }: SelectProfessionProps) => {
 	const { t } = useTranslation();
 	const { data, isLoading } = useGetProducerCountries();
-    const allCountries = data?.data.flat() || [];
-    
+	const allCountries = data?.data.flat() || [];
+
 	return (
-		<Select
-			onValueChange={onValueChange}
-			value={value}
-			disabled={isLoading}
-		>
+		<Select onValueChange={onValueChange} value={value} disabled={isLoading}>
 			<SelectTrigger className="lg:min-w-full lg:w-full w-full">
 				<SelectValue
 					className="max-w-350 w-full"

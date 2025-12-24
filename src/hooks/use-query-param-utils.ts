@@ -25,7 +25,7 @@ export const useQueryParamUtils = () => {
 		(params: Record<string, string | number | undefined> = {}): void => {
 			const newParams = new URLSearchParams(searchParams);
 			Object.entries(params).forEach(([key, value]) => {
-				if (value === undefined || value === null || value === '') {
+				if (value === undefined || value === null || value === "") {
 					newParams.delete(key);
 				} else {
 					newParams.set(key, String(value));
@@ -35,7 +35,6 @@ export const useQueryParamUtils = () => {
 		},
 		[searchParams, navigate],
 	);
-
 
 	const removeQueryParams = useCallback(
 		(...key: Array<string>): void => {

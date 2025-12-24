@@ -1,4 +1,6 @@
 import { AxiosError } from "axios";
+import { MoveRight, Newspaper } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
 	Breadcrumb,
@@ -8,15 +10,13 @@ import {
 	Card,
 	CardContent,
 } from "@/components";
-import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import PageWrapper from "@/components/common/page-wrapper";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { FullScreenLoader } from "@/components/loader";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { NewsAPI } from "@/services/news";
 import { formatDateLocal } from "@/utils/date-format";
-import { MoveRight, Newspaper } from "lucide-react";
-import { useTranslation } from "react-i18next";
 
 const { useGetNewsList } = new NewsAPI();
 
@@ -66,10 +66,12 @@ export default function NewsPage() {
 				<h2 className="text-foreground text-xl font-semibold font-montserrat">
 					{t("navigationLinks.news")}
 				</h2>
-				
+
 				{!hasNews ? (
 					<EmptyPlaceholder>
-						<EmptyPlaceholder.Icon icon={<Newspaper className="w-8 h-8 text-muted-foreground" />} />
+						<EmptyPlaceholder.Icon
+							icon={<Newspaper className="w-8 h-8 text-muted-foreground" />}
+						/>
 						<EmptyPlaceholder.Title>
 							{t("common.emptyStates.news.title")}
 						</EmptyPlaceholder.Title>

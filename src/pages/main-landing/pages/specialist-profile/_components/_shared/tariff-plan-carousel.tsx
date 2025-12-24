@@ -16,8 +16,8 @@ interface TariffPlanCarouselProps {
 	emptyText?: string;
 }
 
-const CAROUSEL_NAV_CLASSES = "w-8 h-8 bg-[hsl(349,43%,85%)] hover:shadow-none rounded-full z-30 flex items-center justify-center";
-
+const CAROUSEL_NAV_CLASSES =
+	"w-8 h-8 bg-[hsl(349,43%,85%)] hover:shadow-none rounded-full z-30 flex items-center justify-center";
 
 export function TariffPlanCarousel({
 	plans,
@@ -29,10 +29,7 @@ export function TariffPlanCarousel({
 	const renderSkeleton = () => (
 		<>
 			{[1, 2, 3].map((index) => (
-				<CarouselItem
-					key={index}
-					className="pl-2 basis-1/3 min-w-0"
-				>
+				<CarouselItem key={index} className="pl-2 basis-1/3 min-w-0">
 					<div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
 						<div className="h-4 w-16 bg-gray-300 rounded" />
 						<div className="h-3 w-12 bg-gray-300 rounded" />
@@ -50,10 +47,7 @@ export function TariffPlanCarousel({
 	const renderPlans = () => (
 		<>
 			{plans.map((plan) => (
-				<CarouselItem
-					key={plan.id}
-					className="pl-2 basis-1/3 min-w-0"
-				>
+				<CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
 					<button
 						type="button"
 						onClick={() => onSelectPlan(String(plan.id))}
@@ -61,7 +55,7 @@ export function TariffPlanCarousel({
 							"w-full py-1.5 px-1.5 rounded-xl text-center transition-all flex flex-col items-center justify-center min-h-12",
 							selectedPlan === String(plan.id)
 								? "bg-primary text-white"
-								: "bg-[#FFE4EA] text-primary"
+								: "bg-[#FFE4EA] text-primary",
 						)}
 					>
 						<p className="font-bold font-montserrat text-xs mb-1">{plan.name}</p>

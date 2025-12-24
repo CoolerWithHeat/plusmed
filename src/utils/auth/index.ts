@@ -1,2 +1,2 @@
-export { handleLoginSubmitUtil } from "./login"
-export { handleVerifyOtpSubmitUtil } from "./otp"
+export { handleLoginSubmitUtil } from "./login";
+export { handleVerifyOtpSubmitUtil } from "./otp";

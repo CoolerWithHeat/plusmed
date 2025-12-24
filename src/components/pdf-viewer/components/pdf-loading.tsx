@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 
 const PdfLoading = () => {
 	const { t } = useTranslation();
@@ -79,7 +79,7 @@ const PdfLoading = () => {
 						/>
 					</svg>
 				</div>
-				<div className="text-base font-semibold">{t('Yuklanmoqda...')}</div>
+				<div className="text-base font-semibold">{t("Yuklanmoqda...")}</div>
 			</div>
 		</div>
 	);
