@@ -11,6 +11,10 @@ export interface IUpdateAccount {
 	statusName: StatusCodeEnum;
 }
 
+export interface ICommonChangeLanguage {
+	language: string;
+}
+
 export class SettingsService {
 	public static async updateAccount(
 		data: Partial<UpdateDoctorParams>,
@@ -24,6 +28,19 @@ export class SettingsService {
 			mutationKey: ["doctor-profile"],
 			mutationFn: (params: Partial<UpdateDoctorParams>) =>
 				SettingsService.updateAccount(params),
+		});
+	}
+
+	public static async changeLanguage({language}: ICommonChangeLanguage) {
+		const response = await apiConfig.post("/common/changeLanguage", {language});
+		return response.data;
+	}
+
+	public useChangeLanguage() {
+		return useMutation({
+			mutationKey: ["change-language"],
+			mutationFn: (params: ICommonChangeLanguage) =>
+				SettingsService.changeLanguage(params),
 		});
 	}
 }
