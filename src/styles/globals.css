@@ -118,8 +118,6 @@
 	--spacing-4: 1rem;
 	--spacing-8: 2rem;
 
-
-
     --message-received: 0 70% 96%;
     --message-sent: 0 84% 60%;
     --message-sent-foreground: 0 0% 100%;
@@ -133,12 +131,12 @@
 
 .dark {
 	--background: 220 45% 7%;
-	--foreground: 210 20% 98%;
+	--foreground: 0 0% 98%;
 	--card: 224 71.4% 4.1%;
 	--card-foreground: 210 20% 98%;
 	--popover: 224 71.4% 4.1%;
 	--popover-foreground: 210 20% 98%;
-	--primary: 263.4 70% 50.4%;
+	--primary: 350, 89%, 48%, 1;
 	--primary-foreground: 210 20% 98%;
 	--secondary: 215 27.9% 20%;
 	--secondary-foreground: 210 20% 98%;

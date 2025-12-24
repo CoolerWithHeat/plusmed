@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 type Gender = "male" | "female";
@@ -8,13 +8,21 @@ interface GenderSelectProps {
   onChange?: (value: Gender) => void;
 }
 
-const GenderSelect: React.FC<GenderSelectProps> = ({ value: propValue, onChange }) => {
-  const { t } = useTranslation(); // <-- добавляем
+const GenderSelect: React.FC<GenderSelectProps> = ({
+  value: propValue,
+  onChange,
+}) => {
+
+  const {t} = useTranslation()
   const [value, setValue] = useState<Gender>(propValue || "male");
 
-  const handleSelect = (v: Gender) => {
-    setValue(v);
-    if (onChange) onChange(v);
+  useEffect(() => {
+    if (propValue && propValue !== value) setValue(propValue)
+  }, [propValue])
+
+  const handleSelect = (selectedGender: Gender) => {
+    setValue(selectedGender);
+    if (onChange) onChange(selectedGender);
   };
 
   return (

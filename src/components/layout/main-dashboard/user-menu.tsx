@@ -1,12 +1,13 @@
+import { ChevronDown, LogOutIcon, Settings } from "lucide-react";
 import React from "react";
-import {
-	ChevronDown,
-	LogOutIcon,
-	Settings,
-} from "lucide-react";
-import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { useLocation, useNavigate } from "react-router-dom";
+import DashboardGeneralIcon from "@/components/icons/dashboard/general";
+import RecipeIcon from "@/components/icons/dashboard/recipe";
+import { SignOutDialog } from "@/components/sign-out-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -16,13 +17,8 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { SignOutDialog } from "@/components/sign-out-dialog";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import DashboardGeneralIcon from "@/components/icons/dashboard/general";
-import RecipeIcon from "@/components/icons/dashboard/recipe";
 import { cn } from "@/lib/utils";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 
@@ -35,12 +31,13 @@ export function UserMenu() {
 
 	const user = getUserInfo();
 	const userName = user?.fullName || t("common.user");
-	const userInitials = userName
-		.split(" ")
-		.map((n) => n[0])
-		.join("")
-		.toUpperCase()
-		.slice(0, 2) || "U";
+	const userInitials =
+		userName
+			.split(" ")
+			.map((n) => n[0])
+			.join("")
+			.toUpperCase()
+			.slice(0, 2) || "U";
 
 	const handleMenuItemClick = (path: string) => {
 		navigate(path);
@@ -56,8 +53,8 @@ export function UserMenu() {
 							<AvatarFallback className="rounded-lg">{userInitials}</AvatarFallback>
 						</Avatar>
 						<div className="truncate">{userName}</div>
-						<ChevronDown 
-							className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+						<ChevronDown
+							className={`h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
 						/>
 					</Button>
 				</DropdownMenuTrigger>
@@ -85,72 +82,78 @@ export function UserMenu() {
 					</DropdownMenuLabel>
 					<DropdownMenuSeparator className="mb-1" />
 					<DropdownMenuGroup className="space-y-0.5">
-						<DropdownMenuItem 
+						<DropdownMenuItem
 							onClick={() => handleMenuItemClick("/dashboard/general")}
 							className={cn(
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/general"
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary"
+									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
 							)}
 						>
-							<DashboardGeneralIcon 
-								width={18} 
-								height={18} 
+							<DashboardGeneralIcon
+								width={18}
+								height={18}
 								className={cn(
 									"transition-colors",
-									location.pathname === "/dashboard/general" 
-										? "text-white" 
-										: "text-gray-600 group-hover:text-primary"
+									location.pathname === "/dashboard/general"
+										? "text-white"
+										: "text-gray-600 group-hover:text-primary",
 								)}
 							/>
-							<span className="font-medium text-sm">{t("navigationLinks.general-page")}</span>
+							<span className="font-medium text-sm">
+								{t("navigationLinks.general-page")}
+							</span>
 						</DropdownMenuItem>
-						<DropdownMenuItem 
+						<DropdownMenuItem
 							onClick={() => handleMenuItemClick("/dashboard/prescriptions")}
 							className={cn(
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/prescriptions"
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary"
+									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
 							)}
 						>
-							<RecipeIcon 
-								width={18} 
-								height={18} 
+							<RecipeIcon
+								width={18}
+								height={18}
 								className={cn(
 									"transition-colors",
-									location.pathname === "/dashboard/prescriptions" 
-										? "text-white" 
-										: "text-gray-600 group-hover:text-primary"
+									location.pathname === "/dashboard/prescriptions"
+										? "text-white"
+										: "text-gray-600 group-hover:text-primary",
 								)}
 							/>
-							<span className="font-medium text-sm">{t("navigationLinks.prescriptions")}</span>
+							<span className="font-medium text-sm">
+								{t("navigationLinks.prescriptions")}
+							</span>
 						</DropdownMenuItem>
-						<DropdownMenuItem 
+						<DropdownMenuItem
 							onClick={() => handleMenuItemClick("/dashboard/settings")}
 							className={cn(
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/settings"
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary"
+									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
 							)}
 						>
-							<Settings 
-								width={18} 
-								height={18} 
+							<Settings
+								width={18}
+								height={18}
 								className={cn(
 									"transition-colors",
-									location.pathname === "/dashboard/settings" 
-										? "text-white" 
-										: "text-gray-600 group-hover:text-primary"
+									location.pathname === "/dashboard/settings"
+										? "text-white"
+										: "text-gray-600 group-hover:text-primary",
 								)}
 							/>
-							<span className="font-medium text-sm">{t("navigationLinks.settings")}</span>
+							<span className="font-medium text-sm">
+								{t("navigationLinks.settings")}
+							</span>
 						</DropdownMenuItem>
 					</DropdownMenuGroup>
 					<DropdownMenuSeparator className="my-1" />
-					<DropdownMenuItem 
+					<DropdownMenuItem
 						onClick={() => setSignOutOpen(true)}
 						className="rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 text-red-600 hover:text-red-600 hover:bg-red-50 focus:bg-red-50 focus:text-red-600"
 					>

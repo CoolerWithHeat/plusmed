@@ -18,7 +18,7 @@ import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 
 const { useFetchPatientFeedbacks } = new FeedbacksService();
-const { getLoginUser } = new AuthService();
+const { getLoggedInUser } = new AuthService();
 
 export default function Feedbacks() {
 	const { t } = useTranslation();
@@ -29,7 +29,7 @@ export default function Feedbacks() {
 
 	const { page, take } = usePagination();
 
-	const loginedUser = getLoginUser();
+	const loginedUser = getLoggedInUser();
 
 	useEffect(() => {
 		mutateAsync({

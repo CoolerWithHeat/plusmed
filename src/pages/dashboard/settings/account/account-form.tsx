@@ -1,9 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { TFunction } from "i18next";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { type FileWithPath, useDropzone } from "react-dropzone";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { z } from "zod";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components";
 import GenderSelect from "@/components/common/gender-select";
@@ -21,6 +22,17 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { StatusCodeEnum } from "@/enums/status-code";
+import {
+	type IUpdateAccount,
+	SettingsService,
+} from "@/services/_authenticated/settings";
+import { AuthService } from "@/services/auth/log-in";
+import { useAuthStore } from "@/stores/auth-store";
+import { formatDateLocal } from "@/utils/date-format";
+
+const { useUpdateDoctorProfile } = new SettingsService();
+const { setLoggedInUser } = new AuthService();
 
 const accountFormSchema = (t: TFunction) =>
 	z.object({
@@ -51,14 +63,47 @@ export function AccountForm() {
 	const { t } = useTranslation();
 	const [imageCropperOpen, setImageCropperOpen] = useState(false);
 	const [selectedFile, setSelectedFile] = useState<FileWithPreview | null>(null);
+	const {
+		auth: { user, setUser },
+	} = useAuthStore();
+
+	const { mutateAsync } = useUpdateDoctorProfile();
 
 	const form = useForm<AccountFormValues>({
 		resolver: zodResolver(accountFormSchema(t)),
 		defaultValues,
 	});
 
+	useEffect(() => {
+		form.reset({
+			name: user?.fullName,
+			dob: new Date(user?.dob as string),
+			gender: user?.gender === 1 ? "male" : "female",
+			phone: user?.mobileNumber as string,
+		});
+	}, [user]);
+
 	function onSubmit(data: AccountFormValues) {
-		console.log(data);
+		mutateAsync(
+			{
+				fullName: data.name,
+				dob: formatDateLocal(data.dob),
+				gender: data.gender === "male" ? "1" : "0",
+				mobileNumber: data.phone,
+			},
+			{
+				onSuccess: (res: IUpdateAccount) => {
+					if (res.statusName === StatusCodeEnum.successfully_edited) {
+						toast.success(res.message);
+						setLoggedInUser(res.data);
+						setUser(res.data);
+					}
+				},
+				onError: (error) => {
+					toast.error(error.message);
+				},
+			},
+		);
 	}
 
 	const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
@@ -95,7 +140,10 @@ export function AccountForm() {
 										dialogOpen={imageCropperOpen}
 										setDialogOpen={setImageCropperOpen}
 										selectedFile={selectedFile}
-										setSelectedFile={setSelectedFile}
+										setSelectedFile={(file) => {
+											setSelectedFile(file);
+											field.onChange(file);
+										}}
 									/>
 								) : (
 									<Avatar
@@ -176,17 +224,19 @@ export function AccountForm() {
 					<FormField
 						control={form.control}
 						name="gender"
-						render={({ field }) => (
-							<FormItem className="w-full !bg-white">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.gender")}
-								</FormLabel>
-								<FormControl>
-									<GenderSelect value={field.value} onChange={field.onChange} />
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
+						render={({ field }) => {
+							return (
+								<FormItem className="w-full !bg-white">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.gender")}
+									</FormLabel>
+									<FormControl>
+										<GenderSelect value={field.value} onChange={field.onChange} />
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							);
+						}}
 					/>
 				</div>
 
