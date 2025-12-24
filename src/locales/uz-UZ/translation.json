@@ -29,6 +29,7 @@
 	"common": {
 		"loading": "Yuklanmoqda...",
 		"cancel": "Bekor qilish",
+		"delete": "O'chirish",
 		"back": "Orqaga",
 		"continue": "Davom etish",
 		"confirm": "Tasdiqlash",
@@ -918,6 +919,15 @@
 		"onlineConsultation": "Onlayn konsultatsiya",
 		"cardNumberCopied": "Karta raqami nusxalandi!",
 		"addNewCard": "Yangi karta qo'shish",
+		"pendingVerification": "Tasdiqlanish kutilmoqda",
+		"edit": "Tahrirlash",
+		"delete": "O'chirish",
+		"editCard": "Kartani tahrirlash",
+		"deleteCardTitle": "Kartani o'chirish",
+		"deleteCardDescription": "{{cardName}} kartasini o'chirishga ishonchingiz komilmi? Bu amalni qaytarib bo'lmaydi.",
+		"cardNotActivated": "Sizning kartangiz faollashtirilmagan",
+		"pleaseActivateCard": "Iltimos uni faollashtiring",
+		"enterCode": "Kodni kiriting",
 		"insuranceCard": "APEX sug'urta kartasi",
 		"cardName": "Karta nomi",
 		"cardNamePlaceholder": "Karta nomini kiriting",
@@ -947,12 +957,16 @@
 			"transitAccountRequired": "Tranzit hisob raqami kiritilishi shart",
 			"addCardFailed": "Karta qo'shishda xatolik yuz berdi",
 			"verificationFailed": "Tasdiqlashda xatolik yuz berdi",
-			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi"
+			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi",
+			"editCardFailed": "Kartani tahrirlashda xatolik yuz berdi",
+			"removeCardFailed": "Kartani o'chirishda xatolik yuz berdi"
 		},
 		"success": {
 			"insuranceCardAdded": "Sug'urta kartasi muvaffaqiyatli qo'shildi",
 			"cardVerified": "Karta muvaffaqiyatli tasdiqlandi",
-			"codeSent": "Tasdiqlash kodi yuborildi"
+			"codeSent": "Tasdiqlash kodi yuborildi",
+			"cardUpdated": "Karta muvaffaqiyatli yangilandi",
+			"cardRemoved": "Karta muvaffaqiyatli o'chirildi"
 		}
 	},
 	"company-registration": {

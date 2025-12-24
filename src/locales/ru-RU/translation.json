@@ -30,6 +30,7 @@
 	"common": {
 		"loading": "Загрузка...",
 		"cancel": "Отменить",
+		"delete": "Удалить",
 		"back": "Назад",
 		"continue": "Продолжить",
 		"confirm": "Подтвердить",
@@ -916,6 +917,15 @@
 		"onlineConsultation": "Онлайн консультация",
 		"cardNumberCopied": "Номер карты скопирован!",
 		"addNewCard": "Добавить новую карту",
+		"pendingVerification": "Ожидает подтверждения",
+		"edit": "Редактировать",
+		"delete": "Удалить",
+		"editCard": "Редактировать карту",
+		"deleteCardTitle": "Удалить карту",
+		"deleteCardDescription": "Вы уверены, что хотите удалить карту {{cardName}}? Это действие нельзя отменить.",
+		"cardNotActivated": "Ваша карта не активирована",
+		"pleaseActivateCard": "Пожалуйста, активируйте её",
+		"enterCode": "Введите код",
 		"insuranceCard": "Страховая карта APEX",
 		"cardName": "Название карты",
 		"cardNamePlaceholder": "Введите название карты",
@@ -945,12 +955,16 @@
 			"transitAccountRequired": "Транзитный счет обязателен",
 			"addCardFailed": "Не удалось добавить карту",
 			"verificationFailed": "Ошибка подтверждения",
-			"resendFailed": "Не удалось отправить код повторно"
+			"resendFailed": "Не удалось отправить код повторно",
+			"editCardFailed": "Не удалось отредактировать карту",
+			"removeCardFailed": "Не удалось удалить карту"
 		},
 		"success": {
 			"insuranceCardAdded": "Страховая карта успешно добавлена",
 			"cardVerified": "Карта успешно подтверждена",
-			"codeSent": "Код подтверждения отправлен"
+			"codeSent": "Код подтверждения отправлен",
+			"cardUpdated": "Карта успешно обновлена",
+			"cardRemoved": "Карта успешно удалена"
 		}
 	},
 	"auth": {

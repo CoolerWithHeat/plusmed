@@ -26,6 +26,7 @@
 	"common": {
 		"loading": "Loading...",
 		"cancel": "Cancel",
+		"delete": "Delete",
 		"back": "Back",
 		"continue": "Continue",
 		"confirm": "Confirm",
@@ -909,6 +910,15 @@
 		"onlineConsultation": "Online consultation",
 		"cardNumberCopied": "Card number copied!",
 		"addNewCard": "Add New Card",
+		"pendingVerification": "Pending Verification",
+		"edit": "Edit",
+		"delete": "Delete",
+		"editCard": "Edit Card",
+		"deleteCardTitle": "Delete Card",
+		"deleteCardDescription": "Are you sure you want to delete {{cardName}}? This action cannot be undone.",
+		"cardNotActivated": "Your card is not activated",
+		"pleaseActivateCard": "Please activate it",
+		"enterCode": "Enter code",
 		"insuranceCard": "APEX insurance card",
 		"cardName": "Card name",
 		"cardNamePlaceholder": "Enter card name",
@@ -920,7 +930,35 @@
 		"mfoPlaceholder": "Enter MFO",
 		"transitAccount": "Transit account number",
 		"transitAccountPlaceholder": "Enter transit account number",
-		"save": "Save"
+		"save": "Save",
+		"insuranceNumber": "Insurance number",
+		"insuranceNumberPlaceholder": "Enter insurance number",
+		"verifyCard": "Verify your card",
+		"otpSentTo": "SMS code sent to {{phone}}",
+		"smsCode": "SMS code",
+		"enterSmsCode": "Enter SMS code",
+		"verify": "Verify",
+		"resendCode": "Resend code",
+		"errors": {
+			"insuranceNumberRequired": "Insurance number is required",
+			"cardNameRequired": "Card name is required",
+			"cardNumberInvalid": "Invalid card number",
+			"expiryDateInvalid": "Invalid expiry date",
+			"mfoRequired": "MFO is required",
+			"transitAccountRequired": "Transit account is required",
+			"addCardFailed": "Failed to add card",
+			"verificationFailed": "Verification failed",
+			"resendFailed": "Failed to resend code",
+			"editCardFailed": "Failed to update card",
+			"removeCardFailed": "Failed to remove card"
+		},
+		"success": {
+			"insuranceCardAdded": "Insurance card added successfully",
+			"cardVerified": "Card verified successfully",
+			"codeSent": "Verification code sent",
+			"cardUpdated": "Card updated successfully",
+			"cardRemoved": "Card removed successfully"
+		}
 	},
 	"auth": {
 		"modal": {
