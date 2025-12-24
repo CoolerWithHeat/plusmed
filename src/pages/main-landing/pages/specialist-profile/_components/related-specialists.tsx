@@ -58,7 +58,7 @@ export function RelatedSpecialists({
 	};
 
 	return (
-		<div className="bg-muted/30 py-8">
+		<div className="bg-background py-8">
 			<div className="">
 				<Carousel
 					opts={{

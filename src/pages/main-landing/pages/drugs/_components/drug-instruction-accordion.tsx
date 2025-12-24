@@ -20,12 +20,12 @@ const DrugInstructionAccordion = ({data}: {data: { title: string, body: string }
                     <AccordionItem
                         key={ins.title}
                         value={`item-${idx}`}
-                        className="overflow-hidden bg-muted-400 shadow-sm rounded-lg transition-all duration-300 border border-red-300 !border-b !mb-0"
+                        className="overflow-hidden bg-muted-400 shadow-sm rounded-lg transition-all duration-300 border border-red-300 dark:border-red-700 !border-b !mb-0"
                     >
                         <AccordionTrigger
                             trigger={
                                 <div className="flex-shrink-0">
-                                    <div className="p-1 lg:p-2 rounded-full flex items-center justify-center transition-colors duration-200 bg-[hsl(348,81%,94%)]">
+                                    <div className="p-1 lg:p-2 rounded-full flex items-center justify-center transition-colors duration-200 bg-[hsl(348,81%,94%) dark:bg-red-300">
                                         <ChevronRight className="size-4 ls:size-5 text-primary transition-transform duration-500 ease-out group-data-[state=open]:rotate-90" />
                                     </div>
                                 </div>

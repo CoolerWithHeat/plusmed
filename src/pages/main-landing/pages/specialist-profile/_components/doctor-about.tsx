@@ -17,10 +17,10 @@ export default function DoctorAbout({ className }: {className?: string}) {
 		<div className={className}>
 			{aboutSelf && (
 				<div className="mb-8">
-					<h2 className="text-bold sm:text-base md:text-lg font-bold font-montserrat leading-tight mb-4 text-specialist-text">
+					<h2 className="text-bold sm:text-base md:text-lg font-bold font-montserrat leading-tight mb-4 text-foreground">
 						{t("landing-parts.doctor-profile.about-doctor.title")}
 					</h2>
-					<p className="text-specialist-text font-montserrat text-sm leading-[22px] whitespace-pre-line">
+					<p className="text-foreground font-montserrat text-sm leading-[22px] whitespace-pre-line">
 						{aboutSelf}
 					</p>
 				</div>
@@ -28,10 +28,10 @@ export default function DoctorAbout({ className }: {className?: string}) {
 
 			{education && (
 				<div className="mb-8">
-					<h2 className="text-base sm:text-base md:text-lg font-bold font-montserrat leading-tight mb-4 text-specialist-text">
+					<h2 className="text-base sm:text-base md:text-lg font-bold font-montserrat leading-tight mb-4 text-foreground">
 						{t("landing-parts.doctor-profile.about-doctor.education")}
 					</h2>
-					<p className="text-specialist-text font-montserrat text-sm leading-5 whitespace-pre-line">
+					<p className="text-foreground font-montserrat text-sm leading-5 whitespace-pre-line">
 						{education}
 					</p>
 				</div>
@@ -39,10 +39,10 @@ export default function DoctorAbout({ className }: {className?: string}) {
 
 			{workPlaces && (
 				<div>
-					<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight mb-4 text-specialist-text">
+					<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight mb-4 text-foreground">
 						{t("landing-parts.doctor-profile.about-doctor.work-history")}
 					</h2>
-					<p className="text-specialist-text font-montserrat text-sm leading-5 whitespace-pre-line">
+					<p className="text-foreground font-montserrat text-sm leading-5 whitespace-pre-line">
 						{workPlaces}
 					</p>
 				</div>

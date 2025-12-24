@@ -85,7 +85,7 @@ export default function UserProfile({
 								<p className="text-gray-500 text-sm font-montserrat leading-4 mb-1">
 									{t("landing-parts.doctor-profile.specialization")}
 								</p>
-								<p className="text-specialist-text font-montserrat text-base font-medium leading-4">
+								<p className="text-foreground font-montserrat text-base font-medium ">
 									{specializations.join(", ")}
 								</p>
 							</div>

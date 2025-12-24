@@ -48,14 +48,14 @@ export default function PharmacyList({
 
 						<div className="space-y-1.5">
 							<div className="flex flex-row gap-7">
-								<h3 className="text-[#000D2480] text-sm">
+								<h3 className="text-muted-foreground text-sm">
 									{t("landing-parts.pharmacies.address")}:
 								</h3>
 								<h3 className="text-foreground text-sm">{pharmacy?.address}</h3>
 							</div>
 
 							<div className="flex flex-row gap-4">
-								<h3 className="text-[#000D2480] text-sm">
+								<h3 className="text-muted-foreground text-sm">
 									{t("landing-parts.pharmacies.work-hours")}:
 								</h3>
 								<h3 className="text-foreground text-sm">{pharmacy?.mode}</h3>

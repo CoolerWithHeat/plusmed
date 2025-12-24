@@ -15,7 +15,7 @@ interface IClass {
 interface IProps { 
 	children: ReactNode; 
 	dataLength: number;
-	className: Partial<IClass>; 
+	className?: Partial<IClass>; 
 }
 
 export function AutoInfiniteCarousel({ children, dataLength, className }: IProps ) {
@@ -42,7 +42,7 @@ export function AutoInfiniteCarousel({ children, dataLength, className }: IProps
 				watchResize: true
 			}}
 		>
-			<CarouselContent className={cn("gap-x-[15px] py-10 items-start", className.content)}>{children}</CarouselContent>
+			<CarouselContent className={cn("gap-x-[15px] py-10 items-start", className?.content)}>{children}</CarouselContent>
 			{
 				dataLength > 6 && (
 					<>

@@ -9,7 +9,7 @@ export default function Contacsts() {
 	const { t } = useTranslation();
 
 	return (
-		<PageWrapper className="min-h-screen bg-gray-50">
+		<PageWrapper className="min-h-screen bg-background">
 			<div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 				<nav className="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
 					<a href="/" className="hover:text-foreground transition-colors">

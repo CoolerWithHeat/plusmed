@@ -75,12 +75,12 @@ function Drugs() {
 					<div className="w-full space-y-8">
 						{Array.from({ length: 3 }).map((_, i) => (
 							<div className="grid grid-cols-12 gap-5" key={i}>
-								<div className="col-span-12 h-5 w-56 bg-gray-200 rounded-md py-3" />
+								<div className="col-span-12 h-5 w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-3" />
 								{Array.from({ length: 4 }).map((_, idx) => (
 									<div className="col-span-3 space-y-4" key={idx + i}>
 										{Array.from({ length: 10 }).map((_, id) => (
 											<div
-												className="h-4 w-64 bg-gray-200 rounded-md py-2"
+												className="h-4 w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-2"
 												key={idx + id}
 											/>
 										))}
