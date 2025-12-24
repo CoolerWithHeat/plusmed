@@ -1,6 +1,6 @@
+import { useMutation } from "@tanstack/react-query";
 import { apiConfig } from "@/services/axios";
 import type { UserInfo } from "@/types/auth-user";
-import { useMutation } from "@tanstack/react-query";
 
 interface GetConfirmationOtp {
 	number: string;
@@ -13,7 +13,7 @@ export interface IVerifyOtpParams {
 }
 
 export interface VerifiedOtpResponse extends UserInfo {
-	token?: string
+	token?: string;
 }
 
 export interface IVerifyOtpResponse {
@@ -51,8 +51,7 @@ export class VerifyOtpService {
 	public useResetOtp() {
 		return useMutation({
 			mutationKey: ["reset-otp"],
-			mutationFn: (params: IVerifyOtpParams) =>
-				VerifyOtpService.resetOtp(params),
+			mutationFn: (params: IVerifyOtpParams) => VerifyOtpService.resetOtp(params),
 		});
 	}
 }

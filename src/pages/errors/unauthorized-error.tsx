@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import PageWrapper from "@/components/common/page-wrapper";
+import { Button } from "@/components/ui/button";
 
 export default function UnauthorisedError() {
 	const navigate = useNavigate();

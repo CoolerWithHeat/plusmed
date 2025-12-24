@@ -29,6 +29,7 @@ import {
 	SelectValue,
 } from "@/components";
 import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Label } from "@/components/ui/label";
@@ -44,7 +45,6 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import type { ISpecialistsSchema } from "./scheme";
 import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
-import { Badge } from "@/components/ui/badge";
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
@@ -99,9 +99,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 
 	// Watch all form values to determine if filters are applied
 	const watchedValues = form.watch();
-	
+
 	// Check if any filter has a non-default value
-	const isFilterEmpty = 
+	const isFilterEmpty =
 		!watchedValues.profession &&
 		!watchedValues.experience &&
 		!watchedValues.priceFrom &&

@@ -21,8 +21,8 @@ export const ProfesionFilter = ({
 
 	return (
 		<div className="inline-flex flex-row items-center flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-			{
-				doctorSpecialities?.data?.length && doctorSpecialities?.data?.map((specialist) => (
+			{doctorSpecialities?.data?.length &&
+				doctorSpecialities?.data?.map((specialist) => (
 					<div key={specialist.label} className="mr-2">
 						<button
 							type="button"
@@ -30,15 +30,14 @@ export const ProfesionFilter = ({
 								"px-2 py-1 rounded-full text-sm text-nowrap border",
 								currentValue === specialist.value
 									? "bg-primary text-white border-primary"
-									: "bg-background text-gray-600 border-gray-300 hover:bg-gray-100"
+									: "bg-background text-gray-600 border-gray-300 hover:bg-gray-100",
 							)}
 							onClick={() => onValueChange(specialist.value)}
 						>
 							{specialist.label}
 						</button>
 					</div>
-				))
-			}
+				))}
 		</div>
 	);
 };

@@ -8,6 +8,7 @@ import {
 	BreadcrumbLink,
 	BreadcrumbList,
 } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
@@ -15,7 +16,6 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { PharmaciesAPI } from "@/services/pharmacies";
 import PharmaciesRefiner from "./_components/pharmacies-refiner";
 import PharmacyList from "./_components/pharmacy-list";
-import PageWrapper from "@/components/common/page-wrapper";
 
 const { useFetchPharmaciesBySearch } = new PharmaciesAPI();
 

@@ -35,5 +35,4 @@ export class RegistrationAPI {
 				RegistrationAPI.doctorRegistration(params),
 		});
 	}
-
 }

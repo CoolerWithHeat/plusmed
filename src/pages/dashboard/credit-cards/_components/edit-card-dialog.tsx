@@ -40,10 +40,7 @@ interface EditCardDialogProps {
 
 const createEditCardFormSchema = (t: TFunction) =>
 	z.object({
-		cardName: z
-			.string()
-			.min(1, t("creditCards.errors.cardNameRequired"))
-			.max(20),
+		cardName: z.string().min(1, t("creditCards.errors.cardNameRequired")).max(20),
 	});
 
 type EditCardFormData = z.infer<ReturnType<typeof createEditCardFormSchema>>;
@@ -87,7 +84,7 @@ export function EditCardDialog({
 				const bgFileName = bg.split("/").pop() || "";
 				return bgFileName === imageName;
 			});
-			
+
 			if (currentIndex !== -1) {
 				setSelectedBackground(currentIndex);
 				if (carouselApi) {
@@ -172,7 +169,7 @@ export function EditCardDialog({
 												</div>
 												<div className="space-y-0.5">
 													<div className="text-sm font-mono tracking-wider">
-														{formatNumberWithSpace(+card.number, 'card')}
+														{formatNumberWithSpace(+card.number, "card")}
 													</div>
 													<div className="text-xs">{card.expireDate || ""}</div>
 												</div>
@@ -181,10 +178,7 @@ export function EditCardDialog({
 									</CarouselItem>
 								))}
 							</CarouselContent>
-							<CarouselPrevious
-								type="button"
-								className="left-[-16px] h-8 w-8"
-							/>
+							<CarouselPrevious type="button" className="left-[-16px] h-8 w-8" />
 							<CarouselNext type="button" className="right-[-16px] h-8 w-8" />
 						</Carousel>
 

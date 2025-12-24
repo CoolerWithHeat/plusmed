@@ -6,7 +6,10 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components";
-import { ExpertCard, ExpertCardSkeleton } from "@/components/common/experts-card";
+import {
+	ExpertCard,
+	ExpertCardSkeleton,
+} from "@/components/common/experts-card";
 import type { Doctor } from "@/types/doctor";
 
 interface DoctorCarouselProps {

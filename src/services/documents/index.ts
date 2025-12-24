@@ -3,8 +3,8 @@ import { apiConfig } from "../axios";
 
 export interface DocumentsParams {
 	doctor_id?: number;
-    page?: string;
-    size?: string
+	page?: string;
+	size?: string;
 }
 
 export interface IDocument {
@@ -17,24 +17,28 @@ export interface IDocument {
 }
 
 export interface IDocumentsCatchingResponse {
-    documents: Array<IDocument> | [],
-    total: number
+	documents: Array<IDocument> | [];
+	total: number;
 }
 
 export interface IDocumentResponse {
 	status: number;
 	message: string;
 	statusName: string;
-	data: Array<IDocument>
+	data: Array<IDocument>;
 }
 
 export class DocumentsApi {
-	public static async fetchAllDocumentsByDoctor(params: DocumentsParams): Promise<IDocumentsCatchingResponse> {
-		const {data: { doctorDocumentRequestList }} = await apiConfig.post(`/patient/getDoctorProfile`, params);
+	public static async fetchAllDocumentsByDoctor(
+		params: DocumentsParams,
+	): Promise<IDocumentsCatchingResponse> {
+		const {
+			data: { doctorDocumentRequestList },
+		} = await apiConfig.post(`/patient/getDoctorProfile`, params);
 
 		return {
 			documents: doctorDocumentRequestList,
-			total: doctorDocumentRequestList.length
+			total: doctorDocumentRequestList.length,
 		};
 	}
 
@@ -46,27 +50,29 @@ export class DocumentsApi {
 		});
 	}
 
-    public static async fetchAllDocument(params: DocumentsParams) {
-        const response = await apiConfig.get("/patient/getDoctorDocumentList", { params: {page: params.page, size: params.size} })
-        return response
-    }
+	public static async fetchAllDocument(params: DocumentsParams) {
+		const response = await apiConfig.get("/patient/getDoctorDocumentList", {
+			params: { page: params.page, size: params.size },
+		});
+		return response;
+	}
 
-    public useFetchAllDocuments(params: DocumentsParams) {
-        return useQuery({
-            queryKey: ["all-documents", params],
-            queryFn: () => DocumentsApi.fetchAllDocument(params)
-        })
-    }
+	public useFetchAllDocuments(params: DocumentsParams) {
+		return useQuery({
+			queryKey: ["all-documents", params],
+			queryFn: () => DocumentsApi.fetchAllDocument(params),
+		});
+	}
 
-	public static async fetchDoctorDocuments():Promise<IDocumentResponse> {
-		const response = await apiConfig.get("/doctor/getDoctorDocumentList")
-		return response.data
+	public static async fetchDoctorDocuments(): Promise<IDocumentResponse> {
+		const response = await apiConfig.get("/doctor/getDoctorDocumentList");
+		return response.data;
 	}
 
 	public useDoctorDocuments() {
 		return useQuery({
 			queryKey: ["doctor-documents"],
-			queryFn: () => DocumentsApi.fetchDoctorDocuments()
-		})
+			queryFn: () => DocumentsApi.fetchDoctorDocuments(),
+		});
 	}
 }

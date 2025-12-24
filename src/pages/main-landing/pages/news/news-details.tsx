@@ -1,16 +1,16 @@
 import { MoveRight } from "lucide-react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import PageWrapper from "@/components/common/page-wrapper";
-import { usePagination } from "@/hooks/pagination/use-pagination";
-import { NewsAPI } from "@/services/news";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
 	BreadcrumbLink,
 	BreadcrumbList,
 } from "@/components";
-import { useTranslation } from "react-i18next";
+import PageWrapper from "@/components/common/page-wrapper";
+import { usePagination } from "@/hooks/pagination/use-pagination";
+import { NewsAPI } from "@/services/news";
 
 const { useGetNewsList } = new NewsAPI();
 
