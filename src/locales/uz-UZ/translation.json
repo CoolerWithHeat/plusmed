@@ -848,7 +848,19 @@
 					"description": "Tug‘ilgan sanangiz yoshni hisoblash uchun ishlatiladi.",
 					"required": "Iltimos, tug‘ilgan sanani tanlang."
 				},
-				"submit": "Hisobni yangilash"
+				"submit": "Hisobni yangilash",
+				"healthForm": {
+					"title": "Salomatlik ma'lumotlari",
+					"heightLabel": "Bo‘yi",
+					"heightPlaceholder": "186 sm",
+					"weightLabel": "Vazn",
+					"weightPlaceholder": "102 kg",
+					"heartRateLabel": "Yurak urishi",
+					"heartRatePlaceholder": "120 zarb/min",
+					"bloodPressureLabel": "Qon bosimi",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Saqlash"
+				}
 			}
 		},
 		"feedbacks": {
