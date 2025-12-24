@@ -293,7 +293,7 @@ export default function DrugDetails() {
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
 					{t("landing-parts.pages.drugs.newDrugs")}
 				</h1>
-				<AutoInfiniteCarousel dataLength={data?.data?.object?.length || 0}>
+				<AutoInfiniteCarousel dataLength={data?.data?.object?.length || 0} className={{content: "py-8"}}>
 					{data?.data?.object?.slice(0, 20)?.map((drug) => (
 						<CarouselItem
 							key={drug.id}

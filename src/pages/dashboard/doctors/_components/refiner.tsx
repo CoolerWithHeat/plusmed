@@ -350,14 +350,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="grid gap-2">
-							<Label htmlFor="sheet-demo-username" className="font-semibold">
-								{t("common.filter.doctorRating")}
-							</Label>
 							<FormField
 								control={form.control}
 								name="rating"
 								render={({ field }) => (
 									<FormItem className="">
+										<FormLabel htmlFor="sheet-demo-username" className="font-semibold">
+											{t("common.filter.doctorRating")}
+										</FormLabel>
 										<FormControl>
 											<Rating
 												value={field.value ?? 0}

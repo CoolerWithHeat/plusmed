@@ -6,11 +6,22 @@ import {
 	CarouselPrevious
 } from "@/components/ui/carousel";
 import { useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-export function AutoInfiniteCarousel({ children, dataLength}: { children: ReactNode, dataLength: number }) {
+interface IClass {
+	content?: string
+}
+
+interface IProps { 
+	children: ReactNode; 
+	dataLength: number;
+	className: Partial<IClass>; 
+}
+
+export function AutoInfiniteCarousel({ children, dataLength, className }: IProps ) {
 	const plugin = useRef(Autoplay({ delay: 3500, stopOnInteraction: true }));
 	console.log(dataLength);
-	
+
 	return (
 		<Carousel
 			plugins={[plugin.current]}
@@ -18,20 +29,20 @@ export function AutoInfiniteCarousel({ children, dataLength}: { children: ReactN
 			opts={{
 				align: "start",
 				loop: true,
-                axis: "x",
-                slidesToScroll: "auto",
-                breakpoints: { 
-                    "(min-width: 768px)": {
-                        slidesToScroll: 1,
-                    },
-                },
-                startIndex: 0,
-                inViewThreshold: 0,
-                skipSnaps: true,
-                watchResize: true
+				axis: "x",
+				slidesToScroll: "auto",
+				breakpoints: {
+					"(min-width: 768px)": {
+						slidesToScroll: 1,
+					},
+				},
+				startIndex: 0,
+				inViewThreshold: 0,
+				skipSnaps: true,
+				watchResize: true
 			}}
 		>
-			<CarouselContent className="gap-x-[15px] py-10 items-start">{children}</CarouselContent>
+			<CarouselContent className={cn("gap-x-[15px] py-10 items-start", className.content)}>{children}</CarouselContent>
 			{
 				dataLength > 6 && (
 					<>
