@@ -48,7 +48,7 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
                 : "text-gray-600 dark:text-gray-400"
             }`}
           >
-            {t("register_by_doctor.gender_male")}
+            {t("auth.register_by_doctor.gender_male")}
           </button>
 
           <button
@@ -62,7 +62,7 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
                 : "text-gray-600 dark:text-gray-400"
             }`}
           >
-            {t("gender.female")}
+            {t("auth.register_by_doctor.gender_famely")}
           </button>
         </div>
       </div>
