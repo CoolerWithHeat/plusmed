@@ -1,18 +1,18 @@
 import { Button } from "@/components/ui/button";
 import {
-	Carousel,
-	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
-	type CarouselApi,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
-	Dialog,
-	DialogContent,
-	DialogHeader,
-	DialogTitle,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -58,7 +58,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
     resolver: zodResolver(createCardFormSchema(t)),
     defaultValues: {
       cardName: "",
-      cardNumber: "",
+      cardNumber: undefined,
       expiryDate: "",
       mfo: "",
       transitAccount: "",
@@ -126,7 +126,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
       carouselApi.off("select", onSelect);
     };
   }, [carouselApi]);
-
 
   const formatExpiryDate = (value: string) => {
     const cleaned = value.replace(/\D/g, "");
@@ -257,7 +256,10 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
                             </div>
                             <div className="space-y-0.5">
                               <div className="text-sm font-montserrat tracking-wider">
-                                {formatNumberWithSpace(Number(cardNumber), 'card')}
+                                {formatNumberWithSpace(
+                                  Number(cardNumber),
+                                  "card"
+                                )}
                               </div>
                               <div className="text-xs">
                                 {expiryDate || "__ __"}
@@ -364,7 +366,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
                       </Label>
                       <Input
                         id="cardNumber"
-                        value={formatNumberWithSpace(Number(cardNumber), 'card')}
+                        value={formatNumberWithSpace(cardNumber, "card")} // Remove Number() conversion
                         onChange={(e) => {
                           const cleaned = e.target.value.replace(/\D/g, "");
                           if (cleaned.length <= 16) {

@@ -5,7 +5,7 @@ import { useClipboard } from "@/hooks/use-copy";import CardIcon from "@/componen
 import { EditCardDialog } from "./_components/edit-card-dialog";
 import { VerifyCardDialog } from "./_components/verify-card-dialog";
 import PageWrapper from "@/components/common/page-wrapper";
-import { TopUpDialog } from "@/pages/main-landing/pages/specialist-profile/_components/_shared/top-up-dialog";
+import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { CreditCardsAPI, type CreditCard } from "@/services/credit-cards";
 import { Loader2 } from "lucide-react";
 import { cn, formatNumberWithSpace } from "@/lib/utils";

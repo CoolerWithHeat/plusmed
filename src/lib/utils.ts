@@ -68,7 +68,7 @@ export function formatNumberWithSpace(
   num: number | string,
   formatType: 'regular' | 'card' = 'regular'
 ): string {
-  if (!num) return '0';
+  if (!num) return '';
   
   const numStr = num.toString().replace(/\s/g, '');
   
