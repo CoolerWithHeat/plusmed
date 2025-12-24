@@ -4,7 +4,7 @@ import { PaymentService } from "@/services/_authenticated/payments";
 const { useGetPayments } = new PaymentService();
 export default function PaymentHistoryPage() {
 	const { data } = useGetPayments({
-		offset: "20",
+		offset: "8",
 		page: "1",
 	});
 
