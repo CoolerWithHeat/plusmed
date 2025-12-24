@@ -10,10 +10,9 @@ import UserProfile from "@/pages/main-landing/pages/specialist-profile/_componen
 import DoctorAbout from "@/pages/main-landing/pages/specialist-profile/_components/doctor-about";
 import { DoctorRating } from "@/pages/main-landing/pages/specialist-profile/_components/doctor-rating";
 import { DoctorFeedbacks } from "./_components/feedbacks";
-// import { DocumentsApi } from "@/services/documents";
+import { Documents } from "./_components/documents";
 
 const { useFetchDoctorInfo } = new DoctorsAPI();
-// const { useFetchAllDocumentsByDoctor } = new DocumentsApi()
 
 const DoctorInformationPage = () => {
     const { id } = useParams<{ id: string }>();
@@ -34,12 +33,6 @@ const DoctorInformationPage = () => {
         }
     }, [doctorData, setSelectedDoctor]);
 
-    // const { mutateAsync } = useFetchAllDocumentsByDoctor();
-
-    // useEffect(() => {
-    //     mutateAsync({patientId: Number(id)})
-    // }, [id])
-
     if (isLoading) {
         return <FullScreenLoader />;
     }
@@ -57,8 +50,9 @@ const DoctorInformationPage = () => {
     }
 
     return (
-        <PageWrapper className="space-y-4 bg-background rounded-lg">
+        <PageWrapper className="relative space-y-4 bg-background rounded-lg">
             <UserProfile doctorId={id as string} className="p-6"/>
+            <Documents doctorId={id as string} />
             <DoctorAbout className="px-4"/>
             <DoctorRating className="px-4" canBringToDoctorFeedback={false}/>
             {/* <DoctorReviews /> */}

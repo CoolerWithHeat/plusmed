@@ -1,21 +1,72 @@
-import { useMutation } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
-export interface DoctorDocumentsParams {
-    // token: string,
-    patientId: number
+export interface DocumentsParams {
+	doctor_id?: number;
+    page?: string;
+    size?: string
+}
+
+export interface IDocument {
+	description: string;
+	doctorDocumentId: number;
+	documentName: string;
+	fileUrl: string;
+	imageThumbnailUrl: string;
+	message: string;
+}
+
+export interface IDocumentsCatchingResponse {
+    documents: Array<IDocument> | [],
+    total: number
+}
+
+export interface IDocumentResponse {
+	status: number;
+	message: string;
+	statusName: string;
+	data: Array<IDocument>
 }
 
 export class DocumentsApi {
-    public static async fetchAllDocumentsByDoctor(params: DoctorDocumentsParams) {
-        const response = await apiConfig.post("/doctor/getPatientProfile", params);
-		return response.data;
+	public static async fetchAllDocumentsByDoctor(params: DocumentsParams): Promise<IDocumentsCatchingResponse> {
+		const {data: { doctorDocumentRequestList }} = await apiConfig.post(`/patient/getDoctorProfile`, params);
+
+		return {
+			documents: doctorDocumentRequestList,
+			total: doctorDocumentRequestList.length
+		};
+	}
+
+	public useFetchAllDocumentsByDoctor(params: DocumentsParams) {
+		return useQuery({
+			queryKey: ["doctors-documents"],
+			queryFn: () => DocumentsApi.fetchAllDocumentsByDoctor(params),
+			enabled: !!params.doctor_id,
+		});
+	}
+
+    public static async fetchAllDocument(params: DocumentsParams) {
+        const response = await apiConfig.get("/patient/getDoctorDocumentList", { params: {page: params.page, size: params.size} })
+        return response
     }
 
-    public useFetchAllDocumentsByDoctor() {
-        return useMutation({
-            mutationFn: (params: DoctorDocumentsParams) => DocumentsApi.fetchAllDocumentsByDoctor(params),
-            mutationKey: ["doctors-documents"],
+    public useFetchAllDocuments(params: DocumentsParams) {
+        return useQuery({
+            queryKey: ["all-documents", params],
+            queryFn: () => DocumentsApi.fetchAllDocument(params)
         })
     }
+
+	public static async fetchDoctorDocuments():Promise<IDocumentResponse> {
+		const response = await apiConfig.get("/doctor/getDoctorDocumentList")
+		return response.data
+	}
+
+	public useDoctorDocuments() {
+		return useQuery({
+			queryKey: ["doctor-documents"],
+			queryFn: () => DocumentsApi.fetchDoctorDocuments()
+		})
+	}
 }
