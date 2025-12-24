@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardTitle } from "@/components";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,10 +13,8 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input"; 
+import { Input } from "@/components/ui/input";
 import { type HealthFormValues, healthFormSchema } from "./health-schema";
-import { useTranslation } from "react-i18next";
-
 
 export function HealthForm() {
 	const { t } = useTranslation();
@@ -35,7 +34,6 @@ export function HealthForm() {
 		setIsSubmitting(true);
 		try {
 			console.log("Form values:", values);
-		
 		} catch (error) {
 			console.error("Error submitting form:", error);
 		} finally {
@@ -47,19 +45,18 @@ export function HealthForm() {
 		<Card className="border">
 			<CardContent>
 				<CardTitle className="text-lg font-semibold mb-6">
-					{t("dashboard.linkedDevices.account.healthForm.title")}	
+					{t("dashboard.linkedDevices.account.healthForm.title")}
 				</CardTitle>
 				<Form {...form}>
 					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 ">
 						<div className="grid grid-cols-2 gap-6">
-							
 							<FormField
 								control={form.control}
 								name="height"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel className="text-sm font-medium text-foreground">
-											{t("dashboard.linkedDevices.account.healthForm.heightLabel")}	
+											{t("dashboard.linkedDevices.account.healthForm.heightLabel")}
 										</FormLabel>
 										<Input {...field} placeholder="186 sm" />
 										<FormMessage />
@@ -116,7 +113,7 @@ export function HealthForm() {
 								disabled={isSubmitting}
 								className="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-lg font-semibold"
 							>
-							{t("dashboard.linkedDevices.account.healthForm.saveButton")}
+								{t("dashboard.linkedDevices.account.healthForm.saveButton")}
 							</Button>
 						</div>
 					</form>

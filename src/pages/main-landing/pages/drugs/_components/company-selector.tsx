@@ -23,18 +23,14 @@ export const SelectCompany = ({
 }: SelectProfessionProps) => {
 	const { t } = useTranslation();
 	const { data, isLoading } = useGetProducerCompanies();
-    const allCompanies = data?.data.flat() || [];
-    
+	const allCompanies = data?.data.flat() || [];
+
 	return (
-		<Select
-			onValueChange={onValueChange}
-			value={value}
-			disabled={isLoading}
-		>
+		<Select onValueChange={onValueChange} value={value} disabled={isLoading}>
 			<SelectTrigger className="lg:min-w-full lg:w-full w-full overflow-hidden">
 				<SelectValue
 					className="min-w-52 line-clamp-1"
-                    aria-valuetext={value}
+					aria-valuetext={value}
 					placeholder={t("landing-parts.medicine.producerCompany.companies")}
 				/>
 			</SelectTrigger>

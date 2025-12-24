@@ -1,17 +1,17 @@
 /** @format */
 
-import { Link } from "react-router-dom";
+import { AxiosError } from "axios";
 import { MoveRight } from "lucide-react";
-import { DrugsAPI } from "@/services/drugs";
 import { useTranslation } from "react-i18next";
-import PageWrapper from "@/components/common/page-wrapper";
+import { Link } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
 	BreadcrumbLink,
-	BreadcrumbList
+	BreadcrumbList,
 } from "@/components";
-import { AxiosError } from "axios";
+import PageWrapper from "@/components/common/page-wrapper";
+import { DrugsAPI } from "@/services/drugs";
 
 export interface DrugCategoryItem {
 	id: number;
@@ -71,7 +71,7 @@ function Drugs() {
 							{t("landing-parts.pages.drugs.title")}
 						</h1>
 					</div>
-					
+
 					<div className="w-full space-y-8">
 						{Array.from({ length: 3 }).map((_, i) => (
 							<div className="grid grid-cols-12 gap-5" key={i}>
@@ -156,7 +156,7 @@ function Drugs() {
 						);
 					})}
 				</div>
-			</PageWrapper> 
+			</PageWrapper>
 		);
 	}
 }

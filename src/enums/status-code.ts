@@ -5,9 +5,9 @@ export enum StatusCodeEnum {
 	user_already_registered = "user_already_registered",
 	too_many_send_opts = "TOO_MANY_SEND_OPTS",
 	user_wrong_otp = "user_wrong_otp",
-	user_logged_in = "user_logged_in", 
-	"internal_error" = "internal_error", 
+	user_logged_in = "user_logged_in",
+	internal_error = "internal_error",
 	doctor_speciality_cant_be_more_than_5 = "doctor_speciality_cant_be_more_than_5",
-	successfully_edited = 'successfully_edited',
-	successfully_found = 'successfully_found'
+	successfully_edited = "successfully_edited",
+	successfully_found = "successfully_found",
 }

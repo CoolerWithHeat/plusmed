@@ -1,4 +1,4 @@
-import type { HighlightArea } from '@react-pdf-viewer/highlight';
+import type { HighlightArea } from "@react-pdf-viewer/highlight";
 
 export interface DocumentNote {
 	id: number;

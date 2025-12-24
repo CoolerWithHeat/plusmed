@@ -29,6 +29,7 @@ import {
 	SelectValue,
 } from "@/components";
 import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Label } from "@/components/ui/label";
@@ -40,8 +41,10 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { Badge } from "@/components/ui/badge";
-import { specialistsSchema, type ISpecialistsSchema } from "@/pages/main-landing/pages/specialists/_components/scheme";
+import {
+	type ISpecialistsSchema,
+	specialistsSchema,
+} from "@/pages/main-landing/pages/specialists/_components/scheme";
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
@@ -202,9 +205,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 							/>
 						</div>
 						<div className="grid gap-3">
-								<FormLabel className="font-semibold font-sans">
-									{t("common.filter.byRating")}
-								</FormLabel>
+							<FormLabel className="font-semibold font-sans">
+								{t("common.filter.byRating")}
+							</FormLabel>
 							<div className="flex items-center gap-2 w-full">
 								<FormField
 									control={form.control}

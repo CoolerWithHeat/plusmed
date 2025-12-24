@@ -72,7 +72,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 							size="icon"
 							onClick={() => goToPage(page)}
 						>
-							{page + 1} 
+							{page + 1}
 						</Button>
 					</li>
 				);

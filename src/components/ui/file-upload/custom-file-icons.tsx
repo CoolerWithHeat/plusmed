@@ -5,7 +5,7 @@ interface CustomFileIconProps {
 }
 
 export const ImageFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -37,7 +37,7 @@ export const ImageFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const PdfFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -64,7 +64,7 @@ export const PdfFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const WordFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -91,7 +91,7 @@ export const WordFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const ExcelFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -118,7 +118,7 @@ export const ExcelFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const PowerPointFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -145,7 +145,7 @@ export const PowerPointFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const CodeFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -172,7 +172,7 @@ export const CodeFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const AudioFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -199,7 +199,7 @@ export const AudioFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const VideoFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -235,7 +235,7 @@ export const VideoFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const ArchiveFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"
@@ -258,7 +258,7 @@ export const ArchiveFileIcon = ({ className }: CustomFileIconProps) => (
 );
 
 export const DefaultFileIcon = ({ className }: CustomFileIconProps) => (
-	<div className={cn('relative h-10 w-10 flex-shrink-0', className)}>
+	<div className={cn("relative h-10 w-10 flex-shrink-0", className)}>
 		<svg
 			viewBox="0 0 40 40"
 			fill="none"

@@ -12,7 +12,6 @@ interface UserDialogramProps {
 	userInfo: Partial<UserInfo>;
 }
 
-
 export default function UserDialogram({ userInfo }: UserDialogramProps) {
 	const { t } = useTranslation();
 

@@ -24,7 +24,9 @@ export function RouterProvider() {
 		if (user) setUser(user);
 	}, [user]);
 
-	const filteredRoutes = renderRoutes(applicationRoutes, userRole).filter(Boolean);
+	const filteredRoutes = renderRoutes(applicationRoutes, userRole).filter(
+		Boolean,
+	);
 
 	return (
 		<Router>

@@ -8,7 +8,7 @@ import { i18nConfig } from "@/config/i18n-config";
 
 export function useLocale(): {
 	currentLocale: Locale;
-	currentLanguage: string
+	currentLanguage: string;
 } {
 	const { i18n } = useTranslation();
 	const [currentLanguage, setCurrentLanguage] = useState(

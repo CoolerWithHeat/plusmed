@@ -65,18 +65,18 @@ export function sleep(ms: number = 1000) {
 }
 
 export function formatNumberWithSpace(
-  num: number | string,
-  formatType: 'regular' | 'card' = 'regular'
+	num: number | string,
+	formatType: "regular" | "card" = "regular",
 ): string {
-  if (!num) return '';
-  
-  const numStr = num.toString().replace(/\s/g, '');
-  
-  if (formatType === 'card') {
-    // Format as card number: XXXX XXXX XXXX XXXX (groups of 4)
-    return numStr.replace(/(\d{4})(?=\d)/g, '$1 ').trim();
-  } else {
-    // Original format: regular number with thousands separators
-    return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  }
+	if (!num) return "";
+
+	const numStr = num.toString().replace(/\s/g, "");
+
+	if (formatType === "card") {
+		// Format as card number: XXXX XXXX XXXX XXXX (groups of 4)
+		return numStr.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+	} else {
+		// Original format: regular number with thousands separators
+		return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+	}
 }

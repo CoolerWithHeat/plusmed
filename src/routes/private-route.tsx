@@ -5,49 +5,48 @@ import Maintenance from "@/pages/errors/maintenance-error";
 import { useAuthStore } from "@/stores/auth-store";
 
 interface PrivateRouteProps {
-  allowedRoles?: UserRole[];
-  isComingSoon?: boolean;
-  isMaintenance?: boolean;
-  children?: React.ReactNode;
-  requiresAuth?: boolean;
+	allowedRoles?: UserRole[];
+	isComingSoon?: boolean;
+	isMaintenance?: boolean;
+	children?: React.ReactNode;
+	requiresAuth?: boolean;
 }
 
 export function PrivateRoute({
-  allowedRoles = [],
-  isComingSoon = false,
-  isMaintenance = false,
-  requiresAuth = true,
-  children,
+	allowedRoles = [],
+	isComingSoon = false,
+	isMaintenance = false,
+	requiresAuth = true,
+	children,
 }: PrivateRouteProps) {
-  const {
-    auth: { isAuthenticated, user },
-  } = useAuthStore();
+	const {
+		auth: { isAuthenticated, user },
+	} = useAuthStore();
 
+	// Handle maintenance mode
+	if (isMaintenance) {
+		return <Maintenance />;
+	}
 
-  // Handle maintenance mode
-  if (isMaintenance) {
-    return <Maintenance />;
-  }
+	// Handle coming soon pages
+	if (isComingSoon) {
+		return <ComingSoon />;
+	}
 
-  // Handle coming soon pages
-  if (isComingSoon) {
-    return <ComingSoon />;
-  }
+	// Handle authentication
+	if (requiresAuth && !isAuthenticated) {
+		console.log("Not authenticated, redirecting to login");
+		return <Navigate to="/auth/login" replace />;
+	}
 
-  // Handle authentication
-  if (requiresAuth && !isAuthenticated) {
-    console.log("Not authenticated, redirecting to login");
-    return <Navigate to="/auth/login" replace />;
-  }
+	if (requiresAuth && allowedRoles?.length > 0) {
+		const userRole = user?.role as UserRole;
 
-  if (requiresAuth && allowedRoles?.length > 0) {
-    const userRole = user?.role as UserRole;
+		if (!userRole || !allowedRoles.includes(userRole)) {
+			console.log("Not authorized, redirecting to 401");
+			return <Navigate to="/error/401" replace />;
+		}
+	}
 
-    if (!userRole || !allowedRoles.includes(userRole)) {
-      console.log("Not authorized, redirecting to 401");
-      return <Navigate to="/error/401" replace />;
-    }
-  }
-
-  return children ? children : <Outlet />;
+	return children ? children : <Outlet />;
 }

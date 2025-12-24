@@ -8,7 +8,9 @@ interface MainLandingLayoutProps {
 	children: React.ReactNode;
 }
 
-export default function MainLandingLayout({ children }: MainLandingLayoutProps) {
+export default function MainLandingLayout({
+	children,
+}: MainLandingLayoutProps) {
 	const ref = useRef<LoadingBarRef>(null);
 
 	return (

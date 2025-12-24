@@ -26,8 +26,8 @@ export class TempRegisteredUserStorage {
 	}
 
 	saveUserInfo(user: VerifiedOtpResponse) {
-		delete user.token
-		localStorage.setItem("logined_user", JSON.stringify(user))
+		delete user.token;
+		localStorage.setItem("logined_user", JSON.stringify(user));
 	}
 
 	getUserInfo(): VerifiedOtpResponse | null {

@@ -35,8 +35,11 @@ const Specialists = () => {
 
 				<div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 					{data?.data?.map((card, index) => (
-						<Card key={index} onClick={() => onCardClick(card)} 
-					    	className="border w-full h-full cursor-pointer flex items-center rounded-2xl px-3 py-3.5" >
+						<Card
+							key={index}
+							onClick={() => onCardClick(card)}
+							className="border w-full h-full cursor-pointer flex items-center rounded-2xl px-3 py-3.5"
+						>
 							<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
 								<img
 									src={card.imageUrl}

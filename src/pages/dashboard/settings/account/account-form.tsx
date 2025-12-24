@@ -231,7 +231,11 @@ export function AccountForm() {
 										{t("auth.register_by_doctor.gender")}
 									</FormLabel>
 									<FormControl>
-										<GenderSelect className="w-full max-w-full" value={field.value} onChange={field.onChange} />
+										<GenderSelect
+											className="w-full max-w-full"
+											value={field.value}
+											onChange={field.onChange}
+										/>
 									</FormControl>
 									<FormMessage className="text-xs" />
 								</FormItem>

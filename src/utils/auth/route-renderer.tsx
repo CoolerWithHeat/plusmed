@@ -56,9 +56,7 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 							isMaintenance={isMaintenance}
 							requiresAuth={requiresAuth}
 						>
-							<LayoutWrapper>
-								{element} 
-							</LayoutWrapper>
+							<LayoutWrapper>{element}</LayoutWrapper>
 						</PrivateRoute>
 					}
 				>

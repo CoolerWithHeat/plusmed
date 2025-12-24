@@ -99,7 +99,9 @@ export default function Feedbacks() {
 		<PageWrapper className="bg-background px-4 rounded-lg">
 			<div className="space-y-4">
 				<div className="flex items-center justify-between">
-					<h1 className="text-2xl font-semibold text-gray-600">{t("navigationLinks.feedbacks")}</h1>
+					<h1 className="text-2xl font-semibold text-gray-600">
+						{t("navigationLinks.feedbacks")}
+					</h1>
 					<RefinerDrawer isLoading={isPending} />
 				</div>
 				<DataTable
