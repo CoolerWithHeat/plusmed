@@ -97,29 +97,5 @@ function calculateBMIFromMeters(weightInKg: number, heightInMeters: number): BMI
   };
 }
 
-// Example usage and testing
-try {
-  // Example 1: Normal weight
-  const result1 = calculateBMI(70, 175);
-  console.log(`BMI: ${result1.bmi}, Category: ${result1.category}`);
-  // Output: BMI: 22.9, Category: Normal weight
-  
-  // Example 2: Overweight
-  const result2 = calculateBMI(90, 170);
-  console.log(`BMI: ${result2.bmi}, Category: ${result2.category}`);
-  // Output: BMI: 31.1, Category: Obese Class I
-  
-  // Example 3: Using meters version
-  const result3 = calculateBMIFromMeters(65, 1.75);
-  console.log(`BMI: ${result3.bmi}, Category: ${result3.category}`);
-  // Output: BMI: 21.2, Category: Normal weight
-  
-} catch (error) {
-  if (error instanceof Error) {
-    console.error('Error calculating BMI:', error.message);
-  }
-}
-
-// Export functions for use in modules
 export { calculateBMI, calculateBMIFromMeters, getBMICategory };
 export type { BMICategory, BMIResult };

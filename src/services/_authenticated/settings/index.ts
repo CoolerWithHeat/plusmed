@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import type { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import type { StatusCodeEnum } from "@/enums/status-code";
 import { apiConfig } from "@/services/axios";
 import type { UpdateDoctorParams } from "@/types/_authentificated/settings";
 import type { UserInfo } from "@/types/auth-user";
@@ -8,7 +8,7 @@ export interface IUpdateAccount {
 	status: number;
 	message: string;
 	data: UserInfo;
-	statusName: AuthLoginStatusCodeEnum;
+	statusName: StatusCodeEnum;
 }
 
 export class SettingsService {

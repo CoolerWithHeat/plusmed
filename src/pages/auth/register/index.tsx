@@ -1,12 +1,9 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AxiosError } from "axios";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { PhoneInput } from "@/components/ui/phone-input";
-import WithAppleId from "../social-auth/with-app-store";
-import WithGoogle from "../social-auth/with-google";
-import { authSchema, type AuthSchemaType } from "../login/schema";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 import {
 	Form,
 	FormControl,
@@ -15,13 +12,16 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components";
-import { AuthService } from "@/services/auth/log-in";
-import { toast } from "sonner";
-import { AxiosError } from "axios";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
-import { createOtpExpireTime } from "@/hooks/use-verification-expired";
 import PageWrapper from "@/components/common/page-wrapper";
+import { Button } from "@/components/ui/button";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { StatusCodeEnum } from "@/enums/status-code";
+import { createOtpExpireTime } from "@/hooks/use-verification-expired";
+import { AuthService } from "@/services/auth/log-in";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { type AuthSchemaType, authSchema } from "../login/schema";
+import WithAppleId from "../social-auth/with-app-store";
+import WithGoogle from "../social-auth/with-google";
 
 const { save } = new TempRegisteredUserStorage();
 
@@ -38,8 +38,7 @@ export default function SignUpPage() {
 		resolver: zodResolver(registerSchemaInstance),
 	});
 
-	const { mutateAsync: checkPhoneNumber } =
-		useCheckPhoneNumber();
+	const { mutateAsync: checkPhoneNumber } = useCheckPhoneNumber();
 	const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
 
 	async function onSubmit(value: AuthSchemaType) {
@@ -59,7 +58,7 @@ export default function SignUpPage() {
 				return;
 			}
 
-			const otpTimeToken: number = createOtpExpireTime({durationInSeconds: 150});
+			const otpTimeToken: number = createOtpExpireTime({ durationInSeconds: 150 });
 
 			const result = await patientLoginMutation(
 				{
@@ -80,17 +79,16 @@ export default function SignUpPage() {
 				expireDate: otpTimeToken,
 			});
 
-			if ( result.statusName === AuthLoginStatusCodeEnum.too_many_send_opts ) {
+			if (result.statusName === StatusCodeEnum.too_many_send_opts) {
 				toast.warning(result.message || "Too many send request");
 				return;
 			}
 
-			if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
+			if (result.statusName === StatusCodeEnum.user_not_registered) {
 				toast.success(result?.message || "Device not verified");
 				// login bganda otiw kk.
 				navigate("/auth/verify-sms");
 			}
-
 		} catch (error) {
 			throw new Error("Register error!");
 		}

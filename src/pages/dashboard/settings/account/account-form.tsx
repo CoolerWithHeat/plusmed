@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { StatusCodeEnum } from "@/enums/status-code";
 import {
 	type IUpdateAccount,
 	SettingsService,
@@ -93,7 +93,7 @@ export function AccountForm() {
 			},
 			{
 				onSuccess: (res: IUpdateAccount) => {
-					if (res.statusName === AuthLoginStatusCodeEnum.successfully_edited) {
+					if (res.statusName === StatusCodeEnum.successfully_edited) {
 						toast.success(res.message);
 						setLoggedInUser(res.data);
 						setUser(res.data);

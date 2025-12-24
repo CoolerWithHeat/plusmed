@@ -1,4 +1,4 @@
-export enum AuthLoginStatusCodeEnum {
+export enum StatusCodeEnum {
 	user_not_registered = "user_not_registered",
 	user_device_not_verified = "user_device_not_verified",
 	successfully_added = "successfully_added",
@@ -8,5 +8,6 @@ export enum AuthLoginStatusCodeEnum {
 	user_logged_in = "user_logged_in", 
 	"internal_error" = "internal_error", 
 	doctor_speciality_cant_be_more_than_5 = "doctor_speciality_cant_be_more_than_5",
-	successfully_edited = 'successfully_edited'
+	successfully_edited = 'successfully_edited',
+	successfully_found = 'successfully_found'
 }
