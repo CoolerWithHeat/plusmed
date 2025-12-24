@@ -128,7 +128,7 @@ export function TopUpDialog({
 					className={cn(
 						"w-full rounded-lg h-12 font-semibold",
 						amount && selectedMethod
-							? "!bg-primary hover:!bg-primary/90 text-white"
+							? "!bg-primary hover:!bg-primary text-white"
 							: "!bg-gray-400 text-white cursor-not-allowed"
 					)}
 				>
