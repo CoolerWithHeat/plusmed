@@ -162,6 +162,8 @@
     --message-received: 220 20% 18%;
     --message-sent: 0 84% 55%;
     --message-sent-foreground: 0 0% 100%;
+
+--vibe-pure-pink: 345 40% 20%;
 }
 
 @layer base {

@@ -1,7 +1,9 @@
+import { formatDistance } from "date-fns";
 import { Phone, Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { useLocale } from "@/hooks/use-locale";
 import type { IAppointment } from "@/types/_authentificated/appointment";
 
 interface AppointmentCardProps {
@@ -16,10 +18,11 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 	className = "",
 }) => {
 	const { t } = useTranslation();
+	const { currentLocale } = useLocale();
 
 	return (
 		<div
-			className={`border border-gray-200 rounded-xl p-4 space-y-4 transition-all hover:shadow-md ${className} ${
+			className={`border border-gray-200 dark:border-gray-600 rounded-xl p-4 space-y-4 transition-all hover:shadow-md ${className} ${
 				appointment.isCanceled ? "opacity-80" : ""
 			}`}
 		>
@@ -35,11 +38,11 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 				<div className="flex-1 min-w-0">
 					<h3
 						title={appointment.patientName}
-						className="font-medium text-gray-900 cursor-pointer truncate"
+						className="font-medium text-gray-900 dark:text-white cursor-pointer truncate"
 					>
 						{appointment.patientName}
 					</h3>
-					<div className="flex items-center gap-2 text-sm text-gray-600">
+					<div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
 						<Phone className="w-3 h-3" />
 						<span>{formatPhoneNumberIntl(appointment.mobileNumber)}</span>
 					</div>
@@ -56,17 +59,24 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 				<div className="flex-1 min-w-0 space-y-3">
 					{/* Doctor Name */}
 					<div className="flex items-center gap-2">
-						<h2 className="text-lg font-semibold text-gray-900 truncate">
+						<h2 className="text-lg font-semibold text-gray-900 truncate dark:text-gray-300">
 							{appointment.doctorName}
 						</h2>
 					</div>
 
 					<div className="grid grid-cols-2 gap-3">
 						<div className="space-y-1">
-							<div className="text-sm text-gray-600 pl-5">{appointment.date}</div>
+							<div className="text-xs font-semibold text-gray-600 pl-5 dark:text-gray-400">
+								{formatDistance(appointment.date, new Date(), {
+									addSuffix: true,
+									locale: currentLocale,
+								})}
+							</div>
 						</div>
 						<div className="space-y-1">
-							<div className="text-sm text-gray-600 pl-5">{appointment.timeSlot}</div>
+							<div className="text-sm text-gray-600 pl-5 dark:text-gray-400">
+								{appointment.timeSlot}
+							</div>
 						</div>
 					</div>
 
