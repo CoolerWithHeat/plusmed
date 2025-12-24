@@ -1,6 +1,7 @@
 import { Phone, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
 import {
@@ -13,7 +14,7 @@ import { LANGUAGES } from "@/constants/locale";
 import { userCards } from "@/mock-data";
 import { DoctorsAPI, type TariffCard } from "@/services/docstors";
 import { useDoctorStore } from "../_store/doctor-store";
-import { PaymentCardCarousel, TariffPlanCarousel, TopUpDialog } from "./_shared";
+import { PaymentCardCarousel, TariffPlanCarousel } from "./_shared";
 
 interface CallDialogProps {
 	children: React.ReactNode;
@@ -119,11 +120,17 @@ export default function CallDialog({ children }: CallDialogProps) {
 							</div>
 							<div className="space-y-1.5">
 								<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
-									<span className="font-semibold">{t("landing-parts.doctor-profile.specialization")}:</span>{" "}
-									<span className="text-[#000D24] font-medium">{specializations.join(", ")}</span>
+									<span className="font-semibold">
+										{t("landing-parts.doctor-profile.specialization")}:
+									</span>{" "}
+									<span className="text-[#000D24] font-medium">
+										{specializations.join(", ")}
+									</span>
 								</p>
 								<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
-									<span className="font-semibold">{t("landing-parts.doctor-profile.experience")}:</span>{" "}
+									<span className="font-semibold">
+										{t("landing-parts.doctor-profile.experience")}:
+									</span>{" "}
 									<span className="text-[#000D24] font-medium">{experience}</span>
 								</p>
 							</div>
@@ -188,12 +195,13 @@ export default function CallDialog({ children }: CallDialogProps) {
 						cards={userCards}
 					/>
 				</div>
-				
+
 				<TopUpDialog
+					onSubmit={(values) => console.log(values)}
 					open={isTopUpDialogOpen}
 					onOpenChange={setIsTopUpDialogOpen}
 				/>
-				
+
 				{/* Call Button */}
 				<div className="px-5 pb-5 pt-2">
 					<Button className="w-full !bg-primary hover:!bg-primary active:!bg-primary rounded-xl h-11 text-white font-montserrat font-semibold text-sm  transition-all duration-200">
