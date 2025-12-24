@@ -103,7 +103,7 @@ export const Navbar = () => {
 						<LanguageSelector className="justify-end" />
 						<Sheet open={isOpen} onOpenChange={setIsOpen}>
 							<SheetTrigger className="px-2">
-								<MenuIcon />
+								<MenuIcon className="fill-foreground stroke-foreground" />
 							</SheetTrigger>
 							<SheetContent side={"left"} className="w-11/12 lg:w-3/12">
 								<SheetHeader>
@@ -179,7 +179,7 @@ export const Navbar = () => {
 									activeIndex.pointerActivatedIdx === route.href) && (
 									<motion.div
 										layoutId="active"
-										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)]"
+										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)] dark:bg-[hsl(0,0%,14%)]"
 										style={{ zIndex: 10 }}
 										transition={{
 											type: "spring",
