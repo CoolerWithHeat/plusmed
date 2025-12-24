@@ -1,5 +1,5 @@
-import { CreditCard, MinusIcon } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { CreditCard, MinusIcon, Wallet } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
@@ -14,6 +14,7 @@ import { PaymentService } from "@/services/_authenticated/payments";
 import type { ITransaction } from "@/types/_authentificated/payments";
 import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
+import { WithdrawalModal } from "./_components/withdrawal-modal";
 
 const { useFetchPaymentHistory } = new PaymentService();
 
@@ -21,6 +22,7 @@ export default function PaymentHistoryPage() {
 	const { t } = useTranslation();
 	const { data, mutateAsync, isPending } = useFetchPaymentHistory();
 	const { queryParams } = useQueryParamUtils();
+	const [isWithdrawalModalOpen, setIsWithdrawalModalOpen] = useState(false);
 
 	const { page, take } = usePagination();
 
@@ -162,7 +164,7 @@ export default function PaymentHistoryPage() {
 						</div>
 					</div>
 					<div className="bg-secondary rounded-lg p-6 text-secondary-foreground border">
-						<div className="flex items-center justify-between">
+						<div className="flex items-center justify-between mb-4">
 							<div>
 								<p className="text-sm opacity-90">
 									{t("dashboard.paymentHistory.withdrawableBalance")}
@@ -174,6 +176,15 @@ export default function PaymentHistoryPage() {
 							</div>
 							<CreditCard size={40} className="opacity-80" />
 						</div>
+						<Button
+							onClick={() => setIsWithdrawalModalOpen(true)}
+							className="w-full"
+							variant="default"
+							size="sm"
+						>
+							<Wallet className="mr-2 h-4 w-4" />
+							{t("dashboard.paymentHistory.withdrawal.buttonText")}
+						</Button>
 					</div>
 				</div>
 
@@ -193,6 +204,11 @@ export default function PaymentHistoryPage() {
 				/>
 			</div>
 			<RatePagination total={total} />
+			<WithdrawalModal
+				open={isWithdrawalModalOpen}
+				onOpenChange={setIsWithdrawalModalOpen}
+				withdrawableBalance={withdrawableBalance}
+			/>
 		</PageWrapper>
 	);
 }

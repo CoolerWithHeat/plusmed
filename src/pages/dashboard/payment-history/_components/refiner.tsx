@@ -139,7 +139,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									<FormItem>
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
-												<SelectTrigger>
+											<SelectTrigger className="w-full">
 													<SelectValue
 														placeholder={t("dashboard.paymentHistory.selectType")}
 													/>
@@ -153,7 +153,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 													{t("dashboard.paymentHistory.deposit")}
 												</SelectItem>
 												<SelectItem value="withdrawal">
-													{t("dashboard.paymentHistory.withdrawal")}
+												{t("dashboard.paymentHistory.withdrawalType")}
 												</SelectItem>
 												<SelectItem value="payment">
 													{t("dashboard.paymentHistory.payment")}
@@ -177,7 +177,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									<FormItem>
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
-												<SelectTrigger>
+												<SelectTrigger className="w-full">
 													<SelectValue
 														placeholder={t("dashboard.paymentHistory.selectStatus")}
 													/>
@@ -215,7 +215,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									<FormItem>
 										<Select onValueChange={field.onChange} value={field.value}>
 											<FormControl>
-												<SelectTrigger>
+												<SelectTrigger className="w-full">
 													<SelectValue
 														placeholder={t("dashboard.paymentHistory.selectDateRange")}
 													/>
