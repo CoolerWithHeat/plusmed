@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type Gender = "male" | "female";
 
@@ -7,10 +8,8 @@ interface GenderSelectProps {
   onChange?: (value: Gender) => void;
 }
 
-const GenderSelect: React.FC<GenderSelectProps> = ({
-  value: propValue,
-  onChange,
-}) => {
+const GenderSelect: React.FC<GenderSelectProps> = ({ value: propValue, onChange }) => {
+  const { t } = useTranslation(); // <-- добавляем
   const [value, setValue] = useState<Gender>(propValue || "male");
 
   const handleSelect = (v: Gender) => {
@@ -20,10 +19,10 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 
   return (
     <div className="w-full max-w-xs mx-auto">
-      <div className="relative bg-gray-100  rounded-md p-1">
+      <div className="relative bg-gray-100 rounded-md p-1">
         <div
           aria-hidden
-          className="absolute inset-y-0.5 left-0.5 rounded-md bg-background  shadow-sm transform transition-all duration-200 ease-in-out"
+          className="absolute inset-y-0.5 left-0.5 rounded-md bg-background shadow-sm transform transition-all duration-200 ease-in-out"
           style={{
             width: "calc(50% - 1px)",
             transform: `translateX(${value === "male" ? 0 : "100%"})`,
@@ -37,13 +36,10 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
             aria-selected={value === "male"}
             onClick={() => handleSelect("male")}
             className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-l-md ${
-              value === "male"
-                ? "text-primary dark:text-primary"
-                : "text-gray-600 dark:text-gray-400"
+              value === "male" ? "text-primary dark:text-primary" : "text-gray-600 dark:text-gray-400"
             }`}
           >
-            
-            <span>Мужчина</span>
+            {t("register_by_doctor.gender_male")}
           </button>
 
           <button
@@ -52,12 +48,10 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
             aria-selected={value === "female"}
             onClick={() => handleSelect("female")}
             className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-r-md ${
-              value === "female"
-                ? "text-pink-600 dark:text-pink-400"
-                : "text-gray-600 dark:text-gray-400"
+              value === "female" ? "text-pink-600 dark:text-pink-400" : "text-gray-600 dark:text-gray-400"
             }`}
           >
-            <span>Женщина</span>
+            {t("gender.female")}
           </button>
         </div>
       </div>
@@ -66,10 +60,10 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
         value={value}
         onChange={(e) => handleSelect(e.target.value as Gender)}
         className="sr-only"
-        aria-label="Выберите пол"
+        aria-label={t("gender.selectLabel", "Выберите пол")}
       >
-        <option value="male">Мужчина</option>
-        <option value="female">Женщина</option>
+        <option value="male">{t("gender.male")}</option>
+        <option value="female">{t("gender.female")}</option>
       </select>
     </div>
   );
