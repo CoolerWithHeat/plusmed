@@ -74,7 +74,7 @@ export function TimeSlotSelection({
 								setSelectedTimeSlot(null);
 							}
 						}}
-							className="rounded-xl border border-gray-200 shadow-sm p-3 w-full inline-block"
+							className="rounded-xl border border-gray-200 dark:border-gray-600 shadow-sm p-3 w-full inline-block"
 						/>
 					</div>
 

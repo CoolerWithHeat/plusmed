@@ -95,12 +95,12 @@ export default function Carousels({
 						<CarouselPrevious
 							iconSize={20}
 							variant={"customizable"}
-							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,15%)] hover:bg-[hsl(348,81%,20%)] text-gray-200 shadow-none hover:shadow-none rounded-full"
 						/>
 						<CarouselNext
 							iconSize={20}
 							variant={"customizable"}
-							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,15%)] hover:bg-[hsl(348,81%,20%)] text-gray-200 shadow-none hover:shadow-none rounded-full"
 						/>
 					</div>
 				) : (
@@ -108,12 +108,12 @@ export default function Carousels({
 						<CarouselPrevious
 							iconSize={24}
 							variant={"customizable"}
-							className="left-0 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+							className="left-0 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,15%)] text-gray-200 shadow-none hover:shadow-none rounded-full py-5"
 						/>
 						<CarouselNext
 							iconSize={24}
 							variant={"customizable"}
-							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,15%)] text-gray-200 shadow-none hover:shadow-none rounded-full py-5"
 						/>
 					</>
 				)}
