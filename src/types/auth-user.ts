@@ -49,4 +49,14 @@ export interface UserInfo {
 	isOTPVerified: boolean;
 
 	message?: string;
+
+	isOffline: boolean;
+
+	education: string;
+	workPlaces: string;
+
+	doctorEducationLevelsMap: Array<{
+		value: string;
+		label: string;
+	}>
 }

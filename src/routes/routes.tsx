@@ -301,7 +301,7 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/credit-cards",
 		element: <CreditsCardsPage />,
-		roles: ["patient", 'doctor', 'admin'],
+		roles: ["patient", 'doctor', 'admin', 'guest'],
 		requiresAuth: true,
 		layout: "dashboard",
 	},

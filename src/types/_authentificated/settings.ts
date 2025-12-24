@@ -12,5 +12,6 @@ export interface UpdateDoctorParams {
   city: string;
   isChatMoney: boolean;
   gender: "0" | "1"; // "0" - female, "1" - male
-  image?: string | null; // optional, profileImageUrl
+  image?: string | null; // optional, profileImageUrl 
+  mobileNumber: string;
 }

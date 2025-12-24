@@ -11,10 +11,10 @@ import { AuthService } from "@/services/auth/log-in";
 import { useAuthStore } from "@/stores/auth-store";
 import { renderRoutes } from "@/utils/auth/route-renderer";
 
-const { getLoginUser } = new AuthService();
+const { getLoggedInUser } = new AuthService();
 
 export function RouterProvider() {
-	const user = getLoginUser();
+	const user = getLoggedInUser();
 	const {
 		auth: { setUser },
 	} = useAuthStore();

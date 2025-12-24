@@ -8,4 +8,5 @@ export enum AuthLoginStatusCodeEnum {
 	user_logged_in = "user_logged_in", 
 	"internal_error" = "internal_error", 
 	doctor_speciality_cant_be_more_than_5 = "doctor_speciality_cant_be_more_than_5",
+	successfully_edited = 'successfully_edited'
 }
