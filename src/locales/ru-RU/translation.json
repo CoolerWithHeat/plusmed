@@ -883,6 +883,51 @@
 				}
 			}
 		},
+		"paymentHistory": {
+			"patient": "Пациент",
+			"amount": "Сумма",
+			"event": "Событие",
+			"paymentMode": "Способ оплаты",
+			"cardNumber": "Номер карты",
+			"date": "Дата",
+			"status": "Статус",
+			"transactionType": "Тип транзакции",
+			"description": "Описание",
+			"totalBalance": "Общий баланс",
+			"withdrawableBalance": "Доступный баланс",
+			"currency": "сум",
+			"empty_title": "Платежи не найдены",
+			"empty_description": "У вас пока нет истории платежей",
+			"selectType": "Выберите тип",
+			"selectStatus": "Выберите статус",
+			"allTypes": "Все типы",
+			"allStatuses": "Все статусы",
+			"deposit": "Пополнение",
+			"withdrawal": "Вывод средств",
+			"payment": "Платеж",
+			"events": {
+				"REFUND": "Возврат",
+				"PAYMENT": "Платеж",
+				"WITHDRAWAL": "Вывод",
+				"DEPOSIT": "Пополнение"
+			},
+			"statuses": {
+				"COMPLETE": "Завершено",
+				"PENDING": "В ожидании",
+				"FAILED": "Неудачно",
+				"CANCELLED": "Отменено"
+			},
+			"dateRange": "Период времени",
+			"selectDateRange": "Выберите период",
+			"allTime": "Всё время",
+			"today": "Сегодня",
+			"yesterday": "Вчера",
+			"last7days": "Последние 7 дней",
+			"last30days": "Последние 30 дней",
+			"last3months": "Последние 3 месяца",
+			"last6months": "Последние 6 месяцев",
+			"lastYear": "Последний год"
+		},
 		"prescriptions": {
 			"title": "Мои рецепты",
 			"doctor": "Доктор Клаус Хайсс",

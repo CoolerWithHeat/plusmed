@@ -876,6 +876,51 @@
 				}
 			}
 		},
+		"paymentHistory": {
+			"patient": "Patient",
+			"amount": "Amount",
+			"event": "Event",
+			"paymentMode": "Payment Mode",
+			"cardNumber": "Card Number",
+			"date": "Date",
+			"status": "Status",
+			"transactionType": "Transaction Type",
+			"description": "Description",
+			"totalBalance": "Total Balance",
+			"withdrawableBalance": "Withdrawable Balance",
+			"currency": "UZS",
+			"empty_title": "No payments found",
+			"empty_description": "You don't have any payment history yet",
+			"selectType": "Select type",
+			"selectStatus": "Select status",
+			"allTypes": "All types",
+			"allStatuses": "All statuses",
+			"deposit": "Deposit",
+			"withdrawal": "Withdrawal",
+			"payment": "Payment",
+			"events": {
+				"REFUND": "Refund",
+				"PAYMENT": "Payment",
+				"WITHDRAWAL": "Withdrawal",
+				"DEPOSIT": "Deposit"
+			},
+			"statuses": {
+				"COMPLETE": "Completed",
+				"PENDING": "Pending",
+				"FAILED": "Failed",
+				"CANCELLED": "Cancelled"
+			},
+			"dateRange": "Date Range",
+			"selectDateRange": "Select date range",
+			"allTime": "All time",
+			"today": "Today",
+			"yesterday": "Yesterday",
+			"last7days": "Last 7 days",
+			"last30days": "Last 30 days",
+			"last3months": "Last 3 months",
+			"last6months": "Last 6 months",
+			"lastYear": "Last year"
+		},
 		"prescriptions": {
 			"title": "My prescriptions",
 			"doctor": "Dr. Klaus Heiss",

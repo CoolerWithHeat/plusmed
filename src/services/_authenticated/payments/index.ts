@@ -1,23 +1,35 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { apiConfig } from "@/services/axios";
+import type { IPaymentHistoryResponse } from "@/types/_authentificated/payments";
 
 type IGetPaymentHistory = {
-	offset: string;
 	page: string;
+	size: string;
+	type?: string;
+	status?: string;
+	dateRange?: string;
 };
 
 export class PaymentService {
-	public static async getPayments(params: IGetPaymentHistory) {
+	public static async getPayments(
+		params: IGetPaymentHistory,
+	): Promise<IPaymentHistoryResponse> {
 		const res = await apiConfig.get(`/common/getBalanceAndTransactions`, {
-			params,
+			params: {
+				offset: params.size,
+				page: params.page,
+				...(params.type && { type: params.type }),
+				...(params.status && { status: params.status }),
+				...(params.dateRange && { dateRange: params.dateRange }),
+			},
 		});
 		return res.data;
 	}
 
-	public useGetPayments(params: IGetPaymentHistory) {
-		return useQuery({
-			queryKey: ["get-all-peyments", params],
-			queryFn: () => PaymentService.getPayments(params),
+	public useFetchPaymentHistory() {
+		return useMutation({
+			mutationKey: ["get-all-payments"],
+			mutationFn: (params: IGetPaymentHistory) => PaymentService.getPayments(params),
 		});
 	}
 }
