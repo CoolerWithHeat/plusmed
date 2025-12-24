@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { type FC, memo, useRef } from "react";
+import { type FC, memo, useEffect, useRef } from "react";
 import { Logo } from "@/components/common/logo";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { useOutsideAlerter } from "@/hooks/use-outside-alerter";
@@ -30,11 +30,29 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 		},
 	});
 
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			const isModifierKey = event.ctrlKey || event.metaKey;
+			const isBKey = event.key === "b" || event.key === "B";
+
+			if (isModifierKey && isBKey) {
+				event.preventDefault();
+				sidebarStore?.toggleOpen();
+			}
+		};
+
+		window.addEventListener("keydown", handleKeyDown);
+
+		return () => {
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [sidebarStore]);
+
 	return (
 		<div
 			ref={sideRef}
 			className={cn(
-				"no-scrollbar fixed inset-0 z-50 min-h-[99.9%] w-full min-w-72 max-w-72 border border-gray-100 rounded-2xl overflow-y-auto bg-background pb-5 lg:relative shadow-sm transition-all duration-300",
+				"no-scrollbar fixed inset-0 z-50 min-h-[99.9%] w-full min-w-72 max-w-72 border border-gray-100 rounded-2xl overflow-y-auto bg-background pb-5 lg:relative shadow-sm transition-all duration-300 dark:border-gray-900",
 				className,
 				{
 					"-ml-72": !sidebarStore?.isOpen,

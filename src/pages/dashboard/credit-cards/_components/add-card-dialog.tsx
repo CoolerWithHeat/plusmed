@@ -58,7 +58,6 @@ const createCardFormSchema = (t: TFunction) =>
 			insuranceNumber: z.string().optional(),
 		})
 		.superRefine((data, ctx) => {
-			// If insurance is checked, validate insurance number
 			if (data.isInsurance && !data.insuranceNumber?.trim()) {
 				ctx.addIssue({
 					code: z.ZodIssueCode.custom,
@@ -211,11 +210,17 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 					mfo: data.mfo,
 					tranzit: data.transitAccount as string,
 				});
-				setCardId(response.data.id);
-				setMaskedPhone(response.data.maskedPhoneNumber);
-				setStep("otp");
-				setTimer(OTP_TIMER_SECONDS);
-				setIsTimerRunning(true);
+			
+				if (response.data.verify) {
+					toast.success(t("creditCards.success.cardAdded"));
+					onOpenChange(false);
+				} else {
+					setCardId(response.data.id as number);
+					setMaskedPhone(response.data.maskedPhoneNumber || "");
+					setStep("otp");
+					setTimer(OTP_TIMER_SECONDS);
+					setIsTimerRunning(true);
+				}
 			}
 		} catch {
 			toast.error(t("creditCards.errors.addCardFailed"));
@@ -226,14 +231,24 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		if (!cardId || !otpCode) return;
 
 		try {
-			await verifyCardMutation.mutateAsync({
+			const response = await verifyCardMutation.mutateAsync({
 				id: cardId,
 				code: otpCode,
 			});
-			toast.success(t("creditCards.success.cardVerified"));
+			
+			
+			if (response?.data) {
+				toast.success(t("creditCards.success.cardVerified"));
+			} else {
+				toast.success(t("creditCards.success.cardAdded"));
+			}
+			
+			
 			onOpenChange(false);
-		} catch {
-			toast.error(t("creditCards.errors.verificationFailed"));
+		} catch (error: unknown) {
+			
+			const errorMessage = (error as { response?: { data?: { message?: string } } })?.response?.data?.message || t("creditCards.errors.verificationFailed");
+			toast.error(errorMessage);
 		}
 	};
 
@@ -268,7 +283,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 
 				{step === "form" ? (
 					<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-						{/* Card Preview Carousel */}
 						{!isInsurance && (
 							<div className="relative">
 								<Carousel

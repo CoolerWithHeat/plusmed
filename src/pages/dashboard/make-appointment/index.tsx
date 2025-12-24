@@ -56,7 +56,7 @@ export default function MakeAppointmentPage() {
 	}
 
 	return (
-		<PageWrapper className="bg-background border border-gray-200 p-4 rounded-xl space-y-5">
+		<PageWrapper className="bg-background border border-gray-200 p-4 rounded-xl space-y-5 dark:border-zinc-800">
 			<div className="flex justify-between gap-2">
 				<form onSubmit={handleSearchSubmit} className="relative">
 					<InputGroup variant="filled" className="w-fit max-w-full">

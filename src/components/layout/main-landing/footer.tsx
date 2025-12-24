@@ -13,7 +13,7 @@ import ChatIcon from "@/components/icons/chat";
 export default function Footer() {
 	const { t } = useTranslation();
 	return (
-		<footer className=" bg-[hsl(350,79%,45%)] text-white">
+		<footer className=" bg-[hsl(350,79%,45%)] text-white dark:bg-[hsl(350,77%,21%)]">
 			<div className="container py-10 md:py-12 lg:py-16 mx-auto space-y-6 sm:space-y-4">
 				<div className="border-t border-red-500 hidden sm:block"></div>
 				<div className="pb-2">
@@ -233,7 +233,7 @@ export default function Footer() {
 										to={`mailto:info@plusmed.uz`}
 										target="_blank"
 										rel="nofollow noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 										aria-label="Email"
 									>
 										<ChatIcon />
@@ -242,7 +242,7 @@ export default function Footer() {
 										to="https://t.me/plusmed_uz"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 										aria-label="Chat"
 									>
 										<TelegramIcon />
@@ -251,7 +251,7 @@ export default function Footer() {
 										to="https://www.facebook.com/xmedonline/?ref=pages_you_manage"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 										aria-label="Facebook"
 									>
 										<Facebook />
@@ -260,7 +260,7 @@ export default function Footer() {
 										to="https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center bg-background w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
 										aria-label="Instagram"
 									>
 										<Instagram />

@@ -28,15 +28,15 @@ const DashboardBalanceIcon = ({
 					rx="4"
 					transform="rotate(90 18.3333 2.5)"
 					stroke="currentColor"
-					stroke-width="1.5"
+					strokeWidth="1.5"
 				/>
 				<circle cx="5.00008" cy="14.1673" r="0.833333" fill="currentColor" />
 				<path
 					d="M1.66659 5.83398L18.3333 5.83398L18.3333 9.16732L1.66659 9.16732L1.66659 5.83398Z"
 					stroke="currentColor"
-					stroke-width="1.5"
-					stroke-linecap="round"
-					stroke-linejoin="round"
+					strokeWidth="1.5"
+					strokeLinecap="round"
+					strokeLinejoin="round"
 				/>
 			</svg>
 		</div>

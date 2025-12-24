@@ -1,10 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { Outlet } from "react-router-dom";
 import { sidebarData } from "./data/sidebar-data";
 import Header from "./header";
 import { PageSidebar } from "./page-sidebar";
 
-export default function DashboardLayout() {
+interface DashboardLayoutProps {
+	children: React.ReactNode;
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
 	const { t } = useTranslation();
 	const sidebarNavigationItems = sidebarData(t);
 	
@@ -16,7 +19,7 @@ export default function DashboardLayout() {
 			<main className="relative flex w-full flex-col min-h-screen overflow-y-auto overflow-x-hidden gap-3">
 				<Header />
 				<div className="mx-1.5">
-					<Outlet />
+					{children}
 				</div>
 			</main>
 		</div>

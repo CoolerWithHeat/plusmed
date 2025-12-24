@@ -101,7 +101,7 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 	return (
 		<div className="select-none relative rounded-2xl p-5 text-white min-h-40 w-full">
 			<div className="absolute inset-0">
-				<CardIcon />
+				<CardIcon className="rounded-2xl" />
 			</div>
 			<div className="relative z-10 h-full flex flex-col">
 				<div className="flex justify-between items-start flex-1">
@@ -110,7 +110,7 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 							<Button
 								type="button"
 								onClick={onTopUp}
-								className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat mb-3"
+								className="!bg-background hover:!bg-background/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat mb-3"
 							>
 								{t("landing-parts.doctor-profile.top-up")}
 							</Button>

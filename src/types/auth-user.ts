@@ -1,6 +1,8 @@
-export type ActivityType = "Councellor" | "Doctor";
+import type { UserRole } from "@/config/configure-route";
 
-export type Speciality = "Gynecologist" | "Pediatrician";
+export type ActivityType = "Councellor" | "Doctor" | string;
+
+export type Speciality = "Gynecologist" | "Pediatrician" | string;
 
 export type DoctorEducationLevel =
 	| "doctor"
@@ -12,7 +14,7 @@ export type DoctorEducationLevel =
 export interface UserInfo {
 	accountNo: string;
 	email: string;
-	role: string[];
+	role: UserRole;
 	exp: number;
 
 	id: number;
@@ -47,4 +49,14 @@ export interface UserInfo {
 	isOTPVerified: boolean;
 
 	message?: string;
+
+	isOffline: boolean;
+
+	education: string;
+	workPlaces: string;
+
+	doctorEducationLevelsMap: Array<{
+		value: string;
+		label: string;
+	}>
 }

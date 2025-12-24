@@ -12,16 +12,16 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { StatusCodeEnum } from "@/enums/status-code";
+import { createOtpExpireTime } from "@/hooks/use-verification-expired";
 import { AuthService } from "@/services/auth/log-in";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type AuthSchemaType, authSchema } from "./schema";
-import { createOtpExpireTime } from "@/hooks/use-verification-expired";
-import PageWrapper from "@/components/common/page-wrapper";
 
 const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
 	new AuthService();
@@ -35,13 +35,14 @@ export default function LoginPage() {
 	const loginSchemaInstance = authSchema(t);
 	const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
 	const { mutateAsync: doctorLoginMutation } = useDoctorLogin();
-	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } = useCheckPhoneNumber();
+	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } =
+		useCheckPhoneNumber();
 
 	const form = useForm<AuthSchemaType>({
 		mode: "onChange",
 		resolver: zodResolver(loginSchemaInstance),
 	});
-	
+
 	async function onSubmit(values: AuthSchemaType) {
 		try {
 			const otpTimeToken: number = createOtpExpireTime({ durationInSeconds: 150 });
@@ -63,7 +64,7 @@ export default function LoginPage() {
 
 			if (checkPhoneNumberRes.isPatient) {
 				console.log(otpTimeToken);
-	
+
 				const result = await patientLoginMutation(
 					{
 						mobileNumber: values.mobileNumber,
@@ -76,25 +77,26 @@ export default function LoginPage() {
 						},
 					},
 				);
-				
+
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
 					expireDate: otpTimeToken,
 				});
-	
-				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
+
+				if (result.statusName === StatusCodeEnum.user_not_registered) {
 					toast.error(result.message || "User not registered");
 					navigate("/auth/register");
 					return;
 				}
-	
-				if (result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified) {
+
+				if (
+					result.statusName === StatusCodeEnum.user_device_not_verified
+				) {
 					toast.success(result?.message || "Device not verified");
 					navigate("/auth/verify-sms");
 				}
 			} else {
-
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
@@ -102,27 +104,35 @@ export default function LoginPage() {
 
 				// Handle non-patient case
 				console.log("Doctor login started");
-				const result = await doctorLoginMutation({
-					mobileNumber: values.mobileNumber,
-				}, {
-          onError: (err) => {
-            if (err instanceof AxiosError) {
-              if (err.response?.data?.statusName === AuthLoginStatusCodeEnum.internal_error) {
-                toast.error(err.response?.data?.error || "Doctor not registered");
-                
-                return;
-              }
-            }
-          },
-        });
+				const result = await doctorLoginMutation(
+					{
+						mobileNumber: values.mobileNumber,
+					},
+					{
+						onError: (err) => {
+							if (err instanceof AxiosError) {
+								if (
+									err.response?.data?.statusName ===
+									StatusCodeEnum.internal_error
+								) {
+									toast.error(err.response?.data?.error || "Doctor not registered");
 
-				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
+									return;
+								}
+							}
+						},
+					},
+				);
+
+				if (result.statusName === StatusCodeEnum.user_not_registered) {
 					toast.error(result.message || "Doctor not registered");
 					navigate("/auth/register");
 					return;
 				}
-	
-				if (result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified) {
+
+				if (
+					result.statusName === StatusCodeEnum.user_device_not_verified
+				) {
 					toast.success(result?.message || "Device not verified");
 					// login bganda otiw kk.
 					navigate("/auth/verify-sms");

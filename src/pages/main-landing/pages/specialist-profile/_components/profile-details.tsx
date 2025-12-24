@@ -1,8 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { Mars, Venus } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { mapGender, type GenderValue } from "@/components/common/gender-mapper";
+import { type GenderValue, mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { LANGUAGES } from "@/constants/locale";
 import { useDoctorStore } from "../_store/doctor-store";
@@ -11,7 +9,13 @@ import { TimeSlotSelection } from "./time-slot-selection";
 import { useTimeSlotAvailability } from "./use-time-slot-availability";
 import UserProfileActions from "./user-profile-actions";
 
-export default function UserProfile({ doctorId, className }: {doctorId: string, className?: string}) {
+export default function UserProfile({
+	doctorId,
+	className,
+}: {
+	doctorId: string;
+	className?: string;
+}) {
 	const { t } = useTranslation();
 	const { selectedDoctor } = useDoctorStore();
 
@@ -51,7 +55,9 @@ export default function UserProfile({ doctorId, className }: {doctorId: string, 
 			</AppointmentDialog>
 			<div className="flex flex-col xl:grid xl:grid-cols-[300px_1fr] gap-6">
 				<div className="w-full flex flex-col items-start">
-					<div className={`bg-white rounded-2xl w-full max-w-300 space-y-4 ${className}`}>
+					<div
+						className={`bg-background rounded-2xl w-full max-w-300 space-y-4 ${className}`}
+					>
 						<h1 className="text-lg sm:text-lg md:text-xl font-bold font-montserrat leading-tight mb-6 text-left">
 							{name}
 						</h1>
@@ -108,7 +114,9 @@ export default function UserProfile({ doctorId, className }: {doctorId: string, 
 											/>
 										))
 									) : (
-										<span className="text-sm text-gray-400">{t("landing-parts.doctor-profile.no-languages")}</span>
+										<span className="text-sm text-gray-400">
+											{t("landing-parts.doctor-profile.no-languages")}
+										</span>
 									)}
 								</div>
 							</div>

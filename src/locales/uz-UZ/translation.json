@@ -19,7 +19,7 @@
 		"documents": "Mening hujjatlarim",
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
-		"settings": "Sozlamalar", 
+		"settings": "Sozlamalar",
 		"feedbacks": "Mening fikrlarim"
 	},
 	"actions": {
@@ -731,6 +731,8 @@
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Qabulga yozilish",
+		"region": "Hudud",
 		"general": {
 			"hello": "Salom",
 			"height": "Bo‘y",
@@ -754,6 +756,13 @@
 			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi"
 		},
 		"linkedDevices": {
+			"all": {
+				"titleAccount": "Hisob",
+				"titleAppearance": "Tashqi ko‘rinish",
+				"titleNotifications": "Bildirishnomalar",
+				"titleDisplay": "Ko‘rinish",
+				"titleDevices": "Qurilmalar"
+			},
 			"devices": {
 				"title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
 				"description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
@@ -839,29 +848,68 @@
 					"required": "Iltimos, ismingizni kiriting.",
 					"min2": "Ism kamida 2 ta belgidan iborat bo‘lishi kerak.",
 					"max30": "Ism 30 tadan uzun bo‘lmasligi kerak.",
-					"placeholderText" : "Sanani belgilang"
+					"placeholderText": "Sanani belgilang"
 				},
 				"dob": {
 					"label": "Tug‘ilgan sana",
 					"description": "Tug‘ilgan sanangiz yoshni hisoblash uchun ishlatiladi.",
 					"required": "Iltimos, tug‘ilgan sanani tanlang."
 				},
-				"submit": "Hisobni yangilash"
+				"submit": "Hisobni yangilash",
+				"healthForm": {
+					"title": "Salomatlik ma'lumotlari",
+					"heightLabel": "Bo‘yi",
+					"heightPlaceholder": "186 sm",
+					"weightLabel": "Vazn",
+					"weightPlaceholder": "102 kg",
+					"heartRateLabel": "Yurak urishi",
+					"heartRatePlaceholder": "120 zarb/min",
+					"bloodPressureLabel": "Qon bosimi",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Saqlash"
+				}
+			},
+			"gender" : {
+				"man":"Erkak",
+				"women":"Ayol"
 			}
 		},
-		"doctors": {
-			"title": "Shifokorlar"
-		},
-		"schedule-appointment": "Qabulga yozilish",
-		"region": "Hudud", 
 		"feedbacks": {
-			"patient_name": "Mijoz ismi", 
-			"doctor_name": "Shifokor ismi", 
-			"rating": "Rating", 
+			"patient_name": "Mijoz ismi",
+			"doctor_name": "Shifokor ismi",
+			"rating": "Rating",
 			"feedback_text": "Sharh",
-			"created_date": "Yaratilgan sana", 
-			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas", 
-			"empty_title": "Sharhlar topilmadi"
+			"created_date": "Yaratilgan sana",
+			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
+			"empty_title": "Sharhlar topilmadi", 
+			"public_feedbacks": "Ommaviy fikrlar"
+		},
+		"prescriptions": {
+			"title": "Mening retseptlarim",
+			"doctor": "Doktor Klaus Xayss",
+			"diagnosisTitle": "Tashxis",
+			"diagnosisDesc": "Qabulga yozuv muvaffaqiyatli bekor qilindi",
+			"medicine": "Paratsetamol",
+			"dosageLabel": "Dozasi",
+			"startDateLabel": "Boshlanish sanasi",
+			"durationLabel": "Davomiyligi",
+			"durationValue": "hafta",
+			"prescriptionsForm": {
+				"newButton": "+ Yangi retsept",
+				"title": "Retsept qo‘shish",
+				"doctorNameLabel": "Shifokor ismi",
+				"doctorNamePlaceholder": "Pedro Duarte",
+				"diagnosisLabel": "Asosiy tashxis",
+				"diagnosisPlaceholder": "masalan: To‘liq ko‘rish qobiliyatini yo‘qotish",
+				"medicineLabel": "Dori vositalari",
+				"medicinePlaceholder": "masalan: Paratsetamol",
+				"dosageLabel": "Dozasi",
+				"dosagePlaceholder": "Son kiriting",
+				"timeLabel": "Qabul qilish vaqti",
+				"startDateLabel": "Sana",
+				"cancelButton": "Bekor qilish",
+				"saveButton": "O‘zgarishlarni saqlash"
+			}
 		}
 	},
 	"creditCards": {

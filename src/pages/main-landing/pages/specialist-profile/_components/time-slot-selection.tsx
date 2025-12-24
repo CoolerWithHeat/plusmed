@@ -46,7 +46,7 @@ export function TimeSlotSelection({
 
 	return (
 		<div className="w-full">
-			<div className="flex flex-col bg-white rounded-2xl w-full h-fit p-4 px-6">
+			<div className="flex flex-col bg-background rounded-2xl w-full h-fit p-4 px-6">
 				<div className="flex flex-col mb-6">
 					<div className="flex flex-col md:flex-row md:items-center md:justify-between">
 						<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
@@ -74,7 +74,7 @@ export function TimeSlotSelection({
 								setSelectedTimeSlot(null);
 							}
 						}}
-							className="rounded-xl border border-gray-200 shadow-sm p-3 w-full inline-block"
+							className="rounded-xl border border-gray-200 dark:border-gray-600 shadow-sm p-3 w-full inline-block"
 						/>
 					</div>
 
@@ -94,7 +94,7 @@ export function TimeSlotSelection({
 													? "!bg-red-50 !text-red-400 !border-red-200 cursor-not-allowed opacity-60"
 													: isSelected
 														? "!bg-primary !text-white !border-primary hover:!bg-primary shadow-md scale-105"
-														: "!bg-white !text-gray-700 !border-gray-300 hover:!bg-gray-50 hover:border-primary hover:shadow-sm"
+														: "!bg-background !text-gray-700 !border-gray-300 hover:!bg-gray-50 hover:border-primary hover:shadow-sm"
 											}`}
 										>
 											{slot.time}

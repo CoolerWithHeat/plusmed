@@ -157,9 +157,9 @@ const CompanyRegister = () => {
                 </FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
-                    <SelectTrigger className="w-full !bg-white">
+                    <SelectTrigger className="w-full !bg-background">
                       <SelectValue placeholder={t("company-registration.companyType.placeholder" )}
-                        className="!bg-white"
+                        className="!bg-background"
                       />
                     </SelectTrigger>
                   </FormControl>
@@ -193,7 +193,7 @@ const CompanyRegister = () => {
                 <FormControl>
                   <Input
 
-                    className="bg-white"
+                    className="bg-background"
                     id="company-name"
                     type="text"
                      placeholder={t("company-registration.companyName.placeholder")}
@@ -217,7 +217,7 @@ const CompanyRegister = () => {
                   <Input
                     placeholder={t("company-registration.heading.placeholder")}
                     id="heading"
-                    className="bg-white"
+                    className="bg-background"
                     type="text"
                     {...field}
                   />
@@ -233,7 +233,7 @@ const CompanyRegister = () => {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>{t("company-registration.website.label")}</FormLabel>
-                <FormControl className="bg-white">
+                <FormControl className="bg-background">
                   <InputGroup>
                     <InputGroupInput
                       placeholder="example.com"
@@ -265,7 +265,7 @@ const CompanyRegister = () => {
                 <FormLabel htmlFor="office-address">
                   {t("company-registration.officeAddress.label")}
                 </FormLabel>
-                <FormControl className="bg-white">
+                <FormControl className="bg-background">
                   <Input id="office-address" placeholder= {t("company-registration.officeAddress.placeholder")} type="text" {...field} />
                 </FormControl>
                 <FormMessage />
@@ -295,7 +295,7 @@ const CompanyRegister = () => {
                 <label className="block text-sm font-medium mb-2">
                   {t("company-registration.businessHours.from")}
                 </label>
-                <div className="border rounded-md p-2 bg-white w-max px-4">
+                <div className="border rounded-md p-2 bg-background w-max px-4">
                   <div className="flex flex-row items-center gap-2 scale-110 origin-left w-max">
                     <Clock size={15} />
                     <GroupTimePicker
@@ -311,7 +311,7 @@ const CompanyRegister = () => {
                 <label className="block text-sm font-medium mb-2">
                   {t("company-registration.businessHours.to")}
                 </label>
-                <div className="flex flex-row items-center gap-2 border rounded-md p-2 bg-white w-max px-4">
+                <div className="flex flex-row items-center gap-2 border rounded-md p-2 bg-background w-max px-4">
                   <Clock size={15} />
                   <GroupTimePicker
                     id="closing-time"
@@ -331,7 +331,7 @@ const CompanyRegister = () => {
                 <FormLabel htmlFor="phone-number">
                   {t("company-registration.phoneNumber.label")}
                 </FormLabel>
-                <FormControl className="bg-white">
+                <FormControl className="bg-background">
                   <PhoneInput
                   placeholder="99 999 99 99"
 
@@ -353,7 +353,7 @@ const CompanyRegister = () => {
                 <FormLabel htmlFor="email">
                   {t("company-registration.email.label")}
                 </FormLabel>
-                <FormControl className="bg-white">
+                <FormControl className="bg-background">
                   <InputGroup>
                     <InputGroupInput
                       type="email"
@@ -387,7 +387,7 @@ const CompanyRegister = () => {
                   <FormLabel htmlFor="inn">
                     {t("company-registration.legalInfo.inn")}
                   </FormLabel>
-                  <FormControl className="bg-white">
+                  <FormControl className="bg-background">
                     <Input
                       id="inn"
                       type="text"
@@ -409,7 +409,7 @@ const CompanyRegister = () => {
                   <FormLabel htmlFor="ogrn">
                     {t("company-registration.legalInfo.ogrn")}
                   </FormLabel>
-                  <FormControl className="bg-white">
+                  <FormControl className="bg-background">
                     <Input id="ogrn" type="text" {...field}  placeholder={t("company-registration.legalInfo.placeholderOGRN")}/>
                   </FormControl>
                   <FormMessage />
@@ -425,7 +425,7 @@ const CompanyRegister = () => {
                   <FormLabel htmlFor="legal-name">
                     {t("company-registration.legalInfo.legalName")}
                   </FormLabel>
-                  <FormControl className="bg-white">
+                  <FormControl className="bg-background">
                     <Input
                       id="legal-name"
                       type="text"
@@ -458,7 +458,7 @@ const CompanyRegister = () => {
                 </FormLabel>
                 <FormControl>
                   <Textarea
-                    className="!bg-white !min-h-14 resize-none "
+                    className="!bg-background !min-h-14 resize-none "
                     id="description"
                     placeholder={t(
                       "company-registration.description.placeholder"

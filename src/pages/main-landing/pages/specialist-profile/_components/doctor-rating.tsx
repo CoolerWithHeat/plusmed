@@ -22,7 +22,13 @@ interface RatingFilter {
 	rating: number;
 }
 
-export function DoctorRating({ className, canBringToDoctorFeedback = true }: { className?: string, canBringToDoctorFeedback?: boolean }) {
+export function DoctorRating({
+	className,
+	canBringToDoctorFeedback,
+}: {
+	className?: string;
+	canBringToDoctorFeedback?: boolean;
+}) {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 
@@ -33,7 +39,6 @@ export function DoctorRating({ className, canBringToDoctorFeedback = true }: { c
 	const [showReviewModal, setShowReviewModal] = useState(false);
 	const [reviewText, setReviewText] = useState("");
 
-	// TODO --- Baxrom
 	const { data: feedbacksData } = useFetchDoctorFeedbacks({
 		doctorId: selectedDoctor?.id || 0,
 		page: "0",
@@ -81,11 +86,6 @@ export function DoctorRating({ className, canBringToDoctorFeedback = true }: { c
 	const handleRatingSubmit = () => {
 		if (!selectedDoctor) return;
 
-		// if (!isAuthenticated) {
-		// 	setShowAuthModal(true);
-		// 	return;
-		// }
-
 		setShowReviewModal(true);
 	};
 
@@ -121,7 +121,12 @@ export function DoctorRating({ className, canBringToDoctorFeedback = true }: { c
 	const totalReviews = feedbacksData?.totalElements || 0;
 
 	return (
-		<div className={cn("grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6", className)}>
+		<div
+			className={cn(
+				"grid grid-cols-1 md:grid-cols-[minmax(auto,200px)_1fr_minmax(auto,360px)] items-start gap-6 md:gap-10 py-6",
+				className,
+			)}
+		>
 			<div className="flex flex-col justify-start h-full">
 				<h3 className="text-lg font-semibold text-foreground mb-4">
 					{t("landing-parts.doctor-profile.rating")}
@@ -188,36 +193,34 @@ export function DoctorRating({ className, canBringToDoctorFeedback = true }: { c
 				</div>
 			</div>
 
-			{
-				canBringToDoctorFeedback && (
-					<div className="flex flex-col h-full">
-						<h3 className="text-lg font-semibold text-foreground mb-4">
-							{t("landing-parts.doctor-profile.rate-doctor")}
-						</h3>
-						<div className="bg-neutral-subtitle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
-							<div className="w-full flex justify-between items-center px-4">
-								<Rating
-									value={userRating}
-									onValueChange={setUserRating}
-									variant="destructive"
-									size={40}
-									precision={1}
-									className="justify-between w-full gap-0"
-								/>
-							</div>
-							<Button
-								onClick={handleRatingSubmit}
-								disabled={isSubmitting}
-								className="w-full rounded-xl py-2.5 text-base font-medium bg-danger hover:bg-danger/90 text-white"
-								size="lg"
-								isLoading={isSubmitting}
-							>
-								{t("landing-parts.doctor-profile.submit-feedback")}
-							</Button>
+			{canBringToDoctorFeedback && (
+				<div className="flex flex-col h-full">
+					<h3 className="text-lg font-semibold text-foreground mb-4">
+						{t("landing-parts.doctor-profile.rate-doctor")}
+					</h3>
+					<div className="bg-neutral-subtitle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
+						<div className="w-full flex justify-between items-center px-4">
+							<Rating
+								value={userRating}
+								onValueChange={setUserRating}
+								variant="destructive"
+								size={40}
+								precision={1}
+								className="justify-between w-full gap-0"
+							/>
 						</div>
+						<Button
+							onClick={handleRatingSubmit}
+							disabled={isSubmitting}
+							className="w-full rounded-xl py-2.5 text-base font-medium bg-danger hover:bg-danger/90 text-white"
+							size="lg"
+							isLoading={isSubmitting}
+						>
+							{t("landing-parts.doctor-profile.submit-feedback")}
+						</Button>
 					</div>
-				)
-			}
+				</div>
+			)}
 			<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
 			<ReviewDialog
 				open={showReviewModal}
