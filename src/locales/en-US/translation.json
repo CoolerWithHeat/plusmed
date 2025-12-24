@@ -30,6 +30,7 @@
 		"back": "Back",
 		"continue": "Continue",
 		"confirm": "Confirm",
+		"close": "Close",
 		"signOut": "Sign out",
 		"user": "User",
 		"search": {
@@ -896,7 +897,6 @@
 			"allTypes": "All types",
 			"allStatuses": "All statuses",
 			"deposit": "Deposit",
-			"withdrawal": "Withdrawal",
 			"payment": "Payment",
 			"events": {
 				"REFUND": "Refund",
@@ -919,7 +919,22 @@
 			"last30days": "Last 30 days",
 			"last3months": "Last 3 months",
 			"last6months": "Last 6 months",
-			"lastYear": "Last year"
+			"lastYear": "Last year",
+			"withdrawal": {
+				"buttonText": "Withdraw Funds",
+				"title": "Withdrawal Request",
+				"description": "Enter the amount you want to withdraw",
+				"amountLabel": "Amount",
+				"amountPlaceholder": "Enter amount",
+				"minimumInfo": "Minimum amount: {minimum} UZS",
+				"minimumError": "Minimum withdrawal amount is {minimum} UZS",
+				"insufficientFunds": "Insufficient funds for withdrawal",
+				"submitButton": "Submit Request",
+				"processing": "Processing...",
+				"statusTitle": "Request Status",
+				"successMessage": "Withdrawal request submitted successfully",
+				"errorMessage": "An error occurred. Please try again"
+			}
 		},
 		"prescriptions": {
 			"title": "My prescriptions",

@@ -26,10 +26,24 @@ export class PaymentService {
 		return res.data;
 	}
 
+	public static async sendWithdrawalRequest(amount: number): Promise<any> {
+		const res = await apiConfig.get(
+			`/doctor/createDoctorWithdrawRequest?amount=${amount}`,
+		);
+		return res.data;
+	}
+
 	public useFetchPaymentHistory() {
 		return useMutation({
 			mutationKey: ["get-all-payments"],
 			mutationFn: (params: IGetPaymentHistory) => PaymentService.getPayments(params),
+		});
+	}
+
+	public useWithdrawalRequest() {
+		return useMutation({
+			mutationKey: ["withdrawal-request"],
+			mutationFn: (amount: number) => PaymentService.sendWithdrawalRequest(amount),
 		});
 	}
 }

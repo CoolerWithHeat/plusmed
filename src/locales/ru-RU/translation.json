@@ -34,6 +34,7 @@
 		"back": "Назад",
 		"continue": "Продолжить",
 		"confirm": "Подтвердить",
+		"close": "Закрыть",
 		"signOut": "Выйти",
 		"user": "Пользователь",
 		"leader": "Лидер",
@@ -903,7 +904,6 @@
 			"allTypes": "Все типы",
 			"allStatuses": "Все статусы",
 			"deposit": "Пополнение",
-			"withdrawal": "Вывод средств",
 			"payment": "Платеж",
 			"events": {
 				"REFUND": "Возврат",
@@ -926,7 +926,22 @@
 			"last30days": "Последние 30 дней",
 			"last3months": "Последние 3 месяца",
 			"last6months": "Последние 6 месяцев",
-			"lastYear": "Последний год"
+			"lastYear": "Последний год",
+			"withdrawal": {
+				"buttonText": "Вывести средства",
+				"title": "Запрос на вывод средств",
+				"description": "Введите сумму для вывода",
+				"amountLabel": "Сумма",
+				"amountPlaceholder": "Введите сумму",
+				"minimumInfo": "Минимальная сумма: {minimum} сум",
+				"minimumError": "Минимальная сумма вывода {minimum} сум",
+				"insufficientFunds": "Недостаточно средств для вывода",
+				"submitButton": "Отправить запрос",
+				"processing": "Обработка...",
+				"statusTitle": "Статус запроса",
+				"successMessage": "Запрос на вывод средств успешно отправлен",
+				"errorMessage": "Произошла ошибка. Пожалуйста, попробуйте снова"
+			}
 		},
 		"prescriptions": {
 			"title": "Мои рецепты",
