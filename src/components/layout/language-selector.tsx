@@ -37,8 +37,6 @@ export const LanguageSelector = ({
 		return storedLanguage || "en-US";
 	});
 
-	// const [currentLanguage, setCurrentLanguage] = useState<"en-US" | "ru-RU" | "uz-UZ">("en-US")
-
 	useEffect(() => {
 		const langStore = localStorage.getItem("language");
 		if (!langStore) {
@@ -92,10 +90,7 @@ export const LanguageSelector = ({
 					/>
 				</div>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent
-				className="min-w-10 rounded-sm"
-				align="center"
-			>
+			<DropdownMenuContent className="min-w-10 rounded-sm" align="center">
 				<DropdownMenuGroup>
 					{LANGUAGES.map((lang) => (
 						<DropdownMenuItem

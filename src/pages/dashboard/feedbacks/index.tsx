@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
-import { H4 } from "@/components/typography";
 import { DataTable } from "@/components/ui/data-table";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
@@ -18,7 +17,7 @@ import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 
 const { useFetchPatientFeedbacks } = new FeedbacksService();
-const { getLoginUser } = new AuthService();
+const { getLoggedInUser } = new AuthService();
 
 export default function Feedbacks() {
 	const { t } = useTranslation();
@@ -29,7 +28,7 @@ export default function Feedbacks() {
 
 	const { page, take } = usePagination();
 
-	const loginedUser = getLoginUser();
+	const loginedUser = getLoggedInUser();
 
 	useEffect(() => {
 		mutateAsync({
@@ -100,7 +99,7 @@ export default function Feedbacks() {
 		<PageWrapper className="bg-background px-4 rounded-lg">
 			<div className="space-y-4">
 				<div className="flex items-center justify-between">
-					<H4 className="text-xl">{t("navigationLinks.feedbacks")}</H4>
+					<h1 className="text-2xl font-semibold text-gray-600">{t("navigationLinks.feedbacks")}</h1>
 					<RefinerDrawer isLoading={isPending} />
 				</div>
 				<DataTable

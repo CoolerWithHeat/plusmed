@@ -23,14 +23,6 @@ export function PrivateRoute({
     auth: { isAuthenticated, user },
   } = useAuthStore();
 
-  console.log({
-    isAuthenticated,
-    user,
-    allowedRoles,
-    requiresAuth,
-    isComingSoon,
-    isMaintenance
-  });
 
   // Handle maintenance mode
   if (isMaintenance) {
@@ -48,14 +40,8 @@ export function PrivateRoute({
     return <Navigate to="/auth/login" replace />;
   }
 
-  if (requiresAuth && allowedRoles.length > 0) {
+  if (requiresAuth && allowedRoles?.length > 0) {
     const userRole = user?.role as UserRole;
-    
-    console.log("Checking authorization:", {
-      userRole,
-      allowedRoles,
-      hasRole: userRole && allowedRoles.includes(userRole)
-    });
 
     if (!userRole || !allowedRoles.includes(userRole)) {
       console.log("Not authorized, redirecting to 401");

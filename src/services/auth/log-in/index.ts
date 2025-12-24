@@ -65,9 +65,17 @@ export class AuthService {
 		});
 	}
 
-	public getLoginUser(): UserInfo | null {
-		const loginedUser = localStorage.getItem("logined_user");
-		if (!loginedUser) return null;
-		return JSON.parse(loginedUser) as UserInfo;
+	public getLoggedInUser(): UserInfo | null {
+		const loggedInUser = localStorage.getItem("logined_user");
+		if (!loggedInUser) return null;
+		return JSON.parse(loggedInUser) as UserInfo;
+	}
+
+	public setLoggedInUser(user: UserInfo) {
+		localStorage.setItem("logined_user", JSON.stringify(user));
+	}
+
+	public removeLoggedInUser() {
+		localStorage.removeItem("logined_user");
 	}
 }

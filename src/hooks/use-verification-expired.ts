@@ -19,7 +19,6 @@ function getRemainingOtpTime(expireAt: number): string {
 
 function useVerifycationExpired(durationInSeconds: number) {
     const expireTimeRef = useRef<number>(createOtpExpireTime({ durationInSeconds }));
-    const currentTime = Date.now()
     const [timeLeft, setTimeLeft] = useState<string>(
         getRemainingOtpTime(expireTimeRef.current)
     );
@@ -53,4 +52,4 @@ function useVerifycationExpired(durationInSeconds: number) {
     };
 }
 
-export {useVerifycationExpired, createOtpExpireTime, getRemainingOtpTime }
+export { createOtpExpireTime, getRemainingOtpTime, useVerifycationExpired };

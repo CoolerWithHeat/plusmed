@@ -757,6 +757,13 @@
 			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi"
 		},
 		"linkedDevices": {
+			"all": {
+				"titleAccount": "Hisob",
+				"titleAppearance": "Tashqi ko‘rinish",
+				"titleNotifications": "Bildirishnomalar",
+				"titleDisplay": "Ko‘rinish",
+				"titleDevices": "Qurilmalar"
+			},
 			"devices": {
 				"title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
 				"description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
@@ -862,6 +869,10 @@
 					"bloodPressurePlaceholder": "56",
 					"saveButton": "Saqlash"
 				}
+			},
+			"gender" : {
+				"man":"Erkak",
+				"women":"Ayol"
 			}
 		},
 		"feedbacks": {
@@ -871,7 +882,8 @@
 			"feedback_text": "Sharh",
 			"created_date": "Yaratilgan sana",
 			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
-			"empty_title": "Sharhlar topilmadi"
+			"empty_title": "Sharhlar topilmadi", 
+			"public_feedbacks": "Ommaviy fikrlar"
 		},
 		"prescriptions": {
 			"title": "Mening retseptlarim",

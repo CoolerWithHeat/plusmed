@@ -97,7 +97,7 @@ export function ConfirmationStep({
           type="button"
           variant="outline"
           onClick={onCancel}
-          className="w-full !bg-white hover:!bg-gray-100 border border-primary rounded-xl h-12 text-primary font-montserrat font-semibold text-base"
+          className="w-full !bg-background hover:!bg-gray-100 border border-primary rounded-xl h-12 text-primary font-montserrat font-semibold text-base"
         >
           {t("common.back")}
         </Button>

@@ -65,10 +65,10 @@ const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({
     <div className="space-y-4">
       <div 
         ref={tabsContainerRef} 
-        className="relative flex gap-1 bg-gray-100 rounded-xl p-1 w-fit"
+        className="relative flex gap-1 bg-gray-100 rounded-xl p-1 w-fit dark:bg-gray-800"
       >
         <div 
-          className="absolute top-1 h-[calc(100%-0.5rem)] bg-white rounded-lg transition-all duration-300" 
+          className="absolute top-1 h-[calc(100%-0.5rem)] bg-background rounded-lg transition-all duration-300 dark:bg-gray-600" 
           style={{ 
             width: activeTabIndicatorStyle.width, 
             left: activeTabIndicatorStyle.left 
@@ -85,7 +85,7 @@ const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({
             onClick={() => handleTabClick(tab.value)}
             className={`
               relative px-5 py-2 text-sm whitespace-nowrap 
-              ${activeTab === tab.value ? "text-black" : "text-gray-500"}
+              ${activeTab === tab.value ? "text-black dark:text-white" : "text-gray-500 dark:text-gray-400"}
             `}
           >
             {tab.label}

@@ -2085,28 +2085,28 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 					<Showcase title="Toast">
 						<div className="flex flex-col gap-3">
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast("My first toast")}
 							>
 								Default toast
 							</Button>
 
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast.warning("My first toast")}
 							>
 								Warning toast
 							</Button>
 
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast.error("My first toast")}
 							>
 								Error toast
 							</Button>
 
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast.info("My first toast")}
 							>
 								Info toast

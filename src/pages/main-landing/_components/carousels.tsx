@@ -67,7 +67,7 @@ export default function Carousels({
 										search: `?profession=${specialty.code}`,
 									})
 								}
-								className="w-[120px] h-[125px] rounded-xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4"
+								className="w-[120px] h-[125px] rounded-xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4 dark:border-gray-600"
 							>
 								<CardContent className="p-0 flex flex-col items-center justify-between h-full">
 									<div className="w-10 h-10  flex items-center justify-center rounded-full transition-colors duration-300">
@@ -95,12 +95,12 @@ export default function Carousels({
 						<CarouselPrevious
 							iconSize={20}
 							variant={"customizable"}
-							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,15%)] hover:bg-[hsl(348,81%,20%)] text-gray-200 shadow-none hover:shadow-none rounded-full"
 						/>
 						<CarouselNext
 							iconSize={20}
 							variant={"customizable"}
-							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] hover:bg-[hsl(348,81%,90%)] shadow-none hover:shadow-none rounded-full"
+							className="static translate-y-0 w-10 h-10 p-0 bg-[hsl(348,81%,15%)] hover:bg-[hsl(348,81%,20%)] text-gray-200 shadow-none hover:shadow-none rounded-full"
 						/>
 					</div>
 				) : (
@@ -108,12 +108,12 @@ export default function Carousels({
 						<CarouselPrevious
 							iconSize={24}
 							variant={"customizable"}
-							className="left-0 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+							className="left-0 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,15%)] text-gray-200 shadow-none hover:shadow-none rounded-full py-5"
 						/>
 						<CarouselNext
 							iconSize={24}
 							variant={"customizable"}
-							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] shadow-none hover:shadow-none rounded-full py-5"
+							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,15%)] text-gray-200 shadow-none hover:shadow-none rounded-full py-5"
 						/>
 					</>
 				)}

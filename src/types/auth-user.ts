@@ -1,8 +1,8 @@
 import type { UserRole } from "@/config/configure-route";
 
-export type ActivityType = "Councellor" | "Doctor";
+export type ActivityType = "Councellor" | "Doctor" | string;
 
-export type Speciality = "Gynecologist" | "Pediatrician";
+export type Speciality = "Gynecologist" | "Pediatrician" | string;
 
 export type DoctorEducationLevel =
 	| "doctor"
@@ -49,4 +49,14 @@ export interface UserInfo {
 	isOTPVerified: boolean;
 
 	message?: string;
+
+	isOffline: boolean;
+
+	education: string;
+	workPlaces: string;
+
+	doctorEducationLevelsMap: Array<{
+		value: string;
+		label: string;
+	}>
 }

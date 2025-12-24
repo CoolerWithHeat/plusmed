@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +19,6 @@ import { buttonVariants } from "@/lib/helpers/button-variants";
 import { cn } from "@/lib/utils";
 import { useFont } from "@/providers/font-provider";
 import { useTheme } from "@/providers/theme-provider";
-import { useTranslation } from "react-i18next";
 
 const appearanceFormSchema = z.object({
 	theme: z.enum(["light", "dark"]),
@@ -28,7 +28,7 @@ const appearanceFormSchema = z.object({
 type AppearanceFormValues = z.infer<typeof appearanceFormSchema>;
 
 export function AppearanceForm() {
-	  const { t } = useTranslation();
+	const { t } = useTranslation();
 	const { font, setFont } = useFont();
 	const { theme, setTheme } = useTheme();
 
@@ -47,8 +47,7 @@ export function AppearanceForm() {
 		if (data.font !== font) setFont(data.font);
 		if (data.theme !== theme) setTheme(data.theme);
 
-
-        console.log(data)
+		console.log(data);
 	}
 
 	return (
@@ -59,7 +58,9 @@ export function AppearanceForm() {
 					name="font"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>{t("dashboard.linkedDevices.appearance.font.label")}</FormLabel>
+							<FormLabel>
+								{t("dashboard.linkedDevices.appearance.font.label")}
+							</FormLabel>
 							<div className="relative w-max">
 								<FormControl>
 									<select
@@ -91,8 +92,12 @@ export function AppearanceForm() {
 					name="theme"
 					render={({ field }) => (
 						<FormItem>
-							<FormLabel>{t("dashboard.linkedDevices.appearance.theme.label")}</FormLabel>
-							<FormDescription>{t("dashboard.linkedDevices.appearance.theme.description")}</FormDescription>
+							<FormLabel>
+								{t("dashboard.linkedDevices.appearance.theme.label")}
+							</FormLabel>
+							<FormDescription>
+								{t("dashboard.linkedDevices.appearance.theme.description")}
+							</FormDescription>
 							<FormMessage />
 							<RadioGroup
 								onValueChange={field.onChange}
@@ -106,15 +111,15 @@ export function AppearanceForm() {
 										</FormControl>
 										<div className="items-center rounded-md border-2 border-muted p-1 hover:border-accent">
 											<div className="space-y-2 rounded-sm bg-[#ecedef] p-2">
-												<div className="space-y-2 rounded-md bg-white p-2 shadow-xs">
+												<div className="space-y-2 rounded-md bg-background p-2 shadow-xs">
 													<div className="h-2 w-[80px] rounded-lg bg-[#ecedef]" />
 													<div className="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
 												</div>
-												<div className="flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs">
+												<div className="flex items-center space-x-2 rounded-md bg-background p-2 shadow-xs">
 													<div className="h-4 w-4 rounded-full bg-[#ecedef]" />
 													<div className="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
 												</div>
-												<div className="flex items-center space-x-2 rounded-md bg-white p-2 shadow-xs">
+												<div className="flex items-center space-x-2 rounded-md bg-background p-2 shadow-xs">
 													<div className="h-4 w-4 rounded-full bg-[#ecedef]" />
 													<div className="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
 												</div>
@@ -146,7 +151,9 @@ export function AppearanceForm() {
 												</div>
 											</div>
 										</div>
-										<span className="block w-full p-2 text-center font-normal">{t("dashboard.linkedDevices.appearance.theme.dark")}</span>
+										<span className="block w-full p-2 text-center font-normal">
+											{t("dashboard.linkedDevices.appearance.theme.dark")}
+										</span>
 									</FormLabel>
 								</FormItem>
 							</RadioGroup>
@@ -154,7 +161,9 @@ export function AppearanceForm() {
 					)}
 				/>
 
-				<Button type="submit">{t("dashboard.linkedDevices.appearance.submit")}</Button>
+				<Button type="submit">
+					{t("dashboard.linkedDevices.appearance.submit")}
+				</Button>
 			</form>
 		</Form>
 	);
