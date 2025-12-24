@@ -35,7 +35,7 @@ export function ExpertCard({
 }: ExpertCardProps) {
 	const { t } = useTranslation();
 	const isLeader = expertInfo?.isLeader;
-	
+
 	return (
 		<div
 			{...rest}
@@ -47,10 +47,12 @@ export function ExpertCard({
 			<div className="flex gap-3">
 				<div className="relative shrink-0">
 					{isLeader && <LeaderBadge />}
-					<Avatar className={cn(
-						"w-16 h-16 rounded-2xl",
-						isLeader && "ring-2 ring-primary ring-offset-2"
-					)}>
+					<Avatar
+						className={cn(
+							"w-16 h-16 rounded-2xl",
+							isLeader && "ring-2 ring-primary ring-offset-2",
+						)}
+					>
 						<AvatarImage
 							src={expertInfo?.profileImageUrl}
 							alt={expertInfo?.fullName}
@@ -67,7 +69,10 @@ export function ExpertCard({
 				</div>
 				<div className="flex-1 flex flex-col justify-center min-w-0">
 					<div className="flex items-center justify-between gap-2">
-						<h3 className="text-base font-semibold text-gray-900 truncate dark:text-foreground" title={expertInfo.fullName}>
+						<h3
+							className="text-base font-semibold text-gray-900 truncate dark:text-foreground"
+							title={expertInfo.fullName}
+						>
 							{expertInfo?.fullName}
 						</h3>
 						<div className="flex items-center gap-1 text-red-500 font-semibold shrink-0">

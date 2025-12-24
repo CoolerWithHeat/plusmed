@@ -28,8 +28,14 @@ export function TimeSlotSelection({
 	lastUpdatedDate,
 }: TimeSlotSelectionProps) {
 	const { t } = useTranslation();
-	const { openAppointmentDialog, setAppointmentDialogDate, setAppointmentDialogTimeSlot } = useDialogStore();
-	const { auth: { isAuthenticated } } = useAuthStore();
+	const {
+		openAppointmentDialog,
+		setAppointmentDialogDate,
+		setAppointmentDialogTimeSlot,
+	} = useDialogStore();
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
 
 	const handleTimeSlotClick = (time: string) => {
@@ -65,13 +71,13 @@ export function TimeSlotSelection({
 							mode="single"
 							selected={selectedDate}
 							disabled={{ before: new Date() }}
-						onSelect={(date) => {
-							if (date) {
-								onSelectDate(date);
-								setAppointmentDialogDate(date);
-								setSelectedTimeSlot(null);
-							}
-						}}
+							onSelect={(date) => {
+								if (date) {
+									onSelectDate(date);
+									setAppointmentDialogDate(date);
+									setSelectedTimeSlot(null);
+								}
+							}}
 							className="rounded-xl border border-gray-200 dark:border-gray-600 shadow-sm p-3 w-full inline-block"
 						/>
 					</div>

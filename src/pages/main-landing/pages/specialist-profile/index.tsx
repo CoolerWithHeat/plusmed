@@ -1,6 +1,7 @@
 import { AxiosError } from "axios";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
+import PageWrapper from "@/components/common/page-wrapper";
 import { FullScreenLoader } from "@/components/loader";
 import { initialPaginationParams } from "@/constants/pagination";
 import { AuthModalProvider } from "@/providers/auth/auth-modal-provider";
@@ -13,7 +14,6 @@ import UserProfile from "./_components/profile-details";
 import { RelatedSpecialists } from "./_components/related-specialists";
 import BreadcrumbDoctors from "./_components/specialist-breadcrumb";
 import { useDoctorStore } from "./_store/doctor-store";
-import PageWrapper from "@/components/common/page-wrapper";
 
 const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
@@ -47,7 +47,6 @@ const SpecialistsAccountPage = () => {
 
 		if (!specialityCodes?.length) return;
 
-		
 		mutateAsync({
 			pageSize: +initialPaginationParams.pageSize,
 			date: formatDateDDMMYYYY(new Date()),
@@ -77,7 +76,7 @@ const SpecialistsAccountPage = () => {
 			<PageWrapper>
 				<div className="container mx-auto space-y-4">
 					<BreadcrumbDoctors />
-					<UserProfile doctorId={id as string}/>
+					<UserProfile doctorId={id as string} />
 					<DoctorAbout />
 					<DoctorRating />
 					<DoctorReviews />

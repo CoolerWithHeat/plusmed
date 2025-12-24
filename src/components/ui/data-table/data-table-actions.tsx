@@ -1,33 +1,33 @@
-import type { Row } from '@tanstack/react-table';
-import type { LucideIcon } from 'lucide-react';
-import { MoreVerticalIcon } from 'lucide-react';
-import { Button } from '../button';
+import type { Row } from "@tanstack/react-table";
+import type { LucideIcon } from "lucide-react";
+import { MoreVerticalIcon } from "lucide-react";
+import { Button } from "../button";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from '../dropdown-menu';
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "../dropdown-menu";
 
 export interface DataTableAction<T> {
 	label: string;
 	icon: LucideIcon;
 	onClick: (row: T, index?: number) => void;
-	variant?: 'default' | 'destructive';
+	variant?: "default" | "destructive";
 }
 
 interface DataTableActionsProps<T> {
 	row: Row<T>;
 	actions: DataTableAction<T>[];
-	variant?: 'inline' | 'dropdown';
+	variant?: "inline" | "dropdown";
 }
 
 export const DataTableActions = <T,>({
 	row,
 	actions,
-	variant = 'inline',
+	variant = "inline",
 }: DataTableActionsProps<T>) => {
-	if (variant === 'dropdown') {
+	if (variant === "dropdown") {
 		return (
 			<DropdownMenu>
 				<DropdownMenuTrigger onClick={(e) => e.stopPropagation()} asChild>
@@ -54,9 +54,9 @@ export const DataTableActions = <T,>({
 									action.onClick(row.original, row.index);
 								}}
 								className={
-									action.variant === 'destructive'
-										? 'text-destructive focus:text-destructive'
-										: ''
+									action.variant === "destructive"
+										? "text-destructive focus:text-destructive"
+										: ""
 								}
 							>
 								<Icon className="mr-2 h-4 w-4" />
@@ -73,7 +73,7 @@ export const DataTableActions = <T,>({
 		<div className="flex items-center gap-3">
 			{actions.map((action, index) => {
 				const Icon = action.icon;
-				const isDestructive = action.variant === 'destructive';
+				const isDestructive = action.variant === "destructive";
 				return (
 					<Button
 						key={index}
@@ -85,8 +85,8 @@ export const DataTableActions = <T,>({
 						size="icon"
 						className={
 							isDestructive
-								? 'size-9 cursor-pointer rounded-full text-destructive hover:bg-destructive/10 hover:text-destructive'
-								: 'cursor-pointer rounded-full text-primary hover:bg-primary/10 hover:text-primary'
+								? "size-9 cursor-pointer rounded-full text-destructive hover:bg-destructive/10 hover:text-destructive"
+								: "cursor-pointer rounded-full text-primary hover:bg-primary/10 hover:text-primary"
 						}
 						variant="outline"
 						type="button"

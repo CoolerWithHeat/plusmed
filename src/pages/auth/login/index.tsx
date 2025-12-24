@@ -90,9 +90,7 @@ export default function LoginPage() {
 					return;
 				}
 
-				if (
-					result.statusName === StatusCodeEnum.user_device_not_verified
-				) {
+				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
 					toast.success(result?.message || "Device not verified");
 					navigate("/auth/verify-sms");
 				}
@@ -111,10 +109,7 @@ export default function LoginPage() {
 					{
 						onError: (err) => {
 							if (err instanceof AxiosError) {
-								if (
-									err.response?.data?.statusName ===
-									StatusCodeEnum.internal_error
-								) {
+								if (err.response?.data?.statusName === StatusCodeEnum.internal_error) {
 									toast.error(err.response?.data?.error || "Doctor not registered");
 
 									return;
@@ -130,9 +125,7 @@ export default function LoginPage() {
 					return;
 				}
 
-				if (
-					result.statusName === StatusCodeEnum.user_device_not_verified
-				) {
+				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
 					toast.success(result?.message || "Device not verified");
 					// login bganda otiw kk.
 					navigate("/auth/verify-sms");

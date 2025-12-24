@@ -1,28 +1,28 @@
-import '@react-pdf-viewer/core/lib/styles/index.css';
+import "@react-pdf-viewer/core/lib/styles/index.css";
 import {
 	highlightPlugin,
 	MessageIcon,
-	Trigger,
 	type RenderHighlightContentProps,
 	type RenderHighlightsProps,
 	type RenderHighlightTargetProps,
-} from '@react-pdf-viewer/highlight';
-import '@react-pdf-viewer/highlight/lib/styles/index.css';
-import { toolbarPlugin } from '@react-pdf-viewer/toolbar';
-import '@react-pdf-viewer/toolbar/lib/styles/index.css';
-import { ChevronRight, Plus } from 'lucide-react';
-import { Fragment, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { FullScreenLoader } from '../loader';
-import { Textarea } from '../ui/textarea';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
-import DocumentViewerToolbar from './components/document-toolbar';
-import NotesSidebar from './components/notes-sidebar';
-import PdfLoading from './components/pdf-loading';
-import './styles/customize-pdf-view.css';
-import type { DocumentNote } from './types/note';
-import { Button } from '../ui/button';
-import { Viewer, Worker } from '@react-pdf-viewer/core';
+	Trigger,
+} from "@react-pdf-viewer/highlight";
+import "@react-pdf-viewer/highlight/lib/styles/index.css";
+import { toolbarPlugin } from "@react-pdf-viewer/toolbar";
+import "@react-pdf-viewer/toolbar/lib/styles/index.css";
+import { ChevronRight, Plus } from "lucide-react";
+import { Fragment, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FullScreenLoader } from "../loader";
+import { Textarea } from "../ui/textarea";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
+import DocumentViewerToolbar from "./components/document-toolbar";
+import NotesSidebar from "./components/notes-sidebar";
+import PdfLoading from "./components/pdf-loading";
+import "./styles/customize-pdf-view.css";
+import { Viewer, Worker } from "@react-pdf-viewer/core";
+import { Button } from "../ui/button";
+import type { DocumentNote } from "./types/note";
 
 interface GlobalPdfViewerProps {
 	fileUrl: string;
@@ -37,16 +37,16 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 	fileUrl,
 	isLoading,
 	initialPage = 1,
-	containerClass = '',
+	containerClass = "",
 	enabledSelection = true, // Default to true for backward compatibility
 	onMessageSelection,
 }) => {
 	const toolbarPluginInstance = toolbarPlugin();
-	const [message, setMessage] = useState('');
+	const [message, setMessage] = useState("");
 	const noteElements: Map<number, HTMLElement> = new Map();
 	const [notes, setNotes] = useState<DocumentNote[]>([]);
 	const [scale, setScale] = useState<number>(1.2);
-	const [searchQuery, setSearchQuery] = useState('');
+	const [searchQuery, setSearchQuery] = useState("");
 
 	const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 	let noteId = notes.length;
@@ -54,7 +54,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 
 	const renderHighlightContent = (props: RenderHighlightContentProps) => {
 		const addNote = () => {
-			if (message !== '') {
+			if (message !== "") {
 				const note: DocumentNote = {
 					id: ++noteId,
 					content: message,
@@ -64,8 +64,8 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 					createdAt: new Date(),
 				};
 				setNotes(notes.concat([note]));
-				setMessage('');
-				setSearchQuery('');
+				setMessage("");
+				setSearchQuery("");
 				props.cancel();
 			}
 		};
@@ -94,7 +94,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 						onClick={props.cancel}
 						className="h-8 px-3 text-xs"
 					>
-						{t('Bekor qilish')}
+						{t("Bekor qilish")}
 					</Button>
 					<Button
 						variant="default"
@@ -103,7 +103,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 						className="h-8 px-3 text-xs gap-1"
 					>
 						<Plus />
-						{t('Saqlash')}
+						{t("Saqlash")}
 					</Button>
 				</div>
 			</div>
@@ -120,7 +120,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 				style={{
 					left: `${selectionRegion.left}%`,
 					top: `${selectionRegion.top + selectionRegion.height}%`,
-					transform: 'translate(0, 8px)',
+					transform: "translate(0, 8px)",
 				}}
 				className="absolute flex items-center gap-2 bg-background dark:bg-gray-800 p-1 rounded-md shadow-sm z-[1001] border border-gray-200 dark:border-gray-700"
 			>
@@ -145,7 +145,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 								{t("Ai yordamchidan so'rash")}
 							</Button>
 						</TooltipTrigger>
-						<TooltipContent>{t('AI bilan suhbatlash')}</TooltipContent>
+						<TooltipContent>{t("AI bilan suhbatlash")}</TooltipContent>
 					</Tooltip>
 				</div>
 			</div>
@@ -164,7 +164,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 								style={Object.assign(
 									{},
 									{
-										background: 'yellow',
+										background: "yellow",
 										opacity: 0.4,
 									},
 									props.getCssProperties(area, props.rotation),
@@ -262,4 +262,4 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 	);
 };
 
-export default GlobalPdfViewer
+export default GlobalPdfViewer;

@@ -1,5 +1,5 @@
+import type { TFunction } from "i18next";
 import { Bell, Monitor, NetworkIcon, Palette, Wrench } from "lucide-react";
-import type {TFunction} from "i18next";
 import { useTranslation } from "react-i18next";
 
 import { Outlet } from "react-router-dom";
@@ -8,10 +8,9 @@ import { Separator } from "@/components/ui/separator";
 import { Main } from "./_components/main";
 // import { SidebarNav } from "./_components/sidebar-nav";
 
-
 export const getSidebarNavItems = (t: TFunction) => [
 	{
-		title:  t("dashboard.linkedDevices.all.titleAccount"),
+		title: t("dashboard.linkedDevices.all.titleAccount"),
 		href: "/dashboard/settings/account",
 		icon: <Wrench size={18} />,
 	},
@@ -39,7 +38,7 @@ export const getSidebarNavItems = (t: TFunction) => [
 
 export default function SettingsPage() {
 	const { t } = useTranslation();
-		// const sidebarNavItems = getSidebarNavItems(t);
+	// const sidebarNavItems = getSidebarNavItems(t);
 	return (
 		<Main fixed className="bg-background rounded-lg">
 			<div className="space-y-3">
@@ -58,7 +57,6 @@ export default function SettingsPage() {
 				<div className="flex w-full overflow-y-hidden">
 					<Outlet />
 				</div>
-				
 			</div>
 		</Main>
 	);

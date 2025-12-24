@@ -1,9 +1,9 @@
 import { Clock, Info, Mail, MapPin, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import CommonMap from "@/components/common/maps/common-map";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Card } from "@/components/ui/card";
 import { mapConfig } from "@/config/map-config";
-import PageWrapper from "@/components/common/page-wrapper";
 
 export default function Contacsts() {
 	const { t } = useTranslation();

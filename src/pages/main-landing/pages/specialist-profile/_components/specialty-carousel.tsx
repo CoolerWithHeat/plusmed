@@ -24,7 +24,6 @@ interface SpecialtyCarouselProps {
 	setCarouselApi?: (api: CarouselApi) => void;
 }
 
-
 export function SpecialtyCarousel({
 	specialties,
 	selectedSpecialtyId,
@@ -77,7 +76,7 @@ export function SpecialtyCarousel({
 									"w-[120px] h-[125px] rounded-xl border transition-all duration-300 cursor-pointer group py-4",
 									selectedSpecialtyId === specialty.id
 										? "border-primary bg-primary/5 shadow-md"
-										: "border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background"
+										: "border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background",
 								)}
 							>
 								<CardContent className="p-0 flex flex-col items-center justify-between h-full">

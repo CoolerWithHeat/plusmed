@@ -1,8 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { localeMap } from "@/config/i18n-config";
 import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
+import { SettingsService } from "@/services/_authenticated/settings";
+import { getAuthToken } from "@/utils/token-service";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -23,6 +26,8 @@ export const useLanguageChange = (callback: () => void) => {
 	}, [callback]);
 };
 
+const { useChangeLanguage } = new SettingsService();
+
 export const LanguageSelector = ({
 	className,
 	handleChangeLanguageFunc,
@@ -36,6 +41,8 @@ export const LanguageSelector = ({
 		console.log(storedLanguage, i18n.language, "--- get local storage");
 		return storedLanguage || "en-US";
 	});
+
+	const { mutateAsync } = useChangeLanguage();
 
 	useEffect(() => {
 		const langStore = localStorage.getItem("language");
@@ -53,7 +60,9 @@ export const LanguageSelector = ({
 
 	const handleChangeLanguage = useCallback(
 		(value: "en-US" | "ru-RU" | "uz-UZ") => {
-			console.log(value);
+			if (getAuthToken()) {
+				mutateAsync({ language: localeMap[value] });
+			}
 
 			i18n.changeLanguage(value);
 			localStorage.setItem("language", value);
@@ -78,32 +87,43 @@ export const LanguageSelector = ({
 					`flex gap-1 w-12 h-8 rounded-md cursor-pointer 
      items-center justify-center border 
      transition-all duration-200 ease-in-out
-     hover:bg-primary/50`,
+     hover:bg-primary/10 dark:hover:bg-primary/20
+     border-border dark:border-border-dark
+     bg-background dark:bg-background-dark
+     hover:shadow-sm dark:hover:shadow-md`,
 					className,
 				)}
 			>
 				<div className="flex items-center justify-center">
 					<FlagComponent
-						className="w-7 h-7 rounded-lg"
+						className="w-7 h-7 rounded-lg shadow-sm"
 						country={selectedLanguage?.countryCode}
 						countryName={selectedLanguage?.label}
 					/>
 				</div>
 			</DropdownMenuTrigger>
-			<DropdownMenuContent className="min-w-10 rounded-sm" align="center">
+			<DropdownMenuContent
+				className="min-w-24 rounded-md border shadow-lg dark:shadow-xl"
+				align="center"
+				sideOffset={5}
+			>
 				<DropdownMenuGroup>
 					{LANGUAGES.map((lang) => (
 						<DropdownMenuItem
 							key={lang.countryCode}
 							className={cn(
 								"flex w-full focus:text-primary cursor-pointer rounded-sm items-center justify-start outline-none",
-								currentLanguage === lang.value ? "text-primary" : "text-black",
+								"px-3 py-2",
+								"hover:bg-accent dark:hover:bg-accent-dark",
+								"transition-colors duration-150",
+								currentLanguage === lang.value
+									? "text-primary bg-primary/10 dark:bg-primary/20 dark:text-primary-light"
+									: "text-foreground dark:text-foreground-dark",
+								"focus:bg-accent dark:focus:bg-accent-dark focus:text-primary dark:focus:text-primary-light",
 							)}
 							onClick={() => handleChangeLanguage(lang.value)}
 						>
-							<div className="flex w-full items-center justify-start gap-2">
-								<p className="text-sm">{t(lang.label)}</p>
-							</div>
+							<p className="text-sm font-medium">{t(lang.label)}</p>
 						</DropdownMenuItem>
 					))}
 				</DropdownMenuGroup>

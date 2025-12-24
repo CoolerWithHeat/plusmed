@@ -1,7 +1,4 @@
-import { Button } from '@/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import type { ToolbarPlugin, ToolbarSlot } from '@react-pdf-viewer/toolbar';
+import type { ToolbarPlugin, ToolbarSlot } from "@react-pdf-viewer/toolbar";
 import {
 	ChevronsDown,
 	ChevronsUp,
@@ -9,7 +6,23 @@ import {
 	Maximize2,
 	ZoomInIcon,
 	ZoomOutIcon,
-} from 'lucide-react';
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuGroup,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
+
 interface Props {
 	toolbarPluginInstance: ToolbarPlugin;
 }

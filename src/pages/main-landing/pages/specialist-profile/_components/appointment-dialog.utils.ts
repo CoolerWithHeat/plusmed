@@ -2,8 +2,18 @@ import type { TFunction } from "i18next";
 import { TIME_SLOT_INTERVAL_MINUTES } from "./appointment-dialog.constants";
 
 const MONTH_KEYS = [
-	"jan", "feb", "mar", "apr", "may", "jun",
-	"jul", "aug", "sep", "oct", "nov", "dec"
+	"jan",
+	"feb",
+	"mar",
+	"apr",
+	"may",
+	"jun",
+	"jul",
+	"aug",
+	"sep",
+	"oct",
+	"nov",
+	"dec",
 ] as const;
 
 const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"] as const;
@@ -54,7 +64,7 @@ export const generateTimeSlots = (selectedDate: Date | null): string[] => {
 	const slots: string[] = [];
 	const now = new Date();
 	const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-	
+
 	const isToday =
 		selectedDate &&
 		selectedDate.getDate() === today.getDate() &&
@@ -66,15 +76,21 @@ export const generateTimeSlots = (selectedDate: Date | null): string[] => {
 
 	for (let hour = 0; hour < 24; hour++) {
 		for (let minute = 0; minute < 60; minute += TIME_SLOT_INTERVAL_MINUTES) {
-			if (isToday && (hour < currentHour || (hour === currentHour && minute <= currentMinute))) {
+			if (
+				isToday &&
+				(hour < currentHour || (hour === currentHour && minute <= currentMinute))
+			) {
 				continue;
 			}
-			
+
 			const startHour = hour.toString().padStart(2, "0");
 			const startMinute = minute.toString().padStart(2, "0");
-			const endMinute = (minute + TIME_SLOT_INTERVAL_MINUTES).toString().padStart(2, "0");
-			const endHour = minute === 30 ? (hour + 1).toString().padStart(2, "0") : startHour;
-			
+			const endMinute = (minute + TIME_SLOT_INTERVAL_MINUTES)
+				.toString()
+				.padStart(2, "0");
+			const endHour =
+				minute === 30 ? (hour + 1).toString().padStart(2, "0") : startHour;
+
 			slots.push(`${startHour}:${startMinute} - ${endHour}:${endMinute}`);
 		}
 	}
@@ -97,7 +113,6 @@ export const generateAvailableDates = (referenceDate?: Date | null): Date[] => {
 	const today = new Date();
 	today.setHours(0, 0, 0, 0);
 
-	
 	for (let day = 1; day <= lastDay.getDate(); day++) {
 		const date = new Date(year, month, day);
 		if (date >= today) {
@@ -105,7 +120,6 @@ export const generateAvailableDates = (referenceDate?: Date | null): Date[] => {
 		}
 	}
 
-	
 	if (dates.length === 0) {
 		const nextMonth = month + 1;
 		const nextYear = nextMonth > 11 ? year + 1 : year;

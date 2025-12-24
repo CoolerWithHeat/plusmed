@@ -7,3 +7,9 @@ export const i18nConfig = {
 };
 
 export type ILocales = (typeof locales)[number];
+
+export const localeMap = {
+	"uz-UZ": "uz",
+	"ru-RU": "ru",
+	"en-US": "en",
+};

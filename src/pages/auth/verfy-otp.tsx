@@ -2,7 +2,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { Input } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Button } from "@/components/ui/button";
 import {
 	Form,
@@ -11,23 +13,23 @@ import {
 	FormItem,
 	FormMessage,
 } from "@/components/ui/form";
-import { type IOtpValidationSchema, verifyOtpSchema } from "./otp/schema";
+import { useVerifycationExpired } from "@/hooks/use-verification-expired";
 import { VerifyOtpService } from "@/services/auth/otp";
-import { setAuthToken } from "@/utils/token-service";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { useAuthStore } from "@/stores/auth-store";
 import { handleVerifyOtpSubmitUtil } from "@/utils/auth";
-import { useVerifycationExpired } from "@/hooks/use-verification-expired";
-import { toast } from "sonner";
-import PageWrapper from "@/components/common/page-wrapper";
+import { setAuthToken } from "@/utils/token-service";
+import { type IOtpValidationSchema, verifyOtpSchema } from "./otp/schema";
 
 const { useVerifyOtp, useResetOtp } = new VerifyOtpService();
-const { clear, saveUserInfo } = new TempRegisteredUserStorage()
+const { clear, saveUserInfo } = new TempRegisteredUserStorage();
 
 const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-	const { auth: { setAccessToken } } = useAuthStore()
+	const {
+		auth: { setAccessToken },
+	} = useAuthStore();
 
 	const { timeLeft, isExpired, restart } = useVerifycationExpired(150);
 
@@ -60,8 +62,8 @@ const VerfyOtp = () => {
 	async function onResetOtpSubmit() {
 		try {
 			await resetOtpMutateAsync({
-			  mobileNumber: mobileNumber,
-			  recaptchaToken: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
+				mobileNumber: mobileNumber,
+				recaptchaToken: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
 			});
 
 			restart();
@@ -71,12 +73,15 @@ const VerfyOtp = () => {
 		}
 	}
 
-
-	const [descriptionStart, descriptionEnd] = t('auth.verfy_otp.text', { returnObjects: true }) as string[]
+	const [descriptionStart, descriptionEnd] = t("auth.verfy_otp.text", {
+		returnObjects: true,
+	}) as string[];
 
 	return (
 		<PageWrapper className="max-w-350 xl:w-350 mx-auto p-0 flex flex-col space-y-3">
-			<h3 className="text-xl font-semibold leading-6">{t("auth.verfy_otp.title")}</h3>
+			<h3 className="text-xl font-semibold leading-6">
+				{t("auth.verfy_otp.title")}
+			</h3>
 			<p className="text-xs font-medium text-foreground">
 				{descriptionStart}{" "}
 				<span className="text-primary">
@@ -120,19 +125,17 @@ const VerfyOtp = () => {
 						</Button>
 					</div>
 				</form>
-				{
-					isExpired && (
-						<Button
-							size={"xl"}
-							className="w-full rounded-xl text-base font-semibold"
-							variant={"ghost"}
-							onClick={() => onResetOtpSubmit()}
-							type={"button"}
-						>
-							{t("auth.verfy_otp.resend_code")}
-						</Button>
-					)
-				}
+				{isExpired && (
+					<Button
+						size={"xl"}
+						className="w-full rounded-xl text-base font-semibold"
+						variant={"ghost"}
+						onClick={() => onResetOtpSubmit()}
+						type={"button"}
+					>
+						{t("auth.verfy_otp.resend_code")}
+					</Button>
+				)}
 			</Form>
 		</PageWrapper>
 	);

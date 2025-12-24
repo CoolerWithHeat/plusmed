@@ -1,23 +1,23 @@
 export function useFormatBytes(
-  bytes: number,
-  opts: {
-    decimals?: number;
-    sizeType?: 'accurate' | 'normal';
-  } = {},
+	bytes: number,
+	opts: {
+		decimals?: number;
+		sizeType?: "accurate" | "normal";
+	} = {},
 ) {
-  if (!bytes) {
-    return;
-  }
+	if (!bytes) {
+		return;
+	}
 
-  const { decimals = 0, sizeType = 'normal' } = opts;
+	const { decimals = 0, sizeType = "normal" } = opts;
 
-  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
-  const accurateSizes = ['Bytes', 'KiB', 'MiB', 'GiB', 'TiB'];
-  if (bytes === 0) return '0 Byte';
-  const i = Math.floor(Math.log(bytes) / Math.log(1024));
-  return `${(bytes / 1024 ** i).toFixed(decimals)} ${
-    sizeType === 'accurate'
-      ? (accurateSizes[i] ?? 'Bytest')
-      : (sizes[i] ?? 'Bytes')
-  }`;
+	const sizes = ["Bytes", "KB", "MB", "GB", "TB"];
+	const accurateSizes = ["Bytes", "KiB", "MiB", "GiB", "TiB"];
+	if (bytes === 0) return "0 Byte";
+	const i = Math.floor(Math.log(bytes) / Math.log(1024));
+	return `${(bytes / 1024 ** i).toFixed(decimals)} ${
+		sizeType === "accurate"
+			? (accurateSizes[i] ?? "Bytest")
+			: (sizes[i] ?? "Bytes")
+	}`;
 }

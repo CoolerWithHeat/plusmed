@@ -30,6 +30,7 @@
 	"common": {
 		"loading": "Загрузка...",
 		"cancel": "Отменить",
+		"delete": "Удалить",
 		"back": "Назад",
 		"continue": "Продолжить",
 		"confirm": "Подтвердить",
@@ -882,6 +883,51 @@
 				}
 			}
 		},
+		"paymentHistory": {
+			"patient": "Пациент",
+			"amount": "Сумма",
+			"event": "Событие",
+			"paymentMode": "Способ оплаты",
+			"cardNumber": "Номер карты",
+			"date": "Дата",
+			"status": "Статус",
+			"transactionType": "Тип транзакции",
+			"description": "Описание",
+			"totalBalance": "Общий баланс",
+			"withdrawableBalance": "Доступный баланс",
+			"currency": "сум",
+			"empty_title": "Платежи не найдены",
+			"empty_description": "У вас пока нет истории платежей",
+			"selectType": "Выберите тип",
+			"selectStatus": "Выберите статус",
+			"allTypes": "Все типы",
+			"allStatuses": "Все статусы",
+			"deposit": "Пополнение",
+			"withdrawal": "Вывод средств",
+			"payment": "Платеж",
+			"events": {
+				"REFUND": "Возврат",
+				"PAYMENT": "Платеж",
+				"WITHDRAWAL": "Вывод",
+				"DEPOSIT": "Пополнение"
+			},
+			"statuses": {
+				"COMPLETE": "Завершено",
+				"PENDING": "В ожидании",
+				"FAILED": "Неудачно",
+				"CANCELLED": "Отменено"
+			},
+			"dateRange": "Период времени",
+			"selectDateRange": "Выберите период",
+			"allTime": "Всё время",
+			"today": "Сегодня",
+			"yesterday": "Вчера",
+			"last7days": "Последние 7 дней",
+			"last30days": "Последние 30 дней",
+			"last3months": "Последние 3 месяца",
+			"last6months": "Последние 6 месяцев",
+			"lastYear": "Последний год"
+		},
 		"prescriptions": {
 			"title": "Мои рецепты",
 			"doctor": "Доктор Клаус Хайсс",
@@ -916,6 +962,15 @@
 		"onlineConsultation": "Онлайн консультация",
 		"cardNumberCopied": "Номер карты скопирован!",
 		"addNewCard": "Добавить новую карту",
+		"pendingVerification": "Ожидает подтверждения",
+		"edit": "Редактировать",
+		"delete": "Удалить",
+		"editCard": "Редактировать карту",
+		"deleteCardTitle": "Удалить карту",
+		"deleteCardDescription": "Вы уверены, что хотите удалить карту {{cardName}}? Это действие нельзя отменить.",
+		"cardNotActivated": "Ваша карта не активирована",
+		"pleaseActivateCard": "Пожалуйста, активируйте её",
+		"enterCode": "Введите код",
 		"insuranceCard": "Страховая карта APEX",
 		"cardName": "Название карты",
 		"cardNamePlaceholder": "Введите название карты",
@@ -945,12 +1000,16 @@
 			"transitAccountRequired": "Транзитный счет обязателен",
 			"addCardFailed": "Не удалось добавить карту",
 			"verificationFailed": "Ошибка подтверждения",
-			"resendFailed": "Не удалось отправить код повторно"
+			"resendFailed": "Не удалось отправить код повторно",
+			"editCardFailed": "Не удалось отредактировать карту",
+			"removeCardFailed": "Не удалось удалить карту"
 		},
 		"success": {
 			"insuranceCardAdded": "Страховая карта успешно добавлена",
 			"cardVerified": "Карта успешно подтверждена",
-			"codeSent": "Код подтверждения отправлен"
+			"codeSent": "Код подтверждения отправлен",
+			"cardUpdated": "Карта успешно обновлена",
+			"cardRemoved": "Карта успешно удалена"
 		}
 	},
 	"auth": {

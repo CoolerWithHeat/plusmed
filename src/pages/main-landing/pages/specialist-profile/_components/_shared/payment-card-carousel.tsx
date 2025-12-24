@@ -31,7 +31,6 @@ interface PaymentCardCarouselProps {
 	className?: string;
 }
 
-
 export function PaymentCardCarousel({
 	totalCost = 0,
 	onTopUp,
@@ -54,17 +53,11 @@ export function PaymentCardCarousel({
 				<CarouselContent className="-ml-2 h-[200px]">
 					{cards.map((card) => (
 						<CarouselItem key={card.id} className="pl-2">
-							<PaymentCard
-								card={card}
-								totalCost={totalCost}
-								onTopUp={onTopUp}
-							/>
+							<PaymentCard card={card} totalCost={totalCost} onTopUp={onTopUp} />
 						</CarouselItem>
 					))}
 					<CarouselItem className="pl-2">
-						<AddNewCardButton
-							onClick={() => navigate("/dashboard/credit-cards")}
-						/>
+						<AddNewCardButton onClick={() => navigate("/dashboard/credit-cards")} />
 					</CarouselItem>
 				</CarouselContent>
 			</Carousel>
@@ -80,7 +73,7 @@ export function PaymentCardCarousel({
 						}}
 						className={cn(
 							"w-2.5 h-2.5 rounded-full transition-all",
-							currentSlide === index ? "bg-primary w-5" : "bg-gray-300"
+							currentSlide === index ? "bg-primary w-5" : "bg-gray-300",
 						)}
 					/>
 				))}
@@ -95,7 +88,11 @@ interface PaymentCardProps {
 	onTopUp?: () => void;
 }
 
-export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) {
+export function PaymentCard({
+	card,
+	totalCost = 0,
+	onTopUp,
+}: PaymentCardProps) {
 	const { t } = useTranslation();
 
 	return (
@@ -138,7 +135,6 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 interface AddNewCardButtonProps {
 	onClick?: () => void;
 }
-
 
 export function AddNewCardButton({ onClick }: AddNewCardButtonProps) {
 	const { t } = useTranslation();

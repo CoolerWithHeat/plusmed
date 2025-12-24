@@ -1,5 +1,5 @@
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/stores/auth-store";
 import { removeAuthToken, removeRefreshToken } from "@/utils/token-service";
 import { ConfirmDialog } from "./confirm-dialog";
@@ -18,15 +18,15 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
 		// Clear auth store state
 		auth.reset();
 		auth.setIsAuthenticated(false);
-		
+
 		// Clear all auth tokens
 		removeAuthToken();
 		removeRefreshToken();
-		
+
 		// Clear user info from localStorage
 		localStorage.removeItem("logined_user");
 		localStorage.removeItem("tempRegistredUser");
-		
+
 		// Navigate to login page
 		navigate("/auth/login", { replace: true });
 	};

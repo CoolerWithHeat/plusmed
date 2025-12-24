@@ -1,10 +1,19 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components";
 import { ChevronRight, Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from "@/components";
 
-const DrugInstructionAccordion = ({data}: {data: { title: string, body: string }[]}) => {
-    const { t } = useTranslation()
-    
+const DrugInstructionAccordion = ({
+	data,
+}: {
+	data: { title: string; body: string }[];
+}) => {
+	const { t } = useTranslation();
+
 	return (
         <div className="space-y-4 my-8">
             <h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
@@ -41,18 +50,20 @@ const DrugInstructionAccordion = ({data}: {data: { title: string, body: string }
         transition-all duration-700 ease-out
         data-[state=open]:max-h-[1000px] data-[state=open]:opacity-100
         data-[state=closed]:max-h-0 data-[state=closed]:opacity-0"
-                        >
-                            <div className="text-sm text-muted-foreground leading- pt-4 font-montserrat font-medium">
-                                {
-                                    ins.body?.length ? ins.body : <Minus className="text-primary text-xl" />
-                                }
-                            </div>
-                        </AccordionContent>
-                    </AccordionItem>
-                ))}
-            </Accordion>
-        </div>
+						>
+							<div className="text-sm text-muted-foreground leading- pt-4 font-montserrat font-medium">
+								{ins.body?.length ? (
+									ins.body
+								) : (
+									<Minus className="text-primary text-xl" />
+								)}
+							</div>
+						</AccordionContent>
+					</AccordionItem>
+				))}
+			</Accordion>
+		</div>
 	);
 };
 
-export default DrugInstructionAccordion
+export default DrugInstructionAccordion;

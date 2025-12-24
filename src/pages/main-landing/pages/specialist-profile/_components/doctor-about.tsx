@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useDoctorStore } from "../_store/doctor-store";
 
-export default function DoctorAbout({ className }: {className?: string}) {
+export default function DoctorAbout({ className }: { className?: string }) {
 	const { t } = useTranslation();
 	const { selectedDoctor } = useDoctorStore();
 

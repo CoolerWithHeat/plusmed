@@ -32,7 +32,11 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 	return (
 		<>
 			<div className="p-1 md:hidden">
-				<Select defaultValue={items[0].href} value={val} onValueChange={handleSelect}>
+				<Select
+					defaultValue={items[0].href}
+					value={val}
+					onValueChange={handleSelect}
+				>
 					<SelectTrigger className="h-12 sm:w-48">
 						<SelectValue placeholder="Theme" />
 					</SelectTrigger>

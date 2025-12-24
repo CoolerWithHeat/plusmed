@@ -9,8 +9,8 @@ import UserProfile from "@/pages/main-landing/pages/specialist-profile/_componen
 import { useDoctorStore } from "@/pages/main-landing/pages/specialist-profile/_store/doctor-store";
 import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
-import { DoctorFeedbacks } from "./_components/feedbacks";
 import { Documents } from "./_components/documents";
+import { DoctorFeedbacks } from "./_components/feedbacks";
 
 const { useFetchDoctorInfo } = new DoctorsAPI();
 
@@ -49,15 +49,15 @@ const DoctorInformationPage = () => {
 		throw new Error(error.response?.data?.message || "An error occurred");
 	}
 
-    return (
-        <PageWrapper className="relative space-y-4 bg-background rounded-lg">
-            <UserProfile doctorId={id as string} className="p-6"/>
-            <Documents doctorId={id as string} />
-            <DoctorAbout className="px-4"/>
-            <DoctorRating className="px-4" canBringToDoctorFeedback={false}/>
-            <DoctorFeedbacks className="px-4"/>
-        </PageWrapper>
-    );
+	return (
+		<PageWrapper className="relative space-y-4 bg-background rounded-lg">
+			<UserProfile doctorId={id as string} className="p-6" />
+			<Documents doctorId={id as string} />
+			<DoctorAbout className="px-4" />
+			<DoctorRating className="px-4" canBringToDoctorFeedback={false} />
+			<DoctorFeedbacks className="px-4" />
+		</PageWrapper>
+	);
 };
 
 export default DoctorInformationPage;

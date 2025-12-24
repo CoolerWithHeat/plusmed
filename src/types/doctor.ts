@@ -37,7 +37,7 @@ export interface Doctor {
 	platform: "ANDROID" | "IOS" | string;
 	lastUpdatedDate: string;
 	clientOs: string; // Could be parsed as number if always numeric version
-	mobileNumber?: string
+	mobileNumber?: string;
 }
 
 // For better type safety with known values:

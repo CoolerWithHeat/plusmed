@@ -1,6 +1,7 @@
 import { AxiosError } from "axios";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { H2 } from "@/components/typography";
@@ -12,12 +13,11 @@ import { DoctorsAPI } from "@/services/docstors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
-import { useNavigate } from "react-router-dom";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
 
 export default function DoctorsPage() {
-	const navigate = useNavigate()
+	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchQuery, setSearchQuery] = useState<string>("");
