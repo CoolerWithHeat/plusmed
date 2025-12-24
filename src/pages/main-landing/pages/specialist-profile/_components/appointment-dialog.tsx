@@ -3,48 +3,31 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
-import {
-  Carousel,
-  type CarouselApi,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import type { CarouselApi } from "@/components/ui/carousel";
 import {
   Dialog,
   DialogClose,
   DialogContent,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Textarea } from "@/components/ui/textarea";
 import { LANGUAGES } from "@/constants/locale";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
-import { cn } from "@/lib/utils";
-import { userCards } from "@/mock-data";
 import { DoctorsAPI, type TariffCard } from "@/services/docstors";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useDialogStore } from "../_store/dialog-store";
 import { useDoctorStore } from "../_store/doctor-store";
-import { PaymentCardCarousel, TopUpDialog } from "./_shared";
-import {
-  APPOINTMENT_DURATION_OPTIONS,
-  CAROUSEL_ITEM_CLASSES,
-  CAROUSEL_NAV_BUTTON_CLASSES,
-} from "./appointment-dialog.constants";
 import type {
   AppointmentDialogProps,
   AppointmentStep,
   ButtonLabels,
 } from "./appointment-dialog.types";
+import { generateAvailableDates } from "./appointment-dialog.utils";
 import {
-  formatDayShort,
-  formatMonthShort,
-  generateAvailableDates,
-  isSameDay,
-} from "./appointment-dialog.utils";
+  ConfirmationStep,
+  SpecialtySelectionStep,
+  TimeSelectionStep,
+} from "./appointment-steps";
 import { DoctorInfoCard } from "./doctor-info-card";
-import { SpecialtyCarousel } from "./specialty-carousel";
 import { useTimeSlotAvailability } from "./use-time-slot-availability";
 
 const { useGetTopSpecialities } = new SpecialitiesAPI();
@@ -283,321 +266,59 @@ export default function AppointmentDialog({
     />
   );
 
-  const renderTimeSelectionStep = () => (
-    <>
-      <div className="px-5 pb-4">
-        <p className="text-sm text-gray-500 font-montserrat mb-3">
-          {t("landing-parts.doctor-profile.consultation-language")}
-        </p>
-        <div className="flex items-center justify-between">
-          <div className="flex gap-2">
-            {doctorLanguages.length > 0 ? (
-              doctorLanguages.map((lang) => (
-                <img
-                  key={lang.value}
-                  src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
-                  alt={lang.label}
-                  className="w-7 h-7 p-1 bg-[#EDEDED] rounded-full object-cover"
-                />
-              ))
-            ) : (
-              <span className="text-sm text-gray-400">
-                No languages specified
-              </span>
-            )}
-          </div>
-          <div className="flex flex-col items-end gap-1">
-            {hasDiscount && (
-              <p className="font-montserrat text-sm text-gray-400 line-through">
-                {oldPrice.toLocaleString()} UZS
-              </p>
-            )}
-            <p className="font-semibold font-montserrat text-base text-[#000D24]">
-              {consultationPrice}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="px-5 pb-6 overflow-hidden">
-        <Carousel
-          className="w-full"
-          opts={{ align: "start", slidesToScroll: 1 }}
-        >
-          <CarouselPrevious
-            iconSize={24}
-            variant="customizable"
-            className={cn(
-              CAROUSEL_NAV_BUTTON_CLASSES.base,
-              "left-0 md:-left-4"
-            )}
-          />
-          <CarouselNext
-            iconSize={24}
-            variant="customizable"
-            className={cn(
-              CAROUSEL_NAV_BUTTON_CLASSES.base,
-              "right-0 md:-right-2"
-            )}
-          />
-          <CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
-            {loadingTariffs ? (
-              [1, 2, 3].map((index) => (
-                  <CarouselItem key={index} className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-1/3 min-w-0")}>
-                    <div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
-                      <div className="h-4 w-16 bg-gray-300 rounded"></div>
-                      <div className="h-3 w-12 bg-gray-300 rounded"></div>
-                      <div className="h-4 w-20 bg-gray-300 rounded"></div>
-                    </div>
-                  </CarouselItem>
-                ))
-            ) : consultationPlans.length === 0 ? (
-              <div className="text-center py-6 text-gray-500">No tariff plans available</div>
-            ) : (
-              consultationPlans.map((plan) => (
-                <CarouselItem
-                  key={plan.id}
-                  className={cn(CAROUSEL_ITEM_CLASSES.item, "basis-1/3 min-w-0")}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPlan(String(plan.id))}
-                    className={cn(
-                      "w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
-                      selectedPlan === String(plan.id)
-                        ? "bg-primary text-white"
-                        : "bg-[#FFE4EA] text-primary"
-                    )}
-                  >
-                    <p className="font-bold font-montserrat text-sm mb-2">
-                      {plan.name}
-                    </p>
-                    <p className="text-sm font-montserrat font-medium mb-3">
-                      {plan.timeName}
-                    </p>
-                    <p className="font-bold font-montserrat text-sm">
-                      {plan.price.toLocaleString()} so'm
-                    </p>
-                  </button>
-                </CarouselItem>
-              ))
-            )}
-          </CarouselContent>
-        </Carousel>
-      </div>
-
-      <div className="px-5 pb-4 overflow-hidden">
-        <Carousel
-          className="w-full"
-          opts={{ align: "start", slidesToScroll: 1 }}
-        >
-          <CarouselPrevious
-            iconSize={20}
-            variant="customizable"
-            className={cn(
-              CAROUSEL_NAV_BUTTON_CLASSES.small,
-              "left-0 md:-left-4"
-            )}
-          />
-          <CarouselNext
-            iconSize={20}
-            variant="customizable"
-            className={cn(
-              CAROUSEL_NAV_BUTTON_CLASSES.small,
-              "right-0 md:-right-2"
-            )}
-          />
-          <CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
-            {availableDates.map((date) => {
-              const isSelected = isSameDay(selectedAppointmentDate, date);
-              return (
-                <CarouselItem
-                  key={date.toISOString()}
-                  className={cn(
-                    CAROUSEL_ITEM_CLASSES.item,
-                    "basis-1/5 min-w-0"
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAppointmentDialogDate(date);
-                      backendOnSelectDate(date);
-                    }}
-                    className={cn(
-                      "w-full py-2 px-1 rounded-2xl text-center transition-all",
-                      isSelected
-                        ? "bg-primary text-white"
-                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                    )}
-                  >
-                    <p className="text-xs font-medium font-montserrat">
-                      {formatMonthShort(date, t)}
-                    </p>
-                    <p className="text-xl font-bold font-montserrat">
-                      {date.getDate()}
-                    </p>
-                    <p className="text-xs font-montserrat">
-                      {formatDayShort(date, t)}
-                    </p>
-                  </button>
-                </CarouselItem>
-              );
-            })}
-          </CarouselContent>
-        </Carousel>
-      </div>
-
-      <div className="px-5 pb-4">
-        <div className="grid grid-cols-3 gap-2 max-h-[200px] overflow-y-auto">
-          {timeSlots.map((slot) => {
-            const isSelected = appointmentTimeSlot === slot.time;
-            return (
-              <button
-                key={slot.time}
-                type="button"
-                disabled={slot.isBooked}
-                onClick={() => {
-                  setAppointmentDialogTimeSlot(slot.time);
-                  localSetSelectedTimeSlot?.(slot.time);
-                }}
-                className={cn(
-                  "py-3 px-2 rounded-xl text-center transition-all border-1 font-montserrat text-sm font-medium",
-                  slot.isBooked
-                    ? "bg-red-50 text-red-400 border-red-200 cursor-not-allowed opacity-60"
-                    : isSelected
-                    ? "bg-primary text-white border-primary"
-                    : "bg-white text-[#000D24] border-primary hover:bg-primary/5"
-                )}
-              >
-                {slot.time}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </>
-  );
-
-  const renderSpecialtySelectionStep = () => (
-    <>
-      <div className="px-5 pb-4">
-        <h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">
-          {t("landing-parts.doctor-profile.select-specialty")}
-        </h4>
-        <div className="relative">
-          <SpecialtyCarousel
-            specialties={specialties}
-            selectedSpecialtyId={selectedSpecialtyId}
-            isLoading={isLoadingSpecialties}
-            onSelectSpecialty={setSelectedSpecialtyId}
-          />
-        </div>
-      </div>
-
-      <div className="px-5 pb-4">
-        <h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">
-          {t("landing-parts.doctor-profile.symptoms-description")}
-        </h4>
-        <Textarea
-          placeholder={t("landing-parts.doctor-profile.symptoms-placeholder")}
-          value={symptomsDescription}
-          onChange={(e) => setSymptomsDescription(e.target.value)}
-          className="min-h-[120px] resize-none"
-        />
-      </div>
-
-      <div className="px-5 pb-6">
-        <div className="grid grid-cols-4 gap-2">
-          {APPOINTMENT_DURATION_OPTIONS.map((duration) => (
-            <button
-              key={duration}
-              type="button"
-              onClick={() => setSelectedDuration(duration)}
-              className={cn(
-                "py-2 px-2 rounded-2xl text-center transition-all border-2 font-montserrat text-sm font-medium",
-                selectedDuration === duration
-                  ? "bg-primary text-white border-primary"
-                  : "bg-white text-black border-gray-200 hover:bg-[#06D6A0]/5"
-              )}
-            >
-              {duration} {t("landing-parts.doctor-profile.minute")}
-            </button>
-          ))}
-        </div>
-      </div>
-    </>
-  );
-
-  const renderConfirmationStep = () => {
-    
-    const selectedTariff = consultationPlans.find((plan) => String(plan.id) === selectedPlan);
-    
-    
-    const consultationDuration = selectedTariff?.duration || selectedDuration;
-    const totalCost = (selectedTariff?.price && selectedTariff.price > 0) 
-      ? selectedTariff.price 
-      : (selectedDoctor?.fee || 0) * consultationDuration;
-
-    return (
-      <div className="px-5 pb-4">
-        <div className="mb-6 p-4 bg-primary rounded-xl border border-blue-primary">
-          <p className="text-sm text-white font-montserrat leading-relaxed">
-            {t("landing-parts.doctor-profile.consultation-cost-message", {
-              duration: consultationDuration,
-              amount: totalCost.toLocaleString(),
-            })}
-          </p>
-        </div>
-
-        <h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-4">
-          {t("landing-parts.doctor-profile.select-card")}
-        </h4>
-
-        <PaymentCardCarousel
-          totalCost={totalCost}
-          onTopUp={() => setIsTopUpDialogOpen(true)}
-          carouselApi={cardsCarouselApi}
-          setCarouselApi={setCardsCarouselApi}
-          currentSlide={currentCardSlide}
-          onSlideChange={setCurrentCardSlide}
-          cards={userCards}
-        />
-
-        <TopUpDialog
-          open={isTopUpDialogOpen}
-          onOpenChange={setIsTopUpDialogOpen}
-        />
-
-      <div className="mt-6 flex flex-col gap-3">
-        <Button
-          type="button"
-          onClick={handleContinue}
-          className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-semibold text-base"
-        >
-          {t("landing-parts.doctor-profile.book-appointment")}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={handleCancel}
-          className="w-full !bg-white hover:!bg-gray-100 border border-primary rounded-xl h-12 text-primary font-montserrat font-semibold text-base"
-        >
-          {t("common.back")}
-        </Button>
-      </div>
-    </div>
-    );
-  };
-
   const renderStepContent = () => {
     switch (currentStep) {
       case "select-time":
-        return renderTimeSelectionStep();
+        return (
+          <TimeSelectionStep
+            doctorLanguages={doctorLanguages}
+            consultationPrice={consultationPrice}
+            hasDiscount={!!hasDiscount}
+            oldPrice={oldPrice}
+            consultationPlans={consultationPlans}
+            loadingTariffs={loadingTariffs}
+            selectedPlan={selectedPlan}
+            setSelectedPlan={setSelectedPlan}
+            availableDates={availableDates}
+            selectedAppointmentDate={selectedAppointmentDate}
+            setAppointmentDialogDate={setAppointmentDialogDate}
+            backendOnSelectDate={backendOnSelectDate}
+            timeSlots={timeSlots}
+            appointmentTimeSlot={appointmentTimeSlot}
+            setAppointmentDialogTimeSlot={setAppointmentDialogTimeSlot}
+            localSetSelectedTimeSlot={localSetSelectedTimeSlot}
+          />
+        );
       case "select-specialty":
-        return renderSpecialtySelectionStep();
+        return (
+          <SpecialtySelectionStep
+            specialties={specialties}
+            selectedSpecialtyId={selectedSpecialtyId}
+            isLoadingSpecialties={isLoadingSpecialties}
+            setSelectedSpecialtyId={setSelectedSpecialtyId}
+            symptomsDescription={symptomsDescription}
+            setSymptomsDescription={setSymptomsDescription}
+            selectedDuration={selectedDuration}
+            setSelectedDuration={setSelectedDuration}
+          />
+        );
       case "confirm-booking":
-        return renderConfirmationStep();
+        return (
+          <ConfirmationStep
+            consultationPlans={consultationPlans}
+            selectedPlan={selectedPlan}
+            selectedDuration={selectedDuration}
+            doctorFee={selectedDoctor?.fee || 0}
+            cardsCarouselApi={cardsCarouselApi}
+            setCardsCarouselApi={setCardsCarouselApi}
+            currentCardSlide={currentCardSlide}
+            setCurrentCardSlide={setCurrentCardSlide}
+            isTopUpDialogOpen={isTopUpDialogOpen}
+            setIsTopUpDialogOpen={setIsTopUpDialogOpen}
+            onContinue={handleContinue}
+            onCancel={handleCancel}
+          />
+        );
       default:
         return null;
     }

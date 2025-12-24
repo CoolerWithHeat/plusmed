@@ -283,7 +283,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 
 				{step === "form" ? (
 					<form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-						{/* Card Preview Carousel */}
 						{!isInsurance && (
 							<div className="relative">
 								<Carousel
