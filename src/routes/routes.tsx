@@ -89,7 +89,7 @@ const CompanyRegistration = lazy(
 	() => import("@/pages/main-landing/pages/company-registration"),
 );
 
-export const routes: RouteConfig[] = [
+export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/components-view",
 		element: <ComponentsView />,

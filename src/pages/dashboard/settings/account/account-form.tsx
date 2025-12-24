@@ -95,7 +95,10 @@ export function AccountForm() {
 										dialogOpen={imageCropperOpen}
 										setDialogOpen={setImageCropperOpen}
 										selectedFile={selectedFile}
-										setSelectedFile={setSelectedFile}
+										setSelectedFile={(file) => {
+											setSelectedFile(file);
+											field.onChange(file);
+										}}
 									/>
 								) : (
 									<Avatar

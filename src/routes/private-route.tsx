@@ -16,12 +16,14 @@ export function PrivateRoute({
 	allowedRoles = [],
 	isComingSoon = false,
 	isMaintenance = false,
-	requiresAuth = false,
+	requiresAuth = true,
 	children,
 }: PrivateRouteProps) {
 	const {
 		auth: { isAuthenticated, user },
 	} = useAuthStore();
+
+	console.log(isAuthenticated, "isAuthenticated");
 
 	if (isMaintenance) {
 		return <Maintenance />;

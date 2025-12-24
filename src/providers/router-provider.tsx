@@ -6,7 +6,7 @@ import NotFoundError from "@/pages/errors/not-found-error";
 import { ErrorBoundaryLayout } from "@/providers/error-boundary-layout";
 import { SuspenseLayout } from "@/providers/suspense-layout";
 import { PrivateRoute } from "@/routes/private-route";
-import { routes } from "@/routes/routes";
+import { applicationRoutes } from "@/routes/routes";
 import { AuthService } from "@/services/auth/log-in";
 import { useAuthStore } from "@/stores/auth-store";
 import { renderRoutes } from "@/utils/auth/route-renderer";
@@ -24,9 +24,7 @@ export function RouterProvider() {
 		if (user) setUser(user);
 	}, [user]);
 
-	const filteredRoutes = renderRoutes(routes, userRole).filter(Boolean);
-
-	console.log(filteredRoutes, 'filteredRoutes');
+	const filteredRoutes = renderRoutes(applicationRoutes, userRole).filter(Boolean);
 
 	return (
 		<Router>

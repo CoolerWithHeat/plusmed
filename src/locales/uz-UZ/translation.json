@@ -19,7 +19,7 @@
 		"documents": "Mening hujjatlarim",
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
-		"settings": "Sozlamalar", 
+		"settings": "Sozlamalar",
 		"feedbacks": "Mening fikrlarim"
 	},
 	"actions": {
@@ -731,6 +731,8 @@
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Qabulga yozilish",
+		"region": "Hudud",
 		"general": {
 			"hello": "Salom",
 			"height": "Bo‘y",
@@ -839,7 +841,7 @@
 					"required": "Iltimos, ismingizni kiriting.",
 					"min2": "Ism kamida 2 ta belgidan iborat bo‘lishi kerak.",
 					"max30": "Ism 30 tadan uzun bo‘lmasligi kerak.",
-					"placeholderText" : "Sanani belgilang"
+					"placeholderText": "Sanani belgilang"
 				},
 				"dob": {
 					"label": "Tug‘ilgan sana",
@@ -849,19 +851,41 @@
 				"submit": "Hisobni yangilash"
 			}
 		},
-		"doctors": {
-			"title": "Shifokorlar"
-		},
-		"schedule-appointment": "Qabulga yozilish",
-		"region": "Hudud", 
 		"feedbacks": {
-			"patient_name": "Mijoz ismi", 
-			"doctor_name": "Shifokor ismi", 
-			"rating": "Rating", 
+			"patient_name": "Mijoz ismi",
+			"doctor_name": "Shifokor ismi",
+			"rating": "Rating",
 			"feedback_text": "Sharh",
-			"created_date": "Yaratilgan sana", 
-			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas", 
+			"created_date": "Yaratilgan sana",
+			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
 			"empty_title": "Sharhlar topilmadi"
+		},
+		"prescriptions": {
+			"title": "Mening retseptlarim",
+			"doctor": "Doktor Klaus Xayss",
+			"diagnosisTitle": "Tashxis",
+			"diagnosisDesc": "Qabulga yozuv muvaffaqiyatli bekor qilindi",
+			"medicine": "Paratsetamol",
+			"dosageLabel": "Dozasi",
+			"startDateLabel": "Boshlanish sanasi",
+			"durationLabel": "Davomiyligi",
+			"durationValue": "hafta",
+			"prescriptionsForm": {
+				"newButton": "+ Yangi retsept",
+				"title": "Retsept qo‘shish",
+				"doctorNameLabel": "Shifokor ismi",
+				"doctorNamePlaceholder": "Pedro Duarte",
+				"diagnosisLabel": "Asosiy tashxis",
+				"diagnosisPlaceholder": "masalan: To‘liq ko‘rish qobiliyatini yo‘qotish",
+				"medicineLabel": "Dori vositalari",
+				"medicinePlaceholder": "masalan: Paratsetamol",
+				"dosageLabel": "Dozasi",
+				"dosagePlaceholder": "Son kiriting",
+				"timeLabel": "Qabul qilish vaqti",
+				"startDateLabel": "Sana",
+				"cancelButton": "Bekor qilish",
+				"saveButton": "O‘zgarishlarni saqlash"
+			}
 		}
 	},
 	"creditCards": {

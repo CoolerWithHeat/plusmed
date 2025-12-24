@@ -77,7 +77,7 @@ const SpecialistsAccountPage = () => {
 			<PageWrapper>
 				<div className="container mx-auto space-y-4">
 					<BreadcrumbDoctors />
-					<UserProfile />
+					<UserProfile doctorId={id as string}/>
 					<DoctorAbout />
 					<DoctorRating />
 					<DoctorReviews />
