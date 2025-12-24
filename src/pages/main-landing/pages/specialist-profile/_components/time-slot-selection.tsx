@@ -48,8 +48,6 @@ export function TimeSlotSelection({
 		openAppointmentDialog(selectedDate, time);
 	};
 
-	console.log(timeSlots, selectedDate);
-
 	return (
 		<div className="w-full">
 			<div className="flex flex-col bg-background rounded-2xl w-full h-fit p-4 px-6">
@@ -84,7 +82,7 @@ export function TimeSlotSelection({
 						/>
 					</div>
 
-					<div className="flex-1 w-full max-h-[580px] overflow-y-auto p-2">
+					<div className="flex-1 w-full max-h-[580px] overflow-y-auto">
 						{timeSlots.length > 0 ? (
 							<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
 								{timeSlots.map((slot) => {

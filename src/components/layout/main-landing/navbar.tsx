@@ -21,6 +21,7 @@ import { Logo } from "../../common/logo";
 import { Button } from "../../ui/button";
 import { LanguageSelector } from "../language-selector";
 import { UserMenu } from "../main-dashboard/user-menu";
+import { cn } from "@/lib/utils";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 
@@ -171,15 +172,15 @@ export const Navbar = () => {
 									onClick={() =>
 										setActiveIndex((prev) => ({ ...prev, activetedIdx: route.href }))
 									}
-									className="relative px-4 py-1 text-sm text-foreground font-semibold block"
+									className={cn("relative px-4 py-1 text-sm font-semibold block dark:text-white", activeIndex.activetedIdx === route.href && "text-white", activeIndex.pointerActivatedIdx && "text-black")}
 								>
-									<span className="relative z-20">{route.label}</span>
+									<span className="relative z-20 inline-block">{route.label}</span>
 								</Link>
 								{(activeIndex.activetedIdx === route.href ||
 									activeIndex.pointerActivatedIdx === route.href) && (
 									<motion.div
 										layoutId="active"
-										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)] dark:bg-[hsl(0,0%,14%)]"
+										className={cn("absolute inset-[-4px] rounded-md", activeIndex.activetedIdx === route.href ? "bg-primary" : "bg-[hsl(0,0%,93%)]", "dark:bg-[hsl(0,0%,14%)]")}
 										style={{ zIndex: 10 }}
 										transition={{
 											type: "spring",

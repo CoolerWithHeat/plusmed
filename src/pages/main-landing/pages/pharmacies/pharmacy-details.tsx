@@ -69,7 +69,7 @@ export default function PharmacyPage() {
 
 				<div className="flex flex-row justify-between items-center">
 					<h1 className="font-sans font-semibold text-xl">{data?.data?.name}</h1>
-					<p className="font-sans text-sm text-[#000D2480]">
+					<p className="font-sans text-sm text-muted-foreground">
 						{t("landing-parts.pharmacies-details.updated")}{" "}
 						<span>
 							{data?.data?.lastUpdatedDate

@@ -33,7 +33,7 @@ export default function ScrollToTop() {
 					: "opacity-0 invisible translate-y-11",
 			)}
 		>
-			<div className="relative w-12 h-12 rounded-full bg-background dark:bg-background transition-colors shadow-xl">
+			<div className="relative w-12 h-12 rounded-full bg-white/95 transition-colors shadow-xl">
 				<ChevronUp
 					className="absolute inset-0 m-auto w-5 h-5 text-primary dark:text-primary"
 					strokeWidth={2.5}
