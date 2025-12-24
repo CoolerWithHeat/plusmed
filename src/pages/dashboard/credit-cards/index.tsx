@@ -5,11 +5,17 @@ import { Copy, Plus } from "lucide-react";
 import { useClipboard } from "@/hooks/use-copy";
 import { AddCardDialog } from "./_components/add-card-dialog";
 import PageWrapper from "@/components/common/page-wrapper";
+import { TopUpDialog } from "@/pages/main-landing/pages/specialist-profile/_components/_shared/top-up-dialog";
 
 export default function CreditsCardsPage() {
 	const { t } = useTranslation();
 	const { copyToClipboard, isCopied } = useClipboard();
 	const [isAddCardDialogOpen, setIsAddCardDialogOpen] = useState(false);
+	const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
+
+	const handleTopUp = (amount: number, method: string) => {
+		console.log("Top up:", amount, method);	
+	};
 
 	return (
 		<PageWrapper className="space-y-6 bg-background rounded-lg px-4">
@@ -35,6 +41,7 @@ export default function CreditsCardsPage() {
 								<div className="text-white">
 									<button
 									type="button"
+									onClick={() => setIsTopUpDialogOpen(true)}
 									className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
 								>
 									{t("creditCards.topUp")}
@@ -86,6 +93,12 @@ export default function CreditsCardsPage() {
 			<AddCardDialog
 				open={isAddCardDialogOpen}
 				onOpenChange={setIsAddCardDialogOpen}
+			/>
+
+			<TopUpDialog
+				open={isTopUpDialogOpen}
+				onOpenChange={setIsTopUpDialogOpen}
+				onSubmit={handleTopUp}
 			/>
 		</PageWrapper>
 	);
