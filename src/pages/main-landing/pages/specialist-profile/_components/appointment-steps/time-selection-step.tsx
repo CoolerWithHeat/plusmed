@@ -259,7 +259,7 @@ export function TimeSelectionStep({
                     ? "bg-red-50 text-red-400 border-red-200 cursor-not-allowed opacity-60"
                     : isSelected
                       ? "bg-primary text-white border-primary"
-                      : "bg-white text-[#000D24] border-primary hover:bg-primary/5"
+                      : "bg-background text-[#000D24] border-primary hover:bg-primary/5"
                 )}
               >
                 {slot.time}

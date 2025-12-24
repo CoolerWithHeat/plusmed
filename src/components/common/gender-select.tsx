@@ -32,7 +32,7 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 			<div className="relative bg-gray-100 dark:bg-gray-800 rounded-md p-1">
 				<div
 					aria-hidden
-					className="absolute inset-y-0.5 left-0.5 rounded-md bg-white dark:bg-gray-700 shadow-sm transform transition-all duration-200 ease-in-out"
+					className="absolute inset-y-0.5 left-0.5 rounded-md bg-background dark:bg-gray-700 shadow-sm transform transition-all duration-200 ease-in-out"
 					style={{
 						width: "calc(50% - 1px)",
 						transform: `translateX(${value === "male" ? 0 : "100%"})`,

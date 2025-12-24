@@ -76,7 +76,7 @@ export function SpecialtySelectionStep({
                 "py-2 px-2 rounded-2xl text-center transition-all border-2 font-montserrat text-sm font-medium",
                 selectedDuration === duration
                   ? "bg-primary text-white border-primary"
-                  : "bg-white text-black border-gray-200 hover:bg-[#06D6A0]/5"
+                  : "bg-background text-black border-gray-200 hover:bg-[#06D6A0]/5"
               )}
             >
               {duration} {t("landing-parts.doctor-profile.minute")}

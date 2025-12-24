@@ -135,7 +135,7 @@ const ENHANCED_COMPONENTS: Components = {
 	table: ({ children, ...props }) => (
 		<div className="my-6 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
 			<table
-				className="w-full border-collapse bg-white dark:bg-gray-900"
+				className="w-full border-collapse bg-background dark:bg-gray-900"
 				{...props}
 			>
 				{children}

@@ -68,7 +68,7 @@ const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({
         className="relative flex gap-1 bg-gray-100 rounded-xl p-1 w-fit dark:bg-gray-800"
       >
         <div 
-          className="absolute top-1 h-[calc(100%-0.5rem)] bg-white rounded-lg transition-all duration-300 dark:bg-gray-600" 
+          className="absolute top-1 h-[calc(100%-0.5rem)] bg-background rounded-lg transition-all duration-300 dark:bg-gray-600" 
           style={{ 
             width: activeTabIndicatorStyle.width, 
             left: activeTabIndicatorStyle.left 
