@@ -20,7 +20,7 @@ function LeaderBadge() {
 	const { t } = useTranslation();
 	return (
 		<div className="absolute -top-3 -right-3 z-10">
-			<div className="bg-primary text-white text-[9px] font-bold w-8 h-8 rounded-full shadow-lg flex items-center justify-center border-2 border-white">
+			<div className="bg-primary text-white text-[9px] font-bold w-8 h-8 rounded-full shadow-lg flex items-center justify-center border-2 border-white dark:bg-background dark:border-background dark:text-primary">
 				{t("common.leader", "Lider")}
 			</div>
 		</div>
@@ -67,7 +67,7 @@ export function ExpertCard({
 				</div>
 				<div className="flex-1 flex flex-col justify-center min-w-0">
 					<div className="flex items-center justify-between gap-2">
-						<h3 className="text-base font-semibold text-gray-900 truncate" title={expertInfo.fullName}>
+						<h3 className="text-base font-semibold text-gray-900 truncate dark:text-foreground" title={expertInfo.fullName}>
 							{expertInfo?.fullName}
 						</h3>
 						<div className="flex items-center gap-1 text-red-500 font-semibold shrink-0">
@@ -76,7 +76,7 @@ export function ExpertCard({
 					</div>
 					<Separator.Root
 						orientation="horizontal"
-						className="h-px bg-gray-200 w-full my-1"
+						className="h-px bg-gray-200 w-full my-1 dark:bg-gray-600"
 					/>
 					<div className="flex gap-1.5 text-xs">
 						<span className="text-gray-500 shrink-0">
@@ -89,7 +89,7 @@ export function ExpertCard({
 								<span
 									key={index}
 									title={el}
-									className="font-medium text-gray-800 truncate"
+									className="font-medium text-gray-800 truncate dark:text-foreground"
 								>
 									{el}
 								</span>
