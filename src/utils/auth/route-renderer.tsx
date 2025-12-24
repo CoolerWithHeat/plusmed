@@ -16,7 +16,6 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 			isMaintenance,
 			requiresAuth = false,
 			children,
-			index = false,
 		} = route;
 
 		// Check if user has access to this route
@@ -27,16 +26,20 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 			return null;
 		}
 
-		const LayoutWrapper = () => {
+		const LayoutWrapper = ({
+			children: routeChildren,
+		}: {
+			children: React.ReactNode;
+		}) => {
 			switch (layout) {
 				case "auth":
-					return <AuthLayout>{element}</AuthLayout>;
+					return <AuthLayout>{routeChildren}</AuthLayout>;
 				case "dashboard":
-					return <DashboardLayout>{element}</DashboardLayout>;
+					return <DashboardLayout>{routeChildren}</DashboardLayout>;
 				case "main-landing":
-					return <MainLandingLayout>{element}</MainLandingLayout>;
+					return <MainLandingLayout>{routeChildren}</MainLandingLayout>;
 				default:
-					return element;
+					return <>{routeChildren}</>;
 			}
 		};
 
@@ -52,10 +55,13 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 							isComingSoon={isComingSoon}
 							isMaintenance={isMaintenance}
 							requiresAuth={requiresAuth}
-						/>
+						>
+							<LayoutWrapper>
+								{element} 
+							</LayoutWrapper>
+						</PrivateRoute>
 					}
 				>
-					<Route index={index} element={<LayoutWrapper />} />
 					{renderRoutes(children, userRole)}
 				</Route>
 			);
@@ -73,7 +79,7 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 						isMaintenance={isMaintenance}
 						requiresAuth={requiresAuth}
 					>
-						<LayoutWrapper />
+						<LayoutWrapper>{element}</LayoutWrapper>
 					</PrivateRoute>
 				}
 			/>
