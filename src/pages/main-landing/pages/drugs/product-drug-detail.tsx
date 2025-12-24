@@ -78,24 +78,24 @@ function ProductDrugDetailPage() {
 								"flex flex-col items-center gap-2 md:flex-row justify-between"
 							}
 						>
-							<div className="h-5 w-64 bg-gray-200 rounded-md py-4" />
-							<div className="h-3 w-48 bg-gray-200 rounded-md py-3" />
+							<div className="h-5 w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
+							<div className="h-3 w-48 bg-gray-200 dark:bg-gray-600 rounded-md py-3" />
 						</div>
 					</div>
 					<div className="grid grid-cols-12 gap-6 items-center">
-						<div className="col-span-12 md:col-span-3 h-80 bg-gray-200 rounded-lg" />
+						<div className="col-span-12 md:col-span-3 h-80 bg-gray-200 dark:bg-gray-600 rounded-lg" />
 						<div className="col-span-12 md:col-span-9 space-y-4">
-							<div className="h-5 w-96 md:w-64 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-56 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-72 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-56 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-60 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-64 bg-gray-200 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-72 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-60 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
 						</div>
 					</div>
 				</div>
 				<div className="w-full px-10">
-					<div className="h-5 w-56 bg-gray-200 rounded-md py-4" />
+					<div className="h-5 w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
 					<AutoInfiniteCarousel dataLength={6}>
 						{Array.from({ length: 10 })?.map((_, idx) => (
 							<CarouselItem
@@ -103,10 +103,10 @@ function ProductDrugDetailPage() {
 								className="pl-10 basis-full sm:basis-1/2 lg:basis-1/6"
 							>
 								<Card className="h-[13rem] col-span-1 flex flex-col p-4 items-center space-y-4">
-									<div className="w-20 h-20 bg-gray-200 rounded-md py-4" />
+									<div className="w-20 h-20 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
 									<div className="space-y-2">
-										<div className="w-48 h-2 bg-gray-200 rounded-md py-2" />
-										<div className="w-48 h-2 bg-gray-200 rounded-md py-2" />
+										<div className="w-48 h-2 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+										<div className="w-48 h-2 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
 									</div>
 								</Card>
 							</CarouselItem>

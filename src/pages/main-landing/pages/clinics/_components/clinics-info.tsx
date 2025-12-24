@@ -5,8 +5,8 @@ import { useClinicsStore } from "../_store/clinics-store";
 
 const SkeletonLoader = () => (
 	<div className="space-y-2">
-		<div className="h-4 w-64 bg-gray-300 rounded animate-pulse" />
-		<div className="h-4 w-52 bg-gray-300 rounded animate-pulse" />
+		<div className="h-4 w-64 bg-gray-300 dark:bg-gray-600 rounded animate-pulse" />
+		<div className="h-4 w-52 bg-gray-300 dark:bg-gray-600 rounded animate-pulse" />
 	</div>
 );
 
@@ -25,11 +25,11 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 				{Array.from({ length: 9 }).map((_, i) => (
 					<div
 						key={i}
-						className="w-full border border-gray-200 h-full rounded-lg p-3 space-y-2"
+						className="w-full border border-gray-200 dark:border-gray-600 h-full rounded-lg p-3 space-y-2"
 					>
 						<SkeletonLoader />
-						<div className="border-t border-gray-200 w-full"></div>
-						<SkeletonLoader />
+						<div className="border-t border-gray-200 dark:border-gray-600 w-full"></div>
+						<SkeletonLoader /> 
 					</div>
 				))}
 			</div>
@@ -58,36 +58,36 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 					<div className="border-t w-full"></div>
 
 					<div className="flex flex-row space-x-9">
-						<p className="text-sm text-[#000D2480]">
+						<p className="text-sm text-foreground">
 							{t("landing-parts.clinics-details.address")}
 						</p>
-						<p className="text-sm">{clinic.address}</p>
+						<p className="text-sm text-muted-foreground">{clinic.address}</p>
 					</div>
 
 					{clinic.phone && (
 						<div className="flex flex-row space-x-6">
-							<p className="text-sm text-[#000D2480]">
+							<p className="text-sm text-foreground">
 								{t("landing-parts.clinics-details.phone-number")}
 							</p>
-							<p className="text-sm">{clinic.phone}</p>
+							<p className="text-sm text-muted-foreground">{clinic.phone}</p>
 						</div>
 					)}
 
 					{clinic.mode && (
 						<div className="flex flex-row space-x-3">
-							<p className="text-sm text-[#000D2480]">
+							<p className="text-sm text-foreground">
 								{t("landing-parts.clinics-details.work-hours")}
 							</p>
-							<p className="text-sm">{clinic.mode}</p>
+							<p className="text-sm text-muted-foreground">{clinic.mode}</p>
 						</div>
 					)}
 
 					{clinic.landmark && (
 						<div className="flex flex-row space-x-4">
-							<p className="text-sm text-[#000D2480]">
+							<p className="text-sm text-foreground">
 								{t("landing-parts.clinics-details.landmark")}
 							</p>
-							<p className="text-sm">{clinic.landmark}</p>
+							<p className="text-sm text-muted-foreground">{clinic.landmark}</p>
 						</div>
 					)}
 				</div>
