@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import type { StatusCodeEnum } from "@/enums/status-code";
 import { apiConfig } from "@/services/axios";
-import type { UpdateDoctorParams } from "@/types/_authentificated/settings";
+import type { UpdateUserChangeParams } from "@/types/_authentificated/settings";
 import type { UserInfo } from "@/types/auth-user";
 
 export interface IUpdateAccount {
@@ -17,7 +17,7 @@ export interface ICommonChangeLanguage {
 
 export class SettingsService {
 	public static async updateAccount(
-		data: Partial<UpdateDoctorParams>,
+		data: Partial<UpdateUserChangeParams>,
 	): Promise<IUpdateAccount> {
 		const response = await apiConfig.put("/doctor", data);
 		return response.data;
@@ -26,7 +26,7 @@ export class SettingsService {
 	public useUpdateDoctorProfile() {
 		return useMutation({
 			mutationKey: ["doctor-profile"],
-			mutationFn: (params: Partial<UpdateDoctorParams>) =>
+			mutationFn: (params: Partial<UpdateUserChangeParams>) =>
 				SettingsService.updateAccount(params),
 		});
 	}
@@ -42,5 +42,18 @@ export class SettingsService {
 			mutationFn: (params: ICommonChangeLanguage) =>
 				SettingsService.changeLanguage(params),
 		});
+	}
+
+	public static async updatePatientInfo(data: Partial<UpdateUserChangeParams>) {
+		const response = await apiConfig.post("/patient/getOrUpdatePatientInformation", data);
+		return response.data;
+	}
+
+	public useUpdatePatientInfo() {
+		return useMutation({
+			mutationKey: ['patient-info'],
+			mutationFn: (params: Partial<UpdateUserChangeParams>) =>
+				SettingsService.updatePatientInfo(params),
+		})
 	}
 }
