@@ -147,7 +147,17 @@ export default function PaymentHistoryPage() {
 					<h1 className="text-2xl font-semibold text-gray-600">
 						{t("navigationLinks.payment-history")}
 					</h1>
-					<RefinerDrawer isLoading={isPending} />
+					<div className="flex items-center gap-2">
+						<Button
+							onClick={() => setIsWithdrawalModalOpen(true)}
+							variant="default"
+							className="h-9"
+						>
+							<Wallet className="mr-2 h-4 w-4" />
+							{t("dashboard.paymentHistory.withdrawal.buttonText")}
+						</Button>
+						<RefinerDrawer isLoading={isPending} />
+					</div>
 				</div>
 
 				{/* Balance Cards */}
@@ -164,7 +174,7 @@ export default function PaymentHistoryPage() {
 						</div>
 					</div>
 					<div className="bg-secondary rounded-lg p-6 text-secondary-foreground border">
-						<div className="flex items-center justify-between mb-4">
+						<div className="flex items-center justify-between">
 							<div>
 								<p className="text-sm opacity-90">
 									{t("dashboard.paymentHistory.withdrawableBalance")}
@@ -176,15 +186,6 @@ export default function PaymentHistoryPage() {
 							</div>
 							<CreditCard size={40} className="opacity-80" />
 						</div>
-						<Button
-							onClick={() => setIsWithdrawalModalOpen(true)}
-							className="w-full"
-							variant="default"
-							size="sm"
-						>
-							<Wallet className="mr-2 h-4 w-4" />
-							{t("dashboard.paymentHistory.withdrawal.buttonText")}
-						</Button>
 					</div>
 				</div>
 
