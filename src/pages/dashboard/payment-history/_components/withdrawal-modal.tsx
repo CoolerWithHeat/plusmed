@@ -83,8 +83,7 @@ export function WithdrawalModal({
 		try {
 			const response = await withdrawalRequest(numericAmount);
 			setStatusText(
-				response?.data ||
-				response?.message ||
+				(typeof response?.data === 'string' ? response.data : response?.message) ||
 					t("dashboard.paymentHistory.withdrawal.successMessage"),
 			);
 			setCurrentStep(STATUS_STEP);
