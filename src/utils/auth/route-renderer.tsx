@@ -3,7 +3,6 @@ import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import type { RouteConfig, UserRole } from "@/config/configure-route";
-import { PrivateRoute } from "@/routes/private-route";
 
 export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 	return routes.map((route) => {
@@ -17,14 +16,6 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 			requiresAuth = false,
 			children,
 		} = route;
-
-		// Check if user has access to this route
-		const hasAccess =
-			roles.includes("guest") || (userRole && roles.includes(userRole));
-
-		if (!hasAccess) {
-			return null;
-		}
 
 		const LayoutWrapper = ({
 			children: routeChildren,
@@ -49,18 +40,9 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 				<Route
 					key={path}
 					path={path}
-					element={
-						<PrivateRoute
-							allowedRoles={roles}
-							isComingSoon={isComingSoon}
-							isMaintenance={isMaintenance}
-							requiresAuth={requiresAuth}
-						>
-							<LayoutWrapper>{element}</LayoutWrapper>
-						</PrivateRoute>
-					}
+					element={<LayoutWrapper>{element}</LayoutWrapper>}
 				>
-					{renderRoutes(children, userRole)}
+					{renderRoutes(children)}
 				</Route>
 			);
 		}
@@ -70,16 +52,7 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 			<Route
 				key={path}
 				path={path}
-				element={
-					<PrivateRoute
-						allowedRoles={roles}
-						isComingSoon={isComingSoon}
-						isMaintenance={isMaintenance}
-						requiresAuth={requiresAuth}
-					>
-						<LayoutWrapper>{element}</LayoutWrapper>
-					</PrivateRoute>
-				}
+				element={<LayoutWrapper>{element}</LayoutWrapper>}
 			/>
 		);
 	});

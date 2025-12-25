@@ -38,7 +38,7 @@ export function ChatArea({
 	return (
 		<div className="flex flex-col h-full bg-background">
 			{/* Header */}
-			<div className="flex items-center gap-3 p-4 bg-card border-b border-border shadow-soft shrink-0">
+			<div className="flex items-center gap-3 p-4 bg-card border-b border-border  shrink-0">
 				<Avatar className="h-10 w-10 ring-2 ring-background">
 					<AvatarImage src={contactAvatar} alt={contactName} />
 					<AvatarFallback className="bg-primary/10 text-primary font-medium">

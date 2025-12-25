@@ -714,7 +714,10 @@
 				"sort-SelectLabel": "Filtered by",
 				"refiner": {
 					"description": "Specialists filter panel",
-					"selectCountry": "Select the manufacturer country"
+					"selectCountry": "Select the manufacturer country",
+					"filterTitle": "Public feedbacks",
+"filterDesc": "Enable this action to view public feedbacks"
+
 				},
 				"sameDrugs": "Same drugs",
 				"instruction": "Instructions",
@@ -760,7 +763,9 @@
 			"cancelled": "Cancelled",
 			"past": "Past",
 			"all": "All",
-			"search": "Search appointments"
+			"search": "Search appointments",
+			"no-appointments":"No tricks",
+			"no-appointments-description" : "There are no tricks for your search"
 		},
 		"linkedDevices": {
 			"all": {
@@ -962,6 +967,10 @@
 				"cancelButton": "Cancel",
 				"saveButton": "Save changes"
 			}
+		},
+		"feedbacks":{
+			"empty_title":"No comments found.",
+			"empty_description": "You don't have any comments yet."
 		}
 	},
 	"creditCards": {
