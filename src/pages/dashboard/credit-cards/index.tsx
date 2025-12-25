@@ -290,8 +290,9 @@ export default function CreditsCardsPage() {
 			<TopUpDialog
 				open={isTopUpDialogOpen}
 				onOpenChange={setIsTopUpDialogOpen}
-				onSubmit={(data) => {
-					console.log("Top up:", data);
+				onSuccess={() => {
+					toast.success(t("payment.success.initiated"));
+					setIsTopUpDialogOpen(false);
 				}}
 			/>
 

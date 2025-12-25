@@ -1029,6 +1029,61 @@
 			"cardRemoved": "Card removed successfully"
 		}
 	},
+	"payment": {
+		"redirecting": "Redirecting to payment provider...",
+		"verifying": "Verifying payment...",
+		"minimumAmountInfo": "Minimum amount: {{amount}} UZS",
+		"transactionId": "Transaction ID",
+		"amount": "Amount",
+		"provider": "Provider",
+		"viewHistory": "View Payment History",
+		"tryAgain": "Try Again",
+		"backToDashboard": "Back to Dashboard",
+		"cancelTitle": "Cancel Payment",
+		"cancelDescription": "Are you sure you want to cancel this payment? This action cannot be undone.",
+		"cancelSuccess": "Payment cancelled successfully",
+		"cancelFailed": "Failed to cancel payment",
+		"cancel": "Cancel",
+		"errors": {
+			"noRedirectUrl": "Unable to redirect to payment provider",
+			"failed": "Payment failed. Please try again.",
+			"minimumAmount": "Minimum amount is {{amount}} UZS",
+			"selectPaymentMethod": "Please select a payment method"
+		},
+		"status": {
+			"success": "Payment Successful",
+			"failed": "Payment Failed",
+			"pending": "Payment Pending",
+			"cancelled": "Payment Cancelled",
+			"processing": "Processing Payment...",
+			"successDescription": "Your payment has been processed successfully. Your balance will be updated shortly.",
+			"failedDescription": "Your payment could not be processed. Please try again or contact support.",
+			"pendingDescription": "Your payment is being processed. This may take a few moments.",
+			"cancelledDescription": "Your payment was cancelled. No charges were made.",
+			"processingDescription": "Please wait while we verify your payment..."
+		},
+		"providers": {
+			"title": "Payment Providers",
+			"limits": "Limits",
+			"active": "Active",
+			"inactive": "Inactive"
+		},
+		"coupon": {
+			"title": "Apply Coupon",
+			"description": "Enter your coupon code to add balance to your account",
+			"serialNumber": "Coupon Serial Number",
+			"apply": "Apply Coupon",
+			"success": "Coupon applied successfully!",
+			"errors": {
+				"required": "Coupon code is required",
+				"invalidFormat": "Invalid coupon format",
+				"failed": "Invalid coupon or already used"
+			}
+		},
+		"success": {
+			"initiated": "Payment initiated successfully"
+		}
+	},
 	"auth": {
 		"modal": {
 			"description": "Please login or register to get an online consultation",

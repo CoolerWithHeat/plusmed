@@ -47,6 +47,9 @@ const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
+const PaymentCallbackPage = lazy(
+	() => import("@/pages/dashboard/payment-callback"),
+);
 const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
@@ -322,6 +325,13 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/payment-history",
 		element: <PaymentHistoryPage />,
+		roles: ["guest"],
+		requiresAuth: false,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/payment-callback",
+		element: <PaymentCallbackPage />,
 		roles: ["guest"],
 		requiresAuth: false,
 		layout: "dashboard",
