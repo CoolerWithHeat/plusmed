@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { Copy, Loader2, RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -39,7 +39,16 @@ const PAYMENT_METHODS: PaymentMethodOption[] = [
 	{ id: paymentMethods.visa, label: "VISA", isIcon: false },
 	{ id: paymentMethods.zoodpay, label: "ZoodPay", isIcon: false },
 	{ id: paymentMethods.coupon, label: "Coupon", isIcon: true },
+	{ id: paymentMethods.transfer, label: "Transfer", isIcon: true },
 ];
+
+const BANK_CARDS = [
+	{ type: "Visa", number: "4108 6001 7517 2840" },
+	{ type: "UzCard", number: "5614 6816 0837 9834" },
+	{ type: "Humo", number: "9860 1201 1042 8816" },
+];
+
+const CARD_OWNER = "Sharipov Munis";
 
 const QUICK_AMOUNTS = [50000, 70000, 100000, 130000, 150000, 170000, 200000];
 
@@ -73,6 +82,12 @@ export function TopUpDialog({
 		// Handle coupon payment separately
 		if (data.paymentMethod === paymentMethods.coupon) {
 			setIsCouponDialogOpen(true);
+			return;
+		}
+
+		// Handle manual transfer - just show info, don't submit
+		if (data.paymentMethod === paymentMethods.transfer) {
+			toast.info(t("payment.transfer.manualInfo") || "Please transfer the amount manually using the card details above");
 			return;
 		}
 
@@ -163,89 +178,98 @@ export function TopUpDialog({
 							)}
 						/>
 
-						{/* Amount Input */}
-						<FormField
-							control={form.control}
-							name="amount"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className="text-sm font-semibold">
-										{t("landing-parts.doctor-profile.enter-amount")}
-									</FormLabel>
-									<FormControl>
-										<div className="flex flex-col">
-											<NumberInput
-												thousandSeparator=" "
-												value={field.value}
-												onValueChange={(num) => field.onChange(num)}
-												placeholder="0 UZS"
-												suffix="sum"
-												disabled={fillBalanceMutation.isPending}
-											/>
+						{/* Bank Transfer Card Details */}
+						{form.watch("paymentMethod") === paymentMethods.transfer && (
+							<BankTransferDetails t={t} />
+						)}
 
-											{/* Info text */}
-											<p className="text-xs text-muted-foreground mt-2">
-												{t("payment.minimumAmountInfo", {
-													amount: "50,000",
-												}) || "Minimum amount: 50,000 UZS"}
-											</p>
-
-											{/* Quick Amount Buttons */}
-											<div className="grid grid-cols-4 gap-2 mt-3">
-												{QUICK_AMOUNTS.map((quickAmount) => (
-													<Button
-														key={quickAmount}
-														type="button"
-														variant="ghost"
-														size="sm"
+						{/* Amount Input - Hide when Transfer is selected */}
+						{form.watch("paymentMethod") !== paymentMethods.transfer && (
+							<>
+								<FormField
+									control={form.control}
+									name="amount"
+									render={({ field }) => (
+										<FormItem>
+											<FormLabel className="text-sm font-semibold">
+												{t("landing-parts.doctor-profile.enter-amount")}
+											</FormLabel>
+											<FormControl>
+												<div className="flex flex-col">
+													<NumberInput
+														thousandSeparator=" "
+														value={field.value}
+														onValueChange={(num) => field.onChange(num)}
+														placeholder="0 UZS"
+														suffix="sum"
 														disabled={fillBalanceMutation.isPending}
-														onClick={() => handleQuickAmountClick(quickAmount)}
-														className={cn(
-															"h-8 text-xs",
-															field.value === quickAmount &&
-																"bg-primary/10 text-primary",
-														)}
-													>
-														{formatNumberWithSpace(quickAmount, "regular")}
-													</Button>
-												))}
-											</div>
-										</div>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
+													/>
 
-						<Button
-							type="submit"
-							disabled={
-								!form.formState.isValid ||
-								fillBalanceMutation.isPending ||
-								((form.watch("amount") || 0) <= MINIMUM_AMOUNT &&
-									form.watch("paymentMethod") !== paymentMethods.coupon)
-							}
-							className={cn(
-								"w-full rounded-lg h-12 font-semibold",
-								form.formState.isValid &&
-									!fillBalanceMutation.isPending &&
-									((form.watch("amount") || 0) > MINIMUM_AMOUNT ||
-										form.watch("paymentMethod") === paymentMethods.coupon)
-									? "!bg-primary hover:!bg-primary/90 text-white"
-									: "!bg-gray-400 text-white cursor-not-allowed",
-							)}
-						>
-							{fillBalanceMutation.isPending ? (
-								<>
-									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-									{t("common.processing")}
-								</>
-							) : form.watch("paymentMethod") === paymentMethods.coupon ? (
-								t("payment.coupon.apply") || "Apply Coupon"
-							) : (
-								t("landing-parts.doctor-profile.top-up")
-							)}
-						</Button>
+													{/* Info text */}
+													<p className="text-xs text-muted-foreground mt-2">
+														{t("payment.minimumAmountInfo", {
+															amount: "50,000",
+														}) || "Minimum amount: 50,000 UZS"}
+													</p>
+
+													{/* Quick Amount Buttons */}
+													<div className="grid grid-cols-4 gap-2 mt-3">
+														{QUICK_AMOUNTS.map((quickAmount) => (
+															<Button
+																key={quickAmount}
+																type="button"
+																variant="ghost"
+																size="sm"
+																disabled={fillBalanceMutation.isPending}
+																onClick={() => handleQuickAmountClick(quickAmount)}
+																className={cn(
+																	"h-8 text-xs",
+																	field.value === quickAmount &&
+																		"bg-primary/10 text-primary",
+																)}
+															>
+																{formatNumberWithSpace(quickAmount, "regular")}
+															</Button>
+														))}
+													</div>
+												</div>
+											</FormControl>
+											<FormMessage />
+										</FormItem>
+									)}
+								/>
+
+								<Button
+									type="submit"
+									disabled={
+										!form.formState.isValid ||
+										fillBalanceMutation.isPending ||
+										((form.watch("amount") || 0) <= MINIMUM_AMOUNT &&
+											form.watch("paymentMethod") !== paymentMethods.coupon)
+									}
+									className={cn(
+										"w-full rounded-lg h-12 font-semibold",
+										form.formState.isValid &&
+											!fillBalanceMutation.isPending &&
+											((form.watch("amount") || 0) > MINIMUM_AMOUNT ||
+												form.watch("paymentMethod") === paymentMethods.coupon)
+											? "!bg-primary hover:!bg-primary text-white"
+											: "!bg-gray-400 text-white cursor-not-allowed",
+									)}
+								>
+									{fillBalanceMutation.isPending ? (
+										<>
+											<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+											{t("common.processing")}
+										</>
+									) : form.watch("paymentMethod") === paymentMethods.coupon ? (
+										t("payment.coupon.apply") || "Apply Coupon"
+									) : (
+										t("landing-parts.doctor-profile.top-up")
+									)}
+								</Button>
+							</>
+						)}
 					</form>
 				</Form>
 
@@ -280,7 +304,7 @@ function PaymentMethodButton({
 			variant="outline"
 			onClick={onClick}
 			className={cn(
-				"p-3 h-auto flex items-center justify-center",
+				"p-3 h-24 w-full flex items-center justify-center",
 				isSelected
 					? "border-primary bg-primary/5 ring-2 ring-primary"
 					: "bg-gray-50 hover:bg-gray-100",
@@ -288,12 +312,17 @@ function PaymentMethodButton({
 		>
 			{method.id === "VISA" ? (
 				<div className="flex gap-1 items-center justify-center">
-					<img src="/icons/payment-icon/visa.svg" alt="Visa" className="w-1/2" />
+					<img src="/icons/payment-icon/visa.svg" alt="Visa" className="h-6" />
 					<img
 						src="/icons/payment-icon/master-card.svg"
 						alt="Mastercard"
-						className="w-1/2"
+						className="h-6"
 					/>
+				</div>
+			) : method.id === "TRANSFER" ? (
+				<div className="text-center text-primary">
+					<RefreshCw className="h-6 w-6 mx-auto" />
+					<div className="text-[10px] font-medium mt-1">{method.label}</div>
 				</div>
 			) : method.isIcon ? (
 				<div className="text-center">
@@ -303,8 +332,59 @@ function PaymentMethodButton({
 			) : method.label ? (
 				<div className="text-center font-semibold text-sm">{method.label}</div>
 			) : (
-				<img src={method.icon} alt={method.id} className="w-full" />
+				<img src={method.icon} alt={method.id} className="h-12 w-auto object-contain" />
 			)}
 		</Button>
+	);
+}
+
+interface BankTransferDetailsProps {
+	t: (key: string, options?: Record<string, unknown>) => string;
+}
+
+function BankTransferDetails({ t }: BankTransferDetailsProps) {
+	const copyToClipboard = (text: string) => {
+		navigator.clipboard.writeText(text.replace(/\s/g, ""));
+		toast.success(t("common.copied") || "Copied to clipboard");
+	};
+
+	return (
+		<div className="bg-gray-50 rounded-lg p-4 space-y-3">
+			<p className="text-sm font-medium text-muted-foreground">
+				{t("payment.transfer.cardInfo") || "Xmed trust card numbers for foreigners"}
+			</p>
+			
+			{BANK_CARDS.map((card) => (
+				<div
+					key={card.type}
+					className="flex items-center justify-between py-2 border-b border-gray-200 last:border-0"
+				>
+					<div className="flex items-center gap-2">
+						<span className="text-sm font-medium text-muted-foreground min-w-[60px]">
+							{card.type}:
+						</span>
+						<span className="font-mono font-semibold text-sm">
+							{card.number}
+						</span>
+					</div>
+					<Button
+						type="button"
+						variant="ghost"
+						size="sm"
+						onClick={() => copyToClipboard(card.number)}
+						className="h-8 w-8 p-0"
+					>
+						<Copy className="h-4 w-4" />
+					</Button>
+				</div>
+			))}
+
+			<div className="pt-2">
+				<span className="text-sm text-muted-foreground">
+					{t("payment.transfer.cardOwner") || "Card owner"}:{" "}
+				</span>
+				<span className="font-semibold text-sm">{CARD_OWNER}</span>
+			</div>
+		</div>
 	);
 }

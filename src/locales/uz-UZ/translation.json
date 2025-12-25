@@ -1118,6 +1118,11 @@
 				"failed": "Kupon yaroqsiz yoki allaqachon ishlatilgan"
 			}
 		},
+		"transfer": {
+			"cardInfo": "Cheteldagilar uchun Xmed ishonch karta raqamlari",
+			"cardOwner": "Karta egasi",
+			"manualInfo": "Iltimos, yuqoridagi karta rekvizitlaridan foydalanib summani o'zingiz o'tkazing"
+		},
 		"success": {
 			"initiated": "To'lov muvaffaqiyatli boshlandi"
 		}
