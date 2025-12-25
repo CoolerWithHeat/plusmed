@@ -708,7 +708,10 @@
 				"sort-SelectLabel": "Filtrlash natijasi bo‘yicha",
 				"refiner": {
 					"description": "Mutaxassislarni filtrlash paneli",
-					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang"
+					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang",
+					"filterTitle" : "Ommaviy fikrlar",
+					"filterDesc" : "Bu amalni ommaviy fikrlarni ko'rish uchun belgilang"
+					
 				},
 				"sameDrugs": "O'xshash dorilar",
 				"instruction": "Qo'llanma",

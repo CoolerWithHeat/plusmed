@@ -38,16 +38,18 @@ const Specialists = () => {
 						<Card
 							key={index}
 							onClick={() => onCardClick(card)}
-							className="border w-full h-full cursor-pointer flex items-center rounded-2xl px-3 py-3.5"
+							className="border w-full h-full cursor-pointer flex items-center rounded-2xl px-2 py-3.5"
 						>
-							<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
-								<img
-									src={card.imageUrl}
-									alt="specialist"
-									className="w-16 h-16 object-cover"
-								/>
+							<CardContent className="flex space-x-4 w-full h-full items-center justify-start px-4">
+								<div className="flex-shrink-0 w-16 h-16 overflow-hidden rounded-full">
+									<img
+										src={card.imageUrl}
+										alt="specialist"
+										className="w-full h-full object-cover"
+									/>
+								</div>
 
-								<div className="flex flex-col gap-y-1">
+								<div className="flex-auto flex flex-col gap-y-1">
 									<h2 className="text-text-saturation font-semibold text-base font-montserrat">
 										{card.name}
 									</h2>
@@ -59,8 +61,8 @@ const Specialists = () => {
 						</Card>
 					))}
 
-					<Link to="/specialists">
-						<Card className="border w-full h-full flex items-center rounded-2xl transition-colors cursor-pointer lg:p-2 p-4">
+					<Link to="/specialists" className="col-span-1 md:col-span-2 xl:col-span-1">
+						<Card className="border w-full h-full flex items-center rounded-2xl transition-colors cursor-pointer py-8 px-6">
 							<CardContent className="flex gap-x-4 w-full h-full items-center justify-start px-4">
 								<div className="flex flex-col gap-y-1 flex-1">
 									<h2 className="text-text-saturation font-semibold text-base font-montserrat">

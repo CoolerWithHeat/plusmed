@@ -39,6 +39,38 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 					}}
 				/>
 
+<<<<<<< HEAD
+        <div className="relative z-20 flex items-center">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={value === "male"}
+            onClick={() => handleSelect("male")}
+            className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-l-md ${
+              value === "male"
+                ? "text-primary dark:text-primary"
+                : "text-gray-600 dark:text-gray-400"
+            }`}
+          >
+            {t("auth.register_by_doctor.gender_male")}
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={value === "female"}
+            onClick={() => handleSelect("female")}
+            className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-r-md ${
+              value === "female"
+                ? "text-pink-600 dark:text-pink-400"
+                : "text-gray-600 dark:text-gray-400"
+            }`}
+          >
+            {t("auth.register_by_doctor.gender_famely")}
+          </button>
+        </div>
+      </div>
+=======
 				<div className="relative z-20 flex items-center">
 					<button
 						type="button"
@@ -69,6 +101,7 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 					</button>
 				</div>
 			</div>
+>>>>>>> fb9b01d6029ceb6bedd6d4fcbfbdb9dad4d7963f
 
 			<select
 				value={value}
