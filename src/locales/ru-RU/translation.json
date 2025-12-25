@@ -946,6 +946,36 @@
 				"errorMessage": "Произошла ошибка. Пожалуйста, попробуйте снова"
 			}
 		},
+		"myPatients": {
+			"patient": "Пациент",
+			"age": "Возраст",
+			"phone": "Телефон",
+			"appointmentType": "Тип приема",
+			"date": "Дата",
+			"time": "Время",
+			"calls": "Звонки",
+			"fee": "Стоимость",
+			"status": "Статус",
+			"currency": "сум",
+			"totalPatients": "Всего: {{count}} пациентов",
+			"empty_title": "Пациенты не найдены",
+			"empty_description": "У вас пока нет пациентов",
+			"types": {
+				"DIRECT_CALL": "Прямой звонок",
+				"VIDEO_CALL": "Видеозвонок",
+				"CHAT": "Чат",
+				"IN_PERSON": "Личный прием"
+			},
+			"statuses": {
+				"COMPLETED": "Завершен",
+				"END_CALL": "Завершен",
+				"PENDING": "Ожидание",
+				"WAITING": "В ожидании",
+				"REJECTED": "Отклонен",
+				"CANCELLED": "Отменен",
+				"IN_PROGRESS": "В процессе"
+			}
+		},
 		"prescriptions": {
 			"title": "Мои рецепты",
 			"doctor": "Доктор Клаус Хайсс",

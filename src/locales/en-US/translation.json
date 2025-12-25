@@ -941,6 +941,36 @@
 				"errorMessage": "An error occurred. Please try again"
 			}
 		},
+		"myPatients": {
+			"patient": "Patient",
+			"age": "Age",
+			"phone": "Phone",
+			"appointmentType": "Appointment Type",
+			"date": "Date",
+			"time": "Time",
+			"calls": "Calls",
+			"fee": "Fee",
+			"status": "Status",
+			"currency": "UZS",
+			"totalPatients": "Total: {{count}} patients",
+			"empty_title": "No patients found",
+			"empty_description": "You don't have any patients yet",
+			"types": {
+				"DIRECT_CALL": "Direct Call",
+				"VIDEO_CALL": "Video Call",
+				"CHAT": "Chat",
+				"IN_PERSON": "In Person"
+			},
+			"statuses": {
+				"COMPLETED": "Completed",
+				"END_CALL": "Completed",
+				"PENDING": "Pending",
+				"WAITING": "Waiting",
+				"REJECTED": "Rejected",
+				"CANCELLED": "Cancelled",
+				"IN_PROGRESS": "In Progress"
+			}
+		},
 		"prescriptions": {
 			"title": "My prescriptions",
 			"doctor": "Dr. Klaus Heiss",

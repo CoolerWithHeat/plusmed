@@ -953,6 +953,36 @@
 				"errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
 			}
 		},
+		"myPatients": {
+			"patient": "Bemor",
+			"age": "Yosh",
+			"phone": "Telefon",
+			"appointmentType": "Qabul turi",
+			"date": "Sana",
+			"time": "Vaqt",
+			"calls": "Qo'ng'iroqlar",
+			"fee": "Narx",
+			"status": "Holat",
+			"currency": "so'm",
+			"totalPatients": "Jami: {{count}} bemor",
+			"empty_title": "Bemorlar topilmadi",
+			"empty_description": "Sizda hali bemorlar yo'q",
+			"types": {
+				"DIRECT_CALL": "To'g'ridan-to'g'ri qo'ng'iroq",
+				"VIDEO_CALL": "Video qo'ng'iroq",
+				"CHAT": "Chat",
+				"IN_PERSON": "Shaxsan qabul"
+			},
+			"statuses": {
+				"COMPLETED": "Tugallangan",
+				"END_CALL": "Tugallangan",
+				"PENDING": "Kutilmoqda",
+				"WAITING": "Kutish",
+				"REJECTED": "Rad etilgan",
+				"CANCELLED": "Bekor qilingan",
+				"IN_PROGRESS": "Jarayonda"
+			}
+		},
 		"prescriptions": {
 			"title": "Mening retseptlarim",
 			"doctor": "Doktor Klaus Xayss",

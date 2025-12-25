@@ -54,8 +54,7 @@ const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
 );
-const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
-const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
+const PatientsPage = lazy(() => import("@/pages/dashboard/patients"));
 const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
 const SettingsAccountPage = lazy(
 	() => import("@/pages/dashboard/settings/account"),
@@ -345,7 +344,7 @@ export const applicationRoutes: RouteConfig[] = [
 	},
 	{
 		path: "/dashboard/my-patients",
-		element: <RecordsPage />,
+		element: <PatientsPage />,
 		roles: ["doctor", "admin"],
 		requiresAuth: true,
 		layout: "dashboard",
