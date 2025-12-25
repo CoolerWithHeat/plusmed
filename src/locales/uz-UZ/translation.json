@@ -33,6 +33,7 @@
 		"back": "Orqaga",
 		"continue": "Davom etish",
 		"confirm": "Tasdiqlash",
+		"close": "Yopish",
 		"signOut": "Chiqish",
 		"user": "Foydalanuvchi",
 		"leader": "Lider",
@@ -905,8 +906,11 @@
 			"allTypes": "Barcha turlar",
 			"allStatuses": "Barcha holatlar",
 			"deposit": "To'ldirish",
-			"withdrawal": "Yechib olish",
+			"withdrawalType": "Yechib olish",
 			"payment": "To'lov",
+			"success": "Muvaffaqiyatli",
+			"pending": "Kutilmoqda",
+			"failed": "Muvaffaqiyatsiz",
 			"events": {
 				"REFUND": "Qaytarish",
 				"PAYMENT": "To'lov",
@@ -928,7 +932,22 @@
 			"last30days": "Oxirgi 30 kun",
 			"last3months": "Oxirgi 3 oy",
 			"last6months": "Oxirgi 6 oy",
-			"lastYear": "Oxirgi 1 yil"
+			"lastYear": "Oxirgi 1 yil",
+			"withdrawal": {
+				"buttonText": "Pul yechib olish",
+				"title": "Pul yechib olish so'rovi",
+				"description": "Yechib olish uchun summani kiriting",
+				"amountLabel": "Summa",
+				"amountPlaceholder": "Summani kiriting",
+				"minimumInfo": "Minimal summa: 200 000 so'm",
+				"minimumError": "Minimal summa 200 000 so'm bo'lishi kerak",
+				"insufficientFunds": "Yechib olish uchun mablag' yetarli emas",
+				"submitButton": "So'rov yuborish",
+				"processing": "Qayta ishlanmoqda...",
+				"statusTitle": "So'rov holati",
+				"successMessage": "Pul yechib olish so'rovi muvaffaqiyatli yuborildi",
+				"errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
+			}
 		},
 		"prescriptions": {
 			"title": "Mening retseptlarim",

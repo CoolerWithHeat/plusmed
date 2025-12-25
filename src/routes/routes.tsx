@@ -322,8 +322,8 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/payment-history",
 		element: <PaymentHistoryPage />,
-		roles: ["patient", "doctor", "admin", "guest"],
-		requiresAuth: true,
+		roles: ["guest"],
+		requiresAuth: false,
 		layout: "dashboard",
 	},
 	{
