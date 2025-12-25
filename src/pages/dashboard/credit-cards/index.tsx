@@ -148,8 +148,10 @@ export default function CreditsCardsPage() {
 									"relative group max-w-xl",
 									!card.verify && "cursor-pointer",
 								)}
-								onClick={() => {
+								onClick={(e) => {
 									if (!card.verify) {
+										e.preventDefault();
+										e.stopPropagation();
 										handleVerifyCard(card);
 									}
 								}}
@@ -177,7 +179,11 @@ export default function CreditsCardsPage() {
 											<div className="text-white">
 												<button
 													type="button"
-													onClick={() => setIsTopUpDialogOpen(true)}
+													onClick={(e) => {
+														e.stopPropagation();
+														e.preventDefault();
+														setIsTopUpDialogOpen(true);
+													}}
 													className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
 												>
 													{t("creditCards.topUp")}
