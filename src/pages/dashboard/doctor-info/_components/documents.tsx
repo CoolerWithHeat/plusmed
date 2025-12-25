@@ -1,15 +1,12 @@
 import { AxiosError } from "axios";
-import { FileXCorner } from "lucide-react";
-import { Card, CarouselItem } from "@/components";
+import { CarouselItem } from "@/components";
 import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
 import { DocumentCard } from "@/components/common/document-card";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
+import { FullScreenLoader } from "@/components/loader";
 import { DocumentsApi } from "@/services/documents";
 
-// import { lazy } from "react";
-
 const { useFetchAllDocumentsByDoctor } = new DocumentsApi();
-
-// const GlobalPdfViewer = lazy(() => import("@/components/pdf-viewer/index.tsx"))
 
 export const Documents = ({ doctorId }: { doctorId: string }) => {
 	const { data, isLoading, error } = useFetchAllDocumentsByDoctor({
@@ -17,15 +14,19 @@ export const Documents = ({ doctorId }: { doctorId: string }) => {
 	});
 
 	if (isLoading) {
-		return <div>Loading...</div>;
+		return <FullScreenLoader />;
 	}
 
 	if (!data?.total) {
 		return (
-			<Card className="flex flex-col items-center justify-center">
-				<FileXCorner className="text-primary size-5" />
-				<p className="text-gray-500 text-sm">Hech qanday xujjat topilmadi.</p>
-			</Card>
+			<EmptyPlaceholder>
+				<EmptyPlaceholder.Title>
+					Hech qanday xujjat topilmadi.
+				</EmptyPlaceholder.Title>
+				<EmptyPlaceholder.Description>
+					Ushbu doktorning hozirda hech qanday hujjati mavjud emas.
+				</EmptyPlaceholder.Description>
+			</EmptyPlaceholder>
 		);
 	}
 

@@ -118,7 +118,7 @@ export function TopUpDialog({
 						/>
 
 						{/* Amount Input */}
-						<FormField
+						<FormField 
 							control={form.control}
 							name="amount"
 							render={({ field }) => (
@@ -126,7 +126,7 @@ export function TopUpDialog({
 									<FormLabel className="text-sm font-semibold">
 										{t("landing-parts.doctor-profile.enter-amount")}
 									</FormLabel>
-									<FormControl>
+									<FormControl className="">
 										<div className="flex flex-col">
 											<NumberInput
 												thousandSeparator=" "

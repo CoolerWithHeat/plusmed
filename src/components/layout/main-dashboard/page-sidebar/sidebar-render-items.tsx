@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/stores/sidebar-store";
-import type { BaseNavItem, SidebarData } from "../nav-item";
+import type { BaseNavItem, NavGroup } from "../nav-item";
 
 interface Props {
-	sidebarRoutes: SidebarData;
+	sidebarRoutes: NavGroup[];
 }
 
 function RenderItemsComponent({ sidebarRoutes }: Props) {
@@ -44,7 +44,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 
 	return (
 		<nav className="flex flex-col gap-1">
-			{sidebarRoutes.navGroups?.map((sidebarRoute) => (
+			{sidebarRoutes?.map((sidebarRoute) => (
 				<div key={sidebarRoute.id}>
 					{sidebarRoute.items.map((menuItem) => {
 						const isActive = location.pathname === menuItem.url;
@@ -60,7 +60,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 										"text-gray-600 hover:text-primary dark:text-gray-300",
 										!menuItem.disabled && "hover:bg-primary/5 dark:hover:bg-primary/10",
 										isActive &&
-											"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white",
+										"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary hover:dark:bg-primary dark:text-white",
 										menuItem.disabled && "cursor-not-allowed opacity-50 dark:opacity-40",
 										"group",
 									)}
@@ -118,7 +118,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 														"text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary/90",
 														"hover:bg-primary/5 dark:hover:bg-primary/10",
 														childIsActive &&
-															"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white",
+														"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white",
 														"group",
 													)}
 													onClick={() => {

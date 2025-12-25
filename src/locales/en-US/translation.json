@@ -21,7 +21,8 @@
 		"prescriptions": "My Prescriptions",
 		"settings": "Settings",
 		"users": "Users",
-		"feedbacks": "My Feedbacks"
+		"feedbacks": "My Feedbacks",
+		"my-patients": "My Patients"
 	},
 	"common": {
 		"loading": "Loading...",

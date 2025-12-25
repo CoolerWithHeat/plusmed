@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
@@ -16,14 +16,11 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 	className,
 }) => {
 	const { t } = useTranslation();
-	const [value, setValue] = useState<Gender>(propValue || "male");
-
-	useEffect(() => {
-		if (propValue && propValue !== value) setValue(propValue);
-	}, [propValue]);
+	const [internalValue, setInternalValue] = useState<Gender>(propValue || "male");
+	const value = propValue !== undefined ? propValue : internalValue;
 
 	const handleSelect = (selectedGender: Gender) => {
-		setValue(selectedGender);
+		setInternalValue(selectedGender);
 		if (onChange) onChange(selectedGender);
 	};
 
@@ -47,11 +44,11 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 						onClick={() => handleSelect("male")}
 						className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-l-md ${
 							value === "male"
-								? "text-blue-600 dark:text-blue-400"
-								: "text-gray-600 dark:text-gray-300"
+								? "text-primary dark:text-primary"
+								: "text-gray-600 dark:text-gray-400"
 						}`}
 					>
-						{t("landing-parts.doctor-profile.male")}
+						{t("auth.register_by_doctor.gender_male")}
 					</button>
 
 					<button
@@ -62,10 +59,10 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 						className={`flex-1 py-1.5 flex items-center justify-center text-sm font-medium transition-colors duration-200 gap-1.5 rounded-r-md ${
 							value === "female"
 								? "text-pink-600 dark:text-pink-400"
-								: "text-gray-600 dark:text-gray-300"
+								: "text-gray-600 dark:text-gray-400"
 						}`}
 					>
-						{t("landing-parts.doctor-profile.female")}
+						{t("auth.register_by_doctor.gender_famely")}
 					</button>
 				</div>
 			</div>

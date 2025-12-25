@@ -80,7 +80,7 @@ export const SpecialistFilterPanel = ({
 	}
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="flex flex-col gap-4 ">
 			<form
 				onSubmit={handleSearchSubmit}
 				className="flex items-center justify-between gap-2 w-full pr-1"

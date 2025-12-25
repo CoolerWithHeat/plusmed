@@ -1,7 +1,9 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import CalendarIcon from "@/components/icons/calendar";
 import {
@@ -15,13 +17,15 @@ import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { AppointmentsService } from "@/services/_authenticated/appointments";
 import { AppointmentCard } from "./_components/appointment-card";
 import AppointmentRefiner from "./_components/appointment-refiner";
+import { AppointmentStatus } from "./_enums/appointment-status";
 
 const { useFetchAppointments } = new AppointmentsService();
 
 export default function MakeAppointmentPage() {
 	const { t } = useTranslation();
 	const { page, take } = usePagination();
-	const [status, setStatus] = useState<string>("PENDING");
+	const [status, setStatus] = useState<string>(AppointmentStatus.PENDING);
+	const location = useLocation();
 
 	const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -56,58 +60,68 @@ export default function MakeAppointmentPage() {
 	}
 
 	return (
-		<PageWrapper className="bg-background border border-gray-200 p-4 rounded-xl space-y-5 dark:border-zinc-800">
-			<div className="flex justify-between gap-2">
-				<form onSubmit={handleSearchSubmit} className="relative">
-					<InputGroup variant="filled" className="w-fit max-w-full">
-						<InputGroupInput
-							variant="filled"
-							placeholder={t("dashboard.make-appointment.search")}
-							value={searchQuery}
-							onChange={handleSearchChange}
-							onKeyDown={handleKeyDown}
-						/>
-						<InputGroupAddon aria-disabled={true} onClick={handleSearchSubmit}>
-							<Search className="cursor-not-allowed" />
-						</InputGroupAddon>
-					</InputGroup>
-				</form>
+		<>
+			<div className="mx-3 my-4">
+				<DynamicBreadcrumbs
+					items={[
+						{
+							link: location.pathname,
+							title: t("navigationLinks.appointment"),
+						},
+					]}
+				/>
+			</div>
+			<PageWrapper className="bg-background border border-gray-200 p-4 rounded-xl space-y-5 dark:border-zinc-800">
+				<div className="flex justify-between gap-2">
+					<form onSubmit={handleSearchSubmit} className="relative">
+						<InputGroup variant="filled" className="w-fit max-w-full">
+							<InputGroupInput
+								variant="filled"
+								placeholder={t("dashboard.make-appointment.search")}
+								value={searchQuery}
+								onChange={handleSearchChange}
+								onKeyDown={handleKeyDown}
+							/>
+							<InputGroupAddon aria-disabled={true} onClick={handleSearchSubmit}>
+								<Search className="cursor-not-allowed" />
+							</InputGroupAddon>
+						</InputGroup>
+					</form>
 
-				<div className="hidden lg:block">
 					<AppointmentRefiner
-						defaultTab="PENDING"
+						defaultTab={AppointmentStatus.PENDING}
 						selectedTab={status}
 						onTabChange={(value) => setStatus(value)}
 					/>
 				</div>
-			</div>
-			{isLoading ? (
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
-					<AppointmentCardSkeleton count={5} />
-				</div>
-			) : data?.appointmentResponses?.length ? (
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
-					{data.appointmentResponses.map((appointment) => (
-						<AppointmentCard
-							key={appointment.appointmentId}
-							appointment={appointment}
+				{isLoading ? (
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
+						<AppointmentCardSkeleton count={5} />
+					</div>
+				) : data?.appointmentResponses?.length ? (
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
+						{data.appointmentResponses.map((appointment) => (
+							<AppointmentCard
+								key={appointment.appointmentId}
+								appointment={appointment}
+							/>
+						))}
+					</div>
+				) : (
+					<EmptyPlaceholder>
+						<EmptyPlaceholder.Icon
+							icon={<CalendarIcon className="fill-foreground" />}
 						/>
-					))}
-				</div>
-			) : (
-				<EmptyPlaceholder>
-					<EmptyPlaceholder.Icon
-						icon={<CalendarIcon className="fill-foreground" />}
-					/>
-					<EmptyPlaceholder.Title>
-						{t("dashboard.make-appointment.no-appointments")}
-					</EmptyPlaceholder.Title>
-					<EmptyPlaceholder.Description>
-						{t("dashboard.make-appointment.no-appointments-description")}
-					</EmptyPlaceholder.Description>
-				</EmptyPlaceholder>
-			)}
-		</PageWrapper>
+						<EmptyPlaceholder.Title>
+							{t("dashboard.make-appointment.no-appointments")}
+						</EmptyPlaceholder.Title>
+						<EmptyPlaceholder.Description>
+							{t("dashboard.make-appointment.no-appointments-description")}
+						</EmptyPlaceholder.Description>
+					</EmptyPlaceholder>
+				)}
+			</PageWrapper>
+		</>
 	);
 }
 

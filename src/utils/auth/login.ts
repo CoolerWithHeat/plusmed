@@ -50,6 +50,7 @@ export async function handleLoginSubmitUtil(
 		save({
 			mobilePhoneNumber: values.mobileNumber,
 			registeredDate: otpTimeToken,
+			isPatient: checkRes.isPatient,
 		});
 
 		const loginFn = checkRes.isPatient

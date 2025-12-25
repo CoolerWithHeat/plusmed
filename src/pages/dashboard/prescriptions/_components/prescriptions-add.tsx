@@ -16,6 +16,7 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 
+
 const schema = z.object({
 	name: z.string().min(1),
 	diagnoz: z.string().min(1)
@@ -23,31 +24,38 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
+
+
 export default function PrescriptionsAdd() {
 	const { t } = useTranslation();
 
-	// Д
+	
 	const [open, setOpen] = useState(false);
 
 	const {
 		register,
 		handleSubmit,
 		formState: { errors },
-		reset, // <
+		reset, 
 	} = useForm<FormValues>({
 		resolver: zodResolver(schema),
 	});
 
 	const onSubmit = (data: FormValues) => {
 		console.log(data);
-		reset(); // о
-		setOpen(false); // з
+		reset(); 
+		setOpen(false);
 	};
+
+
+
+
+	
 
 	return (
 		<Dialog open={open} onOpenChange={(isOpen) => {
 			setOpen(isOpen);
-			if (!isOpen) reset(); // оч
+			if (!isOpen) reset(); 
 		}}>
 			<DialogTrigger asChild>
 				<Button

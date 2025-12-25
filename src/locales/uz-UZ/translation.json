@@ -9,6 +9,7 @@
 		"pharmacies": "Dorixonalar",
 		"clinics": "Klinikalar",
 		"medicines": "Dorilar",
+		"symptoms": "Symptomlar",
 		"news": "Yangiliklar",
 		"users": "Foydalanuvchilar",
 		"general-page": "Bosh sahifa",
@@ -20,7 +21,8 @@
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
 		"settings": "Sozlamalar",
-		"feedbacks": "Mening fikrlarim"
+		"feedbacks": "Mening fikrlarim",
+		"my-patients": "Mening bemorlarim"
 	},
 	"actions": {
 		"login": "Kirish",

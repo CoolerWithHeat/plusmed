@@ -12,10 +12,11 @@ import ChatIcon from "@/components/icons/chat";
 
 export default function Footer() {
 	const { t } = useTranslation();
+
 	return (
 		<footer className=" bg-[hsl(350,79%,45%)] text-white dark:bg-[hsl(350,77%,21%)]">
 			<div className="container py-10 md:py-8 lg:py-10 mx-auto space-y-6 sm:space-y-4">
-				<div className="border-t border-red-500 hidden sm:block"></div>
+				<div className="border-t border-red-500 hidden sm:block" />
 				<div className="pb-2">
 					<LogoSecondary />
 				</div>

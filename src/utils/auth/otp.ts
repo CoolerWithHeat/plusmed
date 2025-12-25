@@ -4,6 +4,7 @@ import type {
 	IVerifyOtpResponse,
 	VerifiedOtpResponse,
 } from "@/services/auth/otp";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 interface VerifyOtpDeps {
 	mutateAsync: (data: IVerifyOtpParams) => Promise<IVerifyOtpResponse>;
@@ -44,7 +45,11 @@ export async function handleVerifyOtpSubmitUtil(
 		if (res.statusName === "user_logged_in") {
 			setAuthToken(res?.data?.token as string);
 			setAccessToken(res?.data?.token as string);
-			saveUserInfo(res?.data);
+			const tempRegistredUser = new TempRegisteredUserStorage().tempRegisteredUser;
+			saveUserInfo({
+				...res?.data,
+				role: !tempRegistredUser?.isPatient ? "doctor" : "patient",
+			});
 			clear();
 			toast.success(res.message || "Successfully login!");
 			navigate("/dashboard/general");
