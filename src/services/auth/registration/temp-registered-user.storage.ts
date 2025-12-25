@@ -4,6 +4,7 @@ export interface TempRegisteredUser {
 	mobilePhoneNumber: string;
 	registeredDate?: string | number;
 	expireDate?: number;
+	isPatient?: boolean;
 }
 
 const STORAGE_KEY = "tempRegistredUser";
