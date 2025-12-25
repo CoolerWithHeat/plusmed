@@ -218,7 +218,7 @@ export default function BookingConfirmationDialog({
 						type="button"
 						variant="outline"
 						onClick={handleCancel}
-						className="!bg-white hover:!bg-gray-100 border border-primary rounded-xl h-10 text-primary font-montserrat font-medium text-base"
+						className="!bg-background hover:!bg-gray-100 border border-primary rounded-xl h-10 text-primary font-montserrat font-medium text-base"
 					>
 						{buttonLabels.cancel}
 					</Button>

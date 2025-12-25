@@ -128,7 +128,7 @@ export default function DrugDetails() {
 								</BreadcrumbItem>
 							</BreadcrumbList>
 						</Breadcrumb>
-						<div className="h-5 w-56 bg-gray-200 rounded-md py-4" />
+						<div className="h-5 w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
 					</div>
 					<form className="flex items-center justify-between w-full">
 						<InputGroup
@@ -157,7 +157,7 @@ export default function DrugDetails() {
 						<Card className="col-span-12 md:col-span-7 lg:col-span-5 rounded-full overflow-x-auto flex flex-row px-5 py-3 lg:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
 							{Array.from({ length: 9 }).map((_, idx) => (
 								<div
-									className="h-3 w-[120px] bg-gray-200 rounded-sm py-2 sm:py-2 px-10"
+									className="h-3 w-[120px] bg-gray-200 dark:bg-gray-600 rounded-sm py-2 sm:py-2 px-10"
 									key={idx}
 								/>
 							))}
@@ -171,15 +171,15 @@ export default function DrugDetails() {
 									>
 										<div
 											className={cn(
-												"col-span-2 h-25 w-25 bg-gray-200 rounded-md p-12",
+												"col-span-2 h-25 w-25 bg-gray-200 dark:bg-gray-600 rounded-md p-12",
 												"sm:col-span-1 md:col-span-2",
 											)}
 										/>
 										<div className="col-span-5 space-y-2 ml-2">
-											<div className="h-4 w-56 sm:w-48 bg-gray-200 rounded-sm py-3 mb-3 sm:mb-2" />
-											<div className="h-3 w-56 sm:w-48 bg-gray-200 rounded-sm py-1 sm:py-2" />
-											<div className="h-3 w-56 sm:w-48 bg-gray-200 rounded-sm py-1 sm:py-2" />
-											<div className="h-3 w-56 sm:w-48 bg-gray-200 rounded-sm py-1 sm:py-2" />
+											<div className="h-4 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-3 mb-3 sm:mb-2" />
+											<div className="h-3 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-1 sm:py-2" />
+											<div className="h-3 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-1 sm:py-2" />
+											<div className="h-3 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-1 sm:py-2" />
 										</div>
 									</Card>
 								))}
@@ -187,9 +187,9 @@ export default function DrugDetails() {
 						</div>
 						<div className="hidden lg:block md:col-span-2 border  h-[97.5vh] overflow-y-auto rounded-lg mb-10">
 							<div className="sticky top-0 px-4 space-y-4">
-								<div className="h-5 w-25 bg-gray-200 rounded-md py-4 mt-5" />
+								<div className="h-5 w-25 bg-gray-200 dark:bg-gray-600 rounded-md py-4 mt-5" />
 								{Array.from({ length: 25 }).map((_, idx) => (
-									<div className="h-3 w-25 bg-gray-200 rounded-md py-2" key={idx} />
+									<div className="h-3 w-25 bg-gray-200 dark:bg-gray-600 rounded-md py-2" key={idx} />
 								))}
 							</div>
 						</div>
@@ -269,7 +269,7 @@ export default function DrugDetails() {
 								/>
 							))}
 						</div>
-						<RatePagination total={data?.data?.object?.length} />
+						<RatePagination total={data?.data?.object?.length}/>
 					</div>
 					<div className="hidden lg:block md:col-span-2 border h-[97.5vh] overflow-y-auto overflow-x-hidden rounded-lg">
 						<div className="px-4">
@@ -293,7 +293,10 @@ export default function DrugDetails() {
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
 					{t("landing-parts.pages.drugs.newDrugs")}
 				</h1>
-				<AutoInfiniteCarousel dataLength={data?.data?.object?.length || 0}>
+				<AutoInfiniteCarousel
+					dataLength={data?.data?.object?.length || 0}
+					className={{ content: "py-8" }}
+				>
 					{data?.data?.object?.slice(0, 20)?.map((drug) => (
 						<CarouselItem
 							key={drug.id}

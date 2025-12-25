@@ -16,7 +16,10 @@ export function ReviewCard({
 }: ReviewCardProps) {
 	return (
 		<div
-			className={cn("bg-white rounded-2xl p-6 border border-gray-100", className)}
+			className={cn(
+				"bg-background rounded-2xl p-6 border border-gray-100",
+				className,
+			)}
 		>
 			<div className="flex items-center justify-between mb-4">
 				<h3 className="text-lg font-bold font-montserrat text-specialist-text">

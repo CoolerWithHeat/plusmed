@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
@@ -11,12 +12,10 @@ import type { Doctor } from "@/types/doctor";
 import type { ISpecialities } from "@/types/specialities";
 import DoctorCarousel from "./_components/doctor-carousel";
 import GeneralStats from "./_components/general-stats";
-import PageWrapper from "@/components/common/page-wrapper";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 const { useGetAllSpecialities } = new SpecialitiesAPI();
 const { useFetchFavouriteDoctors, useFetchLeaders } = new DoctorsAPI();
-
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
@@ -26,27 +25,28 @@ export default function GeneralDashboardStats() {
 
 	const { data: specialties, isLoading } = useGetAllSpecialities();
 
-	
-	const { 
-		data: favoriteDoctors, 
+	const {
+		data: favoriteDoctors,
 		isLoading: isLoadingFavorites,
-		isFetched: isFavoritesFetched 
+		isFetched: isFavoritesFetched,
 	} = useFetchFavouriteDoctors();
 
-	const { 
-		data: leaderDoctorsData, 
-		isLoading: isLoadingLeaders 
-	} = useFetchLeaders(10, 1, true);
+	const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
+		useFetchLeaders(10, 1, true);
 
+	const hasFavoriteDoctors =
+		isFavoritesFetched &&
+		Array.isArray(favoriteDoctors) &&
+		favoriteDoctors.length > 0;
+	const leaderDoctors: Doctor[] =
+		leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
+			? leaderDoctorsData.object
+			: [];
 
-	const hasFavoriteDoctors = isFavoritesFetched && Array.isArray(favoriteDoctors) && favoriteDoctors.length > 0;
-	const leaderDoctors: Doctor[] = (leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)) 
-		? leaderDoctorsData.object 
-		: [];
-	
-	const displayDoctors: Doctor[] = hasFavoriteDoctors ? favoriteDoctors : leaderDoctors;
+	const displayDoctors: Doctor[] = hasFavoriteDoctors
+		? favoriteDoctors
+		: leaderDoctors;
 	const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
-
 
 	return (
 		<PageWrapper className="space-y-8">
@@ -90,7 +90,7 @@ export default function GeneralDashboardStats() {
 						<span className="text-3xl">450,000 UZS</span>
 						<button
 							type="button"
-							className="w-100 rounded-sm bg-white h-8 text-black text-sm font-semibold"
+							className="w-100 rounded-sm bg-background h-8 text-black text-sm font-semibold"
 							onClick={() => navigate("/dashboard/credit-cards")}
 						>
 							{t("dashboard.general.recharge")}
@@ -114,10 +114,7 @@ export default function GeneralDashboardStats() {
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.doctors")}
 				</h2>
-				<DoctorCarousel 
-					doctors={displayDoctors} 
-					isLoading={isDoctorsLoading} 
-				/>
+				<DoctorCarousel doctors={displayDoctors} isLoading={isDoctorsLoading} />
 			</div>
 		</PageWrapper>
 	);

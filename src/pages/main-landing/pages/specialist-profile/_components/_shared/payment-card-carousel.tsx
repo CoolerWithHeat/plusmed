@@ -31,7 +31,6 @@ interface PaymentCardCarouselProps {
 	className?: string;
 }
 
-
 export function PaymentCardCarousel({
 	totalCost = 0,
 	onTopUp,
@@ -54,17 +53,11 @@ export function PaymentCardCarousel({
 				<CarouselContent className="-ml-2 h-[200px]">
 					{cards.map((card) => (
 						<CarouselItem key={card.id} className="pl-2">
-							<PaymentCard
-								card={card}
-								totalCost={totalCost}
-								onTopUp={onTopUp}
-							/>
+							<PaymentCard card={card} totalCost={totalCost} onTopUp={onTopUp} />
 						</CarouselItem>
 					))}
 					<CarouselItem className="pl-2">
-						<AddNewCardButton
-							onClick={() => navigate("/dashboard/credit-cards")}
-						/>
+						<AddNewCardButton onClick={() => navigate("/dashboard/credit-cards")} />
 					</CarouselItem>
 				</CarouselContent>
 			</Carousel>
@@ -80,7 +73,7 @@ export function PaymentCardCarousel({
 						}}
 						className={cn(
 							"w-2.5 h-2.5 rounded-full transition-all",
-							currentSlide === index ? "bg-primary w-5" : "bg-gray-300"
+							currentSlide === index ? "bg-primary w-5" : "bg-gray-300",
 						)}
 					/>
 				))}
@@ -95,13 +88,17 @@ interface PaymentCardProps {
 	onTopUp?: () => void;
 }
 
-export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) {
+export function PaymentCard({
+	card,
+	totalCost = 0,
+	onTopUp,
+}: PaymentCardProps) {
 	const { t } = useTranslation();
 
 	return (
 		<div className="select-none relative rounded-2xl p-5 text-white min-h-40 w-full">
 			<div className="absolute inset-0">
-				<CardIcon />
+				<CardIcon className="rounded-2xl" />
 			</div>
 			<div className="relative z-10 h-full flex flex-col">
 				<div className="flex justify-between items-start flex-1">
@@ -110,7 +107,7 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 							<Button
 								type="button"
 								onClick={onTopUp}
-								className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat mb-3"
+								className="!bg-background hover:!bg-background/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat mb-3"
 							>
 								{t("landing-parts.doctor-profile.top-up")}
 							</Button>
@@ -138,7 +135,6 @@ export function PaymentCard({ card, totalCost = 0, onTopUp }: PaymentCardProps) 
 interface AddNewCardButtonProps {
 	onClick?: () => void;
 }
-
 
 export function AddNewCardButton({ onClick }: AddNewCardButtonProps) {
 	const { t } = useTranslation();

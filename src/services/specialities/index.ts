@@ -9,9 +9,11 @@ interface IGetTopSpecialitiesParams {
 }
 
 export class SpecialitiesAPI {
-	public static async fetchAllSpecialitities(): Promise<ApiResponse<Array<ISpecialities>>> {
-		const response  = await apiConfig.get("/v2/doctor/getDoctorSpecialities")
-		return response.data
+	public static async fetchAllSpecialitities(): Promise<
+		ApiResponse<Array<ISpecialities>>
+	> {
+		const response = await apiConfig.get("/v2/doctor/getDoctorSpecialities");
+		return response.data;
 	}
 
 	public useGetAllSpecialities() {

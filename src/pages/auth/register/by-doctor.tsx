@@ -180,7 +180,7 @@ const ByDoctor = () => {
 							control={form.control}
 							name="gender"
 							render={({ field }) => (
-								<FormItem className="w-full !bg-white">
+								<FormItem className="w-full !bg-background">
 									<FormLabel className="font-semibold text-sm font-sans">
 										{t("auth.register_by_doctor.gender")}
 									</FormLabel>

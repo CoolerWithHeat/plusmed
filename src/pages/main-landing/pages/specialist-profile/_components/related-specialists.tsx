@@ -6,7 +6,6 @@ import {
 	ExpertCard,
 	ExpertCardSkeleton,
 } from "@/components/common/experts-card";
-import { useAuthStore } from "@/stores/auth-store";
 import {
 	Carousel,
 	CarouselContent,
@@ -14,6 +13,7 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 
 interface RelatedSpecialistsProps {
@@ -31,11 +31,13 @@ export function RelatedSpecialists({
 }: RelatedSpecialistsProps) {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const { auth: { isAuthenticated } } = useAuthStore();
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
 
 	// Build dynamic title using the specialty name
-	const dynamicTitle = specialtyName 
+	const dynamicTitle = specialtyName
 		? `${t("landing-parts.doctor-profile.related-specialists.prefix")} ${specialtyName.toLowerCase()} ${t("landing-parts.doctor-profile.related-specialists.suffix")}`
 		: t("landing-parts.doctor-profile.related-specialists.title");
 
@@ -56,7 +58,7 @@ export function RelatedSpecialists({
 	};
 
 	return (
-		<div className="bg-muted/30 py-8">
+		<div className="bg-background py-8">
 			<div className="">
 				<Carousel
 					opts={{

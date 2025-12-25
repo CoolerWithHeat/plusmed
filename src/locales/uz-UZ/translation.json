@@ -29,9 +29,11 @@
 	"common": {
 		"loading": "Yuklanmoqda...",
 		"cancel": "Bekor qilish",
+		"delete": "O'chirish",
 		"back": "Orqaga",
 		"continue": "Davom etish",
 		"confirm": "Tasdiqlash",
+		"close": "Yopish",
 		"signOut": "Chiqish",
 		"user": "Foydalanuvchi",
 		"leader": "Lider",
@@ -872,9 +874,9 @@
 					"saveButton": "Saqlash"
 				}
 			},
-			"gender" : {
-				"man":"Erkak",
-				"women":"Ayol"
+			"gender": {
+				"man": "Erkak",
+				"women": "Ayol"
 			}
 		},
 		"feedbacks": {
@@ -884,7 +886,71 @@
 			"feedback_text": "Sharh",
 			"created_date": "Yaratilgan sana",
 			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
-			"empty_title": "Sharhlar topilmadi"
+			"empty_title": "Sharhlar topilmadi",
+			"public_feedbacks": "Ommaviy fikrlar"
+		},
+		"paymentHistory": {
+			"patient": "Bemor",
+			"amount": "Miqdor",
+			"event": "Hodisa",
+			"paymentMode": "To'lov usuli",
+			"cardNumber": "Karta raqami",
+			"date": "Sana",
+			"status": "Holat",
+			"transactionType": "Tranzaksiya turi",
+			"description": "Tavsif",
+			"totalBalance": "Umumiy balans",
+			"withdrawableBalance": "Yechib olish mumkin bo'lgan balans",
+			"currency": "so'm",
+			"empty_title": "To'lovlar topilmadi",
+			"empty_description": "Sizda hozircha hech qanday to'lov tarixi mavjud emas",
+			"selectType": "Turni tanlang",
+			"selectStatus": "Holatni tanlang",
+			"allTypes": "Barcha turlar",
+			"allStatuses": "Barcha holatlar",
+			"deposit": "To'ldirish",
+			"withdrawalType": "Yechib olish",
+			"payment": "To'lov",
+			"success": "Muvaffaqiyatli",
+			"pending": "Kutilmoqda",
+			"failed": "Muvaffaqiyatsiz",
+			"events": {
+				"REFUND": "Qaytarish",
+				"PAYMENT": "To'lov",
+				"WITHDRAWAL": "Yechib olish",
+				"DEPOSIT": "To'ldirish"
+			},
+			"statuses": {
+				"COMPLETE": "Bajarildi",
+				"PENDING": "Kutilmoqda",
+				"FAILED": "Muvaffaqiyatsiz",
+				"CANCELLED": "Bekor qilindi"
+			},
+			"dateRange": "Vaqt oralig'i",
+			"selectDateRange": "Vaqt oralig'ini tanlang",
+			"allTime": "Barcha vaqt",
+			"today": "Bugun",
+			"yesterday": "Kecha",
+			"last7days": "Oxirgi 7 kun",
+			"last30days": "Oxirgi 30 kun",
+			"last3months": "Oxirgi 3 oy",
+			"last6months": "Oxirgi 6 oy",
+			"lastYear": "Oxirgi 1 yil",
+			"withdrawal": {
+				"buttonText": "Pul yechib olish",
+				"title": "Pul yechib olish so'rovi",
+				"description": "Yechib olish uchun summani kiriting",
+				"amountLabel": "Summa",
+				"amountPlaceholder": "Summani kiriting",
+				"minimumInfo": "Minimal summa: 200 000 so'm",
+				"minimumError": "Minimal summa 200 000 so'm bo'lishi kerak",
+				"insufficientFunds": "Yechib olish uchun mablag' yetarli emas",
+				"submitButton": "So'rov yuborish",
+				"processing": "Qayta ishlanmoqda...",
+				"statusTitle": "So'rov holati",
+				"successMessage": "Pul yechib olish so'rovi muvaffaqiyatli yuborildi",
+				"errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
+			}
 		},
 		"prescriptions": {
 			"title": "Mening retseptlarim",
@@ -920,6 +986,15 @@
 		"onlineConsultation": "Onlayn konsultatsiya",
 		"cardNumberCopied": "Karta raqami nusxalandi!",
 		"addNewCard": "Yangi karta qo'shish",
+		"pendingVerification": "Tasdiqlanish kutilmoqda",
+		"edit": "Tahrirlash",
+		"delete": "O'chirish",
+		"editCard": "Kartani tahrirlash",
+		"deleteCardTitle": "Kartani o'chirish",
+		"deleteCardDescription": "{{cardName}} kartasini o'chirishga ishonchingiz komilmi? Bu amalni qaytarib bo'lmaydi.",
+		"cardNotActivated": "Sizning kartangiz faollashtirilmagan",
+		"pleaseActivateCard": "Iltimos uni faollashtiring",
+		"enterCode": "Kodni kiriting",
 		"insuranceCard": "APEX sug'urta kartasi",
 		"cardName": "Karta nomi",
 		"cardNamePlaceholder": "Karta nomini kiriting",
@@ -949,12 +1024,16 @@
 			"transitAccountRequired": "Tranzit hisob raqami kiritilishi shart",
 			"addCardFailed": "Karta qo'shishda xatolik yuz berdi",
 			"verificationFailed": "Tasdiqlashda xatolik yuz berdi",
-			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi"
+			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi",
+			"editCardFailed": "Kartani tahrirlashda xatolik yuz berdi",
+			"removeCardFailed": "Kartani o'chirishda xatolik yuz berdi"
 		},
 		"success": {
 			"insuranceCardAdded": "Sug'urta kartasi muvaffaqiyatli qo'shildi",
 			"cardVerified": "Karta muvaffaqiyatli tasdiqlandi",
-			"codeSent": "Tasdiqlash kodi yuborildi"
+			"codeSent": "Tasdiqlash kodi yuborildi",
+			"cardUpdated": "Karta muvaffaqiyatli yangilandi",
+			"cardRemoved": "Karta muvaffaqiyatli o'chirildi"
 		}
 	},
 	"company-registration": {

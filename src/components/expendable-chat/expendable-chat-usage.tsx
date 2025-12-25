@@ -112,6 +112,7 @@ export function ExpandableChatUsage() {
               className=" " 
             />
 
+<<<<<<< HEAD
             <Button type="submit" size="lg" className="">
               Send
             </Button>
@@ -120,6 +121,16 @@ export function ExpandableChatUsage() {
       </ExpandableChatFooter>
     </ExpandableChat>
   );
+=======
+						<Button type="submit" size="sm" disabled={!input.length} className="ml-auto gap-1.5 h-full !py-2.5 !px-4">
+							Send
+						</Button>
+					</div>
+				</form>
+			</ExpandableChatFooter>
+		</ExpandableChat>
+	);
+>>>>>>> fb9b01d6029ceb6bedd6d4fcbfbdb9dad4d7963f
 }
 
 function ChatBotIcon() {

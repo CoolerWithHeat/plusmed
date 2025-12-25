@@ -65,14 +65,14 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 							className={cn(
 								"h-9 w-9 rounded-full font-medium transition-all",
 								isCurrentPage
-									? "bg-primary text-primary-foreground hover:bg-primary/90"
+									? "bg-primary text-primary-foreground !hover:bg-primary/90"
 									: "bg-background text-foreground",
 							)}
 							variant={isCurrentPage ? "default" : "outline"}
 							size="icon"
 							onClick={() => goToPage(page)}
 						>
-							{page + 1} 
+							{page + 1}
 						</Button>
 					</li>
 				);

@@ -1,5 +1,8 @@
-import { useLayoutEffect, useState } from 'react';
-import type { ExtendedColumnDef, FixedColType } from '../../../types/data-table';
+import { useLayoutEffect, useState } from "react";
+import type {
+	ExtendedColumnDef,
+	FixedColType,
+} from "../../../types/data-table";
 
 function useFixedColumns(columns: ExtendedColumnDef<any, any>[]): {
 	[key: string]: FixedColType;
@@ -16,15 +19,15 @@ function useFixedColumns(columns: ExtendedColumnDef<any, any>[]): {
 
 		// Calculate fixed positions for left-aligned columns.
 		columns.forEach((col) => {
-			if (col.fixed === 'left') {
+			if (col.fixed === "left") {
 				columnFixedIndex[col.cellId as string] = {
 					index: col.cellId as string,
 					width: col.width as number,
 					gap: leftGap,
-					fixed: 'left',
+					fixed: "left",
 				};
 				leftGap += col.width as number; // Increase left gap by column width
-			} else if (col.fixed !== 'right') {
+			} else if (col.fixed !== "right") {
 				// Non-fixed or default case.
 				columnFixedIndex[col.cellId as string] = {
 					index: col.cellId as string,
@@ -39,12 +42,12 @@ function useFixedColumns(columns: ExtendedColumnDef<any, any>[]): {
 			.slice()
 			.reverse()
 			.forEach((col) => {
-				if (col.fixed === 'right' && col.cellId) {
+				if (col.fixed === "right" && col.cellId) {
 					columnFixedIndex[col.cellId as string] = {
 						index: col.cellId as string,
 						width: col.width as number,
 						gap: rightGap,
-						fixed: 'right',
+						fixed: "right",
 					};
 					rightGap += col.width as number; // Increase right gap by column width
 				}

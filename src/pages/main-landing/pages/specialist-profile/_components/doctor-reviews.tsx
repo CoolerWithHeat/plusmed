@@ -57,37 +57,48 @@ export function DoctorReviews() {
 	return (
 		<div className="">
 			<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-				{isLoading
-					? Array.from({ length: 8 }).map((_, index) => (
-						<ReviewCardSkeleton key={`skeleton-${index}`} />
-					))
-					: reviews.map((review) => (
-						<Card
-							key={review.id}
-							className="p-5 gap-0 border border-border/50 shadow-none"
-						>
-							<div className="flex items-center justify-between pb-3">
-								<h4 className="font-semibold text-lg text-foreground">
-									{review.patientName}
-								</h4>
-								<div className="flex items-center gap-1">
-									<span className="text-base text-muted-foreground">
-										{review.rating}
-									</span>
-									<Star className="size-5 fill-destructive text-destructive" />
+				{
+					reviews.length ? (
+						reviews.map((review) => (
+							<Card
+								key={review.id}
+								className="p-5 gap-0 border border-border/50 shadow-none"
+							>
+								<div className="flex items-center justify-between pb-3">
+									<h4 className="font-semibold text-lg text-foreground">
+										{review.patientName}
+									</h4>
+									<div className="flex items-center gap-1">
+										<span className="text-base text-muted-foreground">
+											{review.rating}
+										</span>
+										<Star className="size-5 fill-destructive text-destructive" />
+									</div>
 								</div>
-							</div>
-							<div className="border-t border-border/50 pt-3">
-								<p className="text-sm text-foreground">{review.comment}</p>
-								<div className="flex justify-end mt-2">
-									<span className="text-xs text-muted-foreground">
-										{formatDateLocal(review.createdDate)}
-									</span>
+								<div className="border-t border-border/50 pt-3">
+									<p className="text-sm text-foreground">{review.comment}</p>
+									<div className="flex justify-end mt-2">
+										<span className="text-xs text-muted-foreground">
+											{formatDateLocal(review.createdDate)}
+										</span>
+									</div>
 								</div>
+							</Card>
+						))
+					) : (
+						<div className="col-span-1 sm:col-span-2 lg:col-span-4">
+							<div className="h-[] p-5 gap-0 border border-border/50 shadow-none flex flex-col items-center justify-center rounded-lg space-y-4">
+								{/* <MessageCircleDashed className="text-muted-foreground size-10" /> */}
+								<p className="text-muted-foreground">Hech qanday ma'lumot topilmadi.</p>
 							</div>
-						</Card>
-					))}
+						</div>
+					)
+				}
 			</div>
+			{isLoading
+				&& Array.from({ length: 8 }).map((_, index) => (
+					<ReviewCardSkeleton key={`skeleton-${index}`} />
+				))}
 
 			{!isLoading && hasMore && (
 				<div className="flex justify-center mt-8">

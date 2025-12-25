@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { ChatArea } from "./_components/chat-area";
-import { ConversationList } from "./_components/conversation-list";
 import { useSearchParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
+import { ChatArea } from "./_components/chat-area";
+import { ConversationList } from "./_components/conversation-list";
 
 const mockConversations = [
 	{
@@ -101,7 +101,7 @@ export default function MessagesPage() {
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 	console.log(doctorId);
-	
+
 	const [activeConversation, setActiveConversation] = useState("1");
 	const [messages, setMessages] = useState(mockMessages);
 

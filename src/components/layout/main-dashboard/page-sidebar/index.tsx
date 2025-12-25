@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { type FC, memo, useRef } from "react";
+import { type FC, memo, useEffect, useRef } from "react";
 import { Logo } from "@/components/common/logo";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { useOutsideAlerter } from "@/hooks/use-outside-alerter";
@@ -29,6 +29,24 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 			if (isMobile) sidebarStore?.setIsOpen(false);
 		},
 	});
+
+	useEffect(() => {
+		const handleKeyDown = (event: KeyboardEvent) => {
+			const isModifierKey = event.ctrlKey || event.metaKey;
+			const isBKey = event.key === "b" || event.key === "B";
+
+			if (isModifierKey && isBKey) {
+				event.preventDefault();
+				sidebarStore?.toggleOpen();
+			}
+		};
+
+		window.addEventListener("keydown", handleKeyDown);
+
+		return () => {
+			window.removeEventListener("keydown", handleKeyDown);
+		};
+	}, [sidebarStore]);
 
 	return (
 		<div

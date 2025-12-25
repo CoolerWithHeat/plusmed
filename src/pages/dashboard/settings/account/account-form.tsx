@@ -14,7 +14,6 @@ import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import {
 	Form,
 	FormControl,
-	// FormDescription,
 	FormField,
 	FormItem,
 	FormLabel,
@@ -148,11 +147,11 @@ export function AccountForm() {
 								) : (
 									<Avatar
 										{...getRootProps()}
-										className="size-36 cursor-pointer ring-offset-2 ring-2 ring-slate-200"
+										className="size-24 cursor-pointer ring-offset-2 ring-2 ring-slate-200"
 									>
 										<input {...getInputProps()} />
-										<AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-										<AvatarFallback>CN</AvatarFallback>
+										<AvatarImage src={user?.profileImageUrl} alt="@shadcn" />
+										<AvatarFallback>{user?.fullName?.slice(0, 2)}</AvatarFallback>
 									</Avatar>
 								)}
 							</FormItem>
@@ -160,47 +159,48 @@ export function AccountForm() {
 					}}
 				/>
 
-			<div className="flex gap-2 ">
+				<div className="flex gap-2 ">
 					<FormField
-					control={form.control}
-					name="name"
-					render={({ field }) => (
-						<FormItem className="w-full">
-							<FormLabel className="font-semibold text-sm font-sans">{t("dashboard.linkedDevices.account.name.label")}</FormLabel>
-							<FormControl>
-								<Input
-									placeholder={t("dashboard.linkedDevices.account.name.placeholder")}
-									{...field}
-								/>
-							</FormControl>
+						control={form.control}
+						name="name"
+						render={({ field }) => (
+							<FormItem className="w-full">
+								<FormLabel className="font-semibold text-sm font-sans">
+									{t("dashboard.linkedDevices.account.name.label")}
+								</FormLabel>
+								<FormControl>
+									<Input
+										placeholder={t("dashboard.linkedDevices.account.name.placeholder")}
+										{...field}
+									/>
+								</FormControl>
 
-							<FormMessage />
-						</FormItem>
-					)}
-				/>
+								<FormMessage />
+							</FormItem>
+						)}
+					/>
 
-				<FormField
-					control={form.control}
-					name="phone"
-					render={({ field }) => (
-						<FormItem className="w-full">
-							<FormLabel className="font-semibold text-sm font-sans">
-								{t("auth.register.inputPhone")}
-							</FormLabel>
-							<FormControl>
-								<PhoneInput
-									variant="outline"
-									value={field.value}
-									onChange={field.onChange}
-									onBlur={field.onBlur}
-								/>
-							</FormControl>
-							<FormMessage className="text-xs" />
-						</FormItem>
-					)}
-				/>
-
-			</div>
+					<FormField
+						control={form.control}
+						name="phone"
+						render={({ field }) => (
+							<FormItem className="w-full">
+								<FormLabel className="font-semibold text-sm font-sans">
+									{t("auth.register.inputPhone")}
+								</FormLabel>
+								<FormControl>
+									<PhoneInput
+										variant="outline"
+										value={field.value}
+										onChange={field.onChange}
+										onBlur={field.onBlur}
+									/>
+								</FormControl>
+								<FormMessage className="text-xs" />
+							</FormItem>
+						)}
+					/>
+				</div>
 				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
 					<FormField
 						control={form.control}
@@ -226,12 +226,16 @@ export function AccountForm() {
 						name="gender"
 						render={({ field }) => {
 							return (
-								<FormItem className="w-full !bg-white">
+								<FormItem className="w-full">
 									<FormLabel className="font-semibold text-sm font-sans">
 										{t("auth.register_by_doctor.gender")}
 									</FormLabel>
 									<FormControl>
-										<GenderSelect value={field.value} onChange={field.onChange} />
+										<GenderSelect
+											className="w-full max-w-full"
+											value={field.value}
+											onChange={field.onChange}
+										/>
 									</FormControl>
 									<FormMessage className="text-xs" />
 								</FormItem>

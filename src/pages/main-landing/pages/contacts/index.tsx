@@ -1,15 +1,15 @@
 import { Clock, Info, Mail, MapPin, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import CommonMap from "@/components/common/maps/common-map";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Card } from "@/components/ui/card";
 import { mapConfig } from "@/config/map-config";
-import PageWrapper from "@/components/common/page-wrapper";
 
 export default function Contacsts() {
 	const { t } = useTranslation();
 
 	return (
-		<PageWrapper className="min-h-screen bg-gray-50">
+		<PageWrapper className="min-h-screen bg-background">
 			<div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
 				<nav className="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
 					<a href="/" className="hover:text-foreground transition-colors">

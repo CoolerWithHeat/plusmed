@@ -2,16 +2,16 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function ScrollToTop() {
-  const { pathname } = useLocation();
+	const { pathname } = useLocation();
 
-  useEffect(() => {
-    // Scrolls to the top instantly on route change
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant" // Use "smooth" for animated scrolling
-    });
-  }, [pathname]); // Dependency array ensures it runs when pathname changes
+	useEffect(() => {
+		// Scrolls to the top instantly on route change
+		window.scrollTo({
+			top: 0,
+			left: 0,
+			behavior: "instant", // Use "smooth" for animated scrolling
+		});
+	}, [pathname]); // Dependency array ensures it runs when pathname changes
 
-  return null; // This component doesn't render anything
+	return null; // This component doesn't render anything
 }

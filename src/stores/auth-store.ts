@@ -3,20 +3,20 @@ import type { UserInfo } from "@/types/auth-user";
 import { getAuthToken, removeAuthToken } from "@/utils/token-service";
 
 interface AuthState {
-    auth: {
-        user: UserInfo | null;
-        setUser: (user: UserInfo | null) => void;
-        accessToken: string | null;  
-        setAccessToken: (accessToken: string) => void;
-        resetAccessToken: () => void;
-        reset: () => void;
-        isAuthenticated: boolean | null;
-        setIsAuthenticated: (isAuthenticated: boolean) => void;
-    };
+	auth: {
+		user: UserInfo | null;
+		setUser: (user: UserInfo | null) => void;
+		accessToken: string | null;
+		setAccessToken: (accessToken: string) => void;
+		resetAccessToken: () => void;
+		reset: () => void;
+		isAuthenticated: boolean | null;
+		setIsAuthenticated: (isAuthenticated: boolean) => void;
+	};
 }
 export const useAuthStore = create<AuthState>()((set) => {
 	const initToken = getAuthToken();
-	
+
 	return {
 		auth: {
 			isAuthenticated: !!initToken,

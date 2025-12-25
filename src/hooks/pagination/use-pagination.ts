@@ -1,6 +1,6 @@
-import { initialPaginationParams } from "@/constants/pagination";
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { initialPaginationParams } from "@/constants/pagination";
 
 const usePagination = () => {
 	const navigate = useNavigate();

@@ -1,10 +1,19 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components";
 import { ChevronRight, Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import {
+	Accordion,
+	AccordionContent,
+	AccordionItem,
+	AccordionTrigger,
+} from "@/components";
 
-const DrugInstructionAccordion = ({data}: {data: { title: string, body: string }[]}) => {
-    const { t } = useTranslation()
-    
+const DrugInstructionAccordion = ({
+	data,
+}: {
+	data: { title: string; body: string }[];
+}) => {
+	const { t } = useTranslation();
+
 	return (
         <div className="space-y-4 my-8">
             <h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
@@ -20,12 +29,12 @@ const DrugInstructionAccordion = ({data}: {data: { title: string, body: string }
                     <AccordionItem
                         key={ins.title}
                         value={`item-${idx}`}
-                        className="overflow-hidden bg-muted-400 shadow-sm rounded-lg transition-all duration-300 border border-red-300 !border-b !mb-0"
+                        className="overflow-hidden bg-muted-400 shadow-sm rounded-lg transition-all duration-300 border border-red-300 dark:border-red-700 !border-b !mb-0"
                     >
                         <AccordionTrigger
                             trigger={
                                 <div className="flex-shrink-0">
-                                    <div className="p-1 lg:p-2 rounded-full flex items-center justify-center transition-colors duration-200 bg-[hsl(348,81%,94%)]">
+                                    <div className="p-1 lg:p-2 rounded-full flex items-center justify-center transition-colors duration-200 bg-[hsl(348,81%,94%) dark:bg-red-300">
                                         <ChevronRight className="size-4 ls:size-5 text-primary transition-transform duration-500 ease-out group-data-[state=open]:rotate-90" />
                                     </div>
                                 </div>
@@ -41,18 +50,20 @@ const DrugInstructionAccordion = ({data}: {data: { title: string, body: string }
         transition-all duration-700 ease-out
         data-[state=open]:max-h-[1000px] data-[state=open]:opacity-100
         data-[state=closed]:max-h-0 data-[state=closed]:opacity-0"
-                        >
-                            <div className="text-sm text-muted-foreground leading- pt-4 font-montserrat font-medium">
-                                {
-                                    ins.body?.length ? ins.body : <Minus className="text-primary text-xl" />
-                                }
-                            </div>
-                        </AccordionContent>
-                    </AccordionItem>
-                ))}
-            </Accordion>
-        </div>
+						>
+							<div className="text-sm text-muted-foreground leading- pt-4 font-montserrat font-medium">
+								{ins.body?.length ? (
+									ins.body
+								) : (
+									<Minus className="text-primary text-xl" />
+								)}
+							</div>
+						</AccordionContent>
+					</AccordionItem>
+				))}
+			</Accordion>
+		</div>
 	);
 };
 
-export default DrugInstructionAccordion
+export default DrugInstructionAccordion;
