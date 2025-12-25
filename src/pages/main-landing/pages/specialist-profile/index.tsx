@@ -78,7 +78,7 @@ const SpecialistsAccountPage = () => {
 					<BreadcrumbDoctors />
 					<UserProfile doctorId={id as string} />
 					<DoctorAbout />
-					<DoctorRating />
+					<DoctorRating canBringToDoctorFeedback={true} />
 					<DoctorReviews />
 				</div>
 				<div className="px-10">
