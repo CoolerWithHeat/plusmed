@@ -3,7 +3,7 @@ import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import type { RouteConfig, UserRole } from "@/config/configure-route";
-import { PrivateRoute } from "@/routes/private-route";
+// import { PrivateRoute } from "@/routes/private-route";
 
 export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 	return routes?.map((route) => {
@@ -57,14 +57,14 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 				key={path}
 				path={path}
 				element={
-					<PrivateRoute
-						allowedRoles={roles}
-						isComingSoon={isComingSoon}
-						isMaintenance={isMaintenance}
-						requiresAuth={requiresAuth}
-					>
-						<LayoutWrapper>{element}</LayoutWrapper>
-					</PrivateRoute>
+					// <PrivateRoute
+					// 	allowedRoles={roles}
+					// 	isComingSoon={isComingSoon}
+					// 	isMaintenance={isMaintenance}
+					// 	requiresAuth={requiresAuth}
+					// >
+					<LayoutWrapper>{element}</LayoutWrapper>
+					// </PrivateRoute>
 				}
 			/>
 		);

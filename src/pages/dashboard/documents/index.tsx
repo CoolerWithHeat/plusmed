@@ -30,7 +30,7 @@ import {
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
 
-const { useDoctorDocuments } = new DocumentsApi();
+const { useDoctorDocuments, usePostDocument } = new DocumentsApi();
 
 interface ICreateDocumentCredenzaProps {
 	open: boolean;
@@ -47,11 +47,13 @@ const CreateDocumentCredenza = ({
 	const form = useForm<IDocumentSchema>({
 		resolver: zodResolver(DocumentSchema(t)),
 		defaultValues: {
-			name: "",
+			documentName: "",
 			file: undefined,
 		},
 		mode: "onChange",
 	});
+
+	const { mutateAsync } = usePostDocument()
 
 	const handleDrop = (files: File[]) => {
 		setFiles(files);
@@ -62,9 +64,14 @@ const CreateDocumentCredenza = ({
 	};
 
 	const onSubmit = (values: IDocumentSchema) => {
-		// console.log();
-		console.log(values);
+		const formData = new FormData();
+		formData.append("file", values.file);
+		formData.append("documentName", values.file);
+		// if (form.formState.errors) return;
+		mutateAsync(formData)
 	};
+
+	console.log(form.formState.errors)
 
 	return (
 		<Credenza
@@ -81,7 +88,7 @@ const CreateDocumentCredenza = ({
 						>
 							<FormField
 								control={form.control}
-								name="name"
+								name="documentName"
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel>{t("dashboard.myDocuments.documentName")}</FormLabel>
@@ -97,7 +104,7 @@ const CreateDocumentCredenza = ({
 							<FormField
 								control={form.control}
 								name="file"
-								render={() => (
+								render={({ field }) => (
 									<FormItem>
 										<FormLabel>{t("dashboard.myDocuments.addDocument")}</FormLabel>
 										<Dropzone
@@ -105,7 +112,12 @@ const CreateDocumentCredenza = ({
 											maxFiles={10}
 											maxSize={1024 * 1024 * 10}
 											minSize={1024}
-											onDrop={handleDrop}
+											onDrop={(acceptedFiles, fileRejection) => {
+												if (acceptedFiles.length) {
+													handleDrop(acceptedFiles);
+													field.onChange(acceptedFiles[0])
+												}
+											}}
 											onError={(error) => toast.error(error?.message)}
 											files={files}
 										>
