@@ -3,6 +3,7 @@ import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse, PaginatedResponse } from "@/api-response";
 import type { Doctor, GetDoctorsResponse } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
+import { getAuthToken } from "@/utils/token-service";
 import { apiConfig } from "../axios";
 
 interface IFetchDoctorsBySearchParams {
@@ -214,7 +215,7 @@ export class DoctorsAPI {
 	public useFetchTariffCards(doctorId: string | number) {
 		return useQuery({
 			queryKey: ["doctor-tariff-cards", doctorId],
-			enabled: !!doctorId,
+			enabled: (doctorId !== undefined && doctorId !== null && doctorId !== '') && !!getAuthToken(),
 			queryFn: () => DoctorsAPI.getTariffCards(doctorId),
 		});
 	}

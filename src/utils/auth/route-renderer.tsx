@@ -18,6 +18,8 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 			children,
 		} = route;
 
+		console.log(roles, 'render route');
+
 		// Check if user has access to this route
 		const hasAccess =
 			roles.includes("guest") || (userRole && roles.includes(userRole));
