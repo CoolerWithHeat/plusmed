@@ -7,7 +7,6 @@ import MessageRingtone from "@/assets/ringtones/message-ringtone.mp3";
 import { socketConfig } from "@/constants/socket-url";
 import { getAuthToken } from "@/utils/token-service";
 
-
 export interface Chat {
 	id: string | number;
 	lastConversationTime?: string;
@@ -68,6 +67,11 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 			if (!isMounted || reconnectAttempts.current >= MAX_RECONNECT) return;
 
 			try {
+				// Polyfill global if not defined
+				if (typeof global === "undefined" && typeof window !== "undefined") {
+					(window).global = window;
+				}
+
 				const socketUrl = location.pathname.includes("web-view")
 					? socketConfig.ioSocketUrl || socketConfig.ioSocketUrl2
 					: socketConfig.socketUrl;
@@ -140,7 +144,6 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 	return { socket, isConnected, error };
 }
 
-
 export function useChatNotification(webView = false) {
 	const [badgeCount, setBadgeCount] = useState(0);
 	const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -173,7 +176,6 @@ export function useChatNotification(webView = false) {
 	return { badgeCount, handleChatList, resetBadge };
 }
 
-
 export function useSortedChatList(initial: Chat[] = []) {
 	const [chatList, setChatList] = useState<Chat[]>(initial);
 
@@ -204,7 +206,6 @@ export function useSortedChatList(initial: Chat[] = []) {
 		removeChat,
 	};
 }
-
 
 export function useBrowserSupport() {
 	const [isSupported, setIsSupported] = useState<boolean | null>(null);
@@ -245,7 +246,6 @@ export function useBrowserSupport() {
 	return { isSupported, isChecking, error, checkBrowserSupport };
 }
 
-
 export function useEncounterUrl() {
 	const setEncounterUrl = (url: string) =>
 		sessionStorage.setItem("encounterUrl", url);
@@ -256,7 +256,6 @@ export function useEncounterUrl() {
 
 	return { setEncounterUrl, getEncounterUrl, removeEncounterUrl };
 }
-
 
 export function useMessenger() {
 	const socket = useSocket();
