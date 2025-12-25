@@ -38,7 +38,6 @@ export const LanguageSelector = ({
 	const { i18n, t } = useTranslation();
 	const [currentLanguage, setCurrentLanguage] = useState(() => {
 		const storedLanguage = localStorage.getItem("language");
-		console.log(storedLanguage, i18n.language, "--- get local storage");
 		return storedLanguage || "en-US";
 	});
 

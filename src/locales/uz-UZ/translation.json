@@ -1211,7 +1211,7 @@
 		},
 		"login": {
 			"title": "Kirish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Kirish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
 			"inputPlaceholder": "Parolni kiriting",
@@ -1223,7 +1223,7 @@
 		},
 		"register": {
 			"title": "Ro'yxatdan o'tish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Ro'yhatdan o'tish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
 			"inputPlaceholder": "Parolni kiriting",
