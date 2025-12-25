@@ -62,6 +62,7 @@ const CreateDocumentCredenza = ({
 	};
 
 	const onSubmit = (values: IDocumentSchema) => {
+		// console.log();
 		console.log(values);
 	};
 

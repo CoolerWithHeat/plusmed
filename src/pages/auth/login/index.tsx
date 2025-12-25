@@ -82,6 +82,7 @@ export default function LoginPage() {
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
 					expireDate: otpTimeToken,
+					isPatient: checkPhoneNumberRes.isPatient
 				});
 
 				if (result.statusName === StatusCodeEnum.user_not_registered) {
@@ -98,10 +99,8 @@ export default function LoginPage() {
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
+					isPatient: checkPhoneNumberRes.isPatient
 				});
-
-				// Handle non-patient case
-				console.log("Doctor login started");
 				const result = await doctorLoginMutation(
 					{
 						mobileNumber: values.mobileNumber,

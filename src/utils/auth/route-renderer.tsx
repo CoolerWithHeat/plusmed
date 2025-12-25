@@ -6,7 +6,7 @@ import type { RouteConfig, UserRole } from "@/config/configure-route";
 import { PrivateRoute } from "@/routes/private-route";
 
 export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
-	return routes.map((route) => {
+	return routes?.map((route) => {
 		const {
 			path,
 			element,
