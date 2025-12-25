@@ -77,6 +77,7 @@ export default function SignUpPage() {
 				mobilePhoneNumber: value.mobileNumber as string,
 				registeredDate: otpTimeToken,
 				expireDate: otpTimeToken,
+				isPatient: false
 			});
 
 			if (result.statusName === StatusCodeEnum.too_many_send_opts) {

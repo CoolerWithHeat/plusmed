@@ -11,6 +11,7 @@ import { DoctorsAPI } from "@/services/docstors";
 // import { useAuthStore } from "@/stores/auth-store";
 import { useDoctorStore } from "../_store/doctor-store";
 import { ReviewDialog } from "./review-dialog";
+import { Card } from "@/components";
 
 const { useFetchDoctorFeedbacks, useSubmitDoctorRating } = new DoctorsAPI();
 
@@ -198,7 +199,7 @@ export function DoctorRating({
 					<h3 className="text-lg font-semibold text-foreground mb-4">
 						{t("landing-parts.doctor-profile.rate-doctor")}
 					</h3>
-					<div className="bg-neutral-subtitle rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
+					<Card className="rounded-xl p-6 flex flex-col items-center justify-center flex-1 space-y-4">
 						<div className="w-full flex justify-between items-center px-4">
 							<Rating
 								value={userRating}
@@ -218,7 +219,7 @@ export function DoctorRating({
 						>
 							{t("landing-parts.doctor-profile.submit-feedback")}
 						</Button>
-					</div>
+					</Card>
 				</div>
 			)}
 			<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
