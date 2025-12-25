@@ -40,12 +40,24 @@ export function PrivateRoute({
 	}
 
 	if (requiresAuth && allowedRoles?.length > 0) {
-		const userRole = user?.role as UserRole;
+		const userRole = user?.role;
+
+		console.log({
+			userRole,
+			allowedRoles,
+			hasRole: userRole ? allowedRoles.includes(userRole) : false,
+		});
 
 		if (!userRole || !allowedRoles.includes(userRole)) {
-			console.log("Not authorized, redirecting to 401");
+			console.log(
+				`Access denied. User role: ${userRole}, Allowed roles: ${allowedRoles.join(", ")}`,
+			);
 			return <Navigate to="/error/401" replace />;
 		}
+	}
+
+	if (!requiresAuth) {
+		return children ? children : <Outlet />;
 	}
 
 	return children ? children : <Outlet />;

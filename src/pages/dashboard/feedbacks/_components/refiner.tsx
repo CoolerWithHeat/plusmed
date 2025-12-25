@@ -122,9 +122,9 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 								render={({ field }) => (
 									<FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
 										<div className="space-y-0.5">
-											<FormLabel>{t("Ommaviy fikrlar")}</FormLabel>
+											<FormLabel>{t("landing-parts.pages.drugs.refiner.filterTitle")}</FormLabel>
 											<FormDescription>
-												{t("Bu amalni ommaviy fikrlarni ko'rish uchun belgilang")}
+												{t("landing-parts.pages.drugs.refiner.filterDesc")}
 											</FormDescription>
 										</div>
 										<FormControl>

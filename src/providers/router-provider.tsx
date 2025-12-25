@@ -5,7 +5,6 @@ import { useUserRole } from "@/hooks/useUserRole";
 import NotFoundError from "@/pages/errors/not-found-error";
 import { ErrorBoundaryLayout } from "@/providers/error-boundary-layout";
 import { SuspenseLayout } from "@/providers/suspense-layout";
-import { PrivateRoute } from "@/routes/private-route";
 import { applicationRoutes } from "@/routes/routes";
 import { AuthService } from "@/services/auth/log-in";
 import { useAuthStore } from "@/stores/auth-store";
@@ -24,9 +23,7 @@ export function RouterProvider() {
 		if (user) setUser(user);
 	}, [user]);
 
-	const filteredRoutes = renderRoutes(applicationRoutes, userRole).filter(
-		Boolean,
-	);
+	const filteredRoutes = renderRoutes(applicationRoutes, userRole)
 
 	return (
 		<Router>
@@ -36,14 +33,7 @@ export function RouterProvider() {
 					<Route element={<SuspenseLayout />}>
 						{filteredRoutes}
 						{/* Catch-all route for 404 */}
-						<Route
-							path="*"
-							element={
-								<PrivateRoute>
-									<NotFoundError />
-								</PrivateRoute>
-							}
-						/>
+						<Route path="*" element={<NotFoundError />} />
 					</Route>
 				</Route>
 			</Routes>

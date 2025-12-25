@@ -3,12 +3,8 @@ import { useAuthStore } from "@/stores/auth-store";
 
 export function useUserRole(): UserRole | undefined {
 	const {
-		auth: { user, isAuthenticated },
+		auth: { user },
 	} = useAuthStore();
 
-	if (!isAuthenticated || !user) {
-		return "guest";
-	}
-
-	return "admin";
+	return user?.role || "doctor";
 }
