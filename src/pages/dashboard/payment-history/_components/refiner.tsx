@@ -91,7 +91,6 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 	}
 
 	function onClear() {
-		// Clear all filters by resetting to defaults
 		const defaultValues: IPaymentHistorySchema = {
 			type: "",
 			status: "",
@@ -100,7 +99,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 
 		form.reset(defaultValues);
 		clearQueryParams();
-		setOpen(false); // Close the sheet after clearing
+		setOpen(false); 
 	}
 
 	return (

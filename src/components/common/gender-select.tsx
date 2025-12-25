@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 
@@ -16,14 +16,11 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 	className,
 }) => {
 	const { t } = useTranslation();
-	const [value, setValue] = useState<Gender>(propValue || "male");
-
-	useEffect(() => {
-		if (propValue && propValue !== value) setValue(propValue);
-	}, [propValue]);
+	const [internalValue, setInternalValue] = useState<Gender>(propValue || "male");
+	const value = propValue !== undefined ? propValue : internalValue;
 
 	const handleSelect = (selectedGender: Gender) => {
-		setValue(selectedGender);
+		setInternalValue(selectedGender);
 		if (onChange) onChange(selectedGender);
 	};
 
