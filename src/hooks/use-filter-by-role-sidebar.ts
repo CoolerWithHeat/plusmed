@@ -18,7 +18,6 @@ export const useFilterByRoleSidebarData = () => {
 
 					if (!hasAccess) return null;
 
-					// if children exist → filter them
 					if (item.children?.length) {
 						const filteredChildren = item.children.filter(
 							(child) => !child.roles || child.roles.includes(role as string),
