@@ -5,23 +5,22 @@ import { useDeviceWidth } from "@/hooks/use-device-width";
 import { useOutsideAlerter } from "@/hooks/use-outside-alerter";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/stores/sidebar-store";
-import type { UserInfo } from "@/types/auth-user";
-import type { SidebarData } from "../nav-item";
+// import type { SidebarData } from "../nav-item";
 import { RenderItems } from "./sidebar-render-items";
+import type { NavGroup } from "../nav-item";
+import { useFilterByRoleSidebarData } from "@/hooks/use-filter-by-role-sidebar";
 
 interface SidebarProps {
-	sidebarRoutes: SidebarData;
-	userData?: UserInfo | undefined;
 	className?: string;
 }
 
 const PageSidebarComponent: FC<SidebarProps> = ({
-	sidebarRoutes,
 	className,
 }) => {
 	const sideRef = useRef<HTMLDivElement | null>(null);
 	const sidebarStore = useSidebar();
 	const { isMobile } = useDeviceWidth();
+	const sidebarData = useFilterByRoleSidebarData();
 
 	useOutsideAlerter({
 		ref: sideRef,
@@ -73,7 +72,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 				)}
 			</div>
 			<main className="px-4">
-				<RenderItems sidebarRoutes={sidebarRoutes} />
+				<RenderItems sidebarRoutes={sidebarData as NavGroup[]} />
 			</main>
 		</div>
 	);

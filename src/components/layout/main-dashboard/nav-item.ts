@@ -8,16 +8,19 @@ export type BaseNavItem = {
 	children?: BaseNavItem[];
 	id: string;
 	url: string;
+	roles?: string[];
 };
 
 type NavLink = BaseNavItem & {
 	url: LinkProps["to"] | (string & {});
 	items?: never;
+	roles?: string[];
 };
 
 type NavCollapsible = BaseNavItem & {
 	items: (BaseNavItem & { url: LinkProps["to"] | (string & {}) })[];
 	url?: never;
+	roles?: string[];
 };
 
 type NavItem = NavCollapsible | NavLink;

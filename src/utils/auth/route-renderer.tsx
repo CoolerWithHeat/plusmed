@@ -42,8 +42,8 @@ export function renderRoutes(routes: RouteConfig[], userRole?: UserRole) {
 					key={path}
 					path={path}
 					element={
-						
-							<LayoutWrapper>{element}</LayoutWrapper>
+
+						<LayoutWrapper>{element}</LayoutWrapper>
 					}
 				>
 					{renderRoutes(children)}
