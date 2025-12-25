@@ -716,8 +716,7 @@
 					"description": "Specialists filter panel",
 					"selectCountry": "Select the manufacturer country",
 					"filterTitle": "Public feedbacks",
-"filterDesc": "Enable this action to view public feedbacks"
-
+					"filterDesc": "Enable this action to view public feedbacks"
 				},
 				"sameDrugs": "Same drugs",
 				"instruction": "Instructions",
@@ -764,8 +763,8 @@
 			"past": "Past",
 			"all": "All",
 			"search": "Search appointments",
-			"no-appointments":"No tricks",
-			"no-appointments-description" : "There are no tricks for your search"
+			"no-appointments": "No tricks",
+			"no-appointments-description": "There are no tricks for your search"
 		},
 		"linkedDevices": {
 			"all": {
@@ -966,10 +965,22 @@
 				"startDateLabel": "Medication start date",
 				"cancelButton": "Cancel",
 				"saveButton": "Save changes"
+			},
+			"errors": {
+				"med": {
+					"name": "Enter the name of the drug",
+					"dosage": "Enter the dosage",
+					"time": "Select the time",
+					"date": "Select the date"
+				},
+				"pres": {
+					  "name": "Enter your name",
+						  "diagnosis": "Enter the diagnosis"
+				}
 			}
 		},
-		"feedbacks":{
-			"empty_title":"No comments found.",
+		"feedbacks": {
+			"empty_title": "No comments found.",
 			"empty_description": "You don't have any comments yet."
 		}
 	},
