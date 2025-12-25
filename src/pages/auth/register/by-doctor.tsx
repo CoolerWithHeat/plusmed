@@ -21,12 +21,12 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { StatusCodeEnum } from "@/enums/status-code";
 import { RegistrationAPI } from "@/services/auth/registration";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { formatDateLocal } from "@/utils/date-format";
 import {
 	type RegisterByDoctorFormData,
 	registerByDoctorSchema,
 } from "./schema";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 const { useRegistration } = new RegistrationAPI();
 const { save } = new TempRegisteredUserStorage();
@@ -78,7 +78,10 @@ const ByDoctor = () => {
 					if (response.statusName === StatusCodeEnum.successfully_added) {
 						toast.success(response.data.message);
 						navigate(`/auth/verify-sms`);
-						save({ mobilePhoneNumber: String(response.data.mobileNumber), isPatient: true })
+						save({
+							mobilePhoneNumber: String(response.data.mobileNumber),
+							isPatient: true,
+						});
 					} else if (
 						response.statusName === StatusCodeEnum.user_already_registered
 					) {
@@ -307,9 +310,8 @@ const ByDoctor = () => {
 					type="submit"
 					size={"xl"}
 					className="w-full rounded-xl text-base font-semibold !mt-6"
-					disabled={
-						!form.formState.isValid || form.formState.isSubmitting || isPending
-					}
+					disabled={!form.formState.isValid}
+					isLoading={isPending}
 				>
 					{t("auth.register.createAccaunt")}
 				</Button>

@@ -38,8 +38,8 @@ const VerfyOtp = () => {
 		resolver: zodResolver(verifyOtpSchema(t)),
 	});
 
-	const { mutateAsync } = useVerifyOtp();
-	const { mutateAsync: resetOtpMutateAsync } = useResetOtp();
+	const { mutateAsync, isPending } = useVerifyOtp();
+	const { mutateAsync: resetOtpMutateAsync, isPending: pendingVerification } = useResetOtp();
 
 	const tempRegisterData =
 		localStorage.getItem("tempRegistredUser") &&
@@ -120,6 +120,7 @@ const VerfyOtp = () => {
 							size={"xl"}
 							className="w-full rounded-xl text-base font-semibold"
 							type="submit"
+							isLoading={isPending}
 						>
 							{t("auth.verfy_otp.verify_button")}
 						</Button>
@@ -132,6 +133,7 @@ const VerfyOtp = () => {
 						variant={"ghost"}
 						onClick={() => onResetOtpSubmit()}
 						type={"button"}
+						isLoading={pendingVerification}
 					>
 						{t("auth.verfy_otp.resend_code")}
 					</Button>
