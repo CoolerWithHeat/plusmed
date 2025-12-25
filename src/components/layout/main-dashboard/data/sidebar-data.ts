@@ -13,6 +13,7 @@ import DocumentsIcon from "@/components/icons/dashboard/documents";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
 import RecipeIcon from "@/components/icons/dashboard/recipe";
 import type { SidebarData } from "../nav-item";
+import MyPatientsIcon from "@/components/icons/dashboard/patients";
 
 export const sidebarData = (t: TFunction): SidebarData => {
 	return {
@@ -28,13 +29,19 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						id: "general",
 						roles: ["doctor", "admin", "patient"],
 					},
-
+					{
+						title: t("navigationLinks.my-patients"),
+						url: "/dashboard/my-patients",
+						icon: MyPatientsIcon,
+						id: "my-patients",
+						roles: ["doctor", "admin"],
+					},
 					{
 						title: t("navigationLinks.appointment"),
 						url: "/dashboard/appointment",
 						icon: CalendarIcon,
 						id: "appointment",
-						roles: ["patient", "doctor", "admin", "guest"],
+						roles: ["patient", "doctor", "admin"],
 					},
 					{
 						title: t("navigationLinks.messages"),
@@ -48,21 +55,21 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						url: "/dashboard/credit-cards",
 						icon: Balance,
 						id: "credit-cards",
-						roles: ["guest"],
+						roles: ["admin", "doctor", "patient"],
 					},
 					{
 						title: t("navigationLinks.documents"),
 						url: "/dashboard/documents",
 						icon: DocumentsIcon,
 						id: "documents",
-						roles: ["admin", "doctor", "patient", "guest"],
+						roles: ["admin", "doctor"],
 					},
 					{
 						title: t("navigationLinks.prescriptions"),
 						url: "/dashboard/prescriptions",
 						icon: RecipeIcon,
 						id: "prescriptions",
-						roles: ["doctor", "patient", "admin", "guest"],
+						roles: ["doctor", "patient", "admin"],
 					},
 					{
 						title: t("navigationLinks.feedbacks"),
@@ -83,7 +90,7 @@ export const sidebarData = (t: TFunction): SidebarData => {
 						url: "/dashboard/payment-history",
 						icon: HistoryIcon,
 						id: "payment-history",
-						roles: ["patient", "doctor", "admin", "guest"],
+						roles: ["patient", "doctor", "admin"],
 					},
 					{
 						title: t("navigationLinks.settings"),
@@ -114,7 +121,7 @@ export const sidebarData = (t: TFunction): SidebarData => {
 								title: t("dashboard.linkedDevices.all.titleDevices"),
 								url: "/dashboard/settings/devices",
 								id: "settings-appearance",
-								roles: ["admin", "doctor"],
+								roles: ["admin", "doctor", "patient"],
 							},
 						],
 					},

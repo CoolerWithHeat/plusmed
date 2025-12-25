@@ -30,6 +30,7 @@ type NavGroup = {
 	items: NavItem[];
 	url?: string;
 	id: string;
+	isComingSoon?: boolean;
 };
 
 type SidebarData = {
