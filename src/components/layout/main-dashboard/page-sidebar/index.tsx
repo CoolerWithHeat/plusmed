@@ -8,7 +8,7 @@ import { useSidebar } from "@/stores/sidebar-store";
 // import type { SidebarData } from "../nav-item";
 import { RenderItems } from "./sidebar-render-items";
 import type { NavGroup } from "../nav-item";
-import { useFilterByRoleSidebarData } from "@/hooks/use-filter-by-role-sidebar";
+import { useFilterByRoleSidebarData } from "./_hooks/use-filterByRoleSidebarData";
 
 interface SidebarProps {
 	className?: string;
