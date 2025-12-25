@@ -178,11 +178,6 @@ export default function Documents() {
 
 	const { mutateAsync, isSuccess: isDeleted } = useDeleteDocument()
 
-	if (isDeleted) {
-		toast.success("Document muvaffaqiyatli o'chirilidi.")
-		queryClient.invalidateQueries({ queryKey: ["doctor-documents"] });
-	}
-
 	const columns: ExtendedColumnDef<IDocument, string>[] = [
 		{
 			accessorKey: "id",
