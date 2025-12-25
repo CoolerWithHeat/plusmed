@@ -26,8 +26,10 @@ import {
 	type RegisterByDoctorFormData,
 	registerByDoctorSchema,
 } from "./schema";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 const { useRegistration } = new RegistrationAPI();
+const { save } = new TempRegisteredUserStorage();
 
 const ByDoctor = () => {
 	const navigate = useNavigate();
@@ -76,12 +78,7 @@ const ByDoctor = () => {
 					if (response.statusName === StatusCodeEnum.successfully_added) {
 						toast.success(response.data.message);
 						navigate(`/auth/verify-sms`);
-						localStorage.setItem(
-							"tempRegistredUser",
-							JSON.stringify({
-								mobilePhoneNumber: response?.data.mobileNumber,
-							}),
-						);
+						save({ mobilePhoneNumber: String(response.data.mobileNumber), isPatient: true })
 					} else if (
 						response.statusName === StatusCodeEnum.user_already_registered
 					) {
