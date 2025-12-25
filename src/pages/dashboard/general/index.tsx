@@ -20,7 +20,6 @@ const { useFetchFavouriteDoctors, useFetchLeaders } = new DoctorsAPI();
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-
 	const user = getUserInfo() ? JSON.parse(JSON.stringify(getUserInfo())) : null;
 
 	const { data: specialties, isLoading } = useGetAllSpecialities();

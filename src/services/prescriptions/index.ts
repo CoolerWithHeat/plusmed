@@ -8,6 +8,12 @@ export interface IPrescriptionParams {
 	name?: string;
 }
 
+export interface ICreatePrescrioptionParams {
+	appointmentId: number;
+	patientId: number;
+	plan: string;
+}
+
 export class PrescriptionsApi {
 	public static async getDoctorPrescriptions(params: IPrescriptionParams) {
 		const response = await apiConfig.get(
@@ -56,6 +62,18 @@ export class PrescriptionsApi {
 			mutationKey: ["search-drgus"],
 			mutationFn: (params: IPrescriptionParams) =>
 				PrescriptionsApi.getSearchedDrugs(params),
+		});
+	}
+
+	public static async createPrescription(params: IPrescriptionParams) {
+		const response = await apiConfig.post("/doctor/createPrescription", params);
+		return response.data;
+	}
+
+	public useCreatePrescription(params: IPrescriptionParams) {
+		return useQuery({
+			queryKey: ["create-prescription-plan", params],
+			queryFn: () => PrescriptionsApi.createPrescription(params),
 		});
 	}
 }

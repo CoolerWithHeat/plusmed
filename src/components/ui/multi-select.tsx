@@ -813,7 +813,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 								maxWidth: `min(${widthConstraints.maxWidth}, 100%)`,
 							}}
 						>
-							{selectedValues.length > 0 ? (
+							{isLoading ? "Loading..." : selectedValues.length > 0 ? (
 								<div className="flex justify-between items-center w-full">
 									<div
 										className={cn(
