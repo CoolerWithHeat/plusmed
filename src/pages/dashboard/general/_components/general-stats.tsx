@@ -1,6 +1,10 @@
 import { Pen } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
+import { Label, Switch } from "@/components";
+import { useSocket } from "@/config/socket";
+import { DoctorStatus } from "@/enums/doctor-status";
 import type { VerifiedOtpResponse } from "@/services/auth/otp";
 import { phoneNumberAutoFormat } from "@/utils/phone-number-formatter";
 
@@ -11,6 +15,21 @@ export default function GeneralStats({
 }) {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
+	const [doctorStatus, setDoctorStatus] = useState(false);
+	const { socket } = useSocket();
+
+	console.log(socket);
+
+	function handleDoctorStatusChange(open: boolean) {
+		if (!socket) {
+			console.log("Socket is not available");
+			return;
+		}
+		setDoctorStatus(open);
+		socket.send("/instantencounter", {
+			action: open ? DoctorStatus.ONLINE : DoctorStatus.OFFLINE,
+		});
+	}
 
 	return (
 		<div className=" flex flex-col w-200 space-y-1">
@@ -38,6 +57,20 @@ export default function GeneralStats({
 					{user?.email}
 				</Link>
 			)}
+
+			<div className="flex items-center gap-2">
+				<Switch
+					id="doctor-status"
+					checked={doctorStatus}
+					onCheckedChange={(open) => handleDoctorStatusChange(open)}
+				/>
+				<Label
+					htmlFor="doctor-status"
+					className="text-sm cursor-pointer font-semibold font-montserrat"
+				>
+					{doctorStatus ? "Online" : "Offline"}
+				</Label>
+			</div>
 		</div>
 	);
 }

@@ -953,6 +953,36 @@
 				"errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
 			}
 		},
+		"myPatients": {
+			"patient": "Bemor",
+			"age": "Yosh",
+			"phone": "Telefon",
+			"appointmentType": "Qabul turi",
+			"date": "Sana",
+			"time": "Vaqt",
+			"calls": "Qo'ng'iroqlar",
+			"fee": "Narx",
+			"status": "Holat",
+			"currency": "so'm",
+			"totalPatients": "Jami: {{count}} bemor",
+			"empty_title": "Bemorlar topilmadi",
+			"empty_description": "Sizda hali bemorlar yo'q",
+			"types": {
+				"DIRECT_CALL": "To'g'ridan-to'g'ri qo'ng'iroq",
+				"VIDEO_CALL": "Video qo'ng'iroq",
+				"CHAT": "Chat",
+				"IN_PERSON": "Shaxsan qabul"
+			},
+			"statuses": {
+				"COMPLETED": "Tugallangan",
+				"END_CALL": "Tugallangan",
+				"PENDING": "Kutilmoqda",
+				"WAITING": "Kutish",
+				"REJECTED": "Rad etilgan",
+				"CANCELLED": "Bekor qilingan",
+				"IN_PROGRESS": "Jarayonda"
+			}
+		},
 		"prescriptions": {
 			"title": "Mening retseptlarim",
 			"doctor": "Doktor Klaus Xayss",
@@ -1035,6 +1065,66 @@
 			"codeSent": "Tasdiqlash kodi yuborildi",
 			"cardUpdated": "Karta muvaffaqiyatli yangilandi",
 			"cardRemoved": "Karta muvaffaqiyatli o'chirildi"
+		}
+	},
+	"payment": {
+		"redirecting": "To'lov tizimiga yo'naltirilmoqda...",
+		"verifying": "To'lov tekshirilmoqda...",
+		"minimumAmountInfo": "Minimal summa: {{amount}} UZS",
+		"transactionId": "Tranzaksiya ID",
+		"amount": "Summa",
+		"provider": "Provayder",
+		"viewHistory": "To'lovlar tarixini ko'rish",
+		"tryAgain": "Qayta urinish",
+		"backToDashboard": "Bosh sahifaga qaytish",
+		"cancelTitle": "To'lovni bekor qilish",
+		"cancelDescription": "Haqiqatan ham bu to'lovni bekor qilmoqchimisiz? Bu amalni qaytarib bo'lmaydi.",
+		"cancelSuccess": "To'lov muvaffaqiyatli bekor qilindi",
+		"cancelFailed": "To'lovni bekor qilib bo'lmadi",
+		"cancel": "Bekor qilish",
+		"errors": {
+			"noRedirectUrl": "To'lov tizimiga yo'naltirish imkoni yo'q",
+			"failed": "To'lov amalga oshmadi. Qayta urinib ko'ring.",
+			"minimumAmount": "Minimal summa {{amount}} UZS",
+			"selectPaymentMethod": "Iltimos, to'lov usulini tanlang"
+		},
+		"status": {
+			"success": "To'lov muvaffaqiyatli",
+			"failed": "To'lov amalga oshmadi",
+			"pending": "To'lov kutilmoqda",
+			"cancelled": "To'lov bekor qilindi",
+			"processing": "To'lov qayta ishlanmoqda...",
+			"successDescription": "Sizning to'lovingiz muvaffaqiyatli amalga oshirildi. Balansingiz tez orada yangilanadi.",
+			"failedDescription": "Sizning to'lovingiz amalga oshmadi. Qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+			"pendingDescription": "Sizning to'lovingiz qayta ishlanmoqda. Bu bir necha daqiqa vaqt olishi mumkin.",
+			"cancelledDescription": "Sizning to'lovingiz bekor qilindi. Hech qanday yechim amalga oshirilmadi.",
+			"processingDescription": "Iltimos, to'lovingiz tekshirilayotganda kuting..."
+		},
+		"providers": {
+			"title": "To'lov provayderlari",
+			"limits": "Limitlar",
+			"active": "Faol",
+			"inactive": "Faol emas"
+		},
+		"coupon": {
+			"title": "Kupon qo'llash",
+			"description": "Balansingizni to'ldirish uchun kupon kodingizni kiriting",
+			"serialNumber": "Kupon seriya raqami",
+			"apply": "Kuponni qo'llash",
+			"success": "Kupon muvaffaqiyatli qo'llanildi!",
+			"errors": {
+				"required": "Kupon kodi kiritilishi shart",
+				"invalidFormat": "Kupon formati noto'g'ri",
+				"failed": "Kupon yaroqsiz yoki allaqachon ishlatilgan"
+			}
+		},
+		"transfer": {
+			"cardInfo": "Cheteldagilar uchun Xmed ishonch karta raqamlari",
+			"cardOwner": "Karta egasi",
+			"manualInfo": "Iltimos, yuqoridagi karta rekvizitlaridan foydalanib summani o'zingiz o'tkazing"
+		},
+		"success": {
+			"initiated": "To'lov muvaffaqiyatli boshlandi"
 		}
 	},
 	"company-registration": {
@@ -1126,7 +1216,7 @@
 		},
 		"login": {
 			"title": "Kirish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Kirish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
 			"inputPlaceholder": "Parolni kiriting",
@@ -1138,7 +1228,7 @@
 		},
 		"register": {
 			"title": "Ro'yxatdan o'tish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Ro'yhatdan o'tish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
 			"inputPlaceholder": "Parolni kiriting",
