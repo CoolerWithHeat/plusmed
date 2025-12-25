@@ -8,6 +8,7 @@ export enum paymentMethods {
 	visa = "VISA",
 	zoodpay = "ZOODPAY",
 	coupon = "COUPON",
+	transfer = "TRANSFER",
 }
 
 export const MINIMUM_AMOUNT = 49999; // Minimum 50,000 UZS (less than 50k disabled as per doc)

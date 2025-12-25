@@ -1110,6 +1110,11 @@
 				"failed": "Invalid coupon or already used"
 			}
 		},
+		"transfer": {
+			"cardInfo": "Xmed trust card numbers for foreigners",
+			"cardOwner": "Card owner",
+			"manualInfo": "Please transfer the amount manually using the card details above"
+		},
 		"success": {
 			"initiated": "Payment initiated successfully"
 		}
