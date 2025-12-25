@@ -1,8 +1,10 @@
-import { CreditCard, MinusIcon, Wallet } from "lucide-react";
+import { CreditCard, MinusIcon } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DataTable } from "@/components/ui/data-table";
@@ -22,6 +24,7 @@ export default function PaymentHistoryPage() {
 	const { t } = useTranslation();
 	const { data, mutateAsync, isPending } = useFetchPaymentHistory();
 	const { queryParams } = useQueryParamUtils();
+	const location = useLocation();
 	const [isWithdrawalModalOpen, setIsWithdrawalModalOpen] = useState(false);
 
 	const { page, take } = usePagination();
@@ -36,7 +39,6 @@ export default function PaymentHistoryPage() {
 		});
 	}, [page, take, queryParams, mutateAsync]);
 
-	
 	const transactions = useMemo(() => data?.data?.transactions || [], [data]);
 	const balance = useMemo(() => data?.data?.balance || 0, [data]);
 	const withdrawableBalance = useMemo(
@@ -132,7 +134,11 @@ export default function PaymentHistoryPage() {
 				const status = row.original.status;
 				return (
 					<span className="px-2 py-1 rounded-full text-xs font-medium bg-muted">
-						{status ? t(`dashboard.paymentHistory.statuses.${status}`) : <MinusIcon />}
+						{status ? (
+							t(`dashboard.paymentHistory.statuses.${status}`)
+						) : (
+							<MinusIcon />
+						)}
 					</span>
 				);
 			},
@@ -141,75 +147,88 @@ export default function PaymentHistoryPage() {
 	];
 
 	return (
-		<PageWrapper className="bg-background px-4 rounded-lg">
-			<div className="space-y-4">
-				<div className="flex items-center justify-between">
-					<h1 className="text-2xl font-semibold text-gray-600">
-						{t("navigationLinks.payment-history")}
-					</h1>
-					<RefinerDrawer isLoading={isPending} />
-				</div>
-
-				{/* Balance Cards */}
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-					<div className="bg-primary rounded-lg p-6 text-white shadow-lg">
-						<div className="flex items-center justify-between">
-							<div>
-								<p className="text-sm opacity-90">{t("dashboard.paymentHistory.totalBalance")}</p>
-								<p className="text-3xl font-bold mt-2">
-									{balance.toLocaleString()} {t("dashboard.paymentHistory.currency")}
-								</p>
-							</div>
-							<CreditCard size={40} className="opacity-80" />
-						</div>
-					</div>
-					<div className="bg-secondary rounded-lg p-6 text-secondary-foreground border">
-						<div className="flex items-center justify-between mb-4">
-							<div>
-								<p className="text-sm opacity-90">
-									{t("dashboard.paymentHistory.withdrawableBalance")}
-								</p>
-								<p className="text-3xl font-bold mt-2">
-									{withdrawableBalance.toLocaleString()}{" "}
-									{t("dashboard.paymentHistory.currency")}
-								</p>
-							</div>
-							<CreditCard size={40} className="opacity-80" />
-						</div>
-						<Button
-							onClick={() => setIsWithdrawalModalOpen(true)}
-							className="w-full"
-							variant="default"
-							size="sm"
-						>
-							<Wallet className="mr-2 h-4 w-4" />
-							{t("dashboard.paymentHistory.withdrawal.buttonText")}
-						</Button>
-					</div>
-				</div>
-
-				<DataTable
-					columns={columns}
-					data={transactions}
-					isLoading={isPending}
-					empty={{
-						icon: (
-							<Button size="icon-xl" variant="outline" className="rounded-full">
-								<CreditCard size={20} />
-							</Button>
-						),
-						title: t("dashboard.paymentHistory.empty_title"),
-						subtitle: t("dashboard.paymentHistory.empty_description"),
-					}}
+		<div>
+			<div className="my-4 mx-3">
+				<DynamicBreadcrumbs
+					items={[
+						{
+							link: location.pathname,
+							title: t("navigationLinks.payment-history"),
+						},
+					]}
 				/>
 			</div>
-			<RatePagination total={total} />
-			<WithdrawalModal
-				open={isWithdrawalModalOpen}
-				onOpenChange={setIsWithdrawalModalOpen}
-				withdrawableBalance={withdrawableBalance}
-			/>
-		</PageWrapper>
+
+			<PageWrapper className="bg-background px-4 rounded-lg">
+				<div className="space-y-4">
+					<div className="flex items-center justify-between">
+						<h1 className="text-2xl font-semibold text-gray-600">
+							{t("navigationLinks.payment-history")}
+						</h1>
+						<RefinerDrawer isLoading={isPending} />
+					</div>
+
+					{/* Balance Cards */}
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+						<div className="bg-primary rounded-lg p-6 text-white shadow-lg">
+							<div className="flex items-center justify-between">
+								<div>
+									<p className="text-sm opacity-90">
+										{t("dashboard.paymentHistory.totalBalance")}
+									</p>
+									<p className="text-3xl font-bold mt-2">
+										{balance.toLocaleString()} {t("dashboard.paymentHistory.currency")}
+									</p>
+								</div>
+								<CreditCard size={40} className="opacity-80" />
+							</div>
+						</div>
+						<div className="bg-secondary rounded-lg p-6 text-secondary-foreground border">
+							<div className="flex items-center justify-between mb-4">
+								<div>
+									<p className="text-sm opacity-90">
+										{t("dashboard.paymentHistory.withdrawableBalance")}
+									</p>
+									<p className="text-3xl font-bold mt-2">
+										{withdrawableBalance.toLocaleString()}{" "}
+										{t("dashboard.paymentHistory.currency")}
+									</p>
+								</div>
+								<CreditCard size={40} className="opacity-80" />
+							</div>
+							<Button
+								onClick={() => setIsWithdrawalModalOpen(true)}
+								className="w-full text-base"
+								variant="default"
+								size="xl"
+							>
+								{t("dashboard.paymentHistory.withdrawal.buttonText")}
+							</Button>
+						</div>
+					</div>
+
+					<DataTable
+						columns={columns}
+						data={transactions}
+						isLoading={isPending}
+						empty={{
+							icon: (
+								<Button size="icon-xl" variant="outline" className="rounded-full">
+									<CreditCard size={20} />
+								</Button>
+							),
+							title: t("dashboard.paymentHistory.empty_title"),
+							subtitle: t("dashboard.paymentHistory.empty_description"),
+						}}
+					/>
+				</div>
+				<RatePagination total={total} />
+				<WithdrawalModal
+					open={isWithdrawalModalOpen}
+					onOpenChange={setIsWithdrawalModalOpen}
+					withdrawableBalance={withdrawableBalance}
+				/>
+			</PageWrapper>
+		</div>
 	);
 }
-
