@@ -3,13 +3,16 @@ import { FileXCorner, Plus } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
 	Button,
 	Form,
+	FormDescription,
 	FormField,
 	FormItem,
 	FormLabel,
 	FormMessage,
+	Input,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
@@ -21,7 +24,6 @@ import {
 	DropzoneContent,
 	DropzoneEmptyState,
 } from "@/components/ui/file-upload/drop-zone";
-import { InputGroup, InputGroupInput } from "@/components/ui/input-group";
 import { DocumentsApi, type IDocument } from "@/services/documents";
 import {
 	DocumentSchema,
@@ -48,7 +50,7 @@ const CreateDocumentCredenza = ({
 			name: "",
 			file: undefined,
 		},
-		mode: "onSubmit",
+		mode: "onChange",
 	});
 
 	const handleDrop = (files: File[]) => {
@@ -68,13 +70,13 @@ const CreateDocumentCredenza = ({
 			open={open}
 			onOpenChange={(openState: boolean) => setOpen(openState)}
 		>
-			<CredenzaContent className="w-fit">
-				<h3 className="text-xl font-semibold">Document qo'shish</h3>
+			<CredenzaContent className="w-full md:max-w-lg">
+				<h3 className="text-lg font-semibold">Document qo'shish</h3>
 				<div className="relative h-full">
 					<Form {...form}>
 						<form
 							onSubmit={form.handleSubmit(onSubmit)}
-							className="relative h-full grid flex-1 auto-rows-min gap-4"
+							className="relative h-full grid flex-1 auto-rows-min gap-4 space-y-5"
 						>
 							<FormField
 								control={form.control}
@@ -82,9 +84,10 @@ const CreateDocumentCredenza = ({
 								render={({ field }) => (
 									<FormItem>
 										<FormLabel>{t("dashboard.myDocuments.documentName")}</FormLabel>
-										<InputGroup>
-											<InputGroupInput {...field} />
-										</InputGroup>
+										<Input
+											{...field}
+											placeholder={t("dashboard.myDocuments.enter_document_name")}
+										/>
 										<FormMessage />
 									</FormItem>
 								)}
@@ -96,14 +99,13 @@ const CreateDocumentCredenza = ({
 								render={() => (
 									<FormItem>
 										<FormLabel>{t("dashboard.myDocuments.addDocument")}</FormLabel>
-
 										<Dropzone
 											accept={{ "image/*": [] }}
 											maxFiles={10}
 											maxSize={1024 * 1024 * 10}
 											minSize={1024}
 											onDrop={handleDrop}
-											onError={console.error}
+											onError={(error) => toast.error(error?.message)}
 											files={files}
 										>
 											<DropzoneEmptyState />
@@ -114,6 +116,9 @@ const CreateDocumentCredenza = ({
 												<AcceptedFileCard key={file.name} file={files[0]} />
 											))}
 										</div>
+										<FormDescription className="text-sm">
+											{t("dashboard.myDocuments.onlyDocumentAcceptFilesCanUpload")}
+										</FormDescription>
 										<FormMessage />
 									</FormItem>
 								)}
