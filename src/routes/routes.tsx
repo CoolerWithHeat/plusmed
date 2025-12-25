@@ -47,12 +47,14 @@ const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
 const PaymentHistoryPage = lazy(
 	() => import("@/pages/dashboard/payment-history"),
 );
+const PaymentCallbackPage = lazy(
+	() => import("@/pages/dashboard/payment-callback"),
+);
 const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
 );
-const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
-const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
+const PatientsPage = lazy(() => import("@/pages/dashboard/patients"));
 const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
 const SettingsAccountPage = lazy(
 	() => import("@/pages/dashboard/settings/account"),
@@ -266,35 +268,35 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/general",
 		element: <GeneralDashboardStats />,
-		roles: ['doctor', 'admin', 'patient'],
+		roles: ["guest"],
 		requiresAuth: false,
 		layout: "dashboard",
 	},
 	{
 		path: "/dashboard/doctors",
 		element: <DoctorsPage />,
-		roles: ["admin", "patient", "doctor"],
+		roles: ["admin", "patient", "doctor", "guest"],
 		requiresAuth: true,
 		layout: "dashboard",
 	},
 	{
 		path: "/dashboard/feedbacks",
 		element: <FeedbacksPage />,
-		roles: ["admin", "doctor", "patient"],
+		roles: ["admin", "doctor", "patient", "guest"],
 		requiresAuth: true,
 		layout: "dashboard",
 	},
 	{
 		path: "/dashboard/doctors/:doctorId",
 		element: <DoctorInformationPage />,
-		roles: ["admin", "patient", "doctor"],
+		roles: ["admin", "patient", "doctor", "guest"],
 		requiresAuth: true,
 		layout: "dashboard",
 	},
 	{
 		path: "/dashboard/messages",
 		element: <MessagesPage />,
-		roles: ["admin", "doctor", "patient"],
+		roles: ["admin", "doctor", "patient", "guest"],
 		requiresAuth: true,
 		layout: "dashboard",
 	},
@@ -322,6 +324,13 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/payment-history",
 		element: <PaymentHistoryPage />,
+		roles: ["patient", "doctor", "admin", "guest"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/payment-callback",
+		element: <PaymentCallbackPage />,
 		roles: ["guest"],
 		requiresAuth: false,
 		layout: "dashboard",
@@ -334,16 +343,9 @@ export const applicationRoutes: RouteConfig[] = [
 		layout: "dashboard",
 	},
 	{
-		path: "/dashboard/records",
-		element: <RecordsPage />,
-		roles: ["patient", "doctor", "admin", "guest"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/visits",
-		element: <VisitsPage />,
-		roles: ["patient", "doctor", "admin", "guest"],
+		path: "/dashboard/my-patients",
+		element: <PatientsPage />,
+		roles: ["doctor", "admin"],
 		requiresAuth: true,
 		layout: "dashboard",
 	},

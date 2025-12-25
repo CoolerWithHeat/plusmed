@@ -33,3 +33,14 @@ export interface IPaymentHistoryResponse {
 	statusName: string;
 	data: IPaymentData;
 }
+
+export interface IWithdrawalResponse {
+	status: number;
+	message: string;
+	statusName: string;
+	data: {
+		requestId?: string;
+		amount?: number;
+		status?: string;
+	} | null;
+}

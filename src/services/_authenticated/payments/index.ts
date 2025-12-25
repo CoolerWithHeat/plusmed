@@ -1,6 +1,10 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useMutation } from "@tanstack/react-query";
 import { apiConfig } from "@/services/axios";
-import type { IPaymentHistoryResponse } from "@/types/_authentificated/payments";
+import type {
+	IPaymentHistoryResponse,
+	IWithdrawalResponse,
+} from "@/types/_authentificated/payments";
 
 type IGetPaymentHistory = {
 	page: string;
@@ -26,7 +30,9 @@ export class PaymentService {
 		return res.data;
 	}
 
-	public static async sendWithdrawalRequest(amount: number): Promise<any> {
+	public static async sendWithdrawalRequest(
+		amount: number,
+	): Promise<IWithdrawalResponse> {
 		const res = await apiConfig.get(
 			`/doctor/createDoctorWithdrawRequest?amount=${amount}`,
 		);

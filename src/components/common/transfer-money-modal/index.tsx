@@ -1,6 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { CouponPaymentDialog } from "@/components/common/coupon-payment-dialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import {
@@ -12,8 +16,10 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { NumberInput } from "@/components/ui/number-input";
-import { cn, formatNumberWithSpace } from "@/lib/utils";
+import { cn, formatNumberWithSpace, openLink } from "@/lib/utils";
+import { PaymentProvidersService } from "@/services/_authenticated/payments/payment-providers";
 import {
+	MINIMUM_AMOUNT,
 	paymentMethods,
 	type TopUpFormData,
 	topUpFormSchema,
@@ -30,8 +36,9 @@ const PAYMENT_METHODS: PaymentMethodOption[] = [
 	{ id: paymentMethods.payme, icon: "/icons/payment-icon/payme.svg" },
 	{ id: paymentMethods.click, icon: "/icons/payment-icon/click.svg" },
 	{ id: paymentMethods.uzum, icon: "/icons/payment-icon/uzum.svg" },
+	{ id: paymentMethods.visa, label: "VISA", isIcon: false },
+	{ id: paymentMethods.zoodpay, label: "ZoodPay", isIcon: false },
 	{ id: paymentMethods.coupon, label: "Coupon", isIcon: true },
-	{ id: paymentMethods.cash, label: "Cash", isIcon: true },
 ];
 
 const QUICK_AMOUNTS = [50000, 70000, 100000, 130000, 150000, 170000, 200000];
@@ -39,17 +46,20 @@ const QUICK_AMOUNTS = [50000, 70000, 100000, 130000, 150000, 170000, 200000];
 interface TopUpDialogProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	onSubmit?: (data: TopUpFormData) => void; // Updated to use form data
+	onSuccess?: () => void;
 	className?: string;
 }
 
 export function TopUpDialog({
 	open,
 	onOpenChange,
-	onSubmit,
+	onSuccess,
 	className,
 }: TopUpDialogProps) {
 	const { t } = useTranslation();
+	const [isCouponDialogOpen, setIsCouponDialogOpen] = useState(false);
+	const paymentService = new PaymentProvidersService();
+	const fillBalanceMutation = paymentService.useFillBalance();
 
 	const form = useForm<TopUpFormData>({
 		resolver: zodResolver(topUpFormSchema(t)),
@@ -59,13 +69,49 @@ export function TopUpDialog({
 		},
 	});
 
-	const handleSubmit = (data: TopUpFormData) => {
-		onSubmit?.(data);
+	const handleSubmit = async (data: TopUpFormData) => {
+		// Handle coupon payment separately
+		if (data.paymentMethod === paymentMethods.coupon) {
+			setIsCouponDialogOpen(true);
+			return;
+		}
+
+		try {
+			// Get current URL for callbacks
+			const baseUrl = window.location.origin;
+			const callbackUrl = `${baseUrl}/dashboard/payment-callback?status=success`;
+			const errorCallbackUrl = `${baseUrl}/dashboard/payment-callback?status=failed`;
+
+			const response = await fillBalanceMutation.mutateAsync({
+				providerType: data.paymentMethod,
+				amount: data.amount,
+				callbackUrl,
+				errorCallbackUrl,
+			});
+
+			if (response.data) {
+				toast.success(t("payment.redirecting"));
+				openLink(response.data);
+				onOpenChange(false);
+			} else {
+				toast.error(t("payment.errors.noRedirectUrl"));
+			}
+
+			onSuccess?.();
+		} catch (error: unknown) {
+			const errorMessage =
+				error instanceof Error
+					? error.message
+					: t("payment.errors.failed") || "Payment failed";
+			toast.error(errorMessage);
+		}
 	};
 
 	const handleClose = () => {
-		onOpenChange(false);
-		form.reset();
+		if (!fillBalanceMutation.isPending) {
+			onOpenChange(false);
+			form.reset();
+		}
 	};
 
 	const handleQuickAmountClick = (quickAmount: number) => {
@@ -101,7 +147,7 @@ export function TopUpDialog({
 										{t("landing-parts.doctor-profile.select-payment-method")}
 									</FormLabel>
 									<FormControl>
-										<div className="grid grid-cols-4 gap-3 mt-1">
+										<div className="grid grid-cols-3 gap-3 mt-1">
 											{PAYMENT_METHODS.map((method) => (
 												<PaymentMethodButton
 													key={method.id}
@@ -134,7 +180,15 @@ export function TopUpDialog({
 												onValueChange={(num) => field.onChange(num)}
 												placeholder="0 UZS"
 												suffix="sum"
+												disabled={fillBalanceMutation.isPending}
 											/>
+
+											{/* Info text */}
+											<p className="text-xs text-muted-foreground mt-2">
+												{t("payment.minimumAmountInfo", {
+													amount: "50,000",
+												}) || "Minimum amount: 50,000 UZS"}
+											</p>
 
 											{/* Quick Amount Buttons */}
 											<div className="grid grid-cols-4 gap-2 mt-3">
@@ -143,9 +197,16 @@ export function TopUpDialog({
 														key={quickAmount}
 														type="button"
 														variant="ghost"
+														size="sm"
+														disabled={fillBalanceMutation.isPending}
 														onClick={() => handleQuickAmountClick(quickAmount)}
+														className={cn(
+															"h-8 text-xs",
+															field.value === quickAmount &&
+																"bg-primary/10 text-primary",
+														)}
 													>
-														{formatNumberWithSpace(quickAmount, "regular")} sum
+														{formatNumberWithSpace(quickAmount, "regular")}
 													</Button>
 												))}
 											</div>
@@ -158,20 +219,45 @@ export function TopUpDialog({
 
 						<Button
 							type="submit"
-							disabled={!form.formState.isValid || form.formState.isSubmitting}
+							disabled={
+								!form.formState.isValid ||
+								fillBalanceMutation.isPending ||
+								((form.watch("amount") || 0) <= MINIMUM_AMOUNT &&
+									form.watch("paymentMethod") !== paymentMethods.coupon)
+							}
 							className={cn(
 								"w-full rounded-lg h-12 font-semibold",
-								form.formState.isValid
-									? "!bg-primary hover:!bg-primary text-white"
+								form.formState.isValid &&
+									!fillBalanceMutation.isPending &&
+									((form.watch("amount") || 0) > MINIMUM_AMOUNT ||
+										form.watch("paymentMethod") === paymentMethods.coupon)
+									? "!bg-primary hover:!bg-primary/90 text-white"
 									: "!bg-gray-400 text-white cursor-not-allowed",
 							)}
 						>
-							{form.formState.isSubmitting
-								? t("common.processing")
-								: t("landing-parts.doctor-profile.top-up")}
+							{fillBalanceMutation.isPending ? (
+								<>
+									<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+									{t("common.processing")}
+								</>
+							) : form.watch("paymentMethod") === paymentMethods.coupon ? (
+								t("payment.coupon.apply") || "Apply Coupon"
+							) : (
+								t("landing-parts.doctor-profile.top-up")
+							)}
 						</Button>
 					</form>
 				</Form>
+
+				{/* Coupon Dialog */}
+				<CouponPaymentDialog
+					open={isCouponDialogOpen}
+					onOpenChange={setIsCouponDialogOpen}
+					onSuccess={() => {
+						onSuccess?.();
+						onOpenChange(false);
+					}}
+				/>
 			</DialogContent>
 		</Dialog>
 	);
@@ -200,7 +286,7 @@ function PaymentMethodButton({
 					: "bg-gray-50 hover:bg-gray-100",
 			)}
 		>
-			{method.id === "visa" ? (
+			{method.id === "VISA" ? (
 				<div className="flex gap-1 items-center justify-center">
 					<img src="/icons/payment-icon/visa.svg" alt="Visa" className="w-1/2" />
 					<img
@@ -211,9 +297,11 @@ function PaymentMethodButton({
 				</div>
 			) : method.isIcon ? (
 				<div className="text-center">
-					<div className="text-2xl">{method.id === "coupon" ? "%" : "$"}</div>
+					<div className="text-2xl">{method.id === "COUPON" ? "%" : "$"}</div>
 					<div className="text-xs">{method.label}</div>
 				</div>
+			) : method.label ? (
+				<div className="text-center font-semibold text-sm">{method.label}</div>
 			) : (
 				<img src={method.icon} alt={method.id} className="w-full" />
 			)}
