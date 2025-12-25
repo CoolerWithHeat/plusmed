@@ -13,14 +13,13 @@ interface PrivateRouteProps {
 }
 
 export function PrivateRoute({
-	allowedRoles = [],
 	isComingSoon = false,
 	isMaintenance = false,
 	requiresAuth = true,
 	children,
 }: PrivateRouteProps) {
 	const {
-		auth: { isAuthenticated, user },
+		auth: { isAuthenticated },
 	} = useAuthStore();
 
 	// Handle maintenance mode
@@ -37,27 +36,6 @@ export function PrivateRoute({
 	if (requiresAuth && !isAuthenticated) {
 		console.log("Not authenticated, redirecting to login");
 		return <Navigate to="/auth/login" replace />;
-	}
-
-	if (requiresAuth && allowedRoles?.length > 0) {
-		const userRole = user?.role;
-
-		console.log({
-			userRole,
-			allowedRoles,
-			hasRole: userRole ? allowedRoles.includes(userRole) : false,
-		});
-
-		if (!userRole || !allowedRoles.includes(userRole)) {
-			console.log(
-				`Access denied. User role: ${userRole}, Allowed roles: ${allowedRoles.join(", ")}`,
-			);
-			return <Navigate to="/error/401" replace />;
-		}
-	}
-
-	if (!requiresAuth) {
-		return children ? children : <Outlet />;
 	}
 
 	return children ? children : <Outlet />;
