@@ -111,7 +111,7 @@ export class PaymentProvidersService {
 			queryFn: () =>
 				PaymentProvidersService.getTransactionStatus(transactionId!),
 			enabled: !!transactionId,
-			refetchInterval: 5000, // Poll every 5 seconds for pending transactions
+			refetchInterval: 5000, 
 		});
 	}
 
