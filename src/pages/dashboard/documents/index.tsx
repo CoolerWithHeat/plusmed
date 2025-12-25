@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FileXCorner, Plus } from "lucide-react";
+import { FileXCorner, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -29,8 +29,9 @@ import {
 	DocumentSchema,
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
+import { queryClient } from "@/providers/global-provider";
 
-const { useDoctorDocuments, usePostDocument } = new DocumentsApi();
+const { useDoctorDocuments, usePostDocument, useDeleteDocument } = new DocumentsApi();
 
 interface ICreateDocumentCredenzaProps {
 	open: boolean;
@@ -53,7 +54,7 @@ const CreateDocumentCredenza = ({
 		mode: "onChange",
 	});
 
-	const { mutateAsync } = usePostDocument()
+	const { mutateAsync, isSuccess: isCreated, isError } = usePostDocument()
 
 	const handleDrop = (files: File[]) => {
 		setFiles(files);
@@ -63,15 +64,22 @@ const CreateDocumentCredenza = ({
 		form.setValue("file", files[0]);
 	};
 
-	const onSubmit = (values: IDocumentSchema) => {
-		const formData = new FormData();
-		formData.append("file", values.file);
-		formData.append("documentName", values.file);
-		// if (form.formState.errors) return;
-		mutateAsync(formData)
-	};
 
-	console.log(form.formState.errors)
+
+	const onSubmit = (values: IDocumentSchema) => {
+		mutateAsync({ name: values.documentName, file: values.file });
+		form.reset()
+
+		if (isCreated) {
+			toast.success("Xujjat muvaffaqiyatli qo'shildi.")
+			queryClient.invalidateQueries({ queryKey: ["doctor-documents"] });
+			setOpen(false)
+		}
+
+		if (isError) {
+			toast.error("Xujjat yuklashda xatolik yuz berdi. Iltmos qaytdan urinib ko'ring!")
+		}
+	};
 
 	return (
 		<Credenza
@@ -108,14 +116,21 @@ const CreateDocumentCredenza = ({
 									<FormItem>
 										<FormLabel>{t("dashboard.myDocuments.addDocument")}</FormLabel>
 										<Dropzone
-											accept={{ "image/*": [] }}
+											accept={{
+												"image/*": [],
+												"application/pdf": [],
+											}}
 											maxFiles={10}
 											maxSize={1024 * 1024 * 10}
 											minSize={1024}
 											onDrop={(acceptedFiles, fileRejection) => {
 												if (acceptedFiles.length) {
+													toast.success("File muvaffaqiyali olindi.")
 													handleDrop(acceptedFiles);
 													field.onChange(acceptedFiles[0])
+												}
+												if (fileRejection.length) {
+													toast.error("File olishda xatolik yuz berdi.")
 												}
 											}}
 											onError={(error) => toast.error(error?.message)}
@@ -126,7 +141,10 @@ const CreateDocumentCredenza = ({
 										</Dropzone>
 										<div className="grid grid-cols-3 mt-2">
 											{files?.map((file) => (
-												<AcceptedFileCard key={file.name} file={files[0]} />
+												<AcceptedFileCard key={file.name} file={files[0]} onRemove={() => {
+													setFiles(undefined)
+													form.setValue("file", {} as File)
+												}} />
 											))}
 										</div>
 										<FormDescription className="text-sm">
@@ -158,6 +176,13 @@ export default function Documents() {
 
 	const { data, isLoading } = useDoctorDocuments();
 
+	const { mutateAsync, isSuccess: isDeleted } = useDeleteDocument()
+
+	if (isDeleted) {
+		toast.success("Document muvaffaqiyatli o'chirilidi.")
+		queryClient.invalidateQueries({ queryKey: ["doctor-documents"] });
+	}
+
 	const columns: ExtendedColumnDef<IDocument, string>[] = [
 		{
 			accessorKey: "id",
@@ -168,16 +193,13 @@ export default function Documents() {
 		{
 			accessorKey: "imageThumbnailUrl",
 			header: "Xujjat",
-			cell: ({ row }) => {
-				const imageUrl = row.getValue("imageThumbnailUrl");
-				return (
-					<img
-						src={imageUrl as string}
-						alt="User avatar"
-						className="h-10 w-10 object-contain"
-					/>
-				);
-			},
+			cell: ({ row }) => (
+				<img
+					src={row.getValue("imageThumbnailUrl") as string}
+					alt="User avatar"
+					className="h-10 w-10 object-contain"
+				/>
+			),
 			cellId: "1",
 		},
 		{
@@ -185,6 +207,36 @@ export default function Documents() {
 			header: "Xujjat nomi",
 			cell: ({ row }) => row.original.documentName,
 			cellId: "2",
+		},
+		{
+			accessorKey: "action",
+			header: "",
+			cell: ({ row }) => {
+				const doc = row.original;
+
+				return (
+					<div className="flex gap-2 justify-end">
+						<Button
+							size="sm"
+							variant="destructive"
+							onClick={() => mutateAsync(doc.doctorDocumentId)}
+							className="p-0 px-2"
+						>
+							<Trash2 className="size-4 text-white" />
+						</Button>
+
+						{/* <Button
+							size="sm"
+							variant="secondary"
+							onClick={() => shareMutationAsync({ documentId: doc.doctorDocumentId, doctorId: auth.user?.id })}
+							className="p-0 px-2"
+						>
+							<Forward className="size-4 text-white" />
+						</Button> */}
+					</div>
+				);
+			},
+			cellId: "3",
 		},
 	];
 

@@ -11,13 +11,13 @@ export interface IFile {
 	fileUrl: string;
 }
 
-export const AcceptedFileCard = ({ file }: { file: File }) => {
+export const AcceptedFileCard = ({ file, onRemove }: { file: File, onRemove: () => void }) => {
 	const existIcon = FileIcon({ mimeType: "", fileName: "" });
 
 	const formatedByte = useFormatBytes(file.size);
 
 	return (
-		<Card className="col-span-3 flex flex-row items-center justify-between p-5">
+		<Card className="col-span-3 flex flex-row items-center justify-between p-5" onClick={onRemove}>
 			<div className="flex items-center gap-x-2">
 				{existIcon}
 				<div className="space-y-1">

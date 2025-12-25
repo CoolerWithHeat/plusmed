@@ -5,6 +5,8 @@ export interface DocumentsParams {
 	doctor_id?: number;
 	page?: string;
 	size?: string;
+	documentId?: number;
+	doctorId?: number;
 }
 
 export interface IPostDocumentParams {
@@ -81,25 +83,54 @@ export class DocumentsApi {
 		});
 	}
 
-	public static async postDocument(params: IPostDocumentParams) {
-		const response = await apiConfig.post(
+	public static async postDocument(file: File, name: string) {
+		const formData = new FormData();
+		formData.append("file", file);
+		formData.append("documentName", name);
+
+		const res = await apiConfig.post(
 			"/doctor/createAndUpdateDoctorDocuments",
-			params,
-			{
-				headers: {
-					"Content-Type": "multipart/form-data",
-				},
-			},
+			formData,
 		);
 
-		return response.data;
+		return res.data;
 	}
 
 	public usePostDocument() {
 		return useMutation({
 			mutationKey: ["post_document"],
-			mutationFn: (params: IPostDocumentParams) =>
-				DocumentsApi.postDocument(params),
+			mutationFn: ({ file, name }: { file: File; name: string }) =>
+				DocumentsApi.postDocument(file, name),
+		});
+	}
+
+	public static async deleteDocument(documentId: number) {
+		const response = await apiConfig.delete(
+			`/common/deleteDocument/${documentId}`,
+		);
+
+		return response.data;
+	}
+
+	public useDeleteDocument() {
+		return useMutation({
+			mutationKey: ["delete_document"],
+			mutationFn: (documentId: number) => DocumentsApi.deleteDocument(documentId),
+		});
+	}
+
+	public static async shareDocument(params: DocumentsParams) {
+		const response = await apiConfig.get("/patient/shareDocument", {
+			params: { ...params },
+		});
+
+		return response.data;
+	}
+
+	public useShareDocument() {
+		return useMutation({
+			mutationKey: ["share-document"],
+			mutationFn: (params: DocumentsParams) => DocumentsApi.shareDocument(params),
 		});
 	}
 }
