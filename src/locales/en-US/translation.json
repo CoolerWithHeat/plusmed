@@ -21,7 +21,8 @@
 		"prescriptions": "My Prescriptions",
 		"settings": "Settings",
 		"users": "Users",
-		"feedbacks": "My Feedbacks"
+		"feedbacks": "My Feedbacks",
+		"my-patients": "My Patients"
 	},
 	"common": {
 		"loading": "Loading...",
@@ -716,8 +717,7 @@
 					"description": "Specialists filter panel",
 					"selectCountry": "Select the manufacturer country",
 					"filterTitle": "Public feedbacks",
-"filterDesc": "Enable this action to view public feedbacks"
-
+					"filterDesc": "Enable this action to view public feedbacks"
 				},
 				"sameDrugs": "Same drugs",
 				"instruction": "Instructions",
@@ -764,8 +764,8 @@
 			"past": "Past",
 			"all": "All",
 			"search": "Search appointments",
-			"no-appointments":"No tricks",
-			"no-appointments-description" : "There are no tricks for your search"
+			"no-appointments": "No tricks",
+			"no-appointments-description": "There are no tricks for your search"
 		},
 		"linkedDevices": {
 			"all": {
@@ -968,8 +968,8 @@
 				"saveButton": "Save changes"
 			}
 		},
-		"feedbacks":{
-			"empty_title":"No comments found.",
+		"feedbacks": {
+			"empty_title": "No comments found.",
 			"empty_description": "You don't have any comments yet."
 		}
 	},

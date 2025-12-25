@@ -1,10 +1,15 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 export interface DocumentsParams {
 	doctor_id?: number;
 	page?: string;
 	size?: string;
+}
+
+export interface IPostDocumentParams {
+	documentName: string;
+	file: File;
 }
 
 export interface IDocument {
@@ -73,6 +78,28 @@ export class DocumentsApi {
 		return useQuery({
 			queryKey: ["doctor-documents"],
 			queryFn: () => DocumentsApi.fetchDoctorDocuments(),
+		});
+	}
+
+	public static async postDocument(params: IPostDocumentParams) {
+		const response = await apiConfig.post(
+			"/doctor/createAndUpdateDoctorDocuments",
+			params,
+			{
+				headers: {
+					"Content-Type": "multipart/form-data",
+				},
+			},
+		);
+
+		return response.data;
+	}
+
+	public usePostDocument() {
+		return useMutation({
+			mutationKey: ["post_document"],
+			mutationFn: (params: IPostDocumentParams) =>
+				DocumentsApi.postDocument(params),
 		});
 	}
 }

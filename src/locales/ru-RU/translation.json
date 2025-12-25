@@ -21,7 +21,8 @@
 		"prescriptions": "Мои рецепты",
 		"settings": "Настройки",
 		"users": "Пользователи",
-		"feedbacks": "Мои отзывы"
+		"feedbacks": "Мои отзывы",
+		"my-patients": "Мои пациенты"
 	},
 	"actions": {
 		"login": "Войти",

@@ -3,8 +3,10 @@ import { z } from "zod";
 
 export const DocumentSchema = (t: TFunction) =>
 	z.object({
-		name: z.string(),
-		file: z.file().refine((val) => !val, { message: t("File is required!") }),
+		documentName: z.string({ error: t("Document name is required") }),
+		file: z.custom<File>((value) => value instanceof File, {
+			error: t("File is required"),
+		}),
 	});
 
 export type IDocumentSchema = z.infer<ReturnType<typeof DocumentSchema>>;
