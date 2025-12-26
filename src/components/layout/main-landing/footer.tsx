@@ -283,7 +283,7 @@ export default function Footer() {
 				</div>
 				<div>
 					<p className="text-center text-xs md:text-xs lg:text-sm text-red-100">
-						© 2025 MCHJ «Tenzosoft». {t("layout.footer.copyright")}
+						© 2025 MCHJ «UNITX». {t("layout.footer.copyright")}
 					</p>
 				</div>
 			</div>
