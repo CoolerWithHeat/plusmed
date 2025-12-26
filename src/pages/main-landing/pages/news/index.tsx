@@ -1,22 +1,16 @@
 import { AxiosError } from "axios";
-import { MoveRight, Newspaper } from "lucide-react";
+import { MoveRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
 	BreadcrumbLink,
 	BreadcrumbList,
-	Card,
-	CardContent,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
-import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { FullScreenLoader } from "@/components/loader";
-import { RatePagination } from "@/components/ui/rate-pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { NewsAPI } from "@/services/news";
-import { formatDateLocal } from "@/utils/date-format";
 
 const { useGetNewsList } = new NewsAPI();
 
@@ -24,10 +18,8 @@ export default function NewsPage() {
 	const { t } = useTranslation();
 	const { page, take } = usePagination();
 
-	const navigate = useNavigate();
-
 	const {
-		data: newsData,
+		// data: newsData,
 		isLoading,
 		error,
 	} = useGetNewsList({
@@ -43,7 +35,7 @@ export default function NewsPage() {
 		throw new Error("An error occurred !");
 	}
 
-	const hasNews = newsData?.data?.object && newsData.data.object.length > 0;
+	// const hasNews = newsData?.data?.object && newsData.data.object.length > 0;
 
 	return (
 		<PageWrapper>
@@ -66,7 +58,7 @@ export default function NewsPage() {
 				<h2 className="text-foreground text-xl font-semibold font-montserrat">
 					{t("navigationLinks.news")}
 				</h2>
-
+				{/* 
 				{!hasNews ? (
 					<EmptyPlaceholder>
 						<EmptyPlaceholder.Icon
@@ -105,10 +97,10 @@ export default function NewsPage() {
 							</Card>
 						))}
 					</div>
-				)}
+				)} */}
 			</div>
 
-			{hasNews && <RatePagination total={newsData?.totalPages as number} />}
+			{/* {hasNews && <RatePagination total={newsData?.totalPages as number} />} */}
 		</PageWrapper>
 	);
 }
