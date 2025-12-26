@@ -259,4 +259,16 @@ export class DoctorsAPI {
 			enabled: enabled,
 		});
 	}
+
+	public static async getMyDoctors() {
+		const response = await apiConfig.get("/patient/getDoctors");
+		return response.data;
+	}
+
+	public useGetMyDoctors() {
+		return useQuery({
+			queryKey: ["get-myDoctors"],
+			queryFn: () => DoctorsAPI.getMyDoctors(),
+		});
+	}
 }

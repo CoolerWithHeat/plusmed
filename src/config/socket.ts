@@ -69,7 +69,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 			try {
 				// Polyfill global if not defined
 				if (typeof global === "undefined" && typeof window !== "undefined") {
-					(window).global = window;
+					window.global = window;
 				}
 
 				const socketUrl = location.pathname.includes("web-view")
@@ -130,16 +130,22 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 		return () => {
 			isMounted = false;
 
-			if (reconnectTimeout) clearTimeout(reconnectTimeout);
+			if (reconnectTimeout) {
+				clearTimeout(reconnectTimeout);
+			}
 
-			stompRef.current?.disconnect(() => {
-				onDisconnect?.();
-			});
+			const stomp = stompRef.current;
+
+			if (stomp?.connected) {
+				stomp.disconnect(() => {
+					onDisconnect?.();
+				});
+			}
 
 			stompRef.current = null;
 			sockRef.current = null;
 		};
-	}, [location.pathname, reconnectDelay, autoReconnect]);
+	}, [location.pathname, reconnectDelay, autoReconnect, onConnect]);
 
 	return { socket, isConnected, error };
 }

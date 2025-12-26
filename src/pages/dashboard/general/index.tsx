@@ -15,7 +15,7 @@ import GeneralStats from "./_components/general-stats";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 const { useGetAllSpecialities } = new SpecialitiesAPI();
-const { useFetchFavouriteDoctors, useFetchLeaders } = new DoctorsAPI();
+const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } = new DoctorsAPI();
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
@@ -33,19 +33,17 @@ export default function GeneralDashboardStats() {
 	const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
 		useFetchLeaders(10, 1, true);
 
-	const hasFavoriteDoctors =
-		isFavoritesFetched &&
-		Array.isArray(favoriteDoctors) &&
-		favoriteDoctors.length > 0;
-	const leaderDoctors: Doctor[] =
-		leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
-			? leaderDoctorsData.object
-			: [];
+	const hasFavoriteDoctors = isFavoritesFetched && Array.isArray(favoriteDoctors) && favoriteDoctors.length > 0;
 
-	const displayDoctors: Doctor[] = hasFavoriteDoctors
-		? favoriteDoctors
-		: leaderDoctors;
+	const leaderDoctors: Doctor[] = leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
+		? leaderDoctorsData.object
+		: [];
+
+	const displayDoctors: Doctor[] = hasFavoriteDoctors ? favoriteDoctors : leaderDoctors;
 	const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
+
+	const { data: myDoctors } = useGetMyDoctors()
+	console.log(myDoctors?.data);
 
 	return (
 		<PageWrapper className="space-y-8">
