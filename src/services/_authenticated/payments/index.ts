@@ -1,23 +1,55 @@
-import { useQuery } from "@tanstack/react-query";
+/* eslint-disable react-hooks/rules-of-hooks */
+import { useMutation } from "@tanstack/react-query";
 import { apiConfig } from "@/services/axios";
+import type {
+	IPaymentHistoryResponse,
+	IWithdrawalResponse,
+} from "@/types/_authentificated/payments";
 
 type IGetPaymentHistory = {
-	offset: string;
 	page: string;
+	size: string;
+	type?: string;
+	status?: string;
+	dateRange?: string;
 };
 
 export class PaymentService {
-	public static async getPayments(params: IGetPaymentHistory) {
+	public static async getPayments(
+		params: IGetPaymentHistory,
+	): Promise<IPaymentHistoryResponse> {
 		const res = await apiConfig.get(`/common/getBalanceAndTransactions`, {
-			params,
+			params: {
+				offset: params.size,
+				page: params.page,
+				...(params.type && { type: params.type }),
+				...(params.status && { status: params.status }),
+				...(params.dateRange && { dateRange: params.dateRange }),
+			},
 		});
 		return res.data;
 	}
 
-	public useGetPayments(params: IGetPaymentHistory) {
-		return useQuery({
-			queryKey: ["get-all-peyments", params],
-			queryFn: () => PaymentService.getPayments(params),
+	public static async sendWithdrawalRequest(
+		amount: number,
+	): Promise<IWithdrawalResponse> {
+		const res = await apiConfig.get(
+			`/doctor/createDoctorWithdrawRequest?amount=${amount}`,
+		);
+		return res.data;
+	}
+
+	public useFetchPaymentHistory() {
+		return useMutation({
+			mutationKey: ["get-all-payments"],
+			mutationFn: (params: IGetPaymentHistory) => PaymentService.getPayments(params),
+		});
+	}
+
+	public useWithdrawalRequest() {
+		return useMutation({
+			mutationKey: ["withdrawal-request"],
+			mutationFn: (amount: number) => PaymentService.sendWithdrawalRequest(amount),
 		});
 	}
 }

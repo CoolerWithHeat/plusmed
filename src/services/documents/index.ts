@@ -1,10 +1,17 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 export interface DocumentsParams {
 	doctor_id?: number;
 	page?: string;
 	size?: string;
+	documentId?: number;
+	doctorId?: number;
+}
+
+export interface IPostDocumentParams {
+	documentName: string;
+	file: File;
 }
 
 export interface IDocument {
@@ -73,6 +80,57 @@ export class DocumentsApi {
 		return useQuery({
 			queryKey: ["doctor-documents"],
 			queryFn: () => DocumentsApi.fetchDoctorDocuments(),
+		});
+	}
+
+	public static async postDocument(file: File, name: string) {
+		const formData = new FormData();
+		formData.append("file", file);
+		formData.append("documentName", name);
+
+		const res = await apiConfig.post(
+			"/doctor/createAndUpdateDoctorDocuments",
+			formData,
+		);
+
+		return res.data;
+	}
+
+	public usePostDocument() {
+		return useMutation({
+			mutationKey: ["post_document"],
+			mutationFn: ({ file, name }: { file: File; name: string }) =>
+				DocumentsApi.postDocument(file, name),
+		});
+	}
+
+	public static async deleteDocument(documentId: number) {
+		const response = await apiConfig.delete(
+			`/common/deleteDocument/${documentId}`,
+		);
+
+		return response.data;
+	}
+
+	public useDeleteDocument() {
+		return useMutation({
+			mutationKey: ["delete_document"],
+			mutationFn: (documentId: number) => DocumentsApi.deleteDocument(documentId),
+		});
+	}
+
+	public static async shareDocument(params: DocumentsParams) {
+		const response = await apiConfig.get("/patient/shareDocument", {
+			params: { ...params },
+		});
+
+		return response.data;
+	}
+
+	public useShareDocument() {
+		return useMutation({
+			mutationKey: ["share-document"],
+			mutationFn: (params: DocumentsParams) => DocumentsApi.shareDocument(params),
 		});
 	}
 }

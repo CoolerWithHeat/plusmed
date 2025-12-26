@@ -9,6 +9,7 @@
 		"pharmacies": "Dorixonalar",
 		"clinics": "Klinikalar",
 		"medicines": "Dorilar",
+		"symptoms": "Symptomlar",
 		"news": "Yangiliklar",
 		"users": "Foydalanuvchilar",
 		"general-page": "Bosh sahifa",
@@ -20,7 +21,8 @@
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
 		"settings": "Sozlamalar",
-		"feedbacks": "Mening fikrlarim"
+		"feedbacks": "Mening fikrlarim",
+		"my-patients": "Mening bemorlarim"
 	},
 	"actions": {
 		"login": "Kirish",
@@ -33,6 +35,7 @@
 		"back": "Orqaga",
 		"continue": "Davom etish",
 		"confirm": "Tasdiqlash",
+		"close": "Yopish",
 		"signOut": "Chiqish",
 		"user": "Foydalanuvchi",
 		"leader": "Lider",
@@ -707,7 +710,9 @@
 				"sort-SelectLabel": "Filtrlash natijasi bo‘yicha",
 				"refiner": {
 					"description": "Mutaxassislarni filtrlash paneli",
-					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang"
+					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang",
+					"filterTitle": "Ommaviy fikrlar",
+					"filterDesc": "Bu amalni ommaviy fikrlarni ko'rish uchun belgilang"
 				},
 				"sameDrugs": "O'xshash dorilar",
 				"instruction": "Qo'llanma",
@@ -885,6 +890,99 @@
 			"empty_title": "Sharhlar topilmadi",
 			"public_feedbacks": "Ommaviy fikrlar"
 		},
+		"paymentHistory": {
+			"patient": "Bemor",
+			"amount": "Miqdor",
+			"event": "Hodisa",
+			"paymentMode": "To'lov usuli",
+			"cardNumber": "Karta raqami",
+			"date": "Sana",
+			"status": "Holat",
+			"transactionType": "Tranzaksiya turi",
+			"description": "Tavsif",
+			"totalBalance": "Umumiy balans",
+			"withdrawableBalance": "Yechib olish mumkin bo'lgan balans",
+			"currency": "so'm",
+			"empty_title": "To'lovlar topilmadi",
+			"empty_description": "Sizda hozircha hech qanday to'lov tarixi mavjud emas",
+			"selectType": "Turni tanlang",
+			"selectStatus": "Holatni tanlang",
+			"allTypes": "Barcha turlar",
+			"allStatuses": "Barcha holatlar",
+			"deposit": "To'ldirish",
+			"withdrawalType": "Yechib olish",
+			"payment": "To'lov",
+			"success": "Muvaffaqiyatli",
+			"pending": "Kutilmoqda",
+			"failed": "Muvaffaqiyatsiz",
+			"events": {
+				"REFUND": "Qaytarish",
+				"PAYMENT": "To'lov",
+				"WITHDRAWAL": "Yechib olish",
+				"DEPOSIT": "To'ldirish"
+			},
+			"statuses": {
+				"COMPLETE": "Bajarildi",
+				"PENDING": "Kutilmoqda",
+				"FAILED": "Muvaffaqiyatsiz",
+				"CANCELLED": "Bekor qilindi"
+			},
+			"dateRange": "Vaqt oralig'i",
+			"selectDateRange": "Vaqt oralig'ini tanlang",
+			"allTime": "Barcha vaqt",
+			"today": "Bugun",
+			"yesterday": "Kecha",
+			"last7days": "Oxirgi 7 kun",
+			"last30days": "Oxirgi 30 kun",
+			"last3months": "Oxirgi 3 oy",
+			"last6months": "Oxirgi 6 oy",
+			"lastYear": "Oxirgi 1 yil",
+			"withdrawal": {
+				"buttonText": "Pul yechib olish",
+				"title": "Pul yechib olish so'rovi",
+				"description": "Yechib olish uchun summani kiriting",
+				"amountLabel": "Summa",
+				"amountPlaceholder": "Summani kiriting",
+				"minimumInfo": "Minimal summa: 200 000 so'm",
+				"minimumError": "Minimal summa 200 000 so'm bo'lishi kerak",
+				"insufficientFunds": "Yechib olish uchun mablag' yetarli emas",
+				"submitButton": "So'rov yuborish",
+				"processing": "Qayta ishlanmoqda...",
+				"statusTitle": "So'rov holati",
+				"successMessage": "Pul yechib olish so'rovi muvaffaqiyatli yuborildi",
+				"errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
+			}
+		},
+		"myPatients": {
+			"patient": "Bemor",
+			"age": "Yosh",
+			"phone": "Telefon",
+			"appointmentType": "Qabul turi",
+			"date": "Sana",
+			"time": "Vaqt",
+			"calls": "Qo'ng'iroqlar",
+			"fee": "Narx",
+			"status": "Holat",
+			"currency": "so'm",
+			"totalPatients": "Jami: {{count}} bemor",
+			"empty_title": "Bemorlar topilmadi",
+			"empty_description": "Sizda hali bemorlar yo'q",
+			"types": {
+				"DIRECT_CALL": "To'g'ridan-to'g'ri qo'ng'iroq",
+				"VIDEO_CALL": "Video qo'ng'iroq",
+				"CHAT": "Chat",
+				"IN_PERSON": "Shaxsan qabul"
+			},
+			"statuses": {
+				"COMPLETED": "Tugallangan",
+				"END_CALL": "Tugallangan",
+				"PENDING": "Kutilmoqda",
+				"WAITING": "Kutish",
+				"REJECTED": "Rad etilgan",
+				"CANCELLED": "Bekor qilingan",
+				"IN_PROGRESS": "Jarayonda"
+			}
+		},
 		"prescriptions": {
 			"title": "Mening retseptlarim",
 			"doctor": "Doktor Klaus Xayss",
@@ -910,6 +1008,18 @@
 				"startDateLabel": "Sana",
 				"cancelButton": "Bekor qilish",
 				"saveButton": "O‘zgarishlarni saqlash"
+			},
+			"errors": {
+				"med": {
+					"name": "Dori nomini kiriting",
+					"dosage": "Dozani kiriting",
+					"time": "Vaqtni tanlang",
+					"date": "Sanani tanlang"
+				},
+				"pres": {
+					  "name": "Ismingizni kiriting",
+					  "diagnosis": "Diagnostikani kiriting"
+				}
 			}
 		}
 	},
@@ -967,6 +1077,66 @@
 			"codeSent": "Tasdiqlash kodi yuborildi",
 			"cardUpdated": "Karta muvaffaqiyatli yangilandi",
 			"cardRemoved": "Karta muvaffaqiyatli o'chirildi"
+		}
+	},
+	"payment": {
+		"redirecting": "To'lov tizimiga yo'naltirilmoqda...",
+		"verifying": "To'lov tekshirilmoqda...",
+		"minimumAmountInfo": "Minimal summa: {{amount}} UZS",
+		"transactionId": "Tranzaksiya ID",
+		"amount": "Summa",
+		"provider": "Provayder",
+		"viewHistory": "To'lovlar tarixini ko'rish",
+		"tryAgain": "Qayta urinish",
+		"backToDashboard": "Bosh sahifaga qaytish",
+		"cancelTitle": "To'lovni bekor qilish",
+		"cancelDescription": "Haqiqatan ham bu to'lovni bekor qilmoqchimisiz? Bu amalni qaytarib bo'lmaydi.",
+		"cancelSuccess": "To'lov muvaffaqiyatli bekor qilindi",
+		"cancelFailed": "To'lovni bekor qilib bo'lmadi",
+		"cancel": "Bekor qilish",
+		"errors": {
+			"noRedirectUrl": "To'lov tizimiga yo'naltirish imkoni yo'q",
+			"failed": "To'lov amalga oshmadi. Qayta urinib ko'ring.",
+			"minimumAmount": "Minimal summa {{amount}} UZS",
+			"selectPaymentMethod": "Iltimos, to'lov usulini tanlang"
+		},
+		"status": {
+			"success": "To'lov muvaffaqiyatli",
+			"failed": "To'lov amalga oshmadi",
+			"pending": "To'lov kutilmoqda",
+			"cancelled": "To'lov bekor qilindi",
+			"processing": "To'lov qayta ishlanmoqda...",
+			"successDescription": "Sizning to'lovingiz muvaffaqiyatli amalga oshirildi. Balansingiz tez orada yangilanadi.",
+			"failedDescription": "Sizning to'lovingiz amalga oshmadi. Qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+			"pendingDescription": "Sizning to'lovingiz qayta ishlanmoqda. Bu bir necha daqiqa vaqt olishi mumkin.",
+			"cancelledDescription": "Sizning to'lovingiz bekor qilindi. Hech qanday yechim amalga oshirilmadi.",
+			"processingDescription": "Iltimos, to'lovingiz tekshirilayotganda kuting..."
+		},
+		"providers": {
+			"title": "To'lov provayderlari",
+			"limits": "Limitlar",
+			"active": "Faol",
+			"inactive": "Faol emas"
+		},
+		"coupon": {
+			"title": "Kupon qo'llash",
+			"description": "Balansingizni to'ldirish uchun kupon kodingizni kiriting",
+			"serialNumber": "Kupon seriya raqami",
+			"apply": "Kuponni qo'llash",
+			"success": "Kupon muvaffaqiyatli qo'llanildi!",
+			"errors": {
+				"required": "Kupon kodi kiritilishi shart",
+				"invalidFormat": "Kupon formati noto'g'ri",
+				"failed": "Kupon yaroqsiz yoki allaqachon ishlatilgan"
+			}
+		},
+		"transfer": {
+			"cardInfo": "Cheteldagilar uchun Xmed ishonch karta raqamlari",
+			"cardOwner": "Karta egasi",
+			"manualInfo": "Iltimos, yuqoridagi karta rekvizitlaridan foydalanib summani o'zingiz o'tkazing"
+		},
+		"success": {
+			"initiated": "To'lov muvaffaqiyatli boshlandi"
 		}
 	},
 	"company-registration": {
@@ -1058,7 +1228,7 @@
 		},
 		"login": {
 			"title": "Kirish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Kirish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
 			"inputPlaceholder": "Parolni kiriting",
@@ -1070,7 +1240,7 @@
 		},
 		"register": {
 			"title": "Ro'yxatdan o'tish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Ro'yhatdan o'tish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
 			"inputPlaceholder": "Parolni kiriting",

@@ -24,7 +24,6 @@ export function AutoInfiniteCarousel({
 	className,
 }: IProps) {
 	const plugin = useRef(Autoplay({ delay: 3500, stopOnInteraction: true }));
-	console.log(dataLength);
 
 	return (
 		<Carousel

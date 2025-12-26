@@ -23,10 +23,10 @@ export function HealthForm() {
 	const form = useForm<HealthFormValues>({
 		resolver: zodResolver(healthFormSchema),
 		defaultValues: {
-			height: "186 sm",
-			weight: "102 kg",
-			heartRate: "120 p/m",
-			bloodPressure: "56",
+			height: "",
+			weight: "",
+			heartRate: "",
+			bloodPressure: "",
 		},
 	});
 

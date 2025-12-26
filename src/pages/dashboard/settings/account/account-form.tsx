@@ -30,7 +30,7 @@ import { AuthService } from "@/services/auth/log-in";
 import { useAuthStore } from "@/stores/auth-store";
 import { formatDateLocal } from "@/utils/date-format";
 
-const { useUpdateDoctorProfile } = new SettingsService();
+const { useUpdateDoctorProfile, useUpdatePatientInfo } = new SettingsService();
 const { setLoggedInUser } = new AuthService();
 
 const accountFormSchema = (t: TFunction) =>
@@ -60,13 +60,17 @@ const accept = {
 
 export function AccountForm() {
 	const { t } = useTranslation();
+
 	const [imageCropperOpen, setImageCropperOpen] = useState(false);
 	const [selectedFile, setSelectedFile] = useState<FileWithPreview | null>(null);
 	const {
 		auth: { user, setUser },
 	} = useAuthStore();
 
-	const { mutateAsync } = useUpdateDoctorProfile();
+	const { mutateAsync: updatePatientInfo, isPending: patientUpdatePending } =
+		useUpdatePatientInfo();
+	const { mutateAsync, isPending: doctorUpdatePending } =
+		useUpdateDoctorProfile();
 
 	const form = useForm<AccountFormValues>({
 		resolver: zodResolver(accountFormSchema(t)),
@@ -83,27 +87,52 @@ export function AccountForm() {
 	}, [user]);
 
 	function onSubmit(data: AccountFormValues) {
-		mutateAsync(
-			{
-				fullName: data.name,
-				dob: formatDateLocal(data.dob),
-				gender: data.gender === "male" ? "1" : "0",
-				mobileNumber: data.phone,
-			},
-			{
-				onSuccess: (res: IUpdateAccount) => {
-					if (res.statusName === StatusCodeEnum.successfully_edited) {
-						toast.success(res.message);
-						setLoggedInUser(res.data);
-						setUser(res.data);
-					}
+		if (user?.role === "doctor") {
+			mutateAsync(
+				{
+					fullName: data.name,
+					dob: formatDateLocal(data.dob),
+					gender: data.gender === "male" ? "1" : "0",
+					mobileNumber: data.phone,
 				},
-				onError: (error) => {
-					toast.error(error.message);
+				{
+					onSuccess: (res: IUpdateAccount) => {
+						if (res.statusName === StatusCodeEnum.successfully_edited) {
+							toast.success(res.message);
+							setLoggedInUser(res.data);
+							setUser(res.data);
+						}
+					},
+					onError: (error) => {
+						toast.error(error.message);
+					},
 				},
-			},
-		);
+			);
+		} else {
+			updatePatientInfo(
+				{
+					fullName: data.name,
+					dob: formatDateLocal(data.dob),
+					gender: data.gender === "male" ? "1" : "0",
+					mobileNumber: data.phone,
+				},
+				{
+					onSuccess: (res: IUpdateAccount) => {
+						if (res.statusName === StatusCodeEnum.successfully_edited) {
+							toast.success(res.message);
+							setLoggedInUser(res.data);
+							setUser(res.data);
+						}
+					},
+					onError: (error) => {
+						toast.error(error.message);
+					},
+				},
+			);
+		}
 	}
+
+	const isPending = patientUpdatePending || doctorUpdatePending;
 
 	const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
 		const file = acceptedFiles[0];
@@ -244,7 +273,9 @@ export function AccountForm() {
 					/>
 				</div>
 
-				<Button type="submit">{t("dashboard.linkedDevices.account.submit")}</Button>
+				<Button isLoading={isPending} disabled={isPending} type="submit">
+					{t("dashboard.linkedDevices.account.submit")}
+				</Button>
 			</form>
 		</Form>
 	);

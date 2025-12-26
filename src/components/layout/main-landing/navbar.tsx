@@ -15,6 +15,7 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { buttonVariants } from "@/lib/helpers/button-variants";
+import { cn } from "@/lib/utils";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { useAuthStore } from "@/stores/auth-store";
 import { Logo } from "../../common/logo";
@@ -171,15 +172,25 @@ export const Navbar = () => {
 									onClick={() =>
 										setActiveIndex((prev) => ({ ...prev, activetedIdx: route.href }))
 									}
-									className="relative px-4 py-1 text-sm text-foreground font-semibold block"
+									className={cn(
+										"relative px-4 py-1 text-sm font-semibold block dark:text-white",
+										activeIndex.activetedIdx === route.href && "text-white",
+										activeIndex.pointerActivatedIdx && "text-black",
+									)}
 								>
-									<span className="relative z-20">{route.label}</span>
+									<span className="relative z-20 inline-block">{route.label}</span>
 								</Link>
 								{(activeIndex.activetedIdx === route.href ||
 									activeIndex.pointerActivatedIdx === route.href) && (
 									<motion.div
 										layoutId="active"
-										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)] dark:bg-[hsl(0,0%,14%)]"
+										className={cn(
+											"absolute inset-[-4px] rounded-md",
+											activeIndex.activetedIdx === route.href
+												? "bg-primary"
+												: "bg-[hsl(0,0%,93%)]",
+											"dark:bg-[hsl(0,0%,14%)]",
+										)}
 										style={{ zIndex: 10 }}
 										transition={{
 											type: "spring",

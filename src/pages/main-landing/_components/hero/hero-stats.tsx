@@ -41,7 +41,7 @@ export default function HeroStats() {
 					type="button"
 					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
-					<PlayMarket width={27} height={27} fill="black" />
+					<PlayMarket width={27} height={27} className="fill-foreground" />
 					<span className="sm:text-sm text-base font-semibold font-montserrat">
 						PlayMarket
 					</span>
@@ -52,7 +52,7 @@ export default function HeroStats() {
 					type="button"
 					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
-					<AppStore width={27} height={27} fill="black" />
+					<AppStore width={27} height={27} className="fill-foreground" />
 					<span className="sm:text-sm text-base font-semibold font-montserrat">
 						AppStore
 					</span>

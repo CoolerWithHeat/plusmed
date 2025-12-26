@@ -109,9 +109,10 @@ export function ExpandableChatUsage() {
 							value={input}
 							onChange={(e) => setInput(e.target.value)}
 							placeholder="Type your message..."
+							className=" "
 						/>
 
-						<Button type="submit" size="sm" className="ml-auto gap-1.5">
+						<Button type="submit" size="sm" disabled={!input.length} className="ml-auto gap-1.5 h-full !py-2.5 !px-4">
 							Send
 						</Button>
 					</div>

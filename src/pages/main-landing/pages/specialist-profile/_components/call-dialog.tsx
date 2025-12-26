@@ -110,7 +110,7 @@ export default function CallDialog({ children }: CallDialogProps) {
 						/>
 						<div className="flex-1 min-w-0">
 							<div className="flex items-start justify-between gap-2 mb-2">
-								<h3 className="font-bold font-montserrat text-base text-[#000D24] leading-tight text-wrap">
+								<h3 className="font-bold font-montserrat text-base dark:text-gray-300 text-[#000D24] leading-tight text-wrap">
 									{doctorName}
 								</h3>
 								<div className="flex items-center gap-0.5 bg-danger/10 px-2 py-0.5 rounded-full flex-shrink-0">
@@ -120,18 +120,18 @@ export default function CallDialog({ children }: CallDialogProps) {
 							</div>
 							<div className="space-y-1.5">
 								<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
-									<span className="font-semibold">
+									<span className="font-semibold dark:text-gray-300">
 										{t("landing-parts.doctor-profile.specialization")}:
 									</span>{" "}
-									<span className="text-[#000D24] font-medium">
+									<span className="text-[#000D24] dark:text-gray-300 font-medium">
 										{specializations.join(", ")}
 									</span>
 								</p>
 								<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
-									<span className="font-semibold">
+									<span className="font-semibold dark:text-gray-300">
 										{t("landing-parts.doctor-profile.experience")}:
 									</span>{" "}
-									<span className="text-[#000D24] font-medium">{experience}</span>
+									<span className="text-[#000D24] font-medium dark:text-gray-300">{experience}</span>
 								</p>
 							</div>
 						</div>
@@ -139,7 +139,7 @@ export default function CallDialog({ children }: CallDialogProps) {
 				</div>
 
 				{/* Consultation Language & Price Section */}
-				<div className="px-5 pb-3 border-b border-gray-100">
+				<div className="px-5 pb-3 border-b border-gray-100 ">
 					<p className="text-xs text-gray-600 font-montserrat mb-2 font-medium">
 						{t("landing-parts.doctor-profile.consultation-language")}
 					</p>
@@ -171,7 +171,7 @@ export default function CallDialog({ children }: CallDialogProps) {
 						</div>
 					</div>
 				</div>
-				<div className="px-5 py-4 bg-gray-50/50">
+				<div className="px-5 py-4 bg-gray-50/50 ">
 					<TariffPlanCarousel
 						plans={consultationPlans}
 						isLoading={loadingTariffs}
@@ -182,7 +182,7 @@ export default function CallDialog({ children }: CallDialogProps) {
 
 				{/* Payment Card Section */}
 				<div className="px-5 py-4">
-					<h4 className="text-sm font-bold font-montserrat text-[#000D24] mb-3">
+					<h4 className="text-sm font-bold font-montserrat text-[#000D24] dark:text-gray-300 mb-3">
 						{t("landing-parts.doctor-profile.select-card")}
 					</h4>
 					<PaymentCardCarousel

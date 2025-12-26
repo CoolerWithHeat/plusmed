@@ -135,7 +135,7 @@ export function VerifyCardDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="!max-w-md rounded-2xl overflow-hidden p-0">
+			<DialogContent className="!max-w-md rounded-2xl overflow-hidden p-0 border-none">
 				<DialogHeader className="sr-only">
 					<DialogTitle>{t("creditCards.verifyCard")}</DialogTitle>
 				</DialogHeader>
@@ -149,8 +149,7 @@ export function VerifyCardDialog({
 							className="w-full h-auto object-cover aspect-[358/184]"
 						/>
 
-						{/* Warning Overlay */}
-						<div className="absolute inset-0 bg-red-500/90 flex items-center justify-center p-6">
+						<div className="absolute inset-0 bg-primary flex items-center justify-center p-6">
 							<div className="flex items-start gap-3 text-white">
 								<AlertTriangle className="h-8 w-8 flex-shrink-0 mt-1" />
 								<div>
