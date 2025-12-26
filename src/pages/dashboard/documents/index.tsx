@@ -30,6 +30,7 @@ import {
 	DocumentSchema,
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 
 const { useDoctorDocuments, usePostDocument, useDeleteDocument } =
 	new DocumentsApi();
@@ -233,28 +234,38 @@ export default function Documents() {
 	];
 
 	return (
-		<PageWrapper className="px-4 bg-background rounded-lg space-y-4">
-			<div className="flex items-center justify-between">
-				<h1 className="text-xl font-semibold text-gray-600">My Documents</h1>
-				<Button onClick={() => setOpen(true)}>
-					<Plus className="size-4 text-primary-foreground" />
-					<span>Qo'shish</span>
-				</Button>
-			</div>
-			<DataTable
-				columns={columns}
-				data={data?.data as IDocument[]}
-				isLoading={isLoading}
-				empty={{
-					icon: (
-						<Button size="icon-xl" variant="outline" className="rounded-full">
-							<FileXCorner size={20} />
-						</Button>
-					),
-					title: t("dashboard.feedbacks.empty_title"),
-					subtitle: t("dashboard.feedbacks.empty_description"),
-				}}
+		<PageWrapper className="space-y-4">
+			<DynamicBreadcrumbs
+				items={[
+					{
+						link: location.pathname,
+						title: t("navigationLinks.documents"),
+					},
+				]}
 			/>
+			<div className="px-4 bg-background p-4 rounded-lg space-y-4">
+				<div className="flex items-center justify-between">
+					<h1 className="text-xl font-semibold text-gray-600">My Documents</h1>
+					<Button onClick={() => setOpen(true)}>
+						<Plus className="size-4 text-primary-foreground" />
+						<span>Qo'shish</span>
+					</Button>
+				</div>
+				<DataTable
+					columns={columns}
+					data={data?.data as IDocument[]}
+					isLoading={isLoading}
+					empty={{
+						icon: (
+							<Button size="icon-xl" variant="outline" className="rounded-full">
+								<FileXCorner size={20} />
+							</Button>
+						),
+						title: t("dashboard.feedbacks.empty_title"),
+						subtitle: t("dashboard.feedbacks.empty_description"),
+					}}
+				/>
+			</div>
 			<CreateDocumentCredenza open={open} setOpen={setOpen} />
 		</PageWrapper>
 	);

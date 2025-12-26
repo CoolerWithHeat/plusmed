@@ -13,6 +13,7 @@ import { DoctorsAPI } from "@/services/docstors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
 
@@ -86,10 +87,18 @@ export default function DoctorsPage() {
 	}
 
 	return (
-		<PageWrapper className="relative bg-background rounded-lg px-4">
-			<div id={"page__header__"} className="space-y-4">
+		<PageWrapper className="relative space-y-4">
+			<DynamicBreadcrumbs
+				items={[
+					{
+						link: location.pathname,
+						title: t("navigationLinks.documents"),
+					},
+				]}
+			/>
+			<div id={"page__header__"} className="space-y-4 bg-background rounded-lg p-4">
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-					{t("dashboard.doctors.title")}
+					{t("navigationLinks.documents")}
 				</H2>
 				<SpecialistFilterPanel
 					searchQuery={searchQuery}
@@ -97,32 +106,32 @@ export default function DoctorsPage() {
 					debouncedSearchQuery={debouncedSearchQuery}
 					cancelDebouncedSearch={cancelDebouncedSearch}
 				/>
-			</div>
-			<div
-				id="page__main__"
-				className={cn(
-					"sticky top-0 left-0 w-full",
-					"grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4",
-				)}
-			>
-				{doctors?.map((specialist) => (
-					<div className="col-span-3" key={specialist?.id}>
-						<ExpertCard
-							expertInfo={specialist as Doctor}
-							className="border border-[rgba(0, 13, 36, 0.1)]"
-							onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
-						/>
-					</div>
-				))}
-				{isLoading && (
-					<div className="col-span-3 md:col-span-6 lg:col-span-9">
-						<ExpertCardLoadingGrid count={18} />
-					</div>
-				)}
 				<div
-					ref={loadMoreRef}
-					className="col-span-3 md:col-span-6 lg:col-span-9 h-10"
-				/>
+					id="page__main__"
+					className={cn(
+						"sticky top-0 left-0 w-full",
+						"grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4",
+					)}
+				>
+					{doctors?.map((specialist) => (
+						<div className="col-span-3" key={specialist?.id}>
+							<ExpertCard
+								expertInfo={specialist as Doctor}
+								className="border border-[rgba(0, 13, 36, 0.1)]"
+								onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
+							/>
+						</div>
+					))}
+					{isLoading && (
+						<div className="col-span-3 md:col-span-6 lg:col-span-9">
+							<ExpertCardLoadingGrid count={18} />
+						</div>
+					)}
+					<div
+						ref={loadMoreRef}
+						className="col-span-3 md:col-span-6 lg:col-span-9 h-10"
+					/>
+				</div>
 			</div>
 		</PageWrapper>
 	);

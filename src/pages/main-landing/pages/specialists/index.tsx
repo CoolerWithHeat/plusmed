@@ -30,6 +30,7 @@ import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
 import { ExpertCardLoadingGrid } from "./_components/specialists-loading";
+import { RatePagination } from "@/components/ui/rate-pagination";
 
 const { useFetchDoctorsByFilter } = new DoctorsAPI();
 const { useGetDoctorSpecialities } = new SpecialitiesAPI();
@@ -402,6 +403,7 @@ const Specialists = () => {
 							/>
 						))}
 					</div>
+					<RatePagination total={data.totalElements} />
 					<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
 				</div>
 			</PageWrapper>
