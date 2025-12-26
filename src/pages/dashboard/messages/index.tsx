@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { useMessenger } from "@/config/socket";
 
 const mockConversations = [
 	{
@@ -101,6 +102,13 @@ export default function MessagesPage() {
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 	console.log(doctorId);
+
+	const { isSocketConnected, socketError } = useMessenger();
+
+	useEffect(() => {
+		console.log("socket connected:", isSocketConnected);
+		console.log("socket error:", socketError);
+	}, [isSocketConnected, socketError]);
 
 	const [activeConversation, setActiveConversation] = useState("1");
 	const [messages, setMessages] = useState(mockMessages);

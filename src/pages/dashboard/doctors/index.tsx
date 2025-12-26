@@ -119,6 +119,10 @@ export default function DoctorsPage() {
 								expertInfo={specialist as Doctor}
 								className="border border-[rgba(0, 13, 36, 0.1)]"
 								onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
+								actions={{
+									onChat: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
+									onCall: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
+								}}
 							/>
 						</div>
 					))}

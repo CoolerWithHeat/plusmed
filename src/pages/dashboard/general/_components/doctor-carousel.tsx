@@ -15,11 +15,13 @@ import type { Doctor } from "@/types/doctor";
 interface DoctorCarouselProps {
 	doctors: Doctor[];
 	isLoading: boolean;
+	onClick?: (id: number) => void
 }
 
 export default function DoctorCarousel({
 	doctors,
 	isLoading,
+	onClick
 }: DoctorCarouselProps) {
 	const navigate = useNavigate();
 
@@ -57,9 +59,13 @@ export default function DoctorCarousel({
 						>
 							<ExpertCard
 								expertInfo={doctor}
-								onClick={() => navigate(`/specialists/${doctor.id}`)}
+								onClick={() => {
+									onClick ? onClick(doctor.id) : navigate(`/specialists/${doctor.id}`)
+								}}
 								actions={{
 									onChat: (id) => {
+										console.log(id);
+
 										navigate(`/dashboard/messages?doctorId=${id}`);
 									},
 									onCall: (id) => {
