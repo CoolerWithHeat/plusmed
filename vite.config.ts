@@ -17,6 +17,11 @@ export default defineConfig({
 		}),
 		biomePlugin(),
 	],
+	build: {
+			outDir: "build",
+			sourcemap: "inline",
+		},
+
 	resolve: {
 		alias: {
 			"@": path.resolve(__dirname, "./src"),
