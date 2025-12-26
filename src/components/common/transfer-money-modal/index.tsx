@@ -57,6 +57,7 @@ interface TopUpDialogProps {
 	onOpenChange: (open: boolean) => void;
 	onSuccess?: () => void;
 	className?: string;
+	onSubmit?: (data: TopUpFormData) => void;
 }
 
 export function TopUpDialog({
@@ -64,6 +65,7 @@ export function TopUpDialog({
 	onOpenChange,
 	onSuccess,
 	className,
+	onSubmit,
 }: TopUpDialogProps) {
 	const { t } = useTranslation();
 	const [isCouponDialogOpen, setIsCouponDialogOpen] = useState(false);
@@ -79,6 +81,10 @@ export function TopUpDialog({
 	});
 
 	const handleSubmit = async (data: TopUpFormData) => {
+		if (onSubmit) {
+			onSubmit(data);
+		}
+
 		// Handle coupon payment separately
 		if (data.paymentMethod === paymentMethods.coupon) {
 			setIsCouponDialogOpen(true);

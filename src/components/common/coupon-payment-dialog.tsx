@@ -135,7 +135,7 @@ export function CouponPaymentDialog({
 									{t("common.processing")}
 								</>
 							) : (
-								<>{t("payment.coupon.apply") || "Apply Coupon"}</>
+								t("payment.coupon.apply") || "Apply Coupon"
 							)}
 						</Button>
 					</form>
