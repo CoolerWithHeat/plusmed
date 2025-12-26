@@ -10,6 +10,8 @@ import type { ISpecialities } from "@/types/specialities";
 import GeneralStats from "./_components/general-stats";
 import { useAuthStore } from "@/stores/auth-store";
 import { PatientGeneral } from "./_patient";
+import { DoctorGeneral } from "./_doctor";
+import { useCallback } from "react";
 
 const { useGetAllSpecialities } = new SpecialitiesAPI();
 
@@ -20,6 +22,13 @@ export default function GeneralDashboardStats() {
 	const { user } = useAuthStore().auth
 
 	const { data: specialties, isLoading } = useGetAllSpecialities();
+
+	const navigateClicker = useCallback((specialityCode: string) => {
+		navigate({
+			pathname: "/dashboard/doctors",
+			search: `?profession=${specialityCode}`,
+		})
+	}, [])
 
 	return (
 		<PageWrapper className="space-y-6">
@@ -80,10 +89,14 @@ export default function GeneralDashboardStats() {
 					specialists={specialties?.data as Array<ISpecialities>}
 					isLoading={isLoading}
 					navPosition="top-right"
+					onClick={navigateClicker}
 				/>
 			</div>
 			{
 				user?.role === "patient" && <PatientGeneral />
+			}
+			{
+				user?.role === "doctor" && <DoctorGeneral />
 			}
 		</PageWrapper>
 	);

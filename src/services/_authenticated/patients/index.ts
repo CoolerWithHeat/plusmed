@@ -4,8 +4,8 @@ import type { IPatientsResponse } from "@/types/_authentificated/patient";
 import { useQuery } from "@tanstack/react-query";
 
 interface IGetMyPatientsParams {
-	page: string;
-	offset: string;
+	page?: string;
+	offset?: string;
 }
 
 export class PatientsService {
