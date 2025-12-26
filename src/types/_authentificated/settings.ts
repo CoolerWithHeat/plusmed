@@ -14,4 +14,15 @@ export interface UpdateUserChangeParams {
 	gender: "0" | "1"; // "0" - female, "1" - male
 	image?: string | null; // optional, profileImageUrl
 	mobileNumber: string;
+	profileImageUrl?: string;
+}
+
+export interface IVitals {
+	blood_pressure?: string;
+	blood_pressure2?: string;
+	bmi?: string;
+	familyMemberId?: string;
+	heart_beat?: string;
+	height?: string;
+	weight?: string;
 }
