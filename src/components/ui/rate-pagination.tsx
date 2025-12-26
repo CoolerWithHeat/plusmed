@@ -17,7 +17,7 @@ interface RatePaginationProps {
 	readonly total: number | undefined;
 	readonly dataPerPage?: string[];
 	readonly isRowsAdjustable?: boolean;
-	readonly defaultPageSize?: string
+	readonly defaultPageSize?: string;
 }
 
 const DEFAULT_DATA_PER_PAGE = ["8", "16", "24"];
@@ -26,7 +26,6 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 	total = 10,
 	dataPerPage = DEFAULT_DATA_PER_PAGE,
 	isRowsAdjustable = true,
-	defaultPageSize
 }) => {
 	const { page: currentPage, setPage, setRowsPerPage, take } = usePagination();
 
