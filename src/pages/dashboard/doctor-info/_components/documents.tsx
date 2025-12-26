@@ -10,8 +10,9 @@ const { useFetchAllDocumentsByDoctor } = new DocumentsApi();
 
 export const Documents = ({ doctorId }: { doctorId: string }) => {
 	const { data, isLoading, error } = useFetchAllDocumentsByDoctor({
-		doctor_id: Number(doctorId),
+		doctorId: +doctorId,
 	});
+	console.log(doctorId);
 
 	if (isLoading) {
 		return <FullScreenLoader />;
@@ -33,7 +34,6 @@ export const Documents = ({ doctorId }: { doctorId: string }) => {
 	if (error instanceof AxiosError) {
 		throw new Error(error.response?.data?.message || "An error occurred");
 	}
-
 	return (
 		<div className="px-8">
 			<h3 className="text-xl font-bold font-montserrat">My documents</h3>

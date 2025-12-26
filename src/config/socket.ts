@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import SockJS from "sockjs-client";
-import Stomp, { type Client, type Frame } from "stompjs";
+import { io, type Socket } from "socket.io-client";
 
 import MessageRingtone from "@/assets/ringtones/message-ringtone.mp3";
 import { socketConfig } from "@/constants/socket-url";
@@ -22,17 +21,18 @@ export interface Message {
 }
 
 interface UseSocketReturn {
-	socket: Client | null;
+	socket: Socket | null;
 	isConnected: boolean;
 	error: Error | null;
 }
 
 interface UseSocketOptions {
-	onConnect?: (frame?: Frame) => void;
+	onConnect?: () => void;
 	onError?: (error: Error) => void;
-	onDisconnect?: () => void;
+	onDisconnect?: (reason: string) => void;
 	reconnectDelay?: number;
 	autoReconnect?: boolean;
+	maxReconnectAttempts?: number;
 }
 
 export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
@@ -42,19 +42,17 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 		onDisconnect,
 		reconnectDelay = 500,
 		autoReconnect = true,
+		maxReconnectAttempts = 5,
 	} = options;
 
 	const location = useLocation();
 
-	const [socket, setSocket] = useState<Client | null>(null);
+	const [socket, setSocket] = useState<Socket | null>(null);
 	const [isConnected, setIsConnected] = useState(false);
 	const [error, setError] = useState<Error | null>(null);
 
-	const stompRef = useRef<Client | null>(null);
-	const sockRef = useRef<unknown | null>(null);
-
+	const socketRef = useRef<Socket | null>(null);
 	const reconnectAttempts = useRef(0);
-	const MAX_RECONNECT = 5;
 
 	useEffect(() => {
 		const token = getAuthToken();
@@ -64,64 +62,98 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 		let reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
 
 		const connect = () => {
-			if (!isMounted || reconnectAttempts.current >= MAX_RECONNECT) return;
+			if (!isMounted || reconnectAttempts.current >= maxReconnectAttempts) return;
 
 			try {
-				// Polyfill global if not defined
-				if (typeof global === "undefined" && typeof window !== "undefined") {
-					(window).global = window;
+				// Cleanup old connection
+				if (socketRef.current) {
+					socketRef.current.disconnect();
+					socketRef.current = null;
 				}
 
 				const socketUrl = location.pathname.includes("web-view")
 					? socketConfig.ioSocketUrl || socketConfig.ioSocketUrl2
 					: socketConfig.socketUrl;
 
-				/* cleanup old connection */
-				stompRef.current?.disconnect(() => {});
-				sockRef.current = null;
-
-				const sock = new SockJS(socketUrl);
-				sockRef.current = sock;
-
-				const stomp = Stomp.over(sock);
-				stompRef.current = stomp;
-
-				// @ts-expect-error
-				stomp.connect(
-					{ Authorization: `Bearer ${token}` },
-					(frame?: Frame) => {
-						if (!isMounted) return;
-
-						reconnectAttempts.current = 0;
-						setSocket(stomp);
-						setIsConnected(true);
-						setError(null);
-
-						onConnect?.(frame);
+				// Socket.IO configuration
+				const socketInstance = io(socketUrl, {
+					auth: {
+						token: `Bearer ${token}`,
 					},
-					(err: string | Error) => {
-						if (!isMounted) return;
-
-						const errorObj = typeof err === "string" ? new Error(err) : err;
-
-						setError(errorObj);
-						setIsConnected(false);
-						onError?.(errorObj);
-
-						if (autoReconnect) {
-							reconnectAttempts.current++;
-
-							reconnectTimeout = setTimeout(
-								connect,
-								reconnectDelay * Math.min(reconnectAttempts.current * 2, 10),
-							);
-						}
+					transports: ["websocket", "polling"], // Auto-fallback
+					reconnection: false, // We'll handle reconnection manually
+					autoConnect: true,
+					forceNew: true, // Prevent reuse
+					query: {
+						path: location.pathname,
 					},
-				);
+				});
+
+				socketRef.current = socketInstance;
+
+				// Connection event handlers
+				socketInstance.on("connect", () => {
+					if (!isMounted) return;
+
+					reconnectAttempts.current = 0;
+					setSocket(socketInstance);
+					setIsConnected(true);
+					setError(null);
+					onConnect?.();
+				});
+
+				socketInstance.on("connect_error", (err: Error) => {
+					if (!isMounted) return;
+
+					const errorObj = new Error(`Socket connection error: ${err.message}`);
+					setError(errorObj);
+					setIsConnected(false);
+					onError?.(errorObj);
+
+					if (autoReconnect) {
+						reconnectAttempts.current++;
+						reconnectTimeout = setTimeout(
+							connect,
+							reconnectDelay * Math.min(reconnectAttempts.current * 2, 10),
+						);
+					}
+				});
+
+				socketInstance.on("disconnect", (reason: string) => {
+					if (!isMounted) return;
+
+					setIsConnected(false);
+					onDisconnect?.(reason);
+
+					if (autoReconnect && reason !== "io client disconnect") {
+						reconnectAttempts.current++;
+						reconnectTimeout = setTimeout(
+							connect,
+							reconnectDelay * Math.min(reconnectAttempts.current * 2, 10),
+						);
+					}
+				});
+
+				socketInstance.on("error", (err: Error) => {
+					if (!isMounted) return;
+					setError(err);
+					onError?.(err);
+				});
+
+				// Manually connect
+				socketInstance.connect();
 			} catch (e) {
 				const err = e as Error;
 				setError(err);
 				onError?.(err);
+				
+				if (autoReconnect) {
+					reconnectAttempts.current++;
+					reconnectTimeout = setTimeout(
+						connect,
+						reconnectDelay * Math.min(reconnectAttempts.current * 2, 10),
+					);
+				}
 			}
 		};
 
@@ -130,19 +162,61 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 		return () => {
 			isMounted = false;
 
-			if (reconnectTimeout) clearTimeout(reconnectTimeout);
+			if (reconnectTimeout) {
+				clearTimeout(reconnectTimeout);
+			}
 
-			stompRef.current?.disconnect(() => {
-				onDisconnect?.();
-			});
+			if (socketRef.current) {
+				socketRef.current.disconnect();
+				onDisconnect?.("component unmount");
+			}
 
-			stompRef.current = null;
-			sockRef.current = null;
+			socketRef.current = null;
 		};
-	}, [location.pathname, reconnectDelay, autoReconnect]);
+	}, [
+		location.pathname,
+		reconnectDelay,
+		autoReconnect,
+		maxReconnectAttempts,
+		onConnect,
+		onError,
+		onDisconnect,
+	]);
 
 	return { socket, isConnected, error };
 }
+export const useSocketSubscription = (
+	socket: Socket | null,
+	eventName: string,
+	callback: (data: unknown) => void,
+	dependencies: unknown[] = []
+) => {
+	useEffect(() => {
+		if (!socket || !eventName) return;
+
+		socket.on(eventName, callback);
+
+		return () => {
+			socket.off(eventName, callback);
+		};
+	}, [socket, eventName, ...dependencies]);
+};
+
+export const useSocketEmit = (socket: Socket | null) => {
+	const emit = useCallback(
+		(eventName: string, data?: unknown, callback?: (response: unknown) => void) => {
+			if (!socket) {
+				console.error("Socket not connected");
+				return false;
+			}
+
+			return socket.emit(eventName, data, callback);
+		},
+		[socket]
+	);
+
+	return emit;
+};
 
 export function useChatNotification(webView = false) {
 	const [badgeCount, setBadgeCount] = useState(0);
@@ -226,8 +300,10 @@ export function useBrowserSupport() {
 				video: true,
 			});
 
-			// biome-ignore lint/suspicious/useIterableCallbackReturn: <explanation>
-			stream.getTracks().forEach((t) => t.stop());
+			for (const track of stream.getTracks()) {
+				track.stop();
+			}
+
 			setIsSupported(true);
 			return true;
 		} catch (e) {
