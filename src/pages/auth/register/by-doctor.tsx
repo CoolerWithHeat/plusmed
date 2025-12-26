@@ -265,7 +265,7 @@ const ByDoctor = () => {
 				</div>
 
 				{/* Password and Confirm Password */}
-				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
+				<div className="w-full flex flex-col items-start xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
 					<FormField
 						control={form.control}
 						name="password"

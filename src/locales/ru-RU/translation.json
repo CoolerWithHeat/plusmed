@@ -1011,7 +1011,7 @@
 				},
 				"pres": {
 					"name": "Введите своё имя",
-					  "diagnosis": "Напишите диагноз"
+					"diagnosis": "Напишите диагноз"
 				}
 			}
 		},
@@ -1177,7 +1177,16 @@
 			"password": "Пароль",
 			"password_reset": "Подтвердите пароль",
 			"select_an_expert_options": "Выберите",
-			"fee": "Плата за регистрацию у врача"
+			"fee": "Плата за регистрацию у врача",
+
+			"fullname_required": "Введите полное имя",
+			"phone_required": "Введите номер телефона",
+			"specialization_required": "Выберите специализацию",
+			"password_required": "Введите пароль",
+			"confirm_password_required": "Введите пароль ещё раз",
+			"date": "Выберите дату рождения",
+			"specialization_max": "Максимум 5 специализаций",
+			"passwords_do_not_match":"Пароли не совпадают"
 		},
 		"verfy_otp": {
 			"title": "Подтверждение кода",
