@@ -23,8 +23,6 @@ export const DoctorGeneral = () => {
         offset: "10"
     })
 
-    console.log(myPatients, leaderDoctors);
-
     return (
         <>
             {
