@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useLocation, useNavigate } from "react-router-dom";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
-import RecipeIcon from "@/components/icons/dashboard/recipe";
 import { SignOutDialog } from "@/components/sign-out-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -19,6 +18,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { useAuthStore } from "@/stores/auth-store";
+import MyPatientsIcon from "@/components/icons/dashboard/patients";
+import DashboardBalanceIcon from "@/components/icons/dashboard/balance";
+import { CalendarIcon } from "@radix-ui/react-icons";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 
@@ -28,6 +31,8 @@ export function UserMenu() {
 	const location = useLocation();
 	const [signOutOpen, setSignOutOpen] = React.useState(false);
 	const [isOpen, setIsOpen] = React.useState(false);
+
+	const { auth } = useAuthStore()
 
 	const user = getUserInfo();
 	const userName = user?.fullName || t("common.user");
@@ -105,27 +110,104 @@ export function UserMenu() {
 								{t("navigationLinks.general-page")}
 							</span>
 						</DropdownMenuItem>
+						{/* {
+							auth?.user?.role === "patient" && (
+								<DropdownMenuItem
+									onClick={() => handleMenuItemClick("/dashboard/prescriptions")}
+									className={cn(
+										"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
+										location.pathname === "/dashboard/prescriptions"
+											? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
+											: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
+									)}
+								>
+									<RecipeIcon
+										width={18}
+										height={18}
+										className={cn(
+											"transition-colors",
+											location.pathname === "/dashboard/appointment"
+												? "text-white"
+												: "text-gray-600 group-hover:text-primary",
+										)}
+									/>
+									<span className="font-medium text-sm">
+										{t("navigationLinks.prescriptions")}
+									</span>
+								</DropdownMenuItem>
+							)
+						} */}
 						<DropdownMenuItem
-							onClick={() => handleMenuItemClick("/dashboard/prescriptions")}
+							onClick={() => handleMenuItemClick("/dashboard/appointment")}
 							className={cn(
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
-								location.pathname === "/dashboard/prescriptions"
+								location.pathname === "/dashboard/appointment"
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
 									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
 							)}
 						>
-							<RecipeIcon
+							<CalendarIcon
 								width={18}
 								height={18}
 								className={cn(
 									"transition-colors",
-									location.pathname === "/dashboard/prescriptions"
+									location.pathname === "/dashboard/appointment"
 										? "text-white"
 										: "text-gray-600 group-hover:text-primary",
 								)}
 							/>
 							<span className="font-medium text-sm">
-								{t("navigationLinks.prescriptions")}
+								{t("navigationLinks.appointment")}
+							</span>
+						</DropdownMenuItem>
+						{
+							auth.user?.role === "doctor" && (
+								<DropdownMenuItem
+									onClick={() => handleMenuItemClick("/dashboard/my-patients")}
+									className={cn(
+										"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
+										location.pathname === "/dashboard/my-patients"
+											? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
+											: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
+									)}
+								>
+									<MyPatientsIcon
+										width={18}
+										height={18}
+										className={cn(
+											"transition-colors",
+											location.pathname === "/dashboard/my-patients"
+												? "text-white"
+												: "text-gray-600 group-hover:text-primary",
+										)}
+									/>
+									<span className="font-medium text-sm">
+										{t("navigationLinks.my-patients")}
+									</span>
+								</DropdownMenuItem>
+							)
+						}
+						<DropdownMenuItem
+							onClick={() => handleMenuItemClick("/dashboard/credit-cards")}
+							className={cn(
+								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
+								location.pathname === "/dashboard/credit-cards"
+									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
+									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
+							)}
+						>
+							<DashboardBalanceIcon
+								width={18}
+								height={18}
+								className={cn(
+									"transition-colors",
+									location.pathname === "/dashboard/credit-cards"
+										? "text-white"
+										: "text-gray-600 group-hover:text-primary",
+								)}
+							/>
+							<span className="font-medium text-sm">
+								{t("navigationLinks.credits-cards")}
 							</span>
 						</DropdownMenuItem>
 						<DropdownMenuItem

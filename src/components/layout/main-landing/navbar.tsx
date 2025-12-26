@@ -182,23 +182,23 @@ export const Navbar = () => {
 								</Link>
 								{(activeIndex.activetedIdx === route.href ||
 									activeIndex.pointerActivatedIdx === route.href) && (
-									<motion.div
-										layoutId="active"
-										className={cn(
-											"absolute inset-[-4px] rounded-md",
-											activeIndex.activetedIdx === route.href
-												? "bg-primary"
-												: "bg-[hsl(0,0%,93%)]",
-											"dark:bg-[hsl(0,0%,14%)]",
-										)}
-										style={{ zIndex: 10 }}
-										transition={{
-											type: "spring",
-											stiffness: 153,
-											damping: 28,
-										}}
-									/>
-								)}
+										<motion.div
+											layoutId="active"
+											className={cn(
+												"absolute inset-[-4px] rounded-md",
+												activeIndex.activetedIdx === route.href
+													? "bg-primary"
+													: "bg-[hsl(0,0%,93%)]",
+												"dark:bg-[hsl(0,0%,14%)]",
+											)}
+											style={{ zIndex: 10 }}
+											transition={{
+												type: "spring",
+												stiffness: 153,
+												damping: 28,
+											}}
+										/>
+									)}
 							</motion.div>
 						))}
 					</nav>
