@@ -55,7 +55,7 @@ export default function Carousels({
 				}}
 			>
 				<CarouselContent className="-ml-2 md:-ml-4 gap-x-5 pl-4 md:pl-8 last:pl-5">
-					{specialists.map((specialty) => (
+					{specialists?.map((specialty) => (
 						<CarouselItem
 							key={specialty.id}
 							className="select-none basis-auto w-[120px] h-[125px] pl-2 md:pl-4 my-2"

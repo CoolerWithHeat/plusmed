@@ -1,4 +1,8 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -11,52 +15,42 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
-
 
 const schema = z.object({
 	name: z.string().min(1),
-	diagnoz: z.string().min(1)
+	diagnoz: z.string().min(1),
 });
 
 type FormValues = z.infer<typeof schema>;
 
-
-
 export default function PrescriptionsAdd() {
 	const { t } = useTranslation();
 
-	
 	const [open, setOpen] = useState(false);
 
 	const {
 		register,
 		handleSubmit,
 		formState: { errors },
-		reset, 
+		reset,
 	} = useForm<FormValues>({
 		resolver: zodResolver(schema),
 	});
 
 	const onSubmit = (data: FormValues) => {
 		console.log(data);
-		reset(); 
+		reset();
 		setOpen(false);
 	};
 
-
-
-
-	
-
 	return (
-		<Dialog open={open} onOpenChange={(isOpen) => {
-			setOpen(isOpen);
-			if (!isOpen) reset(); 
-		}}>
+		<Dialog
+			open={open}
+			onOpenChange={(isOpen) => {
+				setOpen(isOpen);
+				if (!isOpen) reset();
+			}}
+		>
 			<DialogTrigger asChild>
 				<Button
 					variant="outline"
@@ -84,9 +78,15 @@ export default function PrescriptionsAdd() {
 								className={`${errors.name ? "border-red-500" : ""}`}
 								id="name-1"
 								name="name"
-								placeholder={t("dashboard.prescriptions.prescriptionsForm.doctorNamePlaceholder")}
+								placeholder={t(
+									"dashboard.prescriptions.prescriptionsForm.doctorNamePlaceholder",
+								)}
 							/>
-							{errors.name && <p className="text-sm text-primary">{t("dashboard.prescriptions.errors.pres.name")}</p>}
+							{errors.name && (
+								<p className="text-sm text-primary">
+									{t("dashboard.prescriptions.errors.pres.name")}
+								</p>
+							)}
 						</div>
 
 						<div className="grid gap-3">
@@ -96,9 +96,15 @@ export default function PrescriptionsAdd() {
 							<Input
 								{...register("diagnoz")}
 								className={`${errors.diagnoz ? "border-red-500" : ""}`}
-								placeholder={t("dashboard.prescriptions.prescriptionsForm.diagnosisPlaceholder")}
+								placeholder={t(
+									"dashboard.prescriptions.prescriptionsForm.diagnosisPlaceholder",
+								)}
 							/>
-							{errors.diagnoz && <p className="text-sm text-primary">{t("dashboard.prescriptions.errors.pres.diagnosis")}</p>}
+							{errors.diagnoz && (
+								<p className="text-sm text-primary">
+									{t("dashboard.prescriptions.errors.pres.diagnosis")}
+								</p>
+							)}
 						</div>
 					</div>
 

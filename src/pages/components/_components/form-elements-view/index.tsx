@@ -34,6 +34,10 @@ const FormPart = () => {
 		setFiles(files);
 	};
 
+	const onRemove = () => {
+		setFiles(undefined);
+	};
+
 	return (
 		<div className="w-full pb-24">
 			<h1 className="text-2xl font-bold text-center mb-8 md:mb-12">
@@ -70,7 +74,7 @@ const FormPart = () => {
 					</Dropzone>
 					<div className="grid grid-cols-3 md:grid-cols-6 xl:grid-cols-12 mt-2">
 						{files?.map((file) => (
-							<AcceptedFileCard key={file.name} file={files[0]} />
+							<AcceptedFileCard onRemove={onRemove} key={file.name} file={files[0]} />
 						))}
 					</div>
 				</Section>

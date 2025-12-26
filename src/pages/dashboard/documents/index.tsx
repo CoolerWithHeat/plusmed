@@ -24,14 +24,15 @@ import {
 	DropzoneContent,
 	DropzoneEmptyState,
 } from "@/components/ui/file-upload/drop-zone";
+import { queryClient } from "@/providers/global-provider";
 import { DocumentsApi, type IDocument } from "@/services/documents";
 import {
 	DocumentSchema,
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
-import { queryClient } from "@/providers/global-provider";
 
-const { useDoctorDocuments, usePostDocument, useDeleteDocument } = new DocumentsApi();
+const { useDoctorDocuments, usePostDocument, useDeleteDocument } =
+	new DocumentsApi();
 
 interface ICreateDocumentCredenzaProps {
 	open: boolean;
@@ -54,7 +55,7 @@ const CreateDocumentCredenza = ({
 		mode: "onChange",
 	});
 
-	const { mutateAsync, isSuccess: isCreated, isError } = usePostDocument()
+	const { mutateAsync, isSuccess: isCreated, isError } = usePostDocument();
 
 	const handleDrop = (files: File[]) => {
 		setFiles(files);
@@ -64,20 +65,20 @@ const CreateDocumentCredenza = ({
 		form.setValue("file", files[0]);
 	};
 
-
-
 	const onSubmit = (values: IDocumentSchema) => {
 		mutateAsync({ name: values.documentName, file: values.file });
-		form.reset()
+		form.reset();
 
 		if (isCreated) {
-			toast.success("Xujjat muvaffaqiyatli qo'shildi.")
+			toast.success("Xujjat muvaffaqiyatli qo'shildi.");
 			queryClient.invalidateQueries({ queryKey: ["doctor-documents"] });
-			setOpen(false)
+			setOpen(false);
 		}
 
 		if (isError) {
-			toast.error("Xujjat yuklashda xatolik yuz berdi. Iltmos qaytdan urinib ko'ring!")
+			toast.error(
+				"Xujjat yuklashda xatolik yuz berdi. Iltmos qaytdan urinib ko'ring!",
+			);
 		}
 	};
 
@@ -125,12 +126,12 @@ const CreateDocumentCredenza = ({
 											minSize={1024}
 											onDrop={(acceptedFiles, fileRejection) => {
 												if (acceptedFiles.length) {
-													toast.success("File muvaffaqiyali olindi.")
+													toast.success("File muvaffaqiyali olindi.");
 													handleDrop(acceptedFiles);
-													field.onChange(acceptedFiles[0])
+													field.onChange(acceptedFiles[0]);
 												}
 												if (fileRejection.length) {
-													toast.error("File olishda xatolik yuz berdi.")
+													toast.error("File olishda xatolik yuz berdi.");
 												}
 											}}
 											onError={(error) => toast.error(error?.message)}
@@ -141,10 +142,14 @@ const CreateDocumentCredenza = ({
 										</Dropzone>
 										<div className="grid grid-cols-3 mt-2">
 											{files?.map((file) => (
-												<AcceptedFileCard key={file.name} file={files[0]} onRemove={() => {
-													setFiles(undefined)
-													form.setValue("file", {} as File)
-												}} />
+												<AcceptedFileCard
+													key={file.name}
+													file={files[0]}
+													onRemove={() => {
+														setFiles(undefined);
+														form.setValue("file", {} as File);
+													}}
+												/>
 											))}
 										</div>
 										<FormDescription className="text-sm">
@@ -176,7 +181,7 @@ export default function Documents() {
 
 	const { data, isLoading } = useDoctorDocuments();
 
-	const { mutateAsync, isSuccess: isDeleted } = useDeleteDocument()
+	const { mutateAsync, isPending } = useDeleteDocument();
 
 	const columns: ExtendedColumnDef<IDocument, string>[] = [
 		{
@@ -205,7 +210,7 @@ export default function Documents() {
 		},
 		{
 			accessorKey: "action",
-			header: "",
+			header: t("Amallar"),
 			cell: ({ row }) => {
 				const doc = row.original;
 
@@ -213,21 +218,13 @@ export default function Documents() {
 					<div className="flex gap-2 justify-end">
 						<Button
 							size="sm"
+							disabled={isPending}
 							variant="destructive"
 							onClick={() => mutateAsync(doc.doctorDocumentId)}
 							className="p-0 px-2"
 						>
 							<Trash2 className="size-4 text-white" />
 						</Button>
-
-						{/* <Button
-							size="sm"
-							variant="secondary"
-							onClick={() => shareMutationAsync({ documentId: doc.doctorDocumentId, doctorId: auth.user?.id })}
-							className="p-0 px-2"
-						>
-							<Forward className="size-4 text-white" />
-						</Button> */}
 					</div>
 				);
 			},
