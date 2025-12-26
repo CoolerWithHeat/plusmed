@@ -17,6 +17,7 @@ interface RatePaginationProps {
 	readonly total: number | undefined;
 	readonly dataPerPage?: string[];
 	readonly isRowsAdjustable?: boolean;
+	readonly defaultPageSize?: string
 }
 
 const DEFAULT_DATA_PER_PAGE = ["8", "16", "24"];
@@ -25,6 +26,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 	total = 10,
 	dataPerPage = DEFAULT_DATA_PER_PAGE,
 	isRowsAdjustable = true,
+	defaultPageSize
 }) => {
 	const { page: currentPage, setPage, setRowsPerPage, take } = usePagination();
 
@@ -100,7 +102,7 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 					<div className="w-24">
 						<Select
 							value={take || initialPaginationParams.pageSize}
-							defaultValue={initialPaginationParams.pageSize || "20"}
+							defaultValue={initialPaginationParams.pageSize}
 							onValueChange={(value) => setRowsPerPage(value)}
 						>
 							<SelectTrigger className="h-10 rounded-md">

@@ -1,4 +1,4 @@
-export interface UpdateDoctorParams {
+export interface UpdateUserChangeParams {
 	fullName: string;
 	dob: string; // "DD.MM.YYYY" formatida
 	email: string;

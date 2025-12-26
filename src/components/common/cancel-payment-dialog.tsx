@@ -79,7 +79,7 @@ export function CancelPaymentDialog({
 								{t("common.processing")}
 							</>
 						) : (
-							<>{t("common.yes") || "Yes, Cancel"}</>
+							t("common.yes") || "Yes, Cancel"
 						)}
 					</AlertDialogAction>
 				</AlertDialogFooter>

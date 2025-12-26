@@ -95,7 +95,7 @@ export function RelatedSpecialists({
 										<ExpertCardSkeleton className="border border-border/50 bg-background" />
 									</CarouselItem>
 								))
-							: specialists.map((specialist) => (
+							: specialists?.map((specialist) => (
 									<CarouselItem
 										key={specialist.id}
 										className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"

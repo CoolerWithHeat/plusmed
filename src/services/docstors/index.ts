@@ -93,7 +93,7 @@ export class DoctorsAPI {
 		filters: Partial<IFetchDoctorsBySearchParams>,
 	) {
 		return useInfiniteQuery({
-			queryKey: ["doctors-get-all-inifinite", filters],
+			queryKey: ["doctors-get-all-infinite", filters],
 			queryFn: ({ pageParam }) => {
 				return DoctorsAPI.fetchDoctors({
 					...filters,
@@ -215,7 +215,11 @@ export class DoctorsAPI {
 	public useFetchTariffCards(doctorId: string | number) {
 		return useQuery({
 			queryKey: ["doctor-tariff-cards", doctorId],
-			enabled: (doctorId !== undefined && doctorId !== null && doctorId !== '') && !!getAuthToken(),
+			enabled:
+				doctorId !== undefined &&
+				doctorId !== null &&
+				doctorId !== "" &&
+				!!getAuthToken(),
 			queryFn: () => DoctorsAPI.getTariffCards(doctorId),
 		});
 	}
@@ -253,6 +257,18 @@ export class DoctorsAPI {
 			queryKey: ["leader-doctors", pageSize, page],
 			queryFn: () => DoctorsAPI.getLeaders(pageSize, page),
 			enabled: enabled,
+		});
+	}
+
+	public static async getMyDoctors() {
+		const response = await apiConfig.get("/patient/getDoctors");
+		return response.data;
+	}
+
+	public useGetMyDoctors() {
+		return useQuery({
+			queryKey: ["get-myDoctors"],
+			queryFn: () => DoctorsAPI.getMyDoctors(),
 		});
 	}
 }

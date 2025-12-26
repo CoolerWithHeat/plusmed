@@ -6,7 +6,6 @@ import { Outlet } from "react-router-dom";
 
 import { Separator } from "@/components/ui/separator";
 import { Main } from "./_components/main";
-// import { SidebarNav } from "./_components/sidebar-nav";
 
 export const getSidebarNavItems = (t: TFunction) => [
 	{
@@ -38,7 +37,6 @@ export const getSidebarNavItems = (t: TFunction) => [
 
 export default function SettingsPage() {
 	const { t } = useTranslation();
-	// const sidebarNavItems = getSidebarNavItems(t);
 	return (
 		<Main fixed className="bg-background rounded-lg">
 			<div className="space-y-3">
@@ -51,9 +49,6 @@ export default function SettingsPage() {
 			</div>
 			<Separator className="my-3 lg:my-4" />
 			<div className="flex space-y-2 overflow-hidden md:space-y-2 lg:space-y-0 ">
-				{/* <aside className="top-0 lg:sticky lg:w-1/5">
-					<SidebarNav items={sidebarNavItems} />
-				</aside> */}
 				<div className="flex w-full overflow-y-hidden">
 					<Outlet />
 				</div>
