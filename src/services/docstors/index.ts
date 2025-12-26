@@ -215,7 +215,11 @@ export class DoctorsAPI {
 	public useFetchTariffCards(doctorId: string | number) {
 		return useQuery({
 			queryKey: ["doctor-tariff-cards", doctorId],
-			enabled: (doctorId !== undefined && doctorId !== null && doctorId !== '') && !!getAuthToken(),
+			enabled:
+				doctorId !== undefined &&
+				doctorId !== null &&
+				doctorId !== "" &&
+				!!getAuthToken(),
 			queryFn: () => DoctorsAPI.getTariffCards(doctorId),
 		});
 	}
