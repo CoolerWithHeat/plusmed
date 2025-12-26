@@ -15,11 +15,13 @@ export default function Carousels({
 	specialists,
 	isLoading,
 	navPosition = "sides",
+	onClick = () => { }
 }: {
 	specialists: Array<ISpecialities>;
 	isLoading: boolean;
 	carouselControlVariant?: "customizable" | "default";
 	navPosition?: "sides" | "top-right";
+	onClick?: (specialtyCode: string) => void
 }) {
 	const navigate = useNavigate();
 
@@ -61,11 +63,13 @@ export default function Carousels({
 							className="select-none basis-auto w-[120px] h-[125px] pl-2 md:pl-4 my-2"
 						>
 							<Card
-								onClick={() =>
-									navigate({
+								onClick={() => {
+									onClick ? onClick(specialty.code) : navigate({
 										pathname: "/specialists",
 										search: `?profession=${specialty.code}`,
 									})
+								}
+
 								}
 								className="w-[120px] h-[125px] rounded-xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4 dark:border-gray-600"
 							>
