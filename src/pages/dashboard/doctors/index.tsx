@@ -117,7 +117,7 @@ export default function DoctorsPage() {
 						<div className="col-span-3" key={specialist?.id}>
 							<ExpertCard
 								expertInfo={specialist as Doctor}
-								className="border border-[rgba(0, 13, 36, 0.1)]"
+								className="borde border-[rgba(0, 13, 36, 0.1)]"
 								onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
 							/>
 						</div>
