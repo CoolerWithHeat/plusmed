@@ -60,7 +60,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 										"text-gray-600 hover:text-primary dark:text-gray-300",
 										!menuItem.disabled && "hover:bg-primary/5 dark:hover:bg-primary/10",
 										isActive &&
-										"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white",
+										"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary hover:dark:bg-primary dark:text-white",
 										menuItem.disabled && "cursor-not-allowed opacity-50 dark:opacity-40",
 										"group",
 									)}
