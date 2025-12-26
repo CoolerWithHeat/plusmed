@@ -93,7 +93,7 @@ export class DoctorsAPI {
 		filters: Partial<IFetchDoctorsBySearchParams>,
 	) {
 		return useInfiniteQuery({
-			queryKey: ["doctors-get-all-inifinite", filters],
+			queryKey: ["doctors-get-all-infinite", filters],
 			queryFn: ({ pageParam }) => {
 				return DoctorsAPI.fetchDoctors({
 					...filters,
