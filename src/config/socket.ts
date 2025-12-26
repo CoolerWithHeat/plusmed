@@ -146,7 +146,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 				const err = e as Error;
 				setError(err);
 				onError?.(err);
-				
+
 				if (autoReconnect) {
 					reconnectAttempts.current++;
 					reconnectTimeout = setTimeout(
@@ -189,7 +189,7 @@ export const useSocketSubscription = (
 	socket: Socket | null,
 	eventName: string,
 	callback: (data: unknown) => void,
-	dependencies: unknown[] = []
+	dependencies: unknown[] = [],
 ) => {
 	useEffect(() => {
 		if (!socket || !eventName) return;
@@ -204,7 +204,11 @@ export const useSocketSubscription = (
 
 export const useSocketEmit = (socket: Socket | null) => {
 	const emit = useCallback(
-		(eventName: string, data?: unknown, callback?: (response: unknown) => void) => {
+		(
+			eventName: string,
+			data?: unknown,
+			callback?: (response: unknown) => void,
+		) => {
 			if (!socket) {
 				console.error("Socket not connected");
 				return false;
@@ -212,7 +216,7 @@ export const useSocketEmit = (socket: Socket | null) => {
 
 			return socket.emit(eventName, data, callback);
 		},
-		[socket]
+		[socket],
 	);
 
 	return emit;

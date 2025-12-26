@@ -12,7 +12,7 @@ export class PatientsService {
 	public static async getMyPatients(
 		params: IGetMyPatientsParams,
 	): Promise<IPatientsResponse> {
-		const res = await apiConfig.get(`/doctor/appointments/byPatient/`, {
+		const res = await apiConfig.get(`/doctor/appointments/byPatient`, {
 			params,
 		});
 		return res.data;

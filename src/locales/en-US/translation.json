@@ -754,7 +754,8 @@
 			"balans": "Balans",
 			"recharge": "Recharge the account",
 			"quick": "Quick Access",
-			"doctors": "My doctors"
+			"doctors": "My doctors",
+			"leader_doctors": "Leader doctors"
 		},
 		"make-appointment": {
 			"new-requests": "New Requests",
@@ -1005,8 +1006,8 @@
 					"date": "Select the date"
 				},
 				"pres": {
-					  "name": "Enter your name",
-						  "diagnosis": "Enter the diagnosis"
+					"name": "Enter your name",
+					"diagnosis": "Enter the diagnosis"
 				}
 			}
 		},

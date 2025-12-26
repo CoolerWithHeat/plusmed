@@ -1,4 +1,5 @@
 import type { UserRole } from "@/config/configure-route";
+import type { IVitals } from "./_authentificated/settings";
 
 export type ActivityType = "Councellor" | "Doctor" | string;
 
@@ -59,4 +60,6 @@ export interface UserInfo {
 		value: string;
 		label: string;
 	}>;
+
+	vitals?: IVitals;
 }

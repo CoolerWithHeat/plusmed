@@ -1,7 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import type { StatusCodeEnum } from "@/enums/status-code";
 import { apiConfig } from "@/services/axios";
-import type { UpdateUserChangeParams } from "@/types/_authentificated/settings";
+import type {
+	IVitals,
+	UpdateUserChangeParams,
+} from "@/types/_authentificated/settings";
 import type { UserInfo } from "@/types/auth-user";
 
 export interface IUpdateAccount {
@@ -16,9 +19,29 @@ export interface ICommonChangeLanguage {
 }
 
 export class SettingsService {
+	public static async UploadProfile(file: File) {
+		const formData = new FormData();
+		formData.append("imageFile", file);
+
+		const response = await apiConfig.post("/common/uploadPhoto", formData, {
+			headers: {
+				"Content-Type": "multipart/form-data",
+			},
+		});
+
+		return response.data;
+	}
+
+	public useUploadProfile() {
+		return useMutation({
+			mutationKey: ["upload-profile"],
+			mutationFn: (file: File) => SettingsService.UploadProfile(file),
+		});
+	}
+
 	public static async updateAccount(
-		data: Partial<UpdateUserChangeParams>,
-	): Promise<IUpdateAccount> {
+		data: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+	) {
 		const response = await apiConfig.put("/doctor", data);
 		return response.data;
 	}
@@ -26,13 +49,16 @@ export class SettingsService {
 	public useUpdateDoctorProfile() {
 		return useMutation({
 			mutationKey: ["doctor-profile"],
-			mutationFn: (params: Partial<UpdateUserChangeParams>) =>
-				SettingsService.updateAccount(params),
+			mutationFn: (
+				params: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+			) => SettingsService.updateAccount(params),
 		});
 	}
 
 	public static async changeLanguage({ language }: ICommonChangeLanguage) {
-		const response = await apiConfig.post("/common/changeLanguage", { language });
+		const response = await apiConfig.post("/common/changeLanguage", {
+			language,
+		});
 		return response.data;
 	}
 
@@ -44,16 +70,22 @@ export class SettingsService {
 		});
 	}
 
-	public static async updatePatientInfo(data: Partial<UpdateUserChangeParams>) {
-		const response = await apiConfig.post("/patient/getOrUpdatePatientInformation", data);
+	public static async updatePatientInfo(
+		data: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+	) {
+		const response = await apiConfig.post(
+			"/patient/getOrUpdatePatientInformation",
+			data,
+		);
 		return response.data;
 	}
 
 	public useUpdatePatientInfo() {
 		return useMutation({
-			mutationKey: ['patient-info'],
-			mutationFn: (params: Partial<UpdateUserChangeParams>) =>
-				SettingsService.updatePatientInfo(params),
-		})
+			mutationKey: ["patient-info"],
+			mutationFn: (
+				params: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+			) => SettingsService.updatePatientInfo(params),
+		});
 	}
 }
