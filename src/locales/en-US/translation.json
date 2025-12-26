@@ -996,6 +996,18 @@
 				"startDateLabel": "Medication start date",
 				"cancelButton": "Cancel",
 				"saveButton": "Save changes"
+			},
+			"errors": {
+				"med": {
+					"name": "Enter the name of the drug",
+					"dosage": "Enter the dosage",
+					"time": "Select the time",
+					"date": "Select the date"
+				},
+				"pres": {
+					  "name": "Enter your name",
+						  "diagnosis": "Enter the diagnosis"
+				}
 			}
 		},
 		"feedbacks": {

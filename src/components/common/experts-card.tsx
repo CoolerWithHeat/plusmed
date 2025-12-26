@@ -24,7 +24,7 @@ function LeaderBadge() {
 				{t("common.leader", "Lider")}
 			</div>
 		</div>
-	);
+	); 
 }
 
 export function ExpertCard({

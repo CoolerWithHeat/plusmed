@@ -37,6 +37,8 @@ export class PrescriptionsApi {
 		const response = await apiConfig.get("/common/getPatientPrescriptionList", {
 			params: { ...params },
 		});
+		
+		console.log("Doctor Prescriptions Response:", response.data); 
 
 		return response.data;
 	}
