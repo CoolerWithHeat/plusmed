@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { useClinicsStore } from "../_store/clinics-store";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
 
 const SkeletonLoader = () => (
   <div className="space-y-2">
@@ -88,7 +87,12 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
               <p className="text-sm text-muted-foreground text-nowrap">
                 {t("landing-parts.clinics-details.work-hours")}:
               </p>
-              <p className="text-sm text-foreground truncate ">{clinic.mode}</p>
+              <p
+                title={clinic.mode}
+                className="text-sm text-foreground truncate "
+              >
+                {clinic.mode}
+              </p>
             </div>
           )}
 
