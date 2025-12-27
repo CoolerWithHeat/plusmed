@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { useClinicsStore } from "../_store/clinics-store";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
 
 const SkeletonLoader = () => (
   <div className="space-y-2">
@@ -59,15 +60,20 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
           </h2>
           <div className="border-t w-full"></div>
 
-          <div className="flex flex-row space-x-9">
+          <div className="flex flex-row space-x-3">
             <p className="text-sm text-muted-foreground">
               {t("landing-parts.clinics-details.address")}:
             </p>
-            <p className="text-sm text-foreground truncate">{clinic.address}</p>
+            <p
+              title={clinic.address}
+              className="text-sm text-foreground truncate"
+            >
+              {clinic.address}
+            </p>
           </div>
 
           {clinic.phone && (
-            <div className="flex flex-row space-x-6">
+            <div className="flex flex-row space-x-3">
               <p className="text-sm text-muted-foreground">
                 {t("landing-parts.clinics-details.phone-number")}:
               </p>
@@ -79,7 +85,7 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 
           {clinic.mode && (
             <div className="flex flex-row space-x-3">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground text-nowrap">
                 {t("landing-parts.clinics-details.work-hours")}:
               </p>
               <p className="text-sm text-foreground truncate ">{clinic.mode}</p>
@@ -88,7 +94,7 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 
           {clinic.landmark && (
             <div className="flex flex-row space-x-4">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground text-nowrap">
                 {t("landing-parts.clinics-details.landmark")}:
               </p>
               <p className="text-sm text-foreground truncate">
