@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { useSocket } from "@/config/socket";
 
 const mockConversations = [
 	{
@@ -98,6 +99,9 @@ const mockMessages = [
 ];
 
 export default function MessagesPage() {
+	const { socket } = useSocket()
+	console.log(socket);
+
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 	console.log(doctorId);
