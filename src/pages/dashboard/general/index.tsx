@@ -28,7 +28,7 @@ export default function GeneralDashboardStats() {
 			pathname: "/dashboard/doctors",
 			search: `?profession=${specialityCode}`,
 		})
-	}, [])
+	}, [navigate])
 
 	return (
 		<PageWrapper className="space-y-6">
