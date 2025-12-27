@@ -44,7 +44,7 @@ export function ExpertCard({
 				className,
 			)}
 		>
-			<div className="flex gap-3">
+			<div className="flex gap-3 ">
 				<div className="relative shrink-0">
 					{isLeader && <LeaderBadge />}
 					<Avatar

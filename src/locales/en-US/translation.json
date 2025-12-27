@@ -5,7 +5,7 @@
 	},
 	"navigationLinks": {
 		"home": "Home",
-		"doctors": "Doctors",
+		"doctors": "My doctors",
 		"pharmacies": "Pharmacies",
 		"clinics": "Clinics",
 		"medicines": "Medicines",
@@ -1173,7 +1173,16 @@
 			"password": "Password",
 			"password_reset": "Confirm password",
 			"select_an_expert_options": "Select",
-			"fee": "Doctor's registration fee"
+			"fee": "Doctor's registration fee",
+		
+			"fullname_required": "Enter full name",
+			"phone_required": "Enter phone number",
+			"specialization_required": "Select specialization",
+			"password_required": "Enter password",
+			"confirm_password_required": "Enter password again",
+			"date": "Select date of birth",
+			"specialization_max": "Maximum 5 specializations",
+			"passwords_do_not_match": "Passwords do not match"
 		},
 		"verfy_otp": {
 			"title": "Verify code",

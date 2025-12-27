@@ -5,7 +5,7 @@
 	},
 	"navigationLinks": {
 		"home": "Bosh sahifa",
-		"doctors": "Shifokorlar",
+		"doctors": "Mening shifokorlar",
 		"pharmacies": "Dorixonalar",
 		"clinics": "Klinikalar",
 		"medicines": "Dorilar",
@@ -1263,7 +1263,16 @@
 			"password": "Parol",
 			"password_reset": "Parolni tasdiqlang",
 			"select_an_expert_options": "Tanlang",
-			"fee": "Shifokorning ro'yxatdan o'tish to'lovi"
+			"fee": "Shifokorning ro'yxatdan o'tish to'lovi",
+
+			"fullname_required": "To‘liq ismni kiriting",
+			"phone_required": "Telefon raqamini kiriting",
+			"specialization_required": "Ixtisoslikni tanlang",
+			"password_required": "Parolni kiriting",
+			"confirm_password_required": "Parolni qayta kiriting",
+			"date": "Tug‘ilgan sanani tanlang",
+			"specialization_max": "Maksimal 5 ta ixtisoslik",
+			"passwords_do_not_match":"Parollar mos emas"
 		},
 		"verfy_otp": {
 			"title": "Kodni tasdiqlash",

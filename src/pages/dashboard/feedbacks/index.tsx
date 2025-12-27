@@ -15,6 +15,7 @@ import { AuthService } from "@/services/auth/log-in";
 import type { IFeedback } from "@/types/_authentificated/feedbacks";
 import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 
 const { useFetchPatientFeedbacks } = new FeedbacksService();
 const { getLoggedInUser } = new AuthService();
@@ -96,8 +97,17 @@ export default function Feedbacks() {
 	];
 
 	return (
-		<PageWrapper className="bg-background px-4 rounded-lg">
-			<div className="space-y-4">
+		<PageWrapper className="space-y-4">
+
+				<DynamicBreadcrumbs
+					items={[
+					  {
+						link: location.pathname,
+						title: t("navigationLinks.feedbacks"),
+					  },
+					]}
+				  />
+			<div className="bg-background p-4 rounded-lg space-y-4">
 				<div className="flex items-center justify-between">
 					<h1 className="text-2xl font-semibold text-gray-600">
 						{t("navigationLinks.feedbacks")}
