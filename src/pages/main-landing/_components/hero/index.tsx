@@ -4,23 +4,25 @@ import { Button } from "@/components";
 import { H1 } from "@/components/typography";
 import { cn } from "@/lib/utils";
 import HeroStats from "./hero-stats";
+import { useNavigate } from "react-router-dom";
+
+const styles = {
+	container: "h-full flex flex-col justify-center xl:mt-0 mt-10",
+	vector: "absolute -left-3 top-14 lg:h-700 h-500",
+	heroImage: "absolute right-0 top-20 xl:h-580",
+	contentWrapper:
+		"lg:space-y-28 space-y-10 flex flex-col justify-center items-center overflow-hidden relative",
+	textSection: "flex flex-col items-start text-left w-full gap-5 max-w-2xl",
+	title: "text-primary font-bold min-w-400 !leading-tight",
+	description:
+		"font-medium text-[hsla(218, 100%, 7%, 1)] leading-7 font-montserrat max-w-xl",
+	button:
+		"border border-primary rounded-full bg-primary uppercase h-16 font-montserrat px-10 font-medium",
+};
 
 const Hero = () => {
 	const { t } = useTranslation();
-
-	const styles = {
-		container: "h-full flex flex-col justify-center xl:mt-0 mt-10",
-		vector: "absolute -left-3 top-14 lg:h-700 h-500",
-		heroImage: "absolute right-0 top-20 xl:h-580",
-		contentWrapper:
-			"lg:space-y-28 space-y-10 flex flex-col justify-center items-center overflow-hidden relative",
-		textSection: "flex flex-col items-start text-left w-full gap-5 max-w-2xl",
-		title: "text-primary font-bold min-w-400 !leading-tight",
-		description:
-			"font-medium text-[hsla(218, 100%, 7%, 1)] leading-7 font-montserrat max-w-xl",
-		button:
-			"border border-primary rounded-full bg-primary uppercase h-16 font-montserrat px-10 font-medium",
-	};
+	const navigate = useNavigate()
 
 	const translations = {
 		title: t("landing-parts.hero.title"),
@@ -57,7 +59,10 @@ const Hero = () => {
 
 						<div className="mt-3" />
 						<div className="flex justify-center md:justify-start w-full">
-							<Button className="border border-primary rounded-full bg-primary uppercase h-[60px] max-h-[60px] font-montserrat font-semibold text-base px-8">
+							<Button
+								className="border border-primary rounded-full bg-primary uppercase h-[60px] max-h-[60px] font-montserrat font-semibold text-base px-8"
+								onClick={() => navigate("/dashboard/general")}
+							>
 								{t("landing-parts.hero.cta")}
 							</Button>
 						</div>

@@ -2,11 +2,13 @@ import { useTranslation } from "react-i18next"
 import DoctorCarousel from "./_components/doctor-carousel"
 import { DoctorsAPI } from "@/services/docstors";
 import type { Doctor } from "@/types/doctor";
+import { useNavigate } from "react-router-dom";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } = new DoctorsAPI();
 
 export const PatientGeneral = () => {
-    const { t } = useTranslation()
+    const { t } = useTranslation();
+    const navigate = useNavigate();
 
     const {
         data: favoriteDoctors,
@@ -34,7 +36,7 @@ export const PatientGeneral = () => {
                 <h2 className="text-xl font-semibold font-montserrat">
                     {t("navigationLinks.appointment")}
                 </h2>
-                <DoctorCarousel doctors={displayDoctors} isLoading={isDoctorsLoading} />
+                <DoctorCarousel doctors={displayDoctors} isLoading={isDoctorsLoading} onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)} />
             </div>
 
             {
@@ -43,7 +45,7 @@ export const PatientGeneral = () => {
                         <h2 className="text-xl font-semibold font-montserrat">
                             {t("dashboard.general.doctors")}
                         </h2>
-                        <DoctorCarousel doctors={myDoctors?.data} isLoading={isDoctorsLoading} />
+                        <DoctorCarousel doctors={myDoctors?.data} isLoading={isDoctorsLoading} onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)} />
                     </div>
                 )
             }
@@ -52,7 +54,7 @@ export const PatientGeneral = () => {
                 <h2 className="text-xl font-semibold font-montserrat">
                     {t("dashboard.general.leader_doctors")}
                 </h2>
-                <DoctorCarousel doctors={displayDoctors} isLoading={isDoctorsLoading} />
+                <DoctorCarousel doctors={displayDoctors} isLoading={isDoctorsLoading} onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)} />
             </div>
         </>
     )

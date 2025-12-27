@@ -113,7 +113,7 @@ export function DynamicBreadcrumbs({
 			<Breadcrumb className={className}>
 				<BreadcrumbList>
 					<BreadcrumbItem>
-						<span onClick={() => handleItemClick("/")}>
+						<span onClick={() => handleItemClick("/dashboard/general")}>
 							<HomeIcon className="mr-1 h-5 w-5" />
 						</span>
 					</BreadcrumbItem>
@@ -141,13 +141,13 @@ export function DynamicBreadcrumbs({
 									{item.subItems.length > limitSubItems
 										? renderSubItemsDropdown(item.subItems)
 										: item.subItems.map((subItem, subIndex) => (
-												<Fragment key={subItem.title + subIndex}>
-													<BreadcrumbSeparator />
-													<BreadcrumbItem onClick={() => handleItemClick(subItem.link)}>
-														<EllipsesText align="center" side="bottom" name={subItem.title} />
-													</BreadcrumbItem>
-												</Fragment>
-											))}
+											<Fragment key={subItem.title + subIndex}>
+												<BreadcrumbSeparator />
+												<BreadcrumbItem onClick={() => handleItemClick(subItem.link)}>
+													<EllipsesText align="center" side="bottom" name={subItem.title} />
+												</BreadcrumbItem>
+											</Fragment>
+										))}
 								</BreadcrumbItem>
 							)}
 						</Fragment>
@@ -205,7 +205,7 @@ function BreadcrumbDrawer({
 									"w-full rounded-md px-2 py-1 font-medium text-muted-foreground text-sm underline hover:bg-muted",
 									item.itemOptions?.className,
 									item.itemOptions?.disabled ||
-										(itemsDisabled && "cursor-not-allowed opacity-50"),
+									(itemsDisabled && "cursor-not-allowed opacity-50"),
 								)}
 							>
 								{item.title}

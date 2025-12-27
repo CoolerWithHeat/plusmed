@@ -188,6 +188,7 @@ export default function PaymentHistoryPage() {
             </div>
           </div>
 
+<<<<<<< HEAD
           {/* Balance Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-primary rounded-lg p-6 text-white shadow-lg">
@@ -219,6 +220,47 @@ export default function PaymentHistoryPage() {
               </div>
             </div>
           </div>
+=======
+					{/* Balance Cards */}
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+						<div className="bg-primary rounded-lg p-6 text-white shadow-lg">
+							<div className="flex items-center justify-between">
+								<div>
+									<p className="text-sm opacity-90">
+										{t("dashboard.paymentHistory.totalBalance")}
+									</p>
+									<p className="text-3xl font-bold mt-2">
+										{balance.toLocaleString()} {t("dashboard.paymentHistory.currency")}
+									</p>
+								</div>
+								<CreditCard size={40} className="opacity-80" />
+							</div>
+						</div>
+						<div className="bg-secondary rounded-lg p-6 text-secondary-foreground border">
+							<div className="flex items-center justify-between mb-4">
+								<div>
+									<p className="text-sm opacity-90">
+										{t("dashboard.paymentHistory.withdrawableBalance")}
+									</p>
+									<p className="text-3xl font-bold mt-2">
+										{withdrawableBalance.toLocaleString()}{" "}
+										{t("dashboard.paymentHistory.currency")}
+									</p>
+								</div>
+								<CreditCard size={40} className="opacity-80" />
+							</div>
+							<Button
+								onClick={() => setIsWithdrawalModalOpen(true)}
+								className="w-full text-base"
+								variant="default"
+								size="xl"
+								disabled={!balance}
+							>
+								{t("dashboard.paymentHistory.withdrawal.buttonText")}
+							</Button>
+						</div>
+					</div>
+>>>>>>> origin/dev
 
           <DataTable
             columns={columns}

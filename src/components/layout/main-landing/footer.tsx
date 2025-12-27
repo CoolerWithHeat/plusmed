@@ -15,7 +15,7 @@ export default function Footer() {
 
 	return (
 		<footer className=" bg-[hsl(350,79%,45%)] text-white dark:bg-[hsl(350,77%,21%)]">
-			<div className="container py-10 md:py-8 lg:py-10 mx-auto space-y-6 sm:space-y-4">
+			<div className="container pt-10 md:pt-8 lg:pt-10 mx-auto space-y-6 sm:space-y-4">
 				<div className="border-t border-red-500 hidden sm:block" />
 				<div className="pb-2">
 					<LogoSecondary />
@@ -281,12 +281,10 @@ export default function Footer() {
 				<div className="pt-4 md:pt-5 lg:pt-6">
 					<div className="border-t border-red-500 mt-4 md:mt-5 lg:mt-6"></div>
 				</div>
-				<div>
-					<p className="text-center text-xs md:text-xs lg:text-sm text-red-100">
-						© 2025 MCHJ «UNITX». {t("layout.footer.copyright")}
-					</p>
-				</div>
 			</div>
+			<p className="text-center text-xs md:text-xs lg:text-sm text-red-100 py-4">
+				© 2025 MCHJ «UNITX». {t("layout.footer.copyright")}
+			</p>
 		</footer>
 	);
 }
