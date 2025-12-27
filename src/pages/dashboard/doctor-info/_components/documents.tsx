@@ -12,7 +12,6 @@ export const Documents = ({ doctorId }: { doctorId: string }) => {
 	const { data, isLoading, error } = useFetchAllDocumentsByDoctor({
 		doctorId: +doctorId,
 	});
-	console.log(doctorId);
 
 	if (isLoading) {
 		return <FullScreenLoader />;

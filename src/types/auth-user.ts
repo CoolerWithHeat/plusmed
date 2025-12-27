@@ -13,52 +13,52 @@ export type DoctorEducationLevel =
 	| "category_the_highest";
 
 export interface UserInfo {
-	accountNo: string;
-	email: string;
-	role: UserRole;
-	exp: number;
+	accountNo?: string;
+	email?: string;
+	role?: UserRole;
+	exp?: number;
 
-	id: number;
-	fullName: string;
-	aboutSelf: string;
+	id?: number;
+	fullName?: string;
+	aboutSelf?: string;
 
-	activityType: ActivityType;
-	speciality: Speciality[];
-	doctorEducationLevels: DoctorEducationLevel[];
+	activityType?: ActivityType;
+	speciality?: Speciality[];
+	doctorEducationLevels?: DoctorEducationLevel[];
 
-	gender: number;
-	dob: string;
+	gender?: number;
+	dob?: string;
 
-	experience: number;
-	fee: number;
-	oldFee: number;
+	experience?: number;
+	fee?: number;
+	oldFee?: number;
 
-	mobileNumber: string;
+	mobileNumber?: string;
 
-	city: string;
-	street1: string;
+	city?: string;
+	street1?: string;
 
-	language: string;
-	consultationLanguages: string[];
+	language?: string;
+	consultationLanguages?: string[];
 
-	certificate: string;
-	profileImageUrl: string;
+	certificate?: string;
+	profileImageUrl?: string;
 
-	isActive: boolean;
-	isLeader: boolean;
-	isOnline: boolean;
-	isOTPVerified: boolean;
+	isActive?: boolean;
+	isLeader?: boolean;
+	isOnline?: boolean;
+	isOTPVerified?: boolean;
 
 	message?: string;
 
-	isOffline: boolean;
+	isOffline?: boolean;
 
-	education: string;
-	workPlaces: string;
+	education?: string;
+	workPlaces?: string;
 
-	doctorEducationLevelsMap: Array<{
-		value: string;
-		label: string;
+	doctorEducationLevelsMap?: Array<{
+		value?: string;
+		label?: string;
 	}>;
 
 	vitals?: IVitals;

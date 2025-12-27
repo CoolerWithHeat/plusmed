@@ -94,6 +94,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 				// Connection event handlers
 				socketInstance.on("connect", () => {
 					if (!isMounted) return;
+					console.log("connected");
 
 					reconnectAttempts.current = 0;
 					setSocket(socketInstance);

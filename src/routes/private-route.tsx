@@ -22,6 +22,9 @@ export function PrivateRoute({
 		auth: { isAuthenticated },
 	} = useAuthStore();
 
+	console.log(isAuthenticated);
+
+
 	// Handle maintenance mode
 	if (isMaintenance) {
 		return <Maintenance />;
@@ -33,7 +36,7 @@ export function PrivateRoute({
 	}
 
 	// Handle authentication
-	if (requiresAuth && !isAuthenticated) {
+	if (requiresAuth && isAuthenticated) {
 		console.log("Not authenticated, redirecting to login");
 		return <Navigate to="/auth/login" replace />;
 	}
