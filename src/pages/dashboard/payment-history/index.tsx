@@ -201,6 +201,7 @@ export default function PaymentHistoryPage() {
 								className="w-full text-base"
 								variant="default"
 								size="xl"
+								disabled={!balance}
 							>
 								{t("dashboard.paymentHistory.withdrawal.buttonText")}
 							</Button>

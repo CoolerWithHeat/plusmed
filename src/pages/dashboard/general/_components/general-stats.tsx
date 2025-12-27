@@ -6,7 +6,7 @@ import { Label, Switch } from "@/components";
 import { useSocket } from "@/config/socket";
 import { DoctorStatus } from "@/enums/doctor-status";
 import type { VerifiedOtpResponse } from "@/services/auth/otp";
-import { phoneNumberAutoFormat } from "@/utils/phone-number-formatter";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
 
 export default function GeneralStats({
 	user,
@@ -17,8 +17,6 @@ export default function GeneralStats({
 	const navigate = useNavigate();
 	const [doctorStatus, setDoctorStatus] = useState(false);
 	const { socket } = useSocket();
-
-	console.log(socket);
 
 	function handleDoctorStatusChange(open: boolean) {
 		if (!socket) {
@@ -50,7 +48,7 @@ export default function GeneralStats({
 			</h2>
 			<p className="text-gray-300 font-montserrat">ID: {user?.id}</p>
 			<Link to={`tel:${user?.mobileNumber}`} className="font-montserrat">
-				{phoneNumberAutoFormat(user?.mobileNumber.slice(1) as string)}
+				{formatPhoneNumberIntl(user?.mobileNumber?.slice(1) as string)}
 			</Link>
 			{user?.email !== "null" && (
 				<Link to={`mailto:${user?.email}`} className="font-montserrat">
