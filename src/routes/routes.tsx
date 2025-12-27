@@ -270,7 +270,7 @@ export const applicationRoutes: RouteConfig[] = [
 		path: "/dashboard/general",
 		element: <GeneralDashboardStats />,
 		roles: ["admin", "patient", "doctor"],
-		requiresAuth: false,
+		requiresAuth: true,
 		layout: "dashboard",
 	},
 	{
@@ -304,8 +304,8 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/credit-cards",
 		element: <CreditsCardsPage />,
-		roles: ["guest"],
-		requiresAuth: false,
+		roles: ["doctor", "admin", "patient"],
+		requiresAuth: true,
 		layout: "dashboard",
 	},
 	{
@@ -332,8 +332,8 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/payment-callback",
 		element: <PaymentCallbackPage />,
-		roles: ["guest"],
-		requiresAuth: false,
+		roles: ["patient", "doctor", "admin"],
+		requiresAuth: true,
 		layout: "dashboard",
 	},
 	{

@@ -81,7 +81,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 						token: `Bearer ${token}`,
 					},
 					transports: ["websocket", "polling"], // Auto-fallback
-					reconnection: false, // We'll handle reconnection manually
+					reconnection: true, // We'll handle reconnection manually
 					autoConnect: true,
 					forceNew: true, // Prevent reuse
 					query: {
