@@ -29,7 +29,7 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 					>
 						<SkeletonLoader />
 						<div className="border-t border-gray-200 dark:border-gray-600 w-full"></div>
-						<SkeletonLoader /> 
+						<SkeletonLoader />
 					</div>
 				))}
 			</div>
