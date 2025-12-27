@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
-	return twMerge(clsx(inputs));
+  return twMerge(clsx(inputs));
 }
 
 /**
@@ -19,64 +19,79 @@ export function cn(...inputs: ClassValue[]) {
  * - Near end: [1, '...', 7, 8, 9, 10]
  */
 export function getPageNumbers(currentPage: number, totalPages: number) {
-	const maxVisiblePages = 5; // Maximum number of page buttons to show
-	const rangeWithDots = [];
+  const maxVisiblePages = 5; // Maximum number of page buttons to show
+  const rangeWithDots = [];
 
-	if (totalPages <= maxVisiblePages) {
-		// If total pages is 5 or less, show all pages
-		for (let i = 1; i <= totalPages; i++) {
-			rangeWithDots.push(i);
-		}
-	} else {
-		// Always show first page
-		rangeWithDots.push(1);
+  if (totalPages <= maxVisiblePages) {
+    // If total pages is 5 or less, show all pages
+    for (let i = 1; i <= totalPages; i++) {
+      rangeWithDots.push(i);
+    }
+  } else {
+    // Always show first page
+    rangeWithDots.push(1);
 
-		if (currentPage <= 3) {
-			// Near the beginning: [1] [2] [3] [4] ... [10]
-			for (let i = 2; i <= 4; i++) {
-				rangeWithDots.push(i);
-			}
-			rangeWithDots.push("...", totalPages);
-		} else if (currentPage >= totalPages - 2) {
-			// Near the end: [1] ... [7] [8] [9] [10]
-			rangeWithDots.push("...");
-			for (let i = totalPages - 3; i <= totalPages; i++) {
-				rangeWithDots.push(i);
-			}
-		} else {
-			// In the middle: [1] ... [4] [5] [6] ... [10]
-			rangeWithDots.push("...");
-			for (let i = currentPage - 1; i <= currentPage + 1; i++) {
-				rangeWithDots.push(i);
-			}
-			rangeWithDots.push("...", totalPages);
-		}
-	}
+    if (currentPage <= 3) {
+      // Near the beginning: [1] [2] [3] [4] ... [10]
+      for (let i = 2; i <= 4; i++) {
+        rangeWithDots.push(i);
+      }
+      rangeWithDots.push("...", totalPages);
+    } else if (currentPage >= totalPages - 2) {
+      // Near the end: [1] ... [7] [8] [9] [10]
+      rangeWithDots.push("...");
+      for (let i = totalPages - 3; i <= totalPages; i++) {
+        rangeWithDots.push(i);
+      }
+    } else {
+      // In the middle: [1] ... [4] [5] [6] ... [10]
+      rangeWithDots.push("...");
+      for (let i = currentPage - 1; i <= currentPage + 1; i++) {
+        rangeWithDots.push(i);
+      }
+      rangeWithDots.push("...", totalPages);
+    }
+  }
 
-	return rangeWithDots;
+  return rangeWithDots;
 }
 
 export const openLink = (url: string) => {
-	window.open(url, "_blank", "noopener,noreferrer");
+  window.open(url, "_blank", "noopener,noreferrer");
 };
 
 export function sleep(ms: number = 1000) {
-	return new Promise((resolve) => setTimeout(resolve, ms));
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function formatNumberWithSpace(
-	num: number | string,
-	formatType: "regular" | "card" = "regular",
+  num: number | string,
+  formatType: "regular" | "card" = "regular"
 ): string {
-	if (!num) return "";
+  if (!num) return "";
 
-	const numStr = num.toString().replace(/\s/g, "");
+  const numStr = num.toString().replace(/\s/g, "");
 
-	if (formatType === "card") {
-		// Format as card number: XXXX XXXX XXXX XXXX (groups of 4)
-		return numStr.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
-	} else {
-		// Original format: regular number with thousands separators
-		return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-	}
+  if (formatType === "card") {
+    // Format as card number: XXXX XXXX XXXX XXXX (groups of 4)
+    return numStr.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+  } else {
+    // Original format: regular number with thousands separators
+    return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+}
+
+/**
+ * Replaces all occurrences of "Xmed" with "PlusMed" in a string.
+ * This function handles case-insensitive replacement while preserving the case pattern.
+ * @param text - The input text that may contain "Xmed"
+ * @returns The text with all "Xmed" occurrences replaced with "PlusMed"
+ */
+export function sanitizeBrandName(text: string | null | undefined): string {
+  if (!text) return "";
+  // Replace all variations: Xmed, xmed, XMED -> PlusMed
+  return text
+    .replace(/XMED/g, "PLUSMED")
+    .replace(/Xmed/g, "PlusMed")
+    .replace(/xmed/g, "plusmed");
 }

@@ -60,7 +60,11 @@ export default function DoctorCarousel({
 							<ExpertCard
 								expertInfo={doctor}
 								onClick={() => {
-									onClick ? onClick(doctor.id) : navigate(`/specialists/${doctor.id}`)
+									if (onClick) {
+										onClick(doctor.id);
+									} else {
+										navigate(`/specialists/${doctor.id}`);
+									}
 								}}
 								actions={{
 									onChat: (id) => {
