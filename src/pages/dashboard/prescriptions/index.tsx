@@ -4,6 +4,7 @@ import { H4 } from "@/components/typography";
 import AddMedicines from "./_components/add-medicines";
 import PrescriptionsAdd from "./_components/prescriptions-add";
 import { PrescriptionsApi } from "@/services/prescriptions";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 
 const { useGetPatientPrescriptions } = new PrescriptionsApi();
 
@@ -19,8 +20,18 @@ export default function PrescriptionsPage() {
   const prescriptions = data?.data ?? [];
 
   return (
-    <PageWrapper className="bg-background px-4 rounded-lg space-y-4">
-      <div className="flex  justify-between">
+    <PageWrapper className="   space-y-4">
+      <DynamicBreadcrumbs
+        items={[
+          {
+            link: location.pathname,
+            title: t("dashboard.prescriptions.title"),
+          },
+        ]}
+      />
+
+    <div className="bg-background p-4 rounded-lg h-screen">
+        <div className="flex  justify-between">
         <H4>{t("dashboard.prescriptions.title")}</H4>
         <PrescriptionsAdd />
       </div>
@@ -28,7 +39,6 @@ export default function PrescriptionsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
         {prescriptions.map((item: any) => (
           <div key={item.id} className="border rounded-lg p-3 space-y-3">
-
             <div className="flex justify-between items-center">
               <h3 className="text-lg font-semibold">{item.doctorName}</h3>
               <AddMedicines />
@@ -52,6 +62,7 @@ export default function PrescriptionsPage() {
           </div>
         ))}
       </div>
+    </div>
     </PageWrapper>
   );
 }

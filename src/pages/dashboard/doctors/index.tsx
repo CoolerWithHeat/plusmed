@@ -92,13 +92,13 @@ export default function DoctorsPage() {
 				items={[
 					{
 						link: location.pathname,
-						title: t("navigationLinks.documents"),
+						title: t("navigationLinks.doctors"),
 					},
 				]}
 			/>
 			<div id={"page__header__"} className="space-y-4 bg-background rounded-lg p-4">
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-					{t("navigationLinks.documents")}
+					{t("navigationLinks.doctors")}
 				</H2>
 				<SpecialistFilterPanel
 					searchQuery={searchQuery}
