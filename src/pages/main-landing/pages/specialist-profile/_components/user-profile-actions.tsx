@@ -65,7 +65,7 @@ export default function UserProfileActions({
 
 	return (
 		<>
-			<div className="grid grid-cols-5 gap-x-1 mt-10">
+			<div className="grid grid-cols-5 gap-x-1 mt-10 ">
 				<Button
 					size="icon-xl"
 					className="col-span-1 bg-primary hover:bg-specialist-primary-hover rounded-xl"

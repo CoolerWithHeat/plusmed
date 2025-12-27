@@ -5,7 +5,7 @@
 	},
 	"navigationLinks": {
 		"home": "Главная",
-		"doctors": "Врачи",
+		"doctors": "Мои врачи",
 		"pharmacies": "Аптеки",
 		"clinics": "Клиники",
 		"medicines": "Лекарства",
@@ -755,7 +755,7 @@
 			"height": "Рост",
 			"weight": "Вес",
 			"heart": "Пульс",
-			"blood-pressure": "Артериальное давление",
+			"blood-pressure": "Давление",
 			"balans": "Баланс",
 			"recharge": "Пополнить счёт",
 			"quick": "Быстрый переход",
@@ -1178,7 +1178,16 @@
 			"password": "Пароль",
 			"password_reset": "Подтвердите пароль",
 			"select_an_expert_options": "Выберите",
-			"fee": "Плата за регистрацию у врача"
+			"fee": "Плата за регистрацию у врача",
+
+			"fullname_required": "Введите полное имя",
+			"phone_required": "Введите номер телефона",
+			"specialization_required": "Выберите специализацию",
+			"password_required": "Введите пароль",
+			"confirm_password_required": "Введите пароль ещё раз",
+			"date": "Выберите дату рождения",
+			"specialization_max": "Максимум 5 специализаций",
+			"passwords_do_not_match":"Пароли не совпадают"
 		},
 		"verfy_otp": {
 			"title": "Подтверждение кода",
