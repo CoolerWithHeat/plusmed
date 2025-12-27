@@ -24,7 +24,7 @@ function LeaderBadge() {
 				{t("common.leader", "Lider")}
 			</div>
 		</div>
-	); 
+	);
 }
 
 export function ExpertCard({
@@ -186,7 +186,7 @@ export function ExpertCardSkeleton({ className }: ExpertCardSkeletonProps) {
 			</div>
 
 			<div className="grid grid-cols-2 gap-3 mt-4 animate-pulse">
-				<div className="h-9 rounded-lg bg-gray-200 dark:bg-gray-600"  />
+				<div className="h-9 rounded-lg bg-gray-200 dark:bg-gray-600" />
 				<div className="h-9 rounded-lg bg-gray-200 dark:bg-gray-600" />
 			</div>
 		</div>

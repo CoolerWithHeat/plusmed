@@ -4,15 +4,15 @@ import type { IPatientsResponse } from "@/types/_authentificated/patient";
 import { useQuery } from "@tanstack/react-query";
 
 interface IGetMyPatientsParams {
-	page: string;
-	offset: string;
+	page?: string;
+	offset?: string;
 }
 
 export class PatientsService {
 	public static async getMyPatients(
 		params: IGetMyPatientsParams,
 	): Promise<IPatientsResponse> {
-		const res = await apiConfig.get(`/doctor/appointments/byPatient/`, {
+		const res = await apiConfig.get(`/doctor/appointments/byPatient`, {
 			params,
 		});
 		return res.data;

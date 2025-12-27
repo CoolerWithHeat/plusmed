@@ -5,48 +5,33 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Carousels from "@/pages/main-landing/_components/carousels";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { DoctorsAPI } from "@/services/docstors";
 import { SpecialitiesAPI } from "@/services/specialities";
-import type { Doctor } from "@/types/doctor";
 import type { ISpecialities } from "@/types/specialities";
-import DoctorCarousel from "./_components/doctor-carousel";
 import GeneralStats from "./_components/general-stats";
+import { useAuthStore } from "@/stores/auth-store";
+import { PatientGeneral } from "./_patient";
+import { DoctorGeneral } from "./_doctor";
+import { useCallback } from "react";
 
-const { getUserInfo } = new TempRegisteredUserStorage();
 const { useGetAllSpecialities } = new SpecialitiesAPI();
-const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } = new DoctorsAPI();
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const user = getUserInfo() ? JSON.parse(JSON.stringify(getUserInfo())) : null;
+
+	const { user } = useAuthStore().auth
 
 	const { data: specialties, isLoading } = useGetAllSpecialities();
 
-	const {
-		data: favoriteDoctors,
-		isLoading: isLoadingFavorites,
-		isFetched: isFavoritesFetched,
-	} = useFetchFavouriteDoctors();
-
-	const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
-		useFetchLeaders(10, 1, true);
-
-	const hasFavoriteDoctors = isFavoritesFetched && Array.isArray(favoriteDoctors) && favoriteDoctors.length > 0;
-
-	const leaderDoctors: Doctor[] = leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
-		? leaderDoctorsData.object
-		: [];
-
-	const displayDoctors: Doctor[] = hasFavoriteDoctors ? favoriteDoctors : leaderDoctors;
-	const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
-
-	const { data: myDoctors } = useGetMyDoctors()
-	console.log(myDoctors?.data);
+	const navigateClicker = useCallback((specialityCode: string) => {
+		navigate({
+			pathname: "/dashboard/doctors",
+			search: `?profession=${specialityCode}`,
+		})
+	}, [])
 
 	return (
-		<PageWrapper className="space-y-8">
+		<PageWrapper className="space-y-6">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
 				<div className="absolute inset-0 flex justify-between items-start">
 					<div className="w-64 h-6 rounded-half bg-gradient-to-b from-white/20 to-white blur-2xl"></div>
@@ -73,7 +58,7 @@ export default function GeneralDashboardStats() {
 								alt="@shadcn"
 							/>
 							<AvatarFallback>CN</AvatarFallback>
-							{user?.isOnline && (
+							{user?.role !== "patient" && user?.isOnline && (
 								<Badge className="absolute bottom-0 right-2 w-[17.5px] h-[17.5px] rounded-full flex items-center justify-center font-montserrat bg-green-500" />
 							)}
 						</Avatar>
@@ -104,15 +89,15 @@ export default function GeneralDashboardStats() {
 					specialists={specialties?.data as Array<ISpecialities>}
 					isLoading={isLoading}
 					navPosition="top-right"
+					onClick={navigateClicker}
 				/>
 			</div>
-
-			<div className="space-y-4">
-				<h2 className="text-xl font-semibold font-montserrat">
-					{t("dashboard.general.doctors")}
-				</h2>
-				<DoctorCarousel doctors={displayDoctors} isLoading={isDoctorsLoading} />
-			</div>
+			{
+				user?.role === "patient" && <PatientGeneral />
+			}
+			{
+				user?.role === "doctor" && <DoctorGeneral />
+			}
 		</PageWrapper>
 	);
 }

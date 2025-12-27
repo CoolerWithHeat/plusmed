@@ -759,7 +759,8 @@
 			"balans": "Баланс",
 			"recharge": "Пополнить счёт",
 			"quick": "Быстрый переход",
-			"doctors": "Мои врачи"
+			"doctors": "Мои врачи",
+			"leader_doctors": "Ведущие врачи"
 		},
 		"make-appointment": {
 			"new-requests": "Новые заявки",

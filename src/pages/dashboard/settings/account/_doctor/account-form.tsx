@@ -1,6 +1,8 @@
+"use client";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { TFunction } from "i18next";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { type FileWithPath, useDropzone } from "react-dropzone";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -21,125 +23,60 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { StatusCodeEnum } from "@/enums/status-code";
 import {
-	type IUpdateAccount,
 	SettingsService,
 } from "@/services/_authenticated/settings";
 import { AuthService } from "@/services/auth/log-in";
-import { useAuthStore } from "@/stores/auth-store";
 import { formatDateLocal } from "@/utils/date-format";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
-const { useUpdateDoctorProfile, useUpdatePatientInfo } = new SettingsService();
+const { useUpdateDoctorProfile, useUploadProfile } = new SettingsService();
 const { setLoggedInUser } = new AuthService();
 
 const accountFormSchema = (t: TFunction) =>
 	z.object({
-		name: z
+		fullName: z
 			.string()
 			.min(1, t("dashboard.linkedDevices.account.name.required"))
 			.min(2, t("dashboard.linkedDevices.account.name.min2"))
 			.max(30, t("dashboard.linkedDevices.account.name.max30")),
 		dob: z.date(t("dashboard.linkedDevices.account.dob.required")),
-
 		gender: z.enum(["male", "female"]),
-		phone: z.string().min(1, t("auth.register_by_doctor.phone_required")),
-
-		profileImage: z.file().optional(),
+		mobileNumber: z.string().min(1, t("auth.register_by_doctor.phone_required")),
+		profileImageUrl: z.string().optional(),
 	});
 
 type AccountFormValues = z.infer<ReturnType<typeof accountFormSchema>>;
-
-const defaultValues: Partial<AccountFormValues> = {
-	name: "",
-};
 
 const accept = {
 	"image/*": [],
 };
 
-export function AccountForm() {
-	const { t } = useTranslation();
+const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 
+export function DoctorAccountForm() {
+	const user = getUserInfo()
+	const { t } = useTranslation();
 	const [imageCropperOpen, setImageCropperOpen] = useState(false);
 	const [selectedFile, setSelectedFile] = useState<FileWithPreview | null>(null);
-	const {
-		auth: { user, setUser },
-	} = useAuthStore();
 
-	const { mutateAsync: updatePatientInfo, isPending: patientUpdatePending } =
-		useUpdatePatientInfo();
-	const { mutateAsync, isPending: doctorUpdatePending } =
-		useUpdateDoctorProfile();
+	const { mutateAsync: updateProfile, isPending } = useUpdateDoctorProfile();
+	const { mutateAsync: uploadProfile } = useUploadProfile();
 
 	const form = useForm<AccountFormValues>({
 		resolver: zodResolver(accountFormSchema(t)),
-		defaultValues,
+		defaultValues: {
+			fullName: user?.fullName,
+			mobileNumber: user?.mobileNumber,
+			dob: user?.dob ? new Date(user.dob) : undefined,
+			profileImageUrl: user?.profileImageUrl
+		},
 	});
 
-	useEffect(() => {
-		form.reset({
-			name: user?.fullName,
-			dob: new Date(user?.dob as string),
-			gender: user?.gender === 1 ? "male" : "female",
-			phone: user?.mobileNumber as string,
-		});
-	}, [user]);
-
-	function onSubmit(data: AccountFormValues) {
-		if (user?.role === "doctor") {
-			mutateAsync(
-				{
-					fullName: data.name,
-					dob: formatDateLocal(data.dob),
-					gender: data.gender === "male" ? "1" : "0",
-					mobileNumber: data.phone,
-				},
-				{
-					onSuccess: (res: IUpdateAccount) => {
-						if (res.statusName === StatusCodeEnum.successfully_edited) {
-							toast.success(res.message);
-							setLoggedInUser(res.data);
-							setUser(res.data);
-						}
-					},
-					onError: (error) => {
-						toast.error(error.message);
-					},
-				},
-			);
-		} else {
-			updatePatientInfo(
-				{
-					fullName: data.name,
-					dob: formatDateLocal(data.dob),
-					gender: data.gender === "male" ? "1" : "0",
-					mobileNumber: data.phone,
-				},
-				{
-					onSuccess: (res: IUpdateAccount) => {
-						if (res.statusName === StatusCodeEnum.successfully_edited) {
-							toast.success(res.message);
-							setLoggedInUser(res.data);
-							setUser(res.data);
-						}
-					},
-					onError: (error) => {
-						toast.error(error.message);
-					},
-				},
-			);
-		}
-	}
-
-	const isPending = patientUpdatePending || doctorUpdatePending;
-
+	// Handle image drop for cropper
 	const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
 		const file = acceptedFiles[0];
-		if (!file) {
-			alert("Selected image is too large!");
-			return;
-		}
+		if (!file) return;
 
 		const fileWithPreview = Object.assign(file, {
 			preview: URL.createObjectURL(file),
@@ -154,44 +91,78 @@ export function AccountForm() {
 		accept,
 	});
 
+	async function onSubmit(data: AccountFormValues) {
+		try {
+			if (selectedFile) {
+				const uploadRes = await uploadProfile(selectedFile);
+				console.log(uploadRes.data.imageUrl);
+				data.profileImageUrl = uploadRes.data.imageUrl;
+			}
+
+			await updateProfile(
+				{
+					fullName: data.fullName,
+					dob: formatDateLocal(data.dob),
+					gender: data.gender === "male" ? "1" : "0",
+					mobileNumber: data.mobileNumber,
+					profileImageUrl: data.profileImageUrl,
+				},
+				{
+					onSuccess: (res) => {
+						toast.success(res.message);
+						delete res.message;
+						saveUserInfo({ ...res.data, profileImageUrl: data.profileImageUrl, role: user?.role });
+					},
+					onError: (err: any) => toast.error(err.message),
+				}
+			);
+		} catch (err: any) {
+			toast.error(err.message || "Something went wrong!");
+		}
+	}
+
 	return (
 		<Form {...form}>
 			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
 				<FormField
-					name="profileImage"
+					name="profileImageUrl"
 					control={form.control}
-					render={({ field }) => {
-						return (
-							<FormItem>
-								{selectedFile ? (
-									<ImageCropper
-										dialogOpen={imageCropperOpen}
-										setDialogOpen={setImageCropperOpen}
-										selectedFile={selectedFile}
-										setSelectedFile={(file) => {
-											setSelectedFile(file);
-											field.onChange(file);
-										}}
+					render={({ field }) => (
+						<FormItem>
+							{selectedFile ? (
+								<ImageCropper
+									dialogOpen={imageCropperOpen}
+									setDialogOpen={setImageCropperOpen}
+									selectedFile={selectedFile}
+									setSelectedFile={(file) => {
+										setSelectedFile(file);
+										field.onChange(file);
+									}}
+								/>
+							) : (
+								<Avatar
+									{...getRootProps()}
+									className="size-24 cursor-pointer ring-offset-2 ring-2 ring-slate-200 overflow-hidden"
+								>
+									<input {...getInputProps()} />
+									<AvatarImage
+										src={user?.profileImageUrl}
+										alt={user?.fullName ?? "avatar"}
+										className="rounded-full overflow-hidden"
 									/>
-								) : (
-									<Avatar
-										{...getRootProps()}
-										className="size-24 cursor-pointer ring-offset-2 ring-2 ring-slate-200"
-									>
-										<input {...getInputProps()} />
-										<AvatarImage src={user?.profileImageUrl} alt="@shadcn" />
-										<AvatarFallback>{user?.fullName?.slice(0, 2)}</AvatarFallback>
-									</Avatar>
-								)}
-							</FormItem>
-						);
-					}}
+									<AvatarFallback>
+										{user?.fullName?.slice(0, 2)}
+									</AvatarFallback>
+								</Avatar>
+							)}
+						</FormItem>
+					)}
 				/>
 
-				<div className="flex gap-2 ">
+				<div className="flex gap-2 items-start">
 					<FormField
 						control={form.control}
-						name="name"
+						name="fullName"
 						render={({ field }) => (
 							<FormItem className="w-full">
 								<FormLabel className="font-semibold text-sm font-sans">
@@ -199,11 +170,12 @@ export function AccountForm() {
 								</FormLabel>
 								<FormControl>
 									<Input
-										placeholder={t("dashboard.linkedDevices.account.name.placeholder")}
+										placeholder={t(
+											"dashboard.linkedDevices.account.name.placeholder"
+										)}
 										{...field}
 									/>
 								</FormControl>
-
 								<FormMessage />
 							</FormItem>
 						)}
@@ -211,7 +183,7 @@ export function AccountForm() {
 
 					<FormField
 						control={form.control}
-						name="phone"
+						name="mobileNumber"
 						render={({ field }) => (
 							<FormItem className="w-full">
 								<FormLabel className="font-semibold text-sm font-sans">
@@ -230,6 +202,7 @@ export function AccountForm() {
 						)}
 					/>
 				</div>
+
 				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0 ">
 					<FormField
 						control={form.control}
@@ -250,26 +223,25 @@ export function AccountForm() {
 							</FormItem>
 						)}
 					/>
+
 					<FormField
 						control={form.control}
 						name="gender"
-						render={({ field }) => {
-							return (
-								<FormItem className="w-full">
-									<FormLabel className="font-semibold text-sm font-sans">
-										{t("auth.register_by_doctor.gender")}
-									</FormLabel>
-									<FormControl>
-										<GenderSelect
-											className="w-full max-w-full"
-											value={field.value}
-											onChange={field.onChange}
-										/>
-									</FormControl>
-									<FormMessage className="text-xs" />
-								</FormItem>
-							);
-						}}
+						render={({ field }) => (
+							<FormItem className="w-full">
+								<FormLabel className="font-semibold text-sm font-sans">
+									{t("auth.register_by_doctor.gender")}
+								</FormLabel>
+								<FormControl>
+									<GenderSelect
+										className="w-full max-w-full"
+										value={field.value}
+										onChange={field.onChange}
+									/>
+								</FormControl>
+								<FormMessage className="text-xs" />
+							</FormItem>
+						)}
 					/>
 				</div>
 

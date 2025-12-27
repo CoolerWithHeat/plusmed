@@ -58,19 +58,23 @@ export default function GeneralStats({
 				</Link>
 			)}
 
-			<div className="flex items-center gap-2">
-				<Switch
-					id="doctor-status"
-					checked={doctorStatus}
-					onCheckedChange={(open) => handleDoctorStatusChange(open)}
-				/>
-				<Label
-					htmlFor="doctor-status"
-					className="text-sm cursor-pointer font-semibold font-montserrat"
-				>
-					{doctorStatus ? "Online" : "Offline"}
-				</Label>
-			</div>
+			{
+				user?.role !== "patient" && (
+					<div className="flex items-center gap-2">
+						<Switch
+							id="doctor-status"
+							checked={doctorStatus}
+							onCheckedChange={(open) => handleDoctorStatusChange(open)}
+						/>
+						<Label
+							htmlFor="doctor-status"
+							className="text-sm cursor-pointer font-semibold font-montserrat"
+						>
+							{doctorStatus ? "Online" : "Offline"}
+						</Label>
+					</div>
+				)
+			}
 		</div>
 	);
 }

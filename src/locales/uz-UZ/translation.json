@@ -748,7 +748,8 @@
 			"balans": "Balans",
 			"recharge": "Hisobni to‘ldirish",
 			"quick": "Tezkor o‘tish",
-			"doctors": "Mening shifokorlarim"
+			"doctors": "Mening shifokorlarim",
+			"leader_doctors": "Yetakchi shifokorlar"
 		},
 		"make-appointment": {
 			"new-requests": "Yangi so'rovlar",
