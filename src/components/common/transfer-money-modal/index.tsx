@@ -154,7 +154,7 @@ export function TopUpDialog({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className={cn("sm:max-w-md", className)}>
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-bold font-montserrat">
+          <h3 className="text-lg font-bold font-montserrat dark:text-gray-200">
             {t("landing-parts.doctor-profile.top-up-card")}
           </h3>
         </div>
@@ -170,7 +170,7 @@ export function TopUpDialog({
               name="paymentMethod"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-semibold">
+                  <FormLabel className="text-sm font-semibold dark:text-gray-200">
                     {t("landing-parts.doctor-profile.select-payment-method")}
                   </FormLabel>
                   <FormControl>
@@ -203,7 +203,7 @@ export function TopUpDialog({
                   name="amount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-sm font-semibold">
+                      <FormLabel className="text-sm font-semibold dark:text-gray-200">
                         {t("landing-parts.doctor-profile.enter-amount")}
                       </FormLabel>
                       <FormControl>
@@ -218,7 +218,7 @@ export function TopUpDialog({
                           />
 
                           {/* Info text */}
-                          <p className="text-xs text-muted-foreground mt-2">
+                          <p className="text-xs text-muted-foreground dark:text-gray-400 mt-2">
                             {t("payment.minimumAmountInfo", {
                               amount: "50,000",
                             }) || "Minimum amount: 50,000 UZS"}
@@ -267,8 +267,8 @@ export function TopUpDialog({
                       !fillBalanceMutation.isPending &&
                       ((form.watch("amount") || 0) > MINIMUM_AMOUNT ||
                         form.watch("paymentMethod") === paymentMethods.coupon)
-                      ? "!bg-primary hover:!bg-primary text-white"
-                      : "!bg-gray-400 text-white cursor-not-allowed"
+                      ? "!bg-primary hover:!bg-primary dark:hover:!bg-primary/90 text-white"
+                      : "!bg-gray-400 dark:!bg-gray-600 text-white cursor-not-allowed"
                   )}
                 >
                   {fillBalanceMutation.isPending ? (
@@ -320,8 +320,8 @@ function PaymentMethodButton({
       className={cn(
         "p-3 h-24 w-full flex items-center justify-center",
         isSelected
-          ? "border-primary bg-primary/5 ring-2 ring-primary"
-          : "bg-gray-50 hover:bg-gray-100"
+          ? "border-primary bg-primary/5 dark:bg-primary/10 ring-2 ring-primary"
+          : "bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700"
       )}
     >
       {method.id === "VISA" ? (
@@ -334,17 +334,19 @@ function PaymentMethodButton({
           />
         </div>
       ) : method.id === "TRANSFER" ? (
-        <div className="text-center text-primary">
+        <div className="text-center text-primary dark:text-primary/90">
           <RefreshCw className="h-6 w-6 mx-auto" />
           <div className="text-[10px] font-medium mt-1">{method.label}</div>
         </div>
       ) : method.isIcon ? (
-        <div className="text-center">
+        <div className="text-center dark:text-gray-200">
           <div className="text-2xl">{method.id === "COUPON" ? "%" : "$"}</div>
           <div className="text-xs">{method.label}</div>
         </div>
       ) : method.label ? (
-        <div className="text-center font-semibold text-sm">{method.label}</div>
+        <div className="text-center font-semibold text-sm dark:text-gray-200">
+          {method.label}
+        </div>
       ) : (
         <img
           src={method.icon}
@@ -367,8 +369,8 @@ function BankTransferDetails({ t }: BankTransferDetailsProps) {
   };
 
   return (
-    <div className="bg-gray-50 rounded-lg p-4 space-y-3">
-      <p className="text-sm font-medium text-muted-foreground">
+    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 space-y-3">
+      <p className="text-sm font-medium text-muted-foreground dark:text-gray-400">
         {t("payment.transfer.cardInfo") ||
           "PlusMed trust card numbers for foreigners"}
       </p>
@@ -376,13 +378,13 @@ function BankTransferDetails({ t }: BankTransferDetailsProps) {
       {BANK_CARDS.map((card) => (
         <div
           key={card.type}
-          className="flex items-center justify-between py-2 border-b border-gray-200 last:border-0"
+          className="flex items-center justify-between py-2 border-b border-gray-200 dark:border-gray-700 last:border-0"
         >
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-muted-foreground min-w-[60px]">
+            <span className="text-sm font-medium text-muted-foreground dark:text-gray-400 min-w-[60px]">
               {card.type}:
             </span>
-            <span className="font-mono font-semibold text-sm">
+            <span className="font-mono font-semibold text-sm dark:text-gray-200">
               {card.number}
             </span>
           </div>
@@ -399,10 +401,12 @@ function BankTransferDetails({ t }: BankTransferDetailsProps) {
       ))}
 
       <div className="pt-2">
-        <span className="text-sm text-muted-foreground">
+        <span className="text-sm text-muted-foreground dark:text-gray-400">
           {t("payment.transfer.cardOwner") || "Card owner"}:{" "}
         </span>
-        <span className="font-semibold text-sm">{CARD_OWNER}</span>
+        <span className="font-semibold text-sm dark:text-gray-200">
+          {CARD_OWNER}
+        </span>
       </div>
     </div>
   );
