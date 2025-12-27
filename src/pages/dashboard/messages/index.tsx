@@ -99,9 +99,6 @@ const mockMessages = [
 ];
 
 export default function MessagesPage() {
-	const { socket } = useSocket()
-	console.log(socket);
-
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 	console.log(doctorId);
@@ -125,7 +122,7 @@ export default function MessagesPage() {
 	};
 
 	const activeContact = mockConversations.find(
-		(c) => c.id === activeConversation,
+		(c) => c.id === activeConversation
 	);
 
 	return (
