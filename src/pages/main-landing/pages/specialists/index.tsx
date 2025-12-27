@@ -190,30 +190,33 @@ const Specialists = () => {
           </H2>
         </div>
 
-        <form
-          onSubmit={handleSearchSubmit}
-          className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
-        >
-          <InputGroup
-            variant="filled"
-            aria-disabled={true}
-            className="w-fit max-w-full"
-          >
-            <InputGroupInput
-              disabled={true}
+        <div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0">
+          <form onSubmit={handleSearchSubmit} className="w-fit max-w-full">
+            <InputGroup
               variant="filled"
-              placeholder={
-                t("landing-parts.specialists.search-doctor") ||
-                "Shifokor qidirish"
-              }
-              value={searchQuery}
-              onChange={handleSearchChange}
-              onKeyDown={handleKeyDown}
-            />
-            <InputGroupAddon aria-disabled={true} onClick={handleSearchSubmit}>
-              <Search className="cursor-not-allowed" />
-            </InputGroupAddon>
-          </InputGroup>
+              aria-disabled={true}
+              className="!bg-[#000D240D] border-none flex items-center justify-center"
+            >
+              <InputGroupInput
+                disabled={true}
+                variant="filled"
+                placeholder={
+                  t("landing-parts.specialists.search-doctor") ||
+                  "Shifokor qidirish"
+                }
+                value={searchQuery}
+                onChange={handleSearchChange}
+                onKeyDown={handleKeyDown}
+              />
+              <InputGroupAddon
+                aria-disabled={true}
+                onClick={handleSearchSubmit}
+              >
+                <Search className="cursor-not-allowed" />
+              </InputGroupAddon>
+            </InputGroup>
+          </form>
+
           <div className="flex items-center gap-3 flex-shrink-0">
             <SelectProfession
               value={selectedProfession}
@@ -222,7 +225,7 @@ const Specialists = () => {
             />
             <RefinerDrawer isLoading={true} />
           </div>
-        </form>
+        </div>
 
         <ExpertCardLoadingGrid count={12} />
       </PageWrapper>
@@ -273,34 +276,36 @@ const Specialists = () => {
             </H2>
           </div>
 
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
-          >
-            <InputGroup variant="filled" className="w-fit max-w-full">
-              <InputGroupInput
+          <div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0">
+            <form onSubmit={handleSearchSubmit} className="w-fit max-w-full">
+              <InputGroup
                 variant="filled"
-                placeholder={
-                  t("landing-parts.specialists.search-doctor") ||
-                  "Shifokor qidirish"
-                }
-                value={searchQuery}
-                onChange={handleSearchChange}
-                onKeyDown={handleKeyDown}
-              />
-              <InputGroupAddon onClick={handleSearchSubmit}>
-                <Search className="cursor-pointer" />
-              </InputGroupAddon>
-            </InputGroup>
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <SelectProfession
-                value={selectedProfession}
-                defaultValue={queryParams.profession}
-                onValueChange={(value) => onValueChange(value)}
-              />
-              <RefinerDrawer isLoading={false} />
-            </div>
-          </form>
+                className=" !bg-[#000D240D] border-none flex items-center justify-center"
+              >
+                <InputGroupInput
+                  variant="filled"
+                  placeholder={
+                    t("landing-parts.specialists.search-doctor") ||
+                    "Shifokor qidirish"
+                  }
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  onKeyDown={handleKeyDown}
+                />
+                <InputGroupAddon onClick={handleSearchSubmit}>
+                  <Search className="cursor-pointer" />
+                </InputGroupAddon>
+              </InputGroup>
+              <div className="flex items-center gap-3 flex-shrink-0">
+                <SelectProfession
+                  value={selectedProfession}
+                  defaultValue={queryParams.profession}
+                  onValueChange={(value) => onValueChange(value)}
+                />
+                <RefinerDrawer isLoading={false} />
+              </div>
+            </form>
+          </div>
 
           <EmptyPlaceholder>
             <EmptyPlaceholder.Icon icon={<UserX />} />
@@ -371,25 +376,27 @@ const Specialists = () => {
             </H2>
           </div>
 
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0"
-          >
-            <InputGroup variant="filled" className="w-fit max-w-full">
-              <InputGroupInput
+          <div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0">
+            <form onSubmit={handleSearchSubmit} className="w-fit max-w-full">
+              <InputGroup
                 variant="filled"
-                placeholder={
-                  t("landing-parts.specialists.search-doctor") ||
-                  "Shifokor qidirish"
-                }
-                value={searchQuery}
-                onChange={handleSearchChange}
-                onKeyDown={handleKeyDown}
-              />
-              <InputGroupAddon onClick={handleSearchSubmit}>
-                <Search className="cursor-pointer" />
-              </InputGroupAddon>
-            </InputGroup>
+                className="!bg-[#000D240D] border-none flex items-center justify-center"
+              >
+                <InputGroupInput
+                  variant="filled"
+                  placeholder={
+                    t("landing-parts.specialists.search-doctor") ||
+                    "Shifokor qidirish"
+                  }
+                  value={searchQuery}
+                  onChange={handleSearchChange}
+                  onKeyDown={handleKeyDown}
+                />
+                <InputGroupAddon onClick={handleSearchSubmit}>
+                  <Search className="cursor-pointer" />
+                </InputGroupAddon>
+              </InputGroup>
+            </form>
             <div className="flex items-center gap-3 flex-shrink-0">
               <SelectProfession
                 value={selectedProfession}
@@ -398,8 +405,7 @@ const Specialists = () => {
               />
               <RefinerDrawer isLoading={false} />
             </div>
-          </form>
-
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {data?.doctorList?.map((expert) => (
               <ExpertCard
