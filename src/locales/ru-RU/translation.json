@@ -24,6 +24,10 @@
     "feedbacks": "Мои отзывы",
     "my-patients": "Мои пациенты"
   },
+  "breadcrumbs": {
+    "home": "Главная",
+    "symptoms": "Симптомы"
+  },
   "actions": {
     "login": "Войти",
     "sign-up": "Регистрация"
@@ -743,7 +747,13 @@
       "close-button": "Закрыть",
       "error": "Ошибка при загрузке симптомов",
       "notSimtoms": "Нет симптомов для этой буквы",
-      "loading-alphabet": "Загрузка алфавита..."
+      "loading-alphabet": "Загрузка алфавита...",
+      "doctors": "Врачи по специальности",
+      "no-doctors": "Врачи не найдены",
+      "symptom-on-letter": "Симптомы на букву",
+      "no-symptoms-found": "Симптомы не найдены для этой буквы",
+      "specialties-title": "Специальности врачей",
+      "loading": "Загрузка..."
     }
   },
   "dashboard": {

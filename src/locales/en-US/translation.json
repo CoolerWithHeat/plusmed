@@ -24,6 +24,10 @@
     "feedbacks": "My Feedbacks",
     "my-patients": "My Patients"
   },
+  "breadcrumbs": {
+    "home": "Home",
+    "symptoms": "Symptoms"
+  },
   "common": {
     "loading": "Loading...",
     "cancel": "Cancel",
@@ -738,7 +742,13 @@
       "close-button": "Close",
       "error": "Error messages during loading",
       "notSimtoms": "There are no symptoms for this letter.",
-      "loading-alphabet": "Loading alphabet..."
+      "loading-alphabet": "Loading alphabet...",
+      "doctors": "Doctors by Specialty",
+      "no-doctors": "No doctors found",
+      "symptom-on-letter": "Symptoms starting with",
+      "no-symptoms-found": "No symptoms found for this letter",
+      "specialties-title": "Doctor Specialties",
+      "loading": "Loading..."
     }
   },
   "dashboard": {
