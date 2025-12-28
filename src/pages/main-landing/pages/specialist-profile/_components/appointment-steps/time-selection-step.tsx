@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import type { TariffCard } from "@/services/docstors";
+import { TariffPlanCarousel } from "../_shared";
 import {
   CAROUSEL_ITEM_CLASSES,
   CAROUSEL_NAV_BUTTON_CLASSES,
@@ -108,81 +109,12 @@ export function TimeSelectionStep({
 
       {/* Tariff Plans Carousel */}
       <div className="px-5 pb-6 overflow-hidden">
-        <Carousel
-          className="w-full"
-          opts={{ align: "start", slidesToScroll: 1 }}
-        >
-          <CarouselPrevious
-            iconSize={24}
-            variant="customizable"
-            className={cn(
-              CAROUSEL_NAV_BUTTON_CLASSES.base,
-              "left-0 md:-left-4"
-            )}
-          />
-          <CarouselNext
-            iconSize={24}
-            variant="customizable"
-            className={cn(
-              CAROUSEL_NAV_BUTTON_CLASSES.base,
-              "right-0 md:-right-2"
-            )}
-          />
-          <CarouselContent className={CAROUSEL_ITEM_CLASSES.wrapper}>
-            {loadingTariffs ? (
-              [1, 2, 3].map((index) => (
-                <CarouselItem
-                  key={index}
-                  className={cn(
-                    CAROUSEL_ITEM_CLASSES.item,
-                    "basis-1/3 min-w-0"
-                  )}
-                >
-                  <div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] dark:bg-gray-700 animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
-                    <div className="h-4 w-16 bg-gray-300 dark:bg-gray-600 rounded" />
-                    <div className="h-3 w-12 bg-gray-300 dark:bg-gray-600 rounded" />
-                    <div className="h-4 w-20 bg-gray-300 dark:bg-gray-600 rounded" />
-                  </div>
-                </CarouselItem>
-              ))
-            ) : consultationPlans.length === 0 ? (
-              <div className="text-center py-6 text-gray-500 dark:text-gray-400">
-                No tariff plans available
-              </div>
-            ) : (
-              consultationPlans.map((plan) => (
-                <CarouselItem
-                  key={plan.id}
-                  className={cn(
-                    CAROUSEL_ITEM_CLASSES.item,
-                    "basis-1/3 min-w-0"
-                  )}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPlan(String(plan.id))}
-                    className={cn(
-                      "w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
-                      selectedPlan === String(plan.id)
-                        ? "bg-primary text-white"
-                        : "bg-[#FFE4EA] dark:bg-gray-700 text-primary dark:text-pink-300"
-                    )}
-                  >
-                    <p className="font-bold font-montserrat text-sm mb-2">
-                      {plan.name}
-                    </p>
-                    <p className="text-sm font-montserrat font-medium mb-3">
-                      {plan.timeName}
-                    </p>
-                    <p className="font-bold font-montserrat text-sm">
-                      {plan.price.toLocaleString()} so'm
-                    </p>
-                  </button>
-                </CarouselItem>
-              ))
-            )}
-          </CarouselContent>
-        </Carousel>
+        <TariffPlanCarousel
+          plans={consultationPlans}
+          isLoading={loadingTariffs}
+          selectedPlan={selectedPlan}
+          onSelectPlan={setSelectedPlan}
+        />
       </div>
 
       {/* Date Selection Carousel */}
