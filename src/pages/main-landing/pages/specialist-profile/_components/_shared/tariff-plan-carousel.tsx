@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import type { TariffCard } from "@/services/docstors";
+import { TariffPlanCard } from "./tariff-plan-card";
 
 interface TariffPlanCarouselProps {
   plans: TariffCard[];
@@ -50,26 +51,11 @@ export function TariffPlanCarousel({
     <>
       {plans.map((plan) => (
         <CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
-          <button
-            type="button"
-            onClick={() => onSelectPlan(String(plan.id))}
-            className={cn(
-              "w-full py-1.5 px-1.5 rounded-xl text-center transition-all flex flex-col items-center justify-center min-h-12",
-              selectedPlan === String(plan.id)
-                ? "bg-primary text-white"
-                : "bg-[#FFE4EA] dark:bg-gray-700 text-primary dark:text-pink-300"
-            )}
-          >
-            <p className="font-bold font-montserrat text-xs mb-1">
-              {plan.name}
-            </p>
-            <p className="text-xs font-montserrat font-medium mb-1">
-              {plan.timeName}
-            </p>
-            <p className="font-bold font-montserrat text-xs">
-              {plan.price.toLocaleString()} so'm
-            </p>
-          </button>
+          <TariffPlanCard
+            plan={plan}
+            isSelected={selectedPlan === String(plan.id)}
+            onSelect={onSelectPlan}
+          />
         </CarouselItem>
       ))}
     </>
