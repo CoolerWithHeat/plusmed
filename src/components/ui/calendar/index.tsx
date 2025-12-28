@@ -203,7 +203,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				ref={ref}
 				mode={mode}
 				selected={selected as DateRange}
-				// @ts-expect-error
+				// @ts-expect-error - Type mismatch between union handler types and DayPicker's expected onSelect prop
 				onSelect={isDateRangeHandler(props.onSelect) ? props.onSelect : undefined}
 				month={month}
 				onMonthChange={setMonth}

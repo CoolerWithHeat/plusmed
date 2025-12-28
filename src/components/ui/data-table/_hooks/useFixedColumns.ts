@@ -53,7 +53,7 @@ function useFixedColumns(columns: ExtendedColumnDef<any, any>[]): {
 				}
 			});
 
-		setFixedColumns(columnFixedIndex); // Update state with fixed column positions
+		setFixedColumns(columnFixedIndex); 
 	}, [columns]);
 
 	return fixedColumns;

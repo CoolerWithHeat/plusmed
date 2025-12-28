@@ -10,11 +10,9 @@ import { useDoctorStore } from "../_store/doctor-store";
 const BreadcrumbDoctors = () => {
 	const { selectedDoctor } = useDoctorStore();
 
-	// Get the specialty code to preserve the filter in the breadcrumb
 	const specialtyCode = selectedDoctor?.specialityCodes?.[0] || "";
 	const specialtyName = selectedDoctor?.speciality?.[0] || "Mutaxassislar";
 
-	// Build the specialists link with the profession query parameter
 	const specialistsLink = specialtyCode
 		? `/specialists?profession=${specialtyCode}`
 		: "/specialists";
