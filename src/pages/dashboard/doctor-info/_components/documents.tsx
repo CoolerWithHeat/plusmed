@@ -5,6 +5,7 @@ import { DocumentCard } from "@/components/common/document-card";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { FullScreenLoader } from "@/components/loader";
 import { DocumentsApi } from "@/services/documents";
+import { DocumentModalViewModal } from "@/components/modal/document-view-modal";
 
 const { useFetchAllDocumentsByDoctor } = new DocumentsApi();
 
@@ -19,14 +20,16 @@ export const Documents = ({ doctorId }: { doctorId: string }) => {
 
 	if (!data?.total) {
 		return (
-			<EmptyPlaceholder>
-				<EmptyPlaceholder.Title>
-					Hech qanday xujjat topilmadi.
-				</EmptyPlaceholder.Title>
-				<EmptyPlaceholder.Description>
-					Ushbu doktorning hozirda hech qanday hujjati mavjud emas.
-				</EmptyPlaceholder.Description>
-			</EmptyPlaceholder>
+			<div className="px-6">
+				<EmptyPlaceholder className="h-0 py-20">
+					<EmptyPlaceholder.Title className="font-semibold">
+						Hech qanday xujjat topilmadi.
+					</EmptyPlaceholder.Title>
+					<EmptyPlaceholder.Description>
+						Ushbu doktorning hozirda hech qanday hujjati mavjud emas.
+					</EmptyPlaceholder.Description>
+				</EmptyPlaceholder>
+			</div>
 		);
 	}
 
@@ -45,7 +48,10 @@ export const Documents = ({ doctorId }: { doctorId: string }) => {
 						key={document.documentName}
 						className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6"
 					>
-						<DocumentCard document={document} />
+						<DocumentModalViewModal
+							document={document}
+							trigger={<DocumentCard document={document} />}
+						/>
 					</CarouselItem>
 				))}
 			</AutoInfiniteCarousel>

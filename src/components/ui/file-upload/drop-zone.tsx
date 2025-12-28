@@ -7,6 +7,7 @@ import { useDropzone } from "react-dropzone";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 type DropzoneContextType = {
 	files?: File[];
@@ -116,14 +117,14 @@ export const DropzoneContent = ({
 	}
 	return (
 		<div className={cn("flex flex-col items-center justify-center", className)}>
-			<div className="flex size-10 border-2 border-dashed items-center justify-center rounded-md bg-muted text-muted-foreground">
+			<div className="flex size-10 border-2 border-dashed items-center justify-center rounded-full !bg-transparent text-muted-foreground">
 				<UploadIcon className="size-4 md:size-5 xl:size-6" />
 			</div>
 			<p className="my-2 w-full truncate font-medium text-sm">
 				{files.length > maxLabelItems
 					? `${new Intl.ListFormat("en").format(
-							files.slice(0, maxLabelItems).map((file) => file.name),
-						)} and ${files.length - maxLabelItems} more`
+						files.slice(0, maxLabelItems).map((file) => file.name),
+					)} and ${files.length - maxLabelItems} more`
 					: new Intl.ListFormat("en").format(files.map((file) => file.name))}
 			</p>
 			<p className="w-full text-wrap text-muted-foreground text-xs">
@@ -140,6 +141,7 @@ export const DropzoneEmptyState = ({
 	children,
 	className,
 }: DropzoneEmptyStateProps) => {
+	const { t } = useTranslation()
 	const { files, accept, maxSize, minSize, maxFiles } = useDropzoneContext();
 	if (files?.length) {
 		return null;
@@ -161,14 +163,14 @@ export const DropzoneEmptyState = ({
 	}
 	return (
 		<div className={cn("flex flex-col items-center justify-center", className)}>
-			<div className="flex size-8 items-center justify-center rounded-md bg-muted text-muted-foreground">
-				<UploadIcon size={16} />
+			<div className="flex items-center justify-center rounded-md bg-transparent text-muted-foreground">
+				<UploadIcon size={18} />
 			</div>
 			<p className="my-2 w-full truncate text-wrap font-medium text-sm">
-				Upload {maxFiles === 1 ? "a file" : "files"}
+				{t("common.uploadfile")}{maxFiles === 1 ? "a file" : "files"}
 			</p>
 			<p className="w-full truncate text-wrap text-muted-foreground text-xs">
-				Drag and drop or click to upload
+				{t("common.dragAndDrop")}
 			</p>
 			{caption && (
 				<p className="text-wrap text-muted-foreground text-xs">{caption}.</p>

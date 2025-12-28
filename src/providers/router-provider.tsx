@@ -16,7 +16,7 @@ const { getLoggedInUser, setLoggedInUser } = new AuthService();
 export function RouterProvider() {
 	const user = getLoggedInUser();
 	const {
-		auth: { setUser },
+		auth: { setUser, accessToken },
 	} = useAuthStore();
 
 	useEffect(() => {
@@ -26,7 +26,7 @@ export function RouterProvider() {
 			})
 		}
 		setUser(user)
-	}, []);
+	}, [accessToken]);
 
 	const accessByRole = checkingRoutesByRoute(applicationRoutes);
 

@@ -66,14 +66,13 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 
 			try {
 				// Cleanup old connection
+				console.log(socketRef.current, "--- socket ref");
 				if (socketRef.current) {
 					socketRef.current.disconnect();
 					socketRef.current = null;
 				}
 
-				const socketUrl = location.pathname.includes("web-view")
-					? socketConfig.ioSocketUrl || socketConfig.ioSocketUrl2
-					: socketConfig.socketUrl;
+				const socketUrl = socketConfig.socketUrl;
 
 				// Socket.IO configuration
 				const socketInstance = io(socketUrl, {
@@ -104,6 +103,8 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 				});
 
 				socketInstance.on("connect_error", (err: Error) => {
+					console.error("Socket connect error:", err);
+
 					if (!isMounted) return;
 
 					const errorObj = new Error(`Socket connection error: ${err.message}`);

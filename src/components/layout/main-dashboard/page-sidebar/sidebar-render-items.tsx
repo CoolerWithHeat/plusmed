@@ -44,7 +44,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 		<nav className="flex flex-col gap-1">
 			<div >
 				{sidebarRoutes.map((menuItem) => {
-					const isActive = location.pathname === menuItem.path;
+					const isActive = location.pathname.includes(menuItem.path);
 					const isOpen = openItems[menuItem.id || 0] || isChildActive(menuItem);
 					const IconComponent = menuItem.icon;
 
@@ -83,7 +83,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 										size="icon"
 										type="button"
 										variant="ghost"
-										className="absolute right-2 h-6 w-6 p-0 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+										className={cn("absolute right-2 h-6 w-6 p-0 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 group")}
 										aria-label={isOpen ? "Collapse menu" : "Expand menu"}
 										onClick={(e) => {
 											e.preventDefault();
@@ -92,7 +92,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 										}}
 									>
 										{isOpen ? (
-											<ChevronDownIcon size={16} />
+											<ChevronDownIcon size={16} className={isActive ? "text-white hover:text-primary" : ""} />
 										) : (
 											<ChevronRightIcon size={16} />
 										)}
@@ -103,7 +103,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 							{menuItem.children && isOpen && (
 								<div className="ml-6 border-l-2 border-gray-200 dark:border-gray-700 pl-4">
 									{menuItem.children.map((child) => {
-										const childIsActive = location.pathname === child.path;
+										const childIsActive = location.pathname.includes(child.path);
 										const ChildIcon = child.icon;
 										return (
 											<Link

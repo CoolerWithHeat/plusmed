@@ -3,7 +3,6 @@ import { useSearchParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
-import { useSocket } from "@/config/socket";
 
 const mockConversations = [
 	{

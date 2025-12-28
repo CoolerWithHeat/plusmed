@@ -63,7 +63,7 @@ export const sidebarData = (t: TFunction): BaseNavItem[] => {
 			path: "/dashboard/prescriptions",
 			icon: RecipeIcon,
 			id: "prescriptions",
-			roles: ["doctor", "patient", "admin"],
+			roles: ["patient", "admin"],
 		},
 		{
 			title: t("navigationLinks.feedbacks"),
