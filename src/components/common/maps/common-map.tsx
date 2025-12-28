@@ -23,7 +23,7 @@ const CommonMap: React.FC<CommonMapProps> = ({
 }) => {
 	const [markCoord, setMarkCoord] = useState<Coordinates | null>(null);
 
-	const onSelectLocation = (event: ymaps.IEvent) => {
+	const onSelectLocation = (event: any) => {
 		if (!isSelectable || !setLocation) return;
 
 		const coordinates = event.get("coords") as Coordinates;

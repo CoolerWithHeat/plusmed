@@ -11,8 +11,7 @@ export enum paymentMethods {
 	transfer = "TRANSFER",
 }
 
-export const MINIMUM_AMOUNT = 49999; // Minimum 50,000 UZS (less than 50k disabled as per doc)
-
+export const MINIMUM_AMOUNT = 49999; 
 export const topUpFormSchema = (t: TFunction) =>
 	z.object({
 		amount: z
