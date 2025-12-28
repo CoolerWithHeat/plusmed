@@ -51,7 +51,7 @@ const SpecialistsAccountPage = () => {
 			pageSize: +initialPaginationParams.pageSize,
 			date: formatDateDDMMYYYY(new Date()),
 			page: +initialPaginationParams.page,
-			specialityCode: [specialityCodes[0]],
+			speciality: [specialityCodes[0]],
 		});
 	}, [doctorData?.data?.specialityCodes, mutateAsync]);
 

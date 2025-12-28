@@ -183,7 +183,7 @@ export const Navbar = () => {
                   className={cn(
                     "relative px-4 py-1 text-sm font-semibold block dark:text-white ",
                     activeIndex.activetedIdx === route.href &&
-                      "text-white hover:text-white",
+                    "text-white hover:text-white",
                     activeIndex.pointerActivatedIdx && "text-black "
                   )}
                 >
@@ -193,23 +193,23 @@ export const Navbar = () => {
 
                   {(activeIndex.activetedIdx === route.href ||
                     activeIndex.pointerActivatedIdx === route.href) && (
-                    <motion.div
-                      layoutId="active"
-                      className={cn(
-                        "absolute inset-[-4px] rounded-md text-white",
-                        activeIndex.activetedIdx === route.href
-                          ? "bg-primary "
-                          : "bg-[hsl(0,0%,93%)]",
-                        "dark:bg-[hsl(0,0%,14%)]"
-                      )}
-                      style={{ zIndex: 10 }}
-                      transition={{
-                        type: "spring",
-                        stiffness: 153,
-                        damping: 28,
-                      }}
-                    />
-                  )}
+                      <motion.div
+                        layoutId="active"
+                        className={cn(
+                          "absolute inset-[-4px] rounded-md text-white",
+                          activeIndex.activetedIdx === route.href
+                            ? "bg-primary "
+                            : "bg-[hsl(0,0%,93%)]",
+                          "dark:bg-[hsl(0,0%,14%)]"
+                        )}
+                        style={{ zIndex: 10 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 153,
+                          damping: 28,
+                        }}
+                      />
+                    )}
                 </Link>
               </motion.div>
             ))}

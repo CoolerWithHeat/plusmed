@@ -22,7 +22,7 @@ export class AppointmentApi {
 	}
 
 	public useGetPatientAppointment() {
-		useMutation({
+		return useMutation({
 			mutationKey: ["patient-appointment"],
 			mutationFn: (params: IAppointmentParams) =>
 				AppointmentApi.getPatientsAppointment(params),
