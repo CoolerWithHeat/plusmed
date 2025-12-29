@@ -40,7 +40,9 @@ const Specialists = () => {
   const { t } = useTranslation();
   const { addQueryParams, queryParams } = useQueryParamUtils();
 
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [searchQuery, setSearchQuery] = useState<string>(
+    queryParams.name || ""
+  );
   const [showAuthModal, setShowAuthModal] = useState(false);
 
   const { page, take } = usePagination();
@@ -82,13 +84,23 @@ const Specialists = () => {
     }
   }, [isAuthenticated]);
 
-  useEffect(() => {
-    mutateAsync({
+  // Memoize the fetch parameters to prevent unnecessary re-fetches
+  const fetchParams = useMemo(
+    () => ({
       name: debouncedSearchQuery || "",
       pageSize: Number(take),
-      isOnline: queryParams.consultation === "online" ? true : null,
-      minFee: queryParams.priceFrom ? Number(queryParams.priceFrom) : 0,
-      maxFee: queryParams.priceTo ? Number(queryParams.priceTo) : null,
+      isOnline:
+        queryParams.consultation === "online"
+          ? true
+          : queryParams.consultation === "offline"
+          ? false
+          : null,
+      minFee: queryParams.priceFrom
+        ? Number(queryParams.priceFrom.toString().replace(/,/g, ""))
+        : 0,
+      maxFee: queryParams.priceTo
+        ? Number(queryParams.priceTo.toString().replace(/,/g, ""))
+        : null,
       experience: queryParams.experience ? Number(queryParams.experience) : 0,
       rating: queryParams.rating ? Number(queryParams.rating) : 0,
       sort: queryParams.sort ? Number(queryParams.sort) : 1,
@@ -100,21 +112,55 @@ const Specialists = () => {
         queryParams.profession && queryParams.profession.trim() !== ""
           ? [queryParams.profession]
           : [],
-    });
-  }, [debouncedSearchQuery, queryParams, page, take, today, mutateAsync]);
+    }),
+    [debouncedSearchQuery, queryParams, page, take, today]
+  );
+
+  useEffect(() => {
+    mutateAsync(fetchParams);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fetchParams]);
 
   function onValueChange(value: string) {
+    const params: Record<string, string | undefined> = {};
+
     if (value === "__clear__") {
-      addQueryParams({ profession: undefined });
+      params.profession = undefined;
     } else {
-      addQueryParams({ profession: value });
+      params.profession = value;
     }
+
+    // Reset to page 1 if not already there
+    if (String(page) !== "1") {
+      params.page = "1";
+    }
+
+    addQueryParams(params);
   }
 
   function handleSearchChange(event: React.ChangeEvent<HTMLInputElement>) {
     const value = event.target.value;
     setSearchQuery(value);
   }
+
+  // Update URL params when debounced search query changes
+  useEffect(() => {
+    const params: Record<string, string | undefined> = {};
+
+    if (debouncedSearchQuery.trim()) {
+      params.name = debouncedSearchQuery;
+    } else {
+      params.name = undefined;
+    }
+
+    // Reset to page 1 if not already there
+    if (String(page) !== "1") {
+      params.page = "1";
+    }
+
+    addQueryParams(params);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearchQuery]);
 
   function handleSearchSubmit(event?: React.FormEvent) {
     event?.preventDefault();
@@ -130,6 +176,7 @@ const Specialists = () => {
   function clearSearch() {
     setSearchQuery("");
     cancelDebouncedSearch();
+    addQueryParams({ name: undefined });
   }
 
   const handleChat = (id: number) => {
