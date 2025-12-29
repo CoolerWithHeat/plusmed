@@ -29,7 +29,6 @@ export default function DoctorsPage() {
 	);
 
 	const { queryParams } = useQueryParamUtils();
-	console.log(queryParams);
 
 	const filters = useMemo(
 		() => ({
