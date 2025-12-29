@@ -4,6 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+
 import { Card, CardContent, CardTitle } from "@/components";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,31 +16,58 @@ import {
 	FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { type HealthFormValues, healthFormSchema } from "./health-schema";
 
-export function HealthForm() {
+import { SettingsService } from "@/services/_authenticated/settings";
+import { AuthService } from "@/services/auth/log-in";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { healthFormSchema, type HealthFormValues } from "../health-schema";
+
+const { useUpdatePatientInfo } = new SettingsService();
+const { setLoggedInUser } = new AuthService();
+
+const { getUserInfo } = new TempRegisteredUserStorage();
+
+export function PatientHealthForm() {
+	const user = getUserInfo()
+
 	const { t } = useTranslation();
 	const [isSubmitting, setIsSubmitting] = useState(false);
+
+	const { mutateAsync } = useUpdatePatientInfo();
 
 	const form = useForm<HealthFormValues>({
 		resolver: zodResolver(healthFormSchema),
 		defaultValues: {
-			height: "",
-			weight: "",
-			heartRate: "",
-			bloodPressure: "",
+			height: user?.vitals?.height || "",
+			weight: user?.vitals?.weight || "",
+			heartRate: user?.vitals?.heart_beat || "",
+			bloodPressure: user?.vitals?.blood_pressure || "",
 		},
+		mode: "onSubmit",
 	});
 
-	const onSubmit = async (values: HealthFormValues) => {
+	const onSubmit = (values: HealthFormValues) => {
 		setIsSubmitting(true);
-		try {
-			console.log("Form values:", values);
-		} catch (error) {
-			console.error("Error submitting form:", error);
-		} finally {
-			setIsSubmitting(false);
-		}
+		const oldUser = { ...user }
+		delete oldUser.role
+		mutateAsync(
+			{
+				vitals: { ...values }
+			},
+			{
+				onSuccess: (res) => {
+					toast.success(res.message);
+					delete res.message;
+					setLoggedInUser({ ...res, role: user?.role })
+				},
+				onError: (err: any) => {
+					toast.error(err.message);
+				},
+				onSettled: () => {
+					setIsSubmitting(false);
+				},
+			}
+		);
 	};
 
 	return (
@@ -47,16 +76,22 @@ export function HealthForm() {
 				<CardTitle className="text-lg font-semibold mb-6">
 					{t("dashboard.linkedDevices.account.healthForm.title")}
 				</CardTitle>
+
 				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 ">
+					<form
+						onSubmit={form.handleSubmit(onSubmit)}
+						className="space-y-6"
+					>
 						<div className="grid grid-cols-2 gap-6">
 							<FormField
 								control={form.control}
 								name="height"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel className="text-sm font-medium text-foreground">
-											{t("dashboard.linkedDevices.account.healthForm.heightLabel")}
+										<FormLabel>
+											{t(
+												"dashboard.linkedDevices.account.healthForm.heightLabel"
+											)}
 										</FormLabel>
 										<Input {...field} placeholder="186 sm" />
 										<FormMessage />
@@ -69,8 +104,10 @@ export function HealthForm() {
 								name="weight"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel className="text-sm font-medium text-foreground">
-											{t("dashboard.linkedDevices.account.healthForm.weightLabel")}
+										<FormLabel>
+											{t(
+												"dashboard.linkedDevices.account.healthForm.weightLabel"
+											)}
 										</FormLabel>
 										<Input {...field} placeholder="102 kg" />
 										<FormMessage />
@@ -83,8 +120,10 @@ export function HealthForm() {
 								name="heartRate"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel className="text-sm font-medium text-foreground">
-											{t("dashboard.linkedDevices.account.healthForm.heartRateLabel")}
+										<FormLabel>
+											{t(
+												"dashboard.linkedDevices.account.healthForm.heartRateLabel"
+											)}
 										</FormLabel>
 										<Input {...field} placeholder="120 p/m" />
 										<FormMessage />
@@ -97,23 +136,27 @@ export function HealthForm() {
 								name="bloodPressure"
 								render={({ field }) => (
 									<FormItem>
-										<FormLabel className="text-sm font-medium text-foreground">
-											{t("dashboard.linkedDevices.account.healthForm.bloodPressureLabel")}
+										<FormLabel>
+											{t(
+												"dashboard.linkedDevices.account.healthForm.bloodPressureLabel"
+											)}
 										</FormLabel>
-										<Input {...field} placeholder="56" />
+										<Input {...field} placeholder="120/80" />
 										<FormMessage />
 									</FormItem>
 								)}
 							/>
 						</div>
 
-						<div className="flex justify-start pt-4">
+						<div className="pt-4">
 							<Button
 								type="submit"
 								disabled={isSubmitting}
 								className="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-lg font-semibold"
 							>
-								{t("dashboard.linkedDevices.account.healthForm.saveButton")}
+								{t(
+									"dashboard.linkedDevices.account.healthForm.saveButton"
+								)}
 							</Button>
 						</div>
 					</form>

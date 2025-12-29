@@ -122,7 +122,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 				recaptchaToken: import.meta.env.VITE_RECAPTCHA_SITE_KEY,
 			});
 
-			restart(); // 🔥 timer qayta boshlanadi
+			restart(); 
 			toast.success(t("auth.verfy_otp.code_resent"));
 		} catch (err) {
 			toast.error(t("auth.verfy_otp.resend_failed"));

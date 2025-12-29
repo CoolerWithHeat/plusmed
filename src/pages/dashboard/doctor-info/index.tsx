@@ -11,14 +11,15 @@ import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { Documents } from "./_components/documents";
 import { DoctorFeedbacks } from "./_components/feedbacks";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import { useTranslation } from "react-i18next";
 
 const { useFetchDoctorInfo } = new DoctorsAPI();
 
 const DoctorInformationPage = () => {
+	const { t } = useTranslation()
 	const { doctorId } = useParams<{ doctorId: string }>();
 	const { setSelectedDoctor } = useDoctorStore();
-	console.log(doctorId);
-
 
 	const {
 		data: doctorData,
@@ -52,12 +53,20 @@ const DoctorInformationPage = () => {
 	}
 
 	return (
-		<PageWrapper className="relative space-y-4 bg-background rounded-lg">
-			<UserProfile doctorId={doctorId as string} className="p-6" />
-			<Documents doctorId={doctorId as string} />
-			<DoctorAbout className="px-4" />
-			<DoctorRating className="px-4" canBringToDoctorFeedback={false} />
-			<DoctorFeedbacks className="px-4" />
+		<PageWrapper className="relative space-y-4 ">
+			<DynamicBreadcrumbs items={[
+				{
+					link: location.pathname,
+					title: t("navigationLinks.documents"),
+				},
+			]} />
+			<div className="space-y-4 bg-background rounded-lg">
+				<UserProfile doctorId={doctorId as string} className="p-6" />
+				<Documents doctorId={doctorId as string} />
+				<DoctorAbout className="px-4" />
+				<DoctorRating className="px-4" canBringToDoctorFeedback={false} />
+				<DoctorFeedbacks className="px-4" />
+			</div>
 		</PageWrapper>
 	);
 };

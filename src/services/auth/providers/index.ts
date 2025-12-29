@@ -3,18 +3,18 @@ import { useMutation } from "@tanstack/react-query";
 
 export interface IProviderParams {
 	idToken: string;
-	provider: "ios" | "google";
+	provider?: "google" | "apple";
 }
 
 export class AuthProvider {
-	public static async loginWithGoogleProvider(params: IProviderParams) {
-		const response = await apiConfig.post("/v2/auth/google/id-token", params);
+	public static async loginWithGoogleProvider(data: IProviderParams) {
+		const response = await apiConfig.post("/v2/auth/google/id-token", data);
 		return response.data;
 	}
 
 	public useLoginWithGoogleProvider() {
 		return useMutation({
-			mutationKey: ["google_provider"],
+			mutationKey: ["auth_provider"],
 			mutationFn: (params: IProviderParams) =>
 				AuthProvider.loginWithGoogleProvider(params),
 		});

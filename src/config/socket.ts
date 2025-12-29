@@ -66,14 +66,13 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 
 			try {
 				// Cleanup old connection
+				console.log(socketRef.current, "--- socket ref");
 				if (socketRef.current) {
 					socketRef.current.disconnect();
 					socketRef.current = null;
 				}
 
-				const socketUrl = location.pathname.includes("web-view")
-					? socketConfig.ioSocketUrl || socketConfig.ioSocketUrl2
-					: socketConfig.socketUrl;
+				const socketUrl = socketConfig.socketUrl;
 
 				// Socket.IO configuration
 				const socketInstance = io(socketUrl, {
@@ -81,7 +80,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 						token: `Bearer ${token}`,
 					},
 					transports: ["websocket", "polling"], // Auto-fallback
-					reconnection: false, // We'll handle reconnection manually
+					reconnection: true, // We'll handle reconnection manually
 					autoConnect: true,
 					forceNew: true, // Prevent reuse
 					query: {
@@ -94,6 +93,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 				// Connection event handlers
 				socketInstance.on("connect", () => {
 					if (!isMounted) return;
+					console.log("connected");
 
 					reconnectAttempts.current = 0;
 					setSocket(socketInstance);
@@ -103,6 +103,8 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 				});
 
 				socketInstance.on("connect_error", (err: Error) => {
+					console.error("Socket connect error:", err);
+
 					if (!isMounted) return;
 
 					const errorObj = new Error(`Socket connection error: ${err.message}`);
@@ -146,7 +148,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 				const err = e as Error;
 				setError(err);
 				onError?.(err);
-				
+
 				if (autoReconnect) {
 					reconnectAttempts.current++;
 					reconnectTimeout = setTimeout(
@@ -189,7 +191,7 @@ export const useSocketSubscription = (
 	socket: Socket | null,
 	eventName: string,
 	callback: (data: unknown) => void,
-	dependencies: unknown[] = []
+	dependencies: unknown[] = [],
 ) => {
 	useEffect(() => {
 		if (!socket || !eventName) return;
@@ -204,7 +206,11 @@ export const useSocketSubscription = (
 
 export const useSocketEmit = (socket: Socket | null) => {
 	const emit = useCallback(
-		(eventName: string, data?: unknown, callback?: (response: unknown) => void) => {
+		(
+			eventName: string,
+			data?: unknown,
+			callback?: (response: unknown) => void,
+		) => {
 			if (!socket) {
 				console.error("Socket not connected");
 				return false;
@@ -212,7 +218,7 @@ export const useSocketEmit = (socket: Socket | null) => {
 
 			return socket.emit(eventName, data, callback);
 		},
-		[socket]
+		[socket],
 	);
 
 	return emit;

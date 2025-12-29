@@ -28,23 +28,25 @@ export default function DoctorsPage() {
 		{ leading: false },
 	);
 
+
 	const { queryParams } = useQueryParamUtils();
+	console.log(queryParams);
 
 	const filters = useMemo(
 		() => ({
 			name: debouncedSearchQuery,
 			pageSize: 18,
 			page: 1,
-			isOnline: null,
+			isOnline: queryParams.consultation === "online" ? true : queryParams.consultation === "offline" ? false : null,
 			minFee: 0,
 			maxFee: null,
 			experience: 0,
 			rating: 0,
 			sort: 1,
 			date: formatDateDDMMYYYY(new Date()),
-			specialityCode: queryParams.profession ? [queryParams.profession] : [],
+			speciality: queryParams.profession ? [queryParams.profession] : [],
 		}),
-		[debouncedSearchQuery, queryParams.profession],
+		[debouncedSearchQuery, queryParams],
 	);
 
 	const {
@@ -92,13 +94,13 @@ export default function DoctorsPage() {
 				items={[
 					{
 						link: location.pathname,
-						title: t("navigationLinks.documents"),
+						title: t("navigationLinks.doctors"),
 					},
 				]}
 			/>
 			<div id={"page__header__"} className="space-y-4 bg-background rounded-lg p-4">
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-					{t("navigationLinks.documents")}
+					{t("navigationLinks.doctors")}
 				</H2>
 				<SpecialistFilterPanel
 					searchQuery={searchQuery}
@@ -117,8 +119,12 @@ export default function DoctorsPage() {
 						<div className="col-span-3" key={specialist?.id}>
 							<ExpertCard
 								expertInfo={specialist as Doctor}
-								className="border border-[rgba(0, 13, 36, 0.1)]"
+								className="borde border-[rgba(0, 13, 36, 0.1)]"
 								onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
+								actions={{
+									onChat: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
+									onCall: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
+								}}
 							/>
 						</div>
 					))}

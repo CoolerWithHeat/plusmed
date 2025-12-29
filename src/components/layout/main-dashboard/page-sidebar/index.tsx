@@ -6,8 +6,10 @@ import { useOutsideAlerter } from "@/hooks/use-outside-alerter";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/stores/sidebar-store";
 import { RenderItems } from "./sidebar-render-items";
-import type { NavGroup } from "../nav-item";
-import { useFilterByRoleSidebarData } from "./_hooks/use-sidebar";
+import { useTranslation } from "react-i18next";
+import { sidebarData } from "../data/sidebar-data";
+import { checkingRoutesByRoute } from "@/utils/checking-route-by-role";
+import type { RouteConfig } from "@/config/configure-route";
 
 interface SidebarProps {
 	className?: string;
@@ -19,7 +21,11 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 	const sideRef = useRef<HTMLDivElement | null>(null);
 	const sidebarStore = useSidebar();
 	const { isMobile } = useDeviceWidth();
-	const sidebarData = useFilterByRoleSidebarData();
+
+	const { t } = useTranslation();
+	const sidebarNavigationItems = sidebarData(t)
+	const sidebarFilteredByRole = checkingRoutesByRoute(sidebarNavigationItems)
+	// const sidebarData = useFilterByRoleSidebarData();
 
 	useOutsideAlerter({
 		ref: sideRef,
@@ -71,7 +77,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({
 				)}
 			</div>
 			<main className="px-4">
-				<RenderItems sidebarRoutes={sidebarData as NavGroup[]} />
+				<RenderItems sidebarRoutes={sidebarFilteredByRole as RouteConfig[]} />
 			</main>
 		</div>
 	);

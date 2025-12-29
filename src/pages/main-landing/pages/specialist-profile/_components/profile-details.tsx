@@ -8,6 +8,7 @@ import AppointmentDialog from "./appointment-dialog";
 import { TimeSlotSelection } from "./time-slot-selection";
 import { useTimeSlotAvailability } from "./use-time-slot-availability";
 import UserProfileActions from "./user-profile-actions";
+import { formatDateLocal } from "@/utils/date-format";
 
 export default function UserProfile({
 	doctorId,
@@ -136,14 +137,28 @@ export default function UserProfile({
 					</div>
 				</div>
 
-				<TimeSlotSelection
-					selectedDate={selectedDate}
-					onSelectDate={onSelectDate}
-					timeSlots={timeSlots}
-					selectedTimeSlot={selectedTimeSlot}
-					setSelectedTimeSlot={setSelectedTimeSlot}
-					lastUpdatedDate={selectedDoctor?.lastUpdatedDate}
-				/>
+				<div>
+					<div className="flex flex-col mb-6">
+						<div className="flex flex-col md:flex-row md:items-center md:justify-between">
+							<h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
+								{t("landing-parts.doctor-profile.appointment-times")}
+							</h2>
+							{selectedDoctor?.lastUpdatedDate && (
+								<span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
+									{t("landing-parts.doctor-profile.updated")}{" "}
+									{formatDateLocal(selectedDoctor?.lastUpdatedDate)}
+								</span>
+							)}
+						</div>
+					</div>
+					<TimeSlotSelection
+						selectedDate={selectedDate}
+						onSelectDate={onSelectDate}
+						timeSlots={timeSlots}
+						selectedTimeSlot={selectedTimeSlot}
+						setSelectedTimeSlot={setSelectedTimeSlot}
+					/>
+				</div>
 			</div>
 		</div>
 	);

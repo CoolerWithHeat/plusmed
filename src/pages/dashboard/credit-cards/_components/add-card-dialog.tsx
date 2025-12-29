@@ -208,10 +208,6 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 
 		try {
 			await getVerificationCodeMutation.mutateAsync({ id: cardId });
-			// setTimer(OTP_TIMER_SECONDS);
-			// setIsTimerRunning(true);
-			// setOtpCode("");
-			// toast.success(t("creditCards.success.codeSent"));
 		} catch {
 			toast.error(t("creditCards.errors.resendFailed"));
 		}
@@ -350,7 +346,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 											</Label>
 											<Input
 												id="cardNumber"
-												value={formatNumberWithSpace(cardNumber, "card")} // Remove Number() conversion
+												value={formatNumberWithSpace(cardNumber, "card")} 
 												onChange={(e) => {
 													const cleaned = e.target.value.replace(/\D/g, "");
 													if (cleaned.length <= 16) {

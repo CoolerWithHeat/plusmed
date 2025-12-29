@@ -2,10 +2,10 @@ import { Route } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
-import type { RouteConfig, UserRole } from "@/config/configure-route";
+import type { RouteConfig } from "@/config/configure-route";
 // import { PrivateRoute } from "@/routes/private-route";
 
-export function renderRoutes(routes: RouteConfig[], _userRole?: UserRole) {
+export function renderRoutes(routes: RouteConfig[]) {
 	return routes?.map((route) => {
 		const { path, element, layout, children } = route;
 

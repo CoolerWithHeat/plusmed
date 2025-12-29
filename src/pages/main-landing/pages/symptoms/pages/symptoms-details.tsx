@@ -1,43 +1,197 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { ChevronRight } from "lucide-react";
 import PageWrapper from "@/components/common/page-wrapper";
-import { initialPaginationParams } from "@/constants/pagination";
+import { FullScreenLoader } from "@/components/loader";
+import { ExpertCard } from "@/components/common/experts-card";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { useAuthStore } from "@/stores/auth-store";
 import { SymptomsService } from "@/services/symptoms";
+import type { Doctor } from "@/types/doctor";
 import AlphabetList from "../_components/alphabet-list";
-import SymptomsBlock from "../_components/symptom-blocks";
+import SpecialtyLinks from "../_components/specialty-links";
+import { RatePagination } from "@/components/ui/rate-pagination";
 
-const { useFetchSymptomInfo, useFetchSymptomDetails } = new SymptomsService();
+const symptomsService = new SymptomsService();
 
-export default function SymptomsDetels() {
-	const [selectedSymbol, setSelectedSymbol] = useState<string>("");
-	const [showAll] = useState(false);
-	const params = useParams<{ id: string }>() as { id: string };
+export default function SymptomsDetails() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const params = useParams<{ id: string; page?: string }>();
+  const symptomSlug = params.id || "";
+  const currentPage = Number(params.page) || 1;
 
-	const { data: symptomData } = useFetchSymptomInfo({ symptom: params?.id });
+  const [selectedSymbol, setSelectedSymbol] = useState<string>("");
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [totalElements, setTotalElements] = useState(0);
+  const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
 
-	const { mutateAsync, data } = useFetchSymptomDetails();
+  const {
+    auth: { isAuthenticated },
+  } = useAuthStore();
 
-	useEffect(() => {
-		mutateAsync({
-			name: "",
-			page: initialPaginationParams.page,
-			pageSize: initialPaginationParams.pageSize,
-			slugList: ["cosmetologist"],
-		});
-	}, [mutateAsync, params]);
+  const { data: symptomData, isLoading: loadingSymptom } =
+    symptomsService.useFetchSymptomInfo({ symptom: symptomSlug });
 
-	console.log(data, "symptom doctors");
-	console.log(symptomData, "data");
+  const { data: categories, isLoading: loadingCategories } =
+    symptomsService.useFetchCategoryBySymptom({ symptom: symptomSlug });
 
-	return (
-		<PageWrapper className="container py-8 space-y-4">
-			<AlphabetList
-				selectedSymbol={selectedSymbol}
-				setSelectedSymbol={setSelectedSymbol}
-			/>
-			{selectedSymbol && (
-				<SymptomsBlock selectedSymbol={selectedSymbol} showAll={showAll} />
-			)}
-		</PageWrapper>
-	);
+  const { mutateAsync: fetchDoctors } =
+    symptomsService.useFetchDoctorsByCategory();
+
+  useEffect(() => {
+    const loadDoctors = async () => {
+      if (categories && categories.length > 0) {
+        setIsLoadingDoctors(true);
+        try {
+          const slugList = categories.map((cat) => cat.slug);
+
+          const response = await fetchDoctors({
+            slugList,
+            page: currentPage,
+            pageSize: 20,
+            name: "",
+          });
+
+          if (response) {
+            const doctorsList = response.doctorList || [];
+            const total = response.totalDoctors || doctorsList.length;
+
+            setDoctors(doctorsList);
+            setTotalElements(total);
+          } else {
+            setDoctors([]);
+            setTotalElements(0);
+          }
+        } catch {
+          setDoctors([]);
+          setTotalElements(0);
+        } finally {
+          setIsLoadingDoctors(false);
+        }
+      } else if (categories && categories.length === 0) {
+        setDoctors([]);
+        setTotalElements(0);
+      }
+    };
+
+    loadDoctors();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categories, currentPage]);
+
+  const handleChat = (id: number) => {
+    if (!isAuthenticated) {
+      // Show auth modal or redirect to login
+      navigate("/auth/login");
+      return;
+    }
+
+    navigate({
+      pathname: "/dashboard/messages",
+      search: `?doctorId=${id}`,
+    });
+  };
+
+  const handleCall = () => {
+    if (!isAuthenticated) {
+      navigate("/auth/login");
+      return;
+    }
+    // Handle call logic
+  };
+
+  const isLoading = loadingSymptom || loadingCategories || isLoadingDoctors;
+
+  return (
+    <PageWrapper className="container mx-auto py-8 space-y-6">
+      {/* Breadcrumbs */}
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/">
+              {t("breadcrumbs.home") || "Главная"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator>
+            <ChevronRight className="h-4 w-4" />
+          </BreadcrumbSeparator>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="/symptoms">
+              {t("breadcrumbs.symptoms") || "Симптомы"}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator>
+            <ChevronRight className="h-4 w-4" />
+          </BreadcrumbSeparator>
+          <BreadcrumbItem>
+            <BreadcrumbPage>{symptomData?.label || symptomSlug}</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      {/* Alphabet Navigation */}
+      <AlphabetList
+        selectedSymbol={selectedSymbol}
+        setSelectedSymbol={setSelectedSymbol}
+      />
+
+      {/* Symptom Title and Description */}
+      <div className="space-y-4">
+        <h1 className="text-2xl font-bold">
+          {symptomData?.label || "Загрузка..."}
+        </h1>
+        {symptomData?.description && (
+          <p className="text-gray-600 text-lg">{symptomData.description}</p>
+        )}
+      </div>
+
+      {/* Specialty Links */}
+      {categories && categories.length > 0 && (
+        <SpecialtyLinks categories={categories} />
+      )}
+
+      {/* Doctors Section */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold">
+          {t("landing-parts.symptom.doctors") || "Врачи по специальности"}
+        </h2>
+
+        {isLoading && <FullScreenLoader />}
+
+        {!isLoading && doctors.length === 0 && (
+          <div className="text-center py-12 text-gray-500">
+            <p>{t("landing-parts.symptom.no-doctors") || "Врачи не найдены"}</p>
+          </div>
+        )}
+
+        {!isLoading && doctors.length > 0 && (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {doctors.map((doctor) => (
+                <ExpertCard
+                  key={doctor.id}
+                  expertInfo={doctor}
+                  actions={{
+                    onChat: () => handleChat(doctor.id),
+                    onCall: () => handleCall(),
+                  }}
+                />
+              ))}
+            </div>
+
+            {/* Pagination */}
+            <RatePagination total={totalElements} />
+          </>
+        )}
+      </div>
+    </PageWrapper>
+  );
 }

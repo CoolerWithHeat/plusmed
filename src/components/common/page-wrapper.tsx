@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface PageWrapperProps {
-	children: ReactNode;
-	className?: string;
+  children: ReactNode;
+  className?: string;
 }
 export default function PageWrapper({ children, className }: PageWrapperProps) {
-	return <div className={cn("py-6", className)}>{children}</div>;
+  return <div className={cn(className)}>{children}</div>;
 }

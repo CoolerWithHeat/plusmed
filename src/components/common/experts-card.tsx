@@ -8,12 +8,12 @@ import { Button } from "../ui/button";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {
 	expertInfo: Partial<Doctor>;
-	actions?: ExpertCardActions;
+	actions: ExpertCardActions;
 }
 
 interface ExpertCardActions {
-	onChat?: (id: number) => void;
-	onCall?: (id: number) => void;
+	onChat: (id: number) => void;
+	onCall: (id: number) => void;
 }
 
 function LeaderBadge() {
@@ -24,7 +24,7 @@ function LeaderBadge() {
 				{t("common.leader", "Lider")}
 			</div>
 		</div>
-	); 
+	);
 }
 
 export function ExpertCard({
@@ -44,7 +44,7 @@ export function ExpertCard({
 				className,
 			)}
 		>
-			<div className="flex gap-3">
+			<div className="flex gap-3 ">
 				<div className="relative shrink-0">
 					{isLeader && <LeaderBadge />}
 					<Avatar
@@ -123,7 +123,8 @@ export function ExpertCard({
 					onClick={(e) => {
 						e.stopPropagation();
 						if (!expertInfo?.id) return;
-						actions?.onChat?.(expertInfo?.id);
+						actions?.onChat(expertInfo?.id);
+						actions?.onChat(expertInfo?.id)
 					}}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-lg border text-primary text-sm"
 				>
@@ -186,7 +187,7 @@ export function ExpertCardSkeleton({ className }: ExpertCardSkeletonProps) {
 			</div>
 
 			<div className="grid grid-cols-2 gap-3 mt-4 animate-pulse">
-				<div className="h-9 rounded-lg bg-gray-200 dark:bg-gray-600"  />
+				<div className="h-9 rounded-lg bg-gray-200 dark:bg-gray-600" />
 				<div className="h-9 rounded-lg bg-gray-200 dark:bg-gray-600" />
 			</div>
 		</div>
