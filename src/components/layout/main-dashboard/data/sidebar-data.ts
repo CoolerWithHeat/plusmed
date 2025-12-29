@@ -5,6 +5,7 @@ import {
 	MessageCircleIcon,
 	MessageSquareMore,
 	Settings,
+	UserIcon,
 } from "lucide-react";
 import Balance from "@/components/icons/dashboard/balance";
 import DoctorIcon from "@/components/icons/dashboard/doctor";
@@ -43,20 +44,6 @@ export const sidebarData = (t: TFunction): BaseNavItem[] => {
 			icon: MessageCircleIcon,
 			id: "messages",
 			roles: ["admin", "doctor", "patient"],
-		},
-		{
-			title: t("navigationLinks.credits-cards"),
-			path: "/dashboard/credit-cards",
-			icon: Balance,
-			id: "credit-cards",
-			roles: ["admin", "doctor", "patient"],
-		},
-		{
-			title: t("navigationLinks.documents"),
-			path: "/dashboard/documents",
-			icon: DocumentsIcon,
-			id: "documents",
-			roles: ["admin", "doctor"],
 		},
 		{
 			title: t("navigationLinks.prescriptions"),
@@ -98,25 +85,34 @@ export const sidebarData = (t: TFunction): BaseNavItem[] => {
 					path: "/dashboard/settings/account",
 					roles: ["admin", "doctor", "patient"],
 					id: "settings-account",
+					icon: UserIcon,
 				},
 				{
-					title: t("dashboard.linkedDevices.all.titleAppearance"),
-					path: "/dashboard/settings/appearance",
-					id: "settings-appearance",
+					title: t("navigationLinks.credits-cards"),
+					path: "/dashboard/credit-cards",
+					icon: Balance,
+					id: "credit-cards",
 					roles: ["admin", "doctor", "patient"],
 				},
 				{
-					title: t("dashboard.linkedDevices.all.titleNotifications"),
-					path: "/dashboard/settings/notifications",
-					id: "settings-appearance",
-					roles: ["admin", "doctor", "patient"],
+					title: t("navigationLinks.documents"),
+					path: "/dashboard/documents",
+					icon: DocumentsIcon,
+					id: "documents",
+					roles: ["admin", "doctor"],
 				},
-				{
-					title: t("dashboard.linkedDevices.all.titleDevices"),
-					path: "/dashboard/settings/devices",
-					id: "settings-appearance",
-					roles: ["admin", "doctor", "patient"],
-				},
+				// {
+				// 	title: t("dashboard.linkedDevices.all.titleNotifications"),
+				// 	path: "/dashboard/settings/notifications",
+				// 	id: "settings-appearance",
+				// 	roles: ["admin", "doctor", "patient"],
+				// },
+				// {
+				// 	title: t("dashboard.linkedDevices.all.titleDevices"),
+				// 	path: "/dashboard/settings/devices",
+				// 	id: "settings-appearance",
+				// 	roles: ["admin", "doctor", "patient"],
+				// },
 			],
 		},
 	];

@@ -25,12 +25,12 @@ export function RouterProvider() {
 				role: "guest"
 			})
 		}
-		setUser(user)
+		setUser(user);
 	}, [accessToken]);
 
 	const accessByRole = checkingRoutesByRoute(applicationRoutes);
 
-	const filteredRoutes = renderRoutes(accessByRole)
+	const filteredRoutes = renderRoutes(accessByRole);
 
 	return (
 		<Router>
@@ -39,7 +39,6 @@ export function RouterProvider() {
 				<Route element={<ErrorBoundaryLayout />}>
 					<Route element={<SuspenseLayout />}>
 						{filteredRoutes}
-						{/* Catch-all route for 404 */}
 						<Route path="*" element={<NotFoundError />} />
 					</Route>
 				</Route>
