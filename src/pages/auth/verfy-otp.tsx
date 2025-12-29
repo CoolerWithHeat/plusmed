@@ -69,7 +69,7 @@ const VerfyOtp = () => {
 
       restart();
       toast.success(t("auth.verfy_otp.code_resent"));
-    } catch (err) {
+    } catch {
       toast.error(t("auth.verfy_otp.resend_failed"));
     }
   }
