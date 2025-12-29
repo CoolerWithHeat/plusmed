@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
@@ -37,8 +38,8 @@ export class PrescriptionsApi {
 		const response = await apiConfig.get("/common/getPatientPrescriptionList", {
 			params: { ...params },
 		});
-		
-		console.log("Doctor Prescriptions Response:", response.data); 
+
+		console.log("Doctor Prescriptions Response:", response.data);
 
 		return response.data;
 	}

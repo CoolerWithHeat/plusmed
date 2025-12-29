@@ -17,58 +17,60 @@ import { useTranslation } from "react-i18next";
 const { useFetchDoctorInfo } = new DoctorsAPI();
 
 const DoctorInformationPage = () => {
-	const { t } = useTranslation()
-	const { doctorId } = useParams<{ doctorId: string }>();
-	const { setSelectedDoctor } = useDoctorStore();
+  const { t } = useTranslation();
+  const { doctorId } = useParams<{ doctorId: string }>();
+  const { setSelectedDoctor } = useDoctorStore();
 
-	const {
-		data: doctorData,
-		isLoading,
-		error,
-	} = useFetchDoctorInfo({
-		id: String(doctorId),
-		date: formatDateDDMMYYYY(new Date()),
-	});
+  const {
+    data: doctorData,
+    isLoading,
+    error,
+  } = useFetchDoctorInfo({
+    id: String(doctorId),
+    date: formatDateDDMMYYYY(new Date()),
+  });
 
-	useEffect(() => {
-		if (doctorData?.data) {
-			setSelectedDoctor(doctorData.data);
-		}
-	}, [doctorData, setSelectedDoctor]);
+  useEffect(() => {
+    if (doctorData?.data) {
+      setSelectedDoctor(doctorData.data);
+    }
+  }, [doctorData, setSelectedDoctor]);
 
-	if (isLoading) {
-		return <FullScreenLoader />;
-	}
+  if (isLoading) {
+    return <FullScreenLoader />;
+  }
 
-	if (!doctorData?.data) {
-		return (
-			<div className="flex items-center justify-center h-96">
-				<p className="text-lg">Doctor not found</p>
-			</div>
-		);
-	}
+  if (!doctorData?.data) {
+    return (
+      <div className="flex items-center justify-center h-96">
+        <p className="text-lg">{t("dashboard.myDocuments.doctorNotFound")}</p>
+      </div>
+    );
+  }
 
-	if (error instanceof AxiosError) {
-		throw new Error(error.response?.data?.message || "An error occurred");
-	}
+  if (error instanceof AxiosError) {
+    throw new Error(error.response?.data?.message || "An error occurred");
+  }
 
-	return (
-		<PageWrapper className="relative space-y-4 ">
-			<DynamicBreadcrumbs items={[
-				{
-					link: location.pathname,
-					title: t("navigationLinks.documents"),
-				},
-			]} />
-			<div className="space-y-4 bg-background rounded-lg">
-				<UserProfile doctorId={doctorId as string} className="p-6" />
-				<Documents doctorId={doctorId as string} />
-				<DoctorAbout className="px-4" />
-				<DoctorRating className="px-4" canBringToDoctorFeedback={false} />
-				<DoctorFeedbacks className="px-4" />
-			</div>
-		</PageWrapper>
-	);
+  return (
+    <PageWrapper className="relative space-y-4 ">
+      <DynamicBreadcrumbs
+        items={[
+          {
+            link: location.pathname,
+            title: t("navigationLinks.documents"),
+          },
+        ]}
+      />
+      <div className="space-y-4 bg-background rounded-lg">
+        <UserProfile doctorId={doctorId as string} className="p-6" />
+        <Documents doctorId={doctorId as string} />
+        <DoctorAbout className="px-4" />
+        <DoctorRating className="px-4" canBringToDoctorFeedback={false} />
+        <DoctorFeedbacks className="px-4" />
+      </div>
+    </PageWrapper>
+  );
 };
 
 export default DoctorInformationPage;

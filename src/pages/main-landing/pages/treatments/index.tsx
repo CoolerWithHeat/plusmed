@@ -19,7 +19,7 @@ export default function Treatments() {
   if (!alphabetData || alphabetData.length === 0) return <p>Алфавита нет</p>;
 
   return (
-    <PageWrapper className="container space-y-4">
+    <PageWrapper className="container space-y-4 py-10">
       <AlphabetList
         alphabetData={alphabetData}
         selectedLetter={selectedLetter}

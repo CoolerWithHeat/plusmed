@@ -1230,8 +1230,43 @@
       }
     },
     "feedbacks": {
+      "patient_name": "Patient name",
+      "doctor_name": "Doctor name",
+      "rating": "Rating",
+      "feedback_text": "Review",
+      "created_date": "Created date",
       "empty_title": "No comments found.",
-      "empty_description": "You don't have any comments yet."
+      "empty_description": "You don't have any comments yet.",
+      "public_feedbacks": "Public feedbacks"
+    },
+    "myDocuments": {
+      "documentName": "Document name",
+      "enter_document_name": "Enter document name",
+      "addDocument": "Add document",
+      "onlyDocumentAcceptFilesCanUpload": "Only images and PDF files are accepted",
+      "title": "My Documents",
+      "add": "Add",
+      "reset": "Reset",
+      "document": "Document",
+      "documentName_column": "Document name",
+      "documentAddedSuccess": "Document successfully added.",
+      "documentAddedError": "Error uploading document. Please try again!",
+      "fileAccepted": "File accepted successfully.",
+      "fileError": "Error accepting file.",
+      "documentDeletedSuccess": "Document successfully deleted.",
+      "doctorNotFound": "Doctor not found"
+    },
+    "messages": {
+      "conversations": "Conversations",
+      "searchPlaceholder": "Search messages...",
+      "noConversations": "No conversations yet",
+      "typeMessage": "Type a message...",
+      "send": "Send"
+    },
+    "visits": {
+      "title": "Visits",
+      "noVisits": "No visits yet",
+      "noVisitsDescription": "You don't have any visits history"
     }
   },
   "creditCards": {

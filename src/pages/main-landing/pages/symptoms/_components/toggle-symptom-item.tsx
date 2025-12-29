@@ -35,8 +35,9 @@ export default function CommonToggle({
       [letter]: !prev[letter],
     }));
   };
+  
   const currentSymbol = selectedSymbol
-    ? list.find((item) => item.letter === selectedSymbol)
+    ? list?.find((item) => item?.letter === selectedSymbol)
     : null;
 
   if (currentSymbol) {

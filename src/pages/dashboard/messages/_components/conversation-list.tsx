@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ConversationItem } from "./conversation-item";
 
@@ -22,11 +23,15 @@ export function ConversationList({
   activeId,
   onSelect,
 }: ConversationListProps) {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col h-full bg-card border-r border-border rounded-md">
       <div className="relative">
         <div className="p-4 pt-5">
-          <h1 className="text-xl font-bold text-foreground">Conversations</h1>
+          <h1 className="text-xl font-bold text-foreground">
+            {t("dashboard.messages.conversations")}
+          </h1>
         </div>
       </div>
 

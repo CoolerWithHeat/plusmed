@@ -966,6 +966,7 @@
   "dashboard": {
     "schedule-appointment": "Qabulga yozilish",
     "region": "Hudud",
+    "select-region": "Hududni tanlang",
     "general": {
       "hello": "Salom",
       "height": "Bo‘y",
@@ -1210,6 +1211,35 @@
         "CANCELLED": "Bekor qilingan",
         "IN_PROGRESS": "Jarayonda"
       }
+    },
+    "myDocuments": {
+      "documentName": "Hujjat nomi",
+      "enter_document_name": "Hujjat nomini kiriting",
+      "addDocument": "Hujjat qo'shish",
+      "onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
+      "title": "Mening hujjatlarim",
+      "add": "Qo'shish",
+      "reset": "Tozalash",
+      "document": "Hujjat",
+      "documentName_column": "Hujjat nomi",
+      "documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
+      "documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+      "fileAccepted": "Fayl muvaffaqiyatli olindi.",
+      "fileError": "Fayl olishda xatolik yuz berdi.",
+      "documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
+      "doctorNotFound": "Shifokor topilmadi"
+    },
+    "messages": {
+      "conversations": "Suhbatlar",
+      "searchPlaceholder": "Xabarlarni qidirish...",
+      "noConversations": "Hali suhbatlar yo'q",
+      "typeMessage": "Xabar yozing...",
+      "send": "Yuborish"
+    },
+    "visits": {
+      "title": "Tashriflar",
+      "noVisits": "Hali tashriflar yo'q",
+      "noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
     },
     "prescriptions": {
       "title": "Mening retseptlarim",

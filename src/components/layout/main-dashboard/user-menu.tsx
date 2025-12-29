@@ -110,33 +110,7 @@ export function UserMenu() {
 								{t("navigationLinks.general-page")}
 							</span>
 						</DropdownMenuItem>
-						{/* {
-							auth?.user?.role === "patient" && (
-								<DropdownMenuItem
-									onClick={() => handleMenuItemClick("/dashboard/prescriptions")}
-									className={cn(
-										"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
-										location.pathname === "/dashboard/prescriptions"
-											? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-											: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
-									)}
-								>
-									<RecipeIcon
-										width={18}
-										height={18}
-										className={cn(
-											"transition-colors",
-											location.pathname === "/dashboard/appointment"
-												? "text-white"
-												: "text-gray-600 group-hover:text-primary",
-										)}
-									/>
-									<span className="font-medium text-sm">
-										{t("navigationLinks.prescriptions")}
-									</span>
-								</DropdownMenuItem>
-							)
-						} */}
+						
 						<DropdownMenuItem
 							onClick={() => handleMenuItemClick("/dashboard/appointment")}
 							className={cn(

@@ -1285,8 +1285,43 @@
       }
     },
     "feedbacks": {
+      "patient_name": "Имя пациента",
+      "doctor_name": "Имя врача",
+      "rating": "Рейтинг",
+      "feedback_text": "Отзыв",
+      "created_date": "Дата создания",
       "empty_title": "Комментарии не найдены.",
-      "empty_description": "У вас пока нет комментариев."
+      "empty_description": "У вас пока нет комментариев.",
+      "public_feedbacks": "Публичные отзывы"
+    },
+    "myDocuments": {
+      "documentName": "Название документа",
+      "enter_document_name": "Введите название документа",
+      "addDocument": "Добавить документ",
+      "onlyDocumentAcceptFilesCanUpload": "Принимаются только изображения и PDF файлы",
+      "title": "Мои документы",
+      "add": "Добавить",
+      "reset": "Сбросить",
+      "document": "Документ",
+      "documentName_column": "Название документа",
+      "documentAddedSuccess": "Документ успешно добавлен.",
+      "documentAddedError": "Ошибка загрузки документа. Пожалуйста, попробуйте снова!",
+      "fileAccepted": "Файл успешно принят.",
+      "fileError": "Ошибка при принятии файла.",
+      "documentDeletedSuccess": "Документ успешно удалён.",
+      "doctorNotFound": "Врач не найден"
+    },
+    "messages": {
+      "conversations": "Переписки",
+      "searchPlaceholder": "Поиск сообщений...",
+      "noConversations": "Пока нет переписок",
+      "typeMessage": "Введите сообщение...",
+      "send": "Отправить"
+    },
+    "visits": {
+      "title": "Визиты",
+      "noVisits": "Визитов пока нет",
+      "noVisitsDescription": "У вас пока нет истории посещений"
     }
   },
   "creditCards": {
