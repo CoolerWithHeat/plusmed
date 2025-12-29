@@ -15,12 +15,12 @@ export interface IPostDocumentParams {
 }
 
 export interface IDocument {
-	description: string;
-	doctorDocumentId: number;
-	documentName: string;
-	fileUrl: string;
-	imageThumbnailUrl: string;
-	message: string;
+	description?: string;
+	doctorDocumentId?: number;
+	documentName?: string;
+	fileUrl?: string;
+	imageThumbnailUrl?: string;
+	message?: string;
 }
 
 export interface IDocumentsCatchingResponse {

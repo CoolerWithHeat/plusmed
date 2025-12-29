@@ -88,29 +88,29 @@ export function RelatedSpecialists({
 					<CarouselContent className="-ml-4">
 						{isLoading
 							? Array.from({ length: 4 }).map((_, index) => (
-									<CarouselItem
-										key={`skeleton-${index}`}
-										className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
-									>
-										<ExpertCardSkeleton className="border border-border/50 bg-background" />
-									</CarouselItem>
-								))
+								<CarouselItem
+									key={`skeleton-${index}`}
+									className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
+								>
+									<ExpertCardSkeleton className="border border-border/50 bg-background" />
+								</CarouselItem>
+							))
 							: specialists?.map((specialist) => (
-									<CarouselItem
-										key={specialist.id}
-										className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
-									>
-										<ExpertCard
-											className="border border-border/50 bg-background"
-											expertInfo={specialist}
-											onClick={() => navigate(`/specialists/${specialist.id}`)}
-											actions={{
-												onChat: handleChat,
-												onCall: handleCall,
-											}}
-										/>
-									</CarouselItem>
-								))}
+								<CarouselItem
+									key={specialist.id}
+									className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
+								>
+									<ExpertCard
+										className="border border-border/50 bg-background"
+										expertInfo={specialist}
+										onClick={() => navigate(`/specialists/${specialist.id}`)}
+										actions={{
+											onChat: handleChat,
+											onCall: handleCall,
+										}}
+									/>
+								</CarouselItem>
+							))}
 					</CarouselContent>
 				</Carousel>
 				<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />

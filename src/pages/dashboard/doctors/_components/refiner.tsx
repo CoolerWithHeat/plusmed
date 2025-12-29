@@ -128,7 +128,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 		);
 
 		addQueryParams(filteredValues);
-		setOpen(false); // Close the sheet after applying
+		setOpen(false);
 	}
 
 	function onClear() {

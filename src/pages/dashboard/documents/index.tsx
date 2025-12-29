@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FileXCorner, Plus, Trash2 } from "lucide-react";
+import { Eye, FileXCorner, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -31,6 +31,8 @@ import {
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import { DocumentModalViewModal } from "@/components/modal/document-view-modal";
+import { Badge } from "@/components/ui/badge";
 
 const { useDoctorDocuments, usePostDocument, useDeleteDocument } =
 	new DocumentsApi();
@@ -56,7 +58,7 @@ const CreateDocumentCredenza = ({
 		mode: "onChange",
 	});
 
-	const { mutateAsync, isSuccess: isCreated, isError } = usePostDocument();
+	const { mutateAsync } = usePostDocument();
 
 	const handleDrop = (files: File[]) => {
 		setFiles(files);
@@ -67,20 +69,26 @@ const CreateDocumentCredenza = ({
 	};
 
 	const onSubmit = (values: IDocumentSchema) => {
-		mutateAsync({ name: values.documentName, file: values.file });
-		form.reset();
+		mutateAsync({ name: values.documentName, file: values.file }, {
+			onSuccess() {
+				toast.success("Xujjat muvaffaqiyatli qo'shildi.");
+				queryClient.invalidateQueries({
+					queryKey: ["doctor-documents"],
+				});
+				setOpen(false);
+				form.reset({
+					documentName: "",
+					file: undefined
+				});
+				setFiles(undefined)
+			},
+			onError() {
+				toast.error(
+					"Xujjat yuklashda xatolik yuz berdi. Iltmos qaytdan urinib ko'ring!",
+				);
+			}
+		});
 
-		if (isCreated) {
-			toast.success("Xujjat muvaffaqiyatli qo'shildi.");
-			queryClient.invalidateQueries({ queryKey: ["doctor-documents"] });
-			setOpen(false);
-		}
-
-		if (isError) {
-			toast.error(
-				"Xujjat yuklashda xatolik yuz berdi. Iltmos qaytdan urinib ko'ring!",
-			);
-		}
 	};
 
 	return (
@@ -195,33 +203,56 @@ export default function Documents() {
 			accessorKey: "imageThumbnailUrl",
 			header: "Xujjat",
 			cell: ({ row }) => (
-				<img
-					src={row.getValue("imageThumbnailUrl") as string}
-					alt="User avatar"
-					className="h-10 w-10 object-contain"
+				<DocumentModalViewModal
+					document={row.original as IDocument}
+					trigger={<img
+						src={row.getValue("imageThumbnailUrl") as string}
+						alt="User avatar"
+						className="h-10 w-10 object-contain rounded-sm overflow-hidden"
+					/>}
 				/>
+
 			),
 			cellId: "1",
 		},
 		{
 			accessorKey: "document_name",
 			header: "Xujjat nomi",
-			cell: ({ row }) => row.original.documentName,
+			cell: ({ row }) => (
+				<Badge variant={"outline"}>{row.original.documentName}</Badge>
+			),
 			cellId: "2",
 		},
 		{
 			accessorKey: "action",
-			header: t("Amallar"),
+			header: t(""),
 			cell: ({ row }) => {
 				const doc = row.original;
 
 				return (
 					<div className="flex gap-2 justify-end">
+						<DocumentModalViewModal
+							document={doc}
+							trigger={<Button
+								size="sm"
+								variant="ghost"
+								className="p-0 px-2"
+							>
+								<Eye className="size-4" />
+							</Button>}
+						/>
 						<Button
 							size="sm"
 							disabled={isPending}
 							variant="destructive"
-							onClick={() => mutateAsync(doc.doctorDocumentId)}
+							onClick={() => mutateAsync(doc?.doctorDocumentId as number, {
+								onSuccess() {
+									toast.success("Xujjat muvaffaqiyatli o'chirildi.")
+									queryClient.invalidateQueries({
+										queryKey: ["doctor-documents"],
+									});
+								}
+							})}
 							className="p-0 px-2"
 						>
 							<Trash2 className="size-4 text-white" />

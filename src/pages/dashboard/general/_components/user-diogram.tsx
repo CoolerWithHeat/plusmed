@@ -3,7 +3,7 @@ import { UserEnumMensurements } from "@/enums/user-info-meansurements";
 import RuleIcon from "@/components/icons/rule-icon";
 import ScaleIcon from "@/components/icons/scale";
 import CardiogramIcon from "@/components/icons/cardiogram";
-import  AccessibilityIcon  from "@/components/icons/accessibility";
+import AccessibilityIcon from "@/components/icons/accessibility";
 
 interface UserInfo {
   height: number;
@@ -22,7 +22,7 @@ export default function UserDialogram({ userInfo }: UserDialogramProps) {
     <div className=" flex flex-row justify-between gap-6">
       <div className=" flex flex-col items-center">
         <div className="h-14 w-14 bg-[#FDE7EB] rounded-full mb-1 flex items-center justify-center">
-		  <RuleIcon />
+          <RuleIcon />
         </div>
         <span className="font-semibold text-base">
           {userInfo?.height || "-"} {UserEnumMensurements.height}
@@ -31,7 +31,7 @@ export default function UserDialogram({ userInfo }: UserDialogramProps) {
       </div>
       <div className=" flex flex-col items-center">
         <div className="h-14 w-14 bg-[#FDE7EB] rounded-full mb-1 flex items-center justify-center">
-			<ScaleIcon/>
+          <ScaleIcon />
         </div>
         <span className="font-semibold text-base">
           {userInfo?.weight || "-"}
@@ -40,7 +40,7 @@ export default function UserDialogram({ userInfo }: UserDialogramProps) {
       </div>
       <div className="flex flex-col items-center">
         <div className="h-14 w-14 bg-[#FDE7EB]  rounded-full mb-1 flex items-center justify-center">
-          <CardiogramIcon/>
+          <CardiogramIcon />
         </div>
         <span className="font-semibold text-base">
           {userInfo?.heartRate || "-"}
@@ -49,7 +49,7 @@ export default function UserDialogram({ userInfo }: UserDialogramProps) {
       </div>
       <div className=" flex flex-col items-center text-center">
         <div className="h-14 w-14 bg-[#FDE7EB]  rounded-full mb-1 flex items-center justify-center">
-          <AccessibilityIcon/>
+          <AccessibilityIcon />
         </div>
         <span className="font-semibold text-base">
           {userInfo?.bloodPressure || "-"}

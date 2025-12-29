@@ -10,12 +10,14 @@ interface AppointmentCardProps {
 	appointment: IAppointment;
 	onMessageClick?: (appointmentId?: number) => void;
 	onCallClick?: (appointmentId?: number) => void;
+	onClick?: () => void;
 	className?: string;
 }
 
 export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 	appointment,
 	className = "",
+	onClick = () => { }
 }) => {
 	const { t } = useTranslation();
 	const { currentLocale } = useLocale();
@@ -23,6 +25,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 	return (
 		<div
 			className={`border border-gray-200 dark:border-gray-600 rounded-xl p-4 space-y-4 transition-all hover:shadow-md ${className} ${appointment.isCanceled ? "opacity-80" : ""}`}
+			onClick={() => onClick()}
 		>
 			{/* Header - Patient Info */}
 			<div className="flex items-center gap-3 pb-3 border-b">

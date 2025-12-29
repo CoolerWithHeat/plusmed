@@ -39,7 +39,7 @@ export const SpecialistFilterPanel = ({
 		mutateAsync({
 			name: debouncedSearchQuery,
 			pageSize: "18",
-			isOnline: queryParams.consultation === "online" ? true : null,
+			isOnline: queryParams.consultation === "online" ? true : queryParams.consultation === "offline" ? false : null,
 			minFee: queryParams.priceFrom ? Number(queryParams.priceFrom) : 0,
 			maxFee: queryParams.priceTo ? Number(queryParams.priceTo) : null,
 			experience: queryParams.experience ? Number(queryParams.experience) : 0,
@@ -49,7 +49,7 @@ export const SpecialistFilterPanel = ({
 				? formatDateDDMMYYYY(new Date(queryParams?.date))
 				: formatDateDDMMYYYY(today),
 			page: "1",
-			specialityCode: queryParams.profession?.trim().length
+			speciality: queryParams.profession?.trim().length
 				? [queryParams.profession]
 				: [],
 		});

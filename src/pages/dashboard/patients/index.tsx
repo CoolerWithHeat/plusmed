@@ -107,8 +107,8 @@ export default function PatientsPage() {
 	];
 
 	return (
-		<div>
-			<div className="my-4 mx-3">
+		<div className="">
+			<div className="px-4 pb-2">
 				<DynamicBreadcrumbs
 					items={[
 						{
@@ -119,17 +119,8 @@ export default function PatientsPage() {
 				/>
 			</div>
 
-			<PageWrapper className="bg-background px-4 rounded-lg">
+			<PageWrapper className="bg-background  rounded-lg">
 				<div className="space-y-4">
-					<div className="flex items-center justify-between">
-						<h1 className="text-2xl font-semibold text-gray-600 dark:text-gray-300">
-							{t("navigationLinks.my-patients")}
-						</h1>
-						<div className="text-sm text-muted-foreground">
-							{t("dashboard.myPatients.totalPatients", { count: total })}
-						</div>
-					</div>
-
 					<DataTable
 						columns={columns}
 						data={patients}

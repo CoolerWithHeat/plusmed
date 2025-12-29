@@ -18,9 +18,9 @@ export default defineConfig({
 		biomePlugin(),
 	],
 	build: {
-			outDir: "build",
-			sourcemap: "inline",
-		},
+		outDir: "build",
+		sourcemap: "inline",
+	},
 
 	resolve: {
 		alias: {
