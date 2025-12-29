@@ -208,7 +208,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
                       <FormControl className="mb-5">
                         <Input
                           type="text"
-                          placeholder="Enter code"
+                          placeholder={t("auth.verfy_otp.placeholder")}
                           className="w-full text-start tracking-widest"
                           {...field}
                         />

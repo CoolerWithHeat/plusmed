@@ -1,4 +1,5 @@
 import React, { type SyntheticEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 import ReactCrop, {
   type Crop,
@@ -38,6 +39,7 @@ export function ImageCropper({
   selectedFile,
   setSelectedFile,
 }: ImageCropperProps) {
+  const { t } = useTranslation();
   const aspect = 1;
 
   const imgRef = React.useRef<HTMLImageElement | null>(null);
@@ -94,7 +96,7 @@ export function ImageCropper({
       setCroppedImage(croppedImageUrl);
       setDialogOpen(false);
     } catch {
-      alert("Something went wrong!");
+      alert(t("imageCropper.error"));
     }
   }
 
@@ -104,10 +106,10 @@ export function ImageCropper({
         <Avatar className="size-24 cursor-pointer ring-offset-2 ring-2 ring-slate-200">
           <AvatarImage
             src={croppedImage ? croppedImage : selectedFile?.preview}
-            alt="@shadcn"
+            alt={t("imageCropper.avatarAlt")}
             className="w-full h-full object-cover"
           />
-          <AvatarFallback>CN</AvatarFallback>
+          <AvatarFallback>{t("imageCropper.avatarFallback")}</AvatarFallback>
         </Avatar>
       </DialogTrigger>
       <DialogContent className="p-0 gap-0">
@@ -123,12 +125,12 @@ export function ImageCropper({
               <AvatarImage
                 ref={imgRef}
                 className="size-full rounded-none object-cover"
-                alt="Image Cropper Shell"
+                alt={t("imageCropper.imageAlt")}
                 src={selectedFile?.preview}
                 onLoad={onImageLoad}
               />
               <AvatarFallback className="size-full min-h-[460px] rounded-none">
-                Loading...
+                {t("imageCropper.loading")}
               </AvatarFallback>
             </Avatar>
           </ReactCrop>
@@ -145,12 +147,12 @@ export function ImageCropper({
               }}
             >
               <Trash2Icon className="mr-1.5 size-4" />
-              Cancel
+              {t("imageCropper.cancel")}
             </Button>
           </DialogClose>
           <Button type="submit" size={"sm"} className="w-fit" onClick={onCrop}>
             <CropIcon className="mr-1.5 size-4" />
-            Crop
+            {t("imageCropper.crop")}
           </Button>
         </DialogFooter>
       </DialogContent>
