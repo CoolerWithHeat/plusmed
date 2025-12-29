@@ -19,7 +19,7 @@ export const DoctorGeneral = () => {
       : [];
 
   return (
-    <>
+    <div>
       <div className="space-y-4">
         <h2 className="text-xl font-semibold font-montserrat">
           {t("dashboard.general.leader_doctors")}
@@ -30,6 +30,6 @@ export const DoctorGeneral = () => {
           onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
         />
       </div>
-    </>
+    </div>
   );
 };
