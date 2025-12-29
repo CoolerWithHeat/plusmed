@@ -1,6 +1,6 @@
+import type { IDocument } from "@/services/documents";
 import type { ReactNode } from "react";
 import GlobalPdfViewer from "../pdf-viewer";
-import type { IDocument } from "@/services/documents";
 import { Dialog, DialogContent, DialogTrigger } from "../ui/dialog";
 
 interface IParams {

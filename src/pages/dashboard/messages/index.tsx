@@ -116,12 +116,10 @@ export default function MessagesPage() {
 
 
   useEffect(() => {
-    if (!doctorId) return;
-
     const fetchMessages = async () => {
       try {
         const fetchedMessages = await mutateAsync({
-          toUserId: doctorId,
+          toUserId: doctorId as string,
           type: ChatVisibility.PRIVATE,
           size: 50,
           page: 0
