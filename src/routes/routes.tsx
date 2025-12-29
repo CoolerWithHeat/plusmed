@@ -283,100 +283,6 @@ export const applicationRoutes: RouteConfig[] = [
     layout: "auth",
   },
 
-<<<<<<< HEAD
-	// Dashboard routes - role based
-	{
-		path: "/dashboard/general",
-		element: <GeneralDashboardStats />,
-		roles: ["admin", "patient", "doctor"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/doctors",
-		element: <DoctorsPage />,
-		roles: ["admin", "patient", "doctor"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/feedbacks",
-		element: <FeedbacksPage />,
-		roles: ["admin", "doctor", "patient"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/doctors/:doctorId",
-		element: <DoctorInformationPage />,
-		roles: ["admin", "patient", "doctor"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/messages",
-		element: <MessagesPage />,
-		roles: ["admin", "doctor", "patient"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/credit-cards",
-		element: <CreditsCardsPage />,
-		roles: ["doctor", "admin", "patient"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/documents",
-		element: <Documents />,
-		roles: ["admin", "doctor", "patient"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/prescriptions",
-		element: <PrescriptionsPage />,
-		roles: ["patient", "admin"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/payment-history",
-		element: <PaymentHistoryPage />,
-		roles: ["patient", "doctor", "admin"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/payment-callback",
-		element: <PaymentCallbackPage />,
-		roles: ["patient", "doctor", "admin"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/appointment",
-		element: <MakeAppointmentPage />,
-		roles: ["patient", "doctor", "admin"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/my-patients",
-		element: <PatientsPage />,
-		roles: ["doctor", "admin"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-	{
-		path: "/dashboard/my-patients/:patientId",
-		element: <PatientInfoPage />,
-		roles: ["doctor", "admin"],
-		requiresAuth: true,
-		layout: "dashboard",
-	},
-=======
   // Dashboard routes - role based
   {
     path: "/dashboard/general",
@@ -430,7 +336,7 @@ export const applicationRoutes: RouteConfig[] = [
   {
     path: "/dashboard/prescriptions",
     element: <PrescriptionsPage />,
-    roles: ["doctor", "patient", "admin"],
+    roles: ["patient", "admin"],
     requiresAuth: true,
     layout: "dashboard",
   },
@@ -469,7 +375,6 @@ export const applicationRoutes: RouteConfig[] = [
     requiresAuth: true,
     layout: "dashboard",
   },
->>>>>>> 5463b17f82c4bea8ab0f33b0b0fa004e247c4525
 
   // Settings nested routes
   {
