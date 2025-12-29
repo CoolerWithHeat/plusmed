@@ -60,7 +60,7 @@ export function PatientHealthForm() {
 					delete res.message;
 					setLoggedInUser({ ...user, ...res })
 				},
-				onError: (err: any) => {
+				onError: (err) => {
 					toast.error(err.message);
 				},
 				onSettled: () => {

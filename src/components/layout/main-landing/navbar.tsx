@@ -84,11 +84,17 @@ export const Navbar = () => {
   }
 
   useEffect(() => {
-    setActiveIndex({
-      activetedIdx: location.pathname,
-      pointerActivatedIdx: null,
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setActiveIndex((prev) => {
+      if (prev.activetedIdx === location.pathname) return prev;
+
+      return {
+        activetedIdx: location.pathname,
+        pointerActivatedIdx: null,
+      };
     });
-  }, [location]);
+  }, [location.pathname]);
+
 
   return (
     <header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
@@ -155,7 +161,7 @@ export const Navbar = () => {
           </span>
 
           <nav className="hidden xl:flex gap-2">
-            {routeList.map((route: RouteProps, _idx) => (
+            {routeList.map((route: RouteProps) => (
               <motion.div
                 key={route.label}
                 className="relative"

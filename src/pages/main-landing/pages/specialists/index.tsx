@@ -108,7 +108,7 @@ const Specialists = () => {
         ? formatDateDDMMYYYY(new Date(queryParams?.date))
         : formatDateDDMMYYYY(today),
       page: Number(page),
-      specialityCode:
+      speciality:
         queryParams.profession && queryParams.profession.trim() !== ""
           ? [queryParams.profession]
           : [],

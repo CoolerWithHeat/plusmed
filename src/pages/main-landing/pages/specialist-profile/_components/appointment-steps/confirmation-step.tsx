@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
-import { userCards } from "@/mock-data";
 import type { TariffCard } from "@/services/docstors";
 import { PaymentCardCarousel } from "../_shared";
 import type { ICard, UserCard } from "../_shared/payment-card-carousel";
@@ -37,7 +36,6 @@ export function ConfirmationStep({
   setCurrentCardSlide,
   isTopUpDialogOpen,
   setIsTopUpDialogOpen,
-  cards = userCards,
   onContinue,
   onCancel,
 }: ConfirmationStepProps) {
