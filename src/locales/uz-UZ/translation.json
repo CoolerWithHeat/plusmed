@@ -28,6 +28,193 @@
     "home": "Bosh sahifa",
     "symptoms": "Alomatlar"
   },
+  "chatAssistant": {
+    "title": "Plusmed yordamchisi",
+    "greeting": "Salom! Bugun sizga qanday yordam bera olaman?",
+    "userQuestion": "Komponent kutubxonasi haqida savolim bor.",
+    "aiResponse": "Albatta! Men sizga yordam berishdan xursandman. Nima haqida bilmoqchisiz?",
+    "autoResponse": "Bu sizning xabaringizga avtomatik javob.",
+    "placeholder": "Xabaringizni kiriting...",
+    "send": "Yuborish"
+  },
+  "imageCropper": {
+    "error": "Nimadir noto'g'ri ketdi!",
+    "avatarAlt": "Foydalanuvchi avatari",
+    "avatarFallback": "CN",
+    "imageAlt": "Rasmni kesish",
+    "loading": "Yuklanmoqda...",
+    "cancel": "Bekor qilish",
+    "crop": "Kesish"
+  },
+  "pdfViewer": {
+    "tools": "Asboblar",
+    "zoomOut": "Kichraytirish",
+    "zoomIn": "Kattalashtirish",
+    "download": "Yuklab olish",
+    "fullscreen": "To'liq ekran",
+    "previousPage": "Oldingi sahifa",
+    "nextPage": "Keyingi sahifa",
+    "addCommentPlaceholder": "Izoh qo'shish",
+    "cancel": "Bekor qilish",
+    "save": "Saqlash",
+    "addNote": "Eslatma qo'shish",
+    "askAi": "Ai yordamchidan so'rash",
+    "chatWithAi": "AI bilan suhbatlash"
+  },
+  "notesSidebar": {
+    "title": "Eslatmalar",
+    "refreshNotes": "Eslatmalarni yangilash",
+    "closeSidebar": "Yon panelni yopish",
+    "searchPlaceholder": "Eslatmalarni qidirish...",
+    "noNotesFound": "Qidiruvingizga mos eslatma topilmadi",
+    "clearSearch": "Qidiruvni tozalash",
+    "noNotesYet": "Eslatmalar mavjud emas",
+    "addNoteInstruction": "Matnni belgilab eslatma qo'shingiz mumkun",
+    "page": "Sahifa",
+    "deleteNote": "Eslatmani o'chirish"
+  },
+  "emptyContent": {
+    "noDataFound": "Maʼlumotlar roʻyxati topilmadi",
+    "noDataAdded": "Siz hali hech qanday malumot qo'shmagansiz"
+  },
+  "carousel": {
+    "previousSlide": "Oldingi slayd",
+    "nextSlide": "Keyingi slayd"
+  },
+  "credenza": {
+    "dialogContent": "Muloqot oynasi tarkibi",
+    "screenReaderDescription": "Bu ekran o'qish dasturlari uchun yashirin tavsif."
+  },
+  "dialog": {
+    "close": "Yopish"
+  },
+  "clipboard": {
+    "textCopied": "Matn buferga nusxalandi!",
+    "copyFailed": "Matnni nusxalab bo'lmadi. Iltimos, qaytadan urinib ko'ring."
+  },
+  "switchView": {
+    "default": "Standart",
+    "withLabel": "Yorliq bilan",
+    "disabled": "O'chirilgan",
+    "colors": "Ranglar",
+    "sizes": "O'lchamlar",
+    "controlled": "Boshqariladigan",
+    "enableFeature": "Funksiyani yoqish"
+  },
+  "numberInput": {
+    "title": "Raqam kiritish",
+    "withMinMax": "Minimum = 10 va maksimum = 100 bilan",
+    "enterNumber": "Raqam kiriting",
+    "withSuffixPrefix": "Suffiks va prefiks bilan",
+    "amount": "Miqdor",
+    "withDecimals": "O'nli raqamlar bilan (decimalScale = 2)",
+    "enterDecimalNumber": "O'nli raqam kiriting",
+    "withStepper": "Qadam = 5 bilan",
+    "stepBy5": "5 qadam",
+    "withFormatting": "Minglik ajratuvchi formatlash bilan",
+    "formatting": "Formatlash"
+  },
+  "inputView": {
+    "default": "Standart",
+    "disabled": "O'chirilgan",
+    "withLabel": "Yorliq bilan",
+    "withButton": "Tugma bilan",
+    "withAdornments": "Bezaklar bilan",
+    "withHelperText": "Yordam matni bilan",
+    "withErrorMessage": "Xato xabari bilan",
+    "withForm": "Forma bilan",
+    "fileInput": "Fayl tanlash",
+    "withBackground": "Fon bilan",
+    "rows": "Qatorlar",
+    "controlled": "Boshqariladigan",
+    "email": "Elektron pochta",
+    "emailPlaceholder": "Elektron pochta",
+    "password": "Parol",
+    "passwordPlaceholder": "Parol",
+    "subscribe": "Obuna bo'lish",
+    "logIn": "Kirish",
+    "emailAddress": "Elektron pochta manzili",
+    "neverShareEmail": "Biz sizning elektron pochtangizni hech qachon hech kim bilan bo'lishmizmaymiz.",
+    "invalidEmail": "Bu elektron pochta manzili noto'g'ri.",
+    "enterYourEmail": "Elektron pochtangizni kiriting",
+    "submit": "Yuborish",
+    "profilePicture": "Profil rasmi",
+    "message": "Xabar",
+    "typeYourMessageHere": "Xabaringizni bu yerga yozing.",
+    "messageCopiedToSupport": "Xabaringiz qo'llab-quvvatlash guruhiga yuboriladi."
+  },
+  "maskInput": {
+    "phoneNumber": "Telefon raqami",
+    "enterPhoneNumber": "Telefon raqamingizni kiriting",
+    "enterPhoneWithAreaCode": "Telefon raqamingizni kod bilan kiriting",
+    "birthDate": "Tug'ilgan sana",
+    "enterBirthDate": "Tug'ilgan sanangizni kiriting",
+    "currency": "Valyuta",
+    "currencyPlaceholder": "$0.00",
+    "enterCurrency": "Valyutani kiriting",
+    "currencyGerman": "Valyuta (Nemis)",
+    "euroPlaceholder": "0,00 €",
+    "creditCard": "Kredit karta",
+    "enterCreditCard": "Kredit karta raqamingizni kiriting",
+    "percentage": "Foiz",
+    "percentagePlaceholder": "0.00%",
+    "enterPercentage": "Foizni kiriting",
+    "ratingView": "Reyting ko'rinishi",
+    "default": "Standart"
+  },
+  "tasks": {
+    "updateStatus": "Holatni yangilash",
+    "updatePriority": "Muhimlikni yangilash",
+    "exportTasks": "Vazifalarni eksport qilish",
+    "deleteSelectedTasks": "Tanlangan vazifalarni o'chirish",
+    "updatingStatus": "Holat yangilanmoqda...",
+    "updatingPriority": "Muhimlik yangilanmoqda...",
+    "exportingTasks": "Vazifalar eksport qilinmoqda...",
+    "statusUpdated": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
+    "statusUpdatedPlural": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
+    "priorityUpdated": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
+    "priorityUpdatedPlural": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
+    "exported": "{count} ta vazifa CSV formatida eksport qilindi",
+    "exportedPlural": "{count} ta vazifa CSV formatida eksport qilindi",
+    "error": "Xatolik",
+    "openMenu": "Menyuni ochish",
+    "edit": "Tahrirlash",
+    "makeACopy": "Nusxa yaratish",
+    "favorite": "Sevimliga qo'shish",
+    "labels": "Teglar",
+    "delete": "O'chirish",
+    "filterByTitleOrId": "Sarlavha yoki ID bo'yicha filtrlash...",
+    "status": "Holat",
+    "priority": "Muhimlik",
+    "noResults": "Natija topilmadi.",
+    "confirmWord": "O'CHIRISH",
+    "typeToConfirm": "Tasdiqlash uchun \"{word}\" deb yozing.",
+    "deletingTasks": "Vazifalar o'chirilmoqda...",
+    "deletedTask": "{count} ta vazifa o'chirildi",
+    "deletedTasks": "{count} ta vazifa o'chirildi",
+    "deleteTasksTitle": "{count} ta vazifani o'chirish",
+    "deleteTasksPlural": "{count} ta vazifani o'chirish",
+    "deleteConfirmMessage": "Tanlangan vazifalarni o'chirishni xohlaysizmi?",
+    "actionCannotBeUndone": "Bu amalni bekor qilib bo'lmaydi.",
+    "confirmByTyping": "\"{word}\" deb yozib tasdiqlang:",
+    "typeToConfirmPlaceholder": "Tasdiqlash uchun \"{word}\" deb yozing.",
+    "warning": "Ogohlantirish!",
+    "operationCannotBeRolledBack": "Ehtiyot bo'ling, bu operatsiyani qaytarib bo'lmaydi."
+  },
+  "fileUpload": {
+    "charterRequired": "Ustav (Majburiy)",
+    "dragAndDropReplace": "Sudrab tashlang yoki almashtirish uchun bosing",
+    "uploadFile": "Yuklash ",
+    "aFile": "fayl",
+    "files": "fayllar",
+    "dragAndDrop": "Sudrab tashlang yoki yuklash uchun bosing",
+    "accepts": "Qabul qiladi",
+    "between": "orasida",
+    "and": "va",
+    "atLeast": "kamida",
+    "lessThan": "dan kam",
+    "more": "yana"
+  },
   "actions": {
     "login": "Kirish",
     "sign-up": "Roʻyxatdan oʻtish"
@@ -44,6 +231,36 @@
     "user": "Foydalanuvchi",
     "leader": "Lider",
     "yil": "yil",
+    "copied": "Buferga nusxalandi",
+    "processing": "Qayta ishlanmoqda...",
+    "yes": "Ha",
+    "no": "Yo'q",
+    "openMenu": "Menyuni ochish",
+    "navigationMenu": "Navigatsiya menyusi",
+    "navigationDescription": "Siz havolalar ustiga bosish orqali bu erda harakat qilishingiz mumkin",
+    "more": "Ko'proq",
+    "dataTable": {
+      "selected": "tanlangan",
+      "clearSelection": "Tanlovni tozalash",
+      "bulkActionsAvailable": "Ommaviy amallar paneli mavjud",
+      "asc": "O'sish tartibida",
+      "desc": "Kamayish tartibida",
+      "hide": "Yashirish",
+      "noResults": "Natijalar topilmadi.",
+      "clearFilters": "Filtrlarni tozalash",
+      "page": "Sahifa",
+      "of": "dan",
+      "rowsPerPage": "Sahifadagi qatorlar",
+      "goToFirstPage": "Birinchi sahifaga o'tish",
+      "goToPreviousPage": "Oldingi sahifaga o'tish",
+      "goToPage": "Sahifaga o'tish",
+      "goToNextPage": "Keyingi sahifaga o'tish",
+      "goToLastPage": "Oxirgi sahifaga o'tish",
+      "filter": "Filtr...",
+      "reset": "Qayta tiklash",
+      "view": "Ko'rinish",
+      "toggleColumns": "Ustunlarni almashtirish"
+    },
     "months": {
       "jan": "Yan",
       "feb": "Fev",
@@ -1247,7 +1464,12 @@
       "createAccaunt": "Akkaunt yaratish",
       "or": "yoki",
       "loginWithGoogle": "Google bilan ro'yxatdan o'tish",
-      "loginWithApple": "Apple bilan ro'yxatdan o'tish"
+      "loginWithApple": "Apple bilan ro'yxatdan o'tish",
+      "invalidPhoneNumber": "Noto'g'ri telefon raqam",
+      "userNotRegistered": "Foydalanuvchi ro'yxatdan o'tmagan",
+      "doctorNotRegistered": "Shifokor ro'yxatdan o'tmagan",
+      "deviceNotVerified": "Qurilma tasdiqlanmagan",
+      "failedToLogin": "Kirishda xatolik yuz berdi"
     },
     "register": {
       "title": "Ro'yxatdan o'tish",
@@ -1260,7 +1482,13 @@
       "or": "yoki",
       "loginWithGoogle": "Google bilan ro'yxatdan o'tish",
       "loginWithApple": "Apple bilan ro'yxatdan o'tish",
-      "registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish"
+      "registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish",
+      "registerButton": "Ro'yxatdan o'tish",
+      "invalidPhoneNumber": "Noto'g'ri telefon raqam",
+      "userAlreadyHasAccount": "Foydalanuvchi allaqachon akkauntga ega",
+      "tooManySendRequests": "Juda ko'p yuborish so'rovlari",
+      "deviceNotVerified": "Qurilma tasdiqlanmagan",
+      "registerError": "Ro'yxatdan o'tishda xatolik!"
     },
     "register_by_doctor": {
       "fullname": "To'liq ism sharif",
@@ -1290,14 +1518,18 @@
         "Tasdiqlash kodi",
         " raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
       ],
+      "placeholder": "Kodni kiriting",
       "expatriateTime": "Amal qilish vaqti: ",
       "verify_button": "Tasdiqlash",
       "resend_code": "Kodni qayta yuborish",
       "code_resent": "Kod qayta yuborildi",
-      "resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi"
+      "resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi",
+      "require_otp": "Tasdiqlash kodi talab qilinadi",
+      "otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
     },
     "validators": {
-      "requiredPhone": "Telefon raqam kiritilmagan."
+      "requiredPhone": "Telefon raqam kiritilmagan.",
+      "requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
     }
   }
 }
