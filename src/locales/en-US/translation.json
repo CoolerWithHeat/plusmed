@@ -507,14 +507,15 @@
       }
     },
     "faq": {
-      "aboutXMed": {
+      "title": "FAQ",
+      "aboutPlusMed": {
         "question": "Is PlusMed a clinic?",
         "answer": "No, it's an online platform that delivers medical services and doctor consultations remotely via chat or video communication."
       },
       "onlineConsultation": {
         "question": "What is online medical consultation?",
         "description": "Online medical consultation is a new service that can be downloaded to your phone through Play Market or AppStore.",
-        "details": "Using the Xmed app, you can get online video consultations with doctors from clinics in Uzbekistan and foreign countries without leaving your home!",
+        "details": "Using the PlusMed app, you can get online video consultations with doctors from clinics in Uzbekistan and foreign countries without leaving your home!",
         "doctorProcess": "If you feel unwell, the doctor will ask about your illness and provide specific recommendations: what tests to take, which specialist to contact, what to prepare before visiting a doctor.",
         "documents": "If you have previous examination results or other medical documents, the doctor will review them and provide assistance."
       },
@@ -538,8 +539,8 @@
       "pricing": {
         "question": "How much does an online consultation through PlusMed cost and how is payment made?",
         "minutePrice": "Each doctor's profile shows the price per minute of consultation.",
-        "paymentMethod": "You top up your Xmed online discount card via PayMe, Click, or Paynet and pay according to the duration of your conversation with the doctor.",
-        "importantNote": "If you make payment not through the Xmed discount card, but through your personal card — the system will automatically charge you for 10 minutes."
+        "paymentMethod": "You top up your PlusMed online discount card via PayMe, Click, or Paynet and pay according to the duration of your conversation with the doctor.",
+        "importantNote": "If you make payment not through the PlusMed discount card, but through your personal card — the system will automatically charge you for 10 minutes."
       },
       "availability": {
         "question": "In which regions does the platform operate?",
