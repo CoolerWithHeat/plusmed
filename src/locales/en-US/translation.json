@@ -1428,10 +1428,13 @@
 		"feedbacks": "My Feedbacks",
 		"my-patients": "My Patients"
 	},
+<<<<<<< HEAD
+=======
 	"breadcrumbs": {
 		"home": "Home",
 		"symptoms": "Symptoms"
 	},
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 	"common": {
 		"loading": "Loading...",
 		"cancel": "Cancel",
@@ -1442,6 +1445,39 @@
 		"close": "Close",
 		"signOut": "Sign out",
 		"user": "User",
+<<<<<<< HEAD
+		"copied": "Copied to clipboard",
+		"processing": "Processing...",
+		"yes": "Yes",
+		"no": "No",
+		"openMenu": "Open menu",
+		"navigationMenu": "Navigation menu",
+		"navigationDescription": "You can navigate here by clicking on the links",
+		"more": "More",
+		"dataTable": {
+			"selected": "selected",
+			"clearSelection": "Clear selection",
+			"bulkActionsAvailable": "Bulk actions toolbar is available",
+			"asc": "Asc",
+			"desc": "Desc",
+			"hide": "Hide",
+			"noResults": "No results found.",
+			"clearFilters": "Clear filters",
+			"page": "Page",
+			"of": "of",
+			"rowsPerPage": "Rows per page",
+			"goToFirstPage": "Go to first page",
+			"goToPreviousPage": "Go to previous page",
+			"goToPage": "Go to page",
+			"goToNextPage": "Go to next page",
+			"goToLastPage": "Go to last page",
+			"filter": "Filter...",
+			"reset": "Reset",
+			"view": "View",
+			"toggleColumns": "Toggle columns"
+		},
+=======
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 		"search": {
 			"clearSearch": "Clear Search",
 			"clinicPlaceholder": "Search clinic"
@@ -1495,6 +1531,196 @@
 			}
 		}
 	},
+<<<<<<< HEAD
+	"chatAssistant": {
+		"title": "Plusmed assistant",
+		"greeting": "Hello! How can I help you today?",
+		"userQuestion": "I have a question about the component library.",
+		"aiResponse": "Sure! I'd be happy to help. What would you like to know?",
+		"autoResponse": "This is an AI response to your message.",
+		"placeholder": "Type your message...",
+		"send": "Send"
+	},
+	"imageCropper": {
+		"error": "Something went wrong!",
+		"avatarAlt": "User avatar",
+		"avatarFallback": "CN",
+		"imageAlt": "Image Cropper Shell",
+		"loading": "Loading...",
+		"cancel": "Cancel",
+		"crop": "Crop"
+	},
+	"pdfViewer": {
+		"tools": "Tools",
+		"zoomOut": "Zoom Out",
+		"zoomIn": "Zoom In",
+		"download": "Download",
+		"fullscreen": "Fullscreen",
+		"previousPage": "Previous Page",
+		"nextPage": "Next Page",
+		"addCommentPlaceholder": "Add a comment",
+		"cancel": "Cancel",
+		"save": "Save",
+		"addNote": "Add note",
+		"askAi": "Ask AI assistant",
+		"chatWithAi": "Chat with AI"
+	},
+	"notesSidebar": {
+		"title": "Notes",
+		"refreshNotes": "Refresh notes",
+		"closeSidebar": "Close sidebar",
+		"searchPlaceholder": "Search notes...",
+		"noNotesFound": "No notes found matching your search",
+		"clearSearch": "Clear search",
+		"noNotesYet": "No notes yet",
+		"addNoteInstruction": "Select text to add a note",
+		"page": "Page",
+		"deleteNote": "Delete note"
+	},
+	"emptyContent": {
+		"noDataFound": "No data found",
+		"noDataAdded": "You haven't added any data yet"
+	},
+	"carousel": {
+		"previousSlide": "Previous slide",
+		"nextSlide": "Next slide"
+	},
+	"credenza": {
+		"dialogContent": "Dialog Content",
+		"screenReaderDescription": "This is a hidden description for screen readers."
+	},
+	"dialog": {
+		"close": "Close"
+	},
+	"clipboard": {
+		"textCopied": "Text copied to clipboard!",
+		"copyFailed": "Failed to copy text. Please try again."
+	},
+	"switchView": {
+		"default": "Default",
+		"withLabel": "With label",
+		"disabled": "Disabled",
+		"colors": "Colors",
+		"sizes": "Sizes",
+		"controlled": "Controlled",
+		"enableFeature": "Enable Feature"
+	},
+	"numberInput": {
+		"title": "Number input",
+		"withMinMax": "With min = 10 and max = 100",
+		"enterNumber": "Enter number",
+		"withSuffixPrefix": "With suffix and prefix",
+		"amount": "Amount",
+		"withDecimals": "With decimals (decimalScale = 2)",
+		"enterDecimalNumber": "Enter decimal number",
+		"withStepper": "With stepper = 5",
+		"stepBy5": "Step by 5",
+		"withFormatting": "With formatting for thousand separator",
+		"formatting": "Formatting"
+	},
+	"inputView": {
+		"default": "Default",
+		"disabled": "Disabled",
+		"withLabel": "With label",
+		"withButton": "With button",
+		"withAdornments": "With adornments",
+		"withHelperText": "With helper text",
+		"withErrorMessage": "With error message",
+		"withForm": "With form",
+		"fileInput": "File input",
+		"withBackground": "With background",
+		"rows": "Rows",
+		"controlled": "Controlled",
+		"email": "Email",
+		"emailPlaceholder": "Email",
+		"password": "Password",
+		"passwordPlaceholder": "Password",
+		"subscribe": "Subscribe",
+		"logIn": "Log In",
+		"emailAddress": "Email Address",
+		"neverShareEmail": "We'll never share your email with anyone else.",
+		"invalidEmail": "This email is invalid.",
+		"enterYourEmail": "Enter your email",
+		"submit": "Submit",
+		"profilePicture": "Profile Picture",
+		"message": "Message",
+		"typeYourMessageHere": "Type your message here.",
+		"messageCopiedToSupport": "Your message will be copied to the support team."
+	},
+	"maskInput": {
+		"phoneNumber": "Phone number",
+		"enterPhoneNumber": "Enter your phone number",
+		"enterPhoneWithAreaCode": "Enter your phone number with area code",
+		"birthDate": "Birth date",
+		"enterBirthDate": "Enter your birth date",
+		"currency": "Currency",
+		"currencyPlaceholder": "$0.00",
+		"enterCurrency": "Enter your currency",
+		"currencyGerman": "Currency (German)",
+		"euroPlaceholder": "0,00 €",
+		"creditCard": "Credit card",
+		"enterCreditCard": "Enter your credit card number",
+		"percentage": "Percentage",
+		"percentagePlaceholder": "0.00%",
+		"enterPercentage": "Enter a percentage",
+		"ratingView": "Raiting View",
+		"default": "Default"
+	},
+	"tasks": {
+		"updateStatus": "Update status",
+		"updatePriority": "Update priority",
+		"exportTasks": "Export tasks",
+		"deleteSelectedTasks": "Delete selected tasks",
+		"updatingStatus": "Updating status...",
+		"updatingPriority": "Updating priority...",
+		"exportingTasks": "Exporting tasks...",
+		"statusUpdated": "Status updated to \"{status}\" for {count} task",
+		"statusUpdatedPlural": "Status updated to \"{status}\" for {count} tasks",
+		"priorityUpdated": "Priority updated to \"{priority}\" for {count} task",
+		"priorityUpdatedPlural": "Priority updated to \"{priority}\" for {count} tasks",
+		"exported": "Exported {count} task to CSV",
+		"exportedPlural": "Exported {count} tasks to CSV",
+		"error": "Error",
+		"openMenu": "Open menu",
+		"edit": "Edit",
+		"makeACopy": "Make a copy",
+		"favorite": "Favorite",
+		"labels": "Labels",
+		"delete": "Delete",
+		"filterByTitleOrId": "Filter by title or ID...",
+		"status": "Status",
+		"priority": "Priority",
+		"noResults": "No results.",
+		"confirmWord": "DELETE",
+		"typeToConfirm": "Please type \"{word}\" to confirm.",
+		"deletingTasks": "Deleting tasks...",
+		"deletedTask": "Deleted {count} task",
+		"deletedTasks": "Deleted {count} tasks",
+		"deleteTasksTitle": "Delete {count} task",
+		"deleteTasksPlural": "Delete {count} tasks",
+		"deleteConfirmMessage": "Are you sure you want to delete the selected tasks?",
+		"actionCannotBeUndone": "This action cannot be undone.",
+		"confirmByTyping": "Confirm by typing \"{word}\":",
+		"typeToConfirmPlaceholder": "Type \"{word}\" to confirm.",
+		"warning": "Warning!",
+		"operationCannotBeRolledBack": "Please be careful, this operation can not be rolled back."
+	},
+	"fileUpload": {
+		"charterRequired": "Charter (Required)",
+		"dragAndDropReplace": "Drag and drop or click to replace",
+		"uploadFile": "Upload ",
+		"aFile": "a file",
+		"files": "files",
+		"dragAndDrop": "Drag and drop or click to upload",
+		"accepts": "Accepts",
+		"between": "between",
+		"and": "and",
+		"atLeast": "at least",
+		"lessThan": "less than",
+		"more": "more"
+	},
+=======
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 	"actions": {
 		"login": "Log In",
 		"sign-up": "Sign up"
@@ -1698,14 +1924,23 @@
 			}
 		},
 		"faq": {
+<<<<<<< HEAD
+			"title": "FAQ",
+			"aboutPlusMed": {
+=======
 			"aboutXMed": {
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 				"question": "Is PlusMed a clinic?",
 				"answer": "No, it's an online platform that delivers medical services and doctor consultations remotely via chat or video communication."
 			},
 			"onlineConsultation": {
 				"question": "What is online medical consultation?",
 				"description": "Online medical consultation is a new service that can be downloaded to your phone through Play Market or AppStore.",
+<<<<<<< HEAD
+				"details": "Using the PlusMed app, you can get online video consultations with doctors from clinics in Uzbekistan and foreign countries without leaving your home!",
+=======
 				"details": "Using the Xmed app, you can get online video consultations with doctors from clinics in Uzbekistan and foreign countries without leaving your home!",
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 				"doctorProcess": "If you feel unwell, the doctor will ask about your illness and provide specific recommendations: what tests to take, which specialist to contact, what to prepare before visiting a doctor.",
 				"documents": "If you have previous examination results or other medical documents, the doctor will review them and provide assistance."
 			},
@@ -1729,8 +1964,13 @@
 			"pricing": {
 				"question": "How much does an online consultation through PlusMed cost and how is payment made?",
 				"minutePrice": "Each doctor's profile shows the price per minute of consultation.",
+<<<<<<< HEAD
+				"paymentMethod": "You top up your PlusMed online discount card via PayMe, Click, or Paynet and pay according to the duration of your conversation with the doctor.",
+				"importantNote": "If you make payment not through the PlusMed discount card, but through your personal card — the system will automatically charge you for 10 minutes."
+=======
 				"paymentMethod": "You top up your Xmed online discount card via PayMe, Click, or Paynet and pay according to the duration of your conversation with the doctor.",
 				"importantNote": "If you make payment not through the Xmed discount card, but through your personal card — the system will automatically charge you for 10 minutes."
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 			},
 			"availability": {
 				"question": "In which regions does the platform operate?",
@@ -2146,6 +2386,9 @@
 			"close-button": "Close",
 			"error": "Error messages during loading",
 			"notSimtoms": "There are no symptoms for this letter.",
+<<<<<<< HEAD
+			"loading-alphabet": "Loading alphabet..."
+=======
 			"loading-alphabet": "Loading alphabet...",
 			"doctors": "Doctors by Specialty",
 			"no-doctors": "No doctors found",
@@ -2153,6 +2396,7 @@
 			"no-symptoms-found": "No symptoms found for this letter",
 			"specialties-title": "Doctor Specialties",
 			"loading": "Loading..."
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 		}
 	},
 	"dashboard": {
@@ -2426,8 +2670,48 @@
 			}
 		},
 		"feedbacks": {
+<<<<<<< HEAD
+			"patient_name": "Patient name",
+			"doctor_name": "Doctor name",
+			"rating": "Rating",
+			"feedback_text": "Review",
+			"created_date": "Created date",
+			"empty_title": "No comments found.",
+			"empty_description": "You don't have any comments yet.",
+			"public_feedbacks": "Public feedbacks"
+		},
+		"myDocuments": {
+			"documentName": "Document name",
+			"enter_document_name": "Enter document name",
+			"addDocument": "Add document",
+			"onlyDocumentAcceptFilesCanUpload": "Only images and PDF files are accepted",
+			"title": "My Documents",
+			"add": "Add",
+			"reset": "Reset",
+			"document": "Document",
+			"documentName_column": "Document name",
+			"documentAddedSuccess": "Document successfully added.",
+			"documentAddedError": "Error uploading document. Please try again!",
+			"fileAccepted": "File accepted successfully.",
+			"fileError": "Error accepting file.",
+			"documentDeletedSuccess": "Document successfully deleted.",
+			"doctorNotFound": "Doctor not found"
+		},
+		"messages": {
+			"conversations": "Conversations",
+			"searchPlaceholder": "Search messages...",
+			"noConversations": "No conversations yet",
+			"typeMessage": "Type a message...",
+			"send": "Send"
+		},
+		"visits": {
+			"title": "Visits",
+			"noVisits": "No visits yet",
+			"noVisitsDescription": "You don't have any visits history"
+=======
 			"empty_title": "No comments found.",
 			"empty_description": "You don't have any comments yet."
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 		}
 	},
 	"creditCards": {
@@ -2561,7 +2845,16 @@
 			"createAccaunt": "Create an account",
 			"or": "or",
 			"loginWithGoogle": "Continue with Google",
+<<<<<<< HEAD
+			"loginWithApple": "Continue with Apple",
+			"invalidPhoneNumber": "Invalid phone number",
+			"userNotRegistered": "User not registered",
+			"doctorNotRegistered": "Doctor not registered",
+			"deviceNotVerified": "Device not verified",
+			"failedToLogin": "Failed to login"
+=======
 			"loginWithApple": "Continue with Apple"
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 		},
 		"register": {
 			"title": "Register",
@@ -2574,7 +2867,17 @@
 			"or": "or",
 			"loginWithGoogle": "Sign up with Google",
 			"loginWithApple": "Sign up with Apple",
+<<<<<<< HEAD
+			"registerAcDoctor": "Register as doctor",
+			"registerButton": "Register",
+			"invalidPhoneNumber": "Invalid phone number",
+			"userAlreadyHasAccount": "User already has an account",
+			"tooManySendRequests": "Too many send requests",
+			"deviceNotVerified": "Device not verified",
+			"registerError": "Registration error!"
+=======
 			"registerAcDoctor": "Register as doctor"
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 		},
 		"register_by_doctor": {
 			"fullname": "Full name",
@@ -2588,150 +2891,153 @@
 			"password_reset": "Confirm password",
 			"select_an_expert_options": "Select",
 			"fee": "Doctor's registration fee",
+<<<<<<< HEAD
+=======
 >>>>>>> src/locales/en-US/translation.json
+>>>>>>> 15a9fc153f8289b70dae73410c2bb4f2fc56f02b
 
-      "fullname_required": "Enter full name",
-      "phone_required": "Enter phone number",
-      "specialization_required": "Select specialization",
-      "password_required": "Enter password",
-      "confirm_password_required": "Enter password again",
-      "date": "Select date of birth",
-      "specialization_max": "Maximum 5 specializations",
-      "passwords_do_not_match": "Passwords do not match"
-    },
-    "verfy_otp": {
-      "title": "Verify code",
-      "text": [
-        "Verification code",
-        " was sent to your number. Please enter the code below."
-      ],
-      "placeholder": "Enter code",
-      "expatriateTime": "Expiration time:",
-      "verify_button": "Verify",
-      "resend_code": "Resend code",
-      "code_resent": "Code resent",
-      "resend_failed": "Resend failed",
-      "require_otp": "Verification code is required",
-      "otp_min_length": "Verification code must be at least 4 characters"
-    },
-    "validators": {
-      "requiredPhone": "Phone number not entered"
-    }
-  },
-  "company-registration": {
-    "title": "Company Registration",
-    "companyType": {
-      "label": "Select company type",
-      "placeholder": "Select company type",
-      "clinics": "Clinics",
-      "pharmacies": "Pharmacies"
-    },
-    "companyName": {
-      "label": "Company",
-      "placeholder": "Company Name"
-    },
-    "heading": {
-      "label": "Heading / Slogan",
-      "placeholder": "Write a headline / slogan"
-    },
-    "website": {
-      "label": "Website Address",
-      "placeholder": "example.com"
-    },
-    "officeAddress": {
-      "label": "Office Address",
-      "placeholder": "Write a office Address"
-    },
-    "businessHours": {
-      "title": "Business Hours",
-      "from": "From",
-      "to": "To",
-      "error": "Opening time must be before closing time"
-    },
-    "phoneNumber": {
-      "label": "Phone Number"
-    },
-    "email": {
-      "label": "Enter your email",
-      "description": "Email will be used for account notifications and communications"
-    },
-    "legalInfo": {
-      "title": "Legal Information",
-      "inn": "INN (Tax Identification Number)",
-      "ogrn": "OGRN (Primary State Registration Number)",
-      "legalName": "Legal Name",
-      "placeholderLegalName": "e.g., ООО \"Company Name\"",
-      "placeholderINN": "NNNNXXXXXXXXCC",
-      "placeholderOGRN": "1147847423899"
-    },
-    "button": {
-      "UploadCer": "Upload Certificates",
-      "UploadLogo": "Upload Logo"
-    },
-    "description": {
-      "label": "Description",
-      "placeholder": "Provide a brief description of your company, products, and services"
-    },
-    "terms": {
-      "agreeStart": "I agree to ",
-      "agreeFinish": "the processing of personal data"
-    },
-    "actions": {
-      "submit": "Create Company Profile",
-      "submitting": "Creating..."
-    },
-    "messages": {
-      "success": "Company profile created successfully!",
-      "error": "Failed to create company profile. Please try again"
-    },
-    "error": {
-      "companyTypeRequired": "Company type is required",
-      "companyNameMin": "Company name must be at least 2 characters",
-      "headingOptional": "Heading",
-      "websiteInvalid": "Please enter a valid URL",
-      "officeAddressMin": "Office address must be at least 5 characters",
-      "phoneInvalid": "Phone number is invalid",
-      "emailInvalid": "Please enter a valid email address",
-      "innMin": "INN must be at least 10 digits",
-      "innMax": "INN must not exceed 12 digits",
-      "ogrnMin": "OGRN must be at least 13 digits",
-      "legalNameMin": "Legal name must be at least 2 characters",
-      "descriptionMin": "Description must be at least 20 characters",
-      "acceptTermsRequired": "You must accept the terms and conditions"
-    }
-  },
-  "contacts-page": {
-    "breadcrumb": {
-      "home": "Home",
-      "contacts": "Contacts"
-    },
-    "title": "Contacts",
-    "support-center": {
-      "title": "Support Center",
-      "description": "Open daily from 9:00 AM to 6:00 PM. Helps with organizing and paying for online consultations on the website, and answers questions about medicines and services"
-    },
-    "info": {
-      "address": {
-        "title": "Address",
-        "value": "Uzbekistan, Tashkent city, Yashnobod district, Sarbon street 1A. Landmark: GARNET Hotel"
-      },
-      "phone": {
-        "title": "Phone Number"
-      },
-      "email": {
-        "title": "Email"
-      },
-      "working-hours": {
-        "title": "Working Hours",
-        "value": "Monday-Friday, 09:00-18:00"
-      },
-      "company": {
-        "title": "Information about \"TeleDoctor\" LLC",
-        "account": "Account: 20208 000 0 05400719 001",
-        "bank": "Bank: \"Milliy bank\" Olmazor branch",
-        "mfo-inn": "MFO: 00876 INN: 308561903",
-        "oked": "OKED: 86900"
-      }
-    }
-  }
+			"fullname_required": "Enter full name",
+			"phone_required": "Enter phone number",
+			"specialization_required": "Select specialization",
+			"password_required": "Enter password",
+			"confirm_password_required": "Enter password again",
+			"date": "Select date of birth",
+			"specialization_max": "Maximum 5 specializations",
+			"passwords_do_not_match": "Passwords do not match"
+		},
+		"verfy_otp": {
+			"title": "Verify code",
+			"text": [
+				"Verification code",
+				" was sent to your number. Please enter the code below."
+			],
+			"placeholder": "Enter code",
+			"expatriateTime": "Expiration time:",
+			"verify_button": "Verify",
+			"resend_code": "Resend code",
+			"code_resent": "Code resent",
+			"resend_failed": "Resend failed",
+			"require_otp": "Verification code is required",
+			"otp_min_length": "Verification code must be at least 4 characters"
+		},
+		"validators": {
+			"requiredPhone": "Phone number not entered"
+		}
+	},
+	"company-registration": {
+		"title": "Company Registration",
+		"companyType": {
+			"label": "Select company type",
+			"placeholder": "Select company type",
+			"clinics": "Clinics",
+			"pharmacies": "Pharmacies"
+		},
+		"companyName": {
+			"label": "Company",
+			"placeholder": "Company Name"
+		},
+		"heading": {
+			"label": "Heading / Slogan",
+			"placeholder": "Write a headline / slogan"
+		},
+		"website": {
+			"label": "Website Address",
+			"placeholder": "example.com"
+		},
+		"officeAddress": {
+			"label": "Office Address",
+			"placeholder": "Write a office Address"
+		},
+		"businessHours": {
+			"title": "Business Hours",
+			"from": "From",
+			"to": "To",
+			"error": "Opening time must be before closing time"
+		},
+		"phoneNumber": {
+			"label": "Phone Number"
+		},
+		"email": {
+			"label": "Enter your email",
+			"description": "Email will be used for account notifications and communications"
+		},
+		"legalInfo": {
+			"title": "Legal Information",
+			"inn": "INN (Tax Identification Number)",
+			"ogrn": "OGRN (Primary State Registration Number)",
+			"legalName": "Legal Name",
+			"placeholderLegalName": "e.g., ООО \"Company Name\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
+		},
+		"button": {
+			"UploadCer": "Upload Certificates",
+			"UploadLogo": "Upload Logo"
+		},
+		"description": {
+			"label": "Description",
+			"placeholder": "Provide a brief description of your company, products, and services"
+		},
+		"terms": {
+			"agreeStart": "I agree to ",
+			"agreeFinish": "the processing of personal data"
+		},
+		"actions": {
+			"submit": "Create Company Profile",
+			"submitting": "Creating..."
+		},
+		"messages": {
+			"success": "Company profile created successfully!",
+			"error": "Failed to create company profile. Please try again"
+		},
+		"error": {
+			"companyTypeRequired": "Company type is required",
+			"companyNameMin": "Company name must be at least 2 characters",
+			"headingOptional": "Heading",
+			"websiteInvalid": "Please enter a valid URL",
+			"officeAddressMin": "Office address must be at least 5 characters",
+			"phoneInvalid": "Phone number is invalid",
+			"emailInvalid": "Please enter a valid email address",
+			"innMin": "INN must be at least 10 digits",
+			"innMax": "INN must not exceed 12 digits",
+			"ogrnMin": "OGRN must be at least 13 digits",
+			"legalNameMin": "Legal name must be at least 2 characters",
+			"descriptionMin": "Description must be at least 20 characters",
+			"acceptTermsRequired": "You must accept the terms and conditions"
+		}
+	},
+	"contacts-page": {
+		"breadcrumb": {
+			"home": "Home",
+			"contacts": "Contacts"
+		},
+		"title": "Contacts",
+		"support-center": {
+			"title": "Support Center",
+			"description": "Open daily from 9:00 AM to 6:00 PM. Helps with organizing and paying for online consultations on the website, and answers questions about medicines and services"
+		},
+		"info": {
+			"address": {
+				"title": "Address",
+				"value": "Uzbekistan, Tashkent city, Yashnobod district, Sarbon street 1A. Landmark: GARNET Hotel"
+			},
+			"phone": {
+				"title": "Phone Number"
+			},
+			"email": {
+				"title": "Email"
+			},
+			"working-hours": {
+				"title": "Working Hours",
+				"value": "Monday-Friday, 09:00-18:00"
+			},
+			"company": {
+				"title": "Information about \"TeleDoctor\" LLC",
+				"account": "Account: 20208 000 0 05400719 001",
+				"bank": "Bank: \"Milliy bank\" Olmazor branch",
+				"mfo-inn": "MFO: 00876 INN: 308561903",
+				"oked": "OKED: 86900"
+			}
+		}
+	}
 }

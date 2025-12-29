@@ -24,7 +24,6 @@ export function PrivateRoute({
 
 	console.log(isAuthenticated);
 
-
 	// Handle maintenance mode
 	if (isMaintenance) {
 		return <Maintenance />;

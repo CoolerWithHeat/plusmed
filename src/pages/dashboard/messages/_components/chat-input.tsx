@@ -1,5 +1,6 @@
 import { Camera, Mic, Paperclip, Send, Smile } from "lucide-react";
 import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -144,6 +145,7 @@ interface ChatInputProps {
 }
 
 export function ChatInput({ onSendMessage }: ChatInputProps) {
+	const { t } = useTranslation();
 	const [message, setMessage] = useState("");
 	const [isEmojiOpen, setIsEmojiOpen] = useState(false);
 	const [activeCategory, setActiveCategory] =
@@ -237,7 +239,7 @@ export function ChatInput({ onSendMessage }: ChatInputProps) {
 					value={message}
 					onChange={(e) => setMessage(e.target.value)}
 					onKeyDown={handleKeyDown}
-					placeholder="Type a message..."
+					placeholder={t("dashboard.messages.typeMessage")}
 					className="pr-20 bg-secondary border-0 focus-visible:ring-1 focus-visible:ring-primary/50 rounded-full h-11"
 				/>
 				<div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
