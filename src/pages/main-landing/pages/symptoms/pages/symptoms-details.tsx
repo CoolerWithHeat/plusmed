@@ -15,9 +15,10 @@ import {
 } from "@/components/ui/breadcrumb";
 import { useAuthStore } from "@/stores/auth-store";
 import { SymptomsService } from "@/services/symptoms";
+import type { Doctor } from "@/types/doctor";
 import AlphabetList from "../_components/alphabet-list";
 import SpecialtyLinks from "../_components/specialty-links";
-import SymptomPagination from "../_components/symptom-pagination";
+import { RatePagination } from "@/components/ui/rate-pagination";
 
 const symptomsService = new SymptomsService();
 
@@ -29,37 +30,62 @@ export default function SymptomsDetails() {
   const currentPage = Number(params.page) || 1;
 
   const [selectedSymbol, setSelectedSymbol] = useState<string>("");
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
+  const [totalElements, setTotalElements] = useState(0);
+  const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
 
   const {
     auth: { isAuthenticated },
   } = useAuthStore();
 
-  // Fetch symptom info
   const { data: symptomData, isLoading: loadingSymptom } =
     symptomsService.useFetchSymptomInfo({ symptom: symptomSlug });
 
-  // Fetch categories for this symptom
   const { data: categories, isLoading: loadingCategories } =
     symptomsService.useFetchCategoryBySymptom({ symptom: symptomSlug });
 
-  // Fetch doctors by category
-  const {
-    mutateAsync: fetchDoctors,
-    data: doctorsData,
-    isPending: loadingDoctors,
-  } = symptomsService.useFetchDoctorsByCategory();
+  const { mutateAsync: fetchDoctors } =
+    symptomsService.useFetchDoctorsByCategory();
 
   useEffect(() => {
-    if (categories && categories.length > 0) {
-      const slugList = categories.map((cat) => cat.slug);
-      fetchDoctors({
-        slugList,
-        page: currentPage,
-        pageSize: 20,
-        name: "",
-      });
-    }
-  }, [categories, currentPage, fetchDoctors]);
+    const loadDoctors = async () => {
+      if (categories && categories.length > 0) {
+        setIsLoadingDoctors(true);
+        try {
+          const slugList = categories.map((cat) => cat.slug);
+
+          const response = await fetchDoctors({
+            slugList,
+            page: currentPage,
+            pageSize: 20,
+            name: "",
+          });
+
+          if (response) {
+            const doctorsList = response.doctorList || [];
+            const total = response.totalDoctors || doctorsList.length;
+
+            setDoctors(doctorsList);
+            setTotalElements(total);
+          } else {
+            setDoctors([]);
+            setTotalElements(0);
+          }
+        } catch {
+          setDoctors([]);
+          setTotalElements(0);
+        } finally {
+          setIsLoadingDoctors(false);
+        }
+      } else if (categories && categories.length === 0) {
+        setDoctors([]);
+        setTotalElements(0);
+      }
+    };
+
+    loadDoctors();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categories, currentPage]);
 
   const handleChat = (id: number) => {
     if (!isAuthenticated) {
@@ -74,18 +100,15 @@ export default function SymptomsDetails() {
     });
   };
 
-  const handleCall = (id: number) => {
+  const handleCall = () => {
     if (!isAuthenticated) {
       navigate("/auth/login");
       return;
     }
     // Handle call logic
-    console.log("Call doctor:", id);
   };
 
-  const isLoading = loadingSymptom || loadingCategories || loadingDoctors;
-  const doctors = doctorsData?.doctorList || [];
-  const totalPages = doctorsData?.totalPages || 1;
+  const isLoading = loadingSymptom || loadingCategories || isLoadingDoctors;
 
   return (
     <PageWrapper className="container mx-auto py-8 space-y-6">
@@ -122,7 +145,7 @@ export default function SymptomsDetails() {
 
       {/* Symptom Title and Description */}
       <div className="space-y-4">
-        <h1 className="text-3xl font-bold">
+        <h1 className="text-2xl font-bold">
           {symptomData?.label || "Загрузка..."}
         </h1>
         {symptomData?.description && (
@@ -151,23 +174,21 @@ export default function SymptomsDetails() {
 
         {!isLoading && doctors.length > 0 && (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {doctors.map((doctor) => (
                 <ExpertCard
                   key={doctor.id}
-                  specialist={doctor}
-                  onChat={() => handleChat(doctor.id)}
-                  onCall={() => handleCall(doctor.id)}
+                  expertInfo={doctor}
+                  actions={{
+                    onChat: () => handleChat(doctor.id),
+                    onCall: () => handleCall(),
+                  }}
                 />
               ))}
             </div>
 
             {/* Pagination */}
-            <SymptomPagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              symptomSlug={symptomSlug}
-            />
+            <RatePagination total={totalElements} />
           </>
         )}
       </div>

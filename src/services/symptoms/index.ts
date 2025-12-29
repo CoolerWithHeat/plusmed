@@ -144,11 +144,15 @@ export class SymptomsService {
   public static async fetchDoctorsByCategory(
     params: ISymptomParamsDoctorsByCategory
   ): Promise<DoctorsListResponse> {
-    const response = await apiConfig.post<DoctorsListResponse>(
+    const response = await apiConfig.post<any>(
       "/symptom/getDoctorList",
       params
     );
-    return response?.data;
+
+    // Handle nested data structure (response.data.data) or flat (response.data)
+    const result = response.data?.data || response.data;
+
+    return result;
   }
 
   public useFetchDoctorsByCategory() {

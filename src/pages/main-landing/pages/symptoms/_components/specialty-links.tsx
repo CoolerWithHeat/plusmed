@@ -21,11 +21,11 @@ export default function SpecialtyLinks({ categories }: SpecialtyLinksProps) {
         {categories.map((category) => (
           <Link
             key={category.slug}
-            to={`/specialists?specialty=${category.slug}`}
+            to={`/specialists?profession=${category.slug}`}
           >
             <Badge
               variant="secondary"
-              className="px-3 py-1.5 text-xs hover:bg-primary hover:text-white transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-xs bg-[#E8F1FC] text-foreground hover:bg-primary hover:text-white transition-colors cursor-pointer"
             >
               {category.label}
             </Badge>
