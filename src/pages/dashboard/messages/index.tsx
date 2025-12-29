@@ -1,8 +1,11 @@
-import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { MessagesService } from "@/services/_authenticated/messages";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { ChatVisibility } from "@/enums/chat-enum";
 
 const mockConversations = [
   {
@@ -97,13 +100,40 @@ const mockMessages = [
   },
 ];
 
+const { useGetMessages} = new MessagesService()
+ 
 export default function MessagesPage() {
   const [searchParams] = useSearchParams();
   const doctorId = searchParams.get("doctorId");
   console.log(doctorId);
 
+  const {client}  = useStompSocket();
+
+  const {  mutateAsync } = useGetMessages();
+
   const [activeConversation, setActiveConversation] = useState("1");
   const [messages, setMessages] = useState(mockMessages);
+
+
+  useEffect(() => {
+    if (!doctorId) return;
+
+    const fetchMessages = async () => {
+      try {
+        const fetchedMessages = await mutateAsync({
+          toUserId: doctorId,
+          type: ChatVisibility.PRIVATE,
+          size: 50,
+          page: 0
+        });
+        console.log("Fetched Messages:", fetchedMessages);
+      } catch (error) {
+        console.error("Error fetching messages:", error);
+      }
+    }
+    fetchMessages();
+  }, [doctorId, mutateAsync]);
+
 
   const handleSendMessage = (content: string) => {
     const newMessage = {
