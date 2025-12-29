@@ -19,7 +19,6 @@ export interface UpdateUserChangeParams {
 
 export interface IVitals {
 	bloodPressure?: string;
-	bloodPressure2?: string;
 	bmi?: string;
 	familyMemberId?: string;
 	heartRate?: string;
