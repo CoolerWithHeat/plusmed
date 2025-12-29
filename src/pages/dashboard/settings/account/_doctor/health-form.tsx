@@ -34,40 +34,39 @@ export function DoctorHealthForm() {
 
 	const { mutateAsync } = useUpdateDoctorProfile();
 
-	const form = useForm<HealthFormValues>({
-		resolver: zodResolver(healthFormSchema),
-		defaultValues: {
-			height: user?.vitals?.height || "",
-			weight: user?.vitals?.weight || "",
-			heartRate: user?.vitals?.heart_beat || "",
-			bloodPressure: user?.vitals?.blood_pressure || "",
-		},
-		mode: "onSubmit",
-	});
+    const form = useForm<HealthFormValues>({
+        resolver: zodResolver(healthFormSchema),
+        defaultValues: {
+            height: user?.vitals?.height || "",
+            weight: user?.vitals?.weight || "",
+            heartRate: user?.vitals?.heartRate || "",
+            bloodPressure: user?.vitals?.bloodPressure || "",
+        },
+        mode: "onSubmit",
+    });
 
-	const onSubmit = (values: HealthFormValues) => {
-		setIsSubmitting(true);
-		const oldUser = { ...user };
-		delete oldUser.role;
-		mutateAsync(
-			{
-				vitals: { ...values },
-			},
-			{
-				onSuccess: (res) => {
-					toast.success(res.message);
-					delete res.message;
-					setLoggedInUser({ ...res, role: user?.role });
-				},
-				onError: (err: any) => {
-					toast.error(err.message);
-				},
-				onSettled: () => {
-					setIsSubmitting(false);
-				},
-			},
-		);
-	};
+    const onSubmit = (values: HealthFormValues) => {
+        setIsSubmitting(true);
+        const oldUser = { ...user }
+        delete oldUser.role
+        mutateAsync(
+            {
+                vitals: { ...values }
+            },
+            {
+                onSuccess: (res) => {
+                    setLoggedInUser({ ...user, ...res.data, vitals: values })
+                    toast.success(res.message);
+                },
+                onError: (err) => {
+                    toast.error(err.message);
+                },
+                onSettled: () => {
+                    setIsSubmitting(false);
+                },
+            }
+        );
+    };
 
 	return (
 		<Card className="border">

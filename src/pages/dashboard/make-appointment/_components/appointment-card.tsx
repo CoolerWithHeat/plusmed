@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useLocale } from "@/hooks/use-locale";
 import type { IAppointment } from "@/types/_authentificated/appointment";
+import { Card } from "@/components";
 
 interface AppointmentCardProps {
 	appointment: IAppointment;
@@ -21,9 +22,10 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 }) => {
 	const { t } = useTranslation();
 	const { currentLocale } = useLocale();
+	console.log(appointment);
 
 	return (
-		<div
+		<Card
 			className={`border border-gray-200 dark:border-gray-600 rounded-xl p-4 space-y-4 transition-all hover:shadow-md ${className} ${appointment.isCanceled ? "opacity-80" : ""}`}
 			onClick={() => onClick()}
 		>
@@ -98,6 +100,6 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 					)}
 				</div>
 			</div>
-		</div>
+		</Card>
 	);
 };

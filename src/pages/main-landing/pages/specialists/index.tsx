@@ -82,37 +82,37 @@ const Specialists = () => {
 		}
 	}, [isAuthenticated]);
 
-	// Memoize the fetch parameters to prevent unnecessary re-fetches
-	const fetchParams = useMemo(
-		() => ({
-			name: debouncedSearchQuery || "",
-			pageSize: Number(take),
-			isOnline:
-				queryParams.consultation === "online"
-					? true
-					: queryParams.consultation === "offline"
-						? false
-						: null,
-			minFee: queryParams.priceFrom
-				? Number(queryParams.priceFrom.toString().replace(/,/g, ""))
-				: 0,
-			maxFee: queryParams.priceTo
-				? Number(queryParams.priceTo.toString().replace(/,/g, ""))
-				: null,
-			experience: queryParams.experience ? Number(queryParams.experience) : 0,
-			rating: queryParams.rating ? Number(queryParams.rating) : 0,
-			sort: queryParams.sort ? Number(queryParams.sort) : 1,
-			date: queryParams?.date
-				? formatDateDDMMYYYY(new Date(queryParams?.date))
-				: formatDateDDMMYYYY(today),
-			page: Number(page),
-			specialityCode:
-				queryParams.profession && queryParams.profession.trim() !== ""
-					? [queryParams.profession]
-					: [],
-		}),
-		[debouncedSearchQuery, queryParams, page, take, today],
-	);
+  // Memoize the fetch parameters to prevent unnecessary re-fetches
+  const fetchParams = useMemo(
+    () => ({
+      name: debouncedSearchQuery || "",
+      pageSize: Number(take),
+      isOnline:
+        queryParams.consultation === "online"
+          ? true
+          : queryParams.consultation === "offline"
+            ? false
+            : null,
+      minFee: queryParams.priceFrom
+        ? Number(queryParams.priceFrom.toString().replace(/,/g, ""))
+        : 0,
+      maxFee: queryParams.priceTo
+        ? Number(queryParams.priceTo.toString().replace(/,/g, ""))
+        : null,
+      experience: queryParams.experience ? Number(queryParams.experience) : 0,
+      rating: queryParams.rating ? Number(queryParams.rating) : 0,
+      sort: queryParams.sort ? Number(queryParams.sort) : 1,
+      date: queryParams?.date
+        ? formatDateDDMMYYYY(new Date(queryParams?.date))
+        : formatDateDDMMYYYY(today),
+      page: Number(page),
+      specialityCode:
+        queryParams.profession && queryParams.profession.trim() !== ""
+          ? [queryParams.profession]
+          : [],
+    }),
+    [debouncedSearchQuery, queryParams, page, take, today]
+  );
 
 	useEffect(() => {
 		mutateAsync(fetchParams);
@@ -343,34 +343,36 @@ const Specialists = () => {
 						</form>
 					</div>
 
-					<EmptyPlaceholder>
-						<EmptyPlaceholder.Icon icon={<UserX />} />
-						<EmptyPlaceholder.Title>
-							{searchQuery
-								? t("landing-parts.specialists.no-doctors-search") ||
-									"Hech qanday shifokor topilmadi"
-								: t("landing-parts.specialists.no-doctors")}
-						</EmptyPlaceholder.Title>
-						<EmptyPlaceholder.Description>
-							{searchQuery
-								? t("landing-parts.specialists.no-doctors-search-description") ||
-									`${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
-								: t("landing-parts.specialists.no-doctors-description")}
-						</EmptyPlaceholder.Description>
-						{searchQuery && (
-							<button
-								type="button"
-								onClick={clearSearch}
-								className="mt-4 px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-red-400 transition-colors"
-							>
-								{t("common.search.clearSearch") || "Qidiruvni tozalash"}
-							</button>
-						)}
-					</EmptyPlaceholder>
-				</div>
-			</PageWrapper>
-		);
-	}
+          <EmptyPlaceholder>
+            <EmptyPlaceholder.Icon icon={<UserX />} />
+            <EmptyPlaceholder.Title>
+              {searchQuery
+                ? t("landing-parts.specialists.no-doctors-search") ||
+                "Hech qanday shifokor topilmadi"
+                : t("landing-parts.specialists.no-doctors")}
+            </EmptyPlaceholder.Title>
+            <EmptyPlaceholder.Description>
+              {searchQuery
+                ? t(
+                  "landing-parts.specialists.no-doctors-search-description"
+                ) ||
+                `${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
+                : t("landing-parts.specialists.no-doctors-description")}
+            </EmptyPlaceholder.Description>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={clearSearch}
+                className="mt-4 px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md hover:bg-red-400 transition-colors"
+              >
+                {t("common.search.clearSearch") || "Qidiruvni tozalash"}
+              </button>
+            )}
+          </EmptyPlaceholder>
+        </div>
+      </PageWrapper>
+    );
+  }
 
 	return (
 		<AuthModalProvider>

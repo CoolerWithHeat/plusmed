@@ -5,7 +5,10 @@ import type { CarouselApi } from "@/components/ui/carousel";
 import { userCards } from "@/mock-data";
 import type { TariffCard } from "@/services/docstors";
 import { PaymentCardCarousel } from "../_shared";
-import type { UserCard } from "../_shared/payment-card-carousel";
+import type { ICard, UserCard } from "../_shared/payment-card-carousel";
+import { CreditCardsAPI } from "@/services/credit-cards";
+
+const { useGetCardsList } = new CreditCardsAPI()
 
 export interface ConfirmationStepProps {
 	consultationPlans: TariffCard[];
@@ -50,33 +53,36 @@ export function ConfirmationStep({
 			? selectedTariff.price
 			: doctorFee * consultationDuration;
 
-	return (
-		<div className="px-5 pb-4">
-			{/* Cost Information Banner */}
-			<div className="mb-6 p-4 bg-primary dark:bg-primary/90 rounded-xl border border-blue-primary dark:border-primary/50">
-				<p className="text-sm text-white font-montserrat leading-relaxed">
-					{t("landing-parts.doctor-profile.consultation-cost-message", {
-						duration: consultationDuration,
-						amount: totalCost.toLocaleString(),
-					})}
-				</p>
-			</div>
+  const { data: cardList } = useGetCardsList()
+  console.log(cardList);
+
+  return (
+    <div className="px-5 pb-4">
+      {/* Cost Information Banner */}
+      <div className="mb-6 p-4 bg-primary dark:bg-primary/90 rounded-xl border border-blue-primary dark:border-primary/50">
+        <p className="text-sm text-white font-montserrat leading-relaxed">
+          {t("landing-parts.doctor-profile.consultation-cost-message", {
+            duration: consultationDuration,
+            amount: totalCost.toLocaleString(),
+          })}
+        </p>
+      </div>
 
 			{/* Card Selection Title */}
 			<h4 className="text-base font-semibold font-montserrat text-[#000D24] dark:text-gray-200 mb-4">
 				{t("landing-parts.doctor-profile.select-card")}
 			</h4>
 
-			{/* Payment Card Carousel */}
-			<PaymentCardCarousel
-				totalCost={totalCost}
-				onTopUp={() => setIsTopUpDialogOpen(true)}
-				carouselApi={cardsCarouselApi}
-				setCarouselApi={setCardsCarouselApi}
-				currentSlide={currentCardSlide}
-				onSlideChange={setCurrentCardSlide}
-				cards={cards}
-			/>
+      {/* Payment Card Carousel */}
+      <PaymentCardCarousel
+        totalCost={totalCost}
+        onTopUp={() => setIsTopUpDialogOpen(true)}
+        carouselApi={cardsCarouselApi}
+        setCarouselApi={setCardsCarouselApi}
+        currentSlide={currentCardSlide}
+        onSlideChange={setCurrentCardSlide}
+        cards={cardList?.data as ICard[]}
+      />
 
 			{/* Top Up Dialog */}
 			<TopUpDialog

@@ -38,32 +38,34 @@ export const DoctorGeneral = () => {
 	const { data } = useFetchMyPatients({ page: "1", offset: "10" });
 	console.log(data?.appointmentResponses);
 
-	return (
-		<div>
-			<div className="space-y-4">
-				<h2 className="text-xl font-semibold font-montserrat">
-					{t("navigationLinks.appointment")}
-				</h2>
-				<TimeSlotSelection
-					selectedDate={selectedDate}
-					onSelectDate={onSelectDate}
-					timeSlots={timeSlots}
-					selectedTimeSlot={selectedTimeSlot}
-					setSelectedTimeSlot={setSelectedTimeSlot}
-				/>
-			</div>
-			{data?.totalSize ? (
-				<div className="space-y-4">
-					<h2 className="text-xl font-semibold font-montserrat">
-						{t("navigationLinks.my-patients")}
-					</h2>
-					<PatientsSection
-						data={data.appointmentResponses}
-						isLoading={isLoadingLeaders}
-						onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
-					/>
-				</div>
-			) : null}
+  return (
+    <div className="space-y-8">
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold font-montserrat">
+          {t("navigationLinks.appointment")}
+        </h2>
+        <TimeSlotSelection
+          selectedDate={selectedDate}
+          onSelectDate={onSelectDate}
+          timeSlots={timeSlots}
+          selectedTimeSlot={selectedTimeSlot}
+          setSelectedTimeSlot={setSelectedTimeSlot}
+        />
+      </div>
+      {
+        data?.totalSize ? (
+          <div className="space-y-4">
+            <h2 className="text-xl font-semibold font-montserrat">
+              {t("navigationLinks.my-patients")}
+            </h2>
+            <PatientsSection
+              data={data.appointmentResponses}
+              isLoading={isLoadingLeaders}
+              onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
+            />
+          </div>
+        ) : null
+      }
 
 			<div className="space-y-4">
 				<h2 className="text-xl font-semibold font-montserrat">

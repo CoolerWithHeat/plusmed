@@ -11,5 +11,6 @@ const getBaseSocketUrl = () => {
 export const socketConfig = {
 	ioSocketUrl: import.meta.env.VITE_IOSOCET_URL,
 	ioSocketUrl2: import.meta.env.VITE_IOSOCET_URL2,
+	webAssistantIdentifier: 5882,
 	socketUrl: `${getBaseSocketUrl()}/ws`,
 };

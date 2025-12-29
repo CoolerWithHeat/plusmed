@@ -49,22 +49,22 @@ export default function AppointmentDialog({
 		setAppointmentDialogTimeSlot,
 	} = useDialogStore();
 
-	const doctorName = selectedDoctor?.fullName || "Doctor";
-	const doctorImage =
-		selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
-	const specializations = selectedDoctor?.speciality || [];
-	const experience = selectedDoctor
-		? `${selectedDoctor.experience} ${t("common.year")}`
-		: "";
-	const consultationPrice = selectedDoctor
-		? `1 ${t(
-				"landing-parts.doctor-profile.minute",
-			)} / ${selectedDoctor.fee.toLocaleString()} UZS`
-		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
-	const hasDiscount =
-		selectedDoctor?.oldFee && selectedDoctor.oldFee > selectedDoctor.fee;
-	const oldPrice = selectedDoctor?.oldFee || 0;
-	const rating = selectedDoctor?.rating || 4.5;
+  const doctorName = selectedDoctor?.fullName || "Doctor";
+  const doctorImage =
+    selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
+  const specializations = selectedDoctor?.speciality || [];
+  const experience = selectedDoctor
+    ? `${selectedDoctor.experience} ${t("common.year")}`
+    : "";
+  const consultationPrice = selectedDoctor
+    ? `1 ${t(
+      "landing-parts.doctor-profile.minute"
+    )} / ${selectedDoctor.fee.toLocaleString()} UZS`
+    : `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
+  const hasDiscount =
+    selectedDoctor?.oldFee && selectedDoctor.oldFee > selectedDoctor.fee;
+  const oldPrice = selectedDoctor?.oldFee || 0;
+  const rating = selectedDoctor?.rating || 4.5;
 
 	const doctorLanguages = LANGUAGES.filter((lang) =>
 		selectedDoctor?.consultationLanguages?.some((docLang) =>

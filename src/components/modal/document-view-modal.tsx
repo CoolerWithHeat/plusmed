@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import type { IDocument } from "@/services/documents";
+import type { ReactNode } from "react";
 import GlobalPdfViewer from "../pdf-viewer";
 import { Dialog, DialogContent, DialogTrigger } from "../ui/dialog";
 
