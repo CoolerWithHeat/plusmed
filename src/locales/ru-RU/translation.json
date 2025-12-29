@@ -28,6 +28,193 @@
     "home": "Главная",
     "symptoms": "Симптомы"
   },
+  "chatAssistant": {
+    "title": "Ассистент Plusmed",
+    "greeting": "Здравствуйте! Чем я могу вам помочь сегодня?",
+    "userQuestion": "У меня есть вопрос о библиотеке компонентов.",
+    "aiResponse": "Конечно! Я буду рад помочь. Что бы вы хотели узнать?",
+    "autoResponse": "Это автоматический ответ на ваше сообщение.",
+    "placeholder": "Введите ваше сообщение...",
+    "send": "Отправить"
+  },
+  "imageCropper": {
+    "error": "Что-то пошло не так!",
+    "avatarAlt": "Аватар пользователя",
+    "avatarFallback": "CN",
+    "imageAlt": "Обрезка изображения",
+    "loading": "Загрузка...",
+    "cancel": "Отменить",
+    "crop": "Обрезать"
+  },
+  "pdfViewer": {
+    "tools": "Инструменты",
+    "zoomOut": "Уменьшить",
+    "zoomIn": "Увеличить",
+    "download": "Скачать",
+    "fullscreen": "Полноэкранный режим",
+    "previousPage": "Предыдущая страница",
+    "nextPage": "Следующая страница",
+    "addCommentPlaceholder": "Добавить комментарий",
+    "cancel": "Отменить",
+    "save": "Сохранить",
+    "addNote": "Добавить заметку",
+    "askAi": "Спросить ИИ-ассистента",
+    "chatWithAi": "Чат с ИИ"
+  },
+  "notesSidebar": {
+    "title": "Заметки",
+    "refreshNotes": "Обновить заметки",
+    "closeSidebar": "Закрыть боковую панель",
+    "searchPlaceholder": "Поиск заметок...",
+    "noNotesFound": "Заметки, соответствующие вашему запросу, не найдены",
+    "clearSearch": "Очистить поиск",
+    "noNotesYet": "Заметок пока нет",
+    "addNoteInstruction": "Выберите текст, чтобы добавить заметку",
+    "page": "Страница",
+    "deleteNote": "Удалить заметку"
+  },
+  "emptyContent": {
+    "noDataFound": "Данные не найдены",
+    "noDataAdded": "Вы еще не добавили никаких данных"
+  },
+  "carousel": {
+    "previousSlide": "Предыдущий слайд",
+    "nextSlide": "Следующий слайд"
+  },
+  "credenza": {
+    "dialogContent": "Содержимое диалога",
+    "screenReaderDescription": "Это скрытое описание для программ чтения с экрана."
+  },
+  "dialog": {
+    "close": "Закрыть"
+  },
+  "clipboard": {
+    "textCopied": "Текст скопирован в буфер обмена!",
+    "copyFailed": "Не удалось скопировать текст. Пожалуйста, попробуйте снова."
+  },
+  "switchView": {
+    "default": "По умолчанию",
+    "withLabel": "С меткой",
+    "disabled": "Отключено",
+    "colors": "Цвета",
+    "sizes": "Размеры",
+    "controlled": "Управляемый",
+    "enableFeature": "Включить функцию"
+  },
+  "numberInput": {
+    "title": "Числовой ввод",
+    "withMinMax": "С минимум = 10 и максимум = 100",
+    "enterNumber": "Введите число",
+    "withSuffixPrefix": "С суффиксом и префиксом",
+    "amount": "Сумма",
+    "withDecimals": "С десятичными знаками (decimalScale = 2)",
+    "enterDecimalNumber": "Введите десятичное число",
+    "withStepper": "С шагом = 5",
+    "stepBy5": "Шаг 5",
+    "withFormatting": "С форматированием для разделителя тысяч",
+    "formatting": "Форматирование"
+  },
+  "inputView": {
+    "default": "По умолчанию",
+    "disabled": "Отключено",
+    "withLabel": "С меткой",
+    "withButton": "С кнопкой",
+    "withAdornments": "С украшениями",
+    "withHelperText": "С подсказкой",
+    "withErrorMessage": "С сообщением об ошибке",
+    "withForm": "С формой",
+    "fileInput": "Выбор файла",
+    "withBackground": "С фоном",
+    "rows": "Строки",
+    "controlled": "Управляемый",
+    "email": "Электронная почта",
+    "emailPlaceholder": "Электронная почта",
+    "password": "Пароль",
+    "passwordPlaceholder": "Пароль",
+    "subscribe": "Подписаться",
+    "logIn": "Войти",
+    "emailAddress": "Адрес электронной почты",
+    "neverShareEmail": "Мы никогда не будем делиться вашей электронной почтой с кем-либо еще.",
+    "invalidEmail": "Этот адрес электронной почты недействителен.",
+    "enterYourEmail": "Введите ваш адрес электронной почты",
+    "submit": "Отправить",
+    "profilePicture": "Фото профиля",
+    "message": "Сообщение",
+    "typeYourMessageHere": "Введите ваше сообщение здесь.",
+    "messageCopiedToSupport": "Ваше сообщение будет отправлено команде поддержки."
+  },
+  "maskInput": {
+    "phoneNumber": "Номер телефона",
+    "enterPhoneNumber": "Введите ваш номер телефона",
+    "enterPhoneWithAreaCode": "Введите ваш номер телефона с кодом города",
+    "birthDate": "Дата рождения",
+    "enterBirthDate": "Введите вашу дату рождения",
+    "currency": "Валюта",
+    "currencyPlaceholder": "$0.00",
+    "enterCurrency": "Введите сумму",
+    "currencyGerman": "Валюта (Немецкая)",
+    "euroPlaceholder": "0,00 €",
+    "creditCard": "Кредитная карта",
+    "enterCreditCard": "Введите номер вашей кредитной карты",
+    "percentage": "Процент",
+    "percentagePlaceholder": "0.00%",
+    "enterPercentage": "Введите процент",
+    "ratingView": "Просмотр рейтинга",
+    "default": "По умолчанию"
+  },
+  "tasks": {
+    "updateStatus": "Обновить статус",
+    "updatePriority": "Обновить приоритет",
+    "exportTasks": "Экспортировать задачи",
+    "deleteSelectedTasks": "Удалить выбранные задачи",
+    "updatingStatus": "Обновление статуса...",
+    "updatingPriority": "Обновление приоритета...",
+    "exportingTasks": "Экспорт задач...",
+    "statusUpdated": "Статус обновлён на \"{status}\" для {count} задачи",
+    "statusUpdatedPlural": "Статус обновлён на \"{status}\" для {count} задач",
+    "priorityUpdated": "Приоритет обновлён на \"{priority}\" для {count} задачи",
+    "priorityUpdatedPlural": "Приоритет обновлён на \"{priority}\" для {count} задач",
+    "exported": "Экспортирована {count} задача в CSV",
+    "exportedPlural": "Экспортировано {count} задач в CSV",
+    "error": "Ошибка",
+    "openMenu": "Открыть меню",
+    "edit": "Редактировать",
+    "makeACopy": "Создать копию",
+    "favorite": "В избранное",
+    "labels": "Метки",
+    "delete": "Удалить",
+    "filterByTitleOrId": "Фильтр по названию или ID...",
+    "status": "Статус",
+    "priority": "Приоритет",
+    "noResults": "Нет результатов.",
+    "confirmWord": "УДАЛИТЬ",
+    "typeToConfirm": "Пожалуйста, введите \"{word}\", чтобы подтвердить.",
+    "deletingTasks": "Удаление задач...",
+    "deletedTask": "Удалена {count} задача",
+    "deletedTasks": "Удалено {count} задач",
+    "deleteTasksTitle": "Удалить {count} задачу",
+    "deleteTasksPlural": "Удалить {count} задач",
+    "deleteConfirmMessage": "Вы уверены, что хотите удалить выбранные задачи?",
+    "actionCannotBeUndone": "Это действие нельзя отменить.",
+    "confirmByTyping": "Подтвердите, введя \"{word}\":",
+    "typeToConfirmPlaceholder": "Введите \"{word}\", чтобы подтвердить.",
+    "warning": "Внимание!",
+    "operationCannotBeRolledBack": "Пожалуйста, будьте осторожны, эту операцию невозможно отменить."
+  },
+  "fileUpload": {
+    "charterRequired": "Устав (Обязательно)",
+    "dragAndDropReplace": "Перетащите или нажмите, чтобы заменить",
+    "uploadFile": "Загрузить ",
+    "aFile": "файл",
+    "files": "файлы",
+    "dragAndDrop": "Перетащите или нажмите для загрузки",
+    "accepts": "Принимает",
+    "between": "между",
+    "and": "и",
+    "atLeast": "минимум",
+    "lessThan": "меньше чем",
+    "more": "ещё"
+  },
   "actions": {
     "login": "Войти",
     "sign-up": "Регистрация"
@@ -43,6 +230,36 @@
     "signOut": "Выйти",
     "user": "Пользователь",
     "leader": "Лидер",
+    "copied": "Скопировано в буфер обмена",
+    "processing": "Обработка...",
+    "yes": "Да",
+    "no": "Нет",
+    "openMenu": "Открыть меню",
+    "navigationMenu": "Меню навигации",
+    "navigationDescription": "Вы можете перемещаться здесь, нажимая на ссылки",
+    "more": "Ещё",
+    "dataTable": {
+      "selected": "выбрано",
+      "clearSelection": "Очистить выбор",
+      "bulkActionsAvailable": "Панель массовых действий доступна",
+      "asc": "По возрастанию",
+      "desc": "По убыванию",
+      "hide": "Скрыть",
+      "noResults": "Результаты не найдены.",
+      "clearFilters": "Очистить фильтры",
+      "page": "Страница",
+      "of": "из",
+      "rowsPerPage": "Строк на странице",
+      "goToFirstPage": "Перейти на первую страницу",
+      "goToPreviousPage": "Перейти на предыдущую страницу",
+      "goToPage": "Перейти на страницу",
+      "goToNextPage": "Перейти на следующую страницу",
+      "goToLastPage": "Перейти на последнюю страницу",
+      "filter": "Фильтр...",
+      "reset": "Сбросить",
+      "view": "Вид",
+      "toggleColumns": "Переключить колонки"
+    },
     "search": {
       "clearSearch": "Очистить поиск",
       "clinicPlaceholder": "Искать клинику"
@@ -1162,7 +1379,12 @@
       "createAccaunt": "Создать аккаунт",
       "or": "или",
       "loginWithGoogle": "Войти через Google",
-      "loginWithApple": "Войти через Apple"
+      "loginWithApple": "Войти через Apple",
+      "invalidPhoneNumber": "Неверный номер телефона",
+      "userNotRegistered": "Пользователь не зарегистрирован",
+      "doctorNotRegistered": "Врач не зарегистрирован",
+      "deviceNotVerified": "Устройство не проверено",
+      "failedToLogin": "Не удалось войти"
     },
     "register": {
       "title": "Регистрация",
@@ -1175,7 +1397,13 @@
       "or": "или",
       "loginWithGoogle": "Зарегистрироваться через Google",
       "loginWithApple": "Зарегистрироваться через Apple",
-      "registerAcDoctor": "Зарегистрироваться как врач"
+      "registerAcDoctor": "Зарегистрироваться как врач",
+      "registerButton": "Зарегистрироваться",
+      "invalidPhoneNumber": "Неверный номер телефона",
+      "userAlreadyHasAccount": "У пользователя уже есть аккаунт",
+      "tooManySendRequests": "Слишком много запросов на отправку",
+      "deviceNotVerified": "Устройство не проверено",
+      "registerError": "Ошибка регистрации!"
     },
     "register_by_doctor": {
       "fullname": "Полное имя",
@@ -1205,15 +1433,18 @@
         "Код подтверждения",
         " был отправлен на ваш номер. Пожалуйста, введите код ниже."
       ],
+      "placeholder": "Введите код",
       "expatriateTime": "Время действия: ",
       "verify_button": "Подтвердить",
       "resend_code": "Отправить код повторно",
       "code_resent": "Код повторно отправлен",
-      "resend_failed": "Не удалось отправить код"
+      "resend_failed": "Не удалось отправить код",
+      "require_otp": "Требуется код подтверждения",
+      "otp_min_length": "Код подтверждения должен содержать минимум 4 символа"
     },
     "validators": {
       "requiredPhone": "Номер телефона не введён",
-      "requiredOtpCode": ""
+      "requiredOtpCode": "Требуется код подтверждения"
     }
   },
   "company-registration": {

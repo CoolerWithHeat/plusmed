@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.7/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
   "vcs": {
     "enabled": false,
     "clientKind": "git",
@@ -41,51 +41,51 @@
     "lineEnding": "lf"
   },
   "linter": {
-		"enabled": true,
-		"includes": ["**"],
-		"rules": {
-			"recommended": true,
-			"a11y": {
-				"noSvgWithoutTitle": "off",
-				"useKeyWithClickEvents": "off",
-				"useSemanticElements": "off",
-				"noLabelWithoutControl": "off",
-				"noStaticElementInteractions": "off"
-			},
-			"correctness": {
-				"noUndeclaredVariables": "off",
-				"noUnusedImports": "error",
-				"noUnusedVariables": "off",
-				"useUniqueElementIds": "off",
-				"useExhaustiveDependencies": "off",
-				"useParseIntRadix": "off", 
+    "enabled": true,
+    "includes": ["**"],
+    "rules": {
+      "recommended": true,
+      "a11y": {
+        "noSvgWithoutTitle": "off",
+        "useKeyWithClickEvents": "off",
+        "useSemanticElements": "off",
+        "noLabelWithoutControl": "off",
+        "noStaticElementInteractions": "off"
+      },
+      "correctness": {
+        "noUndeclaredVariables": "off",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "off",
+        "useUniqueElementIds": "off",
+        "useExhaustiveDependencies": "off",
+        "useParseIntRadix": "off",
         "noEmptyPattern": "off"
-			},
-			"suspicious": {
-				"noExplicitAny": "off",
-				"noArrayIndexKey": "off",
-				"noAssignInExpressions": "off",
-				"noShadowRestrictedNames": "off",
-				"noUnknownAtRules": "off",
-				"noDocumentCookie": "off"
-			},
-			"security": {
-				"noDangerouslySetInnerHtml": "off", 
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noArrayIndexKey": "off",
+        "noAssignInExpressions": "off",
+        "noShadowRestrictedNames": "off",
+        "noUnknownAtRules": "off",
+        "noDocumentCookie": "off"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "off",
         "noGlobalEval": "off"
-			},
-			"complexity": {
-				"noForEach": "off",
-				"noBannedTypes": "off",
-				"noImportantStyles": "off",
-				"useIndexOf": "off"
-			},
-			"style": {
-				"noParameterAssign": "off",
-				"noNonNullAssertion": "off",
-				"useNodejsImportProtocol": "off"
-			}
-		}
-	},
+      },
+      "complexity": {
+        "noForEach": "off",
+        "noBannedTypes": "off",
+        "noImportantStyles": "off",
+        "useIndexOf": "off"
+      },
+      "style": {
+        "noParameterAssign": "off",
+        "noNonNullAssertion": "off",
+        "useNodejsImportProtocol": "off"
+      }
+    }
+  },
   "css": {
     "parser": {
       "cssModules": true,
