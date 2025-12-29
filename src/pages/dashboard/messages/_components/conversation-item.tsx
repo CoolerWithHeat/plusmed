@@ -48,12 +48,12 @@ export function ConversationItem({
 
 			<div className="flex-1 min-w-0">
 				<div className="flex items-center justify-between gap-2">
-					<h3 className="font-semibold text-foreground truncate">{name}</h3>
-					<span className="text-xs text-muted-foreground shrink-0">{time}</span>
+					{/* <span className="text-xs text-muted-foreground shrink-0">{time}</span> */}
 				</div>
+				<h3 className="font-semibold text-foreground text-wrap">{name}</h3>
 				<div className="flex items-center justify-between gap-2 mt-0.5">
 					<p className="text-sm text-muted-foreground truncate">
-						{lastMessage.startsWith("You:") ? (
+						{lastMessage?.startsWith("You:") ? (
 							<>
 								<span className="text-foreground/70">You: </span>
 								{lastMessage.replace("You: ", "")}

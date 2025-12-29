@@ -8,18 +8,20 @@ import Carousels from "@/pages/main-landing/_components/carousels";
 import { SpecialitiesAPI } from "@/services/specialities";
 import type { ISpecialities } from "@/types/specialities";
 import GeneralStats from "./_components/general-stats";
-import { useAuthStore } from "@/stores/auth-store";
 import { PatientGeneral } from "./_patient";
 import { DoctorGeneral } from "./_doctor";
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 const { useGetAllSpecialities } = new SpecialitiesAPI();
+const { getUserInfo } = new TempRegisteredUserStorage()
 
 export default function GeneralDashboardStats() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-
-  const { user } = useAuthStore().auth;
+  const { connected } = useStompSocket();
+  const user = getUserInfo()
 
   const { data: specialties, isLoading } = useGetAllSpecialities();
 
@@ -55,17 +57,17 @@ export default function GeneralDashboardStats() {
               <AvatarImage
                 className={cn(
                   "rounded-full",
-                  user?.isOnline ? "border-4 border-green-500" : ""
+                  // user?.isOnline ? "border-4 border-green-500" : ""
                 )}
                 src={user?.profileImageUrl || "https://github.com/shadcn.png"}
                 alt="@shadcn"
               />
               <AvatarFallback>CN</AvatarFallback>
-              {user?.role !== "patient" && user?.isOnline && (
+              {/* {user?.role !== "patient" && user?.isOnline && (
                 <Badge className="absolute bottom-0 right-2 w-[17.5px] h-[17.5px] rounded-full flex items-center justify-center font-montserrat bg-green-500" />
-              )}
+              )} */}
             </Avatar>
-            <GeneralStats user={user} />
+            <GeneralStats />
           </div>
 
           <div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">

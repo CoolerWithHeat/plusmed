@@ -1,11 +1,13 @@
 import PageWrapper from "@/components/common/page-wrapper";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { MessagesService } from "@/services/_authenticated/messages";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 import { ChatVisibility } from "@/enums/chat-enum";
+import { useSocket } from "@/config/socket";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { useAuthStore } from "@/stores/auth-store";
 
 const mockConversations = [
   {
@@ -100,20 +102,19 @@ const mockMessages = [
   },
 ];
 
-const { useGetMessages} = new MessagesService()
- 
+
+const { useGetMessages, useGetChatList } = new MessagesService()
+
 export default function MessagesPage() {
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [searchParams] = useSearchParams();
   const doctorId = searchParams.get("doctorId");
-  console.log(doctorId);
 
-  const {client}  = useStompSocket();
-
-  const {  mutateAsync } = useGetMessages();
+  const { mutateAsync, data } = useGetMessages();
+  console.log(data);
 
   const [activeConversation, setActiveConversation] = useState("1");
   const [messages, setMessages] = useState(mockMessages);
-
 
   useEffect(() => {
     const fetchMessages = async () => {
@@ -131,7 +132,6 @@ export default function MessagesPage() {
     }
     fetchMessages();
   }, [doctorId, mutateAsync]);
-
 
   const handleSendMessage = (content: string) => {
     const newMessage = {
@@ -152,14 +152,60 @@ export default function MessagesPage() {
     (c) => c.id === activeConversation
   );
 
+  const {
+    data: chatList,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useGetChatList({
+    page: 1,
+    size: 12
+  })
+  console.log(chatList?.pages[0]);
+
+  useEffect(() => {
+    if (!loadMoreRef.current) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const first = entries[0];
+        console.log(hasNextPage);
+        if (first.isIntersecting && hasNextPage && !isFetchingNextPage) {
+          fetchNextPage();
+        }
+      },
+      {
+        root: null,
+        rootMargin: "50px",
+        threshold: 0,
+      },
+    );
+
+    observer.observe(loadMoreRef.current);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+
   return (
     <PageWrapper className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
       <div className="w-80 shrink-0 hidden md:block h-full">
-        <ConversationList
-          conversations={mockConversations}
-          activeId={activeConversation}
-          onSelect={setActiveConversation}
-        />
+        {
+          chatList?.pages && chatList.pages.length > 0 ? (
+            <>
+              <ConversationList
+                conversations={chatList?.pages?.[0]?.data?.object}
+                activeId={activeConversation}
+                onSelect={setActiveConversation}
+              />
+              <div
+                ref={loadMoreRef}
+                className="w-full h-10"
+              />
+            </>
+          ) : null
+        }
       </div>
 
       <div className="flex-1 min-w-0 h-full">

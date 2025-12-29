@@ -1,18 +1,32 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ConversationItem } from "./conversation-item";
 
-interface Conversation {
-  id: string;
-  name: string;
-  avatar?: string;
-  lastMessage: string;
-  time: string;
-  unreadCount?: number;
-  isRead?: boolean;
+export interface IChat {
+  id: number;
+  name?: string;
+  age?: number;
+  roleName?: "PATIENT" | "DOCTOR" | string;
+
+  type?: "PRIVATE" | "GROUP" | string;
+
+  count?: number; // unread messages
+  lastText?: string;
+  lastConversationTime?: string; // ISO date
+
+  isChatActive?: boolean;
+  isEnoughMoney?: boolean;
+  isOnline?: boolean | null;
+
+  lastSeen?: string | null;
+  imageUrl?: string | null;
+  speciality?: string | null;
+  fee?: number | null;
+  status?: string | null;
 }
 
+
 interface ConversationListProps {
-  conversations: Conversation[];
+  conversations: IChat[];
   activeId?: string;
   onSelect?: (id: string) => void;
 }
@@ -31,19 +45,19 @@ export function ConversationList({
       </div>
 
       {/* Conversation List */}
-      <ScrollArea className="flex-1 scrollbar-thin">
+      <ScrollArea className="flex-1 h-full scrollbar-thin overflow-y-auto">
         <div className="py-2">
           {conversations.map((conversation) => (
             <ConversationItem
-              key={conversation.id}
-              name={conversation.name}
-              avatar={conversation.avatar}
-              lastMessage={conversation.lastMessage}
-              time={conversation.time}
-              unreadCount={conversation.unreadCount}
-              isRead={conversation.isRead}
-              isActive={activeId === conversation.id}
-              onClick={() => onSelect?.(conversation.id)}
+              key={conversation?.id}
+              name={conversation?.name as string}
+              avatar={conversation?.imageUrl as string}
+              lastMessage={conversation?.lastText as string}
+              time={conversation.lastConversationTime as string}
+              unreadCount={0}
+              isRead={true}
+              isActive={activeId === String(conversation.id)}
+              onClick={() => onSelect?.(String(conversation.id))}
             />
           ))}
         </div>
