@@ -56,6 +56,7 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 
 	useEffect(() => {
 		const token = getAuthToken();
+		console.log(token, "--- token");
 		if (!token) return;
 
 		let isMounted = true;
@@ -65,19 +66,13 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 			if (!isMounted || reconnectAttempts.current >= maxReconnectAttempts) return;
 
 			try {
-				// Cleanup old connection
-				console.log(socketRef.current, "--- socket ref");
-				if (socketRef.current) {
-					socketRef.current.disconnect();
-					socketRef.current = null;
-				}
-
 				const socketUrl = socketConfig.socketUrl;
+				console.log(socketUrl, "--- socketUrl");
 
 				// Socket.IO configuration
 				const socketInstance = io(socketUrl, {
 					auth: {
-						token: `Bearer ${token}`,
+						Authorization: `Bearer ${token}`,
 					},
 					transports: ["websocket", "polling"], // Auto-fallback
 					reconnection: true, // We'll handle reconnection manually
