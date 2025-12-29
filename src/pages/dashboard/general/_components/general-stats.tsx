@@ -1,12 +1,12 @@
 import { Pen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
 import { Label, Switch } from "@/components";
 import { useSocket } from "@/config/socket";
 import { DoctorStatus } from "@/enums/doctor-status";
 import type { VerifiedOtpResponse } from "@/services/auth/otp";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
 
 export default function GeneralStats({
 	user,
@@ -56,23 +56,21 @@ export default function GeneralStats({
 				</Link>
 			)}
 
-			{
-				user?.role !== "patient" && (
-					<div className="flex items-center gap-2">
-						<Switch
-							id="doctor-status"
-							checked={doctorStatus}
-							onCheckedChange={(open) => handleDoctorStatusChange(open)}
-						/>
-						<Label
-							htmlFor="doctor-status"
-							className="text-sm cursor-pointer font-semibold font-montserrat"
-						>
-							{doctorStatus ? "Online" : "Offline"}
-						</Label>
-					</div>
-				)
-			}
+			{user?.role !== "patient" && (
+				<div className="flex items-center gap-2">
+					<Switch
+						id="doctor-status"
+						checked={doctorStatus}
+						onCheckedChange={(open) => handleDoctorStatusChange(open)}
+					/>
+					<Label
+						htmlFor="doctor-status"
+						className="text-sm cursor-pointer font-semibold font-montserrat"
+					>
+						{doctorStatus ? "Online" : "Offline"}
+					</Label>
+				</div>
+			)}
 		</div>
 	);
 }

@@ -42,7 +42,8 @@ export class PaymentService {
 	public useFetchPaymentHistory() {
 		return useMutation({
 			mutationKey: ["get-all-payments"],
-			mutationFn: (params: IGetPaymentHistory) => PaymentService.getPayments(params),
+			mutationFn: (params: IGetPaymentHistory) =>
+				PaymentService.getPayments(params),
 		});
 	}
 

@@ -1,7 +1,7 @@
 import { create } from "zustand";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import type { UserInfo } from "@/types/auth-user";
 import { getAuthToken, removeAuthToken } from "@/utils/token-service";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 interface AuthState {
 	auth: {

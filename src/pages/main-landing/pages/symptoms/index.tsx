@@ -4,21 +4,18 @@ import AlphabetList from "./_components/alphabet-list";
 import SymptomsBlock from "./_components/symptom-blocks";
 
 export default function Symptoms() {
-  const [selectedSymbol, setSelectedSymbol] = useState<string>("all");
-  const [showAll, setShowAll] = useState<boolean>(false);
+	const [selectedSymbol, setSelectedSymbol] = useState<string>("all");
+	const [showAll, setShowAll] = useState<boolean>(false);
 
-  return (
-    <PageWrapper className="container mx-auto space-y-4 py-10">
-      <AlphabetList
-        setSelectedSymbol={setSelectedSymbol}
-        selectedSymbol={selectedSymbol as string}
-        setShowAll={() => setShowAll(true)}
-        showAll={showAll}
-      />
-      <SymptomsBlock
-        selectedSymbol={selectedSymbol as string}
-        showAll={showAll}
-      />
-    </PageWrapper>
-  );
+	return (
+		<PageWrapper className="container mx-auto space-y-4 py-10">
+			<AlphabetList
+				setSelectedSymbol={setSelectedSymbol}
+				selectedSymbol={selectedSymbol as string}
+				setShowAll={() => setShowAll(true)}
+				showAll={showAll}
+			/>
+			<SymptomsBlock selectedSymbol={selectedSymbol as string} showAll={showAll} />
+		</PageWrapper>
+	);
 }
