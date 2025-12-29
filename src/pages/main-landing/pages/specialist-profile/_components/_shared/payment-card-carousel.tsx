@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
 import { userCards } from "@/mock-data";
+import { replacerText } from "@/utils/replacer-text";
 
 export interface UserCard {
   id: string;
@@ -20,6 +21,25 @@ export interface UserCard {
   type?: string;
 }
 
+export interface ICard {
+  id?: string;
+  name?: string;
+  owner?: string;
+  number?: string;
+
+  balance?: number;
+  defaultCard?: 0 | 1;
+  removed?: 0 | 1;
+
+  cardType?: string;
+  cardTypeImage?: string;
+  image?: string;
+
+  isExpired?: boolean;
+  verify?: boolean;
+}
+
+
 interface PaymentCardCarouselProps {
   totalCost?: number;
   onTopUp?: () => void;
@@ -27,7 +47,7 @@ interface PaymentCardCarouselProps {
   setCarouselApi?: (api: CarouselApi) => void;
   currentSlide?: number;
   onSlideChange?: (index: number) => void;
-  cards?: UserCard[];
+  cards?: ICard[];
   className?: string;
 }
 
@@ -91,7 +111,7 @@ export function PaymentCardCarousel({
 }
 
 interface PaymentCardProps {
-  card: UserCard;
+  card: ICard;
   totalCost?: number;
   onTopUp?: () => void;
 }
@@ -124,17 +144,17 @@ export function PaymentCard({
               {t("landing-parts.doctor-profile.call-dialog.total-balance")}
             </p>
             <p className="text-md font-md font-montserrat mt-1">
-              {card.balance.toLocaleString()} {card.currency}
+              {card?.balance?.toLocaleString()} UZS
             </p>
-            {card.balance < totalCost && (
+            {card?.balance && card.balance < totalCost ? (
               <p className="text-xs text-yellow-300 mt-1">
                 {t("landing-parts.doctor-profile.insufficient-balance")}
               </p>
-            )}
+            ) : null}
           </div>
         </div>
 
-        <p className="text-sm opacity-80 mt-auto">{card.holderName}</p>
+        <p className="text-sm opacity-80 mt-auto">{replacerText({ text: card?.name as string })}</p>
       </div>
     </div>
   );
