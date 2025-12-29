@@ -40,8 +40,8 @@ export function DoctorHealthForm() {
         defaultValues: {
             height: user?.vitals?.height || "",
             weight: user?.vitals?.weight || "",
-            heartRate: user?.vitals?.heart_beat || "",
-            bloodPressure: user?.vitals?.blood_pressure || "",
+            heartRate: user?.vitals?.heartRate || "",
+            bloodPressure: user?.vitals?.bloodPressure || "",
         },
         mode: "onSubmit",
     });
@@ -56,11 +56,10 @@ export function DoctorHealthForm() {
             },
             {
                 onSuccess: (res) => {
+                    setLoggedInUser({ ...user, ...res.data, vitals: values })
                     toast.success(res.message);
-                    delete res.message;
-                    setLoggedInUser({ ...res, role: user?.role })
                 },
-                onError: (err: any) => {
+                onError: (err) => {
                     toast.error(err.message);
                 },
                 onSettled: () => {

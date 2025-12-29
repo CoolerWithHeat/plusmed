@@ -37,7 +37,7 @@ export const DoctorGeneral = () => {
   console.log(data?.appointmentResponses);
 
   return (
-    <div>
+    <div className="space-y-8">
       <div className="space-y-4">
         <h2 className="text-xl font-semibold font-montserrat">
           {t("navigationLinks.appointment")}

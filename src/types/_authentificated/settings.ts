@@ -18,11 +18,11 @@ export interface UpdateUserChangeParams {
 }
 
 export interface IVitals {
-	blood_pressure?: string;
-	blood_pressure2?: string;
+	bloodPressure?: string;
+	bloodPressure2?: string;
 	bmi?: string;
 	familyMemberId?: string;
-	heart_beat?: string;
+	heartRate?: string;
 	height?: string;
 	weight?: string;
 }

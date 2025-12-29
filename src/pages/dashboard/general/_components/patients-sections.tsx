@@ -6,6 +6,7 @@ import CarouselComponent from "@/components/common/carousel";
 import { CarouselContent, CarouselItem } from "@/components";
 import type { IPatient } from "@/types/_authentificated/patient";
 import { AppointmentCard } from "../../make-appointment/_components/appointment-card";
+import { useAuthStore } from "@/stores/auth-store";
 
 interface DoctorCarouselProps {
     data: IPatient[];
@@ -18,6 +19,7 @@ export default function PatientsSection({
     isLoading,
     // onClick
 }: DoctorCarouselProps) {
+    const { auth: { user } } = useAuthStore()
     const navigate = useNavigate();
 
     if (isLoading) {
@@ -47,7 +49,7 @@ export default function PatientsSection({
                                 className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-2 my-2"
                             >
                                 <AppointmentCard
-                                    appointment={patient}
+                                    appointment={{ ...patient, doctorName: user?.fullName }}
                                     onClick={() => navigate(`/dashboard/my-patients/${patient.patientId}`)}
                                 />
                             </CarouselItem>
