@@ -24,6 +24,10 @@
     "feedbacks": "Mening fikrlarim",
     "my-patients": "Mening bemorlarim"
   },
+  "breadcrumbs": {
+    "home": "Bosh sahifa",
+    "symptoms": "Alomatlar"
+  },
   "actions": {
     "login": "Kirish",
     "sign-up": "Roʻyxatdan oʻtish"
@@ -733,7 +737,13 @@
       "close-button": "Yopish",
       "error": "Yuklashda xatolik belgilari",
       "notSimtoms": "Ushbu xarif uchun hech qanday alomatlar yo'q.",
-      "loading-alphabet": "Alifbo yuklanmoqda..."
+      "loading-alphabet": "Alifbo yuklanmoqda...",
+      "doctors": "Mutaxassislar bo'yicha shifokorlar",
+      "no-doctors": "Shifokorlar topilmadi",
+      "symptom-on-letter": "Harfidagi alomatlar",
+      "no-symptoms-found": "Ushbu harf uchun alomatlar topilmadi",
+      "specialties-title": "Shifokor mutaxassisliklari",
+      "loading": "Yuklanmoqda..."
     }
   },
   "dashboard": {

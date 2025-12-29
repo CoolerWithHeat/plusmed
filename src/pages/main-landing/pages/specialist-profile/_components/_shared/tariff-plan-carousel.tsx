@@ -62,7 +62,10 @@ export function TariffPlanCarousel({
   );
 
   return (
-    <Carousel className="w-full" opts={{ align: "start", slidesToScroll: 1 }}>
+    <Carousel
+      className="w-full"
+      opts={{ align: "start", slidesToScroll: 1, loop: true }}
+    >
       <CarouselPrevious
         iconSize={18}
         variant="customizable"
