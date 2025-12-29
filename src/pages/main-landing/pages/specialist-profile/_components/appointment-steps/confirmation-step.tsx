@@ -5,7 +5,10 @@ import type { CarouselApi } from "@/components/ui/carousel";
 import { userCards } from "@/mock-data";
 import type { TariffCard } from "@/services/docstors";
 import { PaymentCardCarousel } from "../_shared";
-import type { UserCard } from "../_shared/payment-card-carousel";
+import type { ICard, UserCard } from "../_shared/payment-card-carousel";
+import { CreditCardsAPI } from "@/services/credit-cards";
+
+const { useGetCardsList } = new CreditCardsAPI()
 
 export interface ConfirmationStepProps {
   consultationPlans: TariffCard[];
@@ -50,6 +53,9 @@ export function ConfirmationStep({
       ? selectedTariff.price
       : doctorFee * consultationDuration;
 
+  const { data: cardList } = useGetCardsList()
+  console.log(cardList);
+
   return (
     <div className="px-5 pb-4">
       {/* Cost Information Banner */}
@@ -75,7 +81,7 @@ export function ConfirmationStep({
         setCarouselApi={setCardsCarouselApi}
         currentSlide={currentCardSlide}
         onSlideChange={setCurrentCardSlide}
-        cards={cards}
+        cards={cardList?.data as ICard[]}
       />
 
       {/* Top Up Dialog */}

@@ -58,8 +58,8 @@ export default function AppointmentDialog({
     : "";
   const consultationPrice = selectedDoctor
     ? `1 ${t(
-        "landing-parts.doctor-profile.minute"
-      )} / ${selectedDoctor.fee.toLocaleString()} UZS`
+      "landing-parts.doctor-profile.minute"
+    )} / ${selectedDoctor.fee.toLocaleString()} UZS`
     : `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
   const hasDiscount =
     selectedDoctor?.oldFee && selectedDoctor.oldFee > selectedDoctor.fee;

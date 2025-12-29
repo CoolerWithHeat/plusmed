@@ -40,8 +40,8 @@ export function PatientHealthForm() {
 		defaultValues: {
 			height: user?.vitals?.height || "",
 			weight: user?.vitals?.weight || "",
-			heartRate: user?.vitals?.heart_beat || "",
-			bloodPressure: user?.vitals?.blood_pressure || "",
+			heartRate: user?.vitals?.heartRate || "",
+			bloodPressure: user?.vitals?.bloodPressure || "",
 		},
 		mode: "onSubmit",
 	});
@@ -58,7 +58,7 @@ export function PatientHealthForm() {
 				onSuccess: (res) => {
 					toast.success(res.message);
 					delete res.message;
-					setLoggedInUser({ ...res, role: user?.role })
+					setLoggedInUser({ ...user, ...res })
 				},
 				onError: (err: any) => {
 					toast.error(err.message);
