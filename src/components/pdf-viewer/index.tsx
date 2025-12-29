@@ -211,7 +211,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 		<div
 			className={`relative h-full w-full flex flex-col bg-background overflow-hidden ${containerClass}`}
 		>
-			<div className="flex-1 overflow-hidden flex">
+			<div className="flex-1 overflow-hidden flex rounded-sm">
 				{enabledSelection && (
 					<NotesSidebar
 						isSidebarOpen={isSidebarOpen}

@@ -1,10 +1,16 @@
 import { useTranslation } from "react-i18next"
-import DoctorCarousel from "./_components/doctor-carousel"
+import DoctorCarousel from "./_components/leader-doctors-section"
 import { DoctorsAPI } from "@/services/docstors";
 import type { Doctor } from "@/types/doctor";
 import { useNavigate } from "react-router-dom";
+import { TimeSlotSelection } from "@/pages/main-landing/pages/specialist-profile/_components/time-slot-selection";
+import { useTimeSlotAvailability } from "@/pages/main-landing/pages/specialist-profile/_components/use-time-slot-availability";
+import PatientsSection from "./_components/patients-sections";
+import { AppointmentApi } from "@/services/appointment";
+import { useEffect } from "react";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } = new DoctorsAPI();
+const { useGetPatientAppointment } = new AppointmentApi()
 
 export const PatientGeneral = () => {
     const { t } = useTranslation();
@@ -30,14 +36,48 @@ export const PatientGeneral = () => {
 
     const { data: myDoctors } = useGetMyDoctors()
 
+    const {
+        selectedDate,
+        selectedTimeSlot,
+        setSelectedTimeSlot,
+        timeSlots,
+        onSelectDate,
+    } = useTimeSlotAvailability({ doctorId: `${5559}` });
+
+    const { data, mutateAsync } = useGetPatientAppointment()
+
+    useEffect(() => {
+        mutateAsync({ page: "1", size: "10" })
+    }, [])
+
     return (
         <>
-            <div className="space-y-8">
+            <div className="space-y-4">
                 <h2 className="text-xl font-semibold font-montserrat">
                     {t("navigationLinks.appointment")}
                 </h2>
-                <DoctorCarousel doctors={displayDoctors} isLoading={isDoctorsLoading} onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)} />
+                <TimeSlotSelection
+                    selectedDate={selectedDate}
+                    onSelectDate={onSelectDate}
+                    timeSlots={timeSlots}
+                    selectedTimeSlot={selectedTimeSlot}
+                    setSelectedTimeSlot={setSelectedTimeSlot}
+                />
             </div>
+            {
+                data?.totalSize ? (
+                    <div className="space-y-4">
+                        <h2 className="text-xl font-semibold font-montserrat">
+                            {t("navigationLinks.my-patients")}
+                        </h2>
+                        <PatientsSection
+                            data={data.appointmentResponses}
+                            isLoading={isLoadingLeaders}
+                        // onClick={(id: number) => navigate(`/dashboard/my-patient/${id}`)}
+                        />
+                    </div>
+                ) : null
+            }
 
             {
                 myDoctors?.data?.length > 0 && (

@@ -28,23 +28,25 @@ export default function DoctorsPage() {
 		{ leading: false },
 	);
 
+
 	const { queryParams } = useQueryParamUtils();
+	console.log(queryParams);
 
 	const filters = useMemo(
 		() => ({
 			name: debouncedSearchQuery,
 			pageSize: 18,
 			page: 1,
-			isOnline: null,
+			isOnline: queryParams.consultation === "online" ? true : queryParams.consultation === "offline" ? false : null,
 			minFee: 0,
 			maxFee: null,
 			experience: 0,
 			rating: 0,
 			sort: 1,
 			date: formatDateDDMMYYYY(new Date()),
-			specialityCode: queryParams.profession ? [queryParams.profession] : [],
+			speciality: queryParams.profession ? [queryParams.profession] : [],
 		}),
-		[debouncedSearchQuery, queryParams.profession],
+		[debouncedSearchQuery, queryParams],
 	);
 
 	const {

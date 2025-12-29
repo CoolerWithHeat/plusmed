@@ -125,14 +125,14 @@ export function DynamicBreadcrumbs({
 								<BreadcrumbItem {...item.itemOptions}>
 									<EllipsesText
 										align="center"
-										className="w-max max-w-xs rounded-md bg-secondary px-2 py-0.5 font-medium text-foreground"
+										className="w-max max-w-xs rounded-md bg-secondary font-medium text-muted-foreground"
 										side="bottom"
 										name={item.title}
 									/>
 								</BreadcrumbItem>
 							) : (
 								<BreadcrumbItem onClick={() => handleItemClick(item.link)}>
-									<EllipsesText align="center" side="bottom" name={item.title} />
+									<EllipsesText align="center" side="bottom" name={item.title} className="text-muted-foreground" />
 								</BreadcrumbItem>
 							)}
 
@@ -144,7 +144,7 @@ export function DynamicBreadcrumbs({
 											<Fragment key={subItem.title + subIndex}>
 												<BreadcrumbSeparator />
 												<BreadcrumbItem onClick={() => handleItemClick(subItem.link)}>
-													<EllipsesText align="center" side="bottom" name={subItem.title} />
+													<EllipsesText className="text-muted-foreground" align="center" side="bottom" name={subItem.title} />
 												</BreadcrumbItem>
 											</Fragment>
 										))}

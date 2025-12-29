@@ -7,7 +7,6 @@ import type { RouteConfig } from "@/config/configure-route";
 
 export function renderRoutes(routes: RouteConfig[]) {
 	return routes?.map((route) => {
-		console.log(route);
 		const { path, element, layout, children } = route;
 
 		const LayoutWrapper = ({

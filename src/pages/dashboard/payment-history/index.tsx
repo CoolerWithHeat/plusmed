@@ -157,7 +157,7 @@ export default function PaymentHistoryPage() {
   ];
 
   return (
-    <div>
+    <div className="">
       <div className="my-4 mx-3">
         <DynamicBreadcrumbs
           items={[
@@ -169,7 +169,7 @@ export default function PaymentHistoryPage() {
         />
       </div>
 
-      <PageWrapper className="bg-background px-4 rounded-lg">
+      <PageWrapper className="bg-background p-4 rounded-lg">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h1 className="text-2xl font-semibold text-gray-600">
@@ -181,6 +181,7 @@ export default function PaymentHistoryPage() {
                 className="text-base"
                 variant="default"
                 size="xl"
+                disabled={!balance}
               >
                 {t("dashboard.paymentHistory.withdrawal.buttonText")}
               </Button>
