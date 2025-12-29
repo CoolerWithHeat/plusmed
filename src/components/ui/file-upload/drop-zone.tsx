@@ -154,7 +154,7 @@ export const DropzoneEmptyState = ({
   }
   let caption = "";
   if (accept) {
-    caption += t("fileUpload.accepts") + " ";
+    caption += `${t("fileUpload.accepts")}`;
     caption += new Intl.ListFormat("en").format(Object.keys(accept));
   }
   if (minSize && maxSize) {

@@ -15,8 +15,6 @@ type TaskMultiDeleteDialogProps<TData> = {
   table: Table<TData>;
 };
 
-const CONFIRM_WORD = "DELETE";
-
 export function TasksMultiDeleteDialog<TData>({
   open,
   onOpenChange,
