@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { AppStore } from "@/components/icons/brand-icons/app-store";
 import { PlayMarket } from "@/components/icons/brand-icons/playmarket";
-import { APPSTORE_URL, PLAYSTORE_URL } from "@/constants/external-links";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/constants/external-links";
 import { openLink } from "@/lib/utils";
 
 export default function HeroStats() {
@@ -37,7 +37,7 @@ export default function HeroStats() {
 
 			<div className="flex sm:flex-row items-center sm:gap-10 gap-5 flex-col w-full sm:w-max">
 				<button
-					onClick={() => openLink(PLAYSTORE_URL)}
+					onClick={() => openLink(PLAY_STORE_URL)}
 					type="button"
 					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
@@ -48,7 +48,7 @@ export default function HeroStats() {
 				</button>
 
 				<button
-					onClick={() => openLink(APPSTORE_URL)}
+					onClick={() => openLink(APP_STORE_URL)}
 					type="button"
 					className="h-12 w-full border border-foreground px-3 py-2 rounded-xl flex items-center justify-center gap-2.5 transition"
 				>
