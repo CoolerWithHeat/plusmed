@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useLocale } from "@/hooks/use-locale";
 import type { IAppointment } from "@/types/_authentificated/appointment";
-import { Card } from "@/components";
+import { Button, Card } from "@/components";
 
 interface AppointmentCardProps {
 	appointment: IAppointment;
@@ -100,6 +100,9 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 						</div>
 					)}
 				</div>
+			</div>
+			<div className="flex gap-x-4">
+				<Button className={"w-1/2"}>Rescheduel</Button>
 			</div>
 		</Card>
 	);
