@@ -36,7 +36,9 @@ const WithAppStore = () => {
 			size={"xl"}
 			className="!bg-background rounded-xl text-foreground text-base font-medium w-full"
 			onClick={() => login()}
-		>
+			isComingSoon
+			disabled
+>
 			<AppleIcon width={29} height={29} /> {t("auth.login.loginWithApple")}
 		</Button>
 	);

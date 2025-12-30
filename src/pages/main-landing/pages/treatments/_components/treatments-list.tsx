@@ -2,15 +2,18 @@ import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
-} from "@radix-ui/react-tooltip";
+} from "@/components/ui/tooltip";
+import { TreatmentsService } from "@/services/treatments";
 import { ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { TreatmentsService } from "@/services/treatments";
+import { Link } from "react-router-dom";
 
 interface TreatmentListProps {
 	selectedLetter: string;
 }
+
+const {useFetchTreatmentsList} = new TreatmentsService()
 
 const VISIBLE_LINKS_COUNT = 8;
 
@@ -19,7 +22,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 		data: treatments,
 		isLoading,
 		error,
-	} = new TreatmentsService().useFetchTreatmentsList();
+	} = useFetchTreatmentsList();
 	const { t } = useTranslation();
 
 	const [expandedLetter, setExpandedLetter] = useState<string | null>(null);
@@ -33,20 +36,35 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 			? treatments
 			: treatments.filter((item) => item.letter === selectedLetter);
 
+	// When a single letter is selected, show only that treatment's links
 	if (selectedLetter !== "all" && selectedLetter.length === 1) {
-		console.log(selectedLetter, filteredTreatments);
+		// Find the specific treatment for this letter
+		const treatmentForLetter = treatments.find(
+			(treatment) => treatment.letter === selectedLetter
+		);
+		
+		if (!treatmentForLetter) {
+			return <p>Нет данных для буквы {selectedLetter}</p>;
+		}
+
+		const links = treatmentForLetter.links || [];
+		
 		return (
 			<div className="">
 				<h4 className="font-semibold text-lg mb-2">{selectedLetter}</h4>
 
 				<ul className="space-y-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-					{filteredTreatments
-						.find((treatment) => treatment?.letter === selectedLetter)
-						?.links?.map((link) => (
-							<li key={link.slug} className="text-blue-500 text-base">
-								{link.title}
+					{links.length > 0 ? (
+						links.map((link) => (
+							<li key={link.slug} className="text-blue-500 text-base hover:underline">
+								<Link to={`/treatments/${link.slug}`}>
+									{link.title}
+								</Link>
 							</li>
-						)) || <li>Нет ссылок</li>}
+						))
+					) : (
+						<li>Нет ссылок</li>
+					)}
 				</ul>
 			</div>
 		);
@@ -55,7 +73,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 	return (
 		<div className="space-y-6">
 			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-				{filteredTreatments.map((treatment: any) => {
+				{filteredTreatments.map((treatment) => {
 					const links = treatment.links || [];
 					const isExpanded = expandedLetter === treatment.letter;
 
@@ -105,9 +123,14 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 							</div>
 
 							<ul className="space-y-1">
-								{visibleLinks.map((link: any) => (
-									<li key={link.slug} className="text-blue-500 text-base">
-										{link.title}
+								{visibleLinks.map((link: { slug: string; title: string }) => (
+									<li key={link.slug}>
+										<Link 
+											to={`/treatments/${link.slug}`} 
+											className="text-blue-500 text-base hover:underline"
+										>
+											{link.title}
+										</Link>
 									</li>
 								))}
 							</ul>

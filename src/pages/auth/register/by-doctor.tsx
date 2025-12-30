@@ -309,7 +309,7 @@ const ByDoctor = () => {
 				<Button
 					type="submit"
 					size={"xl"}
-					className="w-full rounded-xl text-base font-semibold !mt-6"
+					className="w-full rounded-xl text-base font-semibold"
 					disabled={!form.formState.isValid}
 					isLoading={isPending}
 				>
@@ -320,7 +320,7 @@ const ByDoctor = () => {
 					onClick={() => navigate("/auth/login")}
 					variant={"outline"}
 					size={"xl"}
-					className="rounded-xl text-foreground text-base font-medium !mb-5 xl:mb-0"
+					className="rounded-xl text-foreground text-base font-medium !mb-2 xl:mb-0"
 				>
 					{t("auth.register.loginButton")}
 				</Button>
