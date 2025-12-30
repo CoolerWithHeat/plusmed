@@ -5,7 +5,7 @@ import PageWrapper from "@/components/common/page-wrapper";
 import { FullScreenLoader } from "@/components/loader";
 import { initialPaginationParams } from "@/constants/pagination";
 import { AuthModalProvider } from "@/providers/auth/auth-modal-provider";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import DoctorAbout from "./_components/doctor-about";
 import { DoctorRating } from "./_components/doctor-rating";

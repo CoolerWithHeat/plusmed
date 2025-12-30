@@ -24,7 +24,7 @@ import { usePagination } from "@/hooks/pagination/use-pagination";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { AuthModalProvider } from "@/providers/auth/auth-modal-provider";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useAuthStore } from "@/stores/auth-store";
 import { formatDateDDMMYYYY } from "@/utils/date-format";

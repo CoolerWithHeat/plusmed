@@ -98,11 +98,16 @@ export const sidebarData = (t: TFunction): BaseNavItem[] => {
 					path: "/dashboard/settings/account",
 					roles: ["admin", "doctor", "patient"],
 					id: "settings-account",
-					// icon: UserIcon,
 				},
 				{
 					title: t("dashboard.linkedDevices.all.titleNotifications"),
 					path: "/dashboard/settings/notifications",
+					id: "settings-notifications",
+					roles: ["admin", "doctor", "patient"],
+				},
+				{
+					title: t("dashboard.linkedDevices.all.titleAppearance"),
+					path: "/dashboard/settings/appearance",
 					id: "settings-appearance",
 					roles: ["admin", "doctor", "patient"],
 				},

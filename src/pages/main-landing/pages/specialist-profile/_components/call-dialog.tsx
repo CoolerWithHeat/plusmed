@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { LANGUAGES } from "@/constants/locale";
 import { userCards } from "@/mock-data";
-import { DoctorsAPI, type TariffCard } from "@/services/docstors";
+import { DoctorsAPI, type TariffCard } from "@/services/doctors";
 import { useDoctorStore } from "../_store/doctor-store";
 import { PaymentCardCarousel, TariffPlanCarousel } from "./_shared";
 

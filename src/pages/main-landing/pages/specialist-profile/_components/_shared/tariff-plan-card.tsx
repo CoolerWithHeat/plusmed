@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import type { TariffCard } from "@/services/docstors";
+import type { TariffCard } from "@/services/doctors";
 
 interface TariffPlanCardProps {
 	plan: TariffCard;

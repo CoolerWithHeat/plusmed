@@ -8,7 +8,7 @@ import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 // import { useAuthStore } from "@/stores/auth-store";
 import { useDoctorStore } from "../_store/doctor-store";
 import { ReviewDialog } from "./review-dialog";

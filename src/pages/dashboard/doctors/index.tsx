@@ -10,7 +10,7 @@ import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_components/specialists-loading";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { SpecialistFilterPanel } from "./_components/filter-panel";

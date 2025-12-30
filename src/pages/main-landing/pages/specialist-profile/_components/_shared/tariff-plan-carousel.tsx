@@ -6,7 +6,7 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
-import type { TariffCard } from "@/services/docstors";
+import type { TariffCard } from "@/services/doctors";
 import { TariffPlanCard } from "./tariff-plan-card";
 
 interface TariffPlanCarouselProps {

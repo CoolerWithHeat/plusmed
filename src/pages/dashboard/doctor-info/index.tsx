@@ -9,7 +9,7 @@ import DoctorAbout from "@/pages/main-landing/pages/specialist-profile/_componen
 import { DoctorRating } from "@/pages/main-landing/pages/specialist-profile/_components/doctor-rating";
 import UserProfile from "@/pages/main-landing/pages/specialist-profile/_components/profile-details";
 import { useDoctorStore } from "@/pages/main-landing/pages/specialist-profile/_store/doctor-store";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { Documents } from "./_components/documents";
 import { DoctorFeedbacks } from "./_components/feedbacks";

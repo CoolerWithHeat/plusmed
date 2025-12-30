@@ -15,4 +15,5 @@ export interface RouteConfig {
 	index?: boolean;
 	id?: string;
 	icon?: React.ElementType;
+	disabled?: boolean
 }

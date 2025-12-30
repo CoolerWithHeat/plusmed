@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
-import type { TariffCard } from "@/services/docstors";
+import type { TariffCard } from "@/services/doctors";
 import { PaymentCardCarousel } from "../_shared";
 import type { ICard, UserCard } from "../_shared/payment-card-carousel";
 import { CreditCardsAPI } from "@/services/credit-cards";

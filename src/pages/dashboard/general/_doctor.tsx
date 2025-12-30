@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { TimeSlotSelection } from "@/pages/main-landing/pages/specialist-profile/_components/time-slot-selection";
 import { useTimeSlotAvailability } from "@/pages/main-landing/pages/specialist-profile/_components/use-time-slot-availability";
 import { PatientsService } from "@/services/_authenticated/patients";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import LeaderDoctorsSection from "./_components/leader-doctors-section";

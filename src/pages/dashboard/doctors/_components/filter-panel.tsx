@@ -7,7 +7,7 @@ import {
 	InputGroupInput,
 } from "@/components/ui/input-group";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { ProfesionFilter } from "./profesion-filter";
 import { RefinerDrawer } from "./refiner";

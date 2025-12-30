@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { LANGUAGES } from "@/constants/locale";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
-import { DoctorsAPI, type TariffCard } from "@/services/docstors";
+import { DoctorsAPI, type TariffCard } from "@/services/doctors";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useDialogStore } from "../_store/dialog-store";
 import { useDoctorStore } from "../_store/doctor-store";

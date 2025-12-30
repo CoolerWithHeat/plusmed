@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import type { TimeSlot } from "./time-slot.types";
 
 const doctorsAPI = new DoctorsAPI();

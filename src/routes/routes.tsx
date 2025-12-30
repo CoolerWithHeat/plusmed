@@ -235,7 +235,7 @@ export const applicationRoutes: RouteConfig[] = [
 		layout: "main-landing",
 	},
 	{
-		path: "/terms-of-use/docstors-public-offer",
+		path: "/terms-of-use/doctors-public-offer",
 		element: <DoctorsPublicOffer />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
@@ -414,7 +414,7 @@ export const applicationRoutes: RouteConfig[] = [
 			{
 				path: "devices",
 				element: <SettingsDevicesPage />,
-				roles: ["admin", "doctor"],
+				roles: ["admin", "doctor", 'patient'],
 			},
 		],
 	},
