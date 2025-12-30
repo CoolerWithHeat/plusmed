@@ -1,6 +1,6 @@
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import type { RouteConfig, UserRole } from "@/config/configure-route";
 import type { BaseNavItem } from "@/components/layout/main-dashboard/nav-item";
+import type { RouteConfig, UserRole } from "@/config/configure-route";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 

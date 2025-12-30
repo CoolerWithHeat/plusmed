@@ -2,10 +2,10 @@ import { AxiosError } from "axios";
 import { MoveRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { FullScreenLoader } from "@/components/loader";
@@ -15,52 +15,50 @@ import { NewsAPI } from "@/services/news";
 const { useGetNewsList } = new NewsAPI();
 
 export default function NewsPage() {
-  const { t } = useTranslation();
-  const { page, take } = usePagination();
+	const { t } = useTranslation();
+	const { page, take } = usePagination();
 
-  const {
-    // data: newsData,
-    isLoading,
-    error,
-  } = useGetNewsList({
-    offset: Number(take),
-    page: Number(page),
-  });
+	const {
+		// data: newsData,
+		isLoading,
+		error,
+	} = useGetNewsList({
+		offset: Number(take),
+		page: Number(page),
+	});
 
-  if (isLoading) {
-    return <FullScreenLoader />;
-  }
+	if (isLoading) {
+		return <FullScreenLoader />;
+	}
 
-  if ((error as unknown as AxiosError) instanceof AxiosError) {
-    throw new Error("An error occurred !");
-  }
+	if ((error as unknown as AxiosError) instanceof AxiosError) {
+		throw new Error("An error occurred !");
+	}
 
-  // const hasNews = newsData?.data?.object && newsData.data.object.length > 0;
+	// const hasNews = newsData?.data?.object && newsData.data.object.length > 0;
 
-  return (
-    <PageWrapper>
-      <div className="container mx-auto  space-y-4 mb-20 ">
-        <div className="">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem className="text-sm text-foreground">
-                <BreadcrumbLink href="/">
-                  {t("navigationLinks.home")}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <MoveRight size={12} />
-              <BreadcrumbItem className="text-sm text-foreground">
-                <BreadcrumbLink href="/news">
-                  {t("navigationLinks.news")}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </div>
-        <h2 className="text-foreground text-xl font-semibold font-montserrat ">
-          {t("navigationLinks.news")}
-        </h2>
-        {/* 
+	return (
+		<PageWrapper>
+			<div className="container mx-auto  space-y-4 mb-20 ">
+				<div className="">
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+							</BreadcrumbItem>
+							<MoveRight size={12} />
+							<BreadcrumbItem className="text-sm text-foreground">
+								<BreadcrumbLink href="/news">
+									{t("navigationLinks.news")}
+								</BreadcrumbLink>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
+				</div>
+				<h2 className="text-foreground text-xl font-semibold font-montserrat ">
+					{t("navigationLinks.news")}
+				</h2>
+				{/* 
 				{!hasNews ? (
 					<EmptyPlaceholder>
 						<EmptyPlaceholder.Icon
@@ -100,9 +98,9 @@ export default function NewsPage() {
 						))}
 					</div>
 				)} */}
-      </div>
+			</div>
 
-      {/* {hasNews && <RatePagination total={newsData?.totalPages as number} />} */}
-    </PageWrapper>
-  );
+			{/* {hasNews && <RatePagination total={newsData?.totalPages as number} />} */}
+		</PageWrapper>
+	);
 }

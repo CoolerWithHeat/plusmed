@@ -1,16 +1,16 @@
+// import { useCallback } from "react";
+import { useGoogleLogin } from "@react-oauth/google";
 import { useTranslation } from "react-i18next";
 import GoogleIcon from "@/components/icons/brand-icons/google";
 import { Button } from "@/components/ui/button";
 import { AuthProvider } from "@/services/auth/providers";
-// import { useCallback } from "react";
-import { useGoogleLogin } from "@react-oauth/google";
 
-const { useLoginWithGoogleProvider } = new AuthProvider()
+const { useLoginWithGoogleProvider } = new AuthProvider();
 
 const WithGoogle = () => {
 	const { t } = useTranslation();
 
-	const { mutateAsync } = useLoginWithGoogleProvider()
+	const { mutateAsync } = useLoginWithGoogleProvider();
 
 	const login = useGoogleLogin({
 		flow: "implicit",
@@ -21,7 +21,7 @@ const WithGoogle = () => {
 			if (idToken) {
 				mutateAsync({
 					idToken,
-					provider: "google"
+					provider: "google",
 				});
 			}
 		},
@@ -39,7 +39,6 @@ const WithGoogle = () => {
 		>
 			<GoogleIcon width={24} height={24} /> {t("auth.login.loginWithGoogle")}
 		</Button>
-
 	);
 };
 

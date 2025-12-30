@@ -5,16 +5,17 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import PageWrapper from "@/components/common/page-wrapper";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import CardIcon from "@/components/icons/card-icon";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useClipboard } from "@/hooks/use-copy";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
@@ -22,55 +23,54 @@ import { type CreditCard, CreditCardsAPI } from "@/services/credit-cards";
 import { AddCardDialog } from "./_components/add-card-dialog";
 import { EditCardDialog } from "./_components/edit-card-dialog";
 import { VerifyCardDialog } from "./_components/verify-card-dialog";
-import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 
 export default function CreditsCardsPage() {
-  const { t } = useTranslation();
-  const { copyToClipboard, isCopied } = useClipboard();
-  const [isAddCardDialogOpen, setIsAddCardDialogOpen] = useState(false);
-  const [isEditCardDialogOpen, setIsEditCardDialogOpen] = useState(false);
-  const [isVerifyCardDialogOpen, setIsVerifyCardDialogOpen] = useState(false);
-  const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
-  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [selectedCard, setSelectedCard] = useState<CreditCard | null>(null);
+	const { t } = useTranslation();
+	const { copyToClipboard, isCopied } = useClipboard();
+	const [isAddCardDialogOpen, setIsAddCardDialogOpen] = useState(false);
+	const [isEditCardDialogOpen, setIsEditCardDialogOpen] = useState(false);
+	const [isVerifyCardDialogOpen, setIsVerifyCardDialogOpen] = useState(false);
+	const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
+	const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+	const [selectedCard, setSelectedCard] = useState<CreditCard | null>(null);
 
-  const creditCardsApi = new CreditCardsAPI();
-  const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
-  const removeCardMutation = creditCardsApi.useRemoveCard();
-  const cards = cardsResponse?.data || [];
+	const creditCardsApi = new CreditCardsAPI();
+	const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
+	const removeCardMutation = creditCardsApi.useRemoveCard();
+	const cards = cardsResponse?.data || [];
 
-  const handleEditCard = (card: CreditCard) => {
-    setSelectedCard(card);
-    setIsEditCardDialogOpen(true);
-  };
+	const handleEditCard = (card: CreditCard) => {
+		setSelectedCard(card);
+		setIsEditCardDialogOpen(true);
+	};
 
-  const handleVerifyCard = (card: CreditCard) => {
-    setSelectedCard(card);
-    setIsVerifyCardDialogOpen(true);
-  };
+	const handleVerifyCard = (card: CreditCard) => {
+		setSelectedCard(card);
+		setIsVerifyCardDialogOpen(true);
+	};
 
-  const handleDeleteCard = (card: CreditCard) => {
-    setSelectedCard(card);
-    setIsDeleteDialogOpen(true);
-  };
+	const handleDeleteCard = (card: CreditCard) => {
+		setSelectedCard(card);
+		setIsDeleteDialogOpen(true);
+	};
 
-  const confirmDeleteCard = async () => {
-    if (!selectedCard) return;
+	const confirmDeleteCard = async () => {
+		if (!selectedCard) return;
 
-    try {
-      await removeCardMutation.mutateAsync({ id: selectedCard.id });
-      toast.success(t("creditCards.success.cardRemoved"));
-      setIsDeleteDialogOpen(false);
-      setSelectedCard(null);
-    } catch {
-      toast.error(t("creditCards.errors.removeCardFailed"));
-    }
-  };
+		try {
+			await removeCardMutation.mutateAsync({ id: selectedCard.id });
+			toast.success(t("creditCards.success.cardRemoved"));
+			setIsDeleteDialogOpen(false);
+			setSelectedCard(null);
+		} catch {
+			toast.error(t("creditCards.errors.removeCardFailed"));
+		}
+	};
 
-  function getImagePath(url: string): string {
-    const fileName = url.split("/").pop();
-    return fileName ? `/images/card_type_images/${fileName}` : "";
-  }
+	function getImagePath(url: string): string {
+		const fileName = url.split("/").pop();
+		return fileName ? `/images/card_type_images/${fileName}` : "";
+	}
 
   return (
     <PageWrapper className="space-y-6 ">

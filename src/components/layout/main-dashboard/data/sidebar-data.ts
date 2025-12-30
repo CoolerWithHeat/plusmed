@@ -11,9 +11,9 @@ import Balance from "@/components/icons/dashboard/balance";
 import DoctorIcon from "@/components/icons/dashboard/doctor";
 import DocumentsIcon from "@/components/icons/dashboard/documents";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
+import MyPatientsIcon from "@/components/icons/dashboard/patients";
 import RecipeIcon from "@/components/icons/dashboard/recipe";
 import type { BaseNavItem } from "../nav-item";
-import MyPatientsIcon from "@/components/icons/dashboard/patients";
 
 export const sidebarData = (t: TFunction): BaseNavItem[] => {
 	return [

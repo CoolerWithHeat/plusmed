@@ -1,4 +1,4 @@
 export enum DoctorStatus {
-  ONLINE = "ONLINE",
-  OFFLINE = "OFFLINE",
+	ONLINE = "ONLINE",
+	OFFLINE = "OFFLINE",
 }

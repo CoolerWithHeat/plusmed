@@ -17,6 +17,7 @@ import type { ITransaction } from "@/types/_authentificated/payments";
 import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { WithdrawalModal } from "./_components/withdrawal-modal";
+import { H2 } from "@/components/typography";
 
 const { useFetchPaymentHistory } = new PaymentService();
 
@@ -157,8 +158,8 @@ export default function PaymentHistoryPage() {
   ];
 
   return (
-    <div className="">
-      <div className="my-4 mx-3">
+    <>
+      <div className="my-4">
         <DynamicBreadcrumbs
           items={[
             {
@@ -169,18 +170,17 @@ export default function PaymentHistoryPage() {
         />
       </div>
 
-      <PageWrapper className="bg-background p-4 rounded-lg">
+      <PageWrapper className="bg-background p-4 rounded-lg space-y-4">
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-semibold text-gray-600">
+            <H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
               {t("navigationLinks.payment-history")}
-            </h1>
+            </H2>
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => setIsWithdrawalModalOpen(true)}
                 className="text-base"
                 variant="default"
-                size="xl"
                 disabled={!balance}
               >
                 {t("dashboard.paymentHistory.withdrawal.buttonText")}
@@ -191,7 +191,7 @@ export default function PaymentHistoryPage() {
 
           {/* Balance Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-primary rounded-lg p-6 text-white shadow-lg">
+            <div className="bg-primary rounded-lg p-6 text-white">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm opacity-90">
@@ -247,6 +247,6 @@ export default function PaymentHistoryPage() {
           withdrawableBalance={withdrawableBalance}
         />
       </PageWrapper>
-    </div>
+    </>
   );
 }

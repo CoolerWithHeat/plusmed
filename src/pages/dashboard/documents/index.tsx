@@ -15,7 +15,10 @@ import {
 	Input,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import { DocumentModalViewModal } from "@/components/modal/document-view-modal";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
+import { Badge } from "@/components/ui/badge";
 import { Credenza, CredenzaContent } from "@/components/ui/credenza";
 import { DataTable } from "@/components/ui/data-table";
 import { AcceptedFileCard } from "@/components/ui/file-upload/accepted-file-card";
@@ -30,9 +33,6 @@ import {
 	DocumentSchema,
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
-import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
-import { DocumentModalViewModal } from "@/components/modal/document-view-modal";
-import { Badge } from "@/components/ui/badge";
 
 const { useDoctorDocuments, usePostDocument, useDeleteDocument } =
 	new DocumentsApi();
@@ -69,26 +69,26 @@ const CreateDocumentCredenza = ({
 	};
 
 	const onSubmit = (values: IDocumentSchema) => {
-		mutateAsync({ name: values.documentName, file: values.file }, {
-			onSuccess() {
-				toast.success("Xujjat muvaffaqiyatli qo'shildi.");
-				queryClient.invalidateQueries({
-					queryKey: ["doctor-documents"],
-				});
-				setOpen(false);
-				form.reset({
-					documentName: "",
-					file: undefined
-				});
-				setFiles(undefined)
+		mutateAsync(
+			{ name: values.documentName, file: values.file },
+			{
+				onSuccess() {
+					toast.success(t("dashboard.myDocuments.documentAddedSuccess"));
+					queryClient.invalidateQueries({
+						queryKey: ["doctor-documents"],
+					});
+					setOpen(false);
+					form.reset({
+						documentName: "",
+						file: undefined,
+					});
+					setFiles(undefined);
+				},
+				onError() {
+					toast.error(t("dashboard.myDocuments.documentAddedError"));
+				},
 			},
-			onError() {
-				toast.error(
-					"Xujjat yuklashda xatolik yuz berdi. Iltmos qaytdan urinib ko'ring!",
-				);
-			}
-		});
-
+		);
 	};
 
 	return (
@@ -97,7 +97,9 @@ const CreateDocumentCredenza = ({
 			onOpenChange={(openState: boolean) => setOpen(openState)}
 		>
 			<CredenzaContent className="w-full md:max-w-lg">
-				<h3 className="text-lg font-semibold">Document qo'shish</h3>
+				<h3 className="text-lg font-semibold">
+					{t("dashboard.myDocuments.addDocument")}
+				</h3>
 				<div className="relative h-full">
 					<Form {...form}>
 						<form
@@ -135,12 +137,12 @@ const CreateDocumentCredenza = ({
 											minSize={1024}
 											onDrop={(acceptedFiles, fileRejection) => {
 												if (acceptedFiles.length) {
-													toast.success("File muvaffaqiyali olindi.");
+													toast.success(t("dashboard.myDocuments.fileAccepted"));
 													handleDrop(acceptedFiles);
 													field.onChange(acceptedFiles[0]);
 												}
 												if (fileRejection.length) {
-													toast.error("File olishda xatolik yuz berdi.");
+													toast.error(t("dashboard.myDocuments.fileError"));
 												}
 											}}
 											onError={(error) => toast.error(error?.message)}
@@ -170,10 +172,10 @@ const CreateDocumentCredenza = ({
 							/>
 							<div className="absolute w-full bottom-0 flex flex-col space-y-2">
 								<Button className="py-4" variant={"outline"} type="reset">
-									Reset
+									{t("dashboard.myDocuments.reset")}
 								</Button>
 								<Button className="py-4" type="submit">
-									Qo'shish
+									{t("dashboard.myDocuments.add")}
 								</Button>
 							</div>
 						</form>
@@ -201,23 +203,24 @@ export default function Documents() {
 		},
 		{
 			accessorKey: "imageThumbnailUrl",
-			header: "Xujjat",
+			header: t("dashboard.myDocuments.document"),
 			cell: ({ row }) => (
 				<DocumentModalViewModal
 					document={row.original as IDocument}
-					trigger={<img
-						src={row.getValue("imageThumbnailUrl") as string}
-						alt="User avatar"
-						className="h-10 w-10 object-contain rounded-sm overflow-hidden"
-					/>}
+					trigger={
+						<img
+							src={row.getValue("imageThumbnailUrl") as string}
+							alt="User avatar"
+							className="h-10 w-10 object-contain rounded-sm overflow-hidden"
+						/>
+					}
 				/>
-
 			),
 			cellId: "1",
 		},
 		{
 			accessorKey: "document_name",
-			header: "Xujjat nomi",
+			header: t("dashboard.myDocuments.documentName_column"),
 			cell: ({ row }) => (
 				<Badge variant={"outline"}>{row.original.documentName}</Badge>
 			),
@@ -233,26 +236,26 @@ export default function Documents() {
 					<div className="flex gap-2 justify-end">
 						<DocumentModalViewModal
 							document={doc}
-							trigger={<Button
-								size="sm"
-								variant="ghost"
-								className="p-0 px-2"
-							>
-								<Eye className="size-4" />
-							</Button>}
+							trigger={
+								<Button size="sm" variant="ghost" className="p-0 px-2">
+									<Eye className="size-4" />
+								</Button>
+							}
 						/>
 						<Button
 							size="sm"
 							disabled={isPending}
 							variant="destructive"
-							onClick={() => mutateAsync(doc?.doctorDocumentId as number, {
-								onSuccess() {
-									toast.success("Xujjat muvaffaqiyatli o'chirildi.")
-									queryClient.invalidateQueries({
-										queryKey: ["doctor-documents"],
-									});
-								}
-							})}
+							onClick={() =>
+								mutateAsync(doc?.doctorDocumentId as number, {
+									onSuccess() {
+										toast.success(t("dashboard.myDocuments.documentDeletedSuccess"));
+										queryClient.invalidateQueries({
+											queryKey: ["doctor-documents"],
+										});
+									},
+								})
+							}
 							className="p-0 px-2"
 						>
 							<Trash2 className="size-4 text-white" />
@@ -276,10 +279,12 @@ export default function Documents() {
 			/>
 			<div className="px-4 bg-background p-4 rounded-lg space-y-4">
 				<div className="flex items-center justify-between">
-					<h1 className="text-xl font-semibold text-gray-600">My Documents</h1>
+					<h1 className="text-xl font-semibold text-gray-600">
+						{t("dashboard.myDocuments.title")}
+					</h1>
 					<Button onClick={() => setOpen(true)}>
 						<Plus className="size-4 text-primary-foreground" />
-						<span>Qo'shish</span>
+						<span>{t("dashboard.myDocuments.add")}</span>
 					</Button>
 				</div>
 				<DataTable

@@ -346,7 +346,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 											</Label>
 											<Input
 												id="cardNumber"
-												value={formatNumberWithSpace(cardNumber, "card")} 
+												value={formatNumberWithSpace(cardNumber, "card")}
 												onChange={(e) => {
 													const cleaned = e.target.value.replace(/\D/g, "");
 													if (cleaned.length <= 16) {

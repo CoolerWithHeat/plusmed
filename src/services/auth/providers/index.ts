@@ -1,5 +1,5 @@
-import { apiConfig } from "@/services/axios";
 import { useMutation } from "@tanstack/react-query";
+import { apiConfig } from "@/services/axios";
 
 export interface IProviderParams {
 	idToken: string;

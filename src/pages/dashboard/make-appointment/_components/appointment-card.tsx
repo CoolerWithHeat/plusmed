@@ -18,7 +18,7 @@ interface AppointmentCardProps {
 export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 	appointment,
 	className = "",
-	onClick = () => { }
+	onClick = () => {},
 }) => {
 	const { t } = useTranslation();
 	const { currentLocale } = useLocale();
@@ -75,9 +75,9 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 							<div className="text-xs font-semibold text-gray-600 pl-5 dark:text-gray-400">
 								{appointment.date
 									? formatDistance(new Date(appointment.date), new Date(), {
-										addSuffix: true,
-										locale: currentLocale,
-									})
+											addSuffix: true,
+											locale: currentLocale,
+										})
 									: "-"}
 							</div>
 						</div>
@@ -93,8 +93,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 						<div className="pt-2 border-t">
 							{appointment.cancelledReason && (
 								<div className="text-xs text-gray-500 mt-1">
-									<span>{t("Reason")}</span>:{" "}
-									{appointment.cancelledReason}
+									<span>{t("Reason")}</span>: {appointment.cancelledReason}
 								</div>
 							)}
 						</div>

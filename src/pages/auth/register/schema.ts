@@ -16,7 +16,9 @@ export function registerByDoctorSchema(t: TFunction) {
 				.string({
 					error: t("auth.register_by_doctor.confirm_password_required"),
 				})
-				.min(1, { message: t("auth.register_by_doctor.confirm_password_required") }),
+				.min(1, {
+					message: t("auth.register_by_doctor.confirm_password_required"),
+				}),
 
 			gender: z.enum(["male", "female"]),
 
