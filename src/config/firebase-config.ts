@@ -9,7 +9,7 @@ export const firebaseConfig = {
 		"BDxvqjA5mS49tzdvqu0ztPt8ElDAQ5c6ZyvNxHyb2M4YbuKE13NoDb6emWETIBiYzb85jBhG9huCjxc5H1Zj6mc",
 	firebaseWebApiKey: "AIzaSyBGnC75dr7oxVscwOnERaHLROhIodgwMaw",
 	firebaseShortLink: "https://firebasedynamiclinks.googleapis.com/v1/shortLinks",
-	firebaseDomainPrefix: "https://d.plusmed.uz",
+	firebaseDomainPrefix: "https://d.xmed.uz",
 	iosBundleId: "com.xmed",
 	androidPackageName: "com.telehealth.xmed",
 	iosAppStoreId: "1580909766",

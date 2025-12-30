@@ -11,6 +11,11 @@
       "qr": "QR Kod",
       "link": "Havola"
     },
+	 "warning": {
+      "title": "Muhim eslatma",
+      "deprecated": "Dinamik Havola Xizmati",
+      "deprecatedDescription": "Firebase Dinamik Havolalar xizmati eskirmoqda. Kelajakdagidagi ishlar uchun boshqa yechimlarni ko'rib chiqing."
+    },
     "qr": {
       "title": "QR Kodni skanerlang",
       "description": "Ilovani ochish uchun ushbu kodni skanerlang"

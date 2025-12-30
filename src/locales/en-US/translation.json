@@ -11,6 +11,11 @@
       "qr": "QR Code",
       "link": "Share Link"
     },
+	"warning": {
+      "title": "Important Notice",
+      "deprecated": "Dynamic Links Service",
+      "deprecatedDescription": "Firebase Dynamic Links is being deprecated. Please consider alternative solutions for future development."
+    },
     "qr": {
       "title": "Scan QR Code",
       "description": "Scan this code to open the app"
