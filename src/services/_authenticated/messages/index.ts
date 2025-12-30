@@ -1,7 +1,7 @@
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authentificated/chat";
 import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
-import { useMutation } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 
 interface IMessageResponse {
 	toUserId: string;
@@ -10,11 +10,17 @@ interface IMessageResponse {
 	size: number;
 }
 
-interface IPayForChat{
-    doctorId: string;
-    cardId: string;
-    amount: number;
-    type: ChatForPayEnum
+interface IPayForChat {
+	doctorId: string;
+	cardId: string;
+	amount: number;
+	type: ChatForPayEnum;
+}
+
+interface IChatListParams {
+	name?: string;
+	page?: number;
+	size?: number;
 }
 
 export class MessagesService {
@@ -33,16 +39,43 @@ export class MessagesService {
 		});
 	}
 
-    public static async payForChat(params: IPayForChat): Promise<void> {
-        const response = await apiConfig.post("/message/pay", params);
-        return response.data;
-    }
+	public static async getChatList(params: IChatListParams) {
+		const resposne = await apiConfig.post("/chat/list", params);
+		return resposne.data;
+	}
 
-    public usePayForChat() {
-        return useMutation({
-            mutationFn: (params: IPayForChat) =>
-                MessagesService.payForChat(params),
-            mutationKey: ["pay-for-chat"],
-        });
-    }
+	public useGetChatList(params: IChatListParams) {
+		return useInfiniteQuery({
+			queryKey: ["get-chat-list", params],
+			queryFn: ({ pageParam }) => {
+				return MessagesService.getChatList({
+					...params,
+					page: pageParam,
+				});
+			},
+			getNextPageParam: (lastPage, allPages) => {
+				const currentPage = allPages.length;
+				const totalPages: number = lastPage.totalPages || 1;
+
+				if (currentPage < totalPages) {
+					return currentPage + 1;
+				}
+
+				return null;
+			},
+			initialPageParam: 1,
+		});
+	}
+
+	public static async payForChat(params: IPayForChat): Promise<void> {
+		const response = await apiConfig.post("/message/pay", params);
+		return response.data;
+	}
+
+	public usePayForChat() {
+		return useMutation({
+			mutationFn: (params: IPayForChat) => MessagesService.payForChat(params),
+			mutationKey: ["pay-for-chat"],
+		});
+	}
 }
