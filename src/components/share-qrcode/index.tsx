@@ -260,7 +260,7 @@ export function QRCodeShare({
                   <Input
                     value={shareUrl || t("share.generating")}
                     readOnly
-                    className="font-mono text-sm"
+                    className="font-montserrat text-sm font-medium"
                   />
                   <Button
                     onClick={handleCopy}

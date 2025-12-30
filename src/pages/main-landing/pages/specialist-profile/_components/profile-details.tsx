@@ -50,7 +50,7 @@ export default function UserProfile({
 	);
 
 	return (
-		<div className="">
+		<div className="p-4">
 			<AppointmentDialog localSetSelectedTimeSlot={setSelectedTimeSlot}>
 				<div />
 			</AppointmentDialog>

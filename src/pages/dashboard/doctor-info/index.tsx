@@ -53,7 +53,7 @@ const DoctorInformationPage = () => {
 	}
 
 	return (
-		<PageWrapper className="relative space-y-4 ">
+		<PageWrapper className="relative space-y-4">
 			<DynamicBreadcrumbs
 				items={[
 					{
