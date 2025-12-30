@@ -39,6 +39,16 @@ export function ConversationList({
 }: ConversationListProps) {
   const { t } = useTranslation();
 
+  if (!conversations?.length) {
+    return (
+      <div className="flex-1 flex items-center justify-center h-full">
+        <div className="p-4 text-center text-muted-foreground">
+          {t("dashboard.messages.no_conversations")}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col h-full bg-card border-r border-border rounded-md">
       <div className="relative">

@@ -1245,7 +1245,8 @@
 			"empty_description": "You don't have any comments yet."
 		}, 
 		"messages": {
-			"conversations": "Conversations"
+			"conversations": "Conversations", 
+			"no_conversations": "No conversations available"
 		}
 	},
 	"creditCards": {
