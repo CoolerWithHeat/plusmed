@@ -5,9 +5,6 @@ import { useSearchParams } from "react-router-dom";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 import { ChatVisibility } from "@/enums/chat-enum";
-import { useSocket } from "@/config/socket";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { useAuthStore } from "@/stores/auth-store";
 
 const mockConversations = [
   {
