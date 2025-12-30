@@ -122,11 +122,9 @@ export const Navbar = () => {
                       rel="noreferrer noopener"
                       to={href}
                       key={i}
-                      className={`text-xl font-sans font-medium ${buttonVariants(
-                        {
-                          variant: "ghost",
-                        }
-                      )}`}
+                      className={`text-xl font-sans font-medium ${buttonVariants({
+                        variant: "ghost",
+                      })}`}
                       onClick={() => setIsOpen(false)}
                     >
                       {label}
@@ -206,7 +204,7 @@ export const Navbar = () => {
                           activeIndex.activetedIdx === route.href
                             ? "bg-primary "
                             : "bg-[hsl(0,0%,93%)]",
-                          "dark:bg-[hsl(0,0%,14%)]"
+                          "dark:bg-[hsl(0,0%,14%)]",
                         )}
                         style={{ zIndex: 10 }}
                         transition={{

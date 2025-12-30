@@ -146,7 +146,7 @@ export default function MessagesPage() {
   };
 
   const activeContact = mockConversations.find(
-    (c) => c.id === activeConversation
+    (c) => c.id === activeConversation,
   );
 
   const {

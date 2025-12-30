@@ -1200,11 +1200,14 @@
 				"Verification code",
 				" was sent to your number. Please enter the code below."
 			],
+			"placeholder": "Enter code",
 			"expatriateTime": "Expiration time:",
 			"verify_button": "Verify",
 			"resend_code": "Resend code",
 			"code_resent": "Code resent",
-			"resend_failed": "Resend failed"
+			"resend_failed": "Resend failed",
+			"require_otp": "Verification code is required",
+			"otp_min_length": "Verification code must be at least 4 characters"
 		},
 		"validators": {
 			"requiredPhone": "Phone number not entered"

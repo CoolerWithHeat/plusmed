@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { DollarSign, Loader2 } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -61,7 +61,8 @@ export function WithdrawalModal({
 	const isValidAmount = numericAmount > 0;
 	const isMinimumMet = numericAmount >= MINIMUM_WITHDRAWAL;
 	const isBelowBalance = numericAmount <= withdrawableBalance;
-	const canSubmit = isValidAmount && isMinimumMet && isBelowBalance && !isPending;
+	const canSubmit =
+		isValidAmount && isMinimumMet && isBelowBalance && !isPending;
 
 	// Error messages
 	const getErrorMessage = (): string | null => {
@@ -83,11 +84,11 @@ export function WithdrawalModal({
 		try {
 			const response = await withdrawalRequest(numericAmount);
 			setStatusText(
-				(typeof response?.data === 'string' ? response.data : response?.message) ||
+				(typeof response?.data === "string" ? response.data : response?.message) ||
 					t("dashboard.paymentHistory.withdrawal.successMessage"),
 			);
 			setCurrentStep(STATUS_STEP);
-			
+
 			// Invalidate queries to refresh balance
 			queryClient.invalidateQueries({ queryKey: ["get-all-payments"] });
 		} catch (error) {

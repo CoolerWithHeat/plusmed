@@ -91,7 +91,13 @@ export function CancelPaymentDialog({
 interface CancelPaymentButtonProps {
 	transactionId: string;
 	onSuccess?: () => void;
-	variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
+	variant?:
+		| "default"
+		| "destructive"
+		| "outline"
+		| "secondary"
+		| "ghost"
+		| "link";
 	size?: "default" | "sm" | "lg" | "icon";
 	className?: string;
 }

@@ -1,4 +1,4 @@
-import { CheckCircle, XCircle, Loader2, AlertCircle } from "lucide-react";
+import { AlertCircle, CheckCircle, Loader2, XCircle } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -12,14 +12,16 @@ export default function PaymentCallbackPage() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const [searchParams] = useSearchParams();
-	
+
 	const status = searchParams.get("status") as PaymentStatus | null;
 	const transactionIdParam = searchParams.get("transactionId");
 
 	const paymentService = new PaymentProvidersService();
-	const { data: transactionData, isLoading, refetch } = paymentService.useGetTransactionStatus(
-		transactionIdParam || undefined,
-	);
+	const {
+		data: transactionData,
+		isLoading,
+		refetch,
+	} = paymentService.useGetTransactionStatus(transactionIdParam || undefined);
 
 	// Refetch on mount if we have a transaction ID
 	useEffect(() => {
@@ -124,9 +126,7 @@ export default function PaymentCallbackPage() {
 				<CardContent className="pt-6">
 					<div className="flex flex-col items-center space-y-6">
 						{/* Status Icon */}
-						<div className="flex items-center justify-center">
-							{getStatusIcon()}
-						</div>
+						<div className="flex items-center justify-center">{getStatusIcon()}</div>
 
 						{/* Status Title */}
 						<h2 className="text-2xl font-bold text-center">{getStatusTitle()}</h2>
@@ -177,20 +177,12 @@ export default function PaymentCallbackPage() {
 							</Button>
 
 							{(transactionData?.data?.status || status) === "failed" && (
-								<Button
-									onClick={handleTryAgain}
-									className="w-full"
-									variant="outline"
-								>
+								<Button onClick={handleTryAgain} className="w-full" variant="outline">
 									{t("payment.tryAgain") || "Try Again"}
 								</Button>
 							)}
 
-							<Button
-								onClick={handleGoToDashboard}
-								className="w-full"
-								variant="ghost"
-							>
+							<Button onClick={handleGoToDashboard} className="w-full" variant="ghost">
 								{t("payment.backToDashboard") || "Back to Dashboard"}
 							</Button>
 						</div>

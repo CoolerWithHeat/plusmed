@@ -1,12 +1,12 @@
 import { Pen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
 import { Label, Switch } from "@/components";
 import { DoctorStatus } from "@/enums/doctor-status";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
 
 const { getUserInfo, saveUserInfo } = new TempRegisteredUserStorage()
 
@@ -64,7 +64,7 @@ export default function GeneralStats() {
 			)}
 
 			{user?.role !== "patient" && (
-				<div className="flex items-center gap-2 mt-2">
+				<div className="flex items-center gap-2">
 					<Switch
 						id="doctor-status"
 						checked={doctorStatus}

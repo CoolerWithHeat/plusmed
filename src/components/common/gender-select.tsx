@@ -16,7 +16,9 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 	className,
 }) => {
 	const { t } = useTranslation();
-	const [internalValue, setInternalValue] = useState<Gender>(propValue || "male");
+	const [internalValue, setInternalValue] = useState<Gender>(
+		propValue || "male",
+	);
 	const value = propValue !== undefined ? propValue : internalValue;
 
 	const handleSelect = (selectedGender: Gender) => {

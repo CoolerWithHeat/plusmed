@@ -13,7 +13,9 @@ export function PaymentProvidersInfo() {
 		return (
 			<Card>
 				<CardHeader>
-					<CardTitle>{t("payment.providers.title") || "Payment Providers"}</CardTitle>
+					<CardTitle>
+						{t("payment.providers.title") || "Payment Providers"}
+					</CardTitle>
 				</CardHeader>
 				<CardContent>
 					<div className="space-y-3">

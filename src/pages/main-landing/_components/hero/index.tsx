@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import vector from "@/assets/vector-half.svg";
 import { Button } from "@/components";
 import { H1 } from "@/components/typography";
 import { cn } from "@/lib/utils";
 import HeroStats from "./hero-stats";
-import { useNavigate } from "react-router-dom";
 
 const styles = {
 	container: "h-full flex flex-col justify-center xl:mt-0 mt-10",
@@ -22,7 +22,7 @@ const styles = {
 
 const Hero = () => {
 	const { t } = useTranslation();
-	const navigate = useNavigate()
+	const navigate = useNavigate();
 
 	const translations = {
 		title: t("landing-parts.hero.title"),

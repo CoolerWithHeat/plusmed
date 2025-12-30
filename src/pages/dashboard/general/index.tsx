@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
@@ -6,12 +7,11 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Carousels from "@/pages/main-landing/_components/carousels";
 import { SpecialitiesAPI } from "@/services/specialities";
+import { useAuthStore } from "@/stores/auth-store";
 import type { ISpecialities } from "@/types/specialities";
 import GeneralStats from "./_components/general-stats";
-import { PatientGeneral } from "./_patient";
 import { DoctorGeneral } from "./_doctor";
-import { useCallback, useEffect } from "react";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { PatientGeneral } from "./_patient";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 const { useGetAllSpecialities } = new SpecialitiesAPI();
@@ -20,8 +20,8 @@ const { getUserInfo } = new TempRegisteredUserStorage()
 export default function GeneralDashboardStats() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { connected } = useStompSocket();
-  const user = getUserInfo()
+
+  const { user } = useAuthStore().auth;
 
   const { data: specialties, isLoading } = useGetAllSpecialities();
 
@@ -32,7 +32,7 @@ export default function GeneralDashboardStats() {
         search: `?profession=${specialityCode}`,
       });
     },
-    [navigate]
+    [navigate],
   );
 
   return (
@@ -57,15 +57,15 @@ export default function GeneralDashboardStats() {
               <AvatarImage
                 className={cn(
                   "rounded-full",
-                  // user?.isOnline ? "border-4 border-green-500" : ""
+                  user?.isOnline ? "border-4 border-green-500" : "",
                 )}
                 src={user?.profileImageUrl || "https://github.com/shadcn.png"}
                 alt="@shadcn"
               />
               <AvatarFallback>CN</AvatarFallback>
-              {/* {user?.role !== "patient" && user?.isOnline && (
+              {user?.role !== "patient" && user?.isOnline && (
                 <Badge className="absolute bottom-0 right-2 w-[17.5px] h-[17.5px] rounded-full flex items-center justify-center font-montserrat bg-green-500" />
-              )} */}
+              )}
             </Avatar>
             <GeneralStats />
           </div>

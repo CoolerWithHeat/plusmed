@@ -1,7 +1,9 @@
 import { AxiosError } from "axios";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { FullScreenLoader } from "@/components/loader";
 import DoctorAbout from "@/pages/main-landing/pages/specialist-profile/_components/doctor-about";
 import { DoctorRating } from "@/pages/main-landing/pages/specialist-profile/_components/doctor-rating";
@@ -11,13 +13,11 @@ import { DoctorsAPI } from "@/services/docstors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { Documents } from "./_components/documents";
 import { DoctorFeedbacks } from "./_components/feedbacks";
-import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
-import { useTranslation } from "react-i18next";
 
 const { useFetchDoctorInfo } = new DoctorsAPI();
 
 const DoctorInformationPage = () => {
-	const { t } = useTranslation()
+	const { t } = useTranslation();
 	const { doctorId } = useParams<{ doctorId: string }>();
 	const { setSelectedDoctor } = useDoctorStore();
 
@@ -43,7 +43,7 @@ const DoctorInformationPage = () => {
 	if (!doctorData?.data) {
 		return (
 			<div className="flex items-center justify-center h-96">
-				<p className="text-lg">Doctor not found</p>
+				<p className="text-lg">{t("dashboard.myDocuments.doctorNotFound")}</p>
 			</div>
 		);
 	}
@@ -54,12 +54,14 @@ const DoctorInformationPage = () => {
 
 	return (
 		<PageWrapper className="relative space-y-4 ">
-			<DynamicBreadcrumbs items={[
-				{
-					link: location.pathname,
-					title: t("navigationLinks.documents"),
-				},
-			]} />
+			<DynamicBreadcrumbs
+				items={[
+					{
+						link: location.pathname,
+						title: t("navigationLinks.documents"),
+					},
+				]}
+			/>
 			<div className="space-y-4 bg-background rounded-lg">
 				<UserProfile doctorId={doctorId as string} className="p-6" />
 				<Documents doctorId={doctorId as string} />

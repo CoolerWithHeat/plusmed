@@ -1,17 +1,17 @@
+// import { useCallback } from "react";
+// import { useAppleAuth } from "@/hooks/use-apple-provider";
+import { useGoogleLogin } from "@react-oauth/google";
 import { useTranslation } from "react-i18next";
 import AppleIcon from "@/components/icons/brand-icons/apple-icon";
 import { Button } from "@/components/ui/button";
 import { AuthProvider } from "@/services/auth/providers";
-// import { useCallback } from "react";
-// import { useAppleAuth } from "@/hooks/use-apple-provider";
-import { useGoogleLogin } from "@react-oauth/google";
 
-const { useLoginWithIosProvider } = new AuthProvider()
+const { useLoginWithIosProvider } = new AuthProvider();
 
 const WithAppStore = () => {
 	const { t } = useTranslation();
 
-	const { mutateAsync } = useLoginWithIosProvider()
+	const { mutateAsync } = useLoginWithIosProvider();
 
 	const login = useGoogleLogin({
 		flow: "implicit",
@@ -21,15 +21,14 @@ const WithAppStore = () => {
 			if (idToken) {
 				mutateAsync({
 					idToken,
-					provider: "apple"
-				})
+					provider: "apple",
+				});
 			}
 		},
 		onError: () => {
 			console.log("Google login error");
 		},
 	});
-
 
 	return (
 		<Button

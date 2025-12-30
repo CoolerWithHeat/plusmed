@@ -22,8 +22,8 @@ export function RouterProvider() {
 	useEffect(() => {
 		if (!user) {
 			setLoggedInUser({
-				role: "guest"
-			})
+				role: "guest",
+			});
 		}
 		setUser(user);
 	}, [accessToken]);
