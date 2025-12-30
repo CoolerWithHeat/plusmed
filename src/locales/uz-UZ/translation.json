@@ -3,6 +3,52 @@
 		"title": "Chiqish",
 		"description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
 	},
+
+	"share": {
+    "title": "Ilovani ulashish",
+    "description": "Ilovani do'stlaringiz va hamkasblaringiz bilan ulashing",
+    "tabs": {
+      "qr": "QR Kod",
+      "link": "Havola"
+    },
+    "qr": {
+      "title": "QR Kodni skanerlang",
+      "description": "Ilovani ochish uchun ushbu kodni skanerlang"
+    },
+    "link": {
+      "title": "Ulashish uchun havola",
+      "description": "Ushbu havolani nusxalab ulashing"
+    },
+    "platforms": {
+      "title": "Ulashish",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "facebook": "Facebook",
+      "twitter": "Twitter"
+    },
+    "stats": {
+      "connectedUsers": "Ulangan foydalanuvchilar",
+      "appUsers": "Faol foydalanuvchilar"
+    },
+    "button": "Ulashish",
+    "close": "Yopish",
+    "app": "Ilovani ulashish",
+    "copy": "Nusxalash",
+    "copied": {
+      "title": "Nusxalandi!",
+      "description": "Havola buferga nusxalandi"
+    },
+    "download": "QR kodni yuklash",
+    "retry": "Qayta urinish",
+    "generating": "Havola yaratilmoqda...",
+    "error": {
+      "title": "Xatolik",
+      "noUrl": "Ulash uchun havola mavjud emas",
+      "generationFailed": "Ulash havolasini yaratib bo'lmadi",
+      "copyFailed": "Buferga nusxalab bo'lmadi"
+    }
+  },
+
 	"navigationLinks": {
 		"home": "Bosh sahifa",
 		"doctors": "Mening shifokorlar",

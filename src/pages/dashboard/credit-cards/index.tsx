@@ -1,12 +1,6 @@
-import { Pencil2Icon } from "@radix-ui/react-icons";
-import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import PageWrapper from "@/components/common/page-wrapper";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
-import CardIcon from "@/components/icons/card-icon";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -20,6 +14,11 @@ import {
 import { useClipboard } from "@/hooks/use-copy";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
 import { type CreditCard, CreditCardsAPI } from "@/services/credit-cards";
+import { Pencil2Icon } from "@radix-ui/react-icons";
+import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { AddCardDialog } from "./_components/add-card-dialog";
 import { EditCardDialog } from "./_components/edit-card-dialog";
 import { VerifyCardDialog } from "./_components/verify-card-dialog";
@@ -96,59 +95,6 @@ export default function CreditsCardsPage() {
 					</div>
 				) : (
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-						{/* Special Plusmed Card */}
-						<div className="relative group max-w-xl">
-							<div className="transition-transform duration-300 relative">
-								<CardIcon className="w-full h-auto rounded-3xl" />
-
-								{/* Card Content Overlay */}
-								<div className="absolute inset-0 p-4 flex flex-col justify-between text-white">
-									{/* Top Section */}
-									<div className="flex justify-between items-start">
-										<div className="text-white">
-											<button
-												type="button"
-												onClick={() => setIsTopUpDialogOpen(true)}
-												className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
-											>
-												{t("creditCards.topUp")}
-											</button>
-											<div className="text-md opacity-90 mt-2">PlusMedDiscount</div>
-										</div>
-									</div>
-
-									{/* Bottom Section */}
-									<div className="space-y-3">
-										<div className="flex items-center justify-between">
-											<div className="flex items-center gap-2">
-												<span className="text-base font-mono tracking-wider">
-													1111 2963 6819 0616
-												</span>
-												<button
-													type="button"
-													onClick={(e) => {
-														e.stopPropagation();
-														copyToClipboard(
-															"1111296368190616",
-															t("creditCards.cardNumberCopied"),
-														);
-													}}
-													className="hover:opacity-70 transition-opacity active:scale-95"
-													aria-label="Copy card number"
-												>
-													<Copy
-														className={`h-4 w-4 cursor-pointer ${
-															isCopied ? "text-white" : ""
-														}`}
-													/>
-												</button>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-
 						{cards.map((card) => {
 							const imageURL = getImagePath(card.image);
 							return (
@@ -173,7 +119,6 @@ export default function CreditsCardsPage() {
 											className="w-full h-auto rounded-3xl object-cover aspect-[358/184]"
 										/>
 
-										{/* Card Type Icon Overlay */}
 										{card.cardTypeImage && (
 											<img
 												src={card.cardTypeImage}
@@ -182,9 +127,7 @@ export default function CreditsCardsPage() {
 											/>
 										)}
 
-										{/* Card Content Overlay */}
 										<div className="absolute inset-0 p-4 flex flex-col justify-between text-white">
-											{/* Top Section */}
 											<div className="flex justify-between items-start">
 												<div className="text-white">
 													<button

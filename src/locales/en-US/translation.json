@@ -3,6 +3,52 @@
 		"title": "Sign out",
 		"description": "Are you sure you want to sign out? You will need to sign in again to access your account."
 	},
+
+	 "share": {
+    "title": "Share App",
+    "description": "Share this app with your friends and colleagues",
+    "tabs": {
+      "qr": "QR Code",
+      "link": "Share Link"
+    },
+    "qr": {
+      "title": "Scan QR Code",
+      "description": "Scan this code to open the app"
+    },
+    "link": {
+      "title": "Shareable Link",
+      "description": "Copy and share this link"
+    },
+    "platforms": {
+      "title": "Share to",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "facebook": "Facebook",
+      "twitter": "Twitter"
+    },
+    "stats": {
+      "connectedUsers": "Connected Users",
+      "appUsers": "Active Users"
+    },
+    "button": "Share",
+    "close": "Close",
+    "app": "Share App",
+    "copy": "Copy",
+    "copied": {
+      "title": "Copied!",
+      "description": "Link copied to clipboard"
+    },
+    "download": "Download QR",
+    "retry": "Retry",
+    "generating": "Generating link...",
+    "error": {
+      "title": "Error",
+      "noUrl": "No shareable URL available",
+      "generationFailed": "Failed to generate share link",
+      "copyFailed": "Failed to copy to clipboard"
+    }
+  },
+
 	"navigationLinks": {
 		"home": "Home",
 		"doctors": "My doctors",

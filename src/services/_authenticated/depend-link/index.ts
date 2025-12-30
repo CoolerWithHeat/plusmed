@@ -1,6 +1,6 @@
-import axios, { type AxiosResponse } from "axios";
-import { firebaseConfig } from "@/config/fire-base-config";
+import { firebaseConfig } from "@/config/firebase-config";
 import { DependLinksSuffix } from "@/enums/depend-links-suffix";
+import axios, { type AxiosResponse } from "axios";
 
 interface ISocialParams {
 	link: string;
@@ -45,8 +45,6 @@ interface FirebaseDynamicLinkResponse {
 		warningMessage: string;
 	}>;
 }
-
-// Custom error class for better error handling
 export class DependLinksError extends Error {
 	constructor(
 		message: string,
@@ -65,7 +63,7 @@ export class DependLinksAPI {
 	 * @returns Promise with the Firebase Dynamic Link response
 	 * @throws DependLinksError if the request fails
 	 */
-	public static async getDependLinks(
+	async getDependLinks(
 		socialData: ISocialParams,
 	): Promise<FirebaseDynamicLinkResponse> {
 		try {
@@ -157,7 +155,7 @@ export class DependLinksAPI {
 			 * @param socialData - Social parameters for the dynamic link
 			 */
 			createLink: async (socialData: ISocialParams) => {
-				return await DependLinksAPI.getDependLinks(socialData);
+				return await this.getDependLinks(socialData);
 			},
 
 			/**
@@ -165,7 +163,7 @@ export class DependLinksAPI {
 			 * @param link - The URL to create a dynamic link for
 			 */
 			createSimpleLink: async (link: string) => {
-				return await DependLinksAPI.getDependLinks({
+				return await this.getDependLinks({
 					link,
 					metaTitle: undefined,
 					metaDescription: undefined,
@@ -173,39 +171,5 @@ export class DependLinksAPI {
 				});
 			},
 		};
-	}
-
-	/**
-	 * Static helper method to create a simple dynamic link
-	 * @param link - The URL to create a dynamic link for
-	 * @returns Promise with the short link
-	 */
-	public static async createSimpleLink(link: string): Promise<string> {
-		const result = await DependLinksAPI.getDependLinks({
-			link,
-		});
-		return result.shortLink;
-	}
-
-	/**
-	 * Static helper method to create a dynamic link with full social metadata
-	 * @param link - The URL
-	 * @param metaTitle - Social media title
-	 * @param metaDescription - Social media description
-	 * @param image - Social media image URL
-	 * @returns Promise with the Firebase Dynamic Link response
-	 */
-	public static async createSocialLink(
-		link: string,
-		metaTitle: string,
-		metaDescription: string,
-		image: string,
-	): Promise<FirebaseDynamicLinkResponse> {
-		return await DependLinksAPI.getDependLinks({
-			link,
-			metaTitle,
-			metaDescription,
-			image,
-		});
 	}
 }
