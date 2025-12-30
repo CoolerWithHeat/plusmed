@@ -1,7 +1,7 @@
-import { AxiosError } from "axios";
-import { useTranslation } from "react-i18next";
 import { FullScreenLoader } from "@/components/loader";
 import { SymptomsService } from "@/services/symptoms";
+import { AxiosError } from "axios";
+import { useTranslation } from "react-i18next";
 import CommonToggle from "./toggle-symptom-item";
 
 interface SymptomBlocksProps {
@@ -32,9 +32,10 @@ export default function SymptomBlocks({
 		);
 	}
 
+
 	return (
 		<CommonToggle
-			list={symptoms.data}
+			list={symptoms}
 			selectedSymbol={selectedSymbol}
 			showAll={showAll}
 		/>

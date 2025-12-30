@@ -16,6 +16,7 @@ import { AuthService } from "@/services/auth/log-in";
 import type { IFeedback } from "@/types/_authentificated/feedbacks";
 import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
+import { H2 } from "@/components/typography";
 
 const { useFetchPatientFeedbacks } = new FeedbacksService();
 const { getLoggedInUser } = new AuthService();
@@ -108,9 +109,9 @@ export default function Feedbacks() {
 			/>
 			<div className="bg-background p-4 rounded-lg space-y-4">
 				<div className="flex items-center justify-between">
-					<h1 className="text-2xl font-semibold text-gray-600">
+					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 						{t("navigationLinks.feedbacks")}
-					</h1>
+					</H2>
 					<RefinerDrawer isLoading={isPending} />
 				</div>
 				<DataTable

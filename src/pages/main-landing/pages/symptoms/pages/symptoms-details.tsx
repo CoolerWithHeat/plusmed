@@ -1,7 +1,3 @@
-import { ChevronRight } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate, useParams } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { FullScreenLoader } from "@/components/loader";
@@ -14,9 +10,15 @@ import {
 	BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { RatePagination } from "@/components/ui/rate-pagination";
+import { initialPaginationParams } from "@/constants/pagination";
+import { usePagination } from "@/hooks/pagination/use-pagination";
 import { SymptomsService } from "@/services/symptoms";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
+import { ChevronRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate, useParams } from "react-router-dom";
 import AlphabetList from "../_components/alphabet-list";
 import SpecialtyLinks from "../_components/specialty-links";
 
@@ -25,11 +27,11 @@ const symptomsService = new SymptomsService();
 export default function SymptomsDetails() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const params = useParams<{ id: string; page?: string }>();
+	const params = useParams<{ id: string}>();
 	const symptomSlug = params.id || "";
-	const currentPage = Number(params.page) || 1;
 
 	const [selectedSymbol, setSelectedSymbol] = useState<string>("");
+	const {page, take} = usePagination();
 	const [doctors, setDoctors] = useState<Doctor[]>([]);
 	const [totalElements, setTotalElements] = useState(0);
 	const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
@@ -56,14 +58,14 @@ export default function SymptomsDetails() {
 
 					const response = await fetchDoctors({
 						slugList,
-						page: currentPage,
-						pageSize: 20,
+						page: Number(page) || +initialPaginationParams.page,
+						pageSize: Number(take) || +initialPaginationParams.pageSize,
 						name: "",
 					});
 
 					if (response) {
 						const doctorsList = response.doctorList || [];
-						const total = response.totalDoctors || doctorsList.length;
+						const total = response?.totalElements || doctorsList.length;
 
 						setDoctors(doctorsList);
 						setTotalElements(total);
@@ -85,7 +87,7 @@ export default function SymptomsDetails() {
 
 		loadDoctors();
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [categories, currentPage]);
+	}, [categories, page, take]);
 
 	const handleChat = (id: number) => {
 		if (!isAuthenticated) {
@@ -186,8 +188,6 @@ export default function SymptomsDetails() {
 								/>
 							))}
 						</div>
-
-						{/* Pagination */}
 						<RatePagination total={totalElements} />
 					</>
 				)}
