@@ -513,7 +513,7 @@
 				"question": "Is PlusMed a clinic?",
 				"answer": "No, it's an online platform that delivers medical services and doctor consultations remotely via chat or video communication."
 			},
-			
+
 			"onlineConsultation": {
 				"question": "What is online medical consultation?",
 				"description": "Online medical consultation is a new service that can be downloaded to your phone through Play Market or AppStore.",
@@ -1243,9 +1243,9 @@
 		"feedbacks": {
 			"empty_title": "No comments found.",
 			"empty_description": "You don't have any comments yet."
-		}, 
+		},
 		"messages": {
-			"conversations": "Conversations", 
+			"conversations": "Conversations",
 			"no_conversations": "No conversations available"
 		}
 	},

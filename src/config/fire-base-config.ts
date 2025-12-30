@@ -11,6 +11,6 @@ export const firebaseConfig = {
 	firebaseShortLink: "https://firebasedynamiclinks.googleapis.com/v1/shortLinks",
 	firebaseDomainPrefix: "https://d.plusmed.uz",
 	iosBundleId: "com.xmed",
-  androidPackageName: "com.telehealth.xmed",
-    iosAppStoreId: "1580909766",
+	androidPackageName: "com.telehealth.xmed",
+	iosAppStoreId: "1580909766",
 };

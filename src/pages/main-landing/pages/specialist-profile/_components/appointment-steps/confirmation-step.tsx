@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
+import { CreditCardsAPI } from "@/services/credit-cards";
 import type { TariffCard } from "@/services/doctors";
 import { PaymentCardCarousel } from "../_shared";
 import type { ICard, UserCard } from "../_shared/payment-card-carousel";
-import { CreditCardsAPI } from "@/services/credit-cards";
 
-const { useGetCardsList } = new CreditCardsAPI()
+const { useGetCardsList } = new CreditCardsAPI();
 
 export interface ConfirmationStepProps {
 	consultationPlans: TariffCard[];
@@ -51,7 +51,7 @@ export function ConfirmationStep({
 			? selectedTariff.price
 			: doctorFee * consultationDuration;
 
-	const { data: cardList } = useGetCardsList()
+	const { data: cardList } = useGetCardsList();
 	console.log(cardList);
 
 	return (

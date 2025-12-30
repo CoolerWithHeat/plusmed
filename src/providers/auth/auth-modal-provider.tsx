@@ -16,8 +16,7 @@ export const AuthModalProvider = ({ children }: AuthModalProviderProps) => {
 	const [hasShownForSession, setHasShownForSession] = useState(false);
 
 	useEffect(() => {
-		const hasBeenShown =
-			localStorage.getItem(AUTH_MODAL_SHOWN_KEY) === "true";
+		const hasBeenShown = localStorage.getItem(AUTH_MODAL_SHOWN_KEY) === "true";
 
 		if (isAuthenticated) return;
 		if (hasBeenShown) return;
@@ -31,7 +30,6 @@ export const AuthModalProvider = ({ children }: AuthModalProviderProps) => {
 
 		return () => clearTimeout(timer);
 	}, [isAuthenticated, hasShownForSession]);
-
 
 	const handleClose = () => {
 		setShowAuthModal(false);

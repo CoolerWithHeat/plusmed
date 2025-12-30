@@ -1,3 +1,8 @@
+import { LogOutIcon, Settings } from "lucide-react";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { useLocation, useNavigate } from "react-router-dom";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
 import { SignOutDialog } from "@/components/sign-out-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -13,11 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { LogOutIcon, Settings } from "lucide-react";
-import React from "react";
-import { useTranslation } from "react-i18next";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
-import { useLocation, useNavigate } from "react-router-dom";
 
 const { getUserInfo } = new TempRegisteredUserStorage();
 
@@ -42,11 +42,15 @@ export function UserMenu() {
 
 	return (
 		<>
-			<DropdownMenu >
+			<DropdownMenu>
 				<DropdownMenuTrigger asChild>
-					<Button variant="outline" className="gap-2 rounded-full" size='icon-lg'>
+					<Button variant="outline" className="gap-2 rounded-full" size="icon-lg">
 						<Avatar className="w-full h-full rounded-lg">
-							<AvatarImage src={user?.profileImageUrl} className="w-full h-full" alt={userName} />
+							<AvatarImage
+								src={user?.profileImageUrl}
+								className="w-full h-full"
+								alt={userName}
+							/>
 							<AvatarFallback className="rounded-lg">{userInitials}</AvatarFallback>
 						</Avatar>
 					</Button>

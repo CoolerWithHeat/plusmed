@@ -18,10 +18,7 @@ export default function NewsPage() {
 	const { t } = useTranslation();
 	const { page, take } = usePagination();
 
-	const {
-		isLoading,
-		error,
-	} = useGetNewsList({
+	const { isLoading, error } = useGetNewsList({
 		offset: Number(take),
 		page: Number(page),
 	});
@@ -33,7 +30,6 @@ export default function NewsPage() {
 	if ((error as unknown as AxiosError) instanceof AxiosError) {
 		throw new Error("An error occurred !");
 	}
-
 
 	return (
 		<PageWrapper className="my-7">

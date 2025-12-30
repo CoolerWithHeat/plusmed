@@ -1,3 +1,3 @@
 export enum DependLinksSuffix {
-    UNGUESSABLE = 'UNGUESSABLE'
+	UNGUESSABLE = "UNGUESSABLE",
 }

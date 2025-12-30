@@ -18,7 +18,7 @@ import { useDoctorStore } from "./_store/doctor-store";
 const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const SpecialistsAccountPage = () => {
-	const { id } = useParams<{ id: string }>() as {id: string};
+	const { id } = useParams<{ id: string }>() as { id: string };
 	const { setSelectedDoctor } = useDoctorStore();
 
 	const {

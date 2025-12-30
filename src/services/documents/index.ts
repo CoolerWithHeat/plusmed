@@ -141,16 +141,15 @@ export class DocumentsApi {
 	}
 
 	public static async unShareDocument(params: IUnShareDocumentParams) {
-		const res =  await apiConfig.get(`/patient/unshareDocument`, {params})
-	
+		const res = await apiConfig.get(`/patient/unshareDocument`, { params });
+
 		return res.data;
 	}
 
-
 	public useGetUnShareDocument(params: IUnShareDocumentParams) {
 		return useQuery({
-			queryKey: ['get-unshare-document', params], 
-			queryFn: () => DocumentsApi.unShareDocument(params)
-		})
+			queryKey: ["get-unshare-document", params],
+			queryFn: () => DocumentsApi.unShareDocument(params),
+		});
 	}
 }

@@ -22,33 +22,32 @@ export interface UserCard {
 }
 
 export interface ICard {
-  id?: string;
-  name?: string;
-  owner?: string;
-  number?: string;
+	id?: string;
+	name?: string;
+	owner?: string;
+	number?: string;
 
-  balance?: number;
-  defaultCard?: 0 | 1;
-  removed?: 0 | 1;
+	balance?: number;
+	defaultCard?: 0 | 1;
+	removed?: 0 | 1;
 
-  cardType?: string;
-  cardTypeImage?: string;
-  image?: string;
+	cardType?: string;
+	cardTypeImage?: string;
+	image?: string;
 
-  isExpired?: boolean;
-  verify?: boolean;
+	isExpired?: boolean;
+	verify?: boolean;
 }
 
-
 interface PaymentCardCarouselProps {
-  totalCost?: number;
-  onTopUp?: () => void;
-  carouselApi?: CarouselApi;
-  setCarouselApi?: (api: CarouselApi) => void;
-  currentSlide?: number;
-  onSlideChange?: (index: number) => void;
-  cards?: ICard[];
-  className?: string;
+	totalCost?: number;
+	onTopUp?: () => void;
+	carouselApi?: CarouselApi;
+	setCarouselApi?: (api: CarouselApi) => void;
+	currentSlide?: number;
+	onSlideChange?: (index: number) => void;
+	cards?: ICard[];
+	className?: string;
 }
 
 export function PaymentCardCarousel({
@@ -105,9 +104,9 @@ export function PaymentCardCarousel({
 }
 
 interface PaymentCardProps {
-  card: ICard;
-  totalCost?: number;
-  onTopUp?: () => void;
+	card: ICard;
+	totalCost?: number;
+	onTopUp?: () => void;
 }
 
 export function PaymentCard({
@@ -117,41 +116,43 @@ export function PaymentCard({
 }: PaymentCardProps) {
 	const { t } = useTranslation();
 
-  return (
-    <div className="select-none relative rounded-2xl p-5 text-white min-h-44 w-full">
-      <div className="absolute inset-0">
-        <CardIcon className="w-full h-full rounded-sm" />
-      </div>
-      <div className="relative z-10 h-full flex flex-col">
-        <div className="flex justify-between items-start flex-1">
-          <div>
-            {onTopUp && (
-              <Button
-                type="button"
-                onClick={onTopUp}
-                className="!bg-background hover:!bg-background/80 text-gray-900 dark:text-gray-300 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat mb-3"
-              >
-                {t("landing-parts.doctor-profile.top-up")}
-              </Button>
-            )}
-            <p className="text-xs opacity-70">
-              {t("landing-parts.doctor-profile.call-dialog.total-balance")}
-            </p>
-            <p className="text-md font-md font-montserrat mt-1">
-              {card?.balance?.toLocaleString()} UZS
-            </p>
-            {card?.balance && card.balance < totalCost ? (
-              <p className="text-xs text-yellow-300 mt-1">
-                {t("landing-parts.doctor-profile.insufficient-balance")}
-              </p>
-            ) : null}
-          </div>
-        </div>
+	return (
+		<div className="select-none relative rounded-2xl p-5 text-white min-h-44 w-full">
+			<div className="absolute inset-0">
+				<CardIcon className="w-full h-full rounded-sm" />
+			</div>
+			<div className="relative z-10 h-full flex flex-col">
+				<div className="flex justify-between items-start flex-1">
+					<div>
+						{onTopUp && (
+							<Button
+								type="button"
+								onClick={onTopUp}
+								className="!bg-background hover:!bg-background/80 text-gray-900 dark:text-gray-300 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat mb-3"
+							>
+								{t("landing-parts.doctor-profile.top-up")}
+							</Button>
+						)}
+						<p className="text-xs opacity-70">
+							{t("landing-parts.doctor-profile.call-dialog.total-balance")}
+						</p>
+						<p className="text-md font-md font-montserrat mt-1">
+							{card?.balance?.toLocaleString()} UZS
+						</p>
+						{card?.balance && card.balance < totalCost ? (
+							<p className="text-xs text-yellow-300 mt-1">
+								{t("landing-parts.doctor-profile.insufficient-balance")}
+							</p>
+						) : null}
+					</div>
+				</div>
 
-        <p className="text-sm opacity-80 mt-auto">{replacerText({ text: card?.name as string })}</p>
-      </div>
-    </div>
-  );
+				<p className="text-sm opacity-80 mt-auto">
+					{replacerText({ text: card?.name as string })}
+				</p>
+			</div>
+		</div>
+	);
 }
 
 interface AddNewCardButtonProps {

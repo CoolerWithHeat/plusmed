@@ -1,11 +1,11 @@
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
+import { memo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import type { RouteConfig } from "@/config/configure-route";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/stores/sidebar-store";
-import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
-import { memo, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
 
 interface Props {
 	sidebarRoutes: RouteConfig[];

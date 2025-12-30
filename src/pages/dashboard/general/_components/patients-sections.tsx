@@ -2,9 +2,9 @@ import { useNavigate } from "react-router-dom";
 import { CarouselContent, CarouselItem } from "@/components";
 import CarouselComponent from "@/components/common/carousel";
 import { ExpertCardSkeleton } from "@/components/common/experts-card";
+import { useAuthStore } from "@/stores/auth-store";
 import type { IPatient } from "@/types/_authentificated/patient";
 import { AppointmentCard } from "../../make-appointment/_components/appointment-card";
-import { useAuthStore } from "@/stores/auth-store";
 
 interface DoctorCarouselProps {
 	data: IPatient[];
@@ -17,8 +17,10 @@ export default function PatientsSection({
 	isLoading,
 	// onClick
 }: DoctorCarouselProps) {
-    const { auth: { user } } = useAuthStore()
-    const navigate = useNavigate();
+	const {
+		auth: { user },
+	} = useAuthStore();
+	const navigate = useNavigate();
 
 	if (isLoading) {
 		return (
@@ -36,25 +38,23 @@ export default function PatientsSection({
 		return null;
 	}
 
-    return (
-        <div className="relative">
-            <CarouselComponent total={data.length}>
-                <CarouselContent className="-ml-2">
-                    {
-                        data.map((patient) => (
-                            <CarouselItem
-                                key={patient.patientId}
-                                className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-2 my-2"
-                            >
-                                <AppointmentCard
-                                    appointment={{ ...patient, doctorName: user?.fullName }}
-                                    onClick={() => navigate(`/dashboard/my-patients/${patient.patientId}`)}
-                                />
-                            </CarouselItem>
-                        ))
-                    }
-                </CarouselContent>
-            </CarouselComponent>
-        </div>
-    );
+	return (
+		<div className="relative">
+			<CarouselComponent total={data.length}>
+				<CarouselContent className="-ml-2">
+					{data.map((patient) => (
+						<CarouselItem
+							key={patient.patientId}
+							className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-2 my-2"
+						>
+							<AppointmentCard
+								appointment={{ ...patient, doctorName: user?.fullName }}
+								onClick={() => navigate(`/dashboard/my-patients/${patient.patientId}`)}
+							/>
+						</CarouselItem>
+					))}
+				</CarouselContent>
+			</CarouselComponent>
+		</div>
+	);
 }

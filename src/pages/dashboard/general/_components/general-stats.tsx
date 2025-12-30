@@ -5,17 +5,17 @@ import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
 import { Label, Switch } from "@/components";
 import { DoctorStatus } from "@/enums/doctor-status";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
-const { getUserInfo, saveUserInfo } = new TempRegisteredUserStorage()
+const { getUserInfo, saveUserInfo } = new TempRegisteredUserStorage();
 
 export default function GeneralStats() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const socket = useStompSocket();
 	const [doctorStatus, setDoctorStatus] = useState(false);
-	const user = getUserInfo()
+	const user = getUserInfo();
 
 	function handleDoctorStatusChange(open: boolean) {
 		if (!socket.client) {
@@ -24,7 +24,7 @@ export default function GeneralStats() {
 		}
 
 		setDoctorStatus(open);
-		saveUserInfo({ ...user, isOnline: open })
+		saveUserInfo({ ...user, isOnline: open });
 
 		socket.client.publish({
 			destination: "/instantencounter",
@@ -38,9 +38,7 @@ export default function GeneralStats() {
 	return (
 		<div className="flex flex-col w-200 space-y-1">
 			<h2 className="text-2xl select-none inline-flex items-center gap-x-2 font-montserrat">
-				<span className="font-medium">
-					{t("dashboard.general.hello")},{" "}
-				</span>
+				<span className="font-medium">{t("dashboard.general.hello")}, </span>
 				<span className="text-2xl font-semibold">
 					{user?.fullName || "Hasanjon"}!
 				</span>
