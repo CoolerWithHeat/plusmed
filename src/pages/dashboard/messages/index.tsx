@@ -1,10 +1,10 @@
 import PageWrapper from "@/components/common/page-wrapper";
+import { ChatVisibility } from "@/enums/chat-enum";
 import { MessagesService } from "@/services/_authenticated/messages";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
-import { ChatVisibility } from "@/enums/chat-enum";
 
 const mockConversations = [
   {
@@ -108,7 +108,6 @@ export default function MessagesPage() {
   const doctorId = searchParams.get("doctorId");
 
   const { mutateAsync, data } = useGetMessages();
-  console.log(data);
 
   const [activeConversation, setActiveConversation] = useState("1");
   const [messages, setMessages] = useState(mockMessages);
@@ -116,13 +115,12 @@ export default function MessagesPage() {
   useEffect(() => {
     const fetchMessages = async () => {
       try {
-        const fetchedMessages = await mutateAsync({
+         await mutateAsync({
           toUserId: doctorId as string,
           type: ChatVisibility.PRIVATE,
           size: 50,
           page: 0
         });
-        console.log("Fetched Messages:", fetchedMessages);
       } catch (error) {
         console.error("Error fetching messages:", error);
       }
@@ -158,7 +156,6 @@ export default function MessagesPage() {
     page: 1,
     size: 12
   })
-  console.log(chatList?.pages[0]);
 
   useEffect(() => {
     if (!loadMoreRef.current) return;

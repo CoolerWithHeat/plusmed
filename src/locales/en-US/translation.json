@@ -1077,6 +1077,9 @@
 				},
 				"submit": "Update preferences"
 			},
+			"messages": {
+				"conversations": "Conversations"
+			},
 			"account": {
 				"title": "Account",
 				"desc": "Update your account settings. Set your preferred language and timezone.",
@@ -1240,6 +1243,9 @@
 		"feedbacks": {
 			"empty_title": "No comments found.",
 			"empty_description": "You don't have any comments yet."
+		}, 
+		"messages": {
+			"conversations": "Conversations"
 		}
 	},
 	"creditCards": {

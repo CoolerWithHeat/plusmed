@@ -18,7 +18,7 @@ import { useDoctorStore } from "./_store/doctor-store";
 const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const SpecialistsAccountPage = () => {
-	const { id } = useParams<{ id: string }>();
+	const { id } = useParams<{ id: string }>() as {id: string};
 	const { setSelectedDoctor } = useDoctorStore();
 
 	const {
@@ -43,15 +43,15 @@ const SpecialistsAccountPage = () => {
 	} = useFetchDoctorsByFilter();
 
 	useEffect(() => {
-		const specialityCodes = doctorData?.data?.specialityCodes;
+		const specialtyCodes = doctorData?.data?.specialityCodes;
 
-		if (!specialityCodes?.length) return;
+		if (!specialtyCodes?.length) return;
 
 		mutateAsync({
 			pageSize: +initialPaginationParams.pageSize,
 			date: formatDateDDMMYYYY(new Date()),
 			page: +initialPaginationParams.page,
-			speciality: [specialityCodes[0]],
+			speciality: [specialtyCodes[0]],
 		});
 	}, [doctorData?.data?.specialityCodes, mutateAsync]);
 
@@ -73,8 +73,8 @@ const SpecialistsAccountPage = () => {
 
 	return (
 		<AuthModalProvider>
-			<PageWrapper>
-				<div className="container mx-auto space-y-4">
+			<PageWrapper className="my-3">
+				<div className="container mx-auto space-y-4 pt-6">
 					<BreadcrumbDoctors />
 					<UserProfile doctorId={id as string} />
 					<DoctorAbout />

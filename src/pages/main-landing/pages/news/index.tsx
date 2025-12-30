@@ -19,7 +19,6 @@ export default function NewsPage() {
 	const { page, take } = usePagination();
 
 	const {
-		// data: newsData,
 		isLoading,
 		error,
 	} = useGetNewsList({
@@ -35,10 +34,9 @@ export default function NewsPage() {
 		throw new Error("An error occurred !");
 	}
 
-	// const hasNews = newsData?.data?.object && newsData.data.object.length > 0;
 
 	return (
-		<PageWrapper>
+		<PageWrapper className="my-7">
 			<div className="container mx-auto  space-y-4 mb-20 ">
 				<div className="">
 					<Breadcrumb>
