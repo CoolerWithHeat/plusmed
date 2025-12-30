@@ -29,7 +29,10 @@ export class VerifyOtpService {
 	): Promise<IVerifyOtpResponse> {
 		const url = "/common/otp_validation";
 
-		const response = await apiConfig.post<IVerifyOtpResponse>(url, data);
+		const response = await apiConfig.post<IVerifyOtpResponse>(url, {
+			...data,
+			platform: "WEB",
+		});
 
 		return response.data;
 	}
