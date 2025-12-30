@@ -1,3 +1,16 @@
+import { Button } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
+import { DataTableColumnHeader } from "@/components/data-table";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import type { ExtendedColumnDef } from "@/components/types/data-table";
+import { H2 } from "@/components/typography";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { DataTable } from "@/components/ui/data-table";
+import { RatePagination } from "@/components/ui/rate-pagination";
+import { initialPaginationParams } from "@/constants/pagination";
+import { usePagination } from "@/hooks/pagination/use-pagination";
+import { PatientsService } from "@/services/_authenticated/patients";
+import type { IPatient } from "@/types/_authentificated/patient";
 import { MinusIcon, Users } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,17 +19,6 @@ import {
 	isValidPhoneNumber,
 } from "react-phone-number-input";
 import { useLocation } from "react-router-dom";
-import { Button } from "@/components";
-import PageWrapper from "@/components/common/page-wrapper";
-import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
-import type { ExtendedColumnDef } from "@/components/types/data-table";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { DataTable } from "@/components/ui/data-table";
-import { RatePagination } from "@/components/ui/rate-pagination";
-import { initialPaginationParams } from "@/constants/pagination";
-import { usePagination } from "@/hooks/pagination/use-pagination";
-import { PatientsService } from "@/services/_authenticated/patients";
-import type { IPatient } from "@/types/_authentificated/patient";
 
 const { useFetchMyPatients } = new PatientsService();
 
@@ -53,6 +55,14 @@ export default function PatientsPage() {
 	}, [allPatients, currentPage, pageSize]);
 
 	const columns: ExtendedColumnDef<IPatient, string>[] = [
+
+		{
+			accessorKey: "patientId",
+			header: "ID",
+			cell: ({row}) => <span>#{row?.original?.patientId}</span>,
+			cellId: "0",
+		},
+
 		{
 			accessorKey: "patientName",
 			header: t("dashboard.myPatients.patient"),
@@ -68,22 +78,22 @@ export default function PatientsPage() {
 					</div>
 				);
 			},
-			cellId: "0",
+			cellId: "1",
 		},
 		{
 			accessorKey: "age",
-			header: t("dashboard.myPatients.age"),
+			header: ({column}) => <DataTableColumnHeader title={t("dashboard.myPatients.age")} column={column}/>,
 			cell: ({ row }) =>
 				row.original.age ? (
 					<span>{row.original.age}</span>
 				) : (
 					<MinusIcon className="size-4 text-muted-foreground" />
 				),
-			cellId: "1",
+			cellId: "2",
 		},
 		{
 			accessorKey: "mobileNumber",
-			header: t("dashboard.myPatients.phone"),
+			header: ({column}) => <DataTableColumnHeader title={t("dashboard.myPatients.phone")} column={column}/>,
 			cell: ({ row }) =>
 				row.original.mobileNumber ? (
 					<span className="font-mono text-sm">
@@ -94,7 +104,7 @@ export default function PatientsPage() {
 				) : (
 					<MinusIcon className="size-4 text-muted-foreground" />
 				),
-			cellId: "2",
+			cellId: "3",
 		},
 		{
 			accessorKey: "callCount",
@@ -102,13 +112,13 @@ export default function PatientsPage() {
 			cell: ({ row }) => (
 				<span className="text-center">{row.original.callCount || 0}</span>
 			),
-			cellId: "3",
+			cellId: "4",
 		},
 	];
 
 	return (
-		<div className="">
-			<div className="px-4 pb-2">
+		<>
+			<div className="mb-5 ml-2">
 				<DynamicBreadcrumbs
 					items={[
 						{
@@ -119,8 +129,13 @@ export default function PatientsPage() {
 				/>
 			</div>
 
-			<PageWrapper className="bg-background  rounded-lg">
-				<div className="space-y-4">
+			<PageWrapper className="bg-background rounded-lg p-4">
+				<div className="flex items-center justify-between">
+									<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+										{t("navigationLinks.my-patients")}
+									</H2>
+								</div>
+				<div className="space-y-4 mt-5">
 					<DataTable
 						columns={columns}
 						data={patients}
@@ -139,6 +154,6 @@ export default function PatientsPage() {
 
 				<RatePagination total={total} />
 			</PageWrapper>
-		</div>
+		</>
 	);
 }

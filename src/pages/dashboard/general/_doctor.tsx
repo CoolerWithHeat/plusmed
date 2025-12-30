@@ -1,16 +1,13 @@
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { TimeSlotSelection } from "@/pages/main-landing/pages/specialist-profile/_components/time-slot-selection";
 import { useTimeSlotAvailability } from "@/pages/main-landing/pages/specialist-profile/_components/use-time-slot-availability";
-import { PatientsService } from "@/services/_authenticated/patients";
 import { DoctorsAPI } from "@/services/doctors";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import LeaderDoctorsSection from "./_components/leader-doctors-section";
-import PatientsSection from "./_components/patients-sections";
 
 const { useFetchLeaders } = new DoctorsAPI();
-const { useFetchMyPatients } = new PatientsService();
 
 export const DoctorGeneral = () => {
 	const {
@@ -35,8 +32,6 @@ export const DoctorGeneral = () => {
 		onSelectDate,
 	} = useTimeSlotAvailability({ doctorId: `${user?.id}` });
 
-	const { data } = useFetchMyPatients({ page: "1", offset: "10" });
-	console.log(data?.appointmentResponses);
 
 	return (
 		<div className="space-y-8">
@@ -52,18 +47,7 @@ export const DoctorGeneral = () => {
 					setSelectedTimeSlot={setSelectedTimeSlot}
 				/>
 			</div>
-			{data?.totalSize ? (
-				<div className="space-y-4">
-					<h2 className="text-xl font-semibold font-montserrat">
-						{t("navigationLinks.my-patients")}
-					</h2>
-					<PatientsSection
-						data={data.appointmentResponses}
-						isLoading={isLoadingLeaders}
-						onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
-					/>
-				</div>
-			) : null}
+			
 
 			<div className="space-y-4">
 				<h2 className="text-xl font-semibold font-montserrat">

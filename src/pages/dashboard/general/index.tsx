@@ -1,21 +1,19 @@
-import { useCallback } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Carousels from "@/pages/main-landing/_components/carousels";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useAuthStore } from "@/stores/auth-store";
 import type { ISpecialities } from "@/types/specialities";
+import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import GeneralStats from "./_components/general-stats";
 import { DoctorGeneral } from "./_doctor";
 import { PatientGeneral } from "./_patient";
 
 const { useGetAllSpecialities } = new SpecialitiesAPI();
-const { getUserInfo } = new TempRegisteredUserStorage();
 
 export default function GeneralDashboardStats() {
 	const { t } = useTranslation();
