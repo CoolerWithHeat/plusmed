@@ -1450,7 +1450,7 @@
       }
     },
     "transfer": {
-      "cardInfo": "Xmed trust card numbers for foreigners",
+      "cardInfo": "PlusMed trust card numbers for foreigners",
       "cardOwner": "Card owner",
       "manualInfo": "Please transfer the amount manually using the card details above"
     },

@@ -1,5 +1,3 @@
-"use client";
-
 import { Avatar, AvatarFallback, AvatarImage } from "@/components";
 import GenderSelect from "@/components/common/gender-select";
 import { type FileWithPreview, ImageCropper } from "@/components/image-cropper";

@@ -1,13 +1,3 @@
-"use client";
-
-import { zodResolver } from "@hookform/resolvers/zod";
-import type { TFunction } from "i18next";
-import { useCallback, useState } from "react";
-import { type FileWithPath, useDropzone } from "react-dropzone";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { z } from "zod";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components";
 import GenderSelect from "@/components/common/gender-select";
 import { type FileWithPreview, ImageCropper } from "@/components/image-cropper";
@@ -26,6 +16,14 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { SettingsService } from "@/services/_authenticated/settings";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { formatDateLocal } from "@/utils/date-format";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { TFunction } from "i18next";
+import { useCallback, useState } from "react";
+import { type FileWithPath, useDropzone } from "react-dropzone";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { z } from "zod";
 
 const { useUpdatePatientInfo, useUploadProfile } = new SettingsService();
 const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
