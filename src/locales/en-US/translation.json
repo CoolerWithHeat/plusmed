@@ -80,6 +80,7 @@
     "symptoms": "Symptoms"
   },
   "common": {
+    "actions": "Actions",
     "loading": "Loading...",
     "cancel": "Cancel",
     "delete": "Delete",
@@ -1316,7 +1317,6 @@
       "addDocument": "Add Document",
       "onlyDocumentAcceptFilesCanUpload": "Only images and PDF files accepted",
       "title": "My Documents",
-      "add": "Add",
       "reset": "Reset",
       "document": "Document",
       "documentName_column": "Document Name",
