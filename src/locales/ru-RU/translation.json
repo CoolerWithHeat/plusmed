@@ -1018,15 +1018,6 @@
         "companies": "Компании"
       }
     },
-    "medicine": {
-      "last-updated": "Последнее обновление",
-      "category": "Категория",
-      "country": "Cтрана",
-      "activeIngredient": "Активное вещество",
-      "manufacturer": "Производитель",
-      "code_atx": "Код ATX",
-      "package": "Количество упаковки"
-    },
     "pages": {
       "drugs": {
         "breadcrumb": {

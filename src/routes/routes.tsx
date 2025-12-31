@@ -1,6 +1,6 @@
-import { lazy } from "react";
 import type { RouteConfig } from "@/config/configure-route";
 import ComponentsView from "@/pages/components/view";
+import { lazy } from "react";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
@@ -39,47 +39,56 @@ const ClinicsDetails = lazy(
 );
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const SignUpPage = lazy(() => import("@/pages/auth/register"));
+const AdminLoginPage = lazy(() => import("@/pages/auth/login/admin-login"));
 const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
 const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
-const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
-const DoctorsPage = lazy(() => import("@/pages/dashboard/doctors"));
-const DoctorInformationPage = lazy(
-	() => import("@/pages/dashboard/doctor-info"),
+const GeneralDashboardStats = lazy(
+	() => import("@/pages/client-dashboard/general"),
 );
-const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
-const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
-const Documents = lazy(() => import("@/pages/dashboard/documents"));
-const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
+const DoctorsPage = lazy(() => import("@/pages/client-dashboard/doctors"));
+const DoctorInformationPage = lazy(
+	() => import("@/pages/client-dashboard/doctor-info"),
+);
+const MessagesPage = lazy(() => import("@/pages/client-dashboard/messages"));
+const CreditsCardsPage = lazy(
+	() => import("@/pages/client-dashboard/credit-cards"),
+);
+const Documents = lazy(() => import("@/pages/client-dashboard/documents"));
+const PrescriptionsPage = lazy(
+	() => import("@/pages/client-dashboard/prescriptions"),
+);
 const PaymentHistoryPage = lazy(
-	() => import("@/pages/dashboard/payment-history"),
+	() => import("@/pages/client-dashboard/payment-history"),
 );
 const PaymentCallbackPage = lazy(
-	() => import("@/pages/dashboard/payment-callback"),
+	() => import("@/pages/client-dashboard/payment-callback"),
 );
-const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
+const SettingsPage = lazy(() => import("@/pages/client-dashboard/settings"));
 const MakeAppointmentPage = lazy(
-	() => import("@/pages/dashboard/make-appointment"),
+	() => import("@/pages/client-dashboard/make-appointment"),
 );
 const TreatmentDetails = lazy(
 	() => import("@/pages/main-landing/pages/treatments/pages/treatment-details"),
 );
-const PatientsPage = lazy(() => import("@/pages/dashboard/patients"));
-const PatientInfoPage = lazy(() => import("@/pages/dashboard/patient-info"));
-const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
+const PatientsPage = lazy(() => import("@/pages/client-dashboard/patients"));
+const PatientInfoPage = lazy(
+	() => import("@/pages/client-dashboard/patient-info"),
+);
+const FeedbacksPage = lazy(() => import("@/pages/client-dashboard/feedbacks"));
 const SettingsAccountPage = lazy(
-	() => import("@/pages/dashboard/settings/account"),
+	() => import("@/pages/client-dashboard/settings/account"),
 );
 const SettingsAppearancePage = lazy(
-	() => import("@/pages/dashboard/settings/appearance"),
+	() => import("@/pages/client-dashboard/settings/appearance"),
 );
 const SettingsNotificationsPage = lazy(
-	() => import("@/pages/dashboard/settings/notifications"),
+	() => import("@/pages/client-dashboard/settings/notifications"),
 );
 const SettingsDisplayPage = lazy(
-	() => import("@/pages/dashboard/settings/display"),
+	() => import("@/pages/client-dashboard/settings/display"),
 );
 const SettingsDevicesPage = lazy(
-	() => import("@/pages/dashboard/settings/devices"),
+	() => import("@/pages/client-dashboard/settings/devices"),
 );
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
@@ -266,28 +275,36 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/auth/login",
 		element: <LoginPage />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
 		requiresAuth: false,
 		layout: "auth",
 	},
 	{
 		path: "/auth/sign-up",
 		element: <SignUpPage />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
 		requiresAuth: false,
 		layout: "auth",
 	},
 	{
 		path: "/auth/verify-sms",
 		element: <VerfyOtp />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
 		requiresAuth: false,
 		layout: "auth",
 	},
 	{
 		path: "/auth/by-doctor",
 		element: <ByDoctor />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
+		requiresAuth: false,
+		layout: "auth",
+	},
+
+	{
+		path: "/auth/admin-login",
+		element: <AdminLoginPage />,
+		roles: ["guest"],
 		requiresAuth: false,
 		layout: "auth",
 	},
