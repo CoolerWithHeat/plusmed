@@ -1,6 +1,3 @@
-import { useCallback } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +6,9 @@ import Carousels from "@/pages/main-landing/_components/carousels";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useAuthStore } from "@/stores/auth-store";
 import type { ISpecialities } from "@/types/specialities";
+import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import GeneralStats from "./_components/general-stats";
 import { DoctorGeneral } from "./_doctor";
 import { PatientGeneral } from "./_patient";
@@ -65,7 +65,7 @@ export default function GeneralDashboardStats() {
 								<Badge className="absolute bottom-0 right-2 w-[17.5px] h-[17.5px] rounded-full flex items-center justify-center font-montserrat bg-green-500" />
 							)}
 						</Avatar>
-						<GeneralStats user={user} />
+						<GeneralStats />
 					</div>
 
 					<div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">

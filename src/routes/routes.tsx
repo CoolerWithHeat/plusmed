@@ -60,6 +60,9 @@ const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
 const MakeAppointmentPage = lazy(
 	() => import("@/pages/dashboard/make-appointment"),
 );
+const TreatmentDetails = lazy(
+	() => import("@/pages/main-landing/pages/treatments/pages/treatment-details"),
+);
 const PatientsPage = lazy(() => import("@/pages/dashboard/patients"));
 const PatientInfoPage = lazy(() => import("@/pages/dashboard/patient-info"));
 const FeedbacksPage = lazy(() => import("@/pages/dashboard/feedbacks"));
@@ -193,6 +196,12 @@ export const applicationRoutes: RouteConfig[] = [
 		isComingSoon: true,
 	},
 	{
+		path: "/treatments/:slug",
+		element: <TreatmentDetails />,
+		roles: ["admin", "doctor", "patient", "guest"],
+		layout: "main-landing",
+	},
+	{
 		path: "/medicines",
 		element: <Drugs />,
 		roles: ["admin", "doctor", "patient", "guest"],
@@ -235,7 +244,7 @@ export const applicationRoutes: RouteConfig[] = [
 		layout: "main-landing",
 	},
 	{
-		path: "/terms-of-use/docstors-public-offer",
+		path: "/terms-of-use/doctors-public-offer",
 		element: <DoctorsPublicOffer />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
@@ -283,98 +292,98 @@ export const applicationRoutes: RouteConfig[] = [
 		layout: "auth",
 	},
 
-  // Dashboard routes - role based
-  {
-    path: "/dashboard/general",
-    element: <GeneralDashboardStats />,
-    roles: ["admin", "patient", "doctor"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/doctors",
-    element: <DoctorsPage />,
-    roles: ["admin", "patient", "doctor"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/feedbacks",
-    element: <FeedbacksPage />,
-    roles: ["admin", "doctor", "patient"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/doctors/:doctorId",
-    element: <DoctorInformationPage />,
-    roles: ["admin", "patient", "doctor"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/messages",
-    element: <MessagesPage />,
-    roles: ["admin", "doctor", "patient"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/credit-cards",
-    element: <CreditsCardsPage />,
-    roles: ["doctor", "admin", "patient"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/documents",
-    element: <Documents />,
-    roles: ["admin", "doctor", "patient"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/prescriptions",
-    element: <PrescriptionsPage />,
-    roles: ["patient", "admin"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/payment-history",
-    element: <PaymentHistoryPage />,
-    roles: ["patient", "doctor", "admin"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/payment-callback",
-    element: <PaymentCallbackPage />,
-    roles: ["patient", "doctor", "admin"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/appointment",
-    element: <MakeAppointmentPage />,
-    roles: ["patient", "doctor", "admin"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/my-patients",
-    element: <PatientsPage />,
-    roles: ["doctor", "admin"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
-  {
-    path: "/dashboard/my-patients/:patientId",
-    element: <PatientInfoPage />,
-    roles: ["doctor", "admin"],
-    requiresAuth: true,
-    layout: "dashboard",
-  },
+	// Dashboard routes - role based
+	{
+		path: "/dashboard/general",
+		element: <GeneralDashboardStats />,
+		roles: ["admin", "patient", "doctor"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/doctors",
+		element: <DoctorsPage />,
+		roles: ["admin", "patient", "doctor"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/feedbacks",
+		element: <FeedbacksPage />,
+		roles: ["admin", "doctor", "patient"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/doctors/:doctorId",
+		element: <DoctorInformationPage />,
+		roles: ["admin", "patient", "doctor"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/messages",
+		element: <MessagesPage />,
+		roles: ["admin", "doctor", "patient"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/credit-cards",
+		element: <CreditsCardsPage />,
+		roles: ["doctor", "admin", "patient"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/documents",
+		element: <Documents />,
+		roles: ["admin", "doctor", "patient"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/prescriptions",
+		element: <PrescriptionsPage />,
+		roles: ["patient", "admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/payment-history",
+		element: <PaymentHistoryPage />,
+		roles: ["patient", "doctor", "admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/payment-callback",
+		element: <PaymentCallbackPage />,
+		roles: ["patient", "doctor", "admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/appointment",
+		element: <MakeAppointmentPage />,
+		roles: ["patient", "doctor", "admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/my-patients",
+		element: <PatientsPage />,
+		roles: ["doctor", "admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+	{
+		path: "/dashboard/my-patients/:patientId",
+		element: <PatientInfoPage />,
+		roles: ["doctor", "admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
 
 	// Settings nested routes
 	{
@@ -414,7 +423,7 @@ export const applicationRoutes: RouteConfig[] = [
 			{
 				path: "devices",
 				element: <SettingsDevicesPage />,
-				roles: ["admin", "doctor"],
+				roles: ["admin", "doctor", "patient"],
 			},
 		],
 	},

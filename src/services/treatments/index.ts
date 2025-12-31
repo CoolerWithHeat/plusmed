@@ -41,7 +41,6 @@ export class TreatmentsService {
 		});
 	}
 
-	// get treatments
 	public static async fetchTreatmentsList(): Promise<Array<TreatmentsList>> {
 		const response = await apiConfig.get("/treatment/list");
 		return response.data;

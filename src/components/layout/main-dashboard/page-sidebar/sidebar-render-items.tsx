@@ -17,8 +17,6 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 	const sidebarStore = useSidebar();
 	const { isMobile } = useDeviceWidth();
 
-	console.log(sidebarRoutes, "--- accessibility routes");
-
 	const toggleItem = (itemId: string) =>
 		setOpenItems((prev) => ({ ...prev, [itemId]: !prev[itemId] }));
 
@@ -57,7 +55,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 									"hover:bg-primary/5 dark:hover:bg-primary/10",
 									isActive &&
 										"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary hover:dark:bg-primary dark:text-white",
-									// menuItem.disabled && "cursor-not-allowed opacity-50 dark:opacity-40",
+									menuItem.disabled && "cursor-not-allowed opacity-50 dark:opacity-40",
 									"group",
 								)}
 								onClick={(event) => handleItemClick(menuItem, event)}
@@ -114,7 +112,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 												to={child.path as string}
 												key={child.id}
 												className={cn(
-													"relative my-1 flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2.5 text-[14px] transition-all duration-200",
+													"relative my-1 flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2 text-sm transition-all duration-200",
 													"text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary/90",
 													"hover:bg-primary/5 dark:hover:bg-primary/10",
 													childIsActive &&

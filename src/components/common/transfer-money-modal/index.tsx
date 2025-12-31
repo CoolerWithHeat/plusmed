@@ -153,7 +153,7 @@ export function TopUpDialog({
 	return (
 		<Dialog open={open} onOpenChange={handleClose}>
 			<DialogContent className={cn("sm:max-w-md", className)}>
-				<div className="flex justify-between items-center mb-4">
+				<div className="flex justify-between items-center mb-2">
 					<h3 className="text-lg font-bold font-montserrat dark:text-gray-200">
 						{t("landing-parts.doctor-profile.top-up-card")}
 					</h3>

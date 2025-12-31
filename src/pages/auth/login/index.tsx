@@ -130,7 +130,7 @@ export default function LoginPage() {
 
 				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
 					toast.success(result?.message || t("auth.login.deviceNotVerified"));
-					// login bganda otiw kk.
+					
 					navigate("/auth/verify-sms");
 				}
 			}
@@ -190,9 +190,9 @@ export default function LoginPage() {
 				</Button>
 
 				<div className="flex justify-between items-center text-foreground text-base font-normal">
-					<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
+					<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 					{t("auth.login.or")}
-					<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
+					<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 				</div>
 				<WithGoogle />
 				<WithAppleId />

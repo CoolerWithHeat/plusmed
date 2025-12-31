@@ -1,6 +1,6 @@
+import ScrollToTop from "@/components/scroll-to-top";
 import { useEffect } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import ScrollToTop from "@/components/scroll-to-top";
 // import { useUserRole } from "@/hooks/useUserRole";
 import NotFoundError from "@/pages/errors/not-found-error";
 import { ErrorBoundaryLayout } from "@/providers/error-boundary-layout";
@@ -8,6 +8,7 @@ import { SuspenseLayout } from "@/providers/suspense-layout";
 import { applicationRoutes } from "@/routes/routes";
 import { AuthService } from "@/services/auth/log-in";
 import { useAuthStore } from "@/stores/auth-store";
+import type { UserInfo } from "@/types/auth-user";
 import { renderRoutes } from "@/utils/auth/route-renderer";
 import { checkingRoutesByRoute } from "@/utils/checking-route-by-role";
 
@@ -22,6 +23,7 @@ export function RouterProvider() {
 	useEffect(() => {
 		if (!user) {
 			setLoggedInUser({
+				...(user as unknown as UserInfo),
 				role: "guest",
 			});
 		}

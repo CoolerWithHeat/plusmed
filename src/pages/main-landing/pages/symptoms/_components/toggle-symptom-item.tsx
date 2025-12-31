@@ -45,7 +45,7 @@ export default function CommonToggle({
 			<div className="flex flex-col gap-2">
 				<h5 className="text-lg font-semibold">{currentSymbol.letter}</h5>
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
-					{currentSymbol.links.map((link) => (
+					{currentSymbol?.links.map((link) => (
 						<Link
 							key={link.slug}
 							to={`/symptoms/${link.slug}`}
@@ -70,7 +70,7 @@ export default function CommonToggle({
 		return (
 			<div>
 				<ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-					{list.map((item) => (
+					{list?.map((item) => (
 						<li key={item.letter} className="flex flex-col gap-2">
 							<div className="flex justify-between items-center">
 								<h5 className="text-lg font-semibold">{item.letter}</h5>

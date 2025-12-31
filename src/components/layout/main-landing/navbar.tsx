@@ -83,12 +83,37 @@ export const Navbar = () => {
 		navigate("/auth/login");
 	}
 
+	// Helper function to check if route is active
+	const isRouteActive = (routeHref: string) => {
+		if (routeHref === "/") {
+			return location.pathname === "/";
+		}
+		return location.pathname.startsWith(routeHref);
+	};
+
+	// Helper function to find active route
+	const findActiveRoute = () => {
+		if (location.pathname === "/") return "/";
+		
+		// Find the first route that matches the beginning of the path
+		const activeRoute = routeList.find(route => 
+			route.href !== "/" && location.pathname.startsWith(route.href)
+		);
+		
+		return activeRoute?.href || "";
+	};
+
 	useEffect(() => {
-		setActiveIndex({
-			activetedIdx: location.pathname,
-			pointerActivatedIdx: null,
+		const activeHref = findActiveRoute();
+		setActiveIndex((prev) => {
+			if (prev.activetedIdx === activeHref) return prev;
+
+			return {
+				activetedIdx: activeHref,
+				pointerActivatedIdx: null,
+			};
 		});
-	}, [location]);
+	}, [location.pathname]);
 
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
@@ -118,7 +143,7 @@ export const Navbar = () => {
 											key={i}
 											className={`text-xl font-sans font-medium ${buttonVariants({
 												variant: "ghost",
-											})}`}
+											})} ${isRouteActive(href) ? "text-primary" : ""}`}
 											onClick={() => setIsOpen(false)}
 										>
 											{label}
@@ -153,62 +178,65 @@ export const Navbar = () => {
 					</span>
 
 					<nav className="hidden xl:flex gap-2">
-						{routeList.map((route: RouteProps, _idx) => (
-							<motion.div
-								key={route.label}
-								className="relative"
-								onPointerEnter={() =>
-									setActiveIndex((prev) => ({
-										...prev,
-										pointerActivatedIdx: route.href,
-									}))
-								}
-								onPointerLeave={() =>
-									setActiveIndex((prev) => ({
-										...prev,
-										pointerActivatedIdx: null,
-									}))
-								}
-							>
-								<Link
-									to={route.href}
-									onClick={() =>
+						{routeList.map((route: RouteProps) => {
+							const isActive = isRouteActive(route.href);
+							
+							return (
+								<motion.div
+									key={route.label}
+									className="relative"
+									onPointerEnter={() =>
 										setActiveIndex((prev) => ({
 											...prev,
-											activetedIdx: route.href,
+											pointerActivatedIdx: route.href,
 										}))
 									}
-									className={cn(
-										"relative px-4 py-1 text-sm font-semibold block dark:text-white ",
-										activeIndex.activetedIdx === route.href &&
-											"text-white hover:text-white",
-										activeIndex.pointerActivatedIdx && "text-black ",
-									)}
+									onPointerLeave={() =>
+										setActiveIndex((prev) => ({
+											...prev,
+											pointerActivatedIdx: null,
+										}))
+									}
 								>
-									<span className="relative z-20 inline-block">{route.label}</span>
+									<Link
+										to={route.href}
+										onClick={() =>
+											setActiveIndex((prev) => ({
+												...prev,
+												activetedIdx: route.href,
+											}))
+										}
+										className={cn(
+											"relative px-4 py-1 text-sm font-semibold block dark:text-white ",
+											isActive && "text-foreground hover:text-foreground",
+											activeIndex.pointerActivatedIdx && "text-black ",
+										)}
+									>
+										<span className="relative z-20 inline-block">{route.label}</span>
 
-									{(activeIndex.activetedIdx === route.href ||
-										activeIndex.pointerActivatedIdx === route.href) && (
-										<motion.div
-											layoutId="active"
-											className={cn(
-												"absolute inset-[-4px] rounded-md text-white",
-												activeIndex.activetedIdx === route.href
-													? "bg-primary "
-													: "bg-[hsl(0,0%,93%)]",
-												"dark:bg-[hsl(0,0%,14%)]",
-											)}
-											style={{ zIndex: 10 }}
-											transition={{
-												type: "spring",
-												stiffness: 153,
-												damping: 28,
-											}}
-										/>
-									)}
-								</Link>
-							</motion.div>
-						))}
+										{(isActive ||
+											activeIndex.pointerActivatedIdx === route.href) && (
+											<motion.div
+												layoutId="active"
+												className={cn(
+													"absolute inset-[-4px] rounded-md text-white",
+													isActive
+														? "bg-[hsl(0,0%,93%)]"
+														: "bg-[hsl(0,0%,93%)]",
+													"dark:bg-[hsl(0,0%,14%)]",
+												)}
+												style={{ zIndex: 10 }}
+												transition={{
+													type: "spring",
+													stiffness: 153,
+													damping: 28,
+												}}
+											/>
+										)}
+									</Link>
+								</motion.div>
+							);
+						})}
 					</nav>
 
 					<div className="hidden xl:flex gap-2 items-center">

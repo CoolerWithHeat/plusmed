@@ -1,10 +1,9 @@
 export enum ChatVisibility {
-    PUBLIC = 'PUBLIC',
-    PRIVATE = 'PRIVATE',
+	PUBLIC = "PUBLIC",
+	PRIVATE = "PRIVATE",
 }
 
-
 export enum ChatForPayEnum {
-    CHAT_MANDATORY = 'CHAT_MANDATORY',
-    CHAT = 'CHAT'
+	CHAT_MANDATORY = "CHAT_MANDATORY",
+	CHAT = "CHAT",
 }

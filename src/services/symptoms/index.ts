@@ -37,9 +37,7 @@ export interface SymptomsByLetter {
 	links: SymptomLink[];
 }
 
-export interface SymptomsListResponse {
-	data: SymptomsByLetter[];
-}
+export type SymptomsListResponse = Array<SymptomsByLetter>;
 
 export interface SymptomInfo {
 	slug: string;
@@ -93,7 +91,6 @@ export class SymptomsService {
 		return useQuery({
 			queryKey: ["symptom-lists"],
 			queryFn: () => SymptomsService.fetchSymptomsList(),
-			staleTime: 5 * 60 * 1000,
 		});
 	}
 
@@ -140,13 +137,10 @@ export class SymptomsService {
 	// Purpose: Retrieve list of doctors who can treat specific specialties, with pagination support
 	public static async fetchDoctorsByCategory(
 		params: ISymptomParamsDoctorsByCategory,
-	): Promise<DoctorsListResponse> {
-		const response = await apiConfig.post<any>("/symptom/getDoctorList", params);
+	): Promise<any> {
+		const response = await apiConfig.post<ApiResponse<{doctorList: Array<Doctor> }>>("/symptom/getDoctorList", params);
 
-		// Handle nested data structure (response.data.data) or flat (response.data)
-		const result = response.data?.data || response.data;
-
-		return result;
+		return response?.data?.data;
 	}
 
 	public useFetchDoctorsByCategory() {

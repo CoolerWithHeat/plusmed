@@ -186,7 +186,7 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
-									to="/terms-of-use/docstors-public-offer"
+									to="/terms-of-use/doctors-public-offer"
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.doctors-public-offer")}

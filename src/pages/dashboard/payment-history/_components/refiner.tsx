@@ -106,7 +106,6 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 				<Button
 					variant="outline"
 					disabled={isLoading}
-				
 					className="relative w-10 p-0 rounded-sm"
 				>
 					<RefinerIcon />

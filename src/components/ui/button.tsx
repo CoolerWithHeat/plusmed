@@ -1,15 +1,16 @@
+import { buttonVariants } from "@/lib/helpers/button-variants";
+import { cn } from "@/lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import type { VariantProps } from "class-variance-authority";
 import { forwardRef } from "react";
 import { useTranslation } from "react-i18next";
-import { buttonVariants } from "@/lib/helpers/button-variants";
-import { cn } from "@/lib/utils";
 
 interface ButtonProps
 	extends React.ButtonHTMLAttributes<HTMLButtonElement>,
 		VariantProps<typeof buttonVariants> {
 	asChild?: boolean;
 	isLoading?: boolean;
+	isComingSoon?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -20,6 +21,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			size,
 			asChild = false,
 			isLoading = false,
+			isComingSoon = false,
+			children,
+			onClick,
+			disabled,
 			...props
 		}: ButtonProps,
 		ref,
@@ -27,16 +32,33 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		const Comp = asChild ? Slot : "button";
 		const { t } = useTranslation();
 
+		const isDisabled = isLoading || disabled || isComingSoon;
+
+		const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+			if (isComingSoon || isLoading || disabled) {
+				e.preventDefault();
+				e.stopPropagation();
+				return;
+			}
+			onClick?.(e);
+		};
+
 		return (
-			<Comp
-				data-slot="button"
-				className={cn(buttonVariants({ variant, size }), className)}
-				ref={ref}
-				{...props}
-				disabled={isLoading || props.disabled}
-			>
-				{isLoading ? <span>{t("common.loading")}</span> : props.children}
-			</Comp>
+				<Comp
+					data-slot="button"
+					data-coming-soon={isComingSoon}
+					className={cn(
+						buttonVariants({ variant, size }),
+						isComingSoon && "opacity-80",
+						className
+					)}
+					ref={ref}
+					onClick={handleClick}
+					disabled={isDisabled}
+					{...props}
+				>
+					{isLoading ? <span>{t("common.loading")}</span> : children}
+				</Comp>
 		);
 	},
 );

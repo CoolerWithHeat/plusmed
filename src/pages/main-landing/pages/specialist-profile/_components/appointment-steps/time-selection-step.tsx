@@ -8,7 +8,7 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 import { cn } from "@/lib/utils";
-import type { TariffCard } from "@/services/docstors";
+import type { TariffCard } from "@/services/doctors";
 import { TariffPlanCarousel } from "../_shared";
 import {
 	CAROUSEL_ITEM_CLASSES,
