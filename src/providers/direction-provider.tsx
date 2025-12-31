@@ -1,6 +1,6 @@
+import { getCookie, removeCookie, setCookie } from "@/lib/cookies";
 import { DirectionProvider as RdxDirProvider } from "@radix-ui/react-direction";
 import { createContext, useContext, useEffect, useState } from "react";
-import { getCookie, removeCookie, setCookie } from "@/lib/cookies";
 
 export type Direction = "ltr" | "rtl";
 
@@ -51,7 +51,6 @@ export function DirectionProvider({ children }: { children: React.ReactNode }) {
 	);
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useDirection() {
 	const context = useContext(DirectionContext);
 	if (!context) {

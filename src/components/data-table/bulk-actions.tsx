@@ -1,7 +1,3 @@
-import type { Table } from "@tanstack/react-table";
-import { X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -10,6 +6,10 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import type { Table } from "@tanstack/react-table";
+import { X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "..";
 
 type DataTableBulkActionsProps<TData> = {
@@ -48,7 +48,6 @@ export function DataTableBulkActions<TData>({
 				"common.dataTable.bulkActionsAvailable",
 			)}.`;
 
-			// eslint-disable-next-line react-hooks/set-state-in-effect
 			setAnnouncement(message);
 
 			// Clear announcement after a delay

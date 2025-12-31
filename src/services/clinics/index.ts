@@ -1,12 +1,10 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-
-import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
 	ApiResponse,
 	PaginatedResponse,
 	PaginationParams,
 } from "@/api-response";
 import type { Clinic, IClinicSlug } from "@/types/clinic";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 interface IFetchClinicBySearchParams {

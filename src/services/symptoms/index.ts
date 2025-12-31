@@ -1,8 +1,7 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type { Doctor } from "@/types/doctor";
 import type { ISpecialities } from "@/types/specialities";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 // API Parameter Interfaces
@@ -138,7 +137,9 @@ export class SymptomsService {
 	public static async fetchDoctorsByCategory(
 		params: ISymptomParamsDoctorsByCategory,
 	): Promise<any> {
-		const response = await apiConfig.post<ApiResponse<{doctorList: Array<Doctor> }>>("/symptom/getDoctorList", params);
+		const response = await apiConfig.post<
+			ApiResponse<{ doctorList: Array<Doctor> }>
+		>("/symptom/getDoctorList", params);
 
 		return response?.data?.data;
 	}

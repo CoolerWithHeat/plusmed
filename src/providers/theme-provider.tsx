@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { getCookie, removeCookie, setCookie } from "@/lib/cookies";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 type Theme = "dark" | "light" | "system";
 type ResolvedTheme = Exclude<Theme, "system">;
@@ -100,7 +100,6 @@ export function ThemeProvider({
 	);
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const useTheme = () => {
 	const context = useContext(ThemeContext);
 

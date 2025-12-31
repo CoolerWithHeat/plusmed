@@ -1,8 +1,3 @@
-import { AxiosError } from "axios";
-import { AlertTriangle, Clock, Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -15,6 +10,11 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { CreditCard } from "@/services/credit-cards";
 import { CreditCardsAPI } from "@/services/credit-cards";
+import { AxiosError } from "axios";
+import { AlertTriangle, Clock, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 const OTP_TIMER_SECONDS = 120;
 
@@ -75,7 +75,6 @@ export function VerifyCardDialog({
 			// Request verification code when dialog opens
 			handleRequestCode();
 		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [open, card]);
 
 	useEffect(() => {

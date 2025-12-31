@@ -1,5 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-
 import type { UserInfo } from "@/types/auth-user";
 import { useMutation } from "@tanstack/react-query";
 import type { GlobalRoleEnum } from "../../../enums/roles";
