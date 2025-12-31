@@ -109,9 +109,7 @@ export function CouponPaymentDialog({
 											className="uppercase"
 											maxLength={20}
 											disabled={form.formState.isSubmitting}
-											onChange={(e) =>
-												field.onChange(e.target.value.toUpperCase())
-											}
+											onChange={(e) => field.onChange(e.target.value.toUpperCase())}
 										/>
 									</FormControl>
 									<FormMessage />
@@ -125,7 +123,7 @@ export function CouponPaymentDialog({
 							className={cn(
 								"w-full h-12 font-semibold",
 								form.formState.isValid && !form.formState.isSubmitting
-									? "bg-primary hover:bg-primary/90"
+									? "bg-primary hover:bg-primary"
 									: "bg-gray-400 cursor-not-allowed",
 							)}
 						>

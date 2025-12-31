@@ -5,10 +5,10 @@ import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth-store";
 import { useDialogStore } from "../_store/dialog-store";
 import type { TimeSlot } from "./time-slot.types";
-import { cn } from "@/lib/utils";
 
 interface TimeSlotSelectionProps {
 	selectedDate: Date | undefined;
@@ -79,9 +79,11 @@ export function TimeSlotSelection({
 											onClick={() => handleTimeSlotClick(slot.time)}
 											className={cn(
 												"font-montserrat  font-medium text-sm sm:text-base leading-tight h-12 rounded-2xl transition-all duration-200",
-												slot.isBooked && "!bg-red-50 !text-red-400 !border-red-300 cursor-not-allowed opacity-60",
-												isSelected ? "!bg-primary !text-white !border-primary hover:!bg-primary shadow-md scale-105"
-													: "!bg-background dark:!border-muted-foreground/50 !text-muted-foreground !border-gray-300 hover:!bg-gray-50/15 hover:border-primary hover:shadow-sm"
+												slot.isBooked &&
+													"!bg-red-50 !text-red-400 !border-red-300 cursor-not-allowed opacity-60",
+												isSelected
+													? "!bg-primary !text-white !border-primary hover:!bg-primary shadow-md scale-105"
+													: "!bg-background dark:!border-muted-foreground/50 !text-muted-foreground !border-gray-300 hover:!bg-gray-50/15 hover:border-primary hover:shadow-sm",
 											)}
 										>
 											{slot.time}

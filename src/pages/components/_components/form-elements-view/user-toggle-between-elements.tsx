@@ -1,35 +1,37 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Label, Switch } from "@/components";
 import { Showcase } from "../card-overview";
 
 export const SwitchShowcases = () => {
+	const { t } = useTranslation();
 	const [checked, setChecked] = useState<boolean>();
 
 	return (
 		<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8 lg:gap-10 justify-items-center">
-			<Showcase title="Default" size="sm">
+			<Showcase title={t("switchView.default")} size="sm">
 				<Switch />
 			</Showcase>
 
-			<Showcase title="With label" size="sm">
+			<Showcase title={t("switchView.withLabel")} size="sm">
 				<div className="flex items-center gap-3">
 					<Switch id="enable-feature" />
 					<Label htmlFor="enable-feature" className="text-sm md:text-base">
-						Enable Feature
+						{t("switchView.enableFeature")}
 					</Label>
 				</div>
 			</Showcase>
 
-			<Showcase title="Disabled" size="sm">
+			<Showcase title={t("switchView.disabled")} size="sm">
 				<div className="flex items-center gap-3">
 					<Switch id="enable-feature-disabled" disabled />
 					<Label htmlFor="enable-feature-disabled" className="text-sm md:text-base">
-						Enable Feature
+						{t("switchView.enableFeature")}
 					</Label>
 				</div>
 			</Showcase>
 
-			<Showcase title="Colors" size="sm">
+			<Showcase title={t("switchView.colors")} size="sm">
 				<div className="flex flex-wrap items-center gap-3">
 					<Switch defaultChecked />
 					<Switch defaultChecked className="data-[state=checked]:bg-green-500" />
@@ -38,7 +40,7 @@ export const SwitchShowcases = () => {
 				</div>
 			</Showcase>
 
-			<Showcase title="Sizes" size="sm">
+			<Showcase title={t("switchView.sizes")} size="sm">
 				<div className="flex flex-wrap items-center gap-3">
 					<Switch defaultChecked />
 					<Switch
@@ -59,7 +61,7 @@ export const SwitchShowcases = () => {
 				</div>
 			</Showcase>
 
-			<Showcase title="Controlled" size="sm">
+			<Showcase title={t("switchView.controlled")} size="sm">
 				<Switch checked={checked} onCheckedChange={setChecked} />
 			</Showcase>
 		</div>

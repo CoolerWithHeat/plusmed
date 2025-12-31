@@ -11,6 +11,7 @@ import {
 	type VisibilityState,
 } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { DataTablePagination, DataTableToolbar } from "@/components/data-table";
 import {
 	Table,
@@ -32,6 +33,7 @@ type DataTableProps = {
 };
 
 export default function TasksTable({ data }: DataTableProps) {
+	const { t } = useTranslation();
 	// Local UI-only states
 	const [rowSelection, setRowSelection] = useState({});
 	const [sorting, setSorting] = useState<SortingState>([]);
@@ -109,16 +111,16 @@ export default function TasksTable({ data }: DataTableProps) {
 		>
 			<DataTableToolbar
 				table={table}
-				searchPlaceholder="Filter by title or ID..."
+				searchPlaceholder={t("tasks.filterByTitleOrId")}
 				filters={[
 					{
 						columnId: "status",
-						title: "Status",
+						title: t("tasks.status"),
 						options: statuses,
 					},
 					{
 						columnId: "priority",
-						title: "Priority",
+						title: t("tasks.priority"),
 						options: priorities,
 					},
 				]}
@@ -154,7 +156,7 @@ export default function TasksTable({ data }: DataTableProps) {
 						) : (
 							<TableRow>
 								<TableCell colSpan={columns.length} className="h-24 text-center">
-									No results.
+									{t("tasks.noResults")}
 								</TableCell>
 							</TableRow>
 						)}

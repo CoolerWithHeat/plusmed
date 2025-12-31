@@ -62,4 +62,7 @@ export interface UserInfo {
 	}>;
 
 	vitals?: IVitals;
+
+	sharedUserCount: number;
+	sharedUserTransactionCount: number
 }

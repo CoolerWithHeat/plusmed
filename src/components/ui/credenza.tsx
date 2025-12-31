@@ -1,5 +1,6 @@
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "../../lib/utils";
 import {
@@ -99,14 +100,15 @@ const CredenzaClose = ({ className, children, ...props }: CredenzaProps) => {
 
 const CredenzaContent = ({ className, children, ...props }: CredenzaProps) => {
 	const { isDesktop } = useCredenzaContext();
+	const { t } = useTranslation();
 	const CredenzaContent = isDesktop ? SheetContent : DrawerContent;
 
 	return (
 		<CredenzaContent className={className} {...props}>
 			<VisuallyHidden>
-				<CredenzaTitle>Dialog Content</CredenzaTitle>
+				<CredenzaTitle>{t("credenza.dialogContent")}</CredenzaTitle>
 				<CredenzaDescription>
-					This is a hidden description for screen readers.
+					{t("credenza.screenReaderDescription")}
 				</CredenzaDescription>
 			</VisuallyHidden>
 			{children}

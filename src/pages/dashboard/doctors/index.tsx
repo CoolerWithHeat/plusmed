@@ -4,16 +4,16 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { H2 } from "@/components/typography";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_components/specialists-loading";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
-import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
 
@@ -28,16 +28,19 @@ export default function DoctorsPage() {
 		{ leading: false },
 	);
 
-
 	const { queryParams } = useQueryParamUtils();
-	console.log(queryParams);
 
 	const filters = useMemo(
 		() => ({
 			name: debouncedSearchQuery,
 			pageSize: 18,
 			page: 1,
-			isOnline: queryParams.consultation === "online" ? true : queryParams.consultation === "offline" ? false : null,
+			isOnline:
+				queryParams.consultation === "online"
+					? true
+					: queryParams.consultation === "offline"
+						? false
+						: null,
 			minFee: 0,
 			maxFee: null,
 			experience: 0,
@@ -98,7 +101,10 @@ export default function DoctorsPage() {
 					},
 				]}
 			/>
-			<div id={"page__header__"} className="space-y-4 bg-background rounded-lg p-4">
+			<div
+				id={"page__header__"}
+				className="space-y-4 bg-background rounded-lg p-4"
+			>
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 					{t("navigationLinks.doctors")}
 				</H2>

@@ -1,5 +1,6 @@
 import type { Column } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { cn } from "@/lib/utils";
 import { Button } from "../button";
 import {
@@ -20,6 +21,8 @@ export function DataTableColumnHeader<TData, TValue>({
 	title,
 	className,
 }: DataTableColumnHeaderProps<TData, TValue>) {
+	const { t } = useTranslation();
+
 	if (!column.getCanSort()) {
 		return <div className={cn(className)}>{title}</div>;
 	}
@@ -59,11 +62,11 @@ export function DataTableColumnHeader<TData, TValue>({
 				<DropdownMenuContent align="start">
 					<DropdownMenuItem onClick={() => column.toggleSorting(false)}>
 						<ArrowUpIcon className="text-muted-foreground/70 mr-2 h-3.5 w-3.5" />
-						Asc
+						{t("common.dataTable.asc")}
 					</DropdownMenuItem>
 					<DropdownMenuItem onClick={() => column.toggleSorting(true)}>
 						<ArrowDownIcon className="text-muted-foreground/70 mr-2 h-3.5 w-3.5" />
-						Desc
+						{t("common.dataTable.desc")}
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>

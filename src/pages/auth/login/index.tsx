@@ -45,19 +45,21 @@ export default function LoginPage() {
 
 	async function onSubmit(values: AuthSchemaType) {
 		try {
-			const otpTimeToken: number = createOtpExpireTime({ durationInSeconds: 150 });
+			const otpTimeToken: number = createOtpExpireTime({
+				durationInSeconds: 150,
+			});
 			const checkPhoneNumberRes = await checkPhoneNumber({
 				mobileNumber: values.mobileNumber,
 			});
 
 			// Check on the invalid phone number
 			if (checkPhoneNumberRes.isInvalidNumber) {
-				toast.error("Invalid phone number");
+				toast.error(t("auth.login.invalidPhoneNumber"));
 				return;
 			}
 
 			if (!checkPhoneNumberRes.isRegistered) {
-				toast.error("User not registered");
+				toast.error(t("auth.login.userNotRegistered"));
 				navigate("/auth/sign-up");
 				return;
 			}
@@ -82,24 +84,24 @@ export default function LoginPage() {
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
 					expireDate: otpTimeToken,
-					isPatient: checkPhoneNumberRes.isPatient
+					isPatient: checkPhoneNumberRes.isPatient,
 				});
 
 				if (result.statusName === StatusCodeEnum.user_not_registered) {
-					toast.error(result.message || "User not registered");
+					toast.error(result.message || t("auth.login.userNotRegistered"));
 					navigate("/auth/register");
 					return;
 				}
 
 				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
-					toast.success(result?.message || "Device not verified");
+					toast.success(result?.message || t("auth.login.deviceNotVerified"));
 					navigate("/auth/verify-sms");
 				}
 			} else {
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
-					isPatient: checkPhoneNumberRes.isPatient
+					isPatient: checkPhoneNumberRes.isPatient,
 				});
 				const result = await doctorLoginMutation(
 					{
@@ -109,7 +111,9 @@ export default function LoginPage() {
 						onError: (err) => {
 							if (err instanceof AxiosError) {
 								if (err.response?.data?.statusName === StatusCodeEnum.internal_error) {
-									toast.error(err.response?.data?.error || "Doctor not registered");
+									toast.error(
+										err.response?.data?.error || t("auth.login.doctorNotRegistered"),
+									);
 
 									return;
 								}
@@ -119,20 +123,20 @@ export default function LoginPage() {
 				);
 
 				if (result.statusName === StatusCodeEnum.user_not_registered) {
-					toast.error(result.message || "Doctor not registered");
+					toast.error(result.message || t("auth.login.doctorNotRegistered"));
 					navigate("/auth/register");
 					return;
 				}
 
 				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
-					toast.success(result?.message || "Device not verified");
-					// login bganda otiw kk.
+					toast.success(result?.message || t("auth.login.deviceNotVerified"));
+					
 					navigate("/auth/verify-sms");
 				}
 			}
 		} catch (error) {
 			console.error("Login error:", error);
-			toast.error("Failed to login");
+			toast.error(t("auth.login.failedToLogin"));
 		}
 	}
 
@@ -186,9 +190,9 @@ export default function LoginPage() {
 				</Button>
 
 				<div className="flex justify-between items-center text-foreground text-base font-normal">
-					<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
+					<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 					{t("auth.login.or")}
-					<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
+					<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 				</div>
 				<WithGoogle />
 				<WithAppleId />

@@ -4,8 +4,8 @@ import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel
 import { DocumentCard } from "@/components/common/document-card";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { FullScreenLoader } from "@/components/loader";
-import { DocumentsApi } from "@/services/documents";
 import { DocumentModalViewModal } from "@/components/modal/document-view-modal";
+import { DocumentsApi } from "@/services/documents";
 
 const { useFetchAllDocumentsByDoctor } = new DocumentsApi();
 

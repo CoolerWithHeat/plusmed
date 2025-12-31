@@ -84,7 +84,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 						value={message}
 						onChange={(e) => setMessage(e.target.value)}
 						className="text-sm"
-						placeholder={t("Izoh qo'shish")}
+						placeholder={t("pdfViewer.addCommentPlaceholder")}
 					/>
 				</div>
 				<div className="flex justify-end gap-2 w-full">
@@ -94,7 +94,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 						onClick={props.cancel}
 						className="h-8 px-3 text-xs"
 					>
-						{t("Bekor qilish")}
+						{t("pdfViewer.cancel")}
 					</Button>
 					<Button
 						variant="default"
@@ -103,7 +103,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 						className="h-8 px-3 text-xs gap-1"
 					>
 						<Plus />
-						{t("Saqlash")}
+						{t("pdfViewer.save")}
 					</Button>
 				</div>
 			</div>
@@ -131,7 +131,7 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 								<MessageIcon />
 							</Button>
 						</TooltipTrigger>
-						<TooltipContent>{t("Eslatma qo'shish")}</TooltipContent>
+						<TooltipContent>{t("pdfViewer.addNote")}</TooltipContent>
 					</Tooltip>
 
 					<Tooltip>
@@ -142,10 +142,10 @@ const GlobalPdfViewer: React.FC<GlobalPdfViewerProps> = ({
 								size="sm"
 								className="cursor-pointer"
 							>
-								{t("Ai yordamchidan so'rash")}
+								{t("pdfViewer.askAi")}
 							</Button>
 						</TooltipTrigger>
-						<TooltipContent>{t("AI bilan suhbatlash")}</TooltipContent>
+						<TooltipContent>{t("pdfViewer.chatWithAi")}</TooltipContent>
 					</Tooltip>
 				</div>
 			</div>

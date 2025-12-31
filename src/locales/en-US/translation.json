@@ -3,6 +3,57 @@
 		"title": "Sign out",
 		"description": "Are you sure you want to sign out? You will need to sign in again to access your account."
 	},
+
+	 "share": {
+    "title": "Share App",
+    "description": "Share this app with your friends and colleagues",
+    "tabs": {
+      "qr": "QR Code",
+      "link": "Share Link"
+    },
+	"warning": {
+      "title": "Important Notice",
+      "deprecated": "Dynamic Links Service",
+      "deprecatedDescription": "Firebase Dynamic Links is being deprecated. Please consider alternative solutions for future development."
+    },
+    "qr": {
+      "title": "Scan QR Code",
+      "description": "Scan this code to open the app"
+    },
+    "link": {
+      "title": "Shareable Link",
+      "description": "Copy and share this link"
+    },
+    "platforms": {
+      "title": "Share to",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "facebook": "Facebook",
+      "twitter": "Twitter"
+    },
+    "stats": {
+      "connectedUsers": "Connected Users",
+      "appUsers": "Active Users"
+    },
+    "button": "Share",
+    "close": "Close",
+    "app": "Share App",
+    "copy": "Copy",
+    "copied": {
+      "title": "Copied!",
+      "description": "Link copied to clipboard"
+    },
+    "download": "Download QR",
+    "retry": "Retry",
+    "generating": "Generating link...",
+    "error": {
+      "title": "Error",
+      "noUrl": "No shareable URL available",
+      "generationFailed": "Failed to generate share link",
+      "copyFailed": "Failed to copy to clipboard"
+    }
+  },
+
 	"navigationLinks": {
 		"home": "Home",
 		"doctors": "My doctors",
@@ -38,6 +89,36 @@
 		"close": "Close",
 		"signOut": "Sign out",
 		"user": "User",
+		"copied": "Copied to clipboard",
+		"processing": "Processing...",
+		"yes": "Yes",
+		"no": "No",
+		"openMenu": "Open menu",
+		"navigationMenu": "Navigation menu",
+		"navigationDescription": "You can navigate here by clicking on the links",
+		"more": "More",
+		"dataTable": {
+			"selected": "selected",
+			"clearSelection": "Clear selection",
+			"bulkActionsAvailable": "Bulk actions toolbar is available",
+			"asc": "Asc",
+			"desc": "Desc",
+			"hide": "Hide",
+			"noResults": "No results found.",
+			"clearFilters": "Clear filters",
+			"page": "Page",
+			"of": "of",
+			"rowsPerPage": "Rows per page",
+			"goToFirstPage": "Go to first page",
+			"goToPreviousPage": "Go to previous page",
+			"goToPage": "Go to page",
+			"goToNextPage": "Go to next page",
+			"goToLastPage": "Go to last page",
+			"filter": "Filter...",
+			"reset": "Reset",
+			"view": "View",
+			"toggleColumns": "Toggle columns"
+		},
 		"search": {
 			"clearSearch": "Clear Search",
 			"clinicPlaceholder": "Search clinic"
@@ -90,6 +171,193 @@
 				"description": "There are currently no news articles to display. Please check back later."
 			}
 		}
+	},
+	"chatAssistant": {
+		"title": "Plusmed assistant",
+		"greeting": "Hello! How can I help you today?",
+		"userQuestion": "I have a question about the component library.",
+		"aiResponse": "Sure! I'd be happy to help. What would you like to know?",
+		"autoResponse": "This is an AI response to your message.",
+		"placeholder": "Type your message...",
+		"send": "Send"
+	},
+	"imageCropper": {
+		"error": "Something went wrong!",
+		"avatarAlt": "User avatar",
+		"avatarFallback": "CN",
+		"imageAlt": "Image Cropper Shell",
+		"loading": "Loading...",
+		"cancel": "Cancel",
+		"crop": "Crop"
+	},
+	"pdfViewer": {
+		"tools": "Tools",
+		"zoomOut": "Zoom Out",
+		"zoomIn": "Zoom In",
+		"download": "Download",
+		"fullscreen": "Fullscreen",
+		"previousPage": "Previous Page",
+		"nextPage": "Next Page",
+		"addCommentPlaceholder": "Add a comment",
+		"cancel": "Cancel",
+		"save": "Save",
+		"addNote": "Add note",
+		"askAi": "Ask AI assistant",
+		"chatWithAi": "Chat with AI"
+	},
+	"notesSidebar": {
+		"title": "Notes",
+		"refreshNotes": "Refresh notes",
+		"closeSidebar": "Close sidebar",
+		"searchPlaceholder": "Search notes...",
+		"noNotesFound": "No notes found matching your search",
+		"clearSearch": "Clear search",
+		"noNotesYet": "No notes yet",
+		"addNoteInstruction": "Select text to add a note",
+		"page": "Page",
+		"deleteNote": "Delete note"
+	},
+	"emptyContent": {
+		"noDataFound": "No data found",
+		"noDataAdded": "You haven't added any data yet"
+	},
+	"carousel": {
+		"previousSlide": "Previous slide",
+		"nextSlide": "Next slide"
+	},
+	"credenza": {
+		"dialogContent": "Dialog Content",
+		"screenReaderDescription": "This is a hidden description for screen readers."
+	},
+	"dialog": {
+		"close": "Close"
+	},
+	"clipboard": {
+		"textCopied": "Text copied to clipboard!",
+		"copyFailed": "Failed to copy text. Please try again."
+	},
+	"switchView": {
+		"default": "Default",
+		"withLabel": "With label",
+		"disabled": "Disabled",
+		"colors": "Colors",
+		"sizes": "Sizes",
+		"controlled": "Controlled",
+		"enableFeature": "Enable Feature"
+	},
+	"numberInput": {
+		"title": "Number input",
+		"withMinMax": "With min = 10 and max = 100",
+		"enterNumber": "Enter number",
+		"withSuffixPrefix": "With suffix and prefix",
+		"amount": "Amount",
+		"withDecimals": "With decimals (decimalScale = 2)",
+		"enterDecimalNumber": "Enter decimal number",
+		"withStepper": "With stepper = 5",
+		"stepBy5": "Step by 5",
+		"withFormatting": "With formatting for thousand separator",
+		"formatting": "Formatting"
+	},
+	"inputView": {
+		"default": "Default",
+		"disabled": "Disabled",
+		"withLabel": "With label",
+		"withButton": "With button",
+		"withAdornments": "With adornments",
+		"withHelperText": "With helper text",
+		"withErrorMessage": "With error message",
+		"withForm": "With form",
+		"fileInput": "File input",
+		"withBackground": "With background",
+		"rows": "Rows",
+		"controlled": "Controlled",
+		"email": "Email",
+		"emailPlaceholder": "Email",
+		"password": "Password",
+		"passwordPlaceholder": "Password",
+		"subscribe": "Subscribe",
+		"logIn": "Log In",
+		"emailAddress": "Email Address",
+		"neverShareEmail": "We'll never share your email with anyone else.",
+		"invalidEmail": "This email is invalid.",
+		"enterYourEmail": "Enter your email",
+		"submit": "Submit",
+		"profilePicture": "Profile Picture",
+		"message": "Message",
+		"typeYourMessageHere": "Type your message here.",
+		"messageCopiedToSupport": "Your message will be copied to the support team."
+	},
+	"maskInput": {
+		"phoneNumber": "Phone number",
+		"enterPhoneNumber": "Enter your phone number",
+		"enterPhoneWithAreaCode": "Enter your phone number with area code",
+		"birthDate": "Birth date",
+		"enterBirthDate": "Enter your birth date",
+		"currency": "Currency",
+		"currencyPlaceholder": "$0.00",
+		"enterCurrency": "Enter your currency",
+		"currencyGerman": "Currency (German)",
+		"euroPlaceholder": "0,00 €",
+		"creditCard": "Credit card",
+		"enterCreditCard": "Enter your credit card number",
+		"percentage": "Percentage",
+		"percentagePlaceholder": "0.00%",
+		"enterPercentage": "Enter a percentage",
+		"ratingView": "Raiting View",
+		"default": "Default"
+	},
+	"tasks": {
+		"updateStatus": "Update status",
+		"updatePriority": "Update priority",
+		"exportTasks": "Export tasks",
+		"deleteSelectedTasks": "Delete selected tasks",
+		"updatingStatus": "Updating status...",
+		"updatingPriority": "Updating priority...",
+		"exportingTasks": "Exporting tasks...",
+		"statusUpdated": "Status updated to \"{status}\" for {count} task",
+		"statusUpdatedPlural": "Status updated to \"{status}\" for {count} tasks",
+		"priorityUpdated": "Priority updated to \"{priority}\" for {count} task",
+		"priorityUpdatedPlural": "Priority updated to \"{priority}\" for {count} tasks",
+		"exported": "Exported {count} task to CSV",
+		"exportedPlural": "Exported {count} tasks to CSV",
+		"error": "Error",
+		"openMenu": "Open menu",
+		"edit": "Edit",
+		"makeACopy": "Make a copy",
+		"favorite": "Favorite",
+		"labels": "Labels",
+		"delete": "Delete",
+		"filterByTitleOrId": "Filter by title or ID...",
+		"status": "Status",
+		"priority": "Priority",
+		"noResults": "No results.",
+		"confirmWord": "DELETE",
+		"typeToConfirm": "Please type \"{word}\" to confirm.",
+		"deletingTasks": "Deleting tasks...",
+		"deletedTask": "Deleted {count} task",
+		"deletedTasks": "Deleted {count} tasks",
+		"deleteTasksTitle": "Delete {count} task",
+		"deleteTasksPlural": "Delete {count} tasks",
+		"deleteConfirmMessage": "Are you sure you want to delete the selected tasks?",
+		"actionCannotBeUndone": "This action cannot be undone.",
+		"confirmByTyping": "Confirm by typing \"{word}\":",
+		"typeToConfirmPlaceholder": "Type \"{word}\" to confirm.",
+		"warning": "Warning!",
+		"operationCannotBeRolledBack": "Please be careful, this operation can not be rolled back."
+	},
+	"fileUpload": {
+		"charterRequired": "Charter (Required)",
+		"dragAndDropReplace": "Drag and drop or click to replace",
+		"uploadFile": "Upload ",
+		"aFile": "a file",
+		"files": "files",
+		"dragAndDrop": "Drag and drop or click to upload",
+		"accepts": "Accepts",
+		"between": "between",
+		"and": "and",
+		"atLeast": "at least",
+		"lessThan": "less than",
+		"more": "more"
 	},
 	"actions": {
 		"login": "Log In",
@@ -219,9 +487,6 @@
 			"work-hours": "Work Hours",
 			"phone-number": "Phone Number"
 		},
-		"clinics": {
-			"title": "All clinika"
-		},
 		"doctor-profile": {
 			"male": "Male",
 			"female": "Female",
@@ -294,14 +559,16 @@
 			}
 		},
 		"faq": {
-			"aboutXMed": {
+			"title": "FAQ",
+			"aboutPlusMed": {
 				"question": "Is PlusMed a clinic?",
 				"answer": "No, it's an online platform that delivers medical services and doctor consultations remotely via chat or video communication."
 			},
+
 			"onlineConsultation": {
 				"question": "What is online medical consultation?",
 				"description": "Online medical consultation is a new service that can be downloaded to your phone through Play Market or AppStore.",
-				"details": "Using the Xmed app, you can get online video consultations with doctors from clinics in Uzbekistan and foreign countries without leaving your home!",
+				"details": "Using the PlusMed app, you can get online video consultations with doctors from clinics in Uzbekistan and foreign countries without leaving your home!",
 				"doctorProcess": "If you feel unwell, the doctor will ask about your illness and provide specific recommendations: what tests to take, which specialist to contact, what to prepare before visiting a doctor.",
 				"documents": "If you have previous examination results or other medical documents, the doctor will review them and provide assistance."
 			},
@@ -325,8 +592,8 @@
 			"pricing": {
 				"question": "How much does an online consultation through PlusMed cost and how is payment made?",
 				"minutePrice": "Each doctor's profile shows the price per minute of consultation.",
-				"paymentMethod": "You top up your Xmed online discount card via PayMe, Click, or Paynet and pay according to the duration of your conversation with the doctor.",
-				"importantNote": "If you make payment not through the Xmed discount card, but through your personal card — the system will automatically charge you for 10 minutes."
+				"paymentMethod": "You top up your PlusMed online discount card via PayMe, Click, or Paynet and pay according to the duration of your conversation with the doctor.",
+				"importantNote": "If you make payment not through the PlusMed discount card, but through your personal card — the system will automatically charge you for 10 minutes."
 			},
 			"availability": {
 				"question": "In which regions does the platform operate?",
@@ -861,6 +1128,9 @@
 				},
 				"submit": "Update preferences"
 			},
+			"messages": {
+				"conversations": "Conversations"
+			},
 			"account": {
 				"title": "Account",
 				"desc": "Update your account settings. Set your preferred language and timezone.",
@@ -1024,6 +1294,10 @@
 		"feedbacks": {
 			"empty_title": "No comments found.",
 			"empty_description": "You don't have any comments yet."
+		},
+		"messages": {
+			"conversations": "Conversations",
+			"no_conversations": "No conversations available"
 		}
 	},
 	"creditCards": {
@@ -1157,6 +1431,11 @@
 			"createAccaunt": "Create an account",
 			"or": "or",
 			"loginWithGoogle": "Continue with Google",
+			"invalidPhoneNumber": "Invalid phone number",
+			"userNotRegistered": "User not registered",
+			"doctorNotRegistered": "Doctor not registered",
+			"deviceNotVerified": "Device not verified",
+			"failedToLogin": "Failed to login",
 			"loginWithApple": "Continue with Apple"
 		},
 		"register": {
@@ -1170,7 +1449,13 @@
 			"or": "or",
 			"loginWithGoogle": "Sign up with Google",
 			"loginWithApple": "Sign up with Apple",
-			"registerAcDoctor": "Register as doctor"
+			"registerAcDoctor": "Register as doctor",
+			"registerButton": "Register",
+			"invalidPhoneNumber": "Invalid phone number",
+			"userAlreadyHasAccount": "User already has an account",
+			"tooManySendRequests": "Too many send requests",
+			"deviceNotVerified": "Device not verified",
+			"registerError": "Registration error!"
 		},
 		"register_by_doctor": {
 			"fullname": "Full name",
@@ -1184,7 +1469,6 @@
 			"password_reset": "Confirm password",
 			"select_an_expert_options": "Select",
 			"fee": "Doctor's registration fee",
-
 			"fullname_required": "Enter full name",
 			"phone_required": "Enter phone number",
 			"specialization_required": "Select specialization",
@@ -1200,11 +1484,14 @@
 				"Verification code",
 				" was sent to your number. Please enter the code below."
 			],
+			"placeholder": "Enter code",
 			"expatriateTime": "Expiration time:",
 			"verify_button": "Verify",
 			"resend_code": "Resend code",
 			"code_resent": "Code resent",
-			"resend_failed": "Resend failed"
+			"resend_failed": "Resend failed",
+			"require_otp": "Verification code is required",
+			"otp_min_length": "Verification code must be at least 4 characters"
 		},
 		"validators": {
 			"requiredPhone": "Phone number not entered"

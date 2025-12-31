@@ -3,6 +3,7 @@ import useEmblaCarousel, {
 } from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -182,6 +183,7 @@ function CarouselPrevious({
 	...props
 }: CarouselControlButtonProps) {
 	const { orientation, scrollPrev, canScrollPrev } = useCarousel();
+	const { t } = useTranslation();
 
 	return (
 		<Button
@@ -200,7 +202,7 @@ function CarouselPrevious({
 			{...props}
 		>
 			<ChevronLeft size={iconSize} className="!text-primary" />
-			<span className="sr-only">Previous slide</span>
+			<span className="sr-only">{t("carousel.previousSlide")}</span>
 		</Button>
 	);
 }
@@ -213,6 +215,7 @@ function CarouselNext({
 	...props
 }: CarouselControlButtonProps) {
 	const { orientation, scrollNext, canScrollNext } = useCarousel();
+	const { t } = useTranslation();
 
 	return (
 		<Button
@@ -231,7 +234,7 @@ function CarouselNext({
 			{...props}
 		>
 			<ChevronRight size={iconSize} className="text-primary" />
-			<span className="sr-only">Next slide</span>
+			<span className="sr-only">{t("carousel.nextSlide")}</span>
 		</Button>
 	);
 }

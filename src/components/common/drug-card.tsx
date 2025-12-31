@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import type { Drug } from "@/types/drugs";
@@ -13,6 +14,7 @@ const DragCard = ({
 	category: string;
 }) => {
 	const navigate = useNavigate();
+	const { t } = useTranslation();
 
 	return (
 		<Card
@@ -60,19 +62,23 @@ const DragCard = ({
 				</h3>
 				<ul className={variant === "row" ? "space-y-1" : "hidden"}>
 					<li className="flex items-center ">
-						<b className="text-sm font-semibold text-nowrap">Страна производитель:</b>
+						<b className="text-sm font-semibold text-nowrap">
+							{t("medicine.country")}:
+						</b>
 						<span className="text-sm line-clamp-1" title={data?.producerCountry}>
 							{data?.producerCountry}
 						</span>
 					</li>
 					<li className="flex items-start">
-						<b className="text-sm font-semibold text-nowrap">Активное вещество: </b>
+						<b className="text-sm font-semibold text-nowrap">
+							{t("medicine.activeIngredient")}:{" "}
+						</b>
 						<span className="text-sm line-clamp-1" title={data?.activeIngredient}>
 							{data?.activeIngredient ? data?.activeIngredient : "-"}
 						</span>
 					</li>
 					<li className="flex items-center">
-						<b className="text-sm font-semibold">Категория:</b>
+						<b className="text-sm font-semibold">{t("medicine.category")}:</b>
 						<span className="text-sm line-clamp-1" title={data?.category}>
 							{data?.category}
 						</span>

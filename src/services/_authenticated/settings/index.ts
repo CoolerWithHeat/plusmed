@@ -56,9 +56,7 @@ export class SettingsService {
 	}
 
 	public static async changeLanguage({ language }: ICommonChangeLanguage) {
-		const response = await apiConfig.post("/common/changeLanguage", {
-			language,
-		});
+		const response = await apiConfig.post(`/common/changeLanguage?language=${language}`, {});
 		return response.data;
 	}
 

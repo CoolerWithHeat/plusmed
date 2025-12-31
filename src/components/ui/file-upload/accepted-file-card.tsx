@@ -1,4 +1,5 @@
 import { Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useFormatBytes } from "@/hooks/use-format-bytes";
 import { Button } from "../button";
 import { Card } from "../card";
@@ -18,6 +19,7 @@ export const AcceptedFileCard = ({
 	file: File;
 	onRemove?: () => void;
 }) => {
+	const { t } = useTranslation();
 	const existIcon = FileIcon({ mimeType: "", fileName: "" });
 
 	const formatedByte = useFormatBytes(file.size);
@@ -36,7 +38,9 @@ export const AcceptedFileCard = ({
 					>
 						{file.name}
 					</h3>
-					<p className="text-sm font-medium">Charter (Required) · {formatedByte}</p>
+					<p className="text-sm font-medium">
+						{t("fileUpload.charterRequired")} · {formatedByte}
+					</p>
 				</div>
 			</div>
 			<Button className="p-0 px-3 py-5" variant={"default"}>

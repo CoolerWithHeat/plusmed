@@ -3,7 +3,13 @@ import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
 
 // Payment Provider Types
-export type PaymentProviderType = "PAYME" | "CLICK" | "UZUM" | "VISA" | "ZOODPAY" | "COUPON";
+export type PaymentProviderType =
+	| "PAYME"
+	| "CLICK"
+	| "UZUM"
+	| "VISA"
+	| "ZOODPAY"
+	| "COUPON";
 
 export interface FillBalanceParams {
 	providerType: PaymentProviderType;
@@ -108,10 +114,9 @@ export class PaymentProvidersService {
 	public useGetTransactionStatus(transactionId?: string) {
 		return useQuery({
 			queryKey: ["transaction-status", transactionId],
-			queryFn: () =>
-				PaymentProvidersService.getTransactionStatus(transactionId!),
+			queryFn: () => PaymentProvidersService.getTransactionStatus(transactionId!),
 			enabled: !!transactionId,
-			refetchInterval: 5000, 
+			refetchInterval: 5000,
 		});
 	}
 

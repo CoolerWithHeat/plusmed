@@ -32,12 +32,10 @@ export const EmptyContent: FC<Props> = ({ empty }) => {
 				</Button>
 			)}
 			<h3 className="my-2 font-medium lg:text-lg text-base">
-				{empty?.title ? empty?.title : t("Maʼlumotlar roʻyxati topilmadi")}
+				{empty?.title ? empty?.title : t("emptyContent.noDataFound")}
 			</h3>
 			<p className="text-[hsl(200,16%,62%)] lg:text-base text-sm">
-				{empty?.subtitle
-					? empty?.subtitle
-					: t("siz hali hech qanday malumot qo'shmagansiz")}
+				{empty?.subtitle ? empty?.subtitle : t("emptyContent.noDataAdded")}
 			</p>
 		</div>
 	);

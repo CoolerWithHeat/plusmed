@@ -3,12 +3,12 @@ import { useTranslation } from "react-i18next";
 import { type GenderValue, mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { LANGUAGES } from "@/constants/locale";
+import { formatDateLocal } from "@/utils/date-format";
 import { useDoctorStore } from "../_store/doctor-store";
 import AppointmentDialog from "./appointment-dialog";
 import { TimeSlotSelection } from "./time-slot-selection";
 import { useTimeSlotAvailability } from "./use-time-slot-availability";
 import UserProfileActions from "./user-profile-actions";
-import { formatDateLocal } from "@/utils/date-format";
 
 export default function UserProfile({
 	doctorId,
@@ -50,7 +50,7 @@ export default function UserProfile({
 	);
 
 	return (
-		<div className="">
+		<div className="p-4">
 			<AppointmentDialog localSetSelectedTimeSlot={setSelectedTimeSlot}>
 				<div />
 			</AppointmentDialog>

@@ -51,7 +51,10 @@ export const Showcase = ({
 
 	return (
 		<div
-			className={`border bg-card shadow-sm flex flex-col items-center justify-center text-center ${containerWidth} ${config.container.split(" ").slice(1).join(" ")} ${padding || ""} ${elementClassName}`}
+			className={`border bg-card shadow-sm flex flex-col items-center justify-center text-center ${containerWidth} ${config.container
+				.split(" ")
+				.slice(1)
+				.join(" ")} ${padding || ""} ${elementClassName}`}
 		>
 			<h3 className={`${config.title} ${titleClassName}`}>{title}</h3>
 			<div className={`flex justify-center w-full ${elementClassName}`}>

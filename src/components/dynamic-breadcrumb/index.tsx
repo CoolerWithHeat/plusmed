@@ -52,6 +52,7 @@ export function DynamicBreadcrumbs({
 	const [drawerItems, setDrawerItems] = useState<BreadcrumbItemProps[]>([]);
 	const navigate = useNavigate();
 	const { isMobile } = useDeviceWidth();
+	const { t } = useTranslation();
 
 	const handleItemClick = (link: string, disabled?: boolean) => {
 		if (disabled || itemsDisabled) return;
@@ -76,7 +77,7 @@ export function DynamicBreadcrumbs({
 					className="size-7 rounded"
 				>
 					<MoreHorizontal className="mx-2 h-4 w-4 cursor-pointer" />
-					<span className="sr-only">Open menu</span>
+					<span className="sr-only">{t("common.openMenu")}</span>
 				</Button>
 			) : (
 				<DropdownMenuTrigger
@@ -132,7 +133,12 @@ export function DynamicBreadcrumbs({
 								</BreadcrumbItem>
 							) : (
 								<BreadcrumbItem onClick={() => handleItemClick(item.link)}>
-									<EllipsesText align="center" side="bottom" name={item.title} className="text-muted-foreground" />
+									<EllipsesText
+										align="center"
+										side="bottom"
+										name={item.title}
+										className="text-muted-foreground"
+									/>
 								</BreadcrumbItem>
 							)}
 
@@ -141,13 +147,18 @@ export function DynamicBreadcrumbs({
 									{item.subItems.length > limitSubItems
 										? renderSubItemsDropdown(item.subItems)
 										: item.subItems.map((subItem, subIndex) => (
-											<Fragment key={subItem.title + subIndex}>
-												<BreadcrumbSeparator />
-												<BreadcrumbItem onClick={() => handleItemClick(subItem.link)}>
-													<EllipsesText className="text-muted-foreground" align="center" side="bottom" name={subItem.title} />
-												</BreadcrumbItem>
-											</Fragment>
-										))}
+												<Fragment key={subItem.title + subIndex}>
+													<BreadcrumbSeparator />
+													<BreadcrumbItem onClick={() => handleItemClick(subItem.link)}>
+														<EllipsesText
+															className="text-muted-foreground"
+															align="center"
+															side="bottom"
+															name={subItem.title}
+														/>
+													</BreadcrumbItem>
+												</Fragment>
+											))}
 								</BreadcrumbItem>
 							)}
 						</Fragment>
@@ -185,10 +196,8 @@ function BreadcrumbDrawer({
 		<Drawer open={open} onOpenChange={setOpen}>
 			<DrawerContent className="h-[calc(100%-400px)] w-full">
 				<DrawerHeader>
-					<DrawerTitle>{t("Navigation menu")}</DrawerTitle>
-					<DrawerDescription>
-						{t("You can navigate here by clicking on the links")}
-					</DrawerDescription>
+					<DrawerTitle>{t("common.navigationMenu")}</DrawerTitle>
+					<DrawerDescription>{t("common.navigationDescription")}</DrawerDescription>
 					<DrawerClose className="absolute top-4 right-4" asChild>
 						<Button size="icon" className="size-7 rounded-full" variant="ghost">
 							<X className="h-5 w-5" />
@@ -205,7 +214,7 @@ function BreadcrumbDrawer({
 									"w-full rounded-md px-2 py-1 font-medium text-muted-foreground text-sm underline hover:bg-muted",
 									item.itemOptions?.className,
 									item.itemOptions?.disabled ||
-									(itemsDisabled && "cursor-not-allowed opacity-50"),
+										(itemsDisabled && "cursor-not-allowed opacity-50"),
 								)}
 							>
 								{item.title}

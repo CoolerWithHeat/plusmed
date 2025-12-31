@@ -7,6 +7,7 @@ import {
 	ZoomInIcon,
 	ZoomOutIcon,
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -28,6 +29,7 @@ interface Props {
 }
 
 const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
+	const { t } = useTranslation();
 	const { Toolbar } = toolbarPluginInstance;
 	return (
 		<div className="absolute top-2 right-5 md:left-1/2 md:transform md:-translate-x-1/2 z-10 bg-background border border-gray-200 rounded-md shadow-xs p-1 dark:bg-gray-800 dark:border-gray-700 w-max">
@@ -55,18 +57,18 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 											size="sm"
 											className="flex items-center gap-2"
 										>
-											<span>Tools</span>
+											<span>{t("pdfViewer.tools")}</span>
 										</Button>
 									</DropdownMenuTrigger>
 									<DropdownMenuContent className="w-56" align="end">
-										<DropdownMenuLabel>Tools</DropdownMenuLabel>
+										<DropdownMenuLabel>{t("pdfViewer.tools")}</DropdownMenuLabel>
 										<DropdownMenuSeparator />
 										<DropdownMenuGroup>
 											<ZoomOut>
 												{({ onClick }) => (
 													<DropdownMenuItem onClick={onClick}>
 														<ZoomOutIcon className="h-4 w-4 mr-2" />
-														<span>Zoom Out</span>
+														<span>{t("pdfViewer.zoomOut")}</span>
 													</DropdownMenuItem>
 												)}
 											</ZoomOut>
@@ -74,7 +76,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 												{({ onClick }) => (
 													<DropdownMenuItem onClick={onClick}>
 														<ZoomInIcon className="h-4 w-4 mr-2" />
-														<span>Zoom In</span>
+														<span>{t("pdfViewer.zoomIn")}</span>
 													</DropdownMenuItem>
 												)}
 											</ZoomIn>
@@ -82,7 +84,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 												{({ onClick }) => (
 													<DropdownMenuItem onClick={onClick}>
 														<DownloadCloud className="h-4 w-4 mr-2" />
-														<span>Download</span>
+														<span>{t("pdfViewer.download")}</span>
 													</DropdownMenuItem>
 												)}
 											</Download>
@@ -106,7 +108,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 													<Maximize2 className="h-4 w-4" />
 												</Button>
 											</TooltipTrigger>
-											<TooltipContent>Fullscreen</TooltipContent>
+											<TooltipContent>{t("pdfViewer.fullscreen")}</TooltipContent>
 										</Tooltip>
 									)}
 								</EnterFullScreen>
@@ -124,7 +126,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 													<ZoomOutIcon className="h-4 w-4" />
 												</Button>
 											</TooltipTrigger>
-											<TooltipContent>Zoom Out</TooltipContent>
+											<TooltipContent>{t("pdfViewer.zoomOut")}</TooltipContent>
 										</Tooltip>
 									)}
 								</ZoomOut>
@@ -142,7 +144,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 													<ZoomInIcon className="h-4 w-4" />
 												</Button>
 											</TooltipTrigger>
-											<TooltipContent>Zoom In</TooltipContent>
+											<TooltipContent>{t("pdfViewer.zoomIn")}</TooltipContent>
 										</Tooltip>
 									)}
 								</ZoomIn>
@@ -160,7 +162,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 													<ChevronsUp className="h-4 w-4" />
 												</Button>
 											</TooltipTrigger>
-											<TooltipContent>Previous Page</TooltipContent>
+											<TooltipContent>{t("pdfViewer.previousPage")}</TooltipContent>
 										</Tooltip>
 									)}
 								</GoToPreviousPage>
@@ -182,7 +184,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 													<ChevronsDown className="h-4 w-4" />
 												</Button>
 											</TooltipTrigger>
-											<TooltipContent>Next Page</TooltipContent>
+											<TooltipContent>{t("pdfViewer.nextPage")}</TooltipContent>
 										</Tooltip>
 									)}
 								</GoToNextPage>
@@ -200,7 +202,7 @@ const DocumentViewerToolbar = ({ toolbarPluginInstance }: Props) => {
 													<DownloadCloud className="h-4 w-4" />
 												</Button>
 											</TooltipTrigger>
-											<TooltipContent>Download</TooltipContent>
+											<TooltipContent>{t("pdfViewer.download")}</TooltipContent>
 										</Tooltip>
 									)}
 								</Download>

@@ -5,6 +5,7 @@ interface TreatmentParams {
 	alphabet?: string;
 	treatment?: string;
 	category?: string;
+	slug?: string;
 }
 
 interface Treatment {
@@ -40,7 +41,6 @@ export class TreatmentsService {
 		});
 	}
 
-	// get treatments
 	public static async fetchTreatmentsList(): Promise<Array<TreatmentsList>> {
 		const response = await apiConfig.get("/treatment/list");
 		return response.data;
@@ -90,6 +90,21 @@ export class TreatmentsService {
 		return useQuery({
 			queryKey: ["treatment-info", params.treatment],
 			queryFn: () => TreatmentsService.fetchTreatmentInfo(params),
+		});
+	}
+
+	public static async fetchSymptomByThreatment(params: TreatmentParams) {
+		const response = await apiConfig.get("/treatment/get", {
+			params: { treatment: params.category },
+		});
+
+		return response.data;
+	}
+
+	public useFetchSymptomByThreatment(params: TreatmentParams) {
+		return useQuery({
+			queryKey: ["treatment-by-symptom", params],
+			queryFn: () => TreatmentsService.fetchSymptomByThreatment(params),
 		});
 	}
 }

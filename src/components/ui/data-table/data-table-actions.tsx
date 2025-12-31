@@ -1,6 +1,7 @@
 import type { Row } from "@tanstack/react-table";
 import type { LucideIcon } from "lucide-react";
 import { MoreVerticalIcon } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../button";
 import {
 	DropdownMenu,
@@ -27,6 +28,8 @@ export const DataTableActions = <T,>({
 	actions,
 	variant = "inline",
 }: DataTableActionsProps<T>) => {
+	const { t } = useTranslation();
+
 	if (variant === "dropdown") {
 		return (
 			<DropdownMenu>
@@ -38,7 +41,7 @@ export const DataTableActions = <T,>({
 						type="button"
 					>
 						<MoreVerticalIcon className="h-4 w-4" />
-						<span className="sr-only">Open menu</span>
+						<span className="sr-only">{t("common.openMenu")}</span>
 					</Button>
 				</DropdownMenuTrigger>
 				<DropdownMenuContent align="end">

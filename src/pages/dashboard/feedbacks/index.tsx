@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
 import { DataTable } from "@/components/ui/data-table";
 import { RatePagination } from "@/components/ui/rate-pagination";
@@ -15,7 +16,7 @@ import { AuthService } from "@/services/auth/log-in";
 import type { IFeedback } from "@/types/_authentificated/feedbacks";
 import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
-import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import { H2 } from "@/components/typography";
 
 const { useFetchPatientFeedbacks } = new FeedbacksService();
 const { getLoggedInUser } = new AuthService();
@@ -98,20 +99,19 @@ export default function Feedbacks() {
 
 	return (
 		<PageWrapper className="space-y-4">
-
-				<DynamicBreadcrumbs
-					items={[
-					  {
+			<DynamicBreadcrumbs
+				items={[
+					{
 						link: location.pathname,
 						title: t("navigationLinks.feedbacks"),
-					  },
-					]}
-				  />
+					},
+				]}
+			/>
 			<div className="bg-background p-4 rounded-lg space-y-4">
 				<div className="flex items-center justify-between">
-					<h1 className="text-2xl font-semibold text-gray-600">
+					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 						{t("navigationLinks.feedbacks")}
-					</h1>
+					</H2>
 					<RefinerDrawer isLoading={isPending} />
 				</div>
 				<DataTable

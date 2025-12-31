@@ -1,5 +1,6 @@
 import type { Column } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpDown, ArrowUpIcon, EyeOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -21,6 +22,8 @@ export function DataTableColumnHeader<TData, TValue>({
 	title,
 	className,
 }: DataTableColumnHeaderProps<TData, TValue>) {
+	const { t } = useTranslation();
+
 	if (!column.getCanSort()) {
 		return <div className={cn(className)}>{title}</div>;
 	}
@@ -47,18 +50,18 @@ export function DataTableColumnHeader<TData, TValue>({
 				<DropdownMenuContent align="start">
 					<DropdownMenuItem onClick={() => column.toggleSorting(false)}>
 						<ArrowUpIcon className="text-muted-foreground/70 size-3.5" />
-						Asc
+						{t("common.dataTable.asc")}
 					</DropdownMenuItem>
 					<DropdownMenuItem onClick={() => column.toggleSorting(true)}>
 						<ArrowDownIcon className="text-muted-foreground/70 size-3.5" />
-						Desc
+						{t("common.dataTable.desc")}
 					</DropdownMenuItem>
 					{column.getCanHide() && (
 						<>
 							<DropdownMenuSeparator />
 							<DropdownMenuItem onClick={() => column.toggleVisibility(false)}>
 								<EyeOff className="text-muted-foreground/70 size-3.5" />
-								Hide
+								{t("common.dataTable.hide")}
 							</DropdownMenuItem>
 						</>
 					)}

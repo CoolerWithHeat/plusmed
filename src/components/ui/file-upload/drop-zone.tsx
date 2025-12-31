@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 import { createContext, useContext } from "react";
 import type { DropEvent, DropzoneOptions, FileRejection } from "react-dropzone";
 import { useDropzone } from "react-dropzone";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useTranslation } from "react-i18next";
 
 type DropzoneContextType = {
 	files?: File[];
@@ -108,6 +108,7 @@ export const DropzoneContent = ({
 	children,
 	className,
 }: DropzoneContentProps) => {
+	const { t } = useTranslation();
 	const { files } = useDropzoneContext();
 	if (!files?.length) {
 		return null;
@@ -123,12 +124,14 @@ export const DropzoneContent = ({
 			<p className="my-2 w-full truncate font-medium text-sm">
 				{files.length > maxLabelItems
 					? `${new Intl.ListFormat("en").format(
-						files.slice(0, maxLabelItems).map((file) => file.name),
-					)} and ${files.length - maxLabelItems} more`
+							files.slice(0, maxLabelItems).map((file) => file.name),
+						)} ${t("fileUpload.and")} ${files.length - maxLabelItems} ${t(
+							"fileUpload.more",
+						)}`
 					: new Intl.ListFormat("en").format(files.map((file) => file.name))}
 			</p>
 			<p className="w-full text-wrap text-muted-foreground text-xs">
-				Drag and drop or click to replace
+				{t("fileUpload.dragAndDropReplace")}
 			</p>
 		</div>
 	);
@@ -141,7 +144,7 @@ export const DropzoneEmptyState = ({
 	children,
 	className,
 }: DropzoneEmptyStateProps) => {
-	const { t } = useTranslation()
+	const { t } = useTranslation();
 	const { files, accept, maxSize, minSize, maxFiles } = useDropzoneContext();
 	if (files?.length) {
 		return null;
@@ -151,15 +154,17 @@ export const DropzoneEmptyState = ({
 	}
 	let caption = "";
 	if (accept) {
-		caption += "Accepts ";
+		caption += `${t("fileUpload.accepts")}`;
 		caption += new Intl.ListFormat("en").format(Object.keys(accept));
 	}
 	if (minSize && maxSize) {
-		caption += ` between ${renderBytes(minSize)} and ${renderBytes(maxSize)}`;
+		caption += ` ${t("fileUpload.between")} ${renderBytes(minSize)} ${t(
+			"fileUpload.and",
+		)} ${renderBytes(maxSize)}`;
 	} else if (minSize) {
-		caption += ` at least ${renderBytes(minSize)}`;
+		caption += ` ${t("fileUpload.atLeast")} ${renderBytes(minSize)}`;
 	} else if (maxSize) {
-		caption += ` less than ${renderBytes(maxSize)}`;
+		caption += ` ${t("fileUpload.lessThan")} ${renderBytes(maxSize)}`;
 	}
 	return (
 		<div className={cn("flex flex-col items-center justify-center", className)}>
@@ -167,10 +172,11 @@ export const DropzoneEmptyState = ({
 				<UploadIcon size={18} />
 			</div>
 			<p className="my-2 w-full truncate text-wrap font-medium text-sm">
-				{t("common.uploadfile")}{maxFiles === 1 ? "a file" : "files"}
+				{t("fileUpload.uploadFile")}
+				{maxFiles === 1 ? t("fileUpload.aFile") : t("fileUpload.files")}
 			</p>
 			<p className="w-full truncate text-wrap text-muted-foreground text-xs">
-				{t("common.dragAndDrop")}
+				{t("fileUpload.dragAndDrop")}
 			</p>
 			{caption && (
 				<p className="text-wrap text-muted-foreground text-xs">{caption}.</p>

@@ -56,7 +56,6 @@ export function useSocket(options: UseSocketOptions = {}): UseSocketReturn {
 
 	useEffect(() => {
 		const token = getAuthToken();
-		console.log(token, "--- token");
 		if (!token) return;
 
 		let isMounted = true;

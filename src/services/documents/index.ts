@@ -35,6 +35,11 @@ export interface IDocumentResponse {
 	data: Array<IDocument>;
 }
 
+interface IUnShareDocumentParams {
+	documentId: string;
+	doctorId: string;
+}
+
 export class DocumentsApi {
 	public static async fetchAllDocumentsByDoctor(
 		params: DocumentsParams,
@@ -132,6 +137,19 @@ export class DocumentsApi {
 		return useMutation({
 			mutationKey: ["share-document"],
 			mutationFn: (params: DocumentsParams) => DocumentsApi.shareDocument(params),
+		});
+	}
+
+	public static async unShareDocument(params: IUnShareDocumentParams) {
+		const res = await apiConfig.get(`/patient/unshareDocument`, { params });
+
+		return res.data;
+	}
+
+	public useGetUnShareDocument(params: IUnShareDocumentParams) {
+		return useQuery({
+			queryKey: ["get-unshare-document", params],
+			queryFn: () => DocumentsApi.unShareDocument(params),
 		});
 	}
 }

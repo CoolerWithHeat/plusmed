@@ -48,17 +48,19 @@ export default function SignUpPage() {
 			});
 
 			if (checkPhoneNumberRes.isInvalidNumber) {
-				toast.error("Invalid phone number");
+				toast.error(t("auth.register.invalidPhoneNumber"));
 				return;
 			}
 
 			if (checkPhoneNumberRes.isRegistered) {
-				toast.warning("User already have an account");
+				toast.warning(t("auth.register.userAlreadyHasAccount"));
 				navigate("/auth/login");
 				return;
 			}
 
-			const otpTimeToken: number = createOtpExpireTime({ durationInSeconds: 150 });
+			const otpTimeToken: number = createOtpExpireTime({
+				durationInSeconds: 150,
+			});
 
 			const result = await patientLoginMutation(
 				{
@@ -77,21 +79,22 @@ export default function SignUpPage() {
 				mobilePhoneNumber: value.mobileNumber as string,
 				registeredDate: otpTimeToken,
 				expireDate: otpTimeToken,
-				isPatient: false
+				isPatient: false,
 			});
 
 			if (result.statusName === StatusCodeEnum.too_many_send_opts) {
-				toast.warning(result.message || "Too many send request");
+				toast.warning(result.message || t("auth.register.tooManySendRequests"));
 				return;
 			}
 
 			if (result.statusName === StatusCodeEnum.user_not_registered) {
-				toast.success(result?.message || "Device not verified");
+				toast.success(result?.message || t("auth.register.deviceNotVerified"));
 				// login bganda otiw kk.
 				navigate("/auth/verify-sms");
 			}
 		} catch (error) {
-			throw new Error("Register error!");
+			console.error("Register error:", error);
+			toast.error(t("auth.register.registerError"));
 		}
 	}
 
@@ -130,8 +133,7 @@ export default function SignUpPage() {
 						disabled={isPending}
 						isLoading={isPending}
 					>
-						{/* {t("auth.register.registerButton")} */}
-						Register
+						{t("auth.register.registerButton")}
 					</Button>
 				</form>
 				<Button

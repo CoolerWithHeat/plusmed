@@ -5,7 +5,7 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { ReviewCardSkeleton } from "@/pages/main-landing/pages/specialist-profile/_components/doctor-reviews";
 import { useDoctorStore } from "@/pages/main-landing/pages/specialist-profile/_store/doctor-store";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import { formatDateLocal } from "@/utils/date-format";
 
 const { useFetchDoctorFeedbacks } = new DoctorsAPI();

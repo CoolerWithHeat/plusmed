@@ -1,4 +1,5 @@
 import { type FormEvent, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { ChatBubble, ChatBubbleAvatar, ChatBubbleMessage } from "./chat-buble";
 import { ChatInput } from "./chat-input";
@@ -11,20 +12,21 @@ import {
 } from "./expendable-chat";
 
 export function ExpandableChatUsage() {
+	const { t } = useTranslation();
 	const [messages, setMessages] = useState([
 		{
 			id: 1,
-			content: "Hello! How can I help you today?",
+			content: t("chatAssistant.greeting"),
 			sender: "ai",
 		},
 		{
 			id: 2,
-			content: "I have a question about the component library.",
+			content: t("chatAssistant.userQuestion"),
 			sender: "user",
 		},
 		{
 			id: 3,
-			content: "Sure! I'd be happy to help. What would you like to know?",
+			content: t("chatAssistant.aiResponse"),
 			sender: "ai",
 		},
 	]);
@@ -52,7 +54,7 @@ export function ExpandableChatUsage() {
 				...prev,
 				{
 					id: prev.length + 1,
-					content: "This is an AI response to your message.",
+					content: t("chatAssistant.autoResponse"),
 					sender: "ai",
 				},
 			]);
@@ -63,7 +65,7 @@ export function ExpandableChatUsage() {
 	return (
 		<ExpandableChat size="sm" position="bottom-right" icon={<ChatBotIcon />}>
 			<ExpandableChatHeader className="bg-primary text-white">
-				<h1 className="p-2">Plusmed assistent</h1>
+				<h1 className="p-2">{t("chatAssistant.title")}</h1>
 			</ExpandableChatHeader>
 			<ExpandableChatBody>
 				<ChatMessageList>
@@ -108,12 +110,17 @@ export function ExpandableChatUsage() {
 						<ChatInput
 							value={input}
 							onChange={(e) => setInput(e.target.value)}
-							placeholder="Type your message..."
+							placeholder={t("chatAssistant.placeholder")}
 							className=" "
 						/>
 
-						<Button type="submit" size="sm" disabled={!input.length} className="ml-auto gap-1.5 h-full !py-2.5 !px-4">
-							Send
+						<Button
+							type="submit"
+							size="sm"
+							disabled={!input.length}
+							className="ml-auto gap-1.5 h-full !py-2.5 !px-4"
+						>
+							{t("chatAssistant.send")}
 						</Button>
 					</div>
 				</form>

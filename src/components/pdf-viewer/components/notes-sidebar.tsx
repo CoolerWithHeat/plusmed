@@ -60,7 +60,7 @@ const NotesSidebar: React.FC<Props> = React.memo(
 							<div className="flex items-center gap-2">
 								<Bookmark className="h-4 w-4 text-blue-600" />
 								<h2 className="text-sm font-semibold text-gray-800 dark:text-gray-200">
-									{t("Eslatmalar")}
+									{t("notesSidebar.title")}
 								</h2>
 								<span className="ml-auto text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full dark:bg-gray-700 dark:text-gray-200 w-5 h-5 flex items-center justify-center">
 									{notes.length}
@@ -73,7 +73,7 @@ const NotesSidebar: React.FC<Props> = React.memo(
 										size="icon"
 										onClick={handleRefreshNotes}
 										className="text-gray-500 hover:bg-gray-100 w-8 h-8 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
-										title={t("Refresh notes")}
+										title={t("notesSidebar.refreshNotes")}
 									>
 										<RefreshCcw className="h-3.5 w-3.5" />
 									</Button>
@@ -83,7 +83,7 @@ const NotesSidebar: React.FC<Props> = React.memo(
 									size="icon"
 									onClick={() => setIsSidebarOpen(false)}
 									className="w-8 h-8 text-gray-500 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
-									title={t("Close sidebar")}
+									title={t("notesSidebar.closeSidebar")}
 								>
 									<ChevronLeft className="h-4 w-4" />
 								</Button>
@@ -95,7 +95,7 @@ const NotesSidebar: React.FC<Props> = React.memo(
 							<div className="relative">
 								<Input
 									type="search"
-									placeholder={t("Search notes...")}
+									placeholder={t("notesSidebar.searchPlaceholder")}
 									className="w-full pl-8"
 									value={searchQuery}
 									onChange={(e) => setSearchQuery(e.target.value)}
@@ -112,7 +112,7 @@ const NotesSidebar: React.FC<Props> = React.memo(
 								<>
 									<FileText className="h-8 w-8 text-gray-300 mb-2 dark:text-gray-400" />
 									<p className="text-xs text-gray-500">
-										{t("No notes found matching your search")}
+										{t("notesSidebar.noNotesFound")}
 									</p>
 									<Button
 										variant="ghost"
@@ -120,15 +120,15 @@ const NotesSidebar: React.FC<Props> = React.memo(
 										className="mt-2 text-xs"
 										onClick={() => setSearchQuery("")}
 									>
-										{t("Qidiruvni tozalash")}
+										{t("notesSidebar.clearSearch")}
 									</Button>
 								</>
 							) : (
 								<>
 									<FileText className="h-8 w-8 text-gray-300 mb-2 dark:text-gray-400" />
-									<p className="text-xs text-gray-500">{t("Eslatmalar mavjud emas")}</p>
+									<p className="text-xs text-gray-500">{t("notesSidebar.noNotesYet")}</p>
 									<p className="text-xs text-gray-400 mt-1">
-										{t("Matnni belgilab eslatma qo'shingiz mumkun")}
+										{t("notesSidebar.addNoteInstruction")}
 									</p>
 								</>
 							)}
@@ -146,7 +146,7 @@ const NotesSidebar: React.FC<Props> = React.memo(
 											<div className="flex-1 min-w-0 space-y-4">
 												<div className="flex items-center gap-2 mb-1">
 													<Badge variant="outline" className="text-xs">
-														{t("Page")} {note.pageIndex + 1}
+														{t("notesSidebar.page")} {note.pageIndex + 1}
 													</Badge>
 													<span className="text-xs text-muted-foreground">
 														{new Date(note.createdAt).toLocaleString()}
@@ -170,7 +170,7 @@ const NotesSidebar: React.FC<Props> = React.memo(
 													e.stopPropagation();
 													handleDeleteNote(note.id);
 												}}
-												title={t("Delete note")}
+												title={t("notesSidebar.deleteNote")}
 											>
 												<Trash className="h-4 w-4" />
 											</Button>

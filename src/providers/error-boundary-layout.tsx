@@ -38,7 +38,7 @@ class ErrorBoundaryLayout extends Component<Props, State> {
 			return (
 				<div
 					className={cn(
-						"p-5 flex flex-col items-center justify-center min-h-screen",
+						"p-5 flex flex-col items-center justify-center min-h-screen space-y-3",
 						this.props.children && "min-h-full",
 					)}
 				>

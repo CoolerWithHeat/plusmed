@@ -40,9 +40,7 @@ const OnlineAdvice = () => {
 			</H3>
 			<div className="container mx-auto">
 				<div className="flex flex-col-reverse lg:flex-row items-center">
-					<div
-						className="flex flex-col justify-center items-start w-full lg:w-2/5 xl:w-2/3 text-left min-h-[420px] lg:min-h-500 px-4 lg:px-8"
-					>
+					<div className="flex flex-col justify-center items-start w-full lg:w-2/5 xl:w-2/3 text-left min-h-[420px] lg:min-h-500 px-4 lg:px-8">
 						<h1 className="text-lg sm:text-xl font-bold mb-3 md:mb-4">{title}</h1>
 						<p className="mb-6 md:mb-8 text-sm sm:text-base text-muted-foreground leading-relaxed xl:w-400 w-full">
 							{description}

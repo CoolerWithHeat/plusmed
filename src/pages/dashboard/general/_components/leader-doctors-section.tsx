@@ -1,22 +1,22 @@
 import { useNavigate } from "react-router-dom";
+import { CarouselContent, CarouselItem } from "@/components";
+import CarouselComponent from "@/components/common/carousel";
 import {
 	ExpertCard,
 	ExpertCardSkeleton,
 } from "@/components/common/experts-card";
 import type { Doctor } from "@/types/doctor";
-import CarouselComponent from "@/components/common/carousel";
-import { CarouselContent, CarouselItem } from "@/components";
 
 interface DoctorCarouselProps {
 	doctors: Doctor[];
 	isLoading: boolean;
-	onClick?: (id: number) => void
+	onClick?: (id: number) => void;
 }
 
 export default function LeaderDoctorsSection({
 	doctors,
 	isLoading,
-	onClick
+	onClick,
 }: DoctorCarouselProps) {
 	const navigate = useNavigate();
 
@@ -40,35 +40,33 @@ export default function LeaderDoctorsSection({
 		<div className="relative">
 			<CarouselComponent total={doctors.length}>
 				<CarouselContent className="-ml-2">
-					{
-						doctors.map((doctor) => (
-							<CarouselItem
-								key={doctor.id}
-								className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-2 my-2"
-							>
-								<ExpertCard
-									expertInfo={doctor}
-									onClick={() => {
-										if (onClick) {
-											onClick(doctor.id);
-										} else {
-											navigate(`/specialists/${doctor.id}`);
-										}
-									}}
-									actions={{
-										onChat: (id) => {
-											console.log(id);
+					{doctors.map((doctor) => (
+						<CarouselItem
+							key={doctor.id}
+							className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-2 my-2"
+						>
+							<ExpertCard
+								expertInfo={doctor}
+								onClick={() => {
+									if (onClick) {
+										onClick(doctor.id);
+									} else {
+										navigate(`/specialists/${doctor.id}`);
+									}
+								}}
+								actions={{
+									onChat: (id) => {
+										console.log(id);
 
-											navigate(`/dashboard/messages?doctorId=${id}`);
-										},
-										onCall: (id) => {
-											navigate(`/dashboard/messages?doctorId=${id}`);
-										},
-									}}
-								/>
-							</CarouselItem>
-						))
-					}
+										navigate(`/dashboard/messages?doctorId=${id}`);
+									},
+									onCall: (id) => {
+										navigate(`/dashboard/messages?doctorId=${id}`);
+									},
+								}}
+							/>
+						</CarouselItem>
+					))}
 				</CarouselContent>
 			</CarouselComponent>
 		</div>
