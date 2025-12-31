@@ -1,4 +1,3 @@
-// messages-db.ts
 import Dexie from "dexie";
 
 export interface ChatData {

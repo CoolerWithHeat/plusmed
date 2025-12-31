@@ -24,8 +24,10 @@ const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 	const sideRef = useRef<HTMLDivElement | null>(null);
 	const sidebarStore = useSidebar();
 	const { isMobile } = useDeviceWidth();
-	const {auth: {user}} = useAuthStore();
-	const [shareUserInfo, setShareUserInfo] = useState<boolean>(false)
+	const {
+		auth: { user },
+	} = useAuthStore();
+	const [shareUserInfo, setShareUserInfo] = useState<boolean>(false);
 
 	const { t } = useTranslation();
 	const sidebarNavigationItems = sidebarData(t);
@@ -80,19 +82,21 @@ const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 					</button>
 				)}
 
-				<Button onClick={() => setShareUserInfo(true)} variant='secondary' size='icon'>
-				<Share1Icon/>
+				<Button
+					onClick={() => setShareUserInfo(true)}
+					variant="secondary"
+					size="icon"
+				>
+					<Share1Icon />
 				</Button>
 			</div>
 
-
-<QRCodeShare 
-	open={shareUserInfo}
-	onClose={() => setShareUserInfo(false)}
-	userId={user?.id}
-	userInfo={user as UserInfo}
-	userRole={user?.role}
-/>
+			<QRCodeShare
+				open={shareUserInfo}
+				onClose={() => setShareUserInfo(false)}
+				userId={user?.id}
+				userInfo={user as UserInfo}
+			/>
 
 			<main className="px-4">
 				<RenderItems sidebarRoutes={sidebarFilteredByRole as RouteConfig[]} />

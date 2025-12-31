@@ -1,12 +1,12 @@
+import { Label, Switch } from "@/components";
+import { DoctorStatus } from "@/enums/doctor-status";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { Pen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
-import { Label, Switch } from "@/components";
-import { DoctorStatus } from "@/enums/doctor-status";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 
 const { getUserInfo, saveUserInfo } = new TempRegisteredUserStorage();
 
@@ -24,7 +24,12 @@ export default function GeneralStats() {
 		}
 
 		setDoctorStatus(open);
-		saveUserInfo({ ...user, isOnline: open });
+		saveUserInfo({
+			...user,
+			isOnline: open,
+			sharedUserCount: user?.sharedUserCount ?? 0,
+			sharedUserTransactionCount: user?.sharedUserTransactionCount ?? 0,
+		});
 
 		socket.client.publish({
 			destination: "/instantencounter",
@@ -39,9 +44,7 @@ export default function GeneralStats() {
 		<div className="flex flex-col w-200 space-y-1">
 			<h2 className="text-2xl select-none inline-flex items-center gap-x-2 font-montserrat">
 				<span className="font-medium">{t("dashboard.general.hello")}, </span>
-				<span className="text-2xl font-semibold">
-					{user?.fullName || "Hasanjon"}!
-				</span>
+				<span className="text-2xl font-semibold">{user?.fullName}!</span>
 				<Pen
 					className="size-5 text-gray-300 ml-2"
 					role="button"
