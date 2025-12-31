@@ -1585,33 +1585,33 @@
 			"select_an_expert_options": "Tanlang",
 			"fee": "Shifokorning ro'yxatdan o'tish to'lovi",
 
-			"fullname_required": "To‘liq ismni kiriting",
-			"phone_required": "Telefon raqamini kiriting",
-			"specialization_required": "Ixtisoslikni tanlang",
-			"password_required": "Parolni kiriting",
-			"confirm_password_required": "Parolni qayta kiriting",
-			"date": "Tug‘ilgan sanani tanlang",
-			"specialization_max": "Maksimal 5 ta ixtisoslik",
-			"passwords_do_not_match": "Parollar mos emas"
-		},
-		"verfy_otp": {
-			"title": "Kodni tasdiqlash",
-			"text": [
-				"Tasdiqlash kodi",
-				" raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
-			],
-			"placeholder": "Kodni kiriting",
-			"expatriateTime": "Amal qilish vaqti: ",
-			"verify_button": "Tasdiqlash",
-			"resend_code": "Kodni qayta yuborish",
-			"code_resent": "Kod qayta yuborildi",
-			"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi",
-			"require_otp": "Tasdiqlash kodi talab qilinadi",
-			"otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
-		},
-		"validators": {
-			"requiredPhone": "Telefon raqam kiritilmagan.",
-			"requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
-		}
-	}
+      "fullname_required": "To‘liq ismni kiriting",
+      "phone_required": "Telefon raqamini kiriting",
+      "specialization_required": "Ixtisoslikni tanlang",
+      "password_required": "Parolni kiriting",
+      "confirm_password_required": "Parolni qayta kiriting",
+      "date": "Tug‘ilgan sanani tanlang",
+      "specialization_max": "Maksimal 5 ta ixtisoslik",
+      "passwords_do_not_match": "Parollar mos emas"
+    },
+    "verfy_otp": {
+      "title": "Kodni tasdiqlash",
+      "text": [
+        "Tasdiqlash kodi",
+        " raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
+      ],
+      "placeholder": "Kodni kiriting",
+      "expatriateTime": "Amal qilish vaqti: ",
+      "verify_button": "Tasdiqlash",
+      "resend_code": "Kodni qayta yuborish",
+      "code_resent": "Kod qayta yuborildi",
+      "resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi",
+      "require_otp": "Tasdiqlash kodi talab qilinadi",
+      "otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
+    },
+    "validators": {
+      "requiredPhone": "Telefon raqam kiritilmagan.",
+      "requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
+    }
+  }
 }
