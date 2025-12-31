@@ -66,7 +66,9 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 					{/* Doctor Name */}
 					<div className="flex items-center gap-2">
 						<h2 className="text-lg font-semibold text-gray-900 truncate dark:text-gray-300">
-						{appointment.doctorName || t("dashboard.make-appointment.unknownDoctor")}
+							{appointment.doctorName || t("dashboard.make-appointment.unknownDoctor")}
+						</h2>
+					</div>
 
 					<div className="grid grid-cols-2 gap-3">
 						<div className="space-y-1">
