@@ -43,7 +43,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 						title={appointment.patientName || ""}
 						className="font-medium text-gray-900 dark:text-white cursor-pointer truncate"
 					>
-						{appointment.patientName || t("Unknown")}
+						{appointment.patientName || t("dashboard.make-appointment.unknown")}
 					</h3>
 					{appointment.mobileNumber && (
 						<div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
@@ -66,7 +66,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 					{/* Doctor Name */}
 					<div className="flex items-center gap-2">
 						<h2 className="text-lg font-semibold text-gray-900 truncate dark:text-gray-300">
-							{appointment.doctorName || t("Unknown Doctor")}
+							{appointment.doctorName || t("dashboard.make-appointment.unknownDoctor")}
 						</h2>
 					</div>
 
@@ -93,7 +93,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 						<div className="pt-2 border-t">
 							{appointment.cancelledReason && (
 								<div className="text-xs text-gray-500 mt-1">
-									<span>{t("Reason")}</span>: {appointment.cancelledReason}
+									<span>{t("dashboard.make-appointment.reason")}</span>: {appointment.cancelledReason}
 								</div>
 							)}
 						</div>
@@ -101,7 +101,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 				</div>
 			</div>
 			<div className="flex gap-x-4">
-				<Button className={"w-1/2"}>Rescheduel</Button>
+				<Button className={"w-1/2"}>{t("dashboard.make-appointment.reschedule")}</Button>
 			</div>
 		</Card>
 	);

@@ -163,7 +163,7 @@ export function QRCodeShare({
 			toast.success(t("share.copied.title"), {
 				description: t("share.copied.description"),
 			});
-		} catch (error) {
+		} catch{
 			toast.error(t("share.error.copyFailed"));
 		} finally {
 			setIsCopying(false);
