@@ -16,8 +16,8 @@ export const DocumentPreviewDrawer = ({ document, trigger }: IParams) => {
 	const isPdf = document?.fileUrl?.includes("pdf");
 	return (
 		<Credenza>
-			<CredenzaTrigger>{trigger}</CredenzaTrigger>
-			<CredenzaContent className="sm:max-w-screen-xl h-fit bg-background">
+			<CredenzaTrigger asChild>{trigger}</CredenzaTrigger>
+			<CredenzaContent className="lg:w-3/4 w-full h-fit bg-background">
 				<h3 className="text-lg font-semibold mb-3">{document.documentName}</h3>
 				{isPdf ? (
 					<GlobalPdfViewer

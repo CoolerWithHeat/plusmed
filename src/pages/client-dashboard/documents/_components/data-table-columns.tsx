@@ -12,7 +12,7 @@ import { DocumentPreviewDrawer } from "./doc-view-drawer";
 
 const { useDeleteDocument } = new DocumentsApi();
 
-export function documentDataTableColumns() {
+export function useDocumentDataTableColumns() {
 	const { t } = useTranslation();
 	const queryClient = useQueryClient();
 

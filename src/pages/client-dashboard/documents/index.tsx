@@ -31,7 +31,7 @@ import {
 	DocumentSchema,
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
-import { documentDataTableColumns } from "./_components/data-table-columns";
+import { useDocumentDataTableColumns } from "./_components/data-table-columns";
 
 const { useDoctorDocuments, usePostDocument } = new DocumentsApi();
 
@@ -190,10 +190,8 @@ const CreateDocumentCredenza = ({
 export default function Documents() {
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
-
 	const { data, isLoading } = useDoctorDocuments();
-
-	const columns = documentDataTableColumns();
+	const columns = useDocumentDataTableColumns();
 
 	return (
 		<PageWrapper className="space-y-4">
