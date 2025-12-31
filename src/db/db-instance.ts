@@ -1,39 +1,119 @@
-import db from "./messages-db";
+import db, { type ChatData } from "./messages-db";
 
-export default function MessengerDB() {
+export interface MessengerService {
+	getChat: (id: string | number) => Promise<ChatData | undefined | Error>;
+	saveChat: (data: ChatData) => Promise<string | number | Error>;
+	updateChat: (
+		id: string | number,
+		data: Partial<ChatData>,
+	) => Promise<number | Error>;
+	deleteDatabase: () => Promise<void | Error>;
+}
+
+export default function createMessengerService(): MessengerService {
 	const table = db.messenger;
 
-	const getChat = async (id) => {
+	const getChat = async (
+		id: string | number,
+	): Promise<ChatData | undefined | Error> => {
 		try {
 			return await table.get(id);
-		} catch (err) {
-			return err;
+		} catch (error) {
+			return error as Error;
 		}
 	};
 
-	const saveChat = async (data) => {
+	const saveChat = async (data: ChatData): Promise<string | number | Error> => {
 		try {
 			return await table.add(data);
-		} catch (err) {
-			return err;
+		} catch (error) {
+			return error as Error;
 		}
 	};
 
-	const updateChat = async (id, data) => {
+	const updateChat = async (
+		id: string | number,
+		data: Partial<ChatData>,
+	): Promise<number | Error> => {
 		try {
 			return await table.update(id, data);
-		} catch (err) {
-			return err;
+		} catch (error) {
+			return error as Error;
 		}
 	};
 
-	const deleteDatabase = async () => {
+	const deleteDatabase = async (): Promise<void | Error> => {
 		try {
 			return await db.delete();
-		} catch (err) {
-			return err;
+		} catch (error) {
+			return error as Error;
 		}
 	};
 
 	return { getChat, saveChat, updateChat, deleteDatabase };
+}
+
+export class MessengerDBService {
+	private readonly table;
+
+	constructor() {
+		this.table = db.messenger;
+	}
+
+	async getChat(id: string | number): Promise<ChatData | undefined> {
+		try {
+			return await this.table.get(id);
+		} catch (error) {
+			console.error("Failed to get chat:", error);
+			throw error;
+		}
+	}
+
+	async saveChat(data: ChatData): Promise<string | number> {
+		try {
+			return await this.table.add(data);
+		} catch (error) {
+			console.error("Failed to save chat:", error);
+			throw error;
+		}
+	}
+
+	async updateChat(
+		id: string | number,
+		data: Partial<ChatData>,
+	): Promise<number> {
+		try {
+			return await this.table.update(id, data);
+		} catch (error) {
+			console.error("Failed to update chat:", error);
+			throw error;
+		}
+	}
+
+	async deleteChat(id: string | number): Promise<void> {
+		try {
+			await this.table.delete(id);
+		} catch (error) {
+			console.error("Failed to delete chat:", error);
+			throw error;
+		}
+	}
+
+	async clearAllChats(): Promise<void> {
+		try {
+			await this.table.clear();
+		} catch (error) {
+			console.error("Failed to clear chats:", error);
+			throw error;
+		}
+	}
+
+	async deleteDatabase(): Promise<void> {
+		try {
+			await db.delete();
+		} catch (error) {
+			console.error("Failed to delete database:", error);
+			throw error;
+		}
+	}
 }
