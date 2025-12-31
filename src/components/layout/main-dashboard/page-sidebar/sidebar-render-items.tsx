@@ -1,11 +1,11 @@
-import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
-import { memo, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import type { RouteConfig } from "@/config/configure-route";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/stores/sidebar-store";
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
+import { memo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 interface Props {
 	sidebarRoutes: RouteConfig[];
@@ -50,7 +50,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 							<Link
 								to={menuItem.path as string}
 								className={cn(
-									"relative flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-3 my-1 transition-all duration-200",
+									"relative flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2.5 my-1 transition-all duration-200",
 									"text-gray-600 hover:text-primary dark:text-gray-300",
 									"hover:bg-primary/5 dark:hover:bg-primary/10",
 									isActive &&

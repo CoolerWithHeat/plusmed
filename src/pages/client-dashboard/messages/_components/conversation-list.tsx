@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea } from "../../../../components";
 import { ConversationItem } from "./conversation-item";
 
 export interface IChat {
@@ -48,6 +48,8 @@ export function ConversationList({
 		);
 	}
 
+	console.log("conversations:", conversations);
+
 	return (
 		<div className="flex flex-col h-full bg-card border-r border-border rounded-md">
 			<div className="relative">
@@ -59,7 +61,7 @@ export function ConversationList({
 			</div>
 
 			{/* Conversation List */}
-			<ScrollArea className="flex-1 scrollbar-thin">
+			<ScrollArea className="flex-1 overflow-y-auto">
 				<div className="py-2">
 					{conversations.map((conversation) => (
 						<ConversationItem
@@ -67,7 +69,7 @@ export function ConversationList({
 							name={conversation?.name as string}
 							avatar={conversation?.imageUrl as string}
 							lastMessage={conversation?.lastText as string}
-							time={conversation.lastConversationTime as string}
+							time={conversation?.lastConversationTime as string}
 							unreadCount={0}
 							isRead={true}
 							isActive={activeId === String(conversation.id)}

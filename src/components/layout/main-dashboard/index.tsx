@@ -7,14 +7,16 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
 	return (
-		<div className="flex bg-accent no-scrollbar">
+		<div className="flex bg-accent h-screen">
 			<div className="m-1">
 				<PageSidebar />
 			</div>
-			<main className="relative flex w-full flex-col min-h-screen overflow-y-auto overflow-x-hidden gap-3">
+			<div className="flex flex-col flex-1 min-w-0">
 				<Header />
-				<div className="mx-1.5">{children}</div>
-			</main>
+				<div className="mx-1.5 flex-1 overflow-y-auto overflow-x-hidden px-1 py-2">
+					{children}
+				</div>
+			</div>
 		</div>
 	);
 }

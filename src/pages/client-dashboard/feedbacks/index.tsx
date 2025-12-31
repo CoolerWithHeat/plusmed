@@ -1,10 +1,8 @@
-import { MessageSquareMore, MinusIcon, Star } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
+import { H2 } from "@/components/typography";
 import { DataTable } from "@/components/ui/data-table";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
@@ -15,8 +13,10 @@ import { FeedbacksService } from "@/services/_authenticated/feedbacks";
 import { AuthService } from "@/services/auth/log-in";
 import type { IFeedback } from "@/types/_authentificated/feedbacks";
 import { formatDateLocal } from "@/utils/date-format";
+import { MessageSquareMore, MinusIcon, Star } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { RefinerDrawer } from "./_components/refiner";
-import { H2 } from "@/components/typography";
 
 const { useFetchPatientFeedbacks } = new FeedbacksService();
 const { getLoggedInUser } = new AuthService();
@@ -40,7 +40,7 @@ export default function Feedbacks() {
 			isPublic: queryParams.isPublic ? Boolean(queryParams.isPublic) : undefined,
 			rating: queryParams.rating ? Number(queryParams.rating) : undefined,
 		});
-	}, [page, take]);
+	}, [page, take, queryParams, loginedUser]);
 
 	useEffect(() => {
 		if (data) {
@@ -98,38 +98,42 @@ export default function Feedbacks() {
 	];
 
 	return (
-		<PageWrapper className="space-y-4">
-			<DynamicBreadcrumbs
-				items={[
-					{
-						link: location.pathname,
-						title: t("navigationLinks.feedbacks"),
-					},
-				]}
-			/>
-			<div className="bg-background p-4 rounded-lg space-y-4">
-				<div className="flex items-center justify-between">
-					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-						{t("navigationLinks.feedbacks")}
-					</H2>
-					<RefinerDrawer isLoading={isPending} />
-				</div>
-				<DataTable
-					columns={columns}
-					data={feedbacksData}
-					isLoading={isPending}
-					empty={{
-						icon: (
-							<Button size="icon-xl" variant="outline" className="rounded-full">
-								<MessageSquareMore size={20} />
-							</Button>
-						),
-						title: t("dashboard.feedbacks.empty_title"),
-						subtitle: t("dashboard.feedbacks.empty_description"),
-					}}
+		<>
+			<div className="my-4">
+				<DynamicBreadcrumbs
+					items={[
+						{
+							link: location.pathname,
+							title: t("navigationLinks.feedbacks"),
+						},
+					]}
 				/>
 			</div>
-			<RatePagination total={total} />
-		</PageWrapper>
+			<PageWrapper className="space-y-4 bg-background p-4 rounded-lg">
+				<div className="space-y-4">
+					<div className="flex items-center justify-between">
+						<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+							{t("navigationLinks.feedbacks")}
+						</H2>
+						<RefinerDrawer isLoading={isPending} />
+					</div>
+					<DataTable
+						columns={columns}
+						data={feedbacksData}
+						isLoading={isPending}
+						empty={{
+							icon: (
+								<Button size="icon-xl" variant="outline" className="rounded-full">
+									<MessageSquareMore size={20} />
+								</Button>
+							),
+							title: t("dashboard.feedbacks.empty_title"),
+							subtitle: t("dashboard.feedbacks.empty_description"),
+						}}
+					/>
+				</div>
+				<RatePagination total={total} />
+			</PageWrapper>
+		</>
 	);
 }

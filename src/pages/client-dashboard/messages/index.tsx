@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { ChatVisibility } from "@/enums/chat-enum";
 import { MessagesService } from "@/services/_authenticated/messages";
+import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
@@ -106,7 +106,7 @@ export default function MessagesPage() {
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 
-	const { mutateAsync, data } = useGetMessages();
+	const { mutateAsync } = useGetMessages();
 
 	const [activeConversation, setActiveConversation] = useState("1");
 	const [messages, setMessages] = useState(mockMessages);
