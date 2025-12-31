@@ -1093,7 +1093,11 @@
       "all": "Все",
       "search": "Искать приемы",
       "no-appointments": "Нет приемов",
-      "no-appointments-description": "Нет приемов для вашего поиска"
+      "no-appointments-description": "Нет приемов для вашего поиска",
+      "unknownDoctor": "Неизвестный врач",
+      "unknown": "Неизвестный",
+      "reason": "Причина",
+      "reschedule": "Перенести"
     },
     "linkedDevices": {
       "all": {
@@ -1301,6 +1305,8 @@
     },
     "prescriptions": {
       "title": "Мои рецепты",
+      "noPrescriptions": "Рецептов пока нет",
+      "noPrescriptionsDescription": "У вас пока нет рецептов",
       "doctor": "Доктор Клаус Хайсс",
       "diagnosisTitle": "Диагноз",
       "diagnosisDesc": "Летаю летаю летаю",
@@ -1429,6 +1435,7 @@
     },
     "success": {
       "insuranceCardAdded": "Страховая карта успешно добавлена",
+      "cardAdded": "Карта успешно добавлена",
       "cardVerified": "Карта успешно подтверждена",
       "codeSent": "Код подтверждения отправлен",
       "cardUpdated": "Карта успешно обновлена",
