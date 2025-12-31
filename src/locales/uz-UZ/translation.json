@@ -411,7 +411,8 @@
       "sugary-diabetes": "Qandli diabet"
     },
     "faq": {
-      "aboutXMed": {
+      "title": "Tez-tez so'raladigan savollar",
+      "aboutPlusMed": {
         "question": "PlusMed bu klinikami?",
         "answer": "Yo‘q, bu internet orqali – chat yoki videomuloqot orqali tibbiy xizmatlar va shifokorlar maslahatlarini masofadan yetkazib berish uchun platforma."
       },
@@ -442,8 +443,8 @@
       "pricing": {
         "question": "PlusMed orqali onlayn konsultatsiya narxi qancha va to‘lov qanday amalga oshiriladi?",
         "minutePrice": "Har bir shifokor profilida konsultatsiyaning 1 daqiqa narxi ko‘rsatilgan.",
-        "paymentMethod": "Xmed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to‘ldirib, shifokor bilan suhbat davomiyligiga qarab to‘lov qilasiz.",
-        "importantNote": "Agar to‘lovni Xmed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to‘lov oladi."
+        "paymentMethod": "PlusMed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to‘ldirib, shifokor bilan suhbat davomiyligiga qarab to‘lov qilasiz.",
+        "importantNote": "Agar to‘lovni PlusMed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to‘lov oladi."
       },
       "availability": {
         "question": "Platforma qaysi hududlarda ishlaydi?",
@@ -943,13 +944,13 @@
       "call": "Qo'ng'iroq"
     },
     "medicine": {
-      "last-updated": "O'zgartirildi",
+      "last-updated": "Oxirgi yangilanish",
       "category": "Kategoriya",
       "country": "Davlat",
       "activeIngredient": "Faol moddasi",
-      "manufacturer": "Kompaniya",
+      "manufacturer": "Ishlab chiqaruvchi",
       "code_atx": "ATX kodi",
-      "package": "Qadoqdagi miqdor",
+      "package": "Qadoq miqdori",
       "sort": {
         "title": "Dorilarni saralash",
         "selectLabel": "Tanlang",
@@ -978,6 +979,9 @@
         "label1": "Nima uchun ?",
         "label2": "Nimadan ?",
         "label3": "Qanday ishlaydi ?",
+        "whatFor": "Nima uchun?",
+        "fromWhat": "Nimadan?",
+        "howWorks": "Qanday ishlaydi?",
         "newDrugs": "Yangi dorilar",
         "sort-SelectLabel": "Filtrlash natijasi bo‘yicha",
         "refiner": {
