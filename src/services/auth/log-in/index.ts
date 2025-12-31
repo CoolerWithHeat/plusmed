@@ -1,10 +1,17 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { useMutation } from "@tanstack/react-query";
+
 import type { UserInfo } from "@/types/auth-user";
+import { useMutation } from "@tanstack/react-query";
+import type { GlobalRoleEnum } from "../../../enums/roles";
 import { apiConfig } from "../../axios";
 
 export interface ILoginParams {
 	mobileNumber: string;
+}
+
+interface IAdminLoginParams extends ILoginParams {
+	role: GlobalRoleEnum;
+	password: string;
 }
 
 export interface LoginResponse {
@@ -77,5 +84,26 @@ export class AuthService {
 
 	public removeLoggedInUser() {
 		localStorage.removeItem("logined_user");
+	}
+
+	public isLoggedIn(): boolean {
+		return !!localStorage.getItem("logined_user");
+	}
+
+	public isPatientLoggedIn(): boolean {
+		const authService = new AuthService();
+		const user = authService.getLoggedInUser();
+		return user?.role === "patient";
+	}
+
+	public static async adminLogin(params: IAdminLoginParams) {
+		const res = await apiConfig.post("/admin/v2/login", params);
+		return res.data;
+	}
+
+	public useAdminLogin() {
+		return useMutation<LoginResponse, Error, IAdminLoginParams>({
+			mutationFn: (params: IAdminLoginParams) => AuthService.adminLogin(params),
+		});
 	}
 }

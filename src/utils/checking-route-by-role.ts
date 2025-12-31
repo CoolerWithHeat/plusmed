@@ -8,7 +8,6 @@ export const checkingRoutesByRoute = (
 	routeData: RouteConfig[] | BaseNavItem[],
 ): RouteConfig[] => {
 	const role = getUserInfo()?.role;
-	console.log(role);
 
 	return routeData
 		.map((route) => {
