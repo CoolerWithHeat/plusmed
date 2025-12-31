@@ -1046,7 +1046,11 @@
       "all": "All",
       "search": "Search appointments",
       "no-appointments": "No tricks",
-      "no-appointments-description": "There are no tricks for your search"
+      "no-appointments-description": "There are no tricks for your search",
+      "unknownDoctor": "Unknown Doctor",
+      "unknown": "Unknown",
+      "reason": "Reason",
+      "reschedule": "Reschedule"
     },
     "linkedDevices": {
       "all": {
@@ -1257,6 +1261,8 @@
     },
     "prescriptions": {
       "title": "My prescriptions",
+      "noPrescriptions": "No prescriptions yet",
+      "noPrescriptionsDescription": "You don't have any prescriptions yet",
       "doctor": "Dr. Klaus Heiss",
       "diagnosisTitle": "Diagnosis",
       "diagnosisDesc": "You have successfully canceled your appointment",
@@ -1295,12 +1301,44 @@
       }
     },
     "feedbacks": {
+      "patient_name": "Patient Name",
+      "doctor_name": "Doctor Name",
+      "rating": "Rating",
+      "feedback_text": "Feedback",
+      "created_date": "Created Date",
       "empty_title": "No comments found.",
-      "empty_description": "You don't have any comments yet."
+      "empty_description": "You don't have any comments yet.",
+      "public_feedbacks": "Public Feedbacks"
+    },
+    "myDocuments": {
+      "documentName": "Document Name",
+      "enter_document_name": "Enter document name",
+      "addDocument": "Add Document",
+      "onlyDocumentAcceptFilesCanUpload": "Only images and PDF files accepted",
+      "title": "My Documents",
+      "add": "Add",
+      "reset": "Reset",
+      "document": "Document",
+      "documentName_column": "Document Name",
+      "documentAddedSuccess": "Document successfully added.",
+      "documentAddedError": "Error uploading document. Please try again!",
+      "fileAccepted": "File successfully accepted.",
+      "fileError": "Error accepting file.",
+      "documentDeletedSuccess": "Document successfully deleted.",
+      "doctorNotFound": "Doctor not found"
     },
     "messages": {
       "conversations": "Conversations",
+      "searchPlaceholder": "Search messages...",
+      "noConversations": "No conversations yet",
+      "typeMessage": "Type message...",
+      "send": "Send",
       "no_conversations": "No conversations available"
+    },
+    "visits": {
+      "title": "Visits",
+      "noVisits": "No visits yet",
+      "noVisitsDescription": "You don't have visit history yet"
     }
   },
   "creditCards": {
@@ -1353,6 +1391,7 @@
     },
     "success": {
       "insuranceCardAdded": "Insurance card added successfully",
+      "cardAdded": "Card added successfully",
       "cardVerified": "Card verified successfully",
       "codeSent": "Verification code sent",
       "cardUpdated": "Card updated successfully",
