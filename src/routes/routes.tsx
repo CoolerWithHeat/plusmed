@@ -39,6 +39,7 @@ const ClinicsDetails = lazy(
 );
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const SignUpPage = lazy(() => import("@/pages/auth/register"));
+const AdminLoginPage = lazy(() => import("@/pages/auth/login/admin-login"));
 const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
 const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 const GeneralDashboardStats = lazy(
@@ -274,28 +275,36 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/auth/login",
 		element: <LoginPage />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
 		requiresAuth: false,
 		layout: "auth",
 	},
 	{
 		path: "/auth/sign-up",
 		element: <SignUpPage />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
 		requiresAuth: false,
 		layout: "auth",
 	},
 	{
 		path: "/auth/verify-sms",
 		element: <VerfyOtp />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
 		requiresAuth: false,
 		layout: "auth",
 	},
 	{
 		path: "/auth/by-doctor",
 		element: <ByDoctor />,
-		roles: ["guest", "doctor", "patient", "admin"],
+		roles: ["guest", "doctor", "patient"],
+		requiresAuth: false,
+		layout: "auth",
+	},
+
+	{
+		path: "/auth/admin-login",
+		element: <AdminLoginPage />,
+		roles: ["guest"],
 		requiresAuth: false,
 		layout: "auth",
 	},
