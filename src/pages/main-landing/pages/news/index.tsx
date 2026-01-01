@@ -12,6 +12,7 @@ import { NewsAPI } from "@/services/news";
 import { AxiosError } from "axios";
 import { MoveRight, Newspaper } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { RatePagination } from "../../../../components/ui/rate-pagination";
 import { initialPaginationParams } from "../../../../constants/pagination";
 
@@ -20,6 +21,7 @@ const { useGetNewsList } = new NewsAPI();
 export default function NewsPage() {
 	const { t } = useTranslation();
 	const { page, take } = usePagination();
+	const navigate = useNavigate();
 
 	const { data, isLoading, error } = useGetNewsList({
 		offset: +take || +initialPaginationParams.pageSize,
@@ -74,6 +76,7 @@ export default function NewsPage() {
 						{data.data.object.map((news) => (
 							<div
 								key={news.id}
+								onClick={() => navigate(`/news/${news.id}`)}
 								className="overflow-hidden border border-border rounded-lg hover:shadow-md transition-shadow cursor-pointer bg-card"
 							>
 								<div className="relative aspect-[4/3] overflow-hidden bg-muted">
@@ -87,11 +90,13 @@ export default function NewsPage() {
 								</div>
 								<div className="p-4">
 									<h3 className="font-medium text-sm leading-relaxed mb-3 line-clamp-2 min-h-[2.5rem]">
-										{news.title}
+										{news?.title}
 									</h3>
-									<p className="text-xs text-muted-foreground">
-										{new Date(news.createdDate).toLocaleDateString()}
-									</p>
+									{news?.createdDate && (
+										<p className="text-xs text-muted-foreground">
+											{new Date(news.createdDate).toLocaleDateString()}
+										</p>
+									)}
 								</div>
 							</div>
 						))}
