@@ -270,6 +270,20 @@
     "login": "Войти",
     "sign-up": "Регистрация"
   },
+
+  "general-roles": {
+    "admin": "Администратор",
+    "doctor": "Доктор",
+    "patient": "Пациент",
+    "guest": "Гость",
+    "main_doctor": "Главный доктор",
+    "main_nurse": "Главный медсестра",
+    "merchant_manager": "Менеджер по продажам",
+    "accountant": "Бухгалтер",
+    "monitoring": "Мониторинг",
+    "security": "Безопасность"
+  },
+
   "common": {
     "actions": "Действия",
     "loading": "Загрузка...",
@@ -1517,6 +1531,8 @@
       "inputPlaceholder": "Введите пароль",
       "createAccaunt": "Создать аккаунт",
       "or": "или",
+      "selectRole": "Выберите роль",
+      "role": "Роль",
       "loginWithGoogle": "Войти через Google",
       "loginWithApple": "Войти через Apple",
       "invalidPhoneNumber": "Неверный номер телефона",

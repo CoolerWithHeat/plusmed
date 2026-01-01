@@ -110,6 +110,12 @@ const CompanyRegistration = lazy(
 	() => import("@/pages/main-landing/pages/company-registration"),
 );
 
+const AdminGeneral = lazy(() => import("@/pages/admin-dashboard/general"));
+const Coupons = lazy(() => import("@/pages/admin-dashboard/coupons"));
+const ThanksPayment = lazy(
+	() => import("@/pages/admin-dashboard/thanks-payment"),
+);
+
 export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/components-view",
@@ -304,7 +310,7 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/auth/admin-login",
 		element: <AdminLoginPage />,
-		roles: ["guest"],
+		roles: ["admin", "doctor", "guest", "patient"],
 		requiresAuth: false,
 		layout: "auth",
 	},
@@ -453,5 +459,30 @@ export const applicationRoutes: RouteConfig[] = [
 		requiresAuth: true,
 		layout: "dashboard",
 		isMaintenance: true,
+	},
+
+	// Web admin routes
+	{
+		path: "/web-admin",
+		element: <AdminGeneral />,
+		roles: ["admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+
+	{
+		path: "/web-admin/coupons",
+		element: <Coupons />,
+		roles: ["admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+
+	{
+		path: "/web-admin/thanks-payment",
+		element: <ThanksPayment />,
+		roles: ["admin"],
+		requiresAuth: true,
+		layout: "dashboard",
 	},
 ];
