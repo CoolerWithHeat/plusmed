@@ -1384,7 +1384,9 @@
       "fileAccepted": "Файл успешно принят.",
       "fileError": "Ошибка при принятии файла.",
       "documentDeletedSuccess": "Документ успешно удалён.",
-      "doctorNotFound": "Врач не найден"
+      "doctorNotFound": "Врач не найден",
+       "confirmRemoveTitle": "Подтвердите удаление документа",
+      "confirmRemoveBody": "Вы уверены, что хотите удалить этот документ?"
     },
     "messages": {
       "conversations": "Переписки",

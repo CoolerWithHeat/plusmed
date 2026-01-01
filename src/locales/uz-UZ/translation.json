@@ -1299,7 +1299,9 @@
       "fileAccepted": "Fayl muvaffaqiyatli olindi.",
       "fileError": "Fayl olishda xatolik yuz berdi.",
       "documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
-      "doctorNotFound": "Shifokor topilmadi"
+      "doctorNotFound": "Shifokor topilmadi",
+      "confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
+      "confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
     },
     "messages": {
       "conversations": "Suhbatlar",

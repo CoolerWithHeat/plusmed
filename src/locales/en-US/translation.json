@@ -1339,7 +1339,9 @@
       "fileAccepted": "File successfully accepted.",
       "fileError": "Error accepting file.",
       "documentDeletedSuccess": "Document successfully deleted.",
-      "doctorNotFound": "Doctor not found"
+      "doctorNotFound": "Doctor not found",
+      "confirmRemoveTitle": "Confirm document deletion.",
+      "confirmRemoveBody": "Are you sure you want to delete this document?"
     },
     "messages": {
       "conversations": "Conversations",
