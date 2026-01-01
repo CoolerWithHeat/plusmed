@@ -79,6 +79,20 @@
     "home": "Home",
     "symptoms": "Symptoms"
   },
+
+    "general-roles": {
+    "admin": "Admin",
+    "doctor": "Doctor",
+    "patient": "Patient",
+    "guest": "Guest",
+    "main_doctor": "Main Doctor",
+    "main_nurse": "Main Nurse",
+    "merchant_manager": "Merchant Manager",
+    "accountant": "Accountant",
+    "monitoring": "Monitoring",
+    "security": "Security"
+  },
+
   "common": {
     "actions": "Actions",
     "loading": "Loading...",
@@ -1471,6 +1485,8 @@
       "loginButton": "Login",
       "inputPlaceholder": "Enter password",
       "createAccaunt": "Create an account",
+      "role": "Role",
+      "selectRole": "Select role",
       "or": "or",
       "loginWithGoogle": "Continue with Google",
       "invalidPhoneNumber": "Invalid phone number",

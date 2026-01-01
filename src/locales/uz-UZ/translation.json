@@ -213,6 +213,18 @@
     "ratingView": "Reyting ko'rinishi",
     "default": "Standart"
   },
+  "general-roles": {
+    "admin": "Admin",
+    "doctor": "Shifokor",
+    "patient": "Bemor",
+    "guest": "Mehmon",
+    "main_doctor": "Asosiy shifokor",
+    "main_nurse": "Asosiy hamshira",
+    "merchant_manager": "Sotuvchi manager",
+    "accountant": "Buxgalter",
+    "monitoring": "Monitoring",
+    "security": "Qo'riqchi"
+  },
   "tasks": {
     "updateStatus": "Holatni yangilash",
     "updatePriority": "Muhimlikni yangilash",
@@ -1553,6 +1565,8 @@
       "text": "Kirish uchun telefon raqamingiz va parolni kiriting",
       "inputPhone": "Telefon raqam",
       "inputPassword": "Parol yarating",
+      "role": "Rol",
+      "selectRole": "Rolni tanlang",
       "inputPlaceholder": "Parolni kiriting",
       "loginButton": "Kirish",
       "createAccaunt": "Akkaunt yaratish",

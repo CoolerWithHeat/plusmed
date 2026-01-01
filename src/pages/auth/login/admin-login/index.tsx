@@ -50,13 +50,16 @@ export default function AdminLoginPage() {
 	}
 
 	const roleOptions = [
-		{ label: "", value: GlobalRoleEnum.ADMIN },
-		{ label: "", value: GlobalRoleEnum.MAIN_DOCTOR },
-		{ label: "", value: GlobalRoleEnum.MAIN_NURSE },
-		{ label: "", value: GlobalRoleEnum.SECURITY },
-		{ label: "", value: GlobalRoleEnum.MONITORING },
-		{ label: "", value: GlobalRoleEnum.ACCOUNTANT },
-		{ label: "", value: GlobalRoleEnum.MERCHANT_MANAGER },
+		{ label: t("general-roles.admin"), value: GlobalRoleEnum.ADMIN },
+		{ label: t("general-roles.main_doctor"), value: GlobalRoleEnum.MAIN_DOCTOR },
+		{ label: t("general-roles.main_nurse"), value: GlobalRoleEnum.MAIN_NURSE },
+		{ label: t("general-roles.security"), value: GlobalRoleEnum.SECURITY },
+		{ label: t("general-roles.monitoring"), value: GlobalRoleEnum.MONITORING },
+		{ label: t("general-roles.accountant"), value: GlobalRoleEnum.ACCOUNTANT },
+		{
+			label: t("general-roles.merchant_manager"),
+			value: GlobalRoleEnum.MERCHANT_MANAGER,
+		},
 	];
 
 	return (
@@ -66,7 +69,10 @@ export default function AdminLoginPage() {
 				<p className="text-sm font-semibold text-foreground">
 					{t("auth.login.text")}
 				</p>
-				<form onSubmit={form.handleSubmit(onSubmit)}>
+				<form
+					onSubmit={form.handleSubmit(onSubmit)}
+					className="flex flex-col gap-3"
+				>
 					<FormField
 						name="mobileNumber"
 						control={form.control}
@@ -111,24 +117,27 @@ export default function AdminLoginPage() {
 						control={form.control}
 						name="role"
 						render={({ field }) => (
-							<FormItem>
+							<FormItem className="w-full">
 								<FormLabel className="font-semibold text-sm font-sans">
 									{t("auth.login.role")}
 								</FormLabel>
-								<Select onValueChange={field.onChange} defaultValue={field.value}>
-									<FormControl>
-										<SelectTrigger>
-											<SelectValue placeholder={t("auth.login.selectRole")} />
+								<FormControl>
+									<Select onValueChange={field.onChange} defaultValue={field.value}>
+										<SelectTrigger className="w-full">
+											<SelectValue
+												className="w-full"
+												placeholder={t("auth.login.selectRole")}
+											/>
 										</SelectTrigger>
-									</FormControl>
-									<SelectContent>
-										{roleOptions.map((option) => (
-											<SelectItem key={option.value} value={option.value}>
-												{option.label}
-											</SelectItem>
-										))}
-									</SelectContent>
-								</Select>
+										<SelectContent>
+											{roleOptions.map((option) => (
+												<SelectItem key={option.value} value={option.value}>
+													{option.label}
+												</SelectItem>
+											))}
+										</SelectContent>
+									</Select>
+								</FormControl>
 								<FormMessage className="text-xs" />
 							</FormItem>
 						)}
