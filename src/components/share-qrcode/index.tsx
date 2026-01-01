@@ -29,9 +29,9 @@ import {
 	Download,
 	Link as LinkIcon,
 	QrCode as QrCodeIcon,
-	Share2
+	Share2,
 } from "lucide-react";
-import { QRCodeSVG } from 'qrcode.react';
+import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -68,9 +68,6 @@ export function QRCodeShare({
 }: QRCodeShareProps) {
 	const { t } = useTranslation();
 	const [shareUrl, setShareUrl] = useState<string>("");
-	const [warnings, setWarnings] = useState<
-		Array<{ warningCode: string; warningMessage: string }>
-	>([]);
 	const [isCopying, setIsCopying] = useState(false);
 	const [activeTab, setActiveTab] = useState("qr");
 
@@ -112,8 +109,6 @@ export function QRCodeShare({
 				setShareUrl(result.shortLink);
 
 				if (result.warning && result.warning.length > 0) {
-					setWarnings(result.warning);
-
 					const deprecationWarning = result.warning.find(
 						(w) =>
 							w.warningCode === "API_DEPRECATED" ||
@@ -168,7 +163,7 @@ export function QRCodeShare({
 			toast.success(t("share.copied.title"), {
 				description: t("share.copied.description"),
 			});
-		} catch (error) {
+		} catch{
 			toast.error(t("share.error.copyFailed"));
 		} finally {
 			setIsCopying(false);
@@ -252,7 +247,11 @@ export function QRCodeShare({
 									<>
 										<div className="rounded-lg border p-4">
 											{deepLink?.shortLink && (
-												<QRCodeSVG value={deepLink.shortLink} size={200} className="mx-auto" />
+												<QRCodeSVG
+													value={deepLink.shortLink}
+													size={200}
+													className="mx-auto"
+												/>
 											)}
 										</div>
 										<div className="flex gap-2">

@@ -1,7 +1,3 @@
-import { AxiosError } from "axios";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
@@ -13,6 +9,10 @@ import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_c
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { AxiosError } from "axios";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
@@ -101,10 +101,7 @@ export default function DoctorsPage() {
 					},
 				]}
 			/>
-			<div
-				id={"page__header__"}
-				className="space-y-4 bg-background rounded-lg p-4"
-			>
+			<div className="space-y-4 bg-background rounded-lg p-4">
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 					{t("navigationLinks.doctors")}
 				</H2>

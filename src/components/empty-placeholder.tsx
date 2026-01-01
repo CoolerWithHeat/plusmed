@@ -1,5 +1,5 @@
-import type * as React from "react";
 import { cn } from "@/lib/utils";
+import type * as React from "react";
 import { Button } from "./ui/button";
 
 type EmptyPlaceholderProps = React.HTMLAttributes<HTMLDivElement>;
@@ -32,7 +32,6 @@ interface EmptyPlaceholderIconProps
 
 EmptyPlaceholder.Icon = function EmptyPlaceHolderIcon({
 	className,
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	ref,
 	icon,
 	...props

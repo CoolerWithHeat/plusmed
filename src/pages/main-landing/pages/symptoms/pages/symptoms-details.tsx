@@ -27,11 +27,11 @@ const symptomsService = new SymptomsService();
 export default function SymptomsDetails() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const params = useParams<{ id: string}>();
+	const params = useParams<{ id: string }>();
 	const symptomSlug = params.id || "";
 
 	const [selectedSymbol, setSelectedSymbol] = useState<string>("");
-	const {page, take} = usePagination();
+	const { page, take } = usePagination();
 	const [doctors, setDoctors] = useState<Doctor[]>([]);
 	const [totalElements, setTotalElements] = useState(0);
 	const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
@@ -86,7 +86,6 @@ export default function SymptomsDetails() {
 		};
 
 		loadDoctors();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [categories, page, take]);
 
 	const handleChat = (id: number) => {

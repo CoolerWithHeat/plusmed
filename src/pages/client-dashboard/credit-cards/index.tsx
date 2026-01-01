@@ -12,13 +12,14 @@ import {
 	AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { useClipboard } from "@/hooks/use-copy";
-import { cn, formatNumberWithSpace } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { type CreditCard, CreditCardsAPI } from "@/services/credit-cards";
 import { Pencil2Icon } from "@radix-ui/react-icons";
 import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { H2 } from "../../../components/typography";
 import { AddCardDialog } from "./_components/add-card-dialog";
 import { EditCardDialog } from "./_components/edit-card-dialog";
 import { VerifyCardDialog } from "./_components/verify-card-dialog";
@@ -71,6 +72,12 @@ export default function CreditsCardsPage() {
 		return fileName ? `/images/card_type_images/${fileName}` : "";
 	}
 
+	function onTopUp(e: MouseEvent<HTMLButtonElement, MouseEvent>) {
+		e.stopPropagation();
+		e.preventDefault();
+		setIsTopUpDialogOpen(true);
+	}
+
 	return (
 		<PageWrapper className="space-y-6 ">
 			<DynamicBreadcrumbs
@@ -82,10 +89,10 @@ export default function CreditsCardsPage() {
 				]}
 			/>
 			<div className="bg-background rounded-lg p-4 space-y-6">
-				<div>
-					<h1 className="text-2xl font-semibold mb-2">
+				<div className="space-y-2">
+					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 						{t("navigationLinks.credits-cards")}
-					</h1>
+					</H2>
 					<p className="text-muted-foreground">{t("creditCards.manageCards")}</p>
 				</div>
 
@@ -105,6 +112,7 @@ export default function CreditsCardsPage() {
 										!card.verify && "cursor-pointer",
 									)}
 									onClick={(e) => {
+										// if card is not verified, open verify card dialog
 										if (!card.verify) {
 											e.preventDefault();
 											e.stopPropagation();
@@ -132,11 +140,11 @@ export default function CreditsCardsPage() {
 												<div className="text-white">
 													<button
 														type="button"
-														onClick={(e) => {
-															e.stopPropagation();
-															e.preventDefault();
-															setIsTopUpDialogOpen(true);
-														}}
+														onClick={(e) =>
+															onTopUp(
+																e as unknown as MouseEvent<HTMLButtonElement, MouseEvent>,
+															)
+														}
 														className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
 													>
 														{t("creditCards.topUp")}
@@ -176,7 +184,7 @@ export default function CreditsCardsPage() {
 												<div className="flex items-center justify-between">
 													<div className="flex items-center gap-2">
 														<span className="text-base font-mono tracking-wider">
-															{formatNumberWithSpace(Number(card.number), "card") || "****"}
+															{card?.number}
 														</span>
 														{card.number && (
 															<button

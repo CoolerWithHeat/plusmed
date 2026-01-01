@@ -1,7 +1,5 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 /** @format */
 
-import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type {
 	Drug,
@@ -11,6 +9,7 @@ import type {
 	ProducerCompany,
 	ProducerCountry,
 } from "@/types/drugs";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 interface IGetNewDrugsParams {

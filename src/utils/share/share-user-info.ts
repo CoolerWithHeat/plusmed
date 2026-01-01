@@ -44,7 +44,7 @@ export const openShareWindow = async (
 	}
 };
 
-const onShare = async (
+export const onShare = async (
 	deepLink: { data?: { shortLink?: string } },
 	intl: { formatMessage: (params: { id: string }) => string },
 ): Promise<void> => {
