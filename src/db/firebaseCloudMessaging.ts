@@ -1,5 +1,7 @@
 import firebase from "firebase/app";
 import { firebaseConfig } from "../config/firebase-config";
+import { ClientFetcherEnum } from "../enums/client-fetcher-type";
+import { apiConfig } from "../services/axios";
 
 const firebaseCloudMessaging = {
 	init: async () => {
@@ -40,4 +42,16 @@ const firebaseCloudMessaging = {
 	},
 };
 
-export { firebaseCloudMessaging };
+async function setFirebaseToken(fcmToken: string) {
+	const payload = {
+		fcmToken,
+		platform: ClientFetcherEnum.web,
+		voipToken: "",
+	};
+
+	const response = await apiConfig.post("/common/setToken", payload);
+
+	return response.data;
+}
+
+export { firebaseCloudMessaging, setFirebaseToken };

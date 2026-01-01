@@ -1,4 +1,4 @@
-export const paiginationLimit = {
+export const paginationLimit = {
 	pageSize: "10000",
 	page: "1",
 };

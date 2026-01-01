@@ -5,6 +5,7 @@ export interface ApiResponse<T> {
 	timestamp?: string;
 	statusName?: string;
 	totalPages?: number;
+	totalElements?: number;
 }
 
 export interface PaginatedResponse<T> {

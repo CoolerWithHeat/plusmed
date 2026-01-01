@@ -1,12 +1,13 @@
+import type { TFunction } from "i18next";
 import { Star } from "lucide-react";
 
 interface DoctorInfoCardProps {
 	doctorName: string;
 	doctorImage: string;
-	specializations: string[];
+	specializations: Array<string>;
 	experience: string;
 	rating: number;
-	t: (key: string) => string;
+	t: TFunction;
 }
 
 export function DoctorInfoCard({

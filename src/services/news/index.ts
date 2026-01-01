@@ -1,6 +1,7 @@
 import type { ApiResponse } from "@/api-response";
 import type { News, NewsListParams } from "@/types/news";
 import { useQuery } from "@tanstack/react-query";
+import { getHeaderLanguage } from "../../utils/get-accept-language";
 import { apiConfig } from "../axios";
 
 export class NewsAPI {
@@ -19,13 +20,22 @@ export class NewsAPI {
 
 	public static async fetchNewsList(
 		params: NewsListParams = {},
-	): Promise<ApiResponse<{ object: Array<News> }>> {
-		const response = await apiConfig.get("/news/list/common", { params });
+	): Promise<ApiResponse<{ object: Array<News>; totalElements: number }>> {
+		console.log("Fetching news list with params:", params);
+		console.log("Current language:", getHeaderLanguage());
+
+		const response = await apiConfig.request({
+			url: `/news/list/common?page=${params.page}&offset=${params.offset}`,
+			method: "GET",
+			headers: {
+				language: getHeaderLanguage(),
+			},
+		});
 		return response.data;
 	}
 
 	public useGetNewsList(params: NewsListParams = {}) {
-		return useQuery<ApiResponse<{ object: Array<News> }>>({
+		return useQuery<ApiResponse<{ object: Array<News>; totalElements: number }>>({
 			queryKey: ["news-list", params.page, params.offset],
 			queryFn: () => NewsAPI.fetchNewsList(params),
 			staleTime: 5 * 60 * 1000,

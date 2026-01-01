@@ -14,6 +14,7 @@ export const getHeaderLanguage = (): ILocales => {
 		"ru-RU": "ru",
 		"en-US": "en",
 	};
+
 	if (typeof window === "undefined")
 		localeMapping[i18nConfig.defaultLocale as keyof typeof localeMapping];
 
