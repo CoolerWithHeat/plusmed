@@ -3,6 +3,7 @@ import { ChatVisibility } from "@/enums/chat-enum";
 import { MessagesService } from "@/services/_authenticated/messages";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useQueryParamUtils } from "../../../hooks/use-query-param-utils";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
@@ -16,8 +17,10 @@ export default function MessagesPage() {
 	const { mutateAsync } = useGetMessages();
 
 	const [activeConversation, setActiveConversation] = useState<string | null>(
-		null,
+		doctorId ?? null,
 	);
+
+	const { addQueryParams } = useQueryParamUtils();
 
 	useEffect(() => {
 		const fetchMessages = async () => {
@@ -51,14 +54,13 @@ export default function MessagesPage() {
 		const observer = new IntersectionObserver(
 			(entries) => {
 				const first = entries[0];
-				console.log(hasNextPage);
 				if (first.isIntersecting && hasNextPage && !isFetchingNextPage) {
 					fetchNextPage();
 				}
 			},
 			{
 				root: null,
-				rootMargin: "50px",
+				rootMargin: "10px",
 				threshold: 0,
 			},
 		);
@@ -76,6 +78,11 @@ export default function MessagesPage() {
 				.find((chat) => String(chat.id) === activeConversation)
 		: null;
 
+	function onSelectConversation(id: string) {
+		setActiveConversation(id);
+		addQueryParams({ doctorId: id });
+	}
+
 	return (
 		<PageWrapper className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
 			<div className="w-80 shrink-0 hidden md:block h-full">
@@ -84,7 +91,7 @@ export default function MessagesPage() {
 						<ConversationList
 							conversations={chatList?.pages?.[0]?.data?.object}
 							activeId={activeConversation}
-							onSelect={setActiveConversation}
+							onSelect={onSelectConversation}
 						/>
 						<div ref={loadMoreRef} className="w-full h-10" />
 					</>
@@ -95,7 +102,7 @@ export default function MessagesPage() {
 				{selectedChat && (
 					<ChatArea
 						contactName={selectedChat.name}
-						contactAvatar={selectedChat.imageUrl}
+						contactAvatar={selectedChat.imageUrl as string}
 						messages={[]}
 						dateSeparator={selectedChat.lastConversationTime}
 					/>

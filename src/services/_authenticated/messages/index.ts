@@ -3,6 +3,7 @@ import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authentificated/chat";
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import type { GlobalRoleEnum } from "../../../enums/roles";
+import type { IChatResult } from "../../../types/_authentificated/messanger/chat";
 
 interface IMessageResponse {
 	toUserId: string;
@@ -62,23 +63,25 @@ export class MessagesService {
 		});
 	}
 
-	public static async getChatList(params: IChatListParams) {
+	public static async getChatList(
+		params: IChatListParams,
+	): Promise<IChatResult> {
 		const res = await apiConfig.post("/chat/list", params);
 		return res.data;
 	}
 
 	public useGetChatList(params: IChatListParams) {
-		return useInfiniteQuery({
+		return useInfiniteQuery<IChatResult>({
 			queryKey: ["get-chat-list", params],
 			queryFn: ({ pageParam }) => {
 				return MessagesService.getChatList({
 					...params,
-					page: pageParam,
+					page: pageParam as number,
 				});
 			},
 			getNextPageParam: (lastPage, allPages) => {
 				const currentPage = allPages.length;
-				const totalPages: number = lastPage.totalPages || 1;
+				const totalPages: number = lastPage?.data?.totalPages || 1;
 
 				if (currentPage < totalPages) {
 					return currentPage + 1;
