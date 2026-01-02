@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
-import type { IChat } from "../../../../services/_authenticated/messages";
+import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";
 
 interface ConversationListProps {
-	conversations: IChat[];
+	conversations: ConversationItemType[];
 	activeId?: string | null;
 	onSelect?: (id: string) => void;
 }
@@ -36,7 +36,7 @@ export function ConversationList({
 			</div>
 
 			{/* Conversation List */}
-			<div className="flex-1 overflow-y-auto">
+			<div className="flex-1">
 				<div className="py-2">
 					{conversations.map((conversation) => (
 						<ConversationItem
@@ -45,10 +45,16 @@ export function ConversationList({
 							avatar={conversation?.imageUrl as string}
 							lastMessage={conversation?.lastText as string}
 							time={conversation?.lastConversationTime as string}
-							unreadCount={0}
-							isRead={true}
+							unreadCount={conversation?.count}
 							isActive={activeId === String(conversation.id)}
 							onClick={() => onSelect?.(String(conversation.id))}
+							isOnline={conversation?.isOnline ?? false}
+							lastSeen={
+								conversation?.lastSeen ? new Date(conversation.lastSeen) : undefined
+							}
+							isPinned={false}
+							isMuted={false}
+							typing={false}
 						/>
 					))}
 				</div>

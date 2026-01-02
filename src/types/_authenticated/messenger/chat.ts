@@ -15,7 +15,10 @@ export interface ConversationItem {
 	isEnoughMoney: boolean;
 	isChatActive: boolean;
 	age: number;
+	messages: Array<IMessage>;
 }
+
+type IMessage = {};
 
 export interface IChatResult {
 	status: number;

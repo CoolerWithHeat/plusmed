@@ -1,11 +1,14 @@
-import db, { type ChatData } from "./messages-db";
+import type { ConversationItem } from "../types/_authenticated/messenger/chat";
+import db from "./messages-db";
 
 export interface MessengerService {
-	getChat: (id: string | number) => Promise<ChatData | undefined | Error>;
-	saveChat: (data: ChatData) => Promise<string | number | Error>;
+	getChat: (
+		id: string | number,
+	) => Promise<ConversationItem | undefined | Error>;
+	saveChat: (data: ConversationItem) => Promise<string | number | Error>;
 	updateChat: (
 		id: string | number,
-		data: Partial<ChatData>,
+		data: Partial<ConversationItem>,
 	) => Promise<number | Error>;
 	deleteDatabase: () => Promise<void | Error>;
 }
@@ -15,7 +18,7 @@ export default function createMessengerService(): MessengerService {
 
 	const getChat = async (
 		id: string | number,
-	): Promise<ChatData | undefined | Error> => {
+	): Promise<ConversationItem | undefined | Error> => {
 		try {
 			return await table.get(id);
 		} catch (error) {
@@ -23,7 +26,9 @@ export default function createMessengerService(): MessengerService {
 		}
 	};
 
-	const saveChat = async (data: ChatData): Promise<string | number | Error> => {
+	const saveChat = async (
+		data: ConversationItem,
+	): Promise<string | number | Error> => {
 		try {
 			return await table.add(data);
 		} catch (error) {
@@ -33,7 +38,7 @@ export default function createMessengerService(): MessengerService {
 
 	const updateChat = async (
 		id: string | number,
-		data: Partial<ChatData>,
+		data: Partial<ConversationItem>,
 	): Promise<number | Error> => {
 		try {
 			return await table.update(id, data);
@@ -60,7 +65,7 @@ export class MessengerDBService {
 		this.table = db.messenger;
 	}
 
-	async getChat(id: string | number): Promise<ChatData | undefined> {
+	async getChat(id: string | number): Promise<ConversationItem | undefined> {
 		try {
 			return await this.table.get(id);
 		} catch (error) {
@@ -69,7 +74,7 @@ export class MessengerDBService {
 		}
 	}
 
-	async saveChat(data: ChatData): Promise<string | number> {
+	async saveChat(data: ConversationItem): Promise<string | number> {
 		try {
 			return await this.table.add(data);
 		} catch (error) {
@@ -80,7 +85,7 @@ export class MessengerDBService {
 
 	async updateChat(
 		id: string | number,
-		data: Partial<ChatData>,
+		data: Partial<ConversationItem>,
 	): Promise<number> {
 		try {
 			return await this.table.update(id, data);

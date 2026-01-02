@@ -2,7 +2,6 @@ import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
-import type { GlobalRoleEnum } from "../../../enums/roles";
 import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
@@ -23,28 +22,6 @@ interface IChatListParams {
 	name?: string;
 	page?: number;
 	size?: number;
-}
-
-export interface IChat {
-	id: number;
-	name?: string;
-	age?: number;
-	roleName?: GlobalRoleEnum | string;
-	type?: ChatVisibility | string;
-
-	count?: number; // unread messages
-	lastText?: string;
-	lastConversationTime?: string; // ISO date
-
-	isChatActive?: boolean;
-	isEnoughMoney?: boolean;
-	isOnline?: boolean | null;
-
-	lastSeen?: string | null;
-	imageUrl?: string | null;
-	speciality?: string | null;
-	fee?: number | null;
-	status?: string | null;
 }
 
 export class MessagesService {
@@ -70,7 +47,7 @@ export class MessagesService {
 		return res.data;
 	}
 
-	public useGetChatList(params: IChatListParams) {
+	public useGetChatList(params: Omit<IChatListParams, "page">) {
 		return useInfiniteQuery<IChatResult>({
 			queryKey: ["get-chat-list", params],
 			queryFn: ({ pageParam }) => {
