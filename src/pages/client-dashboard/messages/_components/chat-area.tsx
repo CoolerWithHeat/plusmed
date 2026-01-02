@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { formatDateLocal } from "../../../../utils/date-format";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
 
@@ -39,14 +40,15 @@ export function ChatArea({
 		<div className="flex flex-col h-full bg-background">
 			{/* Header */}
 			<div className="flex items-center gap-3 p-4 bg-card border-b border-border  shrink-0">
-				<Avatar className="h-10 w-10 ring-2 ring-background">
+				<Avatar className="h-12 w-12 shrink-0 shadow-soft border border-border">
 					<AvatarImage src={contactAvatar} alt={contactName} />
-					<AvatarFallback className="bg-primary/10 text-primary font-medium">
+					<AvatarFallback className="font-medium bg-muted">
 						{initials}
 					</AvatarFallback>
 				</Avatar>
 				<div className="flex-1">
 					<h2 className="font-semibold text-foreground">{contactName}</h2>
+					<span>{}</span>
 				</div>
 			</div>
 
@@ -57,7 +59,7 @@ export function ChatArea({
 					{dateSeparator && (
 						<div className="flex justify-center">
 							<span className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
-								{dateSeparator}
+								{formatDateLocal(dateSeparator)}
 							</span>
 						</div>
 					)}

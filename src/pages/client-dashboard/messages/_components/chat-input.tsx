@@ -5,10 +5,11 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import { Camera, Mic, Paperclip, Send, Smile } from "lucide-react";
+import { Camera, Mic, Send, Smile } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EMOJI_CATEGORIES } from "../emoji";
+import AttachmentUpload from "./attachement-upload";
 
 interface ChatInputProps {
 	onSendMessage?: (message: string) => void;
@@ -111,13 +112,7 @@ export function ChatInput({ onSendMessage }: ChatInputProps) {
 					className="pr-20 bg-secondary border-0 focus-visible:ring-1 focus-visible:ring-primary/50 rounded-full h-11"
 				/>
 				<div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
-					<Button
-						variant="ghost"
-						size="icon"
-						className="h-8 w-8 text-muted-foreground hover:text-foreground hover:bg-transparent"
-					>
-						<Paperclip className="h-4 w-4" />
-					</Button>
+					<AttachmentUpload />
 					<Button
 						variant="ghost"
 						size="icon"

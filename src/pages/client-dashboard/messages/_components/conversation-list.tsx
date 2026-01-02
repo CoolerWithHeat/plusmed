@@ -1,33 +1,10 @@
 import { useTranslation } from "react-i18next";
-import type { ChatVisibility } from "../../../../enums/chat-enum";
-import type { GlobalRoleEnum } from "../../../../enums/roles";
+import type { IChat } from "../../../../services/_authenticated/messages";
 import { ConversationItem } from "./conversation-item";
-
-export interface IChat {
-	id: number;
-	name?: string;
-	age?: number;
-	roleName?: GlobalRoleEnum | string;
-	type?: ChatVisibility | string;
-
-	count?: number; // unread messages
-	lastText?: string;
-	lastConversationTime?: string; // ISO date
-
-	isChatActive?: boolean;
-	isEnoughMoney?: boolean;
-	isOnline?: boolean | null;
-
-	lastSeen?: string | null;
-	imageUrl?: string | null;
-	speciality?: string | null;
-	fee?: number | null;
-	status?: string | null;
-}
 
 interface ConversationListProps {
 	conversations: IChat[];
-	activeId?: string;
+	activeId?: string | null;
 	onSelect?: (id: string) => void;
 }
 
