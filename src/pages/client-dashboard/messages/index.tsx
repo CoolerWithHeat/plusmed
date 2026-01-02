@@ -17,7 +17,7 @@ export default function MessagesPage() {
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 
-	const { mutateAsync } = useGetMessages();
+	const { mutateAsync, data: messagesData } = useGetMessages();
 
 	const {
 		auth: { user },
@@ -26,7 +26,10 @@ export default function MessagesPage() {
 	const [activeConversationId, setActiveConversationId] = useState<
 		string | null
 	>(doctorId ?? null);
-	const [selectedConversation, setSelectedConversation] =
+
+	console.log(messagesData);
+
+	const [_selectedConversation, setSelectedConversation] =
 		useState<ConversationItem | null>(null);
 
 	const { addQueryParams } = useQueryParamUtils();
@@ -122,6 +125,7 @@ export default function MessagesPage() {
 			containerRef.current?.removeEventListener("scroll", handleFirstScroll);
 		};
 	}, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+
 	const handleScroll = useCallback(() => {
 		if (
 			!containerRef.current ||
@@ -178,16 +182,17 @@ export default function MessagesPage() {
 	}
 
 	useEffect(() => {
-		if (doctorId && !selectedChat && allConversations.length > 0) {
+		if (doctorId) {
 			const conversation = allConversations.find(
 				(chat) => String(chat.id) === doctorId,
 			);
+
 			if (conversation) {
 				setActiveConversationId(doctorId);
 				setSelectedConversation(conversation);
 			}
 		}
-	}, [doctorId, allConversations, selectedChat]);
+	}, [doctorId, allConversations]);
 
 	// Reset scroll position when conversations change
 	useEffect(() => {

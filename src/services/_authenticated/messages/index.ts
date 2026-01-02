@@ -2,6 +2,7 @@ import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import type { ApiResponse } from "../../../api-response";
 import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
@@ -27,7 +28,7 @@ interface IChatListParams {
 export class MessagesService {
 	public static async getAllMessages(
 		params: IMessageResponse,
-	): Promise<ChatMessage[]> {
+	): Promise<ApiResponse<{ object: Array<ChatMessage>; isFeedback: boolean }>> {
 		const response = await apiConfig.post("/message/list", params);
 		return response.data;
 	}

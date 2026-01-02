@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessengerDBService } from "../../../../db/db-instance";
 import { useStompSocket } from "../../../../hooks/socket/use-general-socket";
 import { useAuthStore } from "../../../../stores/auth-store";
@@ -8,58 +8,103 @@ interface UseGetSelectedChatMessagesProps {
 	selectedChat: ConversationItem;
 }
 
-let messageSubscription = null;
-let totalMessagePages = 0;
-
 export default function useGetSelectedChatMessages({
 	selectedChat,
 }: UseGetSelectedChatMessagesProps) {
 	const { client } = useStompSocket();
 	const [messageList, setMessageList] = useState([]);
 	const [messagesLoading, setMessagesLoading] = useState<boolean>(false);
+	const subscriptionRef = useRef<{ unsubscribe: () => void } | null>(null);
 
 	const {
 		auth: { user },
 	} = useAuthStore();
 
 	useEffect(() => {
-		if (selectedChat && user?.id) {
+		// Cleanup previous subscription on unmount or when dependencies change
+		return () => {
+			if (subscriptionRef.current) {
+				subscriptionRef.current.unsubscribe();
+				subscriptionRef.current = null;
+			}
+		};
+	}, []);
+
+	useEffect(() => {
+		if (selectedChat && user?.id && client?.connected) {
 			const userId = user?.id;
 
-			messageSubscription = client?.subscribe(
-				`/topic/message/list/${userId}/${selectedChat?.id}`,
-				(messages) => {
-					const chatMessages = JSON.parse(messages.body);
+			// Unsubscribe from previous subscription if exists
+			if (subscriptionRef.current) {
+				subscriptionRef.current.unsubscribe();
+			}
 
-					console.log(chatMessages);
+			try {
+				// Check if client is connected before subscribing
+				if (!client.connected) {
+					console.warn("STOMP client is not connected");
+					return;
+				}
 
-					const chat = { ...selectedChat, ...chatMessages };
-					totalMessagePages = chatMessages.totalPages;
+				const subscription = client.subscribe(
+					`/topic/message/list/${userId}/${selectedChat?.id}`,
+					(messages) => {
+						const chatMessages = JSON.parse(messages.body);
+						console.log("Received messages:", chatMessages);
 
-					setMessagesLoading(false);
+						const chat = { ...selectedChat, ...chatMessages };
 
-					if (selectedChat?.count > 0) {
-						const lastMessage = chatMessages.object[chatMessages.object.length - 1];
+						setMessagesLoading(false);
 
-						const data = JSON.stringify({ page: 1, size: 30 });
-						client.send(`/chat/list`, {}, data);
+						if (selectedChat?.count > 0) {
+							const lastMessage = chatMessages.object[chatMessages.object.length - 1];
 
-						const messageContent = JSON.stringify({
-							id: lastMessage?.chatId,
-							chatStatus: "READ",
-							type: selectedChat?.type,
-						});
+							const data = JSON.stringify({ page: 1, size: 30 });
 
-						client?.send(`/addOrReadMessage`, {}, messageContent);
-					}
+							// Check connection before publishing
+							if (client.connected) {
+								client.publish({
+									destination: `/chat/list`,
+									body: data,
+								});
 
-					setChatMessages(chat).then((messages) => {
-						setMessageList(messages);
-					});
-				},
-			);
+								const messageContent = JSON.stringify({
+									id: lastMessage?.chatId,
+									chatStatus: "READ",
+									type: selectedChat?.type,
+								});
+
+								client.publish({
+									destination: `/addOrReadMessage`,
+									body: messageContent,
+								});
+							}
+						}
+
+						// TODO: implement set messages
+					},
+				);
+
+				// Store subscription for cleanup
+				subscriptionRef.current = subscription;
+			} catch (error) {
+				console.error("Error subscribing to messages:", error);
+				setMessagesLoading(false);
+			}
+		} else {
+			// Reset if conditions aren't met
+			setMessageList([]);
+			setMessagesLoading(false);
 		}
-	}, [selectedChat]);
+
+		// Cleanup on dependency change
+		return () => {
+			if (subscriptionRef.current) {
+				subscriptionRef.current.unsubscribe();
+				subscriptionRef.current = null;
+			}
+		};
+	}, [selectedChat, client, user?.id]);
 
 	return { messageList, messagesLoading };
 }
@@ -67,25 +112,4 @@ export default function useGetSelectedChatMessages({
 export const hasCachedChat = async (id: number) => {
 	const messengerDb = new MessengerDBService();
 	return await messengerDb.getChat(id);
-};
-
-export const setChatMessages = async (chat: ConversationItem) => {
-	const messengerDb = new MessengerDBService();
-	const isChatExists = await hasCachedChat(chat.id);
-	const cachedList = isChatExists ? isChatExists.messages : [];
-
-	const messages = [...cachedList, ...chat.object];
-	const sortedMessages = messages
-		.sort((prev, curr) => prev.chatId - curr.chatId)
-		.filter((item, index, list) => item.chatId !== list[index + 1]?.chatId);
-
-	const data = { messages: sortedMessages, ...chat, object: null };
-
-	if (!isChatExists) {
-		await messengerDb.saveChat(data);
-	} else {
-		await messengerDb.updateChat(chat.id, data);
-	}
-
-	return sortedMessages;
 };
