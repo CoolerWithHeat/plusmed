@@ -4,6 +4,7 @@ import { MessagesService } from "@/services/_authenticated/messages";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQueryParamUtils } from "../../../hooks/use-query-param-utils";
+import type { ConversationItem } from "../../../types/_authenticated/messenger/chat";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
@@ -16,9 +17,11 @@ export default function MessagesPage() {
 
 	const { mutateAsync } = useGetMessages();
 
-	const [activeConversation, setActiveConversation] = useState<string | null>(
-		doctorId ?? null,
-	);
+	const [activeConversationId, setActiveConversationId] = useState<
+		string | null
+	>(doctorId ?? null);
+	const [selectedConversation, setSelectedConversation] =
+		useState<ConversationItem | null>(null);
 
 	const { addQueryParams } = useQueryParamUtils();
 
@@ -72,15 +75,21 @@ export default function MessagesPage() {
 		};
 	}, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-	const selectedChat = activeConversation
+	const selectedChat = activeConversationId
 		? chatList?.pages
 				?.flatMap((page) => page.data.object)
-				.find((chat) => String(chat.id) === activeConversation)
+				.find((chat) => String(chat.id) === activeConversationId)
 		: null;
 
 	function onSelectConversation(id: string) {
-		setActiveConversation(id);
+		setActiveConversationId(id);
 		addQueryParams({ doctorId: id });
+
+		const selected = chatList?.pages
+			?.flatMap((page) => page.data.object)
+			.find((chat) => String(chat.id) === id);
+
+		setSelectedConversation(selected || null);
 	}
 
 	return (
@@ -90,7 +99,7 @@ export default function MessagesPage() {
 					<>
 						<ConversationList
 							conversations={chatList?.pages?.[0]?.data?.object}
-							activeId={activeConversation}
+							activeId={activeConversationId}
 							onSelect={onSelectConversation}
 						/>
 						<div ref={loadMoreRef} className="w-full h-10" />
@@ -99,14 +108,7 @@ export default function MessagesPage() {
 			</div>
 
 			<div className="flex-1 min-w-0 h-full">
-				{selectedChat && (
-					<ChatArea
-						contactName={selectedChat.name}
-						contactAvatar={selectedChat.imageUrl as string}
-						messages={[]}
-						dateSeparator={selectedChat.lastConversationTime}
-					/>
-				)}
+				{selectedChat && <ChatArea conversationItem={selectedChat} messages={[]} />}
 			</div>
 		</PageWrapper>
 	);

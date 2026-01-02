@@ -1,4 +1,4 @@
-interface ConversationItem {
+export interface ConversationItem {
 	id: number;
 	name: string;
 	imageUrl: string | null;

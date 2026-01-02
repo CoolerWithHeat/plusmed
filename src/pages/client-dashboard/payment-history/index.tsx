@@ -1,7 +1,3 @@
-import { CreditCard, MinusIcon } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
@@ -14,8 +10,12 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { PaymentService } from "@/services/_authenticated/payments";
-import type { ITransaction } from "@/types/_authentificated/payments";
+import type { ITransaction } from "@/types/_authenticated/payments";
 import { formatDateLocal } from "@/utils/date-format";
+import { CreditCard, MinusIcon } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import { RefinerDrawer } from "./_components/refiner";
 import { WithdrawalModal } from "./_components/withdrawal-modal";
 

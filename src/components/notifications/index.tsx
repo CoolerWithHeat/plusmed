@@ -1,12 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 import * as firebase from "firebase/app";
 import { type ReactNode, useEffect, useState } from "react";
-import type { Chat } from "../../config/socket";
 import {
 	firebaseCloudMessaging,
 	setFirebaseToken,
 } from "../../db/firebaseCloudMessaging";
 import { useAuthStore } from "../../stores/auth-store";
+import type { ConversationItem } from "../../types/_authenticated/messenger/chat";
 
 interface Props {
 	children: ReactNode;
@@ -17,7 +17,7 @@ export default function Notifications({ children }: Props) {
 		auth: { user },
 	} = useAuthStore();
 
-	const [messages, setMessages] = useState<Chat[]>([]);
+	const [messages, setMessages] = useState<ConversationItem[]>([]);
 
 	const setFCM = useMutation({
 		mutationFn: async (token: string) => {

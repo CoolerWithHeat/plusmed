@@ -1,5 +1,5 @@
 import type { UserRole } from "@/config/configure-route";
-import type { IVitals } from "./_authentificated/settings";
+import type { IVitals } from "./_authenticated/settings";
 
 export type ActivityType = "Councellor" | "Doctor" | string;
 
@@ -64,5 +64,5 @@ export interface UserInfo {
 	vitals?: IVitals;
 
 	sharedUserCount: number;
-	sharedUserTransactionCount: number
+	sharedUserTransactionCount: number;
 }

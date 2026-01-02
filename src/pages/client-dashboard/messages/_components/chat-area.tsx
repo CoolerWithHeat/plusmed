@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import type { ConversationItem } from "../../../../types/_authenticated/messenger/chat";
 import { formatDateLocal } from "../../../../utils/date-format";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
@@ -16,21 +17,17 @@ interface Message {
 }
 
 interface ChatAreaProps {
-	contactName: string;
-	contactAvatar?: string;
+	conversationItem: ConversationItem;
 	messages: Message[];
-	dateSeparator?: string;
 	onSendMessage?: (message: string) => void;
 }
 
 export function ChatArea({
-	contactName,
-	contactAvatar,
+	conversationItem,
 	messages,
-	dateSeparator,
 	onSendMessage,
 }: ChatAreaProps) {
-	const initials = contactName
+	const initials = conversationItem.name
 		.split(" ")
 		.map((n) => n[0])
 		.join("")
@@ -41,14 +38,21 @@ export function ChatArea({
 			{/* Header */}
 			<div className="flex items-center gap-3 p-4 bg-card border-b border-border  shrink-0">
 				<Avatar className="h-12 w-12 shrink-0 shadow-soft border border-border">
-					<AvatarImage src={contactAvatar} alt={contactName} />
+					<AvatarImage
+						src={conversationItem?.imageUrl as string}
+						alt={conversationItem.name}
+					/>
 					<AvatarFallback className="font-medium bg-muted">
 						{initials}
 					</AvatarFallback>
 				</Avatar>
 				<div className="flex-1">
-					<h2 className="font-semibold text-foreground">{contactName}</h2>
-					<span>{}</span>
+					<h2 className="font-semibold text-foreground">{conversationItem.name}</h2>
+					{conversationItem?.status && (
+						<span className="text-xs text-muted-foreground">
+							{conversationItem.status}
+						</span>
+					)}
 				</div>
 			</div>
 
@@ -56,10 +60,10 @@ export function ChatArea({
 			<ScrollArea className="flex-1 overflow-y-auto">
 				<div className="p-4 space-y-4">
 					{/* Date Separator */}
-					{dateSeparator && (
+					{conversationItem?.lastConversationTime && (
 						<div className="flex justify-center">
 							<span className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
-								{formatDateLocal(dateSeparator)}
+								{formatDateLocal(conversationItem?.lastConversationTime)}
 							</span>
 						</div>
 					)}

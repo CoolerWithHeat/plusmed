@@ -1,9 +1,9 @@
 import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
-import type { ChatMessage } from "@/types/_authentificated/chat";
+import type { ChatMessage } from "@/types/_authenticated/chat";
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import type { GlobalRoleEnum } from "../../../enums/roles";
-import type { IChatResult } from "../../../types/_authentificated/messanger/chat";
+import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
 	toUserId: string;

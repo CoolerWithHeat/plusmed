@@ -2,7 +2,7 @@ import { apiConfig } from "@/services/axios";
 import type {
 	IPaymentHistoryResponse,
 	IWithdrawalResponse,
-} from "@/types/_authentificated/payments";
+} from "@/types/_authenticated/payments";
 import { useMutation } from "@tanstack/react-query";
 
 type IGetPaymentHistory = {
