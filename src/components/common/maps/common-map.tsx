@@ -2,7 +2,7 @@ import type React from "react";
 import { useCallback, useEffect, useState } from "react";
 import { Map, Placemark, YMaps, type YMapsProps } from "react-yandex-maps";
 
-type Coordinates = [number, number];
+type Coordinates = Array<number>;
 
 interface CommonMapProps {
 	width: string | number;

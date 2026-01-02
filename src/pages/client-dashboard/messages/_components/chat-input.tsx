@@ -1,6 +1,3 @@
-import { Camera, Mic, Paperclip, Send, Smile } from "lucide-react";
-import { useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -8,137 +5,10 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-
-const EMOJI_CATEGORIES = {
-	smileys: [
-		"😀",
-		"😃",
-		"😄",
-		"😁",
-		"😅",
-		"😂",
-		"🤣",
-		"😊",
-		"😇",
-		"🙂",
-		"😉",
-		"😌",
-		"😍",
-		"🥰",
-		"😘",
-		"😗",
-		"😙",
-		"😚",
-		"😋",
-		"😛",
-		"😜",
-		"🤪",
-		"😝",
-		"🤗",
-		"🤭",
-		"🤫",
-		"🤔",
-		"🤐",
-		"🤨",
-		"😐",
-		"😑",
-		"😶",
-		"😏",
-		"😒",
-		"🙄",
-		"😬",
-		"😮‍💨",
-		"🤥",
-		"😌",
-		"😔",
-	],
-	gestures: [
-		"👍",
-		"👎",
-		"👌",
-		"✌️",
-		"🤞",
-		"🤟",
-		"🤘",
-		"🤙",
-		"👈",
-		"👉",
-		"👆",
-		"👇",
-		"☝️",
-		"✋",
-		"🤚",
-		"🖐️",
-		"🖖",
-		"👋",
-		"🤝",
-		"🙏",
-		"💪",
-		"🦾",
-		"🦿",
-		"🦵",
-		"🦶",
-		"👂",
-		"🦻",
-		"👃",
-		"🧠",
-		"🫀",
-		"🫁",
-		"🦷",
-		"🦴",
-	],
-	hearts: [
-		"❤️",
-		"🧡",
-		"💛",
-		"💚",
-		"💙",
-		"💜",
-		"🖤",
-		"🤍",
-		"🤎",
-		"💔",
-		"❣️",
-		"💕",
-		"💞",
-		"💓",
-		"💗",
-		"💖",
-		"💘",
-		"💝",
-		"💟",
-		"♥️",
-	],
-	objects: [
-		"📱",
-		"💻",
-		"🖥️",
-		"🖨️",
-		"⌨️",
-		"🖱️",
-		"📷",
-		"📸",
-		"📹",
-		"🎥",
-		"📽️",
-		"🎬",
-		"📺",
-		"📻",
-		"🎙️",
-		"🎚️",
-		"🎛️",
-		"⏱️",
-		"⏲️",
-		"⏰",
-		"🕰️",
-		"📡",
-		"🔋",
-		"🔌",
-		"💡",
-		"🔦",
-		"🕯️",
-	],
-};
+import { Camera, Mic, Paperclip, Send, Smile } from "lucide-react";
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { EMOJI_CATEGORIES } from "../emoji";
 
 interface ChatInputProps {
 	onSendMessage?: (message: string) => void;
@@ -197,7 +67,6 @@ export function ChatInput({ onSendMessage }: ChatInputProps) {
 					sideOffset={8}
 				>
 					<div className="flex flex-col">
-						{/* Category Tabs */}
 						<div className="flex border-b border-border p-1 gap-1">
 							{(
 								Object.keys(EMOJI_CATEGORIES) as Array<keyof typeof EMOJI_CATEGORIES>
@@ -214,7 +83,6 @@ export function ChatInput({ onSendMessage }: ChatInputProps) {
 							))}
 						</div>
 
-						{/* Emoji Grid */}
 						<div className="p-2 h-48 overflow-y-auto scrollbar-thin">
 							<div className="grid grid-cols-8 gap-1">
 								{EMOJI_CATEGORIES[activeCategory].map((emoji, index) => (

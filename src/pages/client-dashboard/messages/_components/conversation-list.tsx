@@ -1,14 +1,14 @@
 import { useTranslation } from "react-i18next";
-import { ScrollArea } from "../../../../components";
+import type { ChatVisibility } from "../../../../enums/chat-enum";
+import type { GlobalRoleEnum } from "../../../../enums/roles";
 import { ConversationItem } from "./conversation-item";
 
 export interface IChat {
 	id: number;
 	name?: string;
 	age?: number;
-	roleName?: "PATIENT" | "DOCTOR" | string;
-
-	type?: "PRIVATE" | "GROUP" | string;
+	roleName?: GlobalRoleEnum | string;
+	type?: ChatVisibility | string;
 
 	count?: number; // unread messages
 	lastText?: string;
@@ -48,8 +48,6 @@ export function ConversationList({
 		);
 	}
 
-	console.log("conversations:", conversations);
-
 	return (
 		<div className="flex flex-col h-full bg-card border-r border-border rounded-md">
 			<div className="relative">
@@ -61,7 +59,7 @@ export function ConversationList({
 			</div>
 
 			{/* Conversation List */}
-			<ScrollArea className="flex-1 overflow-y-auto">
+			<div className="flex-1 overflow-y-auto">
 				<div className="py-2">
 					{conversations.map((conversation) => (
 						<ConversationItem
@@ -77,7 +75,7 @@ export function ConversationList({
 						/>
 					))}
 				</div>
-			</ScrollArea>
+			</div>
 		</div>
 	);
 }

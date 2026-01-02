@@ -6,7 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
-const mockConversations = [
+export const mockConversations = [
 	{
 		id: "1",
 		name: "Dr. Prem Sharma",
@@ -49,7 +49,7 @@ const mockConversations = [
 	},
 ];
 
-const mockMessages = [
+export const mockMessages = [
 	{
 		id: "1",
 		content:
