@@ -270,7 +270,6 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 									<PaymentCard
 										card={{
 											...card,
-											defaultCard: 0,
 											removed: 0,
 										}}
 									/>

@@ -14,6 +14,7 @@ interface IParams {
 
 export const DocumentPreviewDrawer = ({ document, trigger }: IParams) => {
 	const isPdf = document?.fileUrl?.includes("pdf");
+
 	return (
 		<Credenza>
 			<CredenzaTrigger asChild>{trigger}</CredenzaTrigger>
@@ -30,9 +31,8 @@ export const DocumentPreviewDrawer = ({ document, trigger }: IParams) => {
 						<img
 							src={document.fileUrl}
 							alt={document.documentName}
-							className="w-full h-full object-contain rounded-sm overflow-hidden"
+							className="w-full h-full object-fit rounded-sm overflow-hidden"
 						/>
-						<div className="py-4 border w-full"></div>
 					</div>
 				)}
 			</CredenzaContent>

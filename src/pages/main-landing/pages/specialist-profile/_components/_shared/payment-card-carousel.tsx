@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import CardIcon from "@/components/icons/card-icon";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +9,8 @@ import {
 import { cn } from "@/lib/utils";
 import { userCards } from "@/mock-data";
 import { replacerText } from "@/utils/replacer-text";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 export interface UserCard {
 	id: string;
@@ -28,7 +28,6 @@ export interface ICard {
 	number?: string;
 
 	balance?: number;
-	defaultCard?: 0 | 1;
 	removed?: 0 | 1;
 
 	cardType?: string;
