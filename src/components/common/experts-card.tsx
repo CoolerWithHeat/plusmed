@@ -1,9 +1,9 @@
-import * as Separator from "@radix-ui/react-separator";
-import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
 import type { Doctor } from "@/types/doctor";
+import * as Separator from "@radix-ui/react-separator";
+import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -139,7 +139,6 @@ export function ExpertCard({
 						actions?.onCall?.(expertInfo?.id);
 					}}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border gap-2 rounded-lg text-primary text-sm"
-					disabled={!expertInfo?.mobileNumber}
 				>
 					<Phone size={14} className="text-primary fill-primary" />
 					<span>{t("landing-parts.expert-card.call")}</span>

@@ -13,21 +13,29 @@ import { AxiosError } from "axios";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import CallSpecialties from "../../../components/common/call-specialities";
+import { IncomeCallService } from "../../../services/_authenticated/income-call";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
+const { useIsReadyToCall } = new IncomeCallService();
 
 export default function DoctorsPage() {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchQuery, setSearchQuery] = useState<string>("");
+	const { mutateAsync: isReadyToCall, isPending: isReadyToCallPending } =
+		useIsReadyToCall();
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,
 		500,
 		{ leading: false },
 	);
 
+	const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+	const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+		useState<boolean>(false);
 	const { queryParams } = useQueryParamUtils();
 
 	const filters = useMemo(
@@ -87,6 +95,12 @@ export default function DoctorsPage() {
 
 	const doctors = data?.pages.flatMap((page) => page.doctorList) ?? [];
 
+	function onCall(doctorId: number) {
+		const selectedDoctor = doctors.find((doctor) => doctor?.id === doctorId);
+		setSelectedDoctor(selectedDoctor as Doctor);
+		setIsCallSpecialtiesOpen(true);
+	}
+
 	if ((error as unknown as AxiosError) instanceof AxiosError) {
 		throw new Error("An error occurred !");
 	}
@@ -122,11 +136,11 @@ export default function DoctorsPage() {
 						<div className="col-span-3" key={specialist?.id}>
 							<ExpertCard
 								expertInfo={specialist as Doctor}
-								className="borde border-[rgba(0, 13, 36, 0.1)]"
+								className="border border-[rgba(0, 13, 36, 0.1)]"
 								onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
 								actions={{
 									onChat: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
-									onCall: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
+									onCall: (id) => onCall(id),
 								}}
 							/>
 						</div>
@@ -142,6 +156,13 @@ export default function DoctorsPage() {
 					/>
 				</div>
 			</div>
+			<CallSpecialties
+				dialogValues={{
+					open: isCallSpecialtiesOpen,
+					setOpen: setIsCallSpecialtiesOpen,
+				}}
+				specialties={selectedDoctor as Doctor}
+			/>
 		</PageWrapper>
 	);
 }
