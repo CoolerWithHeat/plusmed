@@ -1097,7 +1097,13 @@
       "recharge": "Пополнить счёт",
       "quick": "Быстрый переход",
       "doctors": "Мои врачи",
-      "leader_doctors": "Ведущие врачи"
+      "leader_doctors": "Ведущие врачи",
+      "bmi": {
+        "underweight": "Недостаточный вес",
+        "normal": "Нормальный",
+        "overweight": "Избыточный вес",
+        "obese": "Ожирение"
+      }
     },
     "make-appointment": {
       "new-requests": "Новые заявки",

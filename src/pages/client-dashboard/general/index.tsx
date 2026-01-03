@@ -73,11 +73,12 @@ export default function GeneralDashboardStats() {
 					{user?.vitals ? (
 						<UserDialogram
 							userInfo={{
-								bloodPressure: Number(user?.vitals?.bloodPressure) || 0,
-								heartRate: Number(user?.vitals?.heartRate) || 0,
-								height: Number(user?.vitals?.height) || 0,
-								weight: Number(user?.vitals?.weight) || 0,
+								bloodPressure: user?.vitals?.bloodPressure as string,
+								heartRate: user?.vitals?.heartRate as string,
+								height: user?.vitals?.height as string,
+								weight: user?.vitals?.weight as string,
 							}}
+							variant="secondary"
 						/>
 					) : null}
 

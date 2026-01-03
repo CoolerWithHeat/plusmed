@@ -1,7 +1,3 @@
-import { MoveRight } from "lucide-react";
-import { useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -11,6 +7,10 @@ import {
 import PageWrapper from "@/components/common/page-wrapper";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { NewsAPI } from "@/services/news";
+import { MoveRight } from "lucide-react";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 
 const { useGetNewsList } = new NewsAPI();
 
@@ -26,9 +26,11 @@ export default function NewsDetails() {
 	});
 
 	const newsItem = useMemo(() => {
-		if (!data || !data.data?.object) return null;
+		if (!data?.data?.object) return null;
 		return data.data.object.find((news) => news.id === Number(id)) || null;
 	}, [data, id]);
+
+	console.log(data?.data?.object);
 
 	const htmlContent = newsItem?.body;
 

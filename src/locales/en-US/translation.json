@@ -1050,7 +1050,13 @@
       "recharge": "Recharge the account",
       "quick": "Quick Access",
       "doctors": "My doctors",
-      "leader_doctors": "Leader doctors"
+      "leader_doctors": "Leader doctors",
+      "bmi": {
+        "underweight": "Underweight",
+        "normal": "Normal",
+        "overweight": "Overweight",
+        "obese": "Obese"
+      }
     },
     "make-appointment": {
       "new-requests": "New Requests",

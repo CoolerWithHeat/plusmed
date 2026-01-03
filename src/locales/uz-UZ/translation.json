@@ -1045,7 +1045,8 @@
       "recharge": "Hisobni to‘ldirish",
       "quick": "Tezkor o‘tish",
       "doctors": "Mening shifokorlarim",
-      "leader_doctors": "Yetakchi shifokorlar"
+      "leader_doctors": "Yetakchi shifokorlar",
+      "bmi": "BMI"
     },
     "make-appointment": {
       "new-requests": "Yangi so'rovlar",
