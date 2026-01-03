@@ -165,7 +165,7 @@ export function AddNewCardButton({ onClick }: AddNewCardButtonProps) {
 		<button
 			type="button"
 			onClick={onClick}
-			className="w-full bg-gray-100 dark:bg-gray-800 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700 hover:border-primary transition-all cursor-pointer"
+			className="w-full bg-gray-100 dark:bg-gray-800 rounded-2xl p-5 min-h-48 flex items-center justify-center border-2 border-dashed border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700 hover:border-primary transition-all cursor-pointer"
 		>
 			<p className="text-primary dark:text-primary/90 font-medium font-montserrat text-lg">
 				{t("landing-parts.doctor-profile.call-dialog.add-new-card")}

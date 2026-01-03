@@ -12,6 +12,7 @@ import { useClipboard } from "../../../hooks/use-copy";
 import { cn } from "../../../lib/utils";
 import { getCardsImagePath } from "../../../pages/client-dashboard/credit-cards";
 import { AddNewCardButton } from "../../../pages/main-landing/pages/specialist-profile/_components/_shared";
+import { IncomeCallService } from "../../../services/_authenticated/income-call";
 import {
 	type CreditCard,
 	CreditCardsAPI,
@@ -28,6 +29,7 @@ import {
 } from "../../ui/carousel";
 import { Dialog, DialogClose, DialogContent } from "../../ui/dialog";
 import CallPopup from "../call-popup";
+import { TopUpDialog } from "../transfer-money-modal";
 
 interface Props {
 	readonly specialties: Partial<Doctor>;
@@ -37,13 +39,15 @@ interface Props {
 	};
 }
 
+const { useIsReadyToCall } = new IncomeCallService();
+
 export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	const { t } = useTranslation();
 	const creditCardsApi = new CreditCardsAPI();
 	const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
 	const cards = cardsResponse?.data || [];
 
-	console.log(cards);
+	const { mutateAsync } = useIsReadyToCall();
 
 	const [showCallPopup, setShowCallPopup] = useState(false);
 	const [audio] = useState(new Audio(outgoingCallRingtone));
@@ -178,7 +182,6 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		e.preventDefault();
 		setIsTopUpDialogOpen(true);
 	}
-
 	return (
 		<>
 			<Dialog onOpenChange={dialogValues.setOpen} open={dialogValues.open}>
@@ -272,7 +275,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 							className="w-full"
 							opts={{ align: "start" }}
 						>
-							<CarouselContent className="-ml-2 h-[200px]">
+							<CarouselContent className="-ml-2">
 								{cards.map((card) => {
 									const imageURL = getCardsImagePath(card?.image);
 									return (
@@ -414,6 +417,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 					onStartCall={() => onStartCall()}
 				/>
 			)}
+
+			<TopUpDialog open={topUpDialogOpen} onOpenChange={setIsTopUpDialogOpen} />
 		</>
 	);
 }

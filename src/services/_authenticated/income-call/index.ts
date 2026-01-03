@@ -7,7 +7,7 @@ interface isReadyToCallParams {
 }
 
 export class IncomeCallService {
-	public static async isReadyToCall(
+	public async isReadyToCall(
 		params: isReadyToCallParams,
 	): Promise<DoctorAvailabilityResponse> {
 		const res = await apiConfig.post(`/readyToCall`, params);
@@ -16,8 +16,7 @@ export class IncomeCallService {
 
 	public useIsReadyToCall() {
 		return useMutation({
-			mutationFn: (params: isReadyToCallParams) =>
-				IncomeCallService.isReadyToCall(params),
+			mutationFn: (params: isReadyToCallParams) => this.isReadyToCall(params),
 			mutationKey: ["is-ready-to-call"],
 		});
 	}
