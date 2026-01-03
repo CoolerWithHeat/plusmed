@@ -10,14 +10,20 @@ import { renderRoutes } from "@/utils/auth/route-renderer";
 import { checkingRoutesByRoute } from "@/utils/checking-route-by-role";
 import { useEffect } from "react";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { ClientFetcherEnum } from "../enums/client-fetcher-type";
+import { AuthCheck } from "../services/auth/check";
 
 const { getLoggedInUser, setLoggedInUser } = new AuthService();
+
+const { useCheck } = new AuthCheck();
 
 export function RouterProvider() {
 	const user = getLoggedInUser();
 	const {
 		auth: { setUser, accessToken },
 	} = useAuthStore();
+
+	const { mutateAsync: checkDeviceStatus } = useCheck();
 
 	useEffect(() => {
 		if (!user) {
@@ -28,6 +34,15 @@ export function RouterProvider() {
 		}
 		setUser(user);
 	}, [accessToken]);
+
+	useEffect(() => {
+		if (!user && accessToken) return;
+
+		checkDeviceStatus({
+			platform: ClientFetcherEnum.web,
+			userAgent: window.navigator.userAgent,
+		});
+	}, [user, accessToken]);
 
 	const accessByRole = checkingRoutesByRoute(applicationRoutes);
 
