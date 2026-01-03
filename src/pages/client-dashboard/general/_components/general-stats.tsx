@@ -10,11 +10,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthCheck } from "../../../../services/auth/check";
 import { useAuthStore } from "../../../../stores/auth-store";
 
-const { saveUserInfo } = new TempRegisteredUserStorage();
+const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 const { useGetDoctorProfile } = new AuthCheck();
 
 export default function GeneralStats() {
 	const { t } = useTranslation();
+	const loginInfo = getUserInfo();
 	const navigate = useNavigate();
 	const socket = useStompSocket();
 	const {
@@ -59,6 +60,17 @@ export default function GeneralStats() {
 		if (doctorProfile) {
 			setUser({
 				...user,
+				balance: doctorProfile?.data?.balance ?? 0,
+				isOnline: doctorProfile?.data?.isOnline ?? false,
+				sharedUserCount: doctorProfile?.data?.sharedUserCount ?? 0,
+				sharedUserTransactionCount:
+					doctorProfile?.data.sharedUserTransactionCount ?? 0,
+				fullName: doctorProfile?.data?.fullName,
+			});
+
+			saveUserInfo({
+				...user,
+				mobileNumber: loginInfo?.mobileNumber,
 				balance: doctorProfile?.data?.balance ?? 0,
 				isOnline: doctorProfile?.data?.isOnline ?? false,
 				sharedUserCount: doctorProfile?.data?.sharedUserCount ?? 0,

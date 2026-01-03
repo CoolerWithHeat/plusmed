@@ -8,3 +8,5 @@ export enum CallTypes {
 	arrivedCall = "ARRIVED_CALL",
 	joinedJitsi = "JOINED_JITSI",
 }
+
+export const DOCTOR_TO_DOCTOR = "DOCTOR_TO_DOCTOR";

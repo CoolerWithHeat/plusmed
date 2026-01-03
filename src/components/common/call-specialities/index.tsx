@@ -1,15 +1,18 @@
 import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
+import { useQueryClient } from "@tanstack/react-query";
 import { Phone, Star, X } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LANGUAGES } from "../../../constants/locale";
+import { CallTypes, DOCTOR_TO_DOCTOR } from "../../../enums/call-types";
+import { useStompSocket } from "../../../hooks/socket/use-general-socket";
+import { IncomeCallService } from "../../../services/_authenticated/income-call";
+import type { DoctorAvailabilityResponse } from "../../../types/_authenticated/call";
 import type { Doctor } from "../../../types/doctor";
 import { Button } from "../../ui/button";
 import { Dialog, DialogClose, DialogContent } from "../../ui/dialog";
 import CallPopup from "../call-popup";
-
-// import { CallTypes } from "../../../enums/call-types";
 
 interface Props {
 	readonly specialties: Partial<Doctor>;
@@ -19,17 +22,52 @@ interface Props {
 	};
 }
 
+const { useIsReadyToCall } = new IncomeCallService();
+
 export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	const { t } = useTranslation();
 	const [showCallPopup, setShowCallPopup] = useState(false);
 	const [audio] = useState(new Audio(outgoingCallRingtone));
 	const [readyStatus, setReadyStatus] = useState(false);
+	const { client } = useStompSocket();
+	const [card, setCard] = useState(null);
+	const queryClient = useQueryClient();
+
+	const { mutateAsync, isPending } = useIsReadyToCall();
 
 	const doctorLanguages = LANGUAGES.filter((lang) =>
 		specialties?.consultationLanguages?.some((docLang) =>
 			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
 		),
 	);
+
+	const handleDoctorAvailability = (response: DoctorAvailabilityResponse) => {
+		if (!response || !response.readyToCall) {
+			setReadyStatus(false);
+			return;
+		}
+
+		if (
+			response.readyToCall &&
+			response.scheduleCall &&
+			response?.appointmentId
+		) {
+			const content = JSON.stringify({
+				action: CallTypes.startCall,
+				appointmentId: response.appointmentId,
+			});
+
+			setReadyStatus(true);
+			client?.publish({
+				destination: "/encounter",
+				body: content,
+			});
+		}
+
+		if (response.readyToCall && !response.scheduleCall) {
+			setReadyStatus(true);
+		}
+	};
 
 	const rating = specialties?.rating || 4.5;
 
@@ -53,8 +91,33 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	};
 
 	function onStartCall() {
+		const content = JSON.stringify({
+			action: CallTypes.startCall,
+			patientId: specialties?.patientId,
+			doctorId: specialties.id as number,
+			cardId: card.id,
+			instantWithdrawal: readyStatus,
+			type: DOCTOR_TO_DOCTOR,
+		});
+
+		client?.publish({
+			destination: "/instantencounter",
+			body: content,
+		});
+
 		audio.play();
+		audio.loop = true;
 	}
+
+	useEffect(() => {
+		return () => {
+			audio.pause();
+			queryClient.removeQueries({
+				exact: true,
+				queryKey: ["isReadyToCall"],
+			});
+		};
+	}, []);
 
 	return (
 		<>

@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import type { DoctorAvailabilityResponse } from "../../../types/_authenticated/call";
 import { apiConfig } from "../../axios";
 
 interface isReadyToCallParams {
@@ -6,7 +7,9 @@ interface isReadyToCallParams {
 }
 
 export class IncomeCallService {
-	public static async isReadyToCall(params: isReadyToCallParams) {
+	public static async isReadyToCall(
+		params: isReadyToCallParams,
+	): Promise<DoctorAvailabilityResponse> {
 		const res = await apiConfig.post(`/readyToCall`, params);
 		return res.data;
 	}
