@@ -3,19 +3,27 @@ import { DoctorStatus } from "@/enums/doctor-status";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { Pen } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
+import { AuthCheck } from "../../../../services/auth/check";
+import { useAuthStore } from "../../../../stores/auth-store";
 
-const { getUserInfo, saveUserInfo } = new TempRegisteredUserStorage();
+const { saveUserInfo } = new TempRegisteredUserStorage();
+const { useGetDoctorProfile } = new AuthCheck();
 
 export default function GeneralStats() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const socket = useStompSocket();
-	const [doctorStatus, setDoctorStatus] = useState(false);
-	const user = getUserInfo();
+	const {
+		auth: { setUser, user },
+	} = useAuthStore();
+	const isDoctor = user?.role === "doctor";
+
+	const [doctorStatus, setDoctorStatus] = useState(user?.isOnline || false);
+	const { data: doctorProfile } = useGetDoctorProfile(isDoctor);
 
 	function handleDoctorStatusChange(open: boolean) {
 		if (!socket.client) {
@@ -39,6 +47,20 @@ export default function GeneralStats() {
 			}),
 		});
 	}
+
+	useEffect(() => {
+		if (doctorProfile) {
+			setUser({
+				...user,
+				balance: doctorProfile?.data?.balance as number,
+				isOnline: doctorProfile?.data?.isOnline as boolean,
+				sharedUserCount: doctorProfile?.data?.sharedUserCount as number,
+				sharedUserTransactionCount: doctorProfile?.data
+					.sharedUserTransactionCount as number,
+				fullName: doctorProfile?.data?.fullName,
+			});
+		}
+	}, [doctorProfile]);
 
 	return (
 		<div className="flex flex-col w-200 space-y-1">

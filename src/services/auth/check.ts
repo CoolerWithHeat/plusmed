@@ -1,5 +1,7 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import type { ApiResponse } from "../../api-response";
 import type { ClientFetcherEnum } from "../../enums/client-fetcher-type";
+import type { Doctor } from "../../types/doctor";
 import { apiConfig } from "../axios";
 
 interface AuthCheckRequest {
@@ -18,6 +20,20 @@ export class AuthCheck {
 		return useMutation({
 			mutationKey: ["auth-check"],
 			mutationFn: (params: AuthCheckRequest) => AuthCheck.check(params),
+		});
+	}
+
+	public static async getDoctorProfile() {
+		const response = await apiConfig.get(`/doctor`);
+		const data = await response.data;
+		return data;
+	}
+
+	public useGetDoctorProfile(isDoctor: boolean) {
+		return useQuery<ApiResponse<Doctor>>({
+			queryKey: ["doctor-profile"],
+			queryFn: () => AuthCheck.getDoctorProfile(),
+			enabled: isDoctor,
 		});
 	}
 }

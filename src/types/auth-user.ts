@@ -65,4 +65,6 @@ export interface UserInfo {
 
 	sharedUserCount: number;
 	sharedUserTransactionCount: number;
+
+	balance?: number;
 }
