@@ -27,6 +27,7 @@ export default function DoctorsPage() {
 	const [searchQuery, setSearchQuery] = useState<string>("");
 	const { mutateAsync: isReadyToCall, isPending: isReadyToCallPending } =
 		useIsReadyToCall();
+
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,
 		500,
