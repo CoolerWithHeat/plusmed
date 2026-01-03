@@ -22,8 +22,8 @@ export default function GeneralStats() {
 	} = useAuthStore();
 	const isDoctor = user?.role === "doctor";
 
-	const [doctorStatus, setDoctorStatus] = useState(user?.isOnline || false);
 	const { data: doctorProfile } = useGetDoctorProfile(isDoctor);
+	const [doctorStatus, setDoctorStatus] = useState(user?.isOnline || false);
 
 	function handleDoctorStatusChange(open: boolean) {
 		if (!socket.client) {
@@ -46,17 +46,24 @@ export default function GeneralStats() {
 				doctorId: user?.id,
 			}),
 		});
+
+		setUser({
+			...user,
+			isOnline: open,
+			sharedUserCount: user?.sharedUserCount ?? 0,
+			sharedUserTransactionCount: user?.sharedUserTransactionCount ?? 0,
+		});
 	}
 
 	useEffect(() => {
 		if (doctorProfile) {
 			setUser({
 				...user,
-				balance: doctorProfile?.data?.balance as number,
-				isOnline: doctorProfile?.data?.isOnline as boolean,
-				sharedUserCount: doctorProfile?.data?.sharedUserCount as number,
-				sharedUserTransactionCount: doctorProfile?.data
-					.sharedUserTransactionCount as number,
+				balance: doctorProfile?.data?.balance ?? 0,
+				isOnline: doctorProfile?.data?.isOnline ?? false,
+				sharedUserCount: doctorProfile?.data?.sharedUserCount ?? 0,
+				sharedUserTransactionCount:
+					doctorProfile?.data.sharedUserTransactionCount ?? 0,
 				fullName: doctorProfile?.data?.fullName,
 			});
 		}
@@ -91,6 +98,7 @@ export default function GeneralStats() {
 					<Switch
 						id="doctor-status"
 						checked={doctorStatus}
+						defaultChecked={user?.isOnline || false}
 						onCheckedChange={(open) => handleDoctorStatusChange(open)}
 					/>
 					<Label

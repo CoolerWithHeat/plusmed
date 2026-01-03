@@ -41,6 +41,8 @@ export interface Doctor {
 	sharedUserCount: number;
 	sharedUserTransactionCount: number;
 	balance: number;
+	dob: string;
+	email: string;
 }
 
 // For better type safety with known values:
