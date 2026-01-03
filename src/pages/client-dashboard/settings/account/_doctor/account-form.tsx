@@ -64,6 +64,7 @@ export function DoctorAccountForm() {
 			mobileNumber: user?.mobileNumber,
 			dob: user?.dob ? new Date(user.dob) : undefined,
 			profileImageUrl: user?.profileImageUrl,
+			gender: user?.gender === 0 ? "male" : "female",
 		},
 	});
 
