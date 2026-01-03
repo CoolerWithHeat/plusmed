@@ -11,7 +11,7 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { FeedbacksService } from "@/services/_authenticated/feedbacks";
 import { AuthService } from "@/services/auth/log-in";
-import type { IFeedback } from "@/types/_authentificated/feedbacks";
+import type { IFeedback } from "@/types/_authenticated/feedbacks";
 import { formatDateLocal } from "@/utils/date-format";
 import { MessageSquareMore, MinusIcon, Star } from "lucide-react";
 import { useEffect, useState } from "react";

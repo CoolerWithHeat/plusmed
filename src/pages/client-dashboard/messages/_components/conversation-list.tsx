@@ -1,33 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { ScrollArea } from "../../../../components";
+import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";
 
-export interface IChat {
-	id: number;
-	name?: string;
-	age?: number;
-	roleName?: "PATIENT" | "DOCTOR" | string;
-
-	type?: "PRIVATE" | "GROUP" | string;
-
-	count?: number; // unread messages
-	lastText?: string;
-	lastConversationTime?: string; // ISO date
-
-	isChatActive?: boolean;
-	isEnoughMoney?: boolean;
-	isOnline?: boolean | null;
-
-	lastSeen?: string | null;
-	imageUrl?: string | null;
-	speciality?: string | null;
-	fee?: number | null;
-	status?: string | null;
-}
-
 interface ConversationListProps {
-	conversations: IChat[];
-	activeId?: string;
+	conversations: ConversationItemType[];
+	activeId?: string | null;
 	onSelect?: (id: string) => void;
 }
 
@@ -48,8 +25,6 @@ export function ConversationList({
 		);
 	}
 
-	console.log("conversations:", conversations);
-
 	return (
 		<div className="flex flex-col h-full bg-card border-r border-border rounded-md">
 			<div className="relative">
@@ -61,7 +36,7 @@ export function ConversationList({
 			</div>
 
 			{/* Conversation List */}
-			<ScrollArea className="flex-1 overflow-y-auto">
+			<div className="flex-1">
 				<div className="py-2">
 					{conversations.map((conversation) => (
 						<ConversationItem
@@ -70,14 +45,20 @@ export function ConversationList({
 							avatar={conversation?.imageUrl as string}
 							lastMessage={conversation?.lastText as string}
 							time={conversation?.lastConversationTime as string}
-							unreadCount={0}
-							isRead={true}
+							unreadCount={conversation?.count}
 							isActive={activeId === String(conversation.id)}
 							onClick={() => onSelect?.(String(conversation.id))}
+							isOnline={conversation?.isOnline ?? false}
+							lastSeen={
+								conversation?.lastSeen ? new Date(conversation.lastSeen) : undefined
+							}
+							isPinned={false}
+							isMuted={false}
+							typing={false}
 						/>
 					))}
 				</div>
-			</ScrollArea>
+			</div>
 		</div>
 	);
 }

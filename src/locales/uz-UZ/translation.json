@@ -1,1643 +1,1651 @@
 {
-  "signOutDialog": {
-    "title": "Chiqish",
-    "description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
-  },
+	"signOutDialog": {
+		"title": "Chiqish",
+		"description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
+	},
 
-  "share": {
-    "title": "Ilovani ulashish",
-    "description": "Ilovani do'stlaringiz va hamkasblaringiz bilan ulashing",
-    "tabs": {
-      "qr": "QR Kod",
-      "link": "Havola"
-    },
-    "warning": {
-      "title": "Muhim eslatma",
-      "deprecated": "Dinamik Havola Xizmati",
-      "deprecatedDescription": "Firebase Dinamik Havolalar xizmati eskirmoqda. Kelajakdagidagi ishlar uchun boshqa yechimlarni ko'rib chiqing."
-    },
-    "qr": {
-      "title": "QR Kodni skanerlang",
-      "description": "Ilovani ochish uchun ushbu kodni skanerlang"
-    },
-    "link": {
-      "title": "Ulashish uchun havola",
-      "description": "Ushbu havolani nusxalab ulashing"
-    },
-    "platforms": {
-      "title": "Ulashish",
-      "whatsapp": "WhatsApp",
-      "telegram": "Telegram",
-      "facebook": "Facebook",
-      "twitter": "Twitter"
-    },
-    "stats": {
-      "connectedUsers": "Ulangan foydalanuvchilar",
-      "appUsers": "Faol foydalanuvchilar"
-    },
-    "button": "Ulashish",
-    "close": "Yopish",
-    "app": "Ilovani ulashish",
-    "copy": "Nusxalash",
-    "copied": {
-      "title": "Nusxalandi!",
-      "description": "Havola buferga nusxalandi"
-    },
-    "download": "QR kodni yuklash",
-    "retry": "Qayta urinish",
-    "generating": "Havola yaratilmoqda...",
-    "error": {
-      "title": "Xatolik",
-      "noUrl": "Ulash uchun havola mavjud emas",
-      "generationFailed": "Ulash havolasini yaratib bo'lmadi",
-      "copyFailed": "Buferga nusxalab bo'lmadi"
-    }
-  },
+	"share": {
+		"title": "Ilovani ulashish",
+		"description": "Ilovani do'stlaringiz va hamkasblaringiz bilan ulashing",
+		"tabs": {
+			"qr": "QR Kod",
+			"link": "Havola"
+		},
+		"warning": {
+			"title": "Muhim eslatma",
+			"deprecated": "Dinamik Havola Xizmati",
+			"deprecatedDescription": "Firebase Dinamik Havolalar xizmati eskirmoqda. Kelajakdagidagi ishlar uchun boshqa yechimlarni ko'rib chiqing."
+		},
+		"qr": {
+			"title": "QR Kodni skanerlang",
+			"description": "Ilovani ochish uchun ushbu kodni skanerlang"
+		},
+		"link": {
+			"title": "Ulashish uchun havola",
+			"description": "Ushbu havolani nusxalab ulashing"
+		},
+		"platforms": {
+			"title": "Ulashish",
+			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
+			"facebook": "Facebook",
+			"twitter": "Twitter"
+		},
+		"stats": {
+			"connectedUsers": "Ulangan foydalanuvchilar",
+			"appUsers": "Faol foydalanuvchilar"
+		},
+		"button": "Ulashish",
+		"close": "Yopish",
+		"app": "Ilovani ulashish",
+		"copy": "Nusxalash",
+		"copied": {
+			"title": "Nusxalandi!",
+			"description": "Havola buferga nusxalandi"
+		},
+		"download": "QR kodni yuklash",
+		"retry": "Qayta urinish",
+		"generating": "Havola yaratilmoqda...",
+		"error": {
+			"title": "Xatolik",
+			"noUrl": "Ulash uchun havola mavjud emas",
+			"generationFailed": "Ulash havolasini yaratib bo'lmadi",
+			"copyFailed": "Buferga nusxalab bo'lmadi"
+		}
+	},
 
-  "navigationLinks": {
-    "home": "Bosh sahifa",
-    "doctors": "Mening shifokorlar",
-    "pharmacies": "Dorixonalar",
-    "clinics": "Klinikalar",
-    "medicines": "Dorilar",
-    "symptoms": "Symptomlar",
-    "news": "Yangiliklar",
-    "users": "Foydalanuvchilar",
-    "general-page": "Bosh sahifa",
-    "credits-cards": "Mening kartalarim",
-    "appointment": "Mening qabullarim",
-    "schedule-appointment": "Qabulga yozilish",
-    "messages": "Xabarlar",
-    "documents": "Mening hujjatlarim",
-    "payment-history": "To'lovlar tarixi",
-    "prescriptions": "Mening retseptlarim",
-    "settings": "Sozlamalar",
-    "feedbacks": "Mening fikrlarim",
-    "my-patients": "Mening bemorlarim"
-  },
-  "breadcrumbs": {
-    "home": "Bosh sahifa",
-    "symptoms": "Alomatlar"
-  },
-  "chatAssistant": {
-    "title": "Plusmed yordamchisi",
-    "greeting": "Salom! Bugun sizga qanday yordam bera olaman?",
-    "userQuestion": "Komponent kutubxonasi haqida savolim bor.",
-    "aiResponse": "Albatta! Men sizga yordam berishdan xursandman. Nima haqida bilmoqchisiz?",
-    "autoResponse": "Bu sizning xabaringizga avtomatik javob.",
-    "placeholder": "Xabaringizni kiriting...",
-    "send": "Yuborish"
-  },
-  "imageCropper": {
-    "error": "Nimadir noto'g'ri ketdi!",
-    "avatarAlt": "Foydalanuvchi avatari",
-    "avatarFallback": "CN",
-    "imageAlt": "Rasmni kesish",
-    "loading": "Yuklanmoqda...",
-    "cancel": "Bekor qilish",
-    "crop": "Kesish"
-  },
-  "pdfViewer": {
-    "tools": "Asboblar",
-    "zoomOut": "Kichraytirish",
-    "zoomIn": "Kattalashtirish",
-    "download": "Yuklab olish",
-    "fullscreen": "To'liq ekran",
-    "previousPage": "Oldingi sahifa",
-    "nextPage": "Keyingi sahifa",
-    "addCommentPlaceholder": "Izoh qo'shish",
-    "cancel": "Bekor qilish",
-    "save": "Saqlash",
-    "addNote": "Eslatma qo'shish",
-    "askAi": "Ai yordamchidan so'rash",
-    "chatWithAi": "AI bilan suhbatlash"
-  },
-  "notesSidebar": {
-    "title": "Eslatmalar",
-    "refreshNotes": "Eslatmalarni yangilash",
-    "closeSidebar": "Yon panelni yopish",
-    "searchPlaceholder": "Eslatmalarni qidirish...",
-    "noNotesFound": "Qidiruvingizga mos eslatma topilmadi",
-    "clearSearch": "Qidiruvni tozalash",
-    "noNotesYet": "Eslatmalar mavjud emas",
-    "addNoteInstruction": "Matnni belgilab eslatma qo'shingiz mumkun",
-    "page": "Sahifa",
-    "deleteNote": "Eslatmani o'chirish"
-  },
-  "emptyContent": {
-    "noDataFound": "Maʼlumotlar roʻyxati topilmadi",
-    "noDataAdded": "Siz hali hech qanday malumot qo'shmagansiz"
-  },
-  "carousel": {
-    "previousSlide": "Oldingi slayd",
-    "nextSlide": "Keyingi slayd"
-  },
-  "credenza": {
-    "dialogContent": "Muloqot oynasi tarkibi",
-    "screenReaderDescription": "Bu ekran o'qish dasturlari uchun yashirin tavsif."
-  },
-  "dialog": {
-    "close": "Yopish"
-  },
-  "clipboard": {
-    "textCopied": "Matn buferga nusxalandi!",
-    "copyFailed": "Matnni nusxalab bo'lmadi. Iltimos, qaytadan urinib ko'ring."
-  },
-  "switchView": {
-    "default": "Standart",
-    "withLabel": "Yorliq bilan",
-    "disabled": "O'chirilgan",
-    "colors": "Ranglar",
-    "sizes": "O'lchamlar",
-    "controlled": "Boshqariladigan",
-    "enableFeature": "Funksiyani yoqish"
-  },
-  "numberInput": {
-    "title": "Raqam kiritish",
-    "withMinMax": "Minimum = 10 va maksimum = 100 bilan",
-    "enterNumber": "Raqam kiriting",
-    "withSuffixPrefix": "Suffiks va prefiks bilan",
-    "amount": "Miqdor",
-    "withDecimals": "O'nli raqamlar bilan (decimalScale = 2)",
-    "enterDecimalNumber": "O'nli raqam kiriting",
-    "withStepper": "Qadam = 5 bilan",
-    "stepBy5": "5 qadam",
-    "withFormatting": "Minglik ajratuvchi formatlash bilan",
-    "formatting": "Formatlash"
-  },
-  "inputView": {
-    "default": "Standart",
-    "disabled": "O'chirilgan",
-    "withLabel": "Yorliq bilan",
-    "withButton": "Tugma bilan",
-    "withAdornments": "Bezaklar bilan",
-    "withHelperText": "Yordam matni bilan",
-    "withErrorMessage": "Xato xabari bilan",
-    "withForm": "Forma bilan",
-    "fileInput": "Fayl tanlash",
-    "withBackground": "Fon bilan",
-    "rows": "Qatorlar",
-    "controlled": "Boshqariladigan",
-    "email": "Elektron pochta",
-    "emailPlaceholder": "Elektron pochta",
-    "password": "Parol",
-    "passwordPlaceholder": "Parol",
-    "subscribe": "Obuna bo'lish",
-    "logIn": "Kirish",
-    "emailAddress": "Elektron pochta manzili",
-    "neverShareEmail": "Biz sizning elektron pochtangizni hech qachon hech kim bilan bo'lishmizmaymiz.",
-    "invalidEmail": "Bu elektron pochta manzili noto'g'ri.",
-    "enterYourEmail": "Elektron pochtangizni kiriting",
-    "submit": "Yuborish",
-    "profilePicture": "Profil rasmi",
-    "message": "Xabar",
-    "typeYourMessageHere": "Xabaringizni bu yerga yozing.",
-    "messageCopiedToSupport": "Xabaringiz qo'llab-quvvatlash guruhiga yuboriladi."
-  },
-  "maskInput": {
-    "phoneNumber": "Telefon raqami",
-    "enterPhoneNumber": "Telefon raqamingizni kiriting",
-    "enterPhoneWithAreaCode": "Telefon raqamingizni kod bilan kiriting",
-    "birthDate": "Tug'ilgan sana",
-    "enterBirthDate": "Tug'ilgan sanangizni kiriting",
-    "currency": "Valyuta",
-    "currencyPlaceholder": "$0.00",
-    "enterCurrency": "Valyutani kiriting",
-    "currencyGerman": "Valyuta (Nemis)",
-    "euroPlaceholder": "0,00 €",
-    "creditCard": "Kredit karta",
-    "enterCreditCard": "Kredit karta raqamingizni kiriting",
-    "percentage": "Foiz",
-    "percentagePlaceholder": "0.00%",
-    "enterPercentage": "Foizni kiriting",
-    "ratingView": "Reyting ko'rinishi",
-    "default": "Standart"
-  },
-  "general-roles": {
-    "admin": "Admin",
-    "doctor": "Shifokor",
-    "patient": "Bemor",
-    "guest": "Mehmon",
-    "main_doctor": "Asosiy shifokor",
-    "main_nurse": "Asosiy hamshira",
-    "merchant_manager": "Sotuvchi manager",
-    "accountant": "Buxgalter",
-    "monitoring": "Monitoring",
-    "security": "Qo'riqchi"
-  },
-  "tasks": {
-    "updateStatus": "Holatni yangilash",
-    "updatePriority": "Muhimlikni yangilash",
-    "exportTasks": "Vazifalarni eksport qilish",
-    "deleteSelectedTasks": "Tanlangan vazifalarni o'chirish",
-    "updatingStatus": "Holat yangilanmoqda...",
-    "updatingPriority": "Muhimlik yangilanmoqda...",
-    "exportingTasks": "Vazifalar eksport qilinmoqda...",
-    "statusUpdated": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
-    "statusUpdatedPlural": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
-    "priorityUpdated": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
-    "priorityUpdatedPlural": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
-    "exported": "{count} ta vazifa CSV formatida eksport qilindi",
-    "exportedPlural": "{count} ta vazifa CSV formatida eksport qilindi",
-    "error": "Xatolik",
-    "openMenu": "Menyuni ochish",
-    "edit": "Tahrirlash",
-    "makeACopy": "Nusxa yaratish",
-    "favorite": "Sevimliga qo'shish",
-    "labels": "Teglar",
-    "delete": "O'chirish",
-    "filterByTitleOrId": "Sarlavha yoki ID bo'yicha filtrlash...",
-    "status": "Holat",
-    "priority": "Muhimlik",
-    "noResults": "Natija topilmadi.",
-    "confirmWord": "O'CHIRISH",
-    "typeToConfirm": "Tasdiqlash uchun \"{word}\" deb yozing.",
-    "deletingTasks": "Vazifalar o'chirilmoqda...",
-    "deletedTask": "{count} ta vazifa o'chirildi",
-    "deletedTasks": "{count} ta vazifa o'chirildi",
-    "deleteTasksTitle": "{count} ta vazifani o'chirish",
-    "deleteTasksPlural": "{count} ta vazifani o'chirish",
-    "deleteConfirmMessage": "Tanlangan vazifalarni o'chirishni xohlaysizmi?",
-    "actionCannotBeUndone": "Bu amalni bekor qilib bo'lmaydi.",
-    "confirmByTyping": "\"{word}\" deb yozib tasdiqlang:",
-    "typeToConfirmPlaceholder": "Tasdiqlash uchun \"{word}\" deb yozing.",
-    "warning": "Ogohlantirish!",
-    "operationCannotBeRolledBack": "Ehtiyot bo'ling, bu operatsiyani qaytarib bo'lmaydi."
-  },
-  "fileUpload": {
-    "charterRequired": "Ustav (Majburiy)",
-    "dragAndDropReplace": "Sudrab tashlang yoki almashtirish uchun bosing",
-    "uploadFile": "Yuklash ",
-    "aFile": "fayl",
-    "files": "fayllar",
-    "dragAndDrop": "Sudrab tashlang yoki yuklash uchun bosing",
-    "accepts": "Qabul qiladi",
-    "between": "orasida",
-    "and": "va",
-    "atLeast": "kamida",
-    "lessThan": "dan kam",
-    "more": "yana"
-  },
-  "actions": {
-    "login": "Kirish",
-    "sign-up": "Roʻyxatdan oʻtish"
-  },
-  "common": {
-    "loading": "Yuklanmoqda...",
-    "cancel": "Bekor qilish",
-    "delete": "O'chirish",
-    "back": "Orqaga",
-    "continue": "Davom etish",
-    "confirm": "Tasdiqlash",
-    "close": "Yopish",
-    "signOut": "Chiqish",
-    "user": "Foydalanuvchi",
-    "leader": "Lider",
-    "actions": "Amallar",
-    "yil": "yil",
-    "copied": "Buferga nusxalandi",
-    "processing": "Qayta ishlanmoqda...",
-    "yes": "Ha",
-    "no": "Yo'q",
-    "openMenu": "Menyuni ochish",
-    "navigationMenu": "Navigatsiya menyusi",
-    "navigationDescription": "Siz havolalar ustiga bosish orqali bu erda harakat qilishingiz mumkin",
-    "more": "Ko'proq",
-    "dataTable": {
-      "selected": "tanlangan",
-      "clearSelection": "Tanlovni tozalash",
-      "bulkActionsAvailable": "Ommaviy amallar paneli mavjud",
-      "asc": "O'sish tartibida",
-      "desc": "Kamayish tartibida",
-      "hide": "Yashirish",
-      "noResults": "Natijalar topilmadi.",
-      "clearFilters": "Filtrlarni tozalash",
-      "page": "Sahifa",
-      "of": "dan",
-      "rowsPerPage": "Sahifadagi qatorlar",
-      "goToFirstPage": "Birinchi sahifaga o'tish",
-      "goToPreviousPage": "Oldingi sahifaga o'tish",
-      "goToPage": "Sahifaga o'tish",
-      "goToNextPage": "Keyingi sahifaga o'tish",
-      "goToLastPage": "Oxirgi sahifaga o'tish",
-      "filter": "Filtr...",
-      "reset": "Qayta tiklash",
-      "view": "Ko'rinish",
-      "toggleColumns": "Ustunlarni almashtirish"
-    },
-    "months": {
-      "jan": "Yan",
-      "feb": "Fev",
-      "mar": "Mar",
-      "apr": "Apr",
-      "may": "May",
-      "jun": "Iyun",
-      "jul": "Iyul",
-      "aug": "Avg",
-      "sep": "Sen",
-      "oct": "Okt",
-      "nov": "Noy",
-      "dec": "Dek"
-    },
-    "days": {
-      "sun": "Yak",
-      "mon": "Dush",
-      "tue": "Sesh",
-      "wed": "Chor",
-      "thu": "Pay",
-      "fri": "Jum",
-      "sat": "Shan"
-    },
-    "search": {},
-    "filter": {
-      "filterDrawerTitle": "Filtrlar",
-      "specialistsRefiner": "Mutaxassislar filtrini sozlash",
-      "byRating": "Reyting bo'yicha",
-      "byPrice": "Narx bo'yicha",
-      "byExperience": "Tajriba ",
-      "selectExperience": "Tajriba tanlang",
-      "SelectExperience": " Tajriba tanlang",
-      "byReview": "Sharhlar bo'yicha",
-      "consultationPrice": "Konsultatsiya narxi (1 daqiqa / UZS)",
-      "consultationType": "Konsultatsiya turi",
-      "offline": "Offline",
-      "online": "Online",
-      "doctorRating": "Shifokor reytingi",
-      "clearAll": "Barchasini tozalash",
-      "clearSelection": "Tanlashni bekor qilish",
-      "apply": "Qo'llash",
-      "noYetExprience": "Hech qanday tajriba yo'q"
-    },
-    "year": "yil",
-    "emptyStates": {
-      "news": {
-        "title": "Yangiliklar yo'q",
-        "description": "Hozirda ko'rsatish uchun yangiliklar mavjud emas. Iltimos, keyinroq tekshiring."
-      }
-    }
-  },
-  "layout": {
-    "footer": {
-      "mail": "Pochta",
-      "technical-support": "Texnik yordam",
-      "address": "Manzil",
-      "address-description": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A, Mo'jal: Mehmonxona GARNET",
-      "working-hours": "Ish vaqti",
-      "weekdays": "Dushanba-Juma",
-      "navigation-1-subtitle": "Navigatsiya",
-      "main-page": "Bosh sahifa",
-      "login": "Kirish",
-      "contacts": "Kontaktlar",
-      "company-registration": "Kompaniya ro'yxatdan o'tish",
-      "navigation-2-subtitle": "Bemorlar uchun",
-      "doctors": "Shifokorlar",
-      "pharmacies": "Dorixonalar",
-      "clinics": "Klinikalar",
-      "medicines": "Dorilar",
-      "symptoms": "Semptomlar",
-      "treatments": "Muolajalar",
-      "news": "Yangiliklar",
-      "navigation-3-subtitle": "Foydalanish qoidalari",
-      "privacy-policy": "Maxfiylik siyosati",
-      "doctors-public-offer": "Shifokor ommaviy ofertasi",
-      "patients-public-offer": "Bemor ommaviy ofertasi",
-      "description": "Saytga tagdim etilgan ma'lumotlar bemorga tashxis qo'yish va davolash uchun ishlatilishi mumkin emas va shifokorning o'rnini bosa olmaydi.",
-      "copyright": "Barcha huquqlar himoyalangan."
-    }
-  },
-  "landing-parts": {
-    "hero": {
-      "title": "Zamonaviy Tibbiyot Sizning Qo'lingizda",
-      "description": "Mutaxassislar bilan Internet orqali videoqo'ng'iroq formatida to'g'ridan-to'g'ri bog'lanish imkoniyati. Xuddi an'anaviy qabuldagidek, yuzma-yuz muloqot qiling.",
-      "cta": "Shifokor qabuliga yozilish"
-    },
-    "specialists-carousel": {
-      "title": "Sizni nima bezovta qiladi?",
-      "diabetes": "Irsiy kasallik",
-      "heart": "Yurakdagi muammolar",
-      "skin": "Teri kasalliklari",
-      "gynecological": "Ginekologik muammolar",
-      "headache": "Bosh og'rig'i",
-      "lung": "O'pka kasalligi",
-      "hormonal": " Gormonal kasalliklar",
-      "tooth": "Tish og'rig'i",
-      "sugary-diabetes": "Qandli diabet"
-    },
-    "faq": {
-      "title": "Tez-tez so'raladigan savollar",
-      "aboutPlusMed": {
-        "question": "PlusMed bu klinikami?",
-        "answer": "Yo‘q, bu internet orqali – chat yoki videomuloqot orqali tibbiy xizmatlar va shifokorlar maslahatlarini masofadan yetkazib berish uchun platforma."
-      },
-      "onlineConsultation": {
-        "question": "Onlayn tibbiy konsultatsiya nima?",
-        "description": "Onlayn tibbiy konsultatsiya - bu Play Market yoki AppStore orqali telefoningizga yuklab olinadigan yangi xizmat.",
-        "details": "PlusMed ilovasidan foydalanib, uyingizdan chiqmasdan turib, O'zbekiston va xorijiy mamlakatlardagi klinika shifokorlarining onlayn videokonsultatsiyasini olishingiz mumkin!",
-        "doctorProcess": "Agar o'zingizni yomon his qilsangiz, shifokor kasallik haqida so'raydi va aniq tavsiyalar beradi: qanday analizlar topshirish, qaysi mutaxassis bilan bog'lanish, shifokorga tashrif buyurishdan oldin nimalarga tayyorlash kerak.",
-        "documents": "Agar qo'lingizda oldingi tekshiruv natijalari yoki boshqa tibbiy hujjatlar bo'lsa, shifokor ko‘rib chiqib yordam beradi."
-      },
-      "howToGetConsultation": {
-        "question": "Shifokordan qanday qilib onlayn konsultatsiya olish mumkin?",
-        "methods": {
-          "instant": {
-            "title": "1-usul: Darhol onlayn bo'lgan shifokor",
-            "steps": "Onlayn turgan shifokorlardan keraklisini tanlaysiz → profilidagi ikonkani bosasiz → 'Chaqiruv' tugmasini bosasiz → videoqo‘ng‘iroq boshlanadi."
-          },
-          "appointment": {
-            "title": "2-usul: Vaqt belgilash orqali",
-            "steps": "Kerakli shifokor profiliga kirasiz → qulay kun/vaqtni tanlaysiz → qisqacha muammoingizni yozasiz → 'Yuborish' tugmasini bosasiz. Shifokor tasdiqlasa, sizga SMS keladi va belgilangan vaqtda videoqo‘ng‘iroq bo‘ladi."
-          }
-        }
-      },
-      "doctorsInfo": {
-        "question": "Dasturda qanday shifokorlar qatnashadi va maslahat beradi?",
-        "answer": "PlusMed O’zbekiston va chet davlatlaridagi klinikalarning tajribali shifokorlari bilan ishlaydi. Barcha shifokorlar saralash bosqichlari va masofaviy konsultatsiya bo‘yicha o‘quv kursidan o‘tgan."
-      },
-      "pricing": {
-        "question": "PlusMed orqali onlayn konsultatsiya narxi qancha va to‘lov qanday amalga oshiriladi?",
-        "minutePrice": "Har bir shifokor profilida konsultatsiyaning 1 daqiqa narxi ko‘rsatilgan.",
-        "paymentMethod": "PlusMed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to‘ldirib, shifokor bilan suhbat davomiyligiga qarab to‘lov qilasiz.",
-        "importantNote": "Agar to‘lovni PlusMed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to‘lov oladi."
-      },
-      "availability": {
-        "question": "Platforma qaysi hududlarda ishlaydi?",
-        "answer": "Dunyoning istalgan burchagidan murojaat qilishingiz mumkin, buning uchun internetga ulanish va to‘lov imkoniyati bo‘lishi kifoya."
-      }
-    },
-    "terms-of-use": {
-      "doctors-offer": {
-        "offer": {
-          "intro": {
-            "readCarefully": "Ushbu ofertaning matnini diqqat bilan o‘qishingizga qat'iyan iltimos qilamiz...",
-            "disagreeAdvice": "Rozilik bildirmasangiz, PLUSMED tizimi xizmatlaridan foydalanishdan voz kechishingiz shart.",
-            "title": "O'zbekiston tibbiyot xodimlari uchun OFERTA",
-            "purpose": "Hamkorlik shartnomasini tuzish maqsadida shaxsiy ma'lumotlarni qayta ishlashga...",
-            "legalStatus": "Ushbu hujjat PLUSMED tizimi tomonidan berilgan ofertadir...",
-            "companyInfo": "«TeleDoctor» MChJ...",
-            "publicationInfo": "Tanishish www.plusmed.uz veb-saytida joylashtirish orqali amalga oshiriladi.",
-            "lawReference": "Shartnoma O'zbekiston Respublikasining «Shaxsiy ma'lumotlar to‘g‘risida»gi Qonuniga muvofiq ishlab chiqilgan.",
-            "acceptanceDefinition": "Ro'yxatdan o'tish va ma'lumotlarni taqdim etish to'liq va shartsiz qabul qilish hisoblanadi."
-          },
-          "applicantConfirmations": {
-            "dataAccuracy": "Arizachi shaxsiy ma'lumotlarning to'g'riligini tasdiqlaydi...",
-            "riskAcceptance": "Xatolar bilan bog'liq barcha tijorat xavflarini o'z zimmasiga oladi..."
-          },
-          "definitions": {
-            "serviceXmed": "PLUSMED Xizmati — dasturiy-apparat majmuasi...",
-            "applicant": "Arizachi — ish joyi va tegishli hujjatlarga ega bo'lgan tibbiyot xodimi."
-          },
-          "subject": {
-            "title": "SHARTNOMA MAVZUSI",
-            "obligation": "Arizachi shaxsiy ma'lumotlarni taqdim etadi, Kompaniya — ko'rib chiqadi va hamkorlikni taklif qiladi."
-          },
-          "rightsAndDuties": {
-            "applicant": {
-              "title": "Arizachining huquq va majburiyatlari",
-              "readOffer": "Shartnoma tuzishdan oldin shartlarni o'qish.",
-              "accurateInfo": "To'g'ri va haqiqiy ma'lumotlarni ko'rsatish.",
-              "consentToProcessing": "Shaxsiy ma'lumotlarni qayta ishlashga rozilik berish.",
-              "uploadDocuments": "Hujjatlarning asl nusxalarining rangli skanerlarini taqdim etish.",
-              "dismissalNotice": "Ishdan bo'shatilganda PLUSMED ga 3 kun ichida xabar berish.",
-              "workplaceUpdate": "Har 6 oyda ish joyidan olingan ma'lumotnomani yuklash.",
-              "specialistStatus": "«Mutaxassis» maqomini olish maslahat berish uchun xizmatdan foydalanish huquqini beradi."
-            },
-            "company": {
-              "title": "Kompaniyaning huquq va majburiyatlari",
-              "processData": "Ma'lumotlarni 10 ish kuni ichida qayta ishlash.",
-              "notifyDecision": "PLUSMED/SMS/Email orqali xabar berish.",
-              "rightToRefuse": "Kompaniya izohsiz rad etish huquqiga ega.",
-              "notResponsible": "Kompaniya mutaxassis xizmatlarining sifatiga javobgar emas.",
-              "approveApplicant": "Tasdiqlanganda elektron shartnoma taqdim etish."
-            }
-          },
-          "confidentiality": {
-            "title": "MAXFIYLIK",
-            "keepSecret": "Kompaniya ma'lumotlarni maxfiy saqlashni majburiyatini oladi.",
-            "thirdPartyTransfer": "Uchinchi shaxslarga o'tkazish — faqat arizachining roziligi bilan.",
-            "mutualConfidentiality": "Ikkala tomon ham maxfiylikni saqlashni majburiyatini oladi."
-          },
-          "liability": {
-            "title": "TOMONLARNING JAVOBGARLIGI",
-            "lawReference": "Javobgarlik O'zbekiston Respublikasi qonunchiligi bilan belgilanadi."
-          },
-          "forceMajeure": {
-            "title": "KUCH-MAYOR (FORCE-MAJEURE)",
-            "definition": "Tomonlar kuch mayor holatlari yuzaga kelganda javobgar bo'lmaydi.",
-            "delay": "Bajarish muddatlari bunday holatlar davomida uzaytiriladi.",
-            "notice": "Tomon ikkinchi tomonga 3 kun ichida xabar berishi shart."
-          },
-          "otherConditions": {
-            "title": "BOSHQA SHARTLAR",
-            "publicContract": "Shartnoma ochiq va veb-saytda joylashgan.",
-            "conclusionProcedure": "Kirish qismida tavsiflangan tartibda tuziladi.",
-            "duration": "Shartnoma muddatsiz, 3 ish kuni oldindan ogohlantirish bilan bekor qilinadi.",
-            "attachments": "Qo'shimcha bitimlar ajralmas qism hisoblanadi.",
-            "disputeNegotiation": "Nizolar muzokaralar orqali hal qilinadi.",
-            "courtProcedure": "Hal qilinmasa — sud tartibida ko'rib chiqiladi.",
-            "claimPeriod": "Da'volarni ko'rib chiqish muddati — 15 ish kuni."
-          }
-        }
-      },
-      "patient-public-offer": {
-        "title": "Bemorlar uchun ommaviy oferta",
-        "introduction": {
-          "readCarefully": "Ushbu oferta matnini diqqat bilan o'qishingiz so'raladi, agar biron-bir bandiga rozi bo'lmasangiz, PlusMed tizimida taklif etilayotgan xizmatlardan foydalanishdan voz kechishingiz tavsiya etiladi.",
-          "agreementTitle": "Tavsiya xarakteridagi tibbiy xizmatlarni olish uchun PlusMed xizmatidan pullik foydalanish shartnomasi — O F E R T A",
-          "legalStatus": "Ushbu hujjat tegishli yuridik kuchga ega bo'lgan ommaviy oferta bo'lib, PlusMed xizmatidan foydalanish qoidalarini tartibga soladi, TeleDoctor MChJ nomidan, cheksiz shaxslarga, keyinroq tavsiflangan shartlarda PlusMed xizmati orqali tavsiya xarakteridagi tibbiy xizmatlarni ko'rsatish uchun Shartnoma tuzish niyati to'g'risida.",
-          "parties": "Shartnoma tomonlari TeleDoctor MChJ va sog'liq muammosini hal qilish uchun yo'nalish/maslahat/xulosaga murojaat qilgan jismoniy shaxs, o'z manfaatlari yoki uchinchi shaxs manfaatlarida (keyingi o'rinlarda «Bemor»).",
-          "publication": "Foydalanuvchini oferta bilan tanishtirilishi uning amaldagi versiyasini Saytda joylashtirish orqali amalga oshiriladi: www.plusmed.uz",
-          "acceptance": "Ushbu Oferta shartlarini to'liq va so'zsiz qabul qilish Foydalanuvchi tomonidan quyidagi harakatlarni amalga oshirish hisoblanadi: Saytda ro'yxatdan o'tish, kompaniyaning maxfiylik siyosati bilan birga ushbu oferta shartlariga rozilik belgilarini qo'yish. Mutaxassis bilan maslahatlashish holatida — PlusMed Xizmatlari uchun oldindan to'lov kiritish.",
-          "conclusion": "Shartnoma tomonlar o'rtasida shartnomaning barcha muhim shartlari bo'yicha kelishuvga erishilgan taqdirda tuzilgan hisoblanadi. Shartnoma PlusMed Xizmatlariga murojaat qilgan taqdirda har bir foydalanuvchi bilan tuziladi."
-        },
-        "userObligations": {
-          "title": "Foydalanuvchi majburiyatlari",
-          "capacity": "O'zining huquqi va layoqatliligini tasdiqlaydi va unga yuklatilgan majburiyatlar uchun javobgarlikni anglaydi.",
-          "dataAccuracy": "O'zining shaxsiy ma'lumotlari va ularning to'g'riligini tasdiqlaydi.",
-          "commercialRisks": "Shartnoma bo'yicha to'lov bilan bog'liq tijorat xavflarini o'z zimmasiga oladi.",
-          "ageRestrictions": "Yosh chegaralari bilan tanish (18 yoshgacha ota-onalar/vasiylar orqali murojaat).",
-          "respectfulTreatment": "Shifokorga hurmatli munosabatda bo'lishni saqlaydi.",
-          "speechEtiquette": "Nutq odob-axloq qoidalariga rioya qiladi.",
-          "dressCode": "Onlayn-maslahatda kiyim-kechak qoidalariga rioya qiladi."
-        },
-        "serviceProvision": {
-          "informedConsent": "Foydalanuvchiga xizmat ko'rsatish elektron hujjat shaklida tavsiya xarakteridagi maslahatlarga xabardor qilingan ixtiyoriy rozilik rasmiylashtirilgan taqdirda amalga oshiriladi.",
-          "anonymousConsultation": "Foydalanuvchi teletibbiyot texnologiyalaridan foydalangan holda anonim pullik tavsiya xarakteridagi boshlang'ich maslahat olishi mumkin. Xizmatlarni anonim olish tartibi Shaxsiy kabinetda mavjud.",
-          "communicationConsent": "Foydalanuvchi SMS va Email orqali axborot va reklama xabarlarini olishga rozilik beradi.",
-          "offerChanges": "Foydalanuvchi oferta PlusMed tomonidan bir tomonlama SMS yoki www.plusmed.uz sayti orqali xabarnoma bilan 30 kundan kechiktirmay o'zgartirilishi mumkinligiga rozi bo'ladi."
-        },
-        "definitions": {
-          "title": "1. Tavsiya xarakteridagi tibbiy xizmatlarni olish shartnomasi",
-          "intro": "Ushbu Shartnoma maqsadlari uchun quyidagi tushunchalar qo'llaniladi:",
-          "telemedicineService": "PlusMed Teletibbiyot xizmati — tavsiya xarakteridagi maslahat tibbiy xizmatlarini ko'rsatish uchun platforma.",
-          "service": "Xizmat — shifokorning o'z vakolatiga kiradigan masalalar bo'yicha og'zaki yoki yozma maslahati.",
-          "patient": "Bemor — xizmatlarni oladigan jismoniy shaxs.",
-          "user": "Foydalanuvchi — PlusMed xizmati bilan shartnoma tuzuvchi shaxs.",
-          "doctor": "Shifokor — oliy tibbiy ma'lumotga ega bo'lgan, tavsiya xarakteridagi xizmatlarni ko'rsatuvchi shaxs."
-        },
-        "subject": {
-          "title": "2. Shartnoma predmeti",
-          "mainObligation": "Shifokor tavsiya xarakteridagi og'zaki yoki yozma maslahatlashish bo'yicha pullik boshlang'ich xizmatlarni ko'rsatishni o'z zimmasiga oladi. Foydalanuvchi shartnomaga muvofiq xizmatlar uchun to'laydi.",
-          "serviceDelivery": "Shifokorlar PlusMed yordamida masofadan turib xizmat ko'rsatadilar. Foydalanuvchi xizmatlar uchun to'lov qilish uchun kartadan mablag' yechib olinishiga rozilik beradi. Maslahat tavsiya xarakterida bo'lib, mustaqil davolash harakatlari uchun javobgarlik foydalanuvchi zimmasida."
-        },
-        "serviceConditions": {
-          "title": "3. Xizmatlarni ko'rsatish tartibi va shartlari",
-          "registration": "Xizmatlarni olish uchun foydalanuvchi PlusMed-da ro'yxatdan o'tadi. Shifokorlar va xizmatlar narxi to'g'risidagi ma'lumotlar www.plusmed.uz saytida mavjud. Agar foydalanuvchi 7 kun ichida da'vo bildirmasa, xizmat ko'rsatilgan hisoblanadi. Rad etish yoki onlayn bo'lmagan taqdirda — 2-20% jarima qo'llaniladi."
-        },
-        "technicalIssues": {
-          "title": "4. Texnik masalalar",
-          "requirements": "Xizmatlar kamera va mikrofon bilan onlayn ravishda kompyuter, mobil qurilmalar yordamida ko'rsatiladi. Foydalanuvchi uskunaning PlusMed talablariga muvofiqligi uchun javobgardir."
-        },
-        "pricing": {
-          "title": "5. Narx va to'lov tartibi",
-          "cost": "Xizmatlar narxi har bir shifokorning profilida ko'rsatilgan. To'lov TeleDoctor MChJ hisobiga naqdsiz amalga oshiriladi. Xizmat mablag'lar hisobga tushgandan keyin to'langan hisoblanadi."
-        },
-        "rightsAndDuties": {
-          "title": "6. Tomonlarning huquq va majburiyatlari",
-          "plusmedObligations": "PlusMed ishonchli ma'lumotlarni taqdim etishni, hurmatli munosabatni nazorat qilishni va maxfiylikni saqlashni o'z zimmasiga oladi.",
-          "plusmedRights": "PlusMed foydalanuvchidan ma'lumot olish va xizmatlar uchun mukofot olish huquqiga ega.",
-          "userObligations": "Foydalanuvchi xizmatlar uchun to'lashi, sayt qoidalariga rioya qilishi, shartnoma bo'yicha majburiyatlarni bajarishi shart.",
-          "userRights": "Foydalanuvchi xizmatlarni olish, sharh qoldirish va shifokor tavsiyalariga amal qilish huquqiga ega."
-        },
-        "confidentiality": {
-          "title": "7. Maxfiylik",
-          "obligation": "PlusMed bemor haqidagi ma'lumotlarni sir saqlashni o'z zimmasiga oladi, uzatish faqat bemorning roziligi bilan mumkin."
-        },
-        "liability": {
-          "title": "8. Tomonlarning javobgarligi",
-          "doctorLiability": "Shifokorlar xizmatlar sifati uchun javobgardir. PlusMed faqat shifokor va bemor o'rtasidagi onlayn aloqa sifati uchun javob beradi."
-        },
-        "forceMajeure": {
-          "title": "9. Fors-major",
-          "definition": "Hech bir tomon yengib bo'lmaydigan kuch holatlari tufayli majburiyatlarni bajarmaslik uchun javobgar emas. Bajarish muddatlari fors-major davri uchun uzaytiriladi."
-        },
-        "otherConditions": {
-          "title": "10. Boshqa shartlar",
-          "contractNature": "Shartnoma ommaviy bo'lib, muddatsiz amal qiladi, 1 kunlik xabarnoma bilan bekor qilinishi mumkin. Barcha qo'shimcha kelishuvlar ajralmas qism hisoblanadi. Nizolar avval muzokaralar yo'li bilan, keyin sud orqali hal qilinadi."
-        }
-      },
-      "privacyPolicy": {
-        "breadcrumb": "Maxfiylik siyosati",
-        "title": "\"TELEDOCTOR\" MChJ KOMPANIYASINING MAXFIYLIK SIYOSATI",
-        "intro": {
-          "paragraph1": "Ushbu Maxfiylik siyosati internet-platforma va mobil ilova \"PLUSMED\" (keyingi o'rinlarda - Ilova) va www.plusmed.uz sayti (keyingi o'rinlarda - Sayt) foydalanuvchilari - jismoniy shaxslarning ma'lumotlarini to'plash va qayta ishlash tartibining xususiyatlarini belgilaydi. Kompaniya \"TeleDoctor\" MChJ (keyingi o'rinlarda - Operator).",
-          "paragraph2": "Ushbu hujjat (\"Siyosat\") Xizmat/Saytdan foydalanish bo'yicha ommaviy taklifning ajralmas qismidir. Ushbu Siyosat faqat Operator tomonidan foydalanuvchilarning Xizmat/Saytdan foydalanishi natijasida olingan ma'lumotlarga nisbatan qo'llaniladi.",
-          "paragraph3": "Xizmat/Saytdan foydalanganda, foydalanuvchi ushbu Siyosat shartlarini to'liq qabul qiladi va shaxsiy ma'lumotlarni ushbu Siyosatda quyida tavsiflanganidek qayta ishlashga o'zining ixtiyoriy roziligini bildiradi. Foydalanuvchi ushbu Siyosat bilan rozi bo'lmagan taqdirda, foydalanuvchi Xizmat/Saytdan foydalanishdan voz kechish huquqiga ega.",
-          "paragraph4": "Xizmat/Sayt operatori bir tomonlama tartibda ushbu Siyosatga o'zgartirishlar kiritish huquqiga ega bo'lib, bu haqda foydalanuvchini Ilovada yoki Ilovaning axborot xabarlarida (bildirishnomalarida) ko'rsatilgan o'zgarishlarni e'lon qilish orqali 30 kundan kechiktirmay xabardor qiladi."
-        },
-        "section1": {
-          "title": "1. Foydalanuvchilarning olinadigan va foydalaniladigan ma'lumotlari, shuningdek, ulardan foydalanish maqsadlari:",
-          "intro": "Ushbu Maxfiylik siyosati doirasida foydalanuvchi ma'lumotlari deb tushuniladi: foydalanuvchi mustaqil ravishda \"PLUSMED\" ilovasiga kiritadigan shaxsiy ma'lumotlar (F.I.SH, tug'ilgan sana va joy, jins, ro'yxatga olish manzili, elektron pochta manzili, telefon raqami va h.k.) shuningdek, Xizmat/Saytdan foydalanish jarayonida avtomatik uzatiladigan ma'lumotlar, jumladan, lekin cheklanmagan holda: IP-manzil, kirish amalga oshirilayotgan qurilma haqidagi ma'lumotlar va h.k.",
-          "identifiers": {
-            "title": "Identifikatorlar, masalan:",
-            "items": [
-              "Mobil telefon raqamingiz (mamlakat/mobil tarmoq kodini o'z ichiga oladi);",
-              "Shaxsiy ma'lumotlaringiz (masalan, ism, tug'ilgan sana), agar ularni taqdim etgan bo'lsangiz;",
-              "Aloqa ma'lumotlaringiz (masalan, elektron pochta manzili), agar uni taqdim etgan bo'lsangiz;",
-              "Akkauntga kirish ma'lumotlari, masalan, foydalanuvchi nomi va siz tanlagan parol yoki pin-kod, agar mavjud bo'lsa;",
-              "Qurilma identifikatorlari, quyida ta'riflanganidek;",
-              "Fotografiyangiz, agar uni taqdim etgan bo'lsangiz (shu jumladan, avatar va h.k.);",
-              "Qiziqishlaringiz, agar ularni bizga xabar qilishga qaror qilgan bo'lsangiz;",
-              "Telefoningizning manzillar kitobi, ya'ni ismlar, telefon raqamlari va kontaktlar ro'yxatidan tanlanganlar ro'yxati, agar ularga kirishga ruxsat bergan bo'lsangiz;",
-              "O'zbekiston Respublikasi qonunchiligiga ko'ra foydalanuvchi huquqlarini buzmaydigan va cheklamaydigan qo'shimcha ma'lumotlar."
-            ]
-          },
-          "geolocation": {
-            "title": "Geolokatsiya ma'lumotlari:",
-            "general": {
-              "label": "Umumiy ma'lumotlar bo'yicha joylashuv.",
-              "text": "Biz to'plagan IP-manzillar va qo'shimcha ma'lumotlardan (masalan, mintaqaviy telefon kodlari) sizning taxminiy joylashuvingizni (masalan, shahar darajasida) aniqlash uchun foydalanamiz."
-            },
-            "gps": {
-              "label": "GPS-joylashuv.",
-              "text": "Biz GPS-ma'lumotlarni faqat qat'iy belgilangan maqsadlar uchun (quyida ko'rsatilganidek) va faqat sizning ruxsatingiz bilan to'playmiz."
-            }
-          },
-          "purchases": {
-            "title": "Obunalar, mahsulotlar yoki xizmatlarni sotib olish:",
-            "text": "Agar siz ilovamiz yoki veb-saytimiz orqali PlusMed hisobini to'ldirsangiz, biz sizning to'lov ma'lumotlaringizni (masalan, F.I.SH yoki foydalanuvchi nomi, telefon raqami, to'lov usuli), shuningdek, amalga oshirilayotgan operatsiyalar bilan bog'liq ma'lumotlarni (masalan, xarid summasi, xarid sanasi, valyuta, IP-manzil, mamlakat, kredit kartangiz raqamining birinchi va oxirgi 4 raqami) qayta ishlaymiz."
-          },
-          "autoCollected": "Biz qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, Cookie va qurilmani identifikatsiya qilishning boshqa texnologiyalari yordamida to'plangan ma'lumotlar (\"Cookie va kuzatuv texnologiyalari\"):",
-          "autoCollectedItems": [
-            "Veb-saytlarimizga tashrif buyurishda va ilovadan foydalanishda siz foydalangan qurilma identifikatorlari, jumladan, IP-manzil, noyob qurilma identifikatorlari, reklama bilan bog'liq identifikatorlar, MAC-identifikatorlar;",
-            "Tarmoq faolligi haqidagi ma'lumotlar, masalan, Xizmatimizga va veb-saytimizga murojaat qilganingizda jurnal fayllarida saqlanadigan ma'lumotlar, masalan, kirish vaqti va sana belgisi, ko'rilgan sahifalar, IP-manzil, veb-saytimizga yo'naltirilgan sahifalar, xato xabarlari va nosozliklar haqida hisobotlar;",
-            "Xizmatlardan foydalanish bilan bog'liq harakatlar ma'lumotlari, masalan, ulanish holati, sizga yuborilgan xabarlarni olish va ko'rish to'g'risidagi ma'lumotlar, qo'ng'iroq holati, shuningdek, amalga oshirilgan qo'ng'iroqlar, qabul qilingan va yuborilgan xabarlar bilan bog'liq ma'lumotlar, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, Xizmatlardan foydalanish bilan bog'liq shaxsiy afzalliklaringiz (masalan, foydalanish chastotasi va davomiyligi, variantlarni tanlash va h.k.);",
-            "Qurilma haqida boshqa ma'lumotlar, masalan, operatsion tizim, brauzer, brauzer yoki operatsion tizim tili, simsiz tarmoq, mobil operator haqidagi ma'lumotlar."
-          ],
-          "howWeUse": {
-            "title": "Ma'lumotlaringizdan qanday foydalanamiz",
-            "text": "PlusMed sizning shaxsiy ma'lumotlaringizni hisobingizni boshqarish, taklif qilayotgan Xizmatlarimizni sozlash va yaxshilash, to'lovlarni qayta ishlash, marketing kampaniyalarini o'tkazish, foydalanuvchilarni qo'llab-quvvatlash, shuningdek, qonunchilikka muvofiqlik va xavfsizlikni ta'minlash maqsadida sizga taqdim etilayotgan xizmatlar sifatini yaxshilash uchun foydalanadi. Quyida biz shaxsiy ma'lumotlaringizni to'plash va foydalanish maqsadlarini, shuningdek, har bir maqsad uchun foydalanadigan ma'lumotlar turlarini tushuntiramiz."
-          },
-          "authentication": {
-            "title": "Autentifikatsiya va hisoblarni boshqarish:",
-            "intro": "PlusMed sizning turli xil shaxsiy ma'lumotlaringizni PlusMed hisobingizni yaratish va boshqarish uchun foydalanadi, shunda siz ro'yxatdan o'tishingiz, tizimga kirishingiz, faollashtirish va Xizmatlarimizdan foydalanishingiz mumkin, masalan:",
-            "items": [
-              "Hisobingizni autentifikatsiya qilish va tekshirish, shuningdek, sizda hali PlusMed hisobi yo'qligiga ishonch hosil qilish uchun;",
-              "Ilovada kontaktlar ro'yxatingizni sinxronlashtirish uchun (ya'ni, PlusMed interfeysi orqali kontaktlaringizni ko'rsatish uchun, shunda siz ular bilan PlusMed orqali bog'lanishingiz mumkin);",
-              "Profilingizni yaratish, taqdim etgan ma'lumotlaringizga muvofiq PlusMed hisobingizni sozlash (masalan, ism, fotosurat va h.k.) va PlusMed Xizmatlaridan foydalanganingizda bunday ma'lumotlarni profilingizda ko'rsatish uchun."
-            ],
-            "dataUsed": "Ro'yxatdan o'tishda va PlusMed hisobingiz ostida taqdim etilgan yoki to'plangan ma'lumotlar, masalan, identifikatorlar, fotografiyangiz va telefon manzillar kitobi; Taxminiy geolokatsiya ma'lumotlari; Qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, identifikatorlar va qurilmaga tegishli boshqa ma'lumotlar."
-          },
-          "serviceProvision": {
-            "title": "Xizmatlarimizni taqdim etish — aloqa va kontent almashish:",
-            "intro": "PlusMed o'z Xizmatlarini boshqarish va xizmatlarni taqdim etish uchun turli xil shaxsiy ma'lumotlardan foydalanadi, jumladan, aloqa funksiyalaridan, masalan:",
-            "items": [
-              "Tarmoqdagi holatini ko'rsatish uchun;",
-              "Xabarlar yuborishingiz, PlusMed ovozli aloqasidan foydalanishingiz, xabarlarni o'chirishingiz va h.k. uchun;",
-              "Ilovaning boshqa funksiyalaridan foydalanishingiz, jumladan, tezkor bildirishnomalarni olishingiz (masalan, o'tkazib yuborilgan qo'ng'iroqlar haqida) uchun;",
-              "Biz sizning IP-manzilingizdan taxminiy joylashuvingizni aniqlash uchun foydalanamiz, shunda siz faqat ma'lum mamlakatlarda mavjud bo'lgan ba'zi funksiyalardan foydalanishingiz mumkin (masalan, stiker to'plamlari);",
-              "Tibbiy hujjatlaringizni shakllarda joylashtirish, yuborishingiz uchun (masalan, rasmlar, videolar va h.k.);"
-            ],
-            "visibleInfo": "Xizmatlarimizdan foydalanganingizda, PlusMed shifokorlariga siz haqingizda ba'zi ma'lumotlar ko'rinishi mumkin, masalan, siz PlusMed foydalanuvchisi ekanligi, ixtiyoriy ravishda baham ko'rgan kontentingiz, profil ma'lumotlaringiz (sozlamalaringizni hisobga olgan holda), ulanish holatingiz va h.k., bu haqda quyida batafsil tavsiflanadi.",
-            "defaultSettings": "Agar siz sozlamalarni o'zgartirmagan bo'lsangiz:",
-            "visibleItems": [
-              "ismingiz va fotosuratingiz;",
-              "ulanish holatingiz;",
-              "sizga yuborilgan xabarlar qabul qilinganmi va ko'rilganmi;",
-              "Hozirgi vaqtda boshqa abonent bilan qo'ng'iroq holatingiz."
-            ],
-            "doctorVisibility": "Agar siz shifokor bilan muloqot qilsangiz, u kiruvchi va chiquvchi ovozli qo'ng'iroqlar va xabarlar haqidagi ma'lumotlarni ko'rishi mumkin, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, qo'ng'iroq turi (audio/video) va asosiy yoki qo'shimcha qurilmangizda qo'ng'iroqqa javob berganmisiz.",
-            "contactNotification": "PlusMedda ro'yxatdan o'tganingizda, manzillar kitobingizdagi allaqachon PlusMeddan foydalanayotgan kontaktlar sizning ham endi PlusMedda ekanligingiz haqida xabardor qilinishi mumkin.",
-            "publicMessages": "Ommaviy xabarlaringiz: agar siz shifokorlar sharhlarida ma'lumot joylashtirsangiz, u qidiruv orqali har qanday PlusMed foydalanuvchisiga ochiq bo'lishi mumkin.",
-            "addressBookAccess": {
-              "title": "Manzillar kitobiga kirish huquqlari.",
-              "text": "Xizmatdan foydalanganingizda, siz bizga mobil manzillar kitobingizdan kontakt ma'lumotlarini to'plash uchun ruxsat berishingiz mumkin, bu bizga sizni do'stlaringiz va Xizmatning boshqa foydalanuvchilari bilan bog'lashga yordam beradi. Agar siz ushbu qurilmaga Xizmatga kirish uchun ruxsat bersangiz, biz sizni do'stlaringiz bilan Xizmatda bog'lash uchun qurilmangizning manzillar kitobidan kontakt ma'lumotlarini to'playmiz."
-            }
-          }
-        },
-        "section2": {
-          "title": "2. Foydalanuvchilarning shaxsiy ma'lumotlarini uzatish:",
-          "paragraph1": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlarini faqat shaxsiy ma'lumotlarni qayta ishlashga rozilik berishda ko'zda tutilgan maqsadlar uchun uzatadi.",
-          "paragraph2": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlari uzatiladigan barcha shaxslarni ushbu ma'lumotlar faqat ular uchun xabar qilingan maqsadlarda foydalanilishi mumkinligi haqida ogohlantirish majburiyatini oladi. Foydalanuvchining shaxsiy ma'lumotlarini oladigan barcha shaxslar bunday ma'lumotlarga nisbatan maxfiylikni qat'iy saqlashlari shart. Ushbu qoida foydalanuvchilarning shaxsiy ma'lumotlari bilan almashish O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda amalga oshirilgan hollarga tatbiq etilmaydi.",
-          "permissions": {
-            "title": "Xizmat ruxsatlaridan foydalanish:",
-            "item1": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
-            "item2": "Yangi koronavirus infeksiyasini oldini olish, diagnostika qilish va (yoki) bemorlarni kuzatib borish haqida ma'lumot berish uchun mo'ljallangan Xizmat funksionalligidan foydalanilganda, yangi koronavirus infeksiyasi epidemiyasi bilan bog'liq shaxsiy yoki maxfiy ma'lumotlarga kirish so'ralishi mumkin. Boshqa barcha ma'lumotlar Xizmat funksiyalarini amalga oshirish maqsadlari uchun ishlatiladi: shifokorga qabulga yozishni ta'minlash (diagnostika yoki boshqa manipulyatsiyalar uchun), telemeditsina texnologiyalaridan foydalangan holda maslahatlar o'tkazish, Foydalanuvchiga Foydalanuvchi haqida ma'lumotlarni, jumladan, Foydalanuvchining sog'lig'i holatini ko'rsatish.",
-            "item3": {
-              "intro": "Android ilovasida quyidagi standart ruxsatlar mexanizmlari amalga oshirilgan:",
-              "androidPermissions": [
-                {
-                  "title": "Joylashuvni aniqlash ruxsati",
-                  "text": "(Location from ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION) - quyidagilar uchun ishlatiladi: tarmoqni skanerlash funksiyasi - Bluetooth orqali biriktirilishi kerak bo'lgan qurilmalarni qidirish va bluetooth tonometrlaridan ma'lumotlarni olish, yaqin atrofdagi qabulga ochiq tibbiy tashkilotlarni, jumladan, laboratoriyalarni ko'rsatish uchun Foydalanuvchining shahrini aniqlash, qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
-                },
-                {
-                  "title": "Faollik turini aniqlash ruxsati",
-                  "text": "(ACTIVITY_RECOGNITION) - quyidagilar uchun ishlatiladi: qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
-                },
-                {
-                  "title": "Bluetooth funksiyasidan foydalanish ruxsati",
-                  "text": "(Bluetooth from BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_CONNECT, BLUETOOTH_SCAN, BLUETOOTH_ADVERTISE) - quyidagilar uchun ishlatiladi: bluetooth tonometrlarni Xizmatga biriktirish va ma'lumotlarni uzatish, Bluetooth texnologiyasidan foydalangan holda, shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari orqali muloqot qilish, shifokor bilan qo'ng'iroq qilish Xizmati orqali."
-                },
-                {
-                  "title": "Audio qurilma sozlamalarini o'zgartirish ruxsati",
-                  "text": "(Audio from RECORD_AUDIO, MODIFY_AUDIO_SETTINGS) - quyidagilar uchun ishlatiladi: Xizmat orqali shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari bilan ishlash."
-                },
-                {
-                  "title": "Kameradan foydalanish ruxsati",
-                  "text": "(Camera from CAMERA) - quyidagilar uchun ishlatiladi: tahlil natijalarini va shifokorlardan olingan tibbiy xulosalarni suratga olish va ularni Xizmatning tegishli bo'limiga yuklash imkoniyati; shifokor bilan video aloqa orqali masofaviy muloqot qilish."
-                },
-                {
-                  "title": "Rasmlar galereyasiga kirish ruxsati",
-                  "text": "(Images from READ_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE) - quyidagilar uchun ishlatiladi: texnik yordam xodimlariga murojaat qilganda rasmlar yoki video fayllarni yuklash imkoniyati; tibbiy xodimlar bilan xabar almashish."
-                },
-                {
-                  "title": "Telefon holati haqida ma'lumot olish ruxsati",
-                  "text": "(READ_PHONE_STATE) - quyidagilar uchun ishlatiladi: tibbiy xodimlar bilan xabar almashish."
-                },
-                {
-                  "title": "Internet tarmog'iga kirish ruxsati",
-                  "text": "(INTERNET, ACCESS_NETWORK_STATE) - quyidagilar uchun ishlatiladi: ulangan tibbiy qurilmalardan o'lchovlarni Internet tarmog'i orqali uzatish, Xizmatdan foydalanishda Internet tarmog'iga kirish mavjudligini tekshirish, Xizmatdan foydalanish doirasida ma'lumotlarni uzatish."
-                }
-              ],
-              "googleAuth": "Xizmatdan foydalanishda Foydalanuvchi OAuth 2.0 avtorizatsiya protokolidan foydalangan holda Google hisobi yordamida Google xizmatlarida avtorizatsiya qilish imkoniyatiga ega. Bu Fitness API ga murojaat qilish imkonini beradi, u o'z navbatida Foydalanuvchining jismoniy faolligi va bosib o'tilgan masofa haqida ma'lumotlarni olish uchun ishlatiladi. Xizmatdan foydalanishda Foydalanuvchi o'z do'stlarini PLUSMED tizimiga taklif qilish imkoniyatiga ega (READ_CONTACTS, SEND_SMS, WRITE_CONTACTS)."
-            }
-          }
-        },
-        "section3": {
-          "title": "3. Foydalanuvchilarning shaxsiy ma'lumotlarini qayta ishlash",
-          "paragraph1": {
-            "intro": "Foydalanuvchilarning shaxsiy ma'lumotlari quyidagi maqsadlarda qayta ishlanadi:",
-            "items": [
-              "Xizmatning sifatli ishlashini ta'minlash;",
-              "Xizmat orqali Foydalanuvchilarni shifokorga qabulga yozishni ta'minlash;",
-              "Foydalanuvchiga Xizmatdan foydalanishda qiyinchiliklar yuzaga kelgan taqdirda yordam ko'rsatish, jumladan, Hamkorning muayyan mutaxassisini yoki Hamkorni tanlashda;",
-              "Foydalanuvchilarga Xizmatdan foydalanish bilan bog'liq xabarlar yuborish, jumladan, o'tkazilayotgan aksiyalar va maxsus takliflar haqida;",
-              "Xizmat ishlashini yaxshilash uchun unga o'zgartirishlar kiritish;",
-              "Foydalanuvchilardan Xizmat ishlashi bo'yicha fikr-mulohazalar va takliflar olish, jumladan, elektron pochta orqali yoki telefon so'rovlarini o'tkazish orqali."
-            ]
-          },
-          "paragraph2": "Xizmat orqali shifokorga qabulga yozilganda, Foydalanuvchi Operatorga quyidagi shaxsiy ma'lumotlarni taqdim etishi mumkin: familiya, ism, otasining ismi, telefon, elektron pochta manzili, jinsi, yoshi, shifokorga murojaat qilish niyati haqidagi ma'lumotlar. Foydalanuvchi shaxsiy ma'lumotlar to'liq, aniq va dolzarb ekanligini va Foydalanuvchi tomonidan shaxsan yoki uning qonuniy vakili tomonidan taqdim etilganligini tasdiqlaydi.",
-          "paragraph3": "Foydalanuvchi Xizmatdan foydalangan holda shifokorga yozilishda Operator xodimlari yoki Operator qo'ng'iroq markaziga qo'shimcha ma'lumotlar yoki axborot bermaslik huquqiga ega, jumladan, Foydalanuvchining sog'lig'i holati haqidagi ma'lumotlar. Xizmat tarkibidagi mobil ilovalardan foydalanganda Foydalanuvchi ilovalar funksionalligini amalga oshirish uchun zarur bo'lsa, o'z xohishiga ko'ra qo'shimcha ma'lumotlarni taqdim etadi.",
-          "paragraph4": "Operator Foydalanuvchilarning sog'lig'i holati va shaxsiy hayoti bilan bog'liq foydalanuvchilarning shaxsiy ma'lumotlarini to'plamaydi va qayta ishlamaydi. Bunday ma'lumotlar Foydalanuvchilar tomonidan bevosita va faqat shifokorlar yoki tibbiy tashkilotlarga, jumladan, Hamkorlarga taqdim etiladi, ular O'zbekiston Respublikasining amaldagi qonunchiligiga muvofiq ularning maxfiyligini saqlashlari shart.",
-          "paragraph5": "Xizmatdan foydalanganda Foydalanuvchilar Xizmatda joylashtirilgan rozilik matni shartlarini qabul qilish orqali o'zlarining shaxsiy ma'lumotlarini qayta ishlashga Operatorga rozilik beradi.",
-          "paragraph6": "Operator o'z hisobidan va O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda Foydalanuvchilarning shaxsiy ma'lumotlarini yo'qotish, noqonuniy va/yoki ruxsatsiz kirishdan himoyalaydi.",
-          "paragraph7": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
-          "paragraph8": {
-            "intro": "Foydalanuvchi COVID-19ga shubha qilingan yoki COVID-19 tashxisi qo'yilgan bemorlarga Hamkorlar tomonidan tibbiy va boshqa xizmatlar ko'rsatish uchun mo'ljallangan Xizmatning ba'zi funksiyalaridan foydalanishi mumkin, ya'ni:",
-            "item1": "COVID-19 tahlili natijalarini yuklash va tanib olish. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: tahlil o'tkazilgan sana, F.I.SH, tug'ilgan sana, yosh, jins, tibbiy tashkilot nomi, laboratoriya tadqiqoti nomi, tekshirilgan biologik material, tadqiqot parametrlari, tadqiqot natijalari. Ma'lumotlar faqat Foydalanuvchining manfaatlari uchun bajarilgan laboratoriya tadqiqotlari haqida Foydalanuvchiga ma'lumot berish uchun ishlatiladi;",
-            "item2": "COVID-19ga qarshi emlash, jumladan, emlash haqidagi ma'lumotlarni yuklash va qayta ishlash. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, tug'ilgan sana, yosh, jins, vaktsina nomi, emlash sanasi. Ma'lumotlar faqat Foydalanuvchiga o'tkazilgan emlanishlar haqida ma'lumot berish uchun ishlatiladi;",
-            "item3": "Hamkorlar tomonidan Xizmatdan foydalangan holda telemeditsina maslahatlarini o'tkazish, jumladan, COVID-19 tashxisi qo'yilgan Foydalanuvchilar uchun. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, maslahat sanasi, Foydalanuvchining shikoyatlari, kasallik tarixi, tibbiy xodimning tavsifalari. Ma'lumotlar faqat Foydalanuvchiga telemeditsina texnologiyalaridan foydalangan holda shifokorlar maslahatlarini taqdim etish va Foydalanuvchiga bunday maslahatlar natijalariga kirish huquqini berish uchun ishlatiladi."
-          },
-          "paragraph9": "Ilovaning qo'shimcha funksionalligidan foydalanishning alohida holatlarida Operator tomonidan Foydalanuvchining aloqa ma'lumotlari haqida axborot olinishi mumkin (telefon va/yoki manzillar kitobi, mobil qurilmadagi kontaktlar)."
-        },
-        "section4": {
-          "title": "4. Foydalanuvchilarning shaxsiy ma'lumotlarini to'plash, saqlash va foydalanish",
-          "paragraph1": "Operator Foydalanuvchilarning shaxsiy ma'lumotlarini elektron ma'lumotlar bazasidan foydalangan holda to'playdi va saqlaydi.",
-          "paragraph2": "Operator Foydalanuvchilarning Shaxsiy ma'lumotlarini to'plashda O'zbekiston Respublikasi hududida joylashgan ma'lumotlar bazalarida shaxsiy ma'lumotlarni yozib olish, tizimlash, to'plash, saqlash, aniqlashtirish (yangilash, o'zgartirish), olish jarayonini ta'minlaydi.",
-          "paragraph3": "Operator umumsanoat 'kuki' (cookies) texnologiyasidan foydalanishi mumkin. Kuki - bu veb-server tomonidan yuborilgan va Xizmat Foydalanuvchisi foydalanadigan kompyuterda saqlanadigan kichik ma'lumot qismi bo'lib, Operatorga Foydalanuvchining shaxsiy sozlamalari va afzalliklarini saqlash, shuningdek, u haqida shaxsiy bo'lmagan ma'lumotlarni to'plash imkonini beradi.",
-          "paragraph4": "Operator Hamkorning ma'lum mutaxassisi oldida o'tkazilgan qabullar haqidagi ma'lumotlarni faqat qabulga yozilish uchun bo'sh vaqtni aniqlash maqsadida to'playdi, bunda ma'lum Foydalanuvchining tibbiy yoki boshqa xizmatlarni olish uchun haqiqiy murojaat qilish faktlarini aniqlash uchun tahlil o'tkazmaydi va bunday ma'lumotlarni oshkor qilmaydi."
-        },
-        "section5": {
-          "title": "5. Foydalanuvchilarning o'z shaxsiy ma'lumotlari bo'yicha huquqlari:",
-          "intro": "Xizmat/Sayt Operatori tomonidan saqlanadigan shaxsiy ma'lumotlarni himoya qilish maqsadida foydalanuvchilarga quyidagi huquqlar beriladi:",
-          "rights": [
-            "Tegishli so'rov asosida o'zining shaxsiy ma'lumotlari va ularning qayta ishlanishi haqida to'liq ma'lumot olish;",
-            "O'zining shaxsiy ma'lumotlariga bepul kirish imkoniyatiga ega bo'lish;",
-            "Noto'g'ri, to'liq bo'lmagan yoki eskirgan shaxsiy ma'lumotlarni, shuningdek, O'zbekiston Respublikasi qonunchiligiga muvofiq talablarga zid ravishda qayta ishlangan ma'lumotlarni o'chirish yoki tuzatishni talab qilish."
-          ],
-          "appeal": "Xizmat/Sayt Operatori foydalanuvchining shaxsiy ma'lumotlarini o'chirmagan yoki tuzatmagan holatlarda, foydalanuvchi Operatorga PLUSMED ilovasida yoki www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limida elektron murojaat yuborish huquqiga ega.",
-          "subsection1": {
-            "title": "5.1 Xizmat/Sayt Operatori tomonidan axborot maxfiyligini saqlash uchun qo'llaniladigan xavfsizlik choralari:",
-            "paragraph1": "Foydalanuvchilar ma'lumotlarini ruxsatsiz buzish, kirish, o'zgartirish, oshkor qilish yoki yo'q qilish urinishlaridan, shuningdek, uchinchi shaxslar tomonidan foydalanishning boshqa turlaridan himoya qilish va xavfsizligini ta'minlash uchun barcha mumkin bo'lgan choralar ko'riladi. Xususan, Xizmat/Sayt Operatori tizimga ruxsatsiz kirishga qarshi turish uchun jismoniy xavfsizlik choralarini ham o'z ichiga olgan holda ma'lumotlarni to'plash, saqlash va qayta ishlash usullarini doimiy ravishda takomillashtiradi. Xizmat/Sayt Operatori, shuningdek, xodimlar, pudratchilar va agentlarning foydalanuvchi ma'lumotlariga kirishini cheklaydi, maxfiylik sohasida qat'iy shartnoma majburiyatlarini nazarda tutadi, ularni buzganlik uchun O'zbekiston Respublikasi qonunchiligi doirasida qattiq javobgarlik choralari va jarima sanksiyalari belgilanadi.",
-            "paragraph2": "Xizmat/Saytdan foydalanish xavfsizligi, shuningdek, foydalanuvchining xavfsizlik tavsiyalariga rioya qilishiga bog'liq:",
-            "recommendations": [
-              "Hisob ma'lumotlarini, masalan, login va parolni uchinchi shaxslardan sir saqlash.",
-              "O'z qurilmangizga antivirus dasturiy ta'minotini o'rnatish va uni hamda boshqa foydalaniladigan dasturiy mahsulotlarni (operatsion tizim va amaliy dasturlar) muntazam yangilab turish, bu zararli dasturiy ta'minotning kirib kelishidan himoya qilishi mumkin.",
-              "Shaxsiy ma'lumotlar maxfiyligi maqsadida Xizmat/Saytdan faqat ishonchli qurilmadan foydalanish tavsiya etiladi. Agar Xizmat/Saytga boshqa birovning qurilmasidan kirilayotgan bo'lsa, unda shaxsiy ma'lumotlar va boshqa axborotlarni saqlamaslik tavsiya etiladi, va barcha operatsiyalarni tugatgandan so'ng shaxsiy ma'lumotlar va boshqa axborotlarning saqlanmaganiga ishonch hosil qilish kerak."
-            ],
-            "paragraph3": "Foydalanuvchining tavsiylarga rioya qilishi Xizmat/Sayt Operatoriga taqdim etiladigan axborotning maksimal saqlanishini ta'minlaydi."
-          },
-          "contactInfo": "Foydalanuvchilarning barcha savollari va yozma murojaatlari PLUSMED ilovasida va www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limiga yoki info@plusmed.uz elektron pochtasiga yuborilishi mumkin"
-        }
-      }
-    },
-    "onlineAdvice": {
-      "title": "Onlayn maslahat xizmatidan foydalanish usullari",
-      "cta": "Shifokor qabuliga yozilish",
-      "slides": {
-        "slide1": {
-          "title": "Ilova ichida tezkor xabar almashish",
-          "description": "Savollarni yuboring, yangilanishlarni ulashing yoki shifokoringizdan xavfsiz chat orqali ko‘rsatmalar oling."
-        },
-        "slide2": {
-          "title": "24/7 Shifokor bilan bog‘lanish",
-          "description": "Xavfsiz telemeditsina platformasi orqali uyingizdan istalgan vaqtda professional shifokorlar bilan bog‘laning."
-        }
-      }
-    },
-    "online-consulution": {
-      "ways-to-use-online-consultation": "Onlayn maslahat xizmatidan foydalanish usullari"
-    },
-    "specialists": {
-      "title": "Mutaxassisni tanlang",
-      "gynecologist": "Ginekolog",
-      "urologist": "Urolog",
-      "otorhinolaryngology": "ENT (Otorinolaringologiya)",
-      "endocrinologist": "Endokrinolog",
-      "dermatovenerologist": "Dermatovenerolog",
-      "allergist": "Allergolog",
-      "psychologist": "Psixolog",
-      "gastroenterologist": "Gastroenterolog",
-      "therapist": "Terapevt",
-      "gynecologist-description": "Ayolning salomatligini nazorat qiluvchi mutaxassis",
-      "pediatrician-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
-      "urologist-description": "Genitourinar mutaxassisi",
-      "otorhinolaryngology-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
-      "endocrinologist-description": "Gormonal kasalliklar mutaxassisi",
-      "dermatovenerologist-description": "Terining kasalliklarini davolash mutaxassisi",
-      "allergist-description": "Allergolog - allergik kasalliklarni aniqlash va davolashga ixtisoslashgan shifokor.",
-      "neurologist-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
-      "psychologist-description": "Ruhiy salomatlik mutaxassisi",
-      "gastroenterologist-description": "Yurak mutaxassisi",
-      "therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
-      "otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
-      "all-specialists": "Barcha mutaxassislar",
-      "profession": "Kasb",
-      "profession-selector": "Kasb turini tanlang",
-      "no-doctors-search": "Qidiruv mezoningizga mos keladigan shifokor topilmadi.",
-      "no-doctors-search-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
-      "search-doctor": "Shifokor qidirish"
-    },
-    "pharmacies": {
-      "title": "Barcha dorixonalar",
-      "work-hours": "Ish vaqti",
-      "search-pharmacy": "Dorilarni qidirish",
-      "no-pharmacies": "Dorixonalar topilmadi",
-      "address": "Manzil"
-    },
-    "pharmacies-details": {
-      "updated": "Yangilandi",
-      "description": "Tavsif",
-      "landmark": "Mo’ljal",
-      "work-hours": "Ish vaqti",
-      "address": "Manzil",
-      "phone-number": "Telefon raqami"
-    },
-    "clinics": {
-      "title": "Barcha clinikalar"
-    },
-    "clinics-details": {
-      "name": "Nomi",
-      "updated": "Yangilandi",
-      "description": "Tavsif",
-      "landmark": "Mo’ljal",
-      "work-hours": "Ish vaqti",
-      "address": "Manzil",
-      "phone-number": "Telefon raqami"
-    },
-    "doctor-profile": {
-      "male": "Erkak",
-      "female": "Ayol",
-      "specialization": "Yo'nalishi:",
-      "experience": "Tajriba:",
-      "consultation-language": "Qabul tili",
-      "no-languages": "Tillar ko'rsatilmagan",
-      "consultation-price": "Konsultatsiya narxi",
-      "appointment-times": "Qabul vaqtlari",
-      "updated": "Yangilangan:",
-      "link-copied": "Havola nusxalandi!",
-      "rating": "Reyting",
-      "comments": "sharhlar",
-      "ratings": "reytinglar",
-      "filter-by-ratings": "Baholar bo'yicha filterlash",
-      "rate-doctor": "Shifokorga baho bering",
-      "submit-feedback": "Fikr bildirish",
-      "write-review": "Sharh yozish",
-      "write-review-placeholder": "Shifokor haqida tajribangizni baham ko'ring...",
-      "rating-submitted": "Sizning bahongiz muvaffaqiyatli yuborildi!",
-      "rating-error": "Xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
-      "rating-filter": {
-        "excellent": "A'lo",
-        "good": "Yaxshi",
-        "average": "O'rta",
-        "unsatisfied": "Qoniqarsiz",
-        "bad": "Yomon"
-      },
-      "call-dialog": {
-        "consultation-rate": "1 daqiqalik tibbiy maslahat narxi: 7,000 UZS",
-        "charge-per-minute": "Har bir daqiqa uchun hisobingizdan 7,000 UZS yechib olinadi.",
-        "average-call-cost": "Shifokor bilan video qo'ng'iroqning o'rtacha narxi: 70,000 UZS",
-        "total-balance": "Umumiy balans",
-        "add-new-card": "Yangi karta qo'shish",
-        "call-button": "Chaqiruv"
-      },
-      "minute": "minut",
-      "book-appointment": "Ko'rikka yozilish",
-      "no-available-times": "Bu sana uchun mavjud vaqt yo'q",
-      "select-specialty": "Sizni nima bezovta qiladi?",
-      "symptoms-description": "Shikoyatlaringizni tasvirlab bering",
-      "symptoms-placeholder": "Simptomlaringizni yozing...",
-      "consultation-cost-message": "Kartangizdan {{duration}} daqiqalik tibbiy konsultatsiya uchun jami {{amount}} UZS yechib olinadi",
-      "select-card": "Karta tanlang:",
-      "top-up": "To'ldirish",
-      "top-up-card": "Kartani to'ldirish",
-      "select-payment-method": "To'lov usulini tanlang",
-      "enter-amount": "Summani kiriting",
-      "insufficient-balance": "Karta balansi yetarli emas",
-      "about-doctor": {
-        "title": "Shifokor haqida",
-        "education": "Ta'lim",
-        "work-history": "Ish tarixi"
-      },
-      "reviews": {
-        "title": "Sharhlar",
-        "no-reviews": "Hali sharhlar yo'q",
-        "show-more": "Ko'proq ko'rsatish",
-        "show-less": "Kamroq ko'rsatish"
-      },
-      "related-specialists": {
-        "title": "Eng tajribali mutaxassislar",
-        "prefix": "Eng tajribali",
-        "suffix": "shifokorlari"
-      }
-    },
-    "expert-card": {
-      "direction": "Yo'nalish:",
-      "experience": "Tajriba:",
-      "chat": "Chat",
-      "call": "Qo'ng'iroq"
-    },
-    "medicine": {
-      "last-updated": "Oxirgi yangilanish",
-      "category": "Kategoriya",
-      "country": "Davlat",
-      "activeIngredient": "Faol moddasi",
-      "manufacturer": "Ishlab chiqaruvchi",
-      "code_atx": "ATX kodi",
-      "package": "Qadoq miqdori",
-      "sort": {
-        "title": "Dorilarni saralash",
-        "selectLabel": "Tanlang",
-        "label1": "Alifbo",
-        "label2": "Mashhur"
-      },
-      "producerCountry": {
-        "country-selector": "Dorining davlatini tanlang",
-        "selectCountry": "Dorining ishlab chiqarilgan davlatini tanlang",
-        "countries": "Davlatlar"
-      },
-      "producerCompany": {
-        "company-selector": "Ishlab chiqaruvchi kompaniyani tanlang",
-        "selector-company": "Ushbu dorini ishlab chiqaradigan kompaniyani tanlang",
-        "companies": "Kompaniyalar"
-      }
-    },
-    "pages": {
-      "drugs": {
-        "breadcrumb": {
-          "prevTitle": "Bosh sahifa",
-          "title": "Dorilar"
-        },
-        "title": "Barcha dori turlari",
-        "searchTitle": "Dorilarni qidirish",
-        "label1": "Nima uchun ?",
-        "label2": "Nimadan ?",
-        "label3": "Qanday ishlaydi ?",
-        "whatFor": "Nima uchun?",
-        "fromWhat": "Nimadan?",
-        "howWorks": "Qanday ishlaydi?",
-        "newDrugs": "Yangi dorilar",
-        "sort-SelectLabel": "Filtrlash natijasi bo‘yicha",
-        "refiner": {
-          "description": "Mutaxassislarni filtrlash paneli",
-          "selectCountry": "Ishlab chiqaruvchi davlatini tanlang",
-          "filterTitle": "Ommaviy fikrlar",
-          "filterDesc": "Bu amalni ommaviy fikrlarni ko'rish uchun belgilang"
-        },
-        "sameDrugs": "O'xshash dorilar",
-        "instruction": "Qo'llanma",
-        "alerts": {
-          "warning": {
-            "title": "Ogohlantirish",
-            "message": "Saytda keltirilgan dori vositalari foydalanish uchun qarshi ko‘rsatmalarga ega bo‘lishi mumkin. Ishlatishdan oldin qo‘llanma bilan tanishing yoki mutaxassisdan maslahat oling."
-          }
-        }
-      }
-    },
-    "treatments": {
-      "open-button": "Barchasi",
-      "close-button": "Yopish"
-    },
-    "symptom": {
-      "open-button": "Barchasi",
-      "close-button": "Yopish",
-      "error": "Yuklashda xatolik belgilari",
-      "notSimtoms": "Ushbu xarif uchun hech qanday alomatlar yo'q.",
-      "loading-alphabet": "Alifbo yuklanmoqda...",
-      "doctors": "Mutaxassislar bo'yicha shifokorlar",
-      "no-doctors": "Shifokorlar topilmadi",
-      "symptom-on-letter": "Harfidagi alomatlar",
-      "no-symptoms-found": "Ushbu harf uchun alomatlar topilmadi",
-      "specialties-title": "Shifokor mutaxassisliklari",
-      "loading": "Yuklanmoqda..."
-    }
-  },
-  "dashboard": {
-    "schedule-appointment": "Qabulga yozilish",
-    "region": "Hudud",
-    "select-region": "Hududni tanlang",
-    "general": {
-      "hello": "Salom",
-      "height": "Bo‘y",
-      "weight": "Vazn",
-      "heart": "Yurak urishi",
-      "blood-pressure": "Qon bosimi",
-      "balans": "Balans",
-      "recharge": "Hisobni to‘ldirish",
-      "quick": "Tezkor o‘tish",
-      "doctors": "Mening shifokorlarim",
-      "leader_doctors": "Yetakchi shifokorlar"
-    },
-    "make-appointment": {
-      "new-requests": "Yangi so'rovlar",
-      "upcoming": "Kelgusi",
-      "rejected": "Rad etilgan",
-      "cancelled": "Bekor qilingan",
-      "past": "O'tgan",
-      "all": "Barcha",
-      "search": "Qabulni qidirish",
-      "no-appointments": "Qabullar topilmadi",
-      "no-appointments-description": "Ushbu holat uchun qabullar topilmadi",
-      "unknownDoctor": "Noma'lum shifokor",
-      "unknown": "Noma'lum",
-      "reason": "Sabab",
-      "reschedule": "Qayta rejalashtirish"
-    },
-    "linkedDevices": {
-      "all": {
-        "titleAccount": "Hisob",
-        "titleAppearance": "Tashqi ko‘rinish",
-        "titleNotifications": "Bildirishnomalar",
-        "titleDisplay": "Ko‘rinish",
-        "titleDevices": "Qurilmalar"
-      },
-      "devices": {
-        "title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
-        "description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
-        "empty": "Ro‘yxatdan o‘tgan qurilmalar topilmadi",
-        "deleteTitle": "Qurilmani o‘chirish",
-        "deleteBody": "Ushbu qurilmani o‘chirmoqchi ekaningizga ishonchingiz komilmi?",
-        "deleteAction": "O‘chirish",
-        "cancelAction": "Bekor qilish",
-        "deleteSuccess": "Qurilma muvaffaqiyatli o‘chirildi",
-        "deleteAria": "Qurilmani o‘chirish"
-      },
-      "displayForm": {
-        "sidebar": "Yon panel",
-        "description": "Yon panelda ko‘rsatmoqchi bo‘lgan elementlarni tanlang.",
-        "errorRequired": "Kamida bitta elementni tanlashingiz kerak.",
-        "items": {
-          "recents": "So‘nggi",
-          "home": "Bosh sahifa",
-          "applications": "Ilovalar",
-          "desktop": "Ish stoli",
-          "downloads": "Yuklamalar",
-          "documents": "Hujjatlar"
-        },
-        "updateButton": "Ko‘rsatishni yangilash",
-        "display": "Ko‘rsatish",
-        "desc": "Ilovada nima ko‘rsatilishini boshqarish uchun elementlarni yoqing yoki o‘chiring."
-      },
-      "notifications": {
-        "title": "Quyidagilar haqida xabardor qiling...",
-        "settings": "Sozlamalar",
-        "account": "Hisob sozlamalarini boshqaring va elektron pochta parametrlarini sozlang.",
-        "notifications": "Bildirishnomalar",
-        "notificationsDesc": "Bildirishnomalarni qanday qabul qilishni sozlang.",
-        "types": {
-          "all": "Barcha yangi xabarlar",
-          "mentions": "Shaxsiy xabarlar va eslatmalar",
-          "none": "Hech narsa"
-        },
-        "errors": {
-          "typeRequired": "Iltimos, bildirishnoma turini tanlang."
-        },
-        "emailSection": {
-          "title": "Email bildirishnomalari",
-          "labelCommunication": "Aloqa xatlari",
-          "descCommunication": "Hisob faolligi",
-          "labelMarketing": "Marketing xatlari",
-          "descMarketing": "Yangiliklar va yangilanishlar",
-          "labelSocial": "Ijtimoiy xatlar",
-          "descSocial": "Ijtimoiy faollik",
-          "labelSecurity": "Xavfsizlik xatlari",
-          "descSecurity": "Xavfsizlik ogohlantirishlari"
-        },
-        "mobile": {
-          "label": "Mobil qurilmalar uchun alohida sozlamalardan foydalanish",
-          "description": "Mobil bildirishnomalarni",
-          "link": "mobil sozlamalar",
-          "descriptionEnd": "bo‘limida boshqarishingiz mumkin."
-        },
-        "submit": "Bildirishnomalarni yangilash"
-      },
-      "appearance": {
-        "title": "Tashqi ko‘rinish",
-        "desc": "Ilova tashqi ko‘rinishini sozlang. Kunduzgi va tungi mavzular o‘rtasida avtomatik almashish.",
-        "font": {
-          "label": "Shrift",
-          "description": "Boshqaruv panelida foydalaniladigan shriftni tanlang."
-        },
-        "theme": {
-          "label": "Mavzu",
-          "description": "Boshqaruv paneli uchun mavzuni tanlang.",
-          "light": "Yorug‘",
-          "dark": "Qorong‘i"
-        },
-        "submit": "Sozlamalarni yangilash"
-      },
-      "account": {
-        "title": "Hisob",
-        "desc": "Hisob sozlamalaringizni yangilang. Tanlangan til va vaqt zonangizni o'rnating.",
-        "name": {
-          "label": "Ism",
-          "placeholder": "Ismingiz",
-          "description": "Bu ism profilingizda va elektron pochta xabarlarida ko‘rsatiladi.",
-          "required": "Iltimos, ismingizni kiriting.",
-          "min2": "Ism kamida 2 ta belgidan iborat bo‘lishi kerak.",
-          "max30": "Ism 30 tadan uzun bo‘lmasligi kerak.",
-          "placeholderText": "Sanani belgilang"
-        },
-        "dob": {
-          "label": "Tug‘ilgan sana",
-          "description": "Tug‘ilgan sanangiz yoshni hisoblash uchun ishlatiladi.",
-          "required": "Iltimos, tug‘ilgan sanani tanlang."
-        },
-        "submit": "Hisobni yangilash",
-        "healthForm": {
-          "title": "Salomatlik ma'lumotlari",
-          "heightLabel": "Bo‘yi",
-          "heightPlaceholder": "186 sm",
-          "weightLabel": "Vazn",
-          "weightPlaceholder": "102 kg",
-          "heartRateLabel": "Yurak urishi",
-          "heartRatePlaceholder": "120 zarb/min",
-          "bloodPressureLabel": "Qon bosimi",
-          "bloodPressurePlaceholder": "56",
-          "saveButton": "Saqlash"
-        }
-      },
-      "gender": {
-        "man": "Erkak",
-        "women": "Ayol"
-      }
-    },
-    "feedbacks": {
-      "patient_name": "Mijoz ismi",
-      "doctor_name": "Shifokor ismi",
-      "rating": "Rating",
-      "feedback_text": "Sharh",
-      "created_date": "Yaratilgan sana",
-      "empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
-      "empty_title": "Sharhlar topilmadi",
-      "public_feedbacks": "Ommaviy fikrlar"
-    },
-    "paymentHistory": {
-      "patient": "Bemor",
-      "amount": "Miqdor",
-      "event": "Hodisa",
-      "paymentMode": "To'lov usuli",
-      "cardNumber": "Karta raqami",
-      "date": "Sana",
-      "status": "Holat",
-      "transactionType": "Tranzaksiya turi",
-      "description": "Tavsif",
-      "totalBalance": "Umumiy balans",
-      "withdrawableBalance": "Yechib olish mumkin bo'lgan balans",
-      "currency": "so'm",
-      "empty_title": "To'lovlar topilmadi",
-      "empty_description": "Sizda hozircha hech qanday to'lov tarixi mavjud emas",
-      "selectType": "Turni tanlang",
-      "selectStatus": "Holatni tanlang",
-      "allTypes": "Barcha turlar",
-      "allStatuses": "Barcha holatlar",
-      "deposit": "To'ldirish",
-      "withdrawalType": "Yechib olish",
-      "payment": "To'lov",
-      "success": "Muvaffaqiyatli",
-      "pending": "Kutilmoqda",
-      "failed": "Muvaffaqiyatsiz",
-      "events": {
-        "REFUND": "Qaytarish",
-        "PAYMENT": "To'lov",
-        "WITHDRAWAL": "Yechib olish",
-        "DEPOSIT": "To'ldirish"
-      },
-      "statuses": {
-        "COMPLETE": "Bajarildi",
-        "PENDING": "Kutilmoqda",
-        "FAILED": "Muvaffaqiyatsiz",
-        "CANCELLED": "Bekor qilindi"
-      },
-      "dateRange": "Vaqt oralig'i",
-      "selectDateRange": "Vaqt oralig'ini tanlang",
-      "allTime": "Barcha vaqt",
-      "today": "Bugun",
-      "yesterday": "Kecha",
-      "last7days": "Oxirgi 7 kun",
-      "last30days": "Oxirgi 30 kun",
-      "last3months": "Oxirgi 3 oy",
-      "last6months": "Oxirgi 6 oy",
-      "lastYear": "Oxirgi 1 yil",
-      "withdrawal": {
-        "buttonText": "Pul yechib olish",
-        "title": "Pul yechib olish so'rovi",
-        "description": "Yechib olish uchun summani kiriting",
-        "amountLabel": "Summa",
-        "amountPlaceholder": "Summani kiriting",
-        "minimumInfo": "Minimal summa: 200 000 so'm",
-        "minimumError": "Minimal summa 200 000 so'm bo'lishi kerak",
-        "insufficientFunds": "Yechib olish uchun mablag' yetarli emas",
-        "submitButton": "So'rov yuborish",
-        "processing": "Qayta ishlanmoqda...",
-        "statusTitle": "So'rov holati",
-        "successMessage": "Pul yechib olish so'rovi muvaffaqiyatli yuborildi",
-        "errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
-      }
-    },
-    "myPatients": {
-      "patient": "Bemor",
-      "age": "Yosh",
-      "phone": "Telefon",
-      "appointmentType": "Qabul turi",
-      "date": "Sana",
-      "time": "Vaqt",
-      "calls": "Qo'ng'iroqlar",
-      "fee": "Narx",
-      "status": "Holat",
-      "currency": "so'm",
-      "totalPatients": "Jami: {{count}} bemor",
-      "empty_title": "Bemorlar topilmadi",
-      "empty_description": "Sizda hali bemorlar yo'q",
-      "types": {
-        "DIRECT_CALL": "To'g'ridan-to'g'ri qo'ng'iroq",
-        "VIDEO_CALL": "Video qo'ng'iroq",
-        "CHAT": "Chat",
-        "IN_PERSON": "Shaxsan qabul"
-      },
-      "statuses": {
-        "COMPLETED": "Tugallangan",
-        "END_CALL": "Tugallangan",
-        "PENDING": "Kutilmoqda",
-        "WAITING": "Kutish",
-        "REJECTED": "Rad etilgan",
-        "CANCELLED": "Bekor qilingan",
-        "IN_PROGRESS": "Jarayonda"
-      }
-    },
-    "myDocuments": {
-      "documentName": "Hujjat nomi",
-      "enter_document_name": "Hujjat nomini kiriting",
-      "addDocument": "Hujjat qo'shish",
-      "onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
-      "title": "Mening hujjatlarim",
-      "add": "Qo'shish",
-      "reset": "Tozalash",
-      "document": "Hujjat",
-      "documentName_column": "Hujjat nomi",
-      "documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
-      "documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
-      "fileAccepted": "Fayl muvaffaqiyatli olindi.",
-      "fileError": "Fayl olishda xatolik yuz berdi.",
-      "documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
-      "doctorNotFound": "Shifokor topilmadi"
-    },
-    "messages": {
-      "conversations": "Suhbatlar",
-      "searchPlaceholder": "Xabarlarni qidirish...",
-      "noConversations": "Hali suhbatlar yo'q",
-      "typeMessage": "Xabar yozing...",
-      "send": "Yuborish",
-      "no_conversations": "Suhbatlar mavjud emas"
-    },
-    "visits": {
-      "title": "Tashriflar",
-      "noVisits": "Hali tashriflar yo'q",
-      "noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
-    },
-    "prescriptions": {
-      "title": "Mening retseptlarim",
-      "noPrescriptions": "Hali retseptlar yo'q",
-      "noPrescriptionsDescription": "Sizda hali retseptlar mavjud emas",
-      "doctor": "Doktor Klaus Xayss",
-      "diagnosisTitle": "Tashxis",
-      "diagnosisDesc": "Qabulga yozuv muvaffaqiyatli bekor qilindi",
-      "medicine": "Paratsetamol",
-      "dosageLabel": "Dozasi",
-      "startDateLabel": "Boshlanish sanasi",
-      "durationLabel": "Davomiyligi",
-      "durationValue": "hafta",
-      "prescriptionsForm": {
-        "newButton": "+ Yangi retsept",
-        "title": "Retsept qo‘shish",
-        "doctorNameLabel": "Shifokor ismi",
-        "doctorNamePlaceholder": "Pedro Duarte",
-        "diagnosisLabel": "Asosiy tashxis",
-        "diagnosisPlaceholder": "masalan: To‘liq ko‘rish qobiliyatini yo‘qotish",
-        "medicineLabel": "Dori vositalari",
-        "medicinePlaceholder": "masalan: Paratsetamol",
-        "dosageLabel": "Dozasi",
-        "dosagePlaceholder": "Son kiriting",
-        "timeLabel": "Qabul qilish vaqti",
-        "startDateLabel": "Sana",
-        "cancelButton": "Bekor qilish",
-        "saveButton": "O‘zgarishlarni saqlash"
-      },
-      "errors": {
-        "med": {
-          "name": "Dori nomini kiriting",
-          "dosage": "Dozani kiriting",
-          "time": "Vaqtni tanlang",
-          "date": "Sanani tanlang"
-        },
-        "pres": {
-          "name": "Ismingizni kiriting",
-          "diagnosis": "Diagnostikani kiriting"
-        }
-      }
-    }
-  },
-  "creditCards": {
-    "manageCards": "To'lov kartalaringizni boshqaring",
-    "topUp": "To'ldirish",
-    "onlineConsultation": "Onlayn konsultatsiya",
-    "cardNumberCopied": "Karta raqami nusxalandi!",
-    "addNewCard": "Yangi karta qo'shish",
-    "pendingVerification": "Tasdiqlanish kutilmoqda",
-    "edit": "Tahrirlash",
-    "delete": "O'chirish",
-    "editCard": "Kartani tahrirlash",
-    "deleteCardTitle": "Kartani o'chirish",
-    "deleteCardDescription": "{{cardName}} kartasini o'chirishga ishonchingiz komilmi? Bu amalni qaytarib bo'lmaydi.",
-    "cardNotActivated": "Sizning kartangiz faollashtirilmagan",
-    "pleaseActivateCard": "Iltimos uni faollashtiring",
-    "enterCode": "Kodni kiriting",
-    "insuranceCard": "APEX sug'urta kartasi",
-    "cardName": "Karta nomi",
-    "cardNamePlaceholder": "Karta nomini kiriting",
-    "cardNumber": "Karta raqami",
-    "cardNumberPlaceholder": "7634 8364 ____ ____",
-    "expiryDate": "Yaroqlilik muddati",
-    "expiryDatePlaceholder": "10/2_",
-    "mfo": "M F O",
-    "mfoPlaceholder": "MFO ni kiriting",
-    "transitAccount": "Tranzit hisob raqami",
-    "transitAccountPlaceholder": "Tranzit hisob raqamini kiriting",
-    "save": "Saqlash",
-    "insuranceNumber": "Sug'urta raqami",
-    "insuranceNumberPlaceholder": "Sug'urta raqamini kiriting",
-    "verifyCard": "Kartangizni tasdiqlang",
-    "otpSentTo": "SMS kod {{phone}} raqamiga yuborildi",
-    "smsCode": "SMS kod",
-    "enterSmsCode": "SMS kodni kiriting",
-    "verify": "Tasdiqlash",
-    "resendCode": "Qayta yuborish",
-    "errors": {
-      "insuranceNumberRequired": "Sug'urta raqami kiritilishi shart",
-      "cardNameRequired": "Karta nomi kiritilishi shart",
-      "cardNumberInvalid": "Karta raqami noto'g'ri",
-      "expiryDateInvalid": "Yaroqlilik muddati noto'g'ri",
-      "mfoRequired": "MFO kiritilishi shart",
-      "transitAccountRequired": "Tranzit hisob raqami kiritilishi shart",
-      "addCardFailed": "Karta qo'shishda xatolik yuz berdi",
-      "verificationFailed": "Tasdiqlashda xatolik yuz berdi",
-      "resendFailed": "Kodni qayta yuborishda xatolik yuz berdi",
-      "editCardFailed": "Kartani tahrirlashda xatolik yuz berdi",
-      "removeCardFailed": "Kartani o'chirishda xatolik yuz berdi"
-    },
-    "success": {
-      "insuranceCardAdded": "Sug'urta kartasi muvaffaqiyatli qo'shildi",
-      "cardAdded": "Karta muvaffaqiyatli qo'shildi",
-      "cardVerified": "Karta muvaffaqiyatli tasdiqlandi",
-      "codeSent": "Tasdiqlash kodi yuborildi",
-      "cardUpdated": "Karta muvaffaqiyatli yangilandi",
-      "cardRemoved": "Karta muvaffaqiyatli o'chirildi"
-    }
-  },
-  "payment": {
-    "redirecting": "To'lov tizimiga yo'naltirilmoqda...",
-    "verifying": "To'lov tekshirilmoqda...",
-    "minimumAmountInfo": "Minimal summa: {{amount}} UZS",
-    "transactionId": "Tranzaksiya ID",
-    "amount": "Summa",
-    "provider": "Provayder",
-    "viewHistory": "To'lovlar tarixini ko'rish",
-    "tryAgain": "Qayta urinish",
-    "backToDashboard": "Bosh sahifaga qaytish",
-    "cancelTitle": "To'lovni bekor qilish",
-    "cancelDescription": "Haqiqatan ham bu to'lovni bekor qilmoqchimisiz? Bu amalni qaytarib bo'lmaydi.",
-    "cancelSuccess": "To'lov muvaffaqiyatli bekor qilindi",
-    "cancelFailed": "To'lovni bekor qilib bo'lmadi",
-    "cancel": "Bekor qilish",
-    "errors": {
-      "noRedirectUrl": "To'lov tizimiga yo'naltirish imkoni yo'q",
-      "failed": "To'lov amalga oshmadi. Qayta urinib ko'ring.",
-      "minimumAmount": "Minimal summa {{amount}} UZS",
-      "selectPaymentMethod": "Iltimos, to'lov usulini tanlang"
-    },
-    "status": {
-      "success": "To'lov muvaffaqiyatli",
-      "failed": "To'lov amalga oshmadi",
-      "pending": "To'lov kutilmoqda",
-      "cancelled": "To'lov bekor qilindi",
-      "processing": "To'lov qayta ishlanmoqda...",
-      "successDescription": "Sizning to'lovingiz muvaffaqiyatli amalga oshirildi. Balansingiz tez orada yangilanadi.",
-      "failedDescription": "Sizning to'lovingiz amalga oshmadi. Qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
-      "pendingDescription": "Sizning to'lovingiz qayta ishlanmoqda. Bu bir necha daqiqa vaqt olishi mumkin.",
-      "cancelledDescription": "Sizning to'lovingiz bekor qilindi. Hech qanday yechim amalga oshirilmadi.",
-      "processingDescription": "Iltimos, to'lovingiz tekshirilayotganda kuting..."
-    },
-    "providers": {
-      "title": "To'lov provayderlari",
-      "limits": "Limitlar",
-      "active": "Faol",
-      "inactive": "Faol emas"
-    },
-    "coupon": {
-      "title": "Kupon qo'llash",
-      "description": "Balansingizni to'ldirish uchun kupon kodingizni kiriting",
-      "serialNumber": "Kupon seriya raqami",
-      "apply": "Kuponni qo'llash",
-      "success": "Kupon muvaffaqiyatli qo'llanildi!",
-      "errors": {
-        "required": "Kupon kodi kiritilishi shart",
-        "invalidFormat": "Kupon formati noto'g'ri",
-        "failed": "Kupon yaroqsiz yoki allaqachon ishlatilgan"
-      }
-    },
-    "transfer": {
-      "cardInfo": "Cheteldagilar uchun Xmed ishonch karta raqamlari",
-      "cardOwner": "Karta egasi",
-      "manualInfo": "Iltimos, yuqoridagi karta rekvizitlaridan foydalanib summani o'zingiz o'tkazing"
-    },
-    "success": {
-      "initiated": "To'lov muvaffaqiyatli boshlandi"
-    }
-  },
-  "company-registration": {
-    "title": "Kompaniyani ro‘yxatdan o‘tkazish",
-    "companyType": {
-      "label": "Kompaniya turini tanlang",
-      "placeholder": "Kompaniya turini tanlang",
-      "clinics": "Klinikalar",
-      "pharmacies": "Dorixonalar"
-    },
-    "companyName": {
-      "label": "Kompaniya ",
-      "placeholder": "Kompaniya nomi"
-    },
-    "heading": {
-      "label": "Sarlavha / Shior",
-      "placeholder": "Sarlavha / Shior yozing"
-    },
-    "website": {
-      "label": "Veb-sayt manzili",
-      "placeholder": "example.com"
-    },
-    "officeAddress": {
-      "label": "Ofis manzili",
-      "placeholder": "Ofis manzilini yozing "
-    },
-    "businessHours": {
-      "title": "Ish vaqti",
-      "from": "Dan",
-      "to": "Gacha",
-      "error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
-    },
-    "phoneNumber": {
-      "label": "Telefon raqami"
-    },
-    "email": {
-      "label": "Elektron pochtani kiriting",
-      "description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
-    },
-    "legalInfo": {
-      "title": "Yuridik ma’lumotlar",
-      "inn": "INN (Soliq identifikatsiya raqami)",
-      "ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
-      "legalName": "Yuridik nomi",
-      "placeholderLegalName": "e.g., ООО \"Companya nomi\"",
-      "placeholderINN": "NNNNXXXXXXXXCC",
-      "placeholderOGRN": "1147847423899"
-    },
-    "button": {
-      "UploadCer": "Sertifikatlarni yuklash",
-      "UploadLogo": "Logotip yuklash"
-    },
-    "description": {
-      "label": "Tavsif",
-      "placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
-    },
-    "terms": {
-      "agreeStart": "Shaxsiy ma’lumotlarni ",
-      "agreeFinish": "qayta ishlatishga roziman"
-    },
-    "actions": {
-      "submit": "Kompaniya profilini yaratish",
-      "submitting": "Yaratilmoqda..."
-    },
-    "messages": {
-      "success": "Kompaniya profili muvaffaqiyatli yaratildi!",
-      "error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
-    },
-    "error": {
-      "companyTypeRequired": "Kompaniya turi majburiy",
-      "companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo‘lishi kerak",
-      "headingOptional": "Sarlavha",
-      "websiteInvalid": "Iltimos, to‘g‘ri URL kiriting",
-      "officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo‘lishi kerak",
-      "phoneInvalid": "Telefon raqam noto‘g‘ri",
-      "emailInvalid": "Iltimos, to‘g‘ri email manzil kiriting",
-      "innMin": "INN kamida 10 ta raqamdan iborat bo‘lishi kerak",
-      "innMax": "INN 12 ta raqamdan oshmasligi kerak",
-      "ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo‘lishi kerak",
-      "legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo‘lishi kerak",
-      "descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo‘lishi kerak",
-      "acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
-    }
-  },
-  "auth": {
-    "modal": {
-      "description": "Iltimos, onlayn konsultatsiya olish uchun tizimga kiring yoki ro'yxatdan o'ting",
-      "login": "Kirish"
-    },
-    "login": {
-      "title": "Kirish",
-      "text": "Kirish uchun telefon raqamingiz va parolni kiriting",
-      "inputPhone": "Telefon raqam",
-      "inputPassword": "Parol yarating",
-      "role": "Rol",
-      "selectRole": "Rolni tanlang",
-      "inputPlaceholder": "Parolni kiriting",
-      "loginButton": "Kirish",
-      "createAccaunt": "Akkaunt yaratish",
-      "or": "yoki",
-      "loginWithGoogle": "Google bilan ro'yxatdan o'tish",
-      "loginWithApple": "Apple bilan ro'yxatdan o'tish",
-      "invalidPhoneNumber": "Noto'g'ri telefon raqam",
-      "userNotRegistered": "Foydalanuvchi ro'yxatdan o'tmagan",
-      "doctorNotRegistered": "Shifokor ro'yxatdan o'tmagan",
-      "deviceNotVerified": "Qurilma tasdiqlanmagan",
-      "failedToLogin": "Kirishda xatolik yuz berdi"
-    },
-    "register": {
-      "title": "Ro'yxatdan o'tish",
-      "text": "Ro'yhatdan o'tish uchun telefon raqamingiz va parolni kiriting",
-      "inputPhone": "Telefon raqam",
-      "inputPassword": "Parol yarating",
-      "inputPlaceholder": "Parolni kiriting",
-      "loginButton": "Kirish",
-      "createAccaunt": "Akkaunt yaratish",
-      "or": "yoki",
-      "loginWithGoogle": "Google bilan ro'yxatdan o'tish",
-      "loginWithApple": "Apple bilan ro'yxatdan o'tish",
-      "registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish",
-      "registerButton": "Ro'yxatdan o'tish",
-      "invalidPhoneNumber": "Noto'g'ri telefon raqam",
-      "userAlreadyHasAccount": "Foydalanuvchi allaqachon akkauntga ega",
-      "tooManySendRequests": "Juda ko'p yuborish so'rovlari",
-      "deviceNotVerified": "Qurilma tasdiqlanmagan",
-      "registerError": "Ro'yxatdan o'tishda xatolik!"
-    },
-    "register_by_doctor": {
-      "fullname": "To'liq ism sharif",
-      "birhtDay": "Tug'ilgan kun",
-      "gender": "Jinsi",
-      "gender_male": "Erkak",
-      "gender_famely": "Ayol",
-      "expert": "Mutaxassisligi",
-      "experens": "Tajriba",
-      "password": "Parol",
-      "password_reset": "Parolni tasdiqlang",
-      "select_an_expert_options": "Tanlang",
-      "fee": "Shifokorning ro'yxatdan o'tish to'lovi",
+	"navigationLinks": {
+		"home": "Bosh sahifa",
+		"doctors": "Mening shifokorlar",
+		"pharmacies": "Dorixonalar",
+		"clinics": "Klinikalar",
+		"medicines": "Dorilar",
+		"symptoms": "Symptomlar",
+		"news": "Yangiliklar",
+		"users": "Foydalanuvchilar",
+		"general-page": "Bosh sahifa",
+		"credits-cards": "Mening kartalarim",
+		"appointment": "Mening qabullarim",
+		"schedule-appointment": "Qabulga yozilish",
+		"messages": "Xabarlar",
+		"documents": "Mening hujjatlarim",
+		"payment-history": "To'lovlar tarixi",
+		"prescriptions": "Mening retseptlarim",
+		"settings": "Sozlamalar",
+		"feedbacks": "Mening fikrlarim",
+		"my-patients": "Mening bemorlarim"
+	},
+	"breadcrumbs": {
+		"home": "Bosh sahifa",
+		"symptoms": "Alomatlar"
+	},
+	"chatAssistant": {
+		"title": "Plusmed yordamchisi",
+		"greeting": "Salom! Bugun sizga qanday yordam bera olaman?",
+		"userQuestion": "Komponent kutubxonasi haqida savolim bor.",
+		"aiResponse": "Albatta! Men sizga yordam berishdan xursandman. Nima haqida bilmoqchisiz?",
+		"autoResponse": "Bu sizning xabaringizga avtomatik javob.",
+		"placeholder": "Xabaringizni kiriting...",
+		"send": "Yuborish"
+	},
+	"imageCropper": {
+		"error": "Nimadir noto'g'ri ketdi!",
+		"avatarAlt": "Foydalanuvchi avatari",
+		"avatarFallback": "CN",
+		"imageAlt": "Rasmni kesish",
+		"loading": "Yuklanmoqda...",
+		"cancel": "Bekor qilish",
+		"crop": "Kesish"
+	},
+	"pdfViewer": {
+		"tools": "Asboblar",
+		"zoomOut": "Kichraytirish",
+		"zoomIn": "Kattalashtirish",
+		"download": "Yuklab olish",
+		"fullscreen": "To'liq ekran",
+		"previousPage": "Oldingi sahifa",
+		"nextPage": "Keyingi sahifa",
+		"addCommentPlaceholder": "Izoh qo'shish",
+		"cancel": "Bekor qilish",
+		"save": "Saqlash",
+		"addNote": "Eslatma qo'shish",
+		"askAi": "Ai yordamchidan so'rash",
+		"chatWithAi": "AI bilan suhbatlash"
+	},
+	"notesSidebar": {
+		"title": "Eslatmalar",
+		"refreshNotes": "Eslatmalarni yangilash",
+		"closeSidebar": "Yon panelni yopish",
+		"searchPlaceholder": "Eslatmalarni qidirish...",
+		"noNotesFound": "Qidiruvingizga mos eslatma topilmadi",
+		"clearSearch": "Qidiruvni tozalash",
+		"noNotesYet": "Eslatmalar mavjud emas",
+		"addNoteInstruction": "Matnni belgilab eslatma qo'shingiz mumkun",
+		"page": "Sahifa",
+		"deleteNote": "Eslatmani o'chirish"
+	},
+	"emptyContent": {
+		"noDataFound": "Maʼlumotlar roʻyxati topilmadi",
+		"noDataAdded": "Siz hali hech qanday malumot qo'shmagansiz"
+	},
+	"carousel": {
+		"previousSlide": "Oldingi slayd",
+		"nextSlide": "Keyingi slayd"
+	},
+	"credenza": {
+		"dialogContent": "Muloqot oynasi tarkibi",
+		"screenReaderDescription": "Bu ekran o'qish dasturlari uchun yashirin tavsif."
+	},
+	"dialog": {
+		"close": "Yopish"
+	},
+	"clipboard": {
+		"textCopied": "Matn buferga nusxalandi!",
+		"copyFailed": "Matnni nusxalab bo'lmadi. Iltimos, qaytadan urinib ko'ring."
+	},
+	"switchView": {
+		"default": "Standart",
+		"withLabel": "Yorliq bilan",
+		"disabled": "O'chirilgan",
+		"colors": "Ranglar",
+		"sizes": "O'lchamlar",
+		"controlled": "Boshqariladigan",
+		"enableFeature": "Funksiyani yoqish"
+	},
+	"numberInput": {
+		"title": "Raqam kiritish",
+		"withMinMax": "Minimum = 10 va maksimum = 100 bilan",
+		"enterNumber": "Raqam kiriting",
+		"withSuffixPrefix": "Suffiks va prefiks bilan",
+		"amount": "Miqdor",
+		"withDecimals": "O'nli raqamlar bilan (decimalScale = 2)",
+		"enterDecimalNumber": "O'nli raqam kiriting",
+		"withStepper": "Qadam = 5 bilan",
+		"stepBy5": "5 qadam",
+		"withFormatting": "Minglik ajratuvchi formatlash bilan",
+		"formatting": "Formatlash"
+	},
+	"inputView": {
+		"default": "Standart",
+		"disabled": "O'chirilgan",
+		"withLabel": "Yorliq bilan",
+		"withButton": "Tugma bilan",
+		"withAdornments": "Bezaklar bilan",
+		"withHelperText": "Yordam matni bilan",
+		"withErrorMessage": "Xato xabari bilan",
+		"withForm": "Forma bilan",
+		"fileInput": "Fayl tanlash",
+		"withBackground": "Fon bilan",
+		"rows": "Qatorlar",
+		"controlled": "Boshqariladigan",
+		"email": "Elektron pochta",
+		"emailPlaceholder": "Elektron pochta",
+		"password": "Parol",
+		"passwordPlaceholder": "Parol",
+		"subscribe": "Obuna bo'lish",
+		"logIn": "Kirish",
+		"emailAddress": "Elektron pochta manzili",
+		"neverShareEmail": "Biz sizning elektron pochtangizni hech qachon hech kim bilan bo'lishmizmaymiz.",
+		"invalidEmail": "Bu elektron pochta manzili noto'g'ri.",
+		"enterYourEmail": "Elektron pochtangizni kiriting",
+		"submit": "Yuborish",
+		"profilePicture": "Profil rasmi",
+		"message": "Xabar",
+		"typeYourMessageHere": "Xabaringizni bu yerga yozing.",
+		"messageCopiedToSupport": "Xabaringiz qo'llab-quvvatlash guruhiga yuboriladi."
+	},
+	"maskInput": {
+		"phoneNumber": "Telefon raqami",
+		"enterPhoneNumber": "Telefon raqamingizni kiriting",
+		"enterPhoneWithAreaCode": "Telefon raqamingizni kod bilan kiriting",
+		"birthDate": "Tug'ilgan sana",
+		"enterBirthDate": "Tug'ilgan sanangizni kiriting",
+		"currency": "Valyuta",
+		"currencyPlaceholder": "$0.00",
+		"enterCurrency": "Valyutani kiriting",
+		"currencyGerman": "Valyuta (Nemis)",
+		"euroPlaceholder": "0,00 €",
+		"creditCard": "Kredit karta",
+		"enterCreditCard": "Kredit karta raqamingizni kiriting",
+		"percentage": "Foiz",
+		"percentagePlaceholder": "0.00%",
+		"enterPercentage": "Foizni kiriting",
+		"ratingView": "Reyting ko'rinishi",
+		"default": "Standart"
+	},
+	"general-roles": {
+		"admin": "Admin",
+		"doctor": "Shifokor",
+		"patient": "Bemor",
+		"guest": "Mehmon",
+		"main_doctor": "Asosiy shifokor",
+		"main_nurse": "Asosiy hamshira",
+		"merchant_manager": "Sotuvchi manager",
+		"accountant": "Buxgalter",
+		"monitoring": "Monitoring",
+		"security": "Qo'riqchi"
+	},
+	"tasks": {
+		"updateStatus": "Holatni yangilash",
+		"updatePriority": "Muhimlikni yangilash",
+		"exportTasks": "Vazifalarni eksport qilish",
+		"deleteSelectedTasks": "Tanlangan vazifalarni o'chirish",
+		"updatingStatus": "Holat yangilanmoqda...",
+		"updatingPriority": "Muhimlik yangilanmoqda...",
+		"exportingTasks": "Vazifalar eksport qilinmoqda...",
+		"statusUpdated": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
+		"statusUpdatedPlural": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
+		"priorityUpdated": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
+		"priorityUpdatedPlural": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
+		"exported": "{count} ta vazifa CSV formatida eksport qilindi",
+		"exportedPlural": "{count} ta vazifa CSV formatida eksport qilindi",
+		"error": "Xatolik",
+		"openMenu": "Menyuni ochish",
+		"edit": "Tahrirlash",
+		"makeACopy": "Nusxa yaratish",
+		"favorite": "Sevimliga qo'shish",
+		"labels": "Teglar",
+		"delete": "O'chirish",
+		"filterByTitleOrId": "Sarlavha yoki ID bo'yicha filtrlash...",
+		"status": "Holat",
+		"priority": "Muhimlik",
+		"noResults": "Natija topilmadi.",
+		"confirmWord": "O'CHIRISH",
+		"typeToConfirm": "Tasdiqlash uchun \"{word}\" deb yozing.",
+		"deletingTasks": "Vazifalar o'chirilmoqda...",
+		"deletedTask": "{count} ta vazifa o'chirildi",
+		"deletedTasks": "{count} ta vazifa o'chirildi",
+		"deleteTasksTitle": "{count} ta vazifani o'chirish",
+		"deleteTasksPlural": "{count} ta vazifani o'chirish",
+		"deleteConfirmMessage": "Tanlangan vazifalarni o'chirishni xohlaysizmi?",
+		"actionCannotBeUndone": "Bu amalni bekor qilib bo'lmaydi.",
+		"confirmByTyping": "\"{word}\" deb yozib tasdiqlang:",
+		"typeToConfirmPlaceholder": "Tasdiqlash uchun \"{word}\" deb yozing.",
+		"warning": "Ogohlantirish!",
+		"operationCannotBeRolledBack": "Ehtiyot bo'ling, bu operatsiyani qaytarib bo'lmaydi."
+	},
+	"fileUpload": {
+		"charterRequired": "Ustav (Majburiy)",
+		"dragAndDropReplace": "Sudrab tashlang yoki almashtirish uchun bosing",
+		"uploadFile": "Yuklash ",
+		"aFile": "fayl",
+		"files": "fayllar",
+		"dragAndDrop": "Sudrab tashlang yoki yuklash uchun bosing",
+		"accepts": "Qabul qiladi",
+		"between": "orasida",
+		"and": "va",
+		"atLeast": "kamida",
+		"lessThan": "dan kam",
+		"more": "yana"
+	},
+	"actions": {
+		"login": "Kirish",
+		"sign-up": "Roʻyxatdan oʻtish"
+	},
+	"common": {
+		"loading": "Yuklanmoqda...",
+		"cancel": "Bekor qilish",
+		"delete": "O'chirish",
+		"back": "Orqaga",
+		"continue": "Davom etish",
+		"confirm": "Tasdiqlash",
+		"close": "Yopish",
+		"signOut": "Chiqish",
+		"user": "Foydalanuvchi",
+		"leader": "Lider",
+		"actions": "Amallar",
+		"yil": "yil",
+		"copied": "Buferga nusxalandi",
+		"processing": "Qayta ishlanmoqda...",
+		"yes": "Ha",
+		"no": "Yo'q",
+		"openMenu": "Menyuni ochish",
+		"navigationMenu": "Navigatsiya menyusi",
+		"navigationDescription": "Siz havolalar ustiga bosish orqali bu erda harakat qilishingiz mumkin",
+		"more": "Ko'proq",
+		"dataTable": {
+			"selected": "tanlangan",
+			"clearSelection": "Tanlovni tozalash",
+			"bulkActionsAvailable": "Ommaviy amallar paneli mavjud",
+			"asc": "O'sish tartibida",
+			"desc": "Kamayish tartibida",
+			"hide": "Yashirish",
+			"noResults": "Natijalar topilmadi.",
+			"clearFilters": "Filtrlarni tozalash",
+			"page": "Sahifa",
+			"of": "dan",
+			"rowsPerPage": "Sahifadagi qatorlar",
+			"goToFirstPage": "Birinchi sahifaga o'tish",
+			"goToPreviousPage": "Oldingi sahifaga o'tish",
+			"goToPage": "Sahifaga o'tish",
+			"goToNextPage": "Keyingi sahifaga o'tish",
+			"goToLastPage": "Oxirgi sahifaga o'tish",
+			"filter": "Filtr...",
+			"reset": "Qayta tiklash",
+			"view": "Ko'rinish",
+			"toggleColumns": "Ustunlarni almashtirish"
+		},
+		"months": {
+			"jan": "Yan",
+			"feb": "Fev",
+			"mar": "Mar",
+			"apr": "Apr",
+			"may": "May",
+			"jun": "Iyun",
+			"jul": "Iyul",
+			"aug": "Avg",
+			"sep": "Sen",
+			"oct": "Okt",
+			"nov": "Noy",
+			"dec": "Dek"
+		},
+		"days": {
+			"sun": "Yak",
+			"mon": "Dush",
+			"tue": "Sesh",
+			"wed": "Chor",
+			"thu": "Pay",
+			"fri": "Jum",
+			"sat": "Shan"
+		},
+		"search": {},
+		"filter": {
+			"filterDrawerTitle": "Filtrlar",
+			"specialistsRefiner": "Mutaxassislar filtrini sozlash",
+			"byRating": "Reyting bo'yicha",
+			"byPrice": "Narx bo'yicha",
+			"byExperience": "Tajriba ",
+			"selectExperience": "Tajriba tanlang",
+			"SelectExperience": " Tajriba tanlang",
+			"byReview": "Sharhlar bo'yicha",
+			"consultationPrice": "Konsultatsiya narxi (1 daqiqa / UZS)",
+			"consultationType": "Konsultatsiya turi",
+			"offline": "Offline",
+			"online": "Online",
+			"doctorRating": "Shifokor reytingi",
+			"clearAll": "Barchasini tozalash",
+			"clearSelection": "Tanlashni bekor qilish",
+			"apply": "Qo'llash",
+			"noYetExprience": "Hech qanday tajriba yo'q"
+		},
+		"year": "yil",
+		"emptyStates": {
+			"news": {
+				"title": "Yangiliklar yo'q",
+				"description": "Hozirda ko'rsatish uchun yangiliklar mavjud emas. Iltimos, keyinroq tekshiring."
+			}
+		}
+	},
+	"layout": {
+		"footer": {
+			"mail": "Pochta",
+			"technical-support": "Texnik yordam",
+			"address": "Manzil",
+			"address-description": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A, Mo'jal: Mehmonxona GARNET",
+			"working-hours": "Ish vaqti",
+			"weekdays": "Dushanba-Juma",
+			"navigation-1-subtitle": "Navigatsiya",
+			"main-page": "Bosh sahifa",
+			"login": "Kirish",
+			"contacts": "Kontaktlar",
+			"company-registration": "Kompaniya ro'yxatdan o'tish",
+			"navigation-2-subtitle": "Bemorlar uchun",
+			"doctors": "Shifokorlar",
+			"pharmacies": "Dorixonalar",
+			"clinics": "Klinikalar",
+			"medicines": "Dorilar",
+			"symptoms": "Semptomlar",
+			"treatments": "Muolajalar",
+			"news": "Yangiliklar",
+			"navigation-3-subtitle": "Foydalanish qoidalari",
+			"privacy-policy": "Maxfiylik siyosati",
+			"doctors-public-offer": "Shifokor ommaviy ofertasi",
+			"patients-public-offer": "Bemor ommaviy ofertasi",
+			"description": "Saytga tagdim etilgan ma'lumotlar bemorga tashxis qo'yish va davolash uchun ishlatilishi mumkin emas va shifokorning o'rnini bosa olmaydi.",
+			"copyright": "Barcha huquqlar himoyalangan."
+		}
+	},
+	"landing-parts": {
+		"hero": {
+			"title": "Zamonaviy Tibbiyot Sizning Qo'lingizda",
+			"description": "Mutaxassislar bilan Internet orqali videoqo'ng'iroq formatida to'g'ridan-to'g'ri bog'lanish imkoniyati. Xuddi an'anaviy qabuldagidek, yuzma-yuz muloqot qiling.",
+			"cta": "Shifokor qabuliga yozilish"
+		},
+		"specialists-carousel": {
+			"title": "Sizni nima bezovta qiladi?",
+			"diabetes": "Irsiy kasallik",
+			"heart": "Yurakdagi muammolar",
+			"skin": "Teri kasalliklari",
+			"gynecological": "Ginekologik muammolar",
+			"headache": "Bosh og'rig'i",
+			"lung": "O'pka kasalligi",
+			"hormonal": " Gormonal kasalliklar",
+			"tooth": "Tish og'rig'i",
+			"sugary-diabetes": "Qandli diabet"
+		},
+		"faq": {
+			"title": "Tez-tez so'raladigan savollar",
+			"aboutPlusMed": {
+				"question": "PlusMed bu klinikami?",
+				"answer": "Yo‘q, bu internet orqali – chat yoki videomuloqot orqali tibbiy xizmatlar va shifokorlar maslahatlarini masofadan yetkazib berish uchun platforma."
+			},
+			"onlineConsultation": {
+				"question": "Onlayn tibbiy konsultatsiya nima?",
+				"description": "Onlayn tibbiy konsultatsiya - bu Play Market yoki AppStore orqali telefoningizga yuklab olinadigan yangi xizmat.",
+				"details": "PlusMed ilovasidan foydalanib, uyingizdan chiqmasdan turib, O'zbekiston va xorijiy mamlakatlardagi klinika shifokorlarining onlayn videokonsultatsiyasini olishingiz mumkin!",
+				"doctorProcess": "Agar o'zingizni yomon his qilsangiz, shifokor kasallik haqida so'raydi va aniq tavsiyalar beradi: qanday analizlar topshirish, qaysi mutaxassis bilan bog'lanish, shifokorga tashrif buyurishdan oldin nimalarga tayyorlash kerak.",
+				"documents": "Agar qo'lingizda oldingi tekshiruv natijalari yoki boshqa tibbiy hujjatlar bo'lsa, shifokor ko‘rib chiqib yordam beradi."
+			},
+			"howToGetConsultation": {
+				"question": "Shifokordan qanday qilib onlayn konsultatsiya olish mumkin?",
+				"methods": {
+					"instant": {
+						"title": "1-usul: Darhol onlayn bo'lgan shifokor",
+						"steps": "Onlayn turgan shifokorlardan keraklisini tanlaysiz → profilidagi ikonkani bosasiz → 'Chaqiruv' tugmasini bosasiz → videoqo‘ng‘iroq boshlanadi."
+					},
+					"appointment": {
+						"title": "2-usul: Vaqt belgilash orqali",
+						"steps": "Kerakli shifokor profiliga kirasiz → qulay kun/vaqtni tanlaysiz → qisqacha muammoingizni yozasiz → 'Yuborish' tugmasini bosasiz. Shifokor tasdiqlasa, sizga SMS keladi va belgilangan vaqtda videoqo‘ng‘iroq bo‘ladi."
+					}
+				}
+			},
+			"doctorsInfo": {
+				"question": "Dasturda qanday shifokorlar qatnashadi va maslahat beradi?",
+				"answer": "PlusMed O’zbekiston va chet davlatlaridagi klinikalarning tajribali shifokorlari bilan ishlaydi. Barcha shifokorlar saralash bosqichlari va masofaviy konsultatsiya bo‘yicha o‘quv kursidan o‘tgan."
+			},
+			"pricing": {
+				"question": "PlusMed orqali onlayn konsultatsiya narxi qancha va to‘lov qanday amalga oshiriladi?",
+				"minutePrice": "Har bir shifokor profilida konsultatsiyaning 1 daqiqa narxi ko‘rsatilgan.",
+				"paymentMethod": "PlusMed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to‘ldirib, shifokor bilan suhbat davomiyligiga qarab to‘lov qilasiz.",
+				"importantNote": "Agar to‘lovni PlusMed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to‘lov oladi."
+			},
+			"availability": {
+				"question": "Platforma qaysi hududlarda ishlaydi?",
+				"answer": "Dunyoning istalgan burchagidan murojaat qilishingiz mumkin, buning uchun internetga ulanish va to‘lov imkoniyati bo‘lishi kifoya."
+			}
+		},
+		"terms-of-use": {
+			"doctors-offer": {
+				"offer": {
+					"intro": {
+						"readCarefully": "Ushbu ofertaning matnini diqqat bilan o‘qishingizga qat'iyan iltimos qilamiz...",
+						"disagreeAdvice": "Rozilik bildirmasangiz, PLUSMED tizimi xizmatlaridan foydalanishdan voz kechishingiz shart.",
+						"title": "O'zbekiston tibbiyot xodimlari uchun OFERTA",
+						"purpose": "Hamkorlik shartnomasini tuzish maqsadida shaxsiy ma'lumotlarni qayta ishlashga...",
+						"legalStatus": "Ushbu hujjat PLUSMED tizimi tomonidan berilgan ofertadir...",
+						"companyInfo": "«TeleDoctor» MChJ...",
+						"publicationInfo": "Tanishish www.plusmed.uz veb-saytida joylashtirish orqali amalga oshiriladi.",
+						"lawReference": "Shartnoma O'zbekiston Respublikasining «Shaxsiy ma'lumotlar to‘g‘risida»gi Qonuniga muvofiq ishlab chiqilgan.",
+						"acceptanceDefinition": "Ro'yxatdan o'tish va ma'lumotlarni taqdim etish to'liq va shartsiz qabul qilish hisoblanadi."
+					},
+					"applicantConfirmations": {
+						"dataAccuracy": "Arizachi shaxsiy ma'lumotlarning to'g'riligini tasdiqlaydi...",
+						"riskAcceptance": "Xatolar bilan bog'liq barcha tijorat xavflarini o'z zimmasiga oladi..."
+					},
+					"definitions": {
+						"serviceXmed": "PLUSMED Xizmati — dasturiy-apparat majmuasi...",
+						"applicant": "Arizachi — ish joyi va tegishli hujjatlarga ega bo'lgan tibbiyot xodimi."
+					},
+					"subject": {
+						"title": "SHARTNOMA MAVZUSI",
+						"obligation": "Arizachi shaxsiy ma'lumotlarni taqdim etadi, Kompaniya — ko'rib chiqadi va hamkorlikni taklif qiladi."
+					},
+					"rightsAndDuties": {
+						"applicant": {
+							"title": "Arizachining huquq va majburiyatlari",
+							"readOffer": "Shartnoma tuzishdan oldin shartlarni o'qish.",
+							"accurateInfo": "To'g'ri va haqiqiy ma'lumotlarni ko'rsatish.",
+							"consentToProcessing": "Shaxsiy ma'lumotlarni qayta ishlashga rozilik berish.",
+							"uploadDocuments": "Hujjatlarning asl nusxalarining rangli skanerlarini taqdim etish.",
+							"dismissalNotice": "Ishdan bo'shatilganda PLUSMED ga 3 kun ichida xabar berish.",
+							"workplaceUpdate": "Har 6 oyda ish joyidan olingan ma'lumotnomani yuklash.",
+							"specialistStatus": "«Mutaxassis» maqomini olish maslahat berish uchun xizmatdan foydalanish huquqini beradi."
+						},
+						"company": {
+							"title": "Kompaniyaning huquq va majburiyatlari",
+							"processData": "Ma'lumotlarni 10 ish kuni ichida qayta ishlash.",
+							"notifyDecision": "PLUSMED/SMS/Email orqali xabar berish.",
+							"rightToRefuse": "Kompaniya izohsiz rad etish huquqiga ega.",
+							"notResponsible": "Kompaniya mutaxassis xizmatlarining sifatiga javobgar emas.",
+							"approveApplicant": "Tasdiqlanganda elektron shartnoma taqdim etish."
+						}
+					},
+					"confidentiality": {
+						"title": "MAXFIYLIK",
+						"keepSecret": "Kompaniya ma'lumotlarni maxfiy saqlashni majburiyatini oladi.",
+						"thirdPartyTransfer": "Uchinchi shaxslarga o'tkazish — faqat arizachining roziligi bilan.",
+						"mutualConfidentiality": "Ikkala tomon ham maxfiylikni saqlashni majburiyatini oladi."
+					},
+					"liability": {
+						"title": "TOMONLARNING JAVOBGARLIGI",
+						"lawReference": "Javobgarlik O'zbekiston Respublikasi qonunchiligi bilan belgilanadi."
+					},
+					"forceMajeure": {
+						"title": "KUCH-MAYOR (FORCE-MAJEURE)",
+						"definition": "Tomonlar kuch mayor holatlari yuzaga kelganda javobgar bo'lmaydi.",
+						"delay": "Bajarish muddatlari bunday holatlar davomida uzaytiriladi.",
+						"notice": "Tomon ikkinchi tomonga 3 kun ichida xabar berishi shart."
+					},
+					"otherConditions": {
+						"title": "BOSHQA SHARTLAR",
+						"publicContract": "Shartnoma ochiq va veb-saytda joylashgan.",
+						"conclusionProcedure": "Kirish qismida tavsiflangan tartibda tuziladi.",
+						"duration": "Shartnoma muddatsiz, 3 ish kuni oldindan ogohlantirish bilan bekor qilinadi.",
+						"attachments": "Qo'shimcha bitimlar ajralmas qism hisoblanadi.",
+						"disputeNegotiation": "Nizolar muzokaralar orqali hal qilinadi.",
+						"courtProcedure": "Hal qilinmasa — sud tartibida ko'rib chiqiladi.",
+						"claimPeriod": "Da'volarni ko'rib chiqish muddati — 15 ish kuni."
+					}
+				}
+			},
+			"patient-public-offer": {
+				"title": "Bemorlar uchun ommaviy oferta",
+				"introduction": {
+					"readCarefully": "Ushbu oferta matnini diqqat bilan o'qishingiz so'raladi, agar biron-bir bandiga rozi bo'lmasangiz, PlusMed tizimida taklif etilayotgan xizmatlardan foydalanishdan voz kechishingiz tavsiya etiladi.",
+					"agreementTitle": "Tavsiya xarakteridagi tibbiy xizmatlarni olish uchun PlusMed xizmatidan pullik foydalanish shartnomasi — O F E R T A",
+					"legalStatus": "Ushbu hujjat tegishli yuridik kuchga ega bo'lgan ommaviy oferta bo'lib, PlusMed xizmatidan foydalanish qoidalarini tartibga soladi, TeleDoctor MChJ nomidan, cheksiz shaxslarga, keyinroq tavsiflangan shartlarda PlusMed xizmati orqali tavsiya xarakteridagi tibbiy xizmatlarni ko'rsatish uchun Shartnoma tuzish niyati to'g'risida.",
+					"parties": "Shartnoma tomonlari TeleDoctor MChJ va sog'liq muammosini hal qilish uchun yo'nalish/maslahat/xulosaga murojaat qilgan jismoniy shaxs, o'z manfaatlari yoki uchinchi shaxs manfaatlarida (keyingi o'rinlarda «Bemor»).",
+					"publication": "Foydalanuvchini oferta bilan tanishtirilishi uning amaldagi versiyasini Saytda joylashtirish orqali amalga oshiriladi: www.plusmed.uz",
+					"acceptance": "Ushbu Oferta shartlarini to'liq va so'zsiz qabul qilish Foydalanuvchi tomonidan quyidagi harakatlarni amalga oshirish hisoblanadi: Saytda ro'yxatdan o'tish, kompaniyaning maxfiylik siyosati bilan birga ushbu oferta shartlariga rozilik belgilarini qo'yish. Mutaxassis bilan maslahatlashish holatida — PlusMed Xizmatlari uchun oldindan to'lov kiritish.",
+					"conclusion": "Shartnoma tomonlar o'rtasida shartnomaning barcha muhim shartlari bo'yicha kelishuvga erishilgan taqdirda tuzilgan hisoblanadi. Shartnoma PlusMed Xizmatlariga murojaat qilgan taqdirda har bir foydalanuvchi bilan tuziladi."
+				},
+				"userObligations": {
+					"title": "Foydalanuvchi majburiyatlari",
+					"capacity": "O'zining huquqi va layoqatliligini tasdiqlaydi va unga yuklatilgan majburiyatlar uchun javobgarlikni anglaydi.",
+					"dataAccuracy": "O'zining shaxsiy ma'lumotlari va ularning to'g'riligini tasdiqlaydi.",
+					"commercialRisks": "Shartnoma bo'yicha to'lov bilan bog'liq tijorat xavflarini o'z zimmasiga oladi.",
+					"ageRestrictions": "Yosh chegaralari bilan tanish (18 yoshgacha ota-onalar/vasiylar orqali murojaat).",
+					"respectfulTreatment": "Shifokorga hurmatli munosabatda bo'lishni saqlaydi.",
+					"speechEtiquette": "Nutq odob-axloq qoidalariga rioya qiladi.",
+					"dressCode": "Onlayn-maslahatda kiyim-kechak qoidalariga rioya qiladi."
+				},
+				"serviceProvision": {
+					"informedConsent": "Foydalanuvchiga xizmat ko'rsatish elektron hujjat shaklida tavsiya xarakteridagi maslahatlarga xabardor qilingan ixtiyoriy rozilik rasmiylashtirilgan taqdirda amalga oshiriladi.",
+					"anonymousConsultation": "Foydalanuvchi teletibbiyot texnologiyalaridan foydalangan holda anonim pullik tavsiya xarakteridagi boshlang'ich maslahat olishi mumkin. Xizmatlarni anonim olish tartibi Shaxsiy kabinetda mavjud.",
+					"communicationConsent": "Foydalanuvchi SMS va Email orqali axborot va reklama xabarlarini olishga rozilik beradi.",
+					"offerChanges": "Foydalanuvchi oferta PlusMed tomonidan bir tomonlama SMS yoki www.plusmed.uz sayti orqali xabarnoma bilan 30 kundan kechiktirmay o'zgartirilishi mumkinligiga rozi bo'ladi."
+				},
+				"definitions": {
+					"title": "1. Tavsiya xarakteridagi tibbiy xizmatlarni olish shartnomasi",
+					"intro": "Ushbu Shartnoma maqsadlari uchun quyidagi tushunchalar qo'llaniladi:",
+					"telemedicineService": "PlusMed Teletibbiyot xizmati — tavsiya xarakteridagi maslahat tibbiy xizmatlarini ko'rsatish uchun platforma.",
+					"service": "Xizmat — shifokorning o'z vakolatiga kiradigan masalalar bo'yicha og'zaki yoki yozma maslahati.",
+					"patient": "Bemor — xizmatlarni oladigan jismoniy shaxs.",
+					"user": "Foydalanuvchi — PlusMed xizmati bilan shartnoma tuzuvchi shaxs.",
+					"doctor": "Shifokor — oliy tibbiy ma'lumotga ega bo'lgan, tavsiya xarakteridagi xizmatlarni ko'rsatuvchi shaxs."
+				},
+				"subject": {
+					"title": "2. Shartnoma predmeti",
+					"mainObligation": "Shifokor tavsiya xarakteridagi og'zaki yoki yozma maslahatlashish bo'yicha pullik boshlang'ich xizmatlarni ko'rsatishni o'z zimmasiga oladi. Foydalanuvchi shartnomaga muvofiq xizmatlar uchun to'laydi.",
+					"serviceDelivery": "Shifokorlar PlusMed yordamida masofadan turib xizmat ko'rsatadilar. Foydalanuvchi xizmatlar uchun to'lov qilish uchun kartadan mablag' yechib olinishiga rozilik beradi. Maslahat tavsiya xarakterida bo'lib, mustaqil davolash harakatlari uchun javobgarlik foydalanuvchi zimmasida."
+				},
+				"serviceConditions": {
+					"title": "3. Xizmatlarni ko'rsatish tartibi va shartlari",
+					"registration": "Xizmatlarni olish uchun foydalanuvchi PlusMed-da ro'yxatdan o'tadi. Shifokorlar va xizmatlar narxi to'g'risidagi ma'lumotlar www.plusmed.uz saytida mavjud. Agar foydalanuvchi 7 kun ichida da'vo bildirmasa, xizmat ko'rsatilgan hisoblanadi. Rad etish yoki onlayn bo'lmagan taqdirda — 2-20% jarima qo'llaniladi."
+				},
+				"technicalIssues": {
+					"title": "4. Texnik masalalar",
+					"requirements": "Xizmatlar kamera va mikrofon bilan onlayn ravishda kompyuter, mobil qurilmalar yordamida ko'rsatiladi. Foydalanuvchi uskunaning PlusMed talablariga muvofiqligi uchun javobgardir."
+				},
+				"pricing": {
+					"title": "5. Narx va to'lov tartibi",
+					"cost": "Xizmatlar narxi har bir shifokorning profilida ko'rsatilgan. To'lov TeleDoctor MChJ hisobiga naqdsiz amalga oshiriladi. Xizmat mablag'lar hisobga tushgandan keyin to'langan hisoblanadi."
+				},
+				"rightsAndDuties": {
+					"title": "6. Tomonlarning huquq va majburiyatlari",
+					"plusmedObligations": "PlusMed ishonchli ma'lumotlarni taqdim etishni, hurmatli munosabatni nazorat qilishni va maxfiylikni saqlashni o'z zimmasiga oladi.",
+					"plusmedRights": "PlusMed foydalanuvchidan ma'lumot olish va xizmatlar uchun mukofot olish huquqiga ega.",
+					"userObligations": "Foydalanuvchi xizmatlar uchun to'lashi, sayt qoidalariga rioya qilishi, shartnoma bo'yicha majburiyatlarni bajarishi shart.",
+					"userRights": "Foydalanuvchi xizmatlarni olish, sharh qoldirish va shifokor tavsiyalariga amal qilish huquqiga ega."
+				},
+				"confidentiality": {
+					"title": "7. Maxfiylik",
+					"obligation": "PlusMed bemor haqidagi ma'lumotlarni sir saqlashni o'z zimmasiga oladi, uzatish faqat bemorning roziligi bilan mumkin."
+				},
+				"liability": {
+					"title": "8. Tomonlarning javobgarligi",
+					"doctorLiability": "Shifokorlar xizmatlar sifati uchun javobgardir. PlusMed faqat shifokor va bemor o'rtasidagi onlayn aloqa sifati uchun javob beradi."
+				},
+				"forceMajeure": {
+					"title": "9. Fors-major",
+					"definition": "Hech bir tomon yengib bo'lmaydigan kuch holatlari tufayli majburiyatlarni bajarmaslik uchun javobgar emas. Bajarish muddatlari fors-major davri uchun uzaytiriladi."
+				},
+				"otherConditions": {
+					"title": "10. Boshqa shartlar",
+					"contractNature": "Shartnoma ommaviy bo'lib, muddatsiz amal qiladi, 1 kunlik xabarnoma bilan bekor qilinishi mumkin. Barcha qo'shimcha kelishuvlar ajralmas qism hisoblanadi. Nizolar avval muzokaralar yo'li bilan, keyin sud orqali hal qilinadi."
+				}
+			},
+			"privacyPolicy": {
+				"breadcrumb": "Maxfiylik siyosati",
+				"title": "\"TELEDOCTOR\" MChJ KOMPANIYASINING MAXFIYLIK SIYOSATI",
+				"intro": {
+					"paragraph1": "Ushbu Maxfiylik siyosati internet-platforma va mobil ilova \"PLUSMED\" (keyingi o'rinlarda - Ilova) va www.plusmed.uz sayti (keyingi o'rinlarda - Sayt) foydalanuvchilari - jismoniy shaxslarning ma'lumotlarini to'plash va qayta ishlash tartibining xususiyatlarini belgilaydi. Kompaniya \"TeleDoctor\" MChJ (keyingi o'rinlarda - Operator).",
+					"paragraph2": "Ushbu hujjat (\"Siyosat\") Xizmat/Saytdan foydalanish bo'yicha ommaviy taklifning ajralmas qismidir. Ushbu Siyosat faqat Operator tomonidan foydalanuvchilarning Xizmat/Saytdan foydalanishi natijasida olingan ma'lumotlarga nisbatan qo'llaniladi.",
+					"paragraph3": "Xizmat/Saytdan foydalanganda, foydalanuvchi ushbu Siyosat shartlarini to'liq qabul qiladi va shaxsiy ma'lumotlarni ushbu Siyosatda quyida tavsiflanganidek qayta ishlashga o'zining ixtiyoriy roziligini bildiradi. Foydalanuvchi ushbu Siyosat bilan rozi bo'lmagan taqdirda, foydalanuvchi Xizmat/Saytdan foydalanishdan voz kechish huquqiga ega.",
+					"paragraph4": "Xizmat/Sayt operatori bir tomonlama tartibda ushbu Siyosatga o'zgartirishlar kiritish huquqiga ega bo'lib, bu haqda foydalanuvchini Ilovada yoki Ilovaning axborot xabarlarida (bildirishnomalarida) ko'rsatilgan o'zgarishlarni e'lon qilish orqali 30 kundan kechiktirmay xabardor qiladi."
+				},
+				"section1": {
+					"title": "1. Foydalanuvchilarning olinadigan va foydalaniladigan ma'lumotlari, shuningdek, ulardan foydalanish maqsadlari:",
+					"intro": "Ushbu Maxfiylik siyosati doirasida foydalanuvchi ma'lumotlari deb tushuniladi: foydalanuvchi mustaqil ravishda \"PLUSMED\" ilovasiga kiritadigan shaxsiy ma'lumotlar (F.I.SH, tug'ilgan sana va joy, jins, ro'yxatga olish manzili, elektron pochta manzili, telefon raqami va h.k.) shuningdek, Xizmat/Saytdan foydalanish jarayonida avtomatik uzatiladigan ma'lumotlar, jumladan, lekin cheklanmagan holda: IP-manzil, kirish amalga oshirilayotgan qurilma haqidagi ma'lumotlar va h.k.",
+					"identifiers": {
+						"title": "Identifikatorlar, masalan:",
+						"items": [
+							"Mobil telefon raqamingiz (mamlakat/mobil tarmoq kodini o'z ichiga oladi);",
+							"Shaxsiy ma'lumotlaringiz (masalan, ism, tug'ilgan sana), agar ularni taqdim etgan bo'lsangiz;",
+							"Aloqa ma'lumotlaringiz (masalan, elektron pochta manzili), agar uni taqdim etgan bo'lsangiz;",
+							"Akkauntga kirish ma'lumotlari, masalan, foydalanuvchi nomi va siz tanlagan parol yoki pin-kod, agar mavjud bo'lsa;",
+							"Qurilma identifikatorlari, quyida ta'riflanganidek;",
+							"Fotografiyangiz, agar uni taqdim etgan bo'lsangiz (shu jumladan, avatar va h.k.);",
+							"Qiziqishlaringiz, agar ularni bizga xabar qilishga qaror qilgan bo'lsangiz;",
+							"Telefoningizning manzillar kitobi, ya'ni ismlar, telefon raqamlari va kontaktlar ro'yxatidan tanlanganlar ro'yxati, agar ularga kirishga ruxsat bergan bo'lsangiz;",
+							"O'zbekiston Respublikasi qonunchiligiga ko'ra foydalanuvchi huquqlarini buzmaydigan va cheklamaydigan qo'shimcha ma'lumotlar."
+						]
+					},
+					"geolocation": {
+						"title": "Geolokatsiya ma'lumotlari:",
+						"general": {
+							"label": "Umumiy ma'lumotlar bo'yicha joylashuv.",
+							"text": "Biz to'plagan IP-manzillar va qo'shimcha ma'lumotlardan (masalan, mintaqaviy telefon kodlari) sizning taxminiy joylashuvingizni (masalan, shahar darajasida) aniqlash uchun foydalanamiz."
+						},
+						"gps": {
+							"label": "GPS-joylashuv.",
+							"text": "Biz GPS-ma'lumotlarni faqat qat'iy belgilangan maqsadlar uchun (quyida ko'rsatilganidek) va faqat sizning ruxsatingiz bilan to'playmiz."
+						}
+					},
+					"purchases": {
+						"title": "Obunalar, mahsulotlar yoki xizmatlarni sotib olish:",
+						"text": "Agar siz ilovamiz yoki veb-saytimiz orqali PlusMed hisobini to'ldirsangiz, biz sizning to'lov ma'lumotlaringizni (masalan, F.I.SH yoki foydalanuvchi nomi, telefon raqami, to'lov usuli), shuningdek, amalga oshirilayotgan operatsiyalar bilan bog'liq ma'lumotlarni (masalan, xarid summasi, xarid sanasi, valyuta, IP-manzil, mamlakat, kredit kartangiz raqamining birinchi va oxirgi 4 raqami) qayta ishlaymiz."
+					},
+					"autoCollected": "Biz qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, Cookie va qurilmani identifikatsiya qilishning boshqa texnologiyalari yordamida to'plangan ma'lumotlar (\"Cookie va kuzatuv texnologiyalari\"):",
+					"autoCollectedItems": [
+						"Veb-saytlarimizga tashrif buyurishda va ilovadan foydalanishda siz foydalangan qurilma identifikatorlari, jumladan, IP-manzil, noyob qurilma identifikatorlari, reklama bilan bog'liq identifikatorlar, MAC-identifikatorlar;",
+						"Tarmoq faolligi haqidagi ma'lumotlar, masalan, Xizmatimizga va veb-saytimizga murojaat qilganingizda jurnal fayllarida saqlanadigan ma'lumotlar, masalan, kirish vaqti va sana belgisi, ko'rilgan sahifalar, IP-manzil, veb-saytimizga yo'naltirilgan sahifalar, xato xabarlari va nosozliklar haqida hisobotlar;",
+						"Xizmatlardan foydalanish bilan bog'liq harakatlar ma'lumotlari, masalan, ulanish holati, sizga yuborilgan xabarlarni olish va ko'rish to'g'risidagi ma'lumotlar, qo'ng'iroq holati, shuningdek, amalga oshirilgan qo'ng'iroqlar, qabul qilingan va yuborilgan xabarlar bilan bog'liq ma'lumotlar, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, Xizmatlardan foydalanish bilan bog'liq shaxsiy afzalliklaringiz (masalan, foydalanish chastotasi va davomiyligi, variantlarni tanlash va h.k.);",
+						"Qurilma haqida boshqa ma'lumotlar, masalan, operatsion tizim, brauzer, brauzer yoki operatsion tizim tili, simsiz tarmoq, mobil operator haqidagi ma'lumotlar."
+					],
+					"howWeUse": {
+						"title": "Ma'lumotlaringizdan qanday foydalanamiz",
+						"text": "PlusMed sizning shaxsiy ma'lumotlaringizni hisobingizni boshqarish, taklif qilayotgan Xizmatlarimizni sozlash va yaxshilash, to'lovlarni qayta ishlash, marketing kampaniyalarini o'tkazish, foydalanuvchilarni qo'llab-quvvatlash, shuningdek, qonunchilikka muvofiqlik va xavfsizlikni ta'minlash maqsadida sizga taqdim etilayotgan xizmatlar sifatini yaxshilash uchun foydalanadi. Quyida biz shaxsiy ma'lumotlaringizni to'plash va foydalanish maqsadlarini, shuningdek, har bir maqsad uchun foydalanadigan ma'lumotlar turlarini tushuntiramiz."
+					},
+					"authentication": {
+						"title": "Autentifikatsiya va hisoblarni boshqarish:",
+						"intro": "PlusMed sizning turli xil shaxsiy ma'lumotlaringizni PlusMed hisobingizni yaratish va boshqarish uchun foydalanadi, shunda siz ro'yxatdan o'tishingiz, tizimga kirishingiz, faollashtirish va Xizmatlarimizdan foydalanishingiz mumkin, masalan:",
+						"items": [
+							"Hisobingizni autentifikatsiya qilish va tekshirish, shuningdek, sizda hali PlusMed hisobi yo'qligiga ishonch hosil qilish uchun;",
+							"Ilovada kontaktlar ro'yxatingizni sinxronlashtirish uchun (ya'ni, PlusMed interfeysi orqali kontaktlaringizni ko'rsatish uchun, shunda siz ular bilan PlusMed orqali bog'lanishingiz mumkin);",
+							"Profilingizni yaratish, taqdim etgan ma'lumotlaringizga muvofiq PlusMed hisobingizni sozlash (masalan, ism, fotosurat va h.k.) va PlusMed Xizmatlaridan foydalanganingizda bunday ma'lumotlarni profilingizda ko'rsatish uchun."
+						],
+						"dataUsed": "Ro'yxatdan o'tishda va PlusMed hisobingiz ostida taqdim etilgan yoki to'plangan ma'lumotlar, masalan, identifikatorlar, fotografiyangiz va telefon manzillar kitobi; Taxminiy geolokatsiya ma'lumotlari; Qurilmangizdan avtomatik ravishda to'playdigan ma'lumotlar, masalan, identifikatorlar va qurilmaga tegishli boshqa ma'lumotlar."
+					},
+					"serviceProvision": {
+						"title": "Xizmatlarimizni taqdim etish — aloqa va kontent almashish:",
+						"intro": "PlusMed o'z Xizmatlarini boshqarish va xizmatlarni taqdim etish uchun turli xil shaxsiy ma'lumotlardan foydalanadi, jumladan, aloqa funksiyalaridan, masalan:",
+						"items": [
+							"Tarmoqdagi holatini ko'rsatish uchun;",
+							"Xabarlar yuborishingiz, PlusMed ovozli aloqasidan foydalanishingiz, xabarlarni o'chirishingiz va h.k. uchun;",
+							"Ilovaning boshqa funksiyalaridan foydalanishingiz, jumladan, tezkor bildirishnomalarni olishingiz (masalan, o'tkazib yuborilgan qo'ng'iroqlar haqida) uchun;",
+							"Biz sizning IP-manzilingizdan taxminiy joylashuvingizni aniqlash uchun foydalanamiz, shunda siz faqat ma'lum mamlakatlarda mavjud bo'lgan ba'zi funksiyalardan foydalanishingiz mumkin (masalan, stiker to'plamlari);",
+							"Tibbiy hujjatlaringizni shakllarda joylashtirish, yuborishingiz uchun (masalan, rasmlar, videolar va h.k.);"
+						],
+						"visibleInfo": "Xizmatlarimizdan foydalanganingizda, PlusMed shifokorlariga siz haqingizda ba'zi ma'lumotlar ko'rinishi mumkin, masalan, siz PlusMed foydalanuvchisi ekanligi, ixtiyoriy ravishda baham ko'rgan kontentingiz, profil ma'lumotlaringiz (sozlamalaringizni hisobga olgan holda), ulanish holatingiz va h.k., bu haqda quyida batafsil tavsiflanadi.",
+						"defaultSettings": "Agar siz sozlamalarni o'zgartirmagan bo'lsangiz:",
+						"visibleItems": [
+							"ismingiz va fotosuratingiz;",
+							"ulanish holatingiz;",
+							"sizga yuborilgan xabarlar qabul qilinganmi va ko'rilganmi;",
+							"Hozirgi vaqtda boshqa abonent bilan qo'ng'iroq holatingiz."
+						],
+						"doctorVisibility": "Agar siz shifokor bilan muloqot qilsangiz, u kiruvchi va chiquvchi ovozli qo'ng'iroqlar va xabarlar haqidagi ma'lumotlarni ko'rishi mumkin, masalan, qo'ng'iroq davomiyligi, kim kimga qo'ng'iroq qilgan, kim kimga xabar yuborgan va qaysi vaqtda, qo'ng'iroq turi (audio/video) va asosiy yoki qo'shimcha qurilmangizda qo'ng'iroqqa javob berganmisiz.",
+						"contactNotification": "PlusMedda ro'yxatdan o'tganingizda, manzillar kitobingizdagi allaqachon PlusMeddan foydalanayotgan kontaktlar sizning ham endi PlusMedda ekanligingiz haqida xabardor qilinishi mumkin.",
+						"publicMessages": "Ommaviy xabarlaringiz: agar siz shifokorlar sharhlarida ma'lumot joylashtirsangiz, u qidiruv orqali har qanday PlusMed foydalanuvchisiga ochiq bo'lishi mumkin.",
+						"addressBookAccess": {
+							"title": "Manzillar kitobiga kirish huquqlari.",
+							"text": "Xizmatdan foydalanganingizda, siz bizga mobil manzillar kitobingizdan kontakt ma'lumotlarini to'plash uchun ruxsat berishingiz mumkin, bu bizga sizni do'stlaringiz va Xizmatning boshqa foydalanuvchilari bilan bog'lashga yordam beradi. Agar siz ushbu qurilmaga Xizmatga kirish uchun ruxsat bersangiz, biz sizni do'stlaringiz bilan Xizmatda bog'lash uchun qurilmangizning manzillar kitobidan kontakt ma'lumotlarini to'playmiz."
+						}
+					}
+				},
+				"section2": {
+					"title": "2. Foydalanuvchilarning shaxsiy ma'lumotlarini uzatish:",
+					"paragraph1": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlarini faqat shaxsiy ma'lumotlarni qayta ishlashga rozilik berishda ko'zda tutilgan maqsadlar uchun uzatadi.",
+					"paragraph2": "Xizmat/Sayt operatori foydalanuvchilarning shaxsiy ma'lumotlari uzatiladigan barcha shaxslarni ushbu ma'lumotlar faqat ular uchun xabar qilingan maqsadlarda foydalanilishi mumkinligi haqida ogohlantirish majburiyatini oladi. Foydalanuvchining shaxsiy ma'lumotlarini oladigan barcha shaxslar bunday ma'lumotlarga nisbatan maxfiylikni qat'iy saqlashlari shart. Ushbu qoida foydalanuvchilarning shaxsiy ma'lumotlari bilan almashish O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda amalga oshirilgan hollarga tatbiq etilmaydi.",
+					"permissions": {
+						"title": "Xizmat ruxsatlaridan foydalanish:",
+						"item1": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
+						"item2": "Yangi koronavirus infeksiyasini oldini olish, diagnostika qilish va (yoki) bemorlarni kuzatib borish haqida ma'lumot berish uchun mo'ljallangan Xizmat funksionalligidan foydalanilganda, yangi koronavirus infeksiyasi epidemiyasi bilan bog'liq shaxsiy yoki maxfiy ma'lumotlarga kirish so'ralishi mumkin. Boshqa barcha ma'lumotlar Xizmat funksiyalarini amalga oshirish maqsadlari uchun ishlatiladi: shifokorga qabulga yozishni ta'minlash (diagnostika yoki boshqa manipulyatsiyalar uchun), telemeditsina texnologiyalaridan foydalangan holda maslahatlar o'tkazish, Foydalanuvchiga Foydalanuvchi haqida ma'lumotlarni, jumladan, Foydalanuvchining sog'lig'i holatini ko'rsatish.",
+						"item3": {
+							"intro": "Android ilovasida quyidagi standart ruxsatlar mexanizmlari amalga oshirilgan:",
+							"androidPermissions": [
+								{
+									"title": "Joylashuvni aniqlash ruxsati",
+									"text": "(Location from ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION) - quyidagilar uchun ishlatiladi: tarmoqni skanerlash funksiyasi - Bluetooth orqali biriktirilishi kerak bo'lgan qurilmalarni qidirish va bluetooth tonometrlaridan ma'lumotlarni olish, yaqin atrofdagi qabulga ochiq tibbiy tashkilotlarni, jumladan, laboratoriyalarni ko'rsatish uchun Foydalanuvchining shahrini aniqlash, qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
+								},
+								{
+									"title": "Faollik turini aniqlash ruxsati",
+									"text": "(ACTIVITY_RECOGNITION) - quyidagilar uchun ishlatiladi: qilingan qadamlar soni va bosib o'tilgan masofani ko'rish imkoniyati."
+								},
+								{
+									"title": "Bluetooth funksiyasidan foydalanish ruxsati",
+									"text": "(Bluetooth from BLUETOOTH, BLUETOOTH_ADMIN, BLUETOOTH_CONNECT, BLUETOOTH_SCAN, BLUETOOTH_ADVERTISE) - quyidagilar uchun ishlatiladi: bluetooth tonometrlarni Xizmatga biriktirish va ma'lumotlarni uzatish, Bluetooth texnologiyasidan foydalangan holda, shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari orqali muloqot qilish, shifokor bilan qo'ng'iroq qilish Xizmati orqali."
+								},
+								{
+									"title": "Audio qurilma sozlamalarini o'zgartirish ruxsati",
+									"text": "(Audio from RECORD_AUDIO, MODIFY_AUDIO_SETTINGS) - quyidagilar uchun ishlatiladi: Xizmat orqali shifokorlar bilan maslahatlar vaqtida bluetooth quloqchinlari bilan ishlash."
+								},
+								{
+									"title": "Kameradan foydalanish ruxsati",
+									"text": "(Camera from CAMERA) - quyidagilar uchun ishlatiladi: tahlil natijalarini va shifokorlardan olingan tibbiy xulosalarni suratga olish va ularni Xizmatning tegishli bo'limiga yuklash imkoniyati; shifokor bilan video aloqa orqali masofaviy muloqot qilish."
+								},
+								{
+									"title": "Rasmlar galereyasiga kirish ruxsati",
+									"text": "(Images from READ_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE) - quyidagilar uchun ishlatiladi: texnik yordam xodimlariga murojaat qilganda rasmlar yoki video fayllarni yuklash imkoniyati; tibbiy xodimlar bilan xabar almashish."
+								},
+								{
+									"title": "Telefon holati haqida ma'lumot olish ruxsati",
+									"text": "(READ_PHONE_STATE) - quyidagilar uchun ishlatiladi: tibbiy xodimlar bilan xabar almashish."
+								},
+								{
+									"title": "Internet tarmog'iga kirish ruxsati",
+									"text": "(INTERNET, ACCESS_NETWORK_STATE) - quyidagilar uchun ishlatiladi: ulangan tibbiy qurilmalardan o'lchovlarni Internet tarmog'i orqali uzatish, Xizmatdan foydalanishda Internet tarmog'iga kirish mavjudligini tekshirish, Xizmatdan foydalanish doirasida ma'lumotlarni uzatish."
+								}
+							],
+							"googleAuth": "Xizmatdan foydalanishda Foydalanuvchi OAuth 2.0 avtorizatsiya protokolidan foydalangan holda Google hisobi yordamida Google xizmatlarida avtorizatsiya qilish imkoniyatiga ega. Bu Fitness API ga murojaat qilish imkonini beradi, u o'z navbatida Foydalanuvchining jismoniy faolligi va bosib o'tilgan masofa haqida ma'lumotlarni olish uchun ishlatiladi. Xizmatdan foydalanishda Foydalanuvchi o'z do'stlarini PLUSMED tizimiga taklif qilish imkoniyatiga ega (READ_CONTACTS, SEND_SMS, WRITE_CONTACTS)."
+						}
+					}
+				},
+				"section3": {
+					"title": "3. Foydalanuvchilarning shaxsiy ma'lumotlarini qayta ishlash",
+					"paragraph1": {
+						"intro": "Foydalanuvchilarning shaxsiy ma'lumotlari quyidagi maqsadlarda qayta ishlanadi:",
+						"items": [
+							"Xizmatning sifatli ishlashini ta'minlash;",
+							"Xizmat orqali Foydalanuvchilarni shifokorga qabulga yozishni ta'minlash;",
+							"Foydalanuvchiga Xizmatdan foydalanishda qiyinchiliklar yuzaga kelgan taqdirda yordam ko'rsatish, jumladan, Hamkorning muayyan mutaxassisini yoki Hamkorni tanlashda;",
+							"Foydalanuvchilarga Xizmatdan foydalanish bilan bog'liq xabarlar yuborish, jumladan, o'tkazilayotgan aksiyalar va maxsus takliflar haqida;",
+							"Xizmat ishlashini yaxshilash uchun unga o'zgartirishlar kiritish;",
+							"Foydalanuvchilardan Xizmat ishlashi bo'yicha fikr-mulohazalar va takliflar olish, jumladan, elektron pochta orqali yoki telefon so'rovlarini o'tkazish orqali."
+						]
+					},
+					"paragraph2": "Xizmat orqali shifokorga qabulga yozilganda, Foydalanuvchi Operatorga quyidagi shaxsiy ma'lumotlarni taqdim etishi mumkin: familiya, ism, otasining ismi, telefon, elektron pochta manzili, jinsi, yoshi, shifokorga murojaat qilish niyati haqidagi ma'lumotlar. Foydalanuvchi shaxsiy ma'lumotlar to'liq, aniq va dolzarb ekanligini va Foydalanuvchi tomonidan shaxsan yoki uning qonuniy vakili tomonidan taqdim etilganligini tasdiqlaydi.",
+					"paragraph3": "Foydalanuvchi Xizmatdan foydalangan holda shifokorga yozilishda Operator xodimlari yoki Operator qo'ng'iroq markaziga qo'shimcha ma'lumotlar yoki axborot bermaslik huquqiga ega, jumladan, Foydalanuvchining sog'lig'i holati haqidagi ma'lumotlar. Xizmat tarkibidagi mobil ilovalardan foydalanganda Foydalanuvchi ilovalar funksionalligini amalga oshirish uchun zarur bo'lsa, o'z xohishiga ko'ra qo'shimcha ma'lumotlarni taqdim etadi.",
+					"paragraph4": "Operator Foydalanuvchilarning sog'lig'i holati va shaxsiy hayoti bilan bog'liq foydalanuvchilarning shaxsiy ma'lumotlarini to'plamaydi va qayta ishlamaydi. Bunday ma'lumotlar Foydalanuvchilar tomonidan bevosita va faqat shifokorlar yoki tibbiy tashkilotlarga, jumladan, Hamkorlarga taqdim etiladi, ular O'zbekiston Respublikasining amaldagi qonunchiligiga muvofiq ularning maxfiyligini saqlashlari shart.",
+					"paragraph5": "Xizmatdan foydalanganda Foydalanuvchilar Xizmatda joylashtirilgan rozilik matni shartlarini qabul qilish orqali o'zlarining shaxsiy ma'lumotlarini qayta ishlashga Operatorga rozilik beradi.",
+					"paragraph6": "Operator o'z hisobidan va O'zbekiston Respublikasi qonunchiligi tomonidan belgilangan tartibda Foydalanuvchilarning shaxsiy ma'lumotlarini yo'qotish, noqonuniy va/yoki ruxsatsiz kirishdan himoyalaydi.",
+					"paragraph7": "Tahlil natijalarini, laboratoriya tadqiqotlarini hujjatlar shaklida tanib olish uchun telefon xotirasidan fayllar ko'rinishidagi fotosuratlar, audio, video va boshqa hujjatlarni yuborish, shuningdek, kameradan foto yoki video materiallarni yuborish.",
+					"paragraph8": {
+						"intro": "Foydalanuvchi COVID-19ga shubha qilingan yoki COVID-19 tashxisi qo'yilgan bemorlarga Hamkorlar tomonidan tibbiy va boshqa xizmatlar ko'rsatish uchun mo'ljallangan Xizmatning ba'zi funksiyalaridan foydalanishi mumkin, ya'ni:",
+						"item1": "COVID-19 tahlili natijalarini yuklash va tanib olish. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: tahlil o'tkazilgan sana, F.I.SH, tug'ilgan sana, yosh, jins, tibbiy tashkilot nomi, laboratoriya tadqiqoti nomi, tekshirilgan biologik material, tadqiqot parametrlari, tadqiqot natijalari. Ma'lumotlar faqat Foydalanuvchining manfaatlari uchun bajarilgan laboratoriya tadqiqotlari haqida Foydalanuvchiga ma'lumot berish uchun ishlatiladi;",
+						"item2": "COVID-19ga qarshi emlash, jumladan, emlash haqidagi ma'lumotlarni yuklash va qayta ishlash. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, tug'ilgan sana, yosh, jins, vaktsina nomi, emlash sanasi. Ma'lumotlar faqat Foydalanuvchiga o'tkazilgan emlanishlar haqida ma'lumot berish uchun ishlatiladi;",
+						"item3": "Hamkorlar tomonidan Xizmatdan foydalangan holda telemeditsina maslahatlarini o'tkazish, jumladan, COVID-19 tashxisi qo'yilgan Foydalanuvchilar uchun. Ushbu funksiyadan foydalanganda Hamkorlar tomonidan quyidagi ma'lumotlar to'plami qayta ishlanadi: F.I.SH, maslahat sanasi, Foydalanuvchining shikoyatlari, kasallik tarixi, tibbiy xodimning tavsifalari. Ma'lumotlar faqat Foydalanuvchiga telemeditsina texnologiyalaridan foydalangan holda shifokorlar maslahatlarini taqdim etish va Foydalanuvchiga bunday maslahatlar natijalariga kirish huquqini berish uchun ishlatiladi."
+					},
+					"paragraph9": "Ilovaning qo'shimcha funksionalligidan foydalanishning alohida holatlarida Operator tomonidan Foydalanuvchining aloqa ma'lumotlari haqida axborot olinishi mumkin (telefon va/yoki manzillar kitobi, mobil qurilmadagi kontaktlar)."
+				},
+				"section4": {
+					"title": "4. Foydalanuvchilarning shaxsiy ma'lumotlarini to'plash, saqlash va foydalanish",
+					"paragraph1": "Operator Foydalanuvchilarning shaxsiy ma'lumotlarini elektron ma'lumotlar bazasidan foydalangan holda to'playdi va saqlaydi.",
+					"paragraph2": "Operator Foydalanuvchilarning Shaxsiy ma'lumotlarini to'plashda O'zbekiston Respublikasi hududida joylashgan ma'lumotlar bazalarida shaxsiy ma'lumotlarni yozib olish, tizimlash, to'plash, saqlash, aniqlashtirish (yangilash, o'zgartirish), olish jarayonini ta'minlaydi.",
+					"paragraph3": "Operator umumsanoat 'kuki' (cookies) texnologiyasidan foydalanishi mumkin. Kuki - bu veb-server tomonidan yuborilgan va Xizmat Foydalanuvchisi foydalanadigan kompyuterda saqlanadigan kichik ma'lumot qismi bo'lib, Operatorga Foydalanuvchining shaxsiy sozlamalari va afzalliklarini saqlash, shuningdek, u haqida shaxsiy bo'lmagan ma'lumotlarni to'plash imkonini beradi.",
+					"paragraph4": "Operator Hamkorning ma'lum mutaxassisi oldida o'tkazilgan qabullar haqidagi ma'lumotlarni faqat qabulga yozilish uchun bo'sh vaqtni aniqlash maqsadida to'playdi, bunda ma'lum Foydalanuvchining tibbiy yoki boshqa xizmatlarni olish uchun haqiqiy murojaat qilish faktlarini aniqlash uchun tahlil o'tkazmaydi va bunday ma'lumotlarni oshkor qilmaydi."
+				},
+				"section5": {
+					"title": "5. Foydalanuvchilarning o'z shaxsiy ma'lumotlari bo'yicha huquqlari:",
+					"intro": "Xizmat/Sayt Operatori tomonidan saqlanadigan shaxsiy ma'lumotlarni himoya qilish maqsadida foydalanuvchilarga quyidagi huquqlar beriladi:",
+					"rights": [
+						"Tegishli so'rov asosida o'zining shaxsiy ma'lumotlari va ularning qayta ishlanishi haqida to'liq ma'lumot olish;",
+						"O'zining shaxsiy ma'lumotlariga bepul kirish imkoniyatiga ega bo'lish;",
+						"Noto'g'ri, to'liq bo'lmagan yoki eskirgan shaxsiy ma'lumotlarni, shuningdek, O'zbekiston Respublikasi qonunchiligiga muvofiq talablarga zid ravishda qayta ishlangan ma'lumotlarni o'chirish yoki tuzatishni talab qilish."
+					],
+					"appeal": "Xizmat/Sayt Operatori foydalanuvchining shaxsiy ma'lumotlarini o'chirmagan yoki tuzatmagan holatlarda, foydalanuvchi Operatorga PLUSMED ilovasida yoki www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limida elektron murojaat yuborish huquqiga ega.",
+					"subsection1": {
+						"title": "5.1 Xizmat/Sayt Operatori tomonidan axborot maxfiyligini saqlash uchun qo'llaniladigan xavfsizlik choralari:",
+						"paragraph1": "Foydalanuvchilar ma'lumotlarini ruxsatsiz buzish, kirish, o'zgartirish, oshkor qilish yoki yo'q qilish urinishlaridan, shuningdek, uchinchi shaxslar tomonidan foydalanishning boshqa turlaridan himoya qilish va xavfsizligini ta'minlash uchun barcha mumkin bo'lgan choralar ko'riladi. Xususan, Xizmat/Sayt Operatori tizimga ruxsatsiz kirishga qarshi turish uchun jismoniy xavfsizlik choralarini ham o'z ichiga olgan holda ma'lumotlarni to'plash, saqlash va qayta ishlash usullarini doimiy ravishda takomillashtiradi. Xizmat/Sayt Operatori, shuningdek, xodimlar, pudratchilar va agentlarning foydalanuvchi ma'lumotlariga kirishini cheklaydi, maxfiylik sohasida qat'iy shartnoma majburiyatlarini nazarda tutadi, ularni buzganlik uchun O'zbekiston Respublikasi qonunchiligi doirasida qattiq javobgarlik choralari va jarima sanksiyalari belgilanadi.",
+						"paragraph2": "Xizmat/Saytdan foydalanish xavfsizligi, shuningdek, foydalanuvchining xavfsizlik tavsiyalariga rioya qilishiga bog'liq:",
+						"recommendations": [
+							"Hisob ma'lumotlarini, masalan, login va parolni uchinchi shaxslardan sir saqlash.",
+							"O'z qurilmangizga antivirus dasturiy ta'minotini o'rnatish va uni hamda boshqa foydalaniladigan dasturiy mahsulotlarni (operatsion tizim va amaliy dasturlar) muntazam yangilab turish, bu zararli dasturiy ta'minotning kirib kelishidan himoya qilishi mumkin.",
+							"Shaxsiy ma'lumotlar maxfiyligi maqsadida Xizmat/Saytdan faqat ishonchli qurilmadan foydalanish tavsiya etiladi. Agar Xizmat/Saytga boshqa birovning qurilmasidan kirilayotgan bo'lsa, unda shaxsiy ma'lumotlar va boshqa axborotlarni saqlamaslik tavsiya etiladi, va barcha operatsiyalarni tugatgandan so'ng shaxsiy ma'lumotlar va boshqa axborotlarning saqlanmaganiga ishonch hosil qilish kerak."
+						],
+						"paragraph3": "Foydalanuvchining tavsiylarga rioya qilishi Xizmat/Sayt Operatoriga taqdim etiladigan axborotning maksimal saqlanishini ta'minlaydi."
+					},
+					"contactInfo": "Foydalanuvchilarning barcha savollari va yozma murojaatlari PLUSMED ilovasida va www.plusmed.uz saytida mavjud bo'lgan \"Aloqa\" bo'limiga yoki info@plusmed.uz elektron pochtasiga yuborilishi mumkin"
+				}
+			}
+		},
+		"onlineAdvice": {
+			"title": "Onlayn maslahat xizmatidan foydalanish usullari",
+			"cta": "Shifokor qabuliga yozilish",
+			"slides": {
+				"slide1": {
+					"title": "Ilova ichida tezkor xabar almashish",
+					"description": "Savollarni yuboring, yangilanishlarni ulashing yoki shifokoringizdan xavfsiz chat orqali ko‘rsatmalar oling."
+				},
+				"slide2": {
+					"title": "24/7 Shifokor bilan bog‘lanish",
+					"description": "Xavfsiz telemeditsina platformasi orqali uyingizdan istalgan vaqtda professional shifokorlar bilan bog‘laning."
+				}
+			}
+		},
+		"online-consulution": {
+			"ways-to-use-online-consultation": "Onlayn maslahat xizmatidan foydalanish usullari"
+		},
+		"specialists": {
+			"title": "Mutaxassisni tanlang",
+			"gynecologist": "Ginekolog",
+			"urologist": "Urolog",
+			"otorhinolaryngology": "ENT (Otorinolaringologiya)",
+			"endocrinologist": "Endokrinolog",
+			"dermatovenerologist": "Dermatovenerolog",
+			"allergist": "Allergolog",
+			"psychologist": "Psixolog",
+			"gastroenterologist": "Gastroenterolog",
+			"therapist": "Terapevt",
+			"gynecologist-description": "Ayolning salomatligini nazorat qiluvchi mutaxassis",
+			"pediatrician-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
+			"urologist-description": "Genitourinar mutaxassisi",
+			"otorhinolaryngology-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
+			"endocrinologist-description": "Gormonal kasalliklar mutaxassisi",
+			"dermatovenerologist-description": "Terining kasalliklarini davolash mutaxassisi",
+			"allergist-description": "Allergolog - allergik kasalliklarni aniqlash va davolashga ixtisoslashgan shifokor.",
+			"neurologist-description": "Bolalar bilan ishlash va ularni himoya qilish mutaxassisi",
+			"psychologist-description": "Ruhiy salomatlik mutaxassisi",
+			"gastroenterologist-description": "Yurak mutaxassisi",
+			"therapist-description": "Harakat tizimi nuqsonlari bilan shug'ullanish mutaxassisi",
+			"otolaryngologist-description": "Otorinolaringologlar bilan maslahatlashish va davolash.",
+			"all-specialists": "Barcha mutaxassislar",
+			"profession": "Kasb",
+			"profession-selector": "Kasb turini tanlang",
+			"no-doctors-search": "Qidiruv mezoningizga mos keladigan shifokor topilmadi.",
+			"no-doctors-search-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
+			"search-doctor": "Shifokor qidirish"
+		},
+		"pharmacies": {
+			"title": "Barcha dorixonalar",
+			"work-hours": "Ish vaqti",
+			"search-pharmacy": "Dorilarni qidirish",
+			"no-pharmacies": "Dorixonalar topilmadi",
+			"address": "Manzil"
+		},
+		"pharmacies-details": {
+			"updated": "Yangilandi",
+			"description": "Tavsif",
+			"landmark": "Mo’ljal",
+			"work-hours": "Ish vaqti",
+			"address": "Manzil",
+			"phone-number": "Telefon raqami"
+		},
+		"clinics": {
+			"title": "Barcha clinikalar"
+		},
+		"clinics-details": {
+			"name": "Nomi",
+			"updated": "Yangilandi",
+			"description": "Tavsif",
+			"landmark": "Mo’ljal",
+			"work-hours": "Ish vaqti",
+			"address": "Manzil",
+			"phone-number": "Telefon raqami"
+		},
+		"doctor-profile": {
+			"male": "Erkak",
+			"female": "Ayol",
+			"specialization": "Yo'nalishi:",
+			"experience": "Tajriba:",
+			"consultation-language": "Qabul tili",
+			"no-languages": "Tillar ko'rsatilmagan",
+			"consultation-price": "Konsultatsiya narxi",
+			"appointment-times": "Qabul vaqtlari",
+			"updated": "Yangilangan:",
+			"link-copied": "Havola nusxalandi!",
+			"rating": "Reyting",
+			"comments": "sharhlar",
+			"ratings": "reytinglar",
+			"filter-by-ratings": "Baholar bo'yicha filterlash",
+			"rate-doctor": "Shifokorga baho bering",
+			"submit-feedback": "Fikr bildirish",
+			"write-review": "Sharh yozish",
+			"write-review-placeholder": "Shifokor haqida tajribangizni baham ko'ring...",
+			"rating-submitted": "Sizning bahongiz muvaffaqiyatli yuborildi!",
+			"rating-error": "Xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+			"rating-filter": {
+				"excellent": "A'lo",
+				"good": "Yaxshi",
+				"average": "O'rta",
+				"unsatisfied": "Qoniqarsiz",
+				"bad": "Yomon"
+			},
+			"call-dialog": {
+				"consultation-rate": "1 daqiqalik tibbiy maslahat narxi: 7,000 UZS",
+				"charge-per-minute": "Har bir daqiqa uchun hisobingizdan 7,000 UZS yechib olinadi.",
+				"average-call-cost": "Shifokor bilan video qo'ng'iroqning o'rtacha narxi: 70,000 UZS",
+				"total-balance": "Umumiy balans",
+				"add-new-card": "Yangi karta qo'shish",
+				"call-button": "Chaqiruv"
+			},
+			"minute": "minut",
+			"book-appointment": "Ko'rikka yozilish",
+			"no-available-times": "Bu sana uchun mavjud vaqt yo'q",
+			"select-specialty": "Sizni nima bezovta qiladi?",
+			"symptoms-description": "Shikoyatlaringizni tasvirlab bering",
+			"symptoms-placeholder": "Simptomlaringizni yozing...",
+			"consultation-cost-message": "Kartangizdan {{duration}} daqiqalik tibbiy konsultatsiya uchun jami {{amount}} UZS yechib olinadi",
+			"select-card": "Karta tanlang:",
+			"top-up": "To'ldirish",
+			"top-up-card": "Kartani to'ldirish",
+			"select-payment-method": "To'lov usulini tanlang",
+			"enter-amount": "Summani kiriting",
+			"insufficient-balance": "Karta balansi yetarli emas",
+			"about-doctor": {
+				"title": "Shifokor haqida",
+				"education": "Ta'lim",
+				"work-history": "Ish tarixi"
+			},
+			"reviews": {
+				"title": "Sharhlar",
+				"no-reviews": "Hali sharhlar yo'q",
+				"show-more": "Ko'proq ko'rsatish",
+				"show-less": "Kamroq ko'rsatish"
+			},
+			"related-specialists": {
+				"title": "Eng tajribali mutaxassislar",
+				"prefix": "Eng tajribali",
+				"suffix": "shifokorlari"
+			}
+		},
+		"expert-card": {
+			"direction": "Yo'nalish:",
+			"experience": "Tajriba:",
+			"chat": "Chat",
+			"call": "Qo'ng'iroq"
+		},
+		"medicine": {
+			"last-updated": "Oxirgi yangilanish",
+			"category": "Kategoriya",
+			"country": "Davlat",
+			"activeIngredient": "Faol moddasi",
+			"manufacturer": "Ishlab chiqaruvchi",
+			"code_atx": "ATX kodi",
+			"package": "Qadoq miqdori",
+			"sort": {
+				"title": "Dorilarni saralash",
+				"selectLabel": "Tanlang",
+				"label1": "Alifbo",
+				"label2": "Mashhur"
+			},
+			"producerCountry": {
+				"country-selector": "Dorining davlatini tanlang",
+				"selectCountry": "Dorining ishlab chiqarilgan davlatini tanlang",
+				"countries": "Davlatlar"
+			},
+			"producerCompany": {
+				"company-selector": "Ishlab chiqaruvchi kompaniyani tanlang",
+				"selector-company": "Ushbu dorini ishlab chiqaradigan kompaniyani tanlang",
+				"companies": "Kompaniyalar"
+			}
+		},
+		"pages": {
+			"drugs": {
+				"breadcrumb": {
+					"prevTitle": "Bosh sahifa",
+					"title": "Dorilar"
+				},
+				"title": "Barcha dori turlari",
+				"searchTitle": "Dorilarni qidirish",
+				"label1": "Nima uchun ?",
+				"label2": "Nimadan ?",
+				"label3": "Qanday ishlaydi ?",
+				"whatFor": "Nima uchun?",
+				"fromWhat": "Nimadan?",
+				"howWorks": "Qanday ishlaydi?",
+				"newDrugs": "Yangi dorilar",
+				"sort-SelectLabel": "Filtrlash natijasi bo‘yicha",
+				"refiner": {
+					"description": "Mutaxassislarni filtrlash paneli",
+					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang",
+					"filterTitle": "Ommaviy fikrlar",
+					"filterDesc": "Bu amalni ommaviy fikrlarni ko'rish uchun belgilang"
+				},
+				"sameDrugs": "O'xshash dorilar",
+				"instruction": "Qo'llanma",
+				"alerts": {
+					"warning": {
+						"title": "Ogohlantirish",
+						"message": "Saytda keltirilgan dori vositalari foydalanish uchun qarshi ko‘rsatmalarga ega bo‘lishi mumkin. Ishlatishdan oldin qo‘llanma bilan tanishing yoki mutaxassisdan maslahat oling."
+					}
+				}
+			}
+		},
+		"treatments": {
+			"open-button": "Barchasi",
+			"close-button": "Yopish"
+		},
+		"symptom": {
+			"open-button": "Barchasi",
+			"close-button": "Yopish",
+			"error": "Yuklashda xatolik belgilari",
+			"notSimtoms": "Ushbu xarif uchun hech qanday alomatlar yo'q.",
+			"loading-alphabet": "Alifbo yuklanmoqda...",
+			"doctors": "Mutaxassislar bo'yicha shifokorlar",
+			"no-doctors": "Shifokorlar topilmadi",
+			"symptom-on-letter": "Harfidagi alomatlar",
+			"no-symptoms-found": "Ushbu harf uchun alomatlar topilmadi",
+			"specialties-title": "Shifokor mutaxassisliklari",
+			"loading": "Yuklanmoqda..."
+		}
+	},
+	"dashboard": {
+		"schedule-appointment": "Qabulga yozilish",
+		"region": "Hudud",
+		"select-region": "Hududni tanlang",
+		"general": {
+			"hello": "Salom",
+			"height": "Bo‘y",
+			"weight": "Vazn",
+			"heart": "Yurak urishi",
+			"blood-pressure": "Qon bosimi",
+			"balans": "Balans",
+			"recharge": "Hisobni to‘ldirish",
+			"quick": "Tezkor o‘tish",
+			"doctors": "Mening shifokorlarim",
+			"leader_doctors": "Yetakchi shifokorlar",
+			"bmi": {
+				"underweight": "Ortiqcha yengil",
+				"normal": "Normal",
+				"overweight": "Ortiqcha vazn",
+				"obese": "Semizlik"
+			}
+		},
+		"make-appointment": {
+			"new-requests": "Yangi so'rovlar",
+			"upcoming": "Kelgusi",
+			"rejected": "Rad etilgan",
+			"cancelled": "Bekor qilingan",
+			"past": "O'tgan",
+			"all": "Barcha",
+			"search": "Qabulni qidirish",
+			"no-appointments": "Qabullar topilmadi",
+			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi",
+			"unknownDoctor": "Noma'lum shifokor",
+			"unknown": "Noma'lum",
+			"reason": "Sabab",
+			"reschedule": "Qayta rejalashtirish"
+		},
+		"linkedDevices": {
+			"all": {
+				"titleAccount": "Hisob",
+				"titleAppearance": "Tashqi ko‘rinish",
+				"titleNotifications": "Bildirishnomalar",
+				"titleDisplay": "Ko‘rinish",
+				"titleDevices": "Qurilmalar"
+			},
+			"devices": {
+				"title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
+				"description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
+				"empty": "Ro‘yxatdan o‘tgan qurilmalar topilmadi",
+				"deleteTitle": "Qurilmani o‘chirish",
+				"deleteBody": "Ushbu qurilmani o‘chirmoqchi ekaningizga ishonchingiz komilmi?",
+				"deleteAction": "O‘chirish",
+				"cancelAction": "Bekor qilish",
+				"deleteSuccess": "Qurilma muvaffaqiyatli o‘chirildi",
+				"deleteAria": "Qurilmani o‘chirish"
+			},
+			"displayForm": {
+				"sidebar": "Yon panel",
+				"description": "Yon panelda ko‘rsatmoqchi bo‘lgan elementlarni tanlang.",
+				"errorRequired": "Kamida bitta elementni tanlashingiz kerak.",
+				"items": {
+					"recents": "So‘nggi",
+					"home": "Bosh sahifa",
+					"applications": "Ilovalar",
+					"desktop": "Ish stoli",
+					"downloads": "Yuklamalar",
+					"documents": "Hujjatlar"
+				},
+				"updateButton": "Ko‘rsatishni yangilash",
+				"display": "Ko‘rsatish",
+				"desc": "Ilovada nima ko‘rsatilishini boshqarish uchun elementlarni yoqing yoki o‘chiring."
+			},
+			"notifications": {
+				"title": "Quyidagilar haqida xabardor qiling...",
+				"settings": "Sozlamalar",
+				"account": "Hisob sozlamalarini boshqaring va elektron pochta parametrlarini sozlang.",
+				"notifications": "Bildirishnomalar",
+				"notificationsDesc": "Bildirishnomalarni qanday qabul qilishni sozlang.",
+				"types": {
+					"all": "Barcha yangi xabarlar",
+					"mentions": "Shaxsiy xabarlar va eslatmalar",
+					"none": "Hech narsa"
+				},
+				"errors": {
+					"typeRequired": "Iltimos, bildirishnoma turini tanlang."
+				},
+				"emailSection": {
+					"title": "Email bildirishnomalari",
+					"labelCommunication": "Aloqa xatlari",
+					"descCommunication": "Hisob faolligi",
+					"labelMarketing": "Marketing xatlari",
+					"descMarketing": "Yangiliklar va yangilanishlar",
+					"labelSocial": "Ijtimoiy xatlar",
+					"descSocial": "Ijtimoiy faollik",
+					"labelSecurity": "Xavfsizlik xatlari",
+					"descSecurity": "Xavfsizlik ogohlantirishlari"
+				},
+				"mobile": {
+					"label": "Mobil qurilmalar uchun alohida sozlamalardan foydalanish",
+					"description": "Mobil bildirishnomalarni",
+					"link": "mobil sozlamalar",
+					"descriptionEnd": "bo‘limida boshqarishingiz mumkin."
+				},
+				"submit": "Bildirishnomalarni yangilash"
+			},
+			"appearance": {
+				"title": "Tashqi ko‘rinish",
+				"desc": "Ilova tashqi ko‘rinishini sozlang. Kunduzgi va tungi mavzular o‘rtasida avtomatik almashish.",
+				"font": {
+					"label": "Shrift",
+					"description": "Boshqaruv panelida foydalaniladigan shriftni tanlang."
+				},
+				"theme": {
+					"label": "Mavzu",
+					"description": "Boshqaruv paneli uchun mavzuni tanlang.",
+					"light": "Yorug‘",
+					"dark": "Qorong‘i"
+				},
+				"submit": "Sozlamalarni yangilash"
+			},
+			"account": {
+				"title": "Hisob",
+				"desc": "Hisob sozlamalaringizni yangilang. Tanlangan til va vaqt zonangizni o'rnating.",
+				"name": {
+					"label": "Ism",
+					"placeholder": "Ismingiz",
+					"description": "Bu ism profilingizda va elektron pochta xabarlarida ko‘rsatiladi.",
+					"required": "Iltimos, ismingizni kiriting.",
+					"min2": "Ism kamida 2 ta belgidan iborat bo‘lishi kerak.",
+					"max30": "Ism 30 tadan uzun bo‘lmasligi kerak.",
+					"placeholderText": "Sanani belgilang"
+				},
+				"dob": {
+					"label": "Tug‘ilgan sana",
+					"description": "Tug‘ilgan sanangiz yoshni hisoblash uchun ishlatiladi.",
+					"required": "Iltimos, tug‘ilgan sanani tanlang."
+				},
+				"submit": "Hisobni yangilash",
+				"healthForm": {
+					"title": "Salomatlik ma'lumotlari",
+					"heightLabel": "Bo‘yi",
+					"heightPlaceholder": "186 sm",
+					"weightLabel": "Vazn",
+					"weightPlaceholder": "102 kg",
+					"heartRateLabel": "Yurak urishi",
+					"heartRatePlaceholder": "120 zarb/min",
+					"bloodPressureLabel": "Qon bosimi",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Saqlash"
+				}
+			},
+			"gender": {
+				"man": "Erkak",
+				"women": "Ayol"
+			}
+		},
+		"feedbacks": {
+			"patient_name": "Mijoz ismi",
+			"doctor_name": "Shifokor ismi",
+			"rating": "Rating",
+			"feedback_text": "Sharh",
+			"created_date": "Yaratilgan sana",
+			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
+			"empty_title": "Sharhlar topilmadi",
+			"public_feedbacks": "Ommaviy fikrlar"
+		},
+		"paymentHistory": {
+			"patient": "Bemor",
+			"amount": "Miqdor",
+			"event": "Hodisa",
+			"paymentMode": "To'lov usuli",
+			"cardNumber": "Karta raqami",
+			"date": "Sana",
+			"status": "Holat",
+			"transactionType": "Tranzaksiya turi",
+			"description": "Tavsif",
+			"totalBalance": "Umumiy balans",
+			"withdrawableBalance": "Yechib olish mumkin bo'lgan balans",
+			"currency": "so'm",
+			"empty_title": "To'lovlar topilmadi",
+			"empty_description": "Sizda hozircha hech qanday to'lov tarixi mavjud emas",
+			"selectType": "Turni tanlang",
+			"selectStatus": "Holatni tanlang",
+			"allTypes": "Barcha turlar",
+			"allStatuses": "Barcha holatlar",
+			"deposit": "To'ldirish",
+			"withdrawalType": "Yechib olish",
+			"payment": "To'lov",
+			"success": "Muvaffaqiyatli",
+			"pending": "Kutilmoqda",
+			"failed": "Muvaffaqiyatsiz",
+			"events": {
+				"REFUND": "Qaytarish",
+				"PAYMENT": "To'lov",
+				"WITHDRAWAL": "Yechib olish",
+				"DEPOSIT": "To'ldirish"
+			},
+			"statuses": {
+				"COMPLETE": "Bajarildi",
+				"PENDING": "Kutilmoqda",
+				"FAILED": "Muvaffaqiyatsiz",
+				"CANCELLED": "Bekor qilindi"
+			},
+			"dateRange": "Vaqt oralig'i",
+			"selectDateRange": "Vaqt oralig'ini tanlang",
+			"allTime": "Barcha vaqt",
+			"today": "Bugun",
+			"yesterday": "Kecha",
+			"last7days": "Oxirgi 7 kun",
+			"last30days": "Oxirgi 30 kun",
+			"last3months": "Oxirgi 3 oy",
+			"last6months": "Oxirgi 6 oy",
+			"lastYear": "Oxirgi 1 yil",
+			"withdrawal": {
+				"buttonText": "Pul yechib olish",
+				"title": "Pul yechib olish so'rovi",
+				"description": "Yechib olish uchun summani kiriting",
+				"amountLabel": "Summa",
+				"amountPlaceholder": "Summani kiriting",
+				"minimumInfo": "Minimal summa: 200 000 so'm",
+				"minimumError": "Minimal summa 200 000 so'm bo'lishi kerak",
+				"insufficientFunds": "Yechib olish uchun mablag' yetarli emas",
+				"submitButton": "So'rov yuborish",
+				"processing": "Qayta ishlanmoqda...",
+				"statusTitle": "So'rov holati",
+				"successMessage": "Pul yechib olish so'rovi muvaffaqiyatli yuborildi",
+				"errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
+			}
+		},
+		"myPatients": {
+			"patient": "Bemor",
+			"age": "Yosh",
+			"phone": "Telefon",
+			"appointmentType": "Qabul turi",
+			"date": "Sana",
+			"time": "Vaqt",
+			"calls": "Qo'ng'iroqlar",
+			"fee": "Narx",
+			"status": "Holat",
+			"currency": "so'm",
+			"totalPatients": "Jami: {{count}} bemor",
+			"empty_title": "Bemorlar topilmadi",
+			"empty_description": "Sizda hali bemorlar yo'q",
+			"types": {
+				"DIRECT_CALL": "To'g'ridan-to'g'ri qo'ng'iroq",
+				"VIDEO_CALL": "Video qo'ng'iroq",
+				"CHAT": "Chat",
+				"IN_PERSON": "Shaxsan qabul"
+			},
+			"statuses": {
+				"COMPLETED": "Tugallangan",
+				"END_CALL": "Tugallangan",
+				"PENDING": "Kutilmoqda",
+				"WAITING": "Kutish",
+				"REJECTED": "Rad etilgan",
+				"CANCELLED": "Bekor qilingan",
+				"IN_PROGRESS": "Jarayonda"
+			}
+		},
+		"myDocuments": {
+			"documentName": "Hujjat nomi",
+			"enter_document_name": "Hujjat nomini kiriting",
+			"addDocument": "Hujjat qo'shish",
+			"onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
+			"title": "Mening hujjatlarim",
+			"add": "Qo'shish",
+			"reset": "Tozalash",
+			"document": "Hujjat",
+			"documentName_column": "Hujjat nomi",
+			"documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
+			"documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+			"fileAccepted": "Fayl muvaffaqiyatli olindi.",
+			"fileError": "Fayl olishda xatolik yuz berdi.",
+			"documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
+			"doctorNotFound": "Shifokor topilmadi",
+			"confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
+			"confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
+		},
+		"messages": {
+			"conversations": "Suhbatlar",
+			"searchPlaceholder": "Xabarlarni qidirish...",
+			"noConversations": "Hali suhbatlar yo'q",
+			"typeMessage": "Xabar yozing...",
+			"send": "Yuborish",
+			"no_conversations": "Suhbatlar mavjud emas"
+		},
+		"visits": {
+			"title": "Tashriflar",
+			"noVisits": "Hali tashriflar yo'q",
+			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
+		},
+		"prescriptions": {
+			"title": "Mening retseptlarim",
+			"noPrescriptions": "Hali retseptlar yo'q",
+			"noPrescriptionsDescription": "Sizda hali retseptlar mavjud emas",
+			"doctor": "Doktor Klaus Xayss",
+			"diagnosisTitle": "Tashxis",
+			"diagnosisDesc": "Qabulga yozuv muvaffaqiyatli bekor qilindi",
+			"medicine": "Paratsetamol",
+			"dosageLabel": "Dozasi",
+			"startDateLabel": "Boshlanish sanasi",
+			"durationLabel": "Davomiyligi",
+			"durationValue": "hafta",
+			"prescriptionsForm": {
+				"newButton": "+ Yangi retsept",
+				"title": "Retsept qo‘shish",
+				"doctorNameLabel": "Shifokor ismi",
+				"doctorNamePlaceholder": "Pedro Duarte",
+				"diagnosisLabel": "Asosiy tashxis",
+				"diagnosisPlaceholder": "masalan: To‘liq ko‘rish qobiliyatini yo‘qotish",
+				"medicineLabel": "Dori vositalari",
+				"medicinePlaceholder": "masalan: Paratsetamol",
+				"dosageLabel": "Dozasi",
+				"dosagePlaceholder": "Son kiriting",
+				"timeLabel": "Qabul qilish vaqti",
+				"startDateLabel": "Sana",
+				"cancelButton": "Bekor qilish",
+				"saveButton": "O‘zgarishlarni saqlash"
+			},
+			"errors": {
+				"med": {
+					"name": "Dori nomini kiriting",
+					"dosage": "Dozani kiriting",
+					"time": "Vaqtni tanlang",
+					"date": "Sanani tanlang"
+				},
+				"pres": {
+					"name": "Ismingizni kiriting",
+					"diagnosis": "Diagnostikani kiriting"
+				}
+			}
+		}
+	},
+	"creditCards": {
+		"manageCards": "To'lov kartalaringizni boshqaring",
+		"topUp": "To'ldirish",
+		"onlineConsultation": "Onlayn konsultatsiya",
+		"cardNumberCopied": "Karta raqami nusxalandi!",
+		"addNewCard": "Yangi karta qo'shish",
+		"pendingVerification": "Tasdiqlanish kutilmoqda",
+		"edit": "Tahrirlash",
+		"delete": "O'chirish",
+		"editCard": "Kartani tahrirlash",
+		"deleteCardTitle": "Kartani o'chirish",
+		"deleteCardDescription": "{{cardName}} kartasini o'chirishga ishonchingiz komilmi? Bu amalni qaytarib bo'lmaydi.",
+		"cardNotActivated": "Sizning kartangiz faollashtirilmagan",
+		"pleaseActivateCard": "Iltimos uni faollashtiring",
+		"enterCode": "Kodni kiriting",
+		"insuranceCard": "APEX sug'urta kartasi",
+		"cardName": "Karta nomi",
+		"cardNamePlaceholder": "Karta nomini kiriting",
+		"cardNumber": "Karta raqami",
+		"cardNumberPlaceholder": "7634 8364 ____ ____",
+		"expiryDate": "Yaroqlilik muddati",
+		"expiryDatePlaceholder": "10/2_",
+		"mfo": "M F O",
+		"mfoPlaceholder": "MFO ni kiriting",
+		"transitAccount": "Tranzit hisob raqami",
+		"transitAccountPlaceholder": "Tranzit hisob raqamini kiriting",
+		"save": "Saqlash",
+		"insuranceNumber": "Sug'urta raqami",
+		"insuranceNumberPlaceholder": "Sug'urta raqamini kiriting",
+		"verifyCard": "Kartangizni tasdiqlang",
+		"otpSentTo": "SMS kod {{phone}} raqamiga yuborildi",
+		"smsCode": "SMS kod",
+		"enterSmsCode": "SMS kodni kiriting",
+		"verify": "Tasdiqlash",
+		"resendCode": "Qayta yuborish",
+		"errors": {
+			"insuranceNumberRequired": "Sug'urta raqami kiritilishi shart",
+			"cardNameRequired": "Karta nomi kiritilishi shart",
+			"cardNumberInvalid": "Karta raqami noto'g'ri",
+			"expiryDateInvalid": "Yaroqlilik muddati noto'g'ri",
+			"mfoRequired": "MFO kiritilishi shart",
+			"transitAccountRequired": "Tranzit hisob raqami kiritilishi shart",
+			"addCardFailed": "Karta qo'shishda xatolik yuz berdi",
+			"verificationFailed": "Tasdiqlashda xatolik yuz berdi",
+			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi",
+			"editCardFailed": "Kartani tahrirlashda xatolik yuz berdi",
+			"removeCardFailed": "Kartani o'chirishda xatolik yuz berdi"
+		},
+		"success": {
+			"insuranceCardAdded": "Sug'urta kartasi muvaffaqiyatli qo'shildi",
+			"cardAdded": "Karta muvaffaqiyatli qo'shildi",
+			"cardVerified": "Karta muvaffaqiyatli tasdiqlandi",
+			"codeSent": "Tasdiqlash kodi yuborildi",
+			"cardUpdated": "Karta muvaffaqiyatli yangilandi",
+			"cardRemoved": "Karta muvaffaqiyatli o'chirildi"
+		}
+	},
+	"payment": {
+		"redirecting": "To'lov tizimiga yo'naltirilmoqda...",
+		"verifying": "To'lov tekshirilmoqda...",
+		"minimumAmountInfo": "Minimal summa: {{amount}} UZS",
+		"transactionId": "Tranzaksiya ID",
+		"amount": "Summa",
+		"provider": "Provayder",
+		"viewHistory": "To'lovlar tarixini ko'rish",
+		"tryAgain": "Qayta urinish",
+		"backToDashboard": "Bosh sahifaga qaytish",
+		"cancelTitle": "To'lovni bekor qilish",
+		"cancelDescription": "Haqiqatan ham bu to'lovni bekor qilmoqchimisiz? Bu amalni qaytarib bo'lmaydi.",
+		"cancelSuccess": "To'lov muvaffaqiyatli bekor qilindi",
+		"cancelFailed": "To'lovni bekor qilib bo'lmadi",
+		"cancel": "Bekor qilish",
+		"errors": {
+			"noRedirectUrl": "To'lov tizimiga yo'naltirish imkoni yo'q",
+			"failed": "To'lov amalga oshmadi. Qayta urinib ko'ring.",
+			"minimumAmount": "Minimal summa {{amount}} UZS",
+			"selectPaymentMethod": "Iltimos, to'lov usulini tanlang"
+		},
+		"status": {
+			"success": "To'lov muvaffaqiyatli",
+			"failed": "To'lov amalga oshmadi",
+			"pending": "To'lov kutilmoqda",
+			"cancelled": "To'lov bekor qilindi",
+			"processing": "To'lov qayta ishlanmoqda...",
+			"successDescription": "Sizning to'lovingiz muvaffaqiyatli amalga oshirildi. Balansingiz tez orada yangilanadi.",
+			"failedDescription": "Sizning to'lovingiz amalga oshmadi. Qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+			"pendingDescription": "Sizning to'lovingiz qayta ishlanmoqda. Bu bir necha daqiqa vaqt olishi mumkin.",
+			"cancelledDescription": "Sizning to'lovingiz bekor qilindi. Hech qanday yechim amalga oshirilmadi.",
+			"processingDescription": "Iltimos, to'lovingiz tekshirilayotganda kuting..."
+		},
+		"providers": {
+			"title": "To'lov provayderlari",
+			"limits": "Limitlar",
+			"active": "Faol",
+			"inactive": "Faol emas"
+		},
+		"coupon": {
+			"title": "Kupon qo'llash",
+			"description": "Balansingizni to'ldirish uchun kupon kodingizni kiriting",
+			"serialNumber": "Kupon seriya raqami",
+			"apply": "Kuponni qo'llash",
+			"success": "Kupon muvaffaqiyatli qo'llanildi!",
+			"errors": {
+				"required": "Kupon kodi kiritilishi shart",
+				"invalidFormat": "Kupon formati noto'g'ri",
+				"failed": "Kupon yaroqsiz yoki allaqachon ishlatilgan"
+			}
+		},
+		"transfer": {
+			"cardInfo": "Cheteldagilar uchun Xmed ishonch karta raqamlari",
+			"cardOwner": "Karta egasi",
+			"manualInfo": "Iltimos, yuqoridagi karta rekvizitlaridan foydalanib summani o'zingiz o'tkazing"
+		},
+		"success": {
+			"initiated": "To'lov muvaffaqiyatli boshlandi"
+		}
+	},
+	"company-registration": {
+		"title": "Kompaniyani ro‘yxatdan o‘tkazish",
+		"companyType": {
+			"label": "Kompaniya turini tanlang",
+			"placeholder": "Kompaniya turini tanlang",
+			"clinics": "Klinikalar",
+			"pharmacies": "Dorixonalar"
+		},
+		"companyName": {
+			"label": "Kompaniya ",
+			"placeholder": "Kompaniya nomi"
+		},
+		"heading": {
+			"label": "Sarlavha / Shior",
+			"placeholder": "Sarlavha / Shior yozing"
+		},
+		"website": {
+			"label": "Veb-sayt manzili",
+			"placeholder": "example.com"
+		},
+		"officeAddress": {
+			"label": "Ofis manzili",
+			"placeholder": "Ofis manzilini yozing "
+		},
+		"businessHours": {
+			"title": "Ish vaqti",
+			"from": "Dan",
+			"to": "Gacha",
+			"error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
+		},
+		"phoneNumber": {
+			"label": "Telefon raqami"
+		},
+		"email": {
+			"label": "Elektron pochtani kiriting",
+			"description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
+		},
+		"legalInfo": {
+			"title": "Yuridik ma’lumotlar",
+			"inn": "INN (Soliq identifikatsiya raqami)",
+			"ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
+			"legalName": "Yuridik nomi",
+			"placeholderLegalName": "e.g., ООО \"Companya nomi\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
+		},
+		"button": {
+			"UploadCer": "Sertifikatlarni yuklash",
+			"UploadLogo": "Logotip yuklash"
+		},
+		"description": {
+			"label": "Tavsif",
+			"placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
+		},
+		"terms": {
+			"agreeStart": "Shaxsiy ma’lumotlarni ",
+			"agreeFinish": "qayta ishlatishga roziman"
+		},
+		"actions": {
+			"submit": "Kompaniya profilini yaratish",
+			"submitting": "Yaratilmoqda..."
+		},
+		"messages": {
+			"success": "Kompaniya profili muvaffaqiyatli yaratildi!",
+			"error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
+		},
+		"error": {
+			"companyTypeRequired": "Kompaniya turi majburiy",
+			"companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo‘lishi kerak",
+			"headingOptional": "Sarlavha",
+			"websiteInvalid": "Iltimos, to‘g‘ri URL kiriting",
+			"officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo‘lishi kerak",
+			"phoneInvalid": "Telefon raqam noto‘g‘ri",
+			"emailInvalid": "Iltimos, to‘g‘ri email manzil kiriting",
+			"innMin": "INN kamida 10 ta raqamdan iborat bo‘lishi kerak",
+			"innMax": "INN 12 ta raqamdan oshmasligi kerak",
+			"ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo‘lishi kerak",
+			"legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo‘lishi kerak",
+			"descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo‘lishi kerak",
+			"acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
+		}
+	},
+	"auth": {
+		"modal": {
+			"description": "Iltimos, onlayn konsultatsiya olish uchun tizimga kiring yoki ro'yxatdan o'ting",
+			"login": "Kirish"
+		},
+		"login": {
+			"title": "Kirish",
+			"text": "Kirish uchun telefon raqamingiz va parolni kiriting",
+			"inputPhone": "Telefon raqam",
+			"inputPassword": "Parol yarating",
+			"role": "Rol",
+			"selectRole": "Rolni tanlang",
+			"inputPlaceholder": "Parolni kiriting",
+			"loginButton": "Kirish",
+			"createAccaunt": "Akkaunt yaratish",
+			"or": "yoki",
+			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
+			"loginWithApple": "Apple bilan ro'yxatdan o'tish",
+			"invalidPhoneNumber": "Noto'g'ri telefon raqam",
+			"userNotRegistered": "Foydalanuvchi ro'yxatdan o'tmagan",
+			"doctorNotRegistered": "Shifokor ro'yxatdan o'tmagan",
+			"deviceNotVerified": "Qurilma tasdiqlanmagan",
+			"failedToLogin": "Kirishda xatolik yuz berdi"
+		},
+		"register": {
+			"title": "Ro'yxatdan o'tish",
+			"text": "Ro'yhatdan o'tish uchun telefon raqamingiz va parolni kiriting",
+			"inputPhone": "Telefon raqam",
+			"inputPassword": "Parol yarating",
+			"inputPlaceholder": "Parolni kiriting",
+			"loginButton": "Kirish",
+			"createAccaunt": "Akkaunt yaratish",
+			"or": "yoki",
+			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
+			"loginWithApple": "Apple bilan ro'yxatdan o'tish",
+			"registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish",
+			"registerButton": "Ro'yxatdan o'tish",
+			"invalidPhoneNumber": "Noto'g'ri telefon raqam",
+			"userAlreadyHasAccount": "Foydalanuvchi allaqachon akkauntga ega",
+			"tooManySendRequests": "Juda ko'p yuborish so'rovlari",
+			"deviceNotVerified": "Qurilma tasdiqlanmagan",
+			"registerError": "Ro'yxatdan o'tishda xatolik!"
+		},
+		"register_by_doctor": {
+			"fullname": "To'liq ism sharif",
+			"birhtDay": "Tug'ilgan kun",
+			"gender": "Jinsi",
+			"gender_male": "Erkak",
+			"gender_famely": "Ayol",
+			"expert": "Mutaxassisligi",
+			"experens": "Tajriba",
+			"password": "Parol",
+			"password_reset": "Parolni tasdiqlang",
+			"select_an_expert_options": "Tanlang",
+			"fee": "Shifokorning ro'yxatdan o'tish to'lovi",
 
-      "fullname_required": "To‘liq ismni kiriting",
-      "phone_required": "Telefon raqamini kiriting",
-      "specialization_required": "Ixtisoslikni tanlang",
-      "password_required": "Parolni kiriting",
-      "confirm_password_required": "Parolni qayta kiriting",
-      "date": "Tug‘ilgan sanani tanlang",
-      "specialization_max": "Maksimal 5 ta ixtisoslik",
-      "passwords_do_not_match": "Parollar mos emas"
-    },
-    "verfy_otp": {
-      "title": "Kodni tasdiqlash",
-      "text": [
-        "Tasdiqlash kodi",
-        " raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
-      ],
-      "placeholder": "Kodni kiriting",
-      "expatriateTime": "Amal qilish vaqti: ",
-      "verify_button": "Tasdiqlash",
-      "resend_code": "Kodni qayta yuborish",
-      "code_resent": "Kod qayta yuborildi",
-      "resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi",
-      "require_otp": "Tasdiqlash kodi talab qilinadi",
-      "otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
-    },
-    "validators": {
-      "requiredPhone": "Telefon raqam kiritilmagan.",
-      "requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
-    }
-  }
+			"fullname_required": "To‘liq ismni kiriting",
+			"phone_required": "Telefon raqamini kiriting",
+			"specialization_required": "Ixtisoslikni tanlang",
+			"password_required": "Parolni kiriting",
+			"confirm_password_required": "Parolni qayta kiriting",
+			"date": "Tug‘ilgan sanani tanlang",
+			"specialization_max": "Maksimal 5 ta ixtisoslik",
+			"passwords_do_not_match": "Parollar mos emas"
+		},
+		"verfy_otp": {
+			"title": "Kodni tasdiqlash",
+			"text": [
+				"Tasdiqlash kodi",
+				" raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
+			],
+			"placeholder": "Kodni kiriting",
+			"expatriateTime": "Amal qilish vaqti: ",
+			"verify_button": "Tasdiqlash",
+			"resend_code": "Kodni qayta yuborish",
+			"code_resent": "Kod qayta yuborildi",
+			"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi",
+			"require_otp": "Tasdiqlash kodi talab qilinadi",
+			"otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
+		},
+		"validators": {
+			"requiredPhone": "Telefon raqam kiritilmagan.",
+			"requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
+		}
+	}
 }

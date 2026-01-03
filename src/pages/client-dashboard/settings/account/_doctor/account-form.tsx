@@ -24,6 +24,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { z } from "zod";
+import { useAuthStore } from "../../../../../stores/auth-store";
 
 const { useUpdateDoctorProfile, useUploadProfile } = new SettingsService();
 
@@ -50,6 +51,9 @@ const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 
 export function DoctorAccountForm() {
 	const user = getUserInfo();
+	const {
+		auth: { user: authUser, setUser },
+	} = useAuthStore();
 	const { t } = useTranslation();
 	const [imageCropperOpen, setImageCropperOpen] = useState(false);
 	const [selectedFile, setSelectedFile] = useState<FileWithPreview | null>(null);
@@ -64,6 +68,7 @@ export function DoctorAccountForm() {
 			mobileNumber: user?.mobileNumber,
 			dob: user?.dob ? new Date(user.dob) : undefined,
 			profileImageUrl: user?.profileImageUrl,
+			gender: user?.gender === 0 ? "male" : "female",
 		},
 	});
 
@@ -107,8 +112,13 @@ export function DoctorAccountForm() {
 						delete res.message;
 						saveUserInfo({
 							...res.data,
+							...authUser,
 							profileImageUrl: data.profileImageUrl,
-							role: user?.role,
+						});
+						setUser({
+							...authUser,
+							...res.data,
+							profileImageUrl: data.profileImageUrl,
 						});
 					},
 					onError: (err: Error) => toast.error(err.message),

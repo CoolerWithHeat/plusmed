@@ -1,3 +1,5 @@
+import { MessengerDBService } from "../db/db-instance";
+
 const TOKEN_KEY = "auth_token";
 const REFRESH_TOKEN_KEY = "refresh_token";
 
@@ -23,4 +25,9 @@ export const getRefreshToken = (): string | null => {
 
 export const removeRefreshToken = (): void => {
 	window.localStorage.removeItem(REFRESH_TOKEN_KEY);
+};
+
+export const removeChatMessengerCaches = async () => {
+	const db = new MessengerDBService();
+	await db.deleteDatabase();
 };

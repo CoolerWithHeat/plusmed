@@ -9,7 +9,7 @@ interface SelectProfessionProps {
 	onValueChange: (value: string) => void;
 }
 
-export const ProfesionFilter = ({
+export const ProfesionRefiner = ({
 	value,
 	defaultValue,
 	onValueChange,

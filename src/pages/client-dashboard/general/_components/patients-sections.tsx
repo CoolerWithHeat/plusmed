@@ -1,9 +1,9 @@
-import { useNavigate } from "react-router-dom";
 import { CarouselContent, CarouselItem } from "@/components";
 import CarouselComponent from "@/components/common/carousel";
 import { ExpertCardSkeleton } from "@/components/common/experts-card";
 import { useAuthStore } from "@/stores/auth-store";
-import type { IPatient } from "@/types/_authentificated/patient";
+import type { IPatient } from "@/types/_authenticated/patient";
+import { useNavigate } from "react-router-dom";
 import { AppointmentCard } from "../../make-appointment/_components/appointment-card";
 
 interface DoctorCarouselProps {
@@ -15,7 +15,6 @@ interface DoctorCarouselProps {
 export default function PatientsSection({
 	data,
 	isLoading,
-	// onClick
 }: DoctorCarouselProps) {
 	const {
 		auth: { user },

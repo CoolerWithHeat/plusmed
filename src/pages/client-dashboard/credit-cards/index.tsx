@@ -24,6 +24,11 @@ import { AddCardDialog } from "./_components/add-card-dialog";
 import { EditCardDialog } from "./_components/edit-card-dialog";
 import { VerifyCardDialog } from "./_components/verify-card-dialog";
 
+export function getCardsImagePath(url: string): string {
+	const fileName = url.split("/").pop();
+	return fileName ? `/images/card_type_images/${fileName}` : "";
+}
+
 export default function CreditsCardsPage() {
 	const { t } = useTranslation();
 	const { copyToClipboard, isCopied } = useClipboard();
@@ -36,8 +41,8 @@ export default function CreditsCardsPage() {
 
 	const creditCardsApi = new CreditCardsAPI();
 	const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
-	const removeCardMutation = creditCardsApi.useRemoveCard();
 	const cards = cardsResponse?.data || [];
+	const removeCardMutation = creditCardsApi.useRemoveCard();
 
 	const handleEditCard = (card: CreditCard) => {
 		setSelectedCard(card);
@@ -66,11 +71,6 @@ export default function CreditsCardsPage() {
 			toast.error(t("creditCards.errors.removeCardFailed"));
 		}
 	};
-
-	function getImagePath(url: string): string {
-		const fileName = url.split("/").pop();
-		return fileName ? `/images/card_type_images/${fileName}` : "";
-	}
 
 	function onTopUp(e: MouseEvent<HTMLButtonElement, MouseEvent>) {
 		e.stopPropagation();
@@ -103,7 +103,7 @@ export default function CreditsCardsPage() {
 				) : (
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 						{cards.map((card) => {
-							const imageURL = getImagePath(card.image);
+							const imageURL = getCardsImagePath(card.image);
 							return (
 								<div
 									key={card.id}

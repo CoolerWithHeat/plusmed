@@ -31,4 +31,4 @@ interface AppleAuthResponse {
 	};
 }
 
-export { AppleAuthInit, AppleAuthResponse };
+export type { AppleAuthInit, AppleAuthResponse };

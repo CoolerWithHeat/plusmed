@@ -1097,7 +1097,13 @@
       "recharge": "Пополнить счёт",
       "quick": "Быстрый переход",
       "doctors": "Мои врачи",
-      "leader_doctors": "Ведущие врачи"
+      "leader_doctors": "Ведущие врачи",
+      "bmi": {
+        "underweight": "Недостаточный вес",
+        "normal": "Нормальный",
+        "overweight": "Избыточный вес",
+        "obese": "Ожирение"
+      }
     },
     "make-appointment": {
       "new-requests": "Новые заявки",
@@ -1384,7 +1390,9 @@
       "fileAccepted": "Файл успешно принят.",
       "fileError": "Ошибка при принятии файла.",
       "documentDeletedSuccess": "Документ успешно удалён.",
-      "doctorNotFound": "Врач не найден"
+      "doctorNotFound": "Врач не найден",
+       "confirmRemoveTitle": "Подтвердите удаление документа",
+      "confirmRemoveBody": "Вы уверены, что хотите удалить этот документ?"
     },
     "messages": {
       "conversations": "Переписки",

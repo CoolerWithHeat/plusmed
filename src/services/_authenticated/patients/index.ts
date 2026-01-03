@@ -1,5 +1,5 @@
 import { apiConfig } from "@/services/axios";
-import type { IPatientsResponse } from "@/types/_authentificated/patient";
+import type { IPatientsResponse } from "@/types/_authenticated/patient";
 import { useQuery } from "@tanstack/react-query";
 
 interface IGetMyPatientsParams {

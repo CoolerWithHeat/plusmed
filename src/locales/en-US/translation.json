@@ -1050,7 +1050,13 @@
       "recharge": "Recharge the account",
       "quick": "Quick Access",
       "doctors": "My doctors",
-      "leader_doctors": "Leader doctors"
+      "leader_doctors": "Leader doctors",
+      "bmi": {
+        "underweight": "Underweight",
+        "normal": "Normal",
+        "overweight": "Overweight",
+        "obese": "Obese"
+      }
     },
     "make-appointment": {
       "new-requests": "New Requests",
@@ -1339,7 +1345,9 @@
       "fileAccepted": "File successfully accepted.",
       "fileError": "Error accepting file.",
       "documentDeletedSuccess": "Document successfully deleted.",
-      "doctorNotFound": "Doctor not found"
+      "doctorNotFound": "Doctor not found",
+      "confirmRemoveTitle": "Confirm document deletion.",
+      "confirmRemoveBody": "Are you sure you want to delete this document?"
     },
     "messages": {
       "conversations": "Conversations",

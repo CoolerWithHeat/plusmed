@@ -1,5 +1,5 @@
 import type { ApiResponse } from "@/api-response";
-import type { IPrescription } from "@/types/_authentificated/prescriptions";
+import type { IPrescription } from "@/types/_authenticated/prescriptions";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 

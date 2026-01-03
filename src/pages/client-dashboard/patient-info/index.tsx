@@ -32,10 +32,10 @@ const PatientInfo = () => {
 					<div className="flex">
 						<UserDialogram
 							userInfo={{
-								height: 1.87,
-								weight: 98,
-								heartRate: 101,
-								bloodPressure: 2,
+								height: "1.87",
+								weight: "98",
+								heartRate: "101",
+								bloodPressure: "2",
 							}}
 						/>
 					</div>

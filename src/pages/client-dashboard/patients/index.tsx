@@ -10,7 +10,7 @@ import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { PatientsService } from "@/services/_authenticated/patients";
-import type { IPatient } from "@/types/_authentificated/patient";
+import type { IPatient } from "@/types/_authenticated/patient";
 import { format } from "date-fns";
 import { MinusIcon, Users } from "lucide-react";
 import { useMemo } from "react";

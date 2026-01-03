@@ -1,8 +1,3 @@
-import { LogOutIcon, Settings } from "lucide-react";
-import React from "react";
-import { useTranslation } from "react-i18next";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
-import { useLocation, useNavigate } from "react-router-dom";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
 import { SignOutDialog } from "@/components/sign-out-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -17,16 +12,19 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-
-const { getUserInfo } = new TempRegisteredUserStorage();
+import { LogOutIcon, Settings } from "lucide-react";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuthStore } from "../../../stores/auth-store";
 
 export function UserMenu() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
 	const [signOutOpen, setSignOutOpen] = React.useState(false);
-	const user = getUserInfo();
+	const user = useAuthStore((state) => state.auth.user);
 	const userName = user?.fullName || t("common.user");
 	const userInitials =
 		userName
