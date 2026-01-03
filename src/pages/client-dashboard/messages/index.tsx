@@ -208,7 +208,7 @@ export default function MessagesPage() {
 			<div
 				ref={containerRef}
 				id="messages-list"
-				className="w-80 shrink-0 hidden md:block h-full overflow-y-auto"
+				className="w-96 shrink-0 hidden md:block h-full overflow-y-auto"
 			>
 				{allConversations.length > 0 ? (
 					<>

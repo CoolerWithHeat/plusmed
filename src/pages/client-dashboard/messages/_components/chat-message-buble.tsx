@@ -47,6 +47,8 @@ export function MessageBubble({
 	onDelete,
 	onReply,
 	messageType = "MESSAGE",
+	fromUser,
+	toUser,
 }: MessageBubbleProps) {
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [audioProgress, setAudioProgress] = useState([30]);

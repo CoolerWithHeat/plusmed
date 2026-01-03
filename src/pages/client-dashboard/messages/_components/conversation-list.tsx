@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Tabs, TabsList, TabsTrigger } from "../../../../components";
+import { useAuthStore } from "../../../../stores/auth-store";
 import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";
 
@@ -18,43 +19,57 @@ export function ConversationList({
 	onSelect,
 }: ConversationListProps) {
 	const { t } = useTranslation();
+	const {
+		auth: { user },
+	} = useAuthStore();
 	const [activeTab, setActiveTab] = useState<TabValue>("all");
 
-	// Function to determine if a conversation has unread messages
+	// Filter out conversations where user.id equals conversation.id
+	const filteredByUser = conversations.filter((conversation) => {
+		// If user or user.id doesn't exist, keep the conversation
+		if (!user || !user.id) return true;
+
+		// Remove conversation if user.id matches conversation.id
+		// Assuming conversation.id is a number, convert user.id to number if needed
+		const userIdNum = Number(user.id);
+		const conversationIdNum = Number(conversation.id);
+
+		return userIdNum !== conversationIdNum;
+	});
+
 	const hasUnreadMessages = (conversation: ConversationItemType): boolean => {
 		return conversation.count > 0;
 	};
 
-	// Filter conversations based on active tab
-	const filteredConversations = conversations.filter((conversation) => {
+	// Apply tab filtering on top of user filtering
+	const tabFilteredConversations = filteredByUser.filter((conversation) => {
 		if (activeTab === "all") return true;
 		if (activeTab === "unread") return hasUnreadMessages(conversation);
 		return true;
 	});
 
-	// Sort conversations: unread first, then by time
-	const sortedConversations = [...filteredConversations].sort((a, b) => {
-		// First sort by unread status
+	// Sort conversations
+	const sortedConversations = [...tabFilteredConversations].sort((a, b) => {
 		const aHasUnread = hasUnreadMessages(a);
 		const bHasUnread = hasUnreadMessages(b);
 
 		if (aHasUnread && !bHasUnread) return -1;
 		if (!aHasUnread && bHasUnread) return 1;
 
-		// If same unread status, sort by most recent conversation
 		const aTime = new Date(a.lastConversationTime).getTime();
 		const bTime = new Date(b.lastConversationTime).getTime();
 
-		return bTime - aTime; // Most recent first
+		return bTime - aTime;
 	});
 
-	// Count unread conversations
-	const unreadCount = conversations.filter(hasUnreadMessages).length;
+	// Count unread conversations (from filteredByUser)
+	const unreadCount = filteredByUser.filter(hasUnreadMessages).length;
 
 	// Get active conversations count
-	const activeConversationsCount = filteredConversations.length;
+	const activeConversationsCount = tabFilteredConversations.length;
 
-	if (!conversations?.length) {
+	// Check if there are any conversations after filtering by user
+	if (!filteredByUser.length) {
 		return (
 			<div className="flex-1 flex items-center justify-center h-full">
 				<div className="p-4 text-center text-muted-foreground">
@@ -86,7 +101,7 @@ export function ConversationList({
 					>
 						<TabsList className="w-full">
 							<TabsTrigger value="all" className="flex-1">
-								{t("All messages")}
+								{t("dashboard.messages.all")}
 								{activeTab === "all" && activeConversationsCount > 0 && (
 									<span className="ml-2 text-xs text-muted-foreground">
 										({activeConversationsCount})
@@ -94,7 +109,7 @@ export function ConversationList({
 								)}
 							</TabsTrigger>
 							<TabsTrigger value="unread" className="flex-1 relative">
-								{t("Unread")}
+								{t("dashboard.messages.unread")}
 								{unreadCount > 0 && (
 									<span className="ml-2 text-xs">({unreadCount})</span>
 								)}
@@ -103,7 +118,7 @@ export function ConversationList({
 					</Tabs>
 				</div>
 
-				{filteredConversations.length === 0 && (
+				{tabFilteredConversations.length === 0 && (
 					<div className="px-4 py-4">
 						<div className="text-center py-8 text-muted-foreground">
 							{activeTab === "unread" ? (

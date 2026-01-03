@@ -1314,6 +1314,8 @@
 			"searchPlaceholder": "Xabarlarni qidirish...",
 			"noConversations": "Hali suhbatlar yo'q",
 			"typeMessage": "Xabar yozing...",
+			"all": "Barcha suhbatlar",
+			"unread": "O'qilmagan suhbarlar",
 			"send": "Yuborish",
 			"no_conversations": "Suhbatlar mavjud emas"
 		},
