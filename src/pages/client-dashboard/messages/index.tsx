@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router-dom";
 import { useQueryParamUtils } from "../../../hooks/use-query-param-utils";
 import { useAuthStore } from "../../../stores/auth-store";
 import type { ConversationItem } from "../../../types/_authenticated/messenger/chat";
+import type { MessageType } from "../../../types/_authenticated/messenger/message";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
@@ -27,7 +28,7 @@ export default function MessagesPage() {
 		string | null
 	>(doctorId ?? null);
 
-	console.log(messagesData);
+	console.log(messagesData?.data?.object);
 
 	const [_selectedConversation, setSelectedConversation] =
 		useState<ConversationItem | null>(null);
@@ -217,7 +218,6 @@ export default function MessagesPage() {
 							onSelect={onSelectConversation}
 						/>
 
-						{/* Load more trigger - only render if there are more pages */}
 						{hasNextPage && (
 							<div
 								ref={loadMoreRef}
@@ -252,7 +252,11 @@ export default function MessagesPage() {
 
 			<div className="flex-1 min-w-0 h-full">
 				{selectedChat ? (
-					<ChatArea conversationItem={selectedChat} messages={[]} />
+					<ChatArea
+						currentUserId={user?.id}
+						conversationItem={selectedChat}
+						messages={messagesData?.data?.object as MessageType[]}
+					/>
 				) : (
 					<div className="flex items-center justify-center h-full">
 						<div className="text-muted-foreground">

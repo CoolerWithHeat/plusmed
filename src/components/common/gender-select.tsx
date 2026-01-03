@@ -1,6 +1,6 @@
+import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/lib/utils";
 
 type Gender = "male" | "female";
 
@@ -19,6 +19,9 @@ const GenderSelect: React.FC<GenderSelectProps> = ({
 	const [internalValue, setInternalValue] = useState<Gender>(
 		propValue || "male",
 	);
+
+	console.log("value", propValue);
+
 	const value = propValue !== undefined ? propValue : internalValue;
 
 	const handleSelect = (selectedGender: Gender) => {

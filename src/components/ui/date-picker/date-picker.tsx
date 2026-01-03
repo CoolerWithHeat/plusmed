@@ -1,11 +1,11 @@
-import { cva, type VariantProps } from "class-variance-authority";
-import { forwardRef, useMemo } from "react";
-import type { Matcher } from "react-day-picker";
-import { useTranslation } from "react-i18next";
 import CalendarIcon from "@/components/icons/calendar";
 import { useLocale } from "@/hooks/use-locale";
 import { cn } from "@/lib/utils";
 import { formatDateLocal, isValidDate } from "@/utils/date-format";
+import { cva, type VariantProps } from "class-variance-authority";
+import { forwardRef, useMemo } from "react";
+import type { Matcher } from "react-day-picker";
+import { useTranslation } from "react-i18next";
 import { Button } from "../button";
 import { Calendar } from "../calendar";
 import {
@@ -74,7 +74,11 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 	return (
 		<div ref={ref}>
 			<Popover modal>
-				<PopoverTrigger type="button" className={cn("w-full min-w-52", className)}>
+				<PopoverTrigger
+					type="button"
+					className={cn("w-full min-w-52", className)}
+					asChild
+				>
 					<Button
 						className={cn(
 							"flex h-10 w-full min-w-52 items-center justify-between text-left font-normal shadow-sm gap-2",

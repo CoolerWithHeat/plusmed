@@ -104,13 +104,13 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 
 							{menuItem.children && isOpen && (
 								<div className="ml-6 border-l-2 border-gray-200 dark:border-gray-700 pl-4">
-									{menuItem.children.map((child) => {
+									{menuItem.children.map((child, childIndex) => {
 										const childIsActive = location.pathname.includes(child.path);
 										const ChildIcon = child.icon;
 										return (
 											<Link
 												to={child.path as string}
-												key={child.id}
+												key={`${child.id}_${childIndex}`}
 												className={cn(
 													"relative my-1 flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2 text-sm transition-all duration-200",
 													"text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary/90",
