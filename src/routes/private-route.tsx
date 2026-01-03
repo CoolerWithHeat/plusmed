@@ -1,8 +1,8 @@
-import { Navigate, Outlet } from "react-router-dom";
 import { ComingSoon } from "@/components/comming-soon";
 import type { UserRole } from "@/config/configure-route";
 import Maintenance from "@/pages/errors/maintenance-error";
 import { useAuthStore } from "@/stores/auth-store";
+import { Navigate, Outlet } from "react-router-dom";
 
 interface PrivateRouteProps {
 	allowedRoles?: UserRole[];
@@ -21,8 +21,6 @@ export function PrivateRoute({
 	const {
 		auth: { isAuthenticated },
 	} = useAuthStore();
-
-	console.log(isAuthenticated);
 
 	// Handle maintenance mode
 	if (isMaintenance) {

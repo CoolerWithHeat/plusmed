@@ -368,7 +368,7 @@ export const applicationRoutes: RouteConfig[] = [
 	{
 		path: "/dashboard/prescriptions",
 		element: <PrescriptionsPage />,
-		roles: ["patient", "admin"],
+		roles: ["patient", "admin", "doctor"],
 		requiresAuth: true,
 		layout: "dashboard",
 	},
