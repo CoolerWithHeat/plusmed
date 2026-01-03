@@ -36,8 +36,8 @@ export default function CreditsCardsPage() {
 
 	const creditCardsApi = new CreditCardsAPI();
 	const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
-	const removeCardMutation = creditCardsApi.useRemoveCard();
 	const cards = cardsResponse?.data || [];
+	const removeCardMutation = creditCardsApi.useRemoveCard();
 
 	const handleEditCard = (card: CreditCard) => {
 		setSelectedCard(card);

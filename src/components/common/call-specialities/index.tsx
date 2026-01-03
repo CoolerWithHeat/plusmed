@@ -1,16 +1,32 @@
 import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { useQueryClient } from "@tanstack/react-query";
 import { Phone, Star, X } from "lucide-react";
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, MouseEvent, SetStateAction } from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { LANGUAGES } from "../../../constants/locale";
 import { CallTypes, DOCTOR_TO_DOCTOR } from "../../../enums/call-types";
 import { useStompSocket } from "../../../hooks/socket/use-general-socket";
-import { IncomeCallService } from "../../../services/_authenticated/income-call";
+import { cn } from "../../../lib/utils";
+import {
+	AddNewCardButton,
+	PaymentCard,
+} from "../../../pages/main-landing/pages/specialist-profile/_components/_shared";
+import {
+	type CreditCard,
+	CreditCardsAPI,
+} from "../../../services/credit-cards";
+import { useAuthStore } from "../../../stores/auth-store";
 import type { DoctorAvailabilityResponse } from "../../../types/_authenticated/call";
 import type { Doctor } from "../../../types/doctor";
 import { Button } from "../../ui/button";
+import {
+	Carousel,
+	type CarouselApi,
+	CarouselContent,
+	CarouselItem,
+} from "../../ui/carousel";
 import { Dialog, DialogClose, DialogContent } from "../../ui/dialog";
 import CallPopup from "../call-popup";
 
@@ -22,18 +38,26 @@ interface Props {
 	};
 }
 
-const { useIsReadyToCall } = new IncomeCallService();
-
 export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	const { t } = useTranslation();
+	const creditCardsApi = new CreditCardsAPI();
+	const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
+	const cards = cardsResponse?.data || [];
 	const [showCallPopup, setShowCallPopup] = useState(false);
 	const [audio] = useState(new Audio(outgoingCallRingtone));
+	const [topUpDialogOpen, setIsTopUpDialogOpen] = useState<boolean>(false);
+	const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+	const [currentCardSlide, setCurrentCardSlide] = useState(0);
 	const [readyStatus, setReadyStatus] = useState(false);
 	const { client } = useStompSocket();
-	const [card, setCard] = useState(null);
-	const queryClient = useQueryClient();
+	const [card, setCard] = useState<CreditCard | null>(null);
+	const {
+		auth: { user },
+	} = useAuthStore();
 
-	const { mutateAsync, isPending } = useIsReadyToCall();
+	const navigate = useNavigate();
+
+	const queryClient = useQueryClient();
 
 	const doctorLanguages = LANGUAGES.filter((lang) =>
 		specialties?.consultationLanguages?.some((docLang) =>
@@ -93,9 +117,9 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	function onStartCall() {
 		const content = JSON.stringify({
 			action: CallTypes.startCall,
-			patientId: specialties?.patientId,
+			patientId: Number.parseInt(`${user?.id}`),
 			doctorId: specialties.id as number,
-			cardId: card.id,
+			cardId: card?.id,
 			instantWithdrawal: readyStatus,
 			type: DOCTOR_TO_DOCTOR,
 		});
@@ -118,6 +142,35 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 			});
 		};
 	}, []);
+
+	useEffect(() => {
+		if (!user || !user.role) {
+			return;
+		}
+
+		const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
+
+		const subscription = client?.subscribe(path, (message) => {
+			const response = JSON.parse(message.body);
+
+			if (
+				response.action === CallTypes.declineCall ||
+				response.action === CallTypes.acceptedCall
+			) {
+				dialogValues.setOpen(false);
+			}
+		});
+
+		return () => {
+			subscription?.unsubscribe();
+		};
+	}, [client, user]);
+
+	function onTopUp(e: MouseEvent<HTMLButtonElement, MouseEvent>) {
+		e.stopPropagation();
+		e.preventDefault();
+		setIsTopUpDialogOpen(true);
+	}
 
 	return (
 		<>
@@ -204,6 +257,48 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 								</p>
 							</div>
 						</div>
+					</div>
+
+					<Carousel
+						setApi={setCarouselApi}
+						className="w-full"
+						opts={{ align: "start" }}
+					>
+						<CarouselContent className="-ml-2 h-[200px]">
+							{cards.map((card) => (
+								<CarouselItem key={card.id} className="pl-2">
+									<PaymentCard
+										card={{
+											...card,
+											defaultCard: 0,
+											removed: 0,
+										}}
+									/>
+								</CarouselItem>
+							))}
+							<CarouselItem className="pl-2">
+								<AddNewCardButton onClick={() => navigate("/dashboard/credit-cards")} />
+							</CarouselItem>
+						</CarouselContent>
+					</Carousel>
+
+					<div className="flex justify-center gap-2">
+						{[...Array(cards.length + 1)].map((_, index) => (
+							<button
+								type="button"
+								key={index}
+								onClick={() => {
+									carouselApi?.scrollTo(index);
+									setCurrentCardSlide(index);
+								}}
+								className={cn(
+									"w-2.5 h-2.5 rounded-full transition-all",
+									currentCardSlide === index
+										? "bg-primary w-5"
+										: "bg-gray-300 dark:bg-gray-600",
+								)}
+							/>
+						))}
 					</div>
 
 					<div className="p-4">
