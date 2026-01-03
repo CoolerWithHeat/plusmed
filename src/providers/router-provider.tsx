@@ -36,12 +36,12 @@ export function RouterProvider() {
 	}, [accessToken]);
 
 	useEffect(() => {
-		if (!user && accessToken) return;
-
-		checkDeviceStatus({
-			platform: ClientFetcherEnum.web,
-			userAgent: window.navigator.userAgent,
-		});
+		if (accessToken) {
+			checkDeviceStatus({
+				platform: ClientFetcherEnum.web,
+				userAgent: window.navigator.userAgent,
+			});
+		}
 	}, [user, accessToken]);
 
 	const accessByRole = checkingRoutesByRoute(applicationRoutes);

@@ -15,7 +15,6 @@ interface DoctorCarouselProps {
 export default function PatientsSection({
 	data,
 	isLoading,
-	// onClick
 }: DoctorCarouselProps) {
 	const {
 		auth: { user },
