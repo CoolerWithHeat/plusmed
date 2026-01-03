@@ -25,8 +25,6 @@ export default function DoctorsPage() {
 	const { t } = useTranslation();
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchQuery, setSearchQuery] = useState<string>("");
-	const { mutateAsync: isReadyToCall, isPending: isReadyToCallPending } =
-		useIsReadyToCall();
 
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,

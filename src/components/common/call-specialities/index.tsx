@@ -1,5 +1,5 @@
+import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { Phone, Star, X } from "lucide-react";
-import outgoingCallRingtone from "public/ringtones/outgoing-call.mp3";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";

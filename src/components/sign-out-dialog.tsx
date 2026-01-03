@@ -1,5 +1,9 @@
 import { useAuthStore } from "@/stores/auth-store";
-import { removeAuthToken, removeRefreshToken } from "@/utils/token-service";
+import {
+	removeAuthToken,
+	removeChatMessengerCaches,
+	removeRefreshToken,
+} from "@/utils/token-service";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ConfirmDialog } from "./confirm-dialog";
@@ -29,6 +33,10 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
 
 		// Navigate to login page
 		navigate("/auth/login", { replace: true });
+
+		if (auth.isDeviceDeleted) {
+			removeChatMessengerCaches();
+		}
 	};
 
 	return (
