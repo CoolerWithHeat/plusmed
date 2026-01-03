@@ -47,7 +47,11 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
 	const cards = cardsResponse?.data || [];
 
-	const { mutateAsync, isPending: isReadyToCallPending } = useIsReadyToCall();
+	const {
+		mutateAsync,
+		isPending: isReadyToCallPending,
+		data,
+	} = useIsReadyToCall();
 
 	const [showCallPopup, setShowCallPopup] = useState(false);
 	const [audio] = useState(new Audio(outgoingCallRingtone));
@@ -194,6 +198,10 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		audio.pause();
 	}
 
+	const isDoctorAbility = handleDoctorAvailability(
+		data as DoctorAvailabilityResponse,
+	);
+
 	return (
 		<>
 			<Dialog onOpenChange={onDialogClose} open={dialogValues.open}>
@@ -280,6 +288,10 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 							</div>
 						</div>
 					</div>
+
+					{!readyStatus && isDoctorAbility
+						? "Right now doctor is consulting the patient, please call later"
+						: null}
 
 					<div className="p-4">
 						{isLoading ? (

@@ -53,6 +53,7 @@ export default function useGetSelectedChatMessages({
 						console.log("Received messages:", chatMessages);
 
 						const chat = { ...selectedChat, ...chatMessages };
+						console.log("Chat with messages", chat);
 
 						setMessagesLoading(false);
 
