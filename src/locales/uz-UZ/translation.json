@@ -250,7 +250,33 @@
     "confirmByTyping": "\"{word}\" deb yozib tasdiqlang:",
     "typeToConfirmPlaceholder": "Tasdiqlash uchun \"{word}\" deb yozing.",
     "warning": "Ogohlantirish!",
-    "operationCannotBeRolledBack": "Ehtiyot bo'ling, bu operatsiyani qaytarib bo'lmaydi."
+    "operationCannotBeRolledBack": "Ehtiyot bo'ling, bu operatsiyani qaytarib bo'lmaydi.",
+    "statuses": {
+      "backlog": "Backlog",
+      "todo": "Vazifa",
+      "in progress": "Jarayonda",
+      "done": "Bajarilgan",
+      "canceled": "Bekor qilingan"
+    },
+    "priorities": {
+      "low": "Past",
+      "medium": "O'rta",
+      "high": "Yuqori",
+      "critical": "Kritik"
+    },
+    "labelsList": {
+      "bug": "Xato",
+      "feature": "Funktsiya",
+      "documentation": "Hujjatlash"
+    },
+    "headers": {
+      "task": "Vazifa",
+      "title": "Sarlavha",
+      "status": "Holat",
+      "priority": "Muhimlik",
+      "selectAll": "Hammasini tanlash",
+      "selectRow": "Qatorni tanlash"
+    }
   },
   "fileUpload": {
     "charterRequired": "Ustav (Majburiy)",
@@ -289,6 +315,7 @@
     "openMenu": "Menyuni ochish",
     "navigationMenu": "Navigatsiya menyusi",
     "navigationDescription": "Siz havolalar ustiga bosish orqali bu erda harakat qilishingiz mumkin",
+    "skipToMain": "Asosiy kontentga o'tish",
     "more": "Ko'proq",
     "dataTable": {
       "selected": "tanlangan",
@@ -1624,5 +1651,119 @@
       "requiredPhone": "Telefon raqam kiritilmagan.",
       "requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
     }
+  },
+  "errors": {
+    "forbidden": {
+      "title": "Kirishga ruxsat berilmagan",
+      "description": "Siz ushbu resursni ko'rish uchun zarur ruxsatga ega emassiz.",
+      "goBack": "Orqaga",
+      "backToHome": "Asosiy sahifaga"
+    },
+    "general": {
+      "title": "Oops! Nimadir noto'g'ri ketdi :'",
+      "description": "Noqulayliklar uchun uzr. Iltimos, keyinroq qayta urinib ko'ring.",
+      "goBack": "Orqaga",
+      "backToHome": "Asosiy sahifaga"
+    },
+    "maintenance": {
+      "title": "Veb-sayt texnik xizmat ko'rsatishi ostida!",
+      "description": "Sayt hozirda mavjud emas. Tez orada qayta ishlashni boshlaydi.",
+      "learnMore": "Ko'proq bilib oling"
+    },
+    "notFound": {
+      "title": "Oops! Sahifa topilmadi!",
+      "description": "Siz qidirayotgan sahifa mavjud emas yoki o'chirilgan bo'lishi mumkin.",
+      "goBack": "Orqaga",
+      "backToHome": "Asosiy sahifaga"
+    },
+    "unauthorized": {
+      "title": "Ruxsatsiz kirish",
+      "description": "Ushbu resursga kirishni uchun tegishli hisob ma'lumotlari bilan kiring.",
+      "goBack": "Orqaga",
+      "backToHome": "Asosiy sahifaga"
+    }
+  },
+  "uiPart": {
+    "allComponents": "Barcha UI komponentlari",
+    "accordion": "Akkordeon",
+    "isAccessible": "Bu kirishiladi?",
+    "accessibleYes": "Ha. U WAI-ARIA dizayn shabloniga amal qiladi.",
+    "isStyled": "Bu uslubga ega?",
+    "styledYes": "Ha. U boshqa komponentlar bilan mos keladigan standart uslublarga ega.",
+    "isAnimated": "Bu animatsiya?",
+    "animatedYes": "Ha. U sukut bo'yicha animatsiyalangan, ammo siz animatsiyani o'chirishingiz mumkin.",
+    "alertDialogs": "Ogohlantirish dialoglari",
+    "showDialog": "Dialogni ko'rsatish",
+    "areYouSure": "Siz mutlaqo ishonchingiz komilmi?",
+    "actionUndone": "Bu amalning bekor qilib bo'lmaydi.",
+    "cancel": "Bekor qilish",
+    "continue": "Davom etish",
+    "confirmDelete": "O'chirishni tasdiqlash",
+    "deleteAccount": "Hisobni o'chirish",
+    "newUpdate": "Yangi yangilanish mavjud",
+    "updateNow": "Hozir yangilash",
+    "pleaseUpdate": "Iltimos, eng so'nggi versiyaga yangilang.",
+    "performance": "Ishlashi",
+    "uiRevamp": "UI qayta ishlash",
+    "bugFixes": "Xatolarni tuzatish",
+    "security": "Xavfsizlik",
+    "buttons": "Tugmalar",
+    "primary": "Asosiy",
+    "secondary": "Ikkinchi darajali",
+    "destructive": "Zararli",
+    "outline": "Chiziq",
+    "customColor": "Maxsus rang",
+    "star": "Yulduz",
+    "readMore": "Ko'proq o'qish",
+    "loading": "Yuklanmoqda",
+    "lists": "Ro'yxatlar",
+    "futureIdeas": "Kelajakdagi g'oyalar",
+    "myStack": "Mening stackim",
+    "inspiration": "Ilhom",
+    "createList": "Ro'yxat yaratish",
+    "link": "Havola",
+    "disabledLink": "O'chirilgan havola",
+    "signUpGoogle": "Google orqali ro'yxatdan o'tish",
+    "signUpApple": "Apple orqali ro'yxatdan o'tish",
+    "dialogs": "Dialoglar",
+    "openDialog": "Dialogni ochish",
+    "editProfile": "Profilni tahrirlash",
+    "saveChanges": "O'zgarishlarni saqlash",
+    "name": "Ism",
+    "username": "Foydalanuvchi nomi",
+    "profileEdit": "Profilingizda o'zgarishlar kiriting. Tugagach saqlang.",
+    "close": "Yopish",
+    "drawers": "Sekmalar",
+    "openDrawer": "Sekmani ochish",
+    "settings": "Sozlamalar",
+    "settingsDescription": "Quyidagi sozlamalarni o'zgartirib, o'z tajribangizni moslashtiring.",
+    "displaySettings": "Dusplaytexniki sozlamalar",
+    "theme": "Mavzu",
+    "light": "Yorug'",
+    "dark": "Qora",
+    "caloriesDay": "Kalorijalar/kun",
+    "decrease": "Kamaitish",
+    "increase": "Ko'paytirish",
+    "submit": "Yuborish",
+    "sheet": "Varaq",
+    "defaultSheet": "Sukut bo'yicha varaq",
+    "open": "Ochish",
+    "sheetDescription": "Profilingizda o'zgarishlar kiriting. Tugagach saqlang.",
+    "toast": "Bildirishnoma",
+    "defaultToast": "Sukut bo'yicha bildirishnoma",
+    "warningToast": "Ogohlantirish bildirishnomasi",
+    "errorToast": "Xato bildirishnomasi",
+    "infoToast": "Axborot bildirishnomasi",
+    "toastWithAction": "Amal bilan birga bildirishnoma",
+    "eventCreated": "Tadbir yaratildi",
+    "eventDate": "Yakshanba, 2023-yil 3-dekabr, soat 9:00 AM",
+    "undo": "Bekor qilish",
+    "learnMore": "Ko'proq bilib oling"
+  },
+  "componentsView": {
+    "uiPart": "UI qismi",
+    "formPart": "Forma qismi",
+    "externalSources": "Tashqi manbalari",
+    "blocks": "Bloklar"
   }
 }

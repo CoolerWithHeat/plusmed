@@ -96,6 +96,7 @@
     "openMenu": "Open menu",
     "navigationMenu": "Navigation menu",
     "navigationDescription": "You can navigate here by clicking on the links",
+    "skipToMain": "Skip to main content",
     "more": "More",
     "dataTable": {
       "selected": "selected",
@@ -343,7 +344,33 @@
     "confirmByTyping": "Confirm by typing \"{word}\":",
     "typeToConfirmPlaceholder": "Type \"{word}\" to confirm.",
     "warning": "Warning!",
-    "operationCannotBeRolledBack": "Please be careful, this operation can not be rolled back."
+    "operationCannotBeRolledBack": "Please be careful, this operation can not be rolled back.",
+    "statuses": {
+      "backlog": "Backlog",
+      "todo": "Todo",
+      "in progress": "In Progress",
+      "done": "Done",
+      "canceled": "Canceled"
+    },
+    "priorities": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "labelsList": {
+      "bug": "Bug",
+      "feature": "Feature",
+      "documentation": "Documentation"
+    },
+    "headers": {
+      "task": "Task",
+      "title": "Title",
+      "status": "Status",
+      "priority": "Priority",
+      "selectAll": "Select all",
+      "selectRow": "Select row"
+    }
   },
   "fileUpload": {
     "charterRequired": "Charter (Required)",
@@ -1654,5 +1681,119 @@
         "oked": "OKED: 86900"
       }
     }
+  },
+  "errors": {
+    "forbidden": {
+      "title": "Access Forbidden",
+      "description": "You don't have necessary permission to view this resource.",
+      "goBack": "Go Back",
+      "backToHome": "Back to Home"
+    },
+    "general": {
+      "title": "Oops! Something went wrong :'",
+      "description": "We apologize for the inconvenience. Please try again later.",
+      "goBack": "Go Back",
+      "backToHome": "Back to Home"
+    },
+    "maintenance": {
+      "title": "Website is under maintenance!",
+      "description": "The site is not available at the moment. We'll be back online shortly.",
+      "learnMore": "Learn more"
+    },
+    "notFound": {
+      "title": "Oops! Page Not Found!",
+      "description": "It seems like the page you're looking for does not exist or might have been removed.",
+      "goBack": "Go Back",
+      "backToHome": "Back to Home"
+    },
+    "unauthorized": {
+      "title": "Unauthorized Access",
+      "description": "Please log in with the appropriate credentials to access this resource.",
+      "goBack": "Go Back",
+      "backToHome": "Back to Home"
+    }
+  },
+  "uiPart": {
+    "allComponents": "All UI Components",
+    "accordion": "Accordion",
+    "isAccessible": "Is it accessible?",
+    "accessibleYes": "Yes. It adheres to the WAI-ARIA design pattern.",
+    "isStyled": "Is it styled?",
+    "styledYes": "Yes. It comes with default styles that match the other components.",
+    "isAnimated": "Is it animated?",
+    "animatedYes": "Yes. It is animated by default, but you can disable animations.",
+    "alertDialogs": "Alert Dialogs",
+    "showDialog": "Show Dialog",
+    "areYouSure": "Are you absolutely sure?",
+    "actionUndone": "This action cannot be undone.",
+    "cancel": "Cancel",
+    "continue": "Continue",
+    "confirmDelete": "Confirm Delete",
+    "deleteAccount": "Delete Account",
+    "newUpdate": "New Update Available",
+    "updateNow": "Update Now",
+    "pleaseUpdate": "Please update to the latest version.",
+    "performance": "Performance",
+    "uiRevamp": "UI Revamp",
+    "bugFixes": "Bug Fixes",
+    "security": "Security",
+    "buttons": "Buttons",
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "destructive": "Destructive",
+    "outline": "Outline",
+    "customColor": "Custom color",
+    "star": "Star",
+    "readMore": "Read More",
+    "loading": "Loading",
+    "lists": "Lists",
+    "futureIdeas": "Future ideas",
+    "myStack": "My stack",
+    "inspiration": "Inspiration",
+    "createList": "Create List",
+    "link": "Link",
+    "disabledLink": "Disabled Link",
+    "signUpGoogle": "Sign up with Google",
+    "signUpApple": "Sign up with Apple",
+    "dialogs": "Dialogs",
+    "openDialog": "Open Dialog",
+    "editProfile": "Edit profile",
+    "saveChanges": "Save changes",
+    "name": "Name",
+    "username": "Username",
+    "profileEdit": "Make changes to your profile here. Click save when you're done.",
+    "close": "Close",
+    "drawers": "Drawers",
+    "openDrawer": "Open Drawer",
+    "settings": "Settings",
+    "settingsDescription": "Adjust the settings below to customize your experience.",
+    "displaySettings": "Display Settings",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "caloriesDay": "Calories/day",
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "submit": "Submit",
+    "sheet": "Sheet",
+    "defaultSheet": "Default sheet",
+    "open": "Open",
+    "sheetDescription": "Make changes to your profile here. Click save when you're done.",
+    "toast": "Toast",
+    "defaultToast": "Default toast",
+    "warningToast": "Warning toast",
+    "errorToast": "Error toast",
+    "infoToast": "Info toast",
+    "toastWithAction": "Toast With Action",
+    "eventCreated": "Event has been created",
+    "eventDate": "Sunday, December 03, 2023 at 9:00 AM",
+    "undo": "Undo",
+    "learnMore": "Learn More"
+  },
+  "componentsView": {
+    "uiPart": "UI Part",
+    "formPart": "Form Part",
+    "externalSources": "External Sources",
+    "blocks": "Blocks"
   }
 }
