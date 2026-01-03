@@ -47,7 +47,6 @@ export class DocumentsApi {
 		const {
 			data: { doctorDocumentRequestList },
 		} = await apiConfig.post(`/patient/getDoctorProfile`, params);
-		console.log(doctorDocumentRequestList);
 
 		return {
 			documents: doctorDocumentRequestList,

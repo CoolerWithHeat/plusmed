@@ -12,7 +12,7 @@ const { useFetchAllDocumentsByDoctor } = new DocumentsApi();
 
 export const Documents = ({ doctorId }: { doctorId: string }) => {
 	const { data, isLoading, error } = useFetchAllDocumentsByDoctor({
-		doctorId: +doctorId,
+		doctor_id: +doctorId,
 	});
 
 	const { t } = useTranslation();
