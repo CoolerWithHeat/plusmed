@@ -36,7 +36,7 @@ export default function GeneralDashboardStats() {
 	);
 
 	return (
-		<PageWrapper className="space-y-6">
+		<PageWrapper className="space-y-6 bg-background">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
 				<div className="absolute inset-0 flex justify-between items-start">
 					<div className="w-64 h-6 rounded-half bg-gradient-to-b from-white/20 to-white blur-2xl"></div>
@@ -99,7 +99,6 @@ export default function GeneralDashboardStats() {
 					)}
 				</div>
 			</div>
-
 			<div className="space-y-2">
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.quick")}
