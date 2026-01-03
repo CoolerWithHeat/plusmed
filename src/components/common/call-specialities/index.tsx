@@ -2,7 +2,7 @@ import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { useQueryClient } from "@tanstack/react-query";
 import { Copy, Phone, Star, X } from "lucide-react";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { LANGUAGES } from "../../../constants/locale";
@@ -66,7 +66,6 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	} = useAuthStore();
 
 	const navigate = useNavigate();
-
 	const queryClient = useQueryClient();
 
 	const doctorLanguages = LANGUAGES.filter((lang) =>
@@ -103,10 +102,15 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		}
 	};
 
+	// Fix: Use useEffect to handle side effects
+	useEffect(() => {
+		if (data) {
+			handleDoctorAvailability(data as DoctorAvailabilityResponse);
+		}
+	}, [data]);
+
 	const rating = specialties?.rating || 4.5;
-
 	const doctorImage = specialties?.profileImageUrl || "/placeholder-doctor.png";
-
 	const specializations = specialties?.speciality || [];
 
 	const experience = specialties
@@ -146,6 +150,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		audio.loop = true;
 	}
 
+	// Cleanup audio and queries
 	useEffect(() => {
 		return () => {
 			audio.pause();
@@ -156,33 +161,31 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		};
 	}, []);
 
+	// Subscribe to WebSocket for call responses
 	useEffect(() => {
-		if (!user || !user.role) {
+		if (!user || !user.role || !client?.connected) {
 			return;
 		}
 
-		// Only proceed if client is connected
-		if (client?.connected) {
-			const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
+		const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
 
-			const subscription = client.subscribe(path, (message) => {
-				const response = JSON.parse(message.body);
+		const subscription = client.subscribe(path, (message) => {
+			const response = JSON.parse(message.body);
 
-				if (
-					response.action === CallTypes.declineCall ||
-					response.action === CallTypes.acceptedCall
-				) {
-					dialogValues.setOpen(false);
-				}
-			});
+			if (
+				response.action === CallTypes.declineCall ||
+				response.action === CallTypes.acceptedCall
+			) {
+				dialogValues.setOpen(false);
+			}
+		});
 
-			return () => {
-				subscription?.unsubscribe();
-			};
-		}
+		return () => {
+			subscription?.unsubscribe();
+		};
 	}, [client, client?.connected, user]);
 
-	function onTopUp(e: MouseEvent<HTMLButtonElement, MouseEvent>) {
+	function onTopUp(e: MouseEvent<HTMLButtonElement>) {
 		e.stopPropagation();
 		e.preventDefault();
 		setIsTopUpDialogOpen(true);
@@ -198,9 +201,37 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		audio.pause();
 	}
 
-	const isDoctorAbility = handleDoctorAvailability(
-		data as DoctorAvailabilityResponse,
-	);
+	// Use useMemo for derived values without side effects
+	const isDoctorBusy = useMemo(() => {
+		return !readyStatus && data?.readyToCall === false;
+	}, [readyStatus, data]);
+
+	// Handle carousel slide change
+	useEffect(() => {
+		if (!carouselApi) return;
+
+		const onSelect = () => {
+			setCurrentCardSlide(carouselApi.selectedScrollSnap());
+			// Set selected card based on slide index
+			const slideIndex = carouselApi.selectedScrollSnap();
+			if (slideIndex < cards.length) {
+				setCard(cards[slideIndex]);
+			} else {
+				setCard(null);
+			}
+		};
+
+		carouselApi.on("select", onSelect);
+
+		// Set initial card
+		if (cards.length > 0) {
+			setCard(cards[0]);
+		}
+
+		return () => {
+			carouselApi.off("select", onSelect);
+		};
+	}, [carouselApi, cards]);
 
 	return (
 		<>
@@ -289,9 +320,15 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 						</div>
 					</div>
 
-					{!readyStatus && isDoctorAbility
-						? "Right now doctor is consulting the patient, please call later"
-						: null}
+					{/* Doctor Availability Message */}
+					{isDoctorBusy && (
+						<div className="px-5 py-3 text-center text-sm text-gray-600 dark:text-gray-400">
+							{t(
+								"landing-parts.doctor-profile.doctor-busy",
+								"Right now doctor is consulting the patient, please call later",
+							)}
+						</div>
+					)}
 
 					<div className="p-4">
 						{isLoading ? (
@@ -305,19 +342,19 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 								opts={{ align: "start" }}
 							>
 								<CarouselContent className="-ml-2">
-									{cards.map((card) => {
-										const imageURL = getCardsImagePath(card?.image);
+									{cards.map((cardItem) => {
+										const imageURL = getCardsImagePath(cardItem?.image);
 										return (
-											<CarouselItem key={card.id} className="pl-2">
+											<CarouselItem key={cardItem.id} className="pl-2">
 												<div
-													key={card.id}
+													key={cardItem.id}
 													className={cn(
 														"relative group max-w-xl",
-														!card.verify && "cursor-pointer",
+														!cardItem.verify && "cursor-pointer",
 													)}
 													onClick={(e) => {
 														// if card is not verified, open verify card dialog
-														if (!card.verify) {
+														if (!cardItem.verify) {
 															e.preventDefault();
 															e.stopPropagation();
 														}
@@ -326,14 +363,14 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 													<div className="transition-transform duration-300 relative">
 														<img
 															src={imageURL}
-															alt={card.name}
+															alt={cardItem.name}
 															className="w-full h-auto rounded-3xl object-cover aspect-[358/184]"
 														/>
 
-														{card.cardTypeImage && (
+														{cardItem.cardTypeImage && (
 															<img
-																src={card.cardTypeImage}
-																alt={`${card.cardType} icon`}
+																src={cardItem.cardTypeImage}
+																alt={`${cardItem.cardType} icon`}
 																className="absolute top-4 right-4 w-12 h-12 object-contain"
 															/>
 														)}
@@ -343,16 +380,12 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 																<div className="text-white">
 																	<button
 																		type="button"
-																		onClick={(e) =>
-																			onTopUp(
-																				e as unknown as MouseEvent<HTMLButtonElement, MouseEvent>,
-																			)
-																		}
+																		onClick={(e) => onTopUp(e as MouseEvent<HTMLButtonElement>)}
 																		className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
 																	>
 																		{t("creditCards.topUp")}
 																	</button>
-																	<div className="text-md opacity-90 mt-2">{card.name}</div>
+																	<div className="text-md opacity-90 mt-2">{cardItem.name}</div>
 																</div>
 															</div>
 
@@ -361,15 +394,15 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 																<div className="flex items-center justify-between">
 																	<div className="flex items-center gap-2">
 																		<span className="text-base font-mono tracking-wider">
-																			{card?.number}
+																			{cardItem?.number}
 																		</span>
-																		{card.number && (
+																		{cardItem.number && (
 																			<button
 																				type="button"
 																				onClick={(e) => {
 																					e.stopPropagation();
 																					copyToClipboard(
-																						card.number.replace(/\s/g, ""),
+																						cardItem.number.replace(/\s/g, ""),
 																						t("creditCards.cardNumberCopied"),
 																					);
 																				}}
@@ -384,9 +417,9 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 																			</button>
 																		)}
 																	</div>
-																	<span className="text-xs">{card.expireDate || ""}</span>
+																	<span className="text-xs">{cardItem.expireDate || ""}</span>
 																</div>
-																{!card.verify && (
+																{!cardItem.verify && (
 																	<div className="text-xs bg-yellow-500/20 text-yellow-300 px-3 py-1.5 rounded-md font-medium">
 																		{t("creditCards.pendingVerification")}
 																	</div>
@@ -408,6 +441,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 						)}
 					</div>
 
+					{/* Carousel Indicators */}
 					<div className="flex justify-center gap-2">
 						{[...Array(cards.length + 1)].map((_, index) => (
 							<button
@@ -427,11 +461,13 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 						))}
 					</div>
 
+					{/* Call Button */}
 					<div className="p-4">
 						<Button
 							isLoading={isReadyToCallPending}
 							onClick={handleCallClick}
-							className="w-full !bg-primary hover:!bg-primary dark:hover:!bg-primary/90 active:!bg-primary rounded-xl h-11 text-white font-montserrat font-semibold text-sm transition-all duration-200"
+							disabled={isDoctorBusy}
+							className="w-full !bg-primary hover:!bg-primary dark:hover:!bg-primary/90 active:!bg-primary rounded-xl h-11 text-white font-montserrat font-semibold text-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
 						>
 							<Phone className="w-4 h-4 mr-2 text-white fill-white" />
 							{t("landing-parts.doctor-profile.call-dialog.call-button")}
