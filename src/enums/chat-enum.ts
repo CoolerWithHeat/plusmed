@@ -1,6 +1,7 @@
 export enum ChatVisibility {
 	PUBLIC = "PUBLIC",
 	PRIVATE = "PRIVATE",
+	GROUP = "GROUP",
 }
 
 export enum ChatForPayEnum {

@@ -44,14 +44,14 @@ export function UserMenu() {
 		<>
 			<DropdownMenu>
 				<DropdownMenuTrigger asChild>
-					<Button variant="outline" className="gap-2 rounded-full" size="icon-lg">
-						<Avatar className="w-full h-full rounded-lg">
+					<Button variant="outline" className="gap-2 !rounded-full" size="icon">
+						<Avatar className="w-full h-full rounded-full">
 							<AvatarImage
 								src={user?.profileImageUrl}
 								className="w-full h-full"
 								alt={userName}
 							/>
-							<AvatarFallback className="rounded-lg">{userInitials}</AvatarFallback>
+							<AvatarFallback className="rounded-full">{userInitials}</AvatarFallback>
 						</Avatar>
 					</Button>
 				</DropdownMenuTrigger>

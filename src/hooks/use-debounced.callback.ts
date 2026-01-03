@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/refs */
 import { useEffect, useMemo, useRef } from "react";
 
 export interface UseDebouncedCallbackOptions {
@@ -31,7 +30,6 @@ export function useDebouncedCallback<T extends (...args: unknown[]) => unknown>(
 
 	const lastCallback = useMemo(() => {
 		const currentCallback = Object.assign(
-			// eslint-disable-next-line react-hooks/refs
 			(...args: Parameters<T>) => {
 				window.clearTimeout(debounceTimerRef.current);
 

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { ConversationItem } from "./conversation-item";
+import { ConversationItem } from "@/pages/client-dashboard/messages/_components/conversation-item";
 
 export interface IChat {
 	id: number;

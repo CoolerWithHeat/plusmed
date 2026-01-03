@@ -1,0 +1,169 @@
+import { ExpertCard } from "@/components/common/experts-card";
+import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import { H2 } from "@/components/typography";
+import { useDebouncedValue } from "@/hooks/use-debounced.value";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { cn } from "@/lib/utils";
+import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_components/specialists-loading";
+import { DoctorsAPI } from "@/services/doctors";
+import type { Doctor } from "@/types/doctor";
+import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { AxiosError } from "axios";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import CallSpecialties from "../../../components/common/call-specialities";
+import { IncomeCallService } from "../../../services/_authenticated/income-call";
+import { SpecialistFilterPanel } from "./_components/filter-panel";
+
+const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
+const { useIsReadyToCall } = new IncomeCallService();
+
+export default function DoctorsPage() {
+	const navigate = useNavigate();
+	const { t } = useTranslation();
+	const loadMoreRef = useRef<HTMLDivElement | null>(null);
+	const [searchQuery, setSearchQuery] = useState<string>("");
+	const { mutateAsync: isReadyToCall, isPending: isReadyToCallPending } =
+		useIsReadyToCall();
+
+	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
+		searchQuery,
+		500,
+		{ leading: false },
+	);
+
+	const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+	const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+		useState<boolean>(false);
+	const { queryParams } = useQueryParamUtils();
+
+	const filters = useMemo(
+		() => ({
+			name: debouncedSearchQuery,
+			pageSize: 18,
+			page: 1,
+			isOnline:
+				queryParams.consultation === "online"
+					? true
+					: queryParams.consultation === "offline"
+						? false
+						: null,
+			minFee: 0,
+			maxFee: null,
+			experience: 0,
+			rating: 0,
+			sort: 1,
+			date: formatDateDDMMYYYY(new Date()),
+			speciality: queryParams.profession ? [queryParams.profession] : [],
+		}),
+		[debouncedSearchQuery, queryParams],
+	);
+
+	const {
+		data,
+		fetchNextPage,
+		hasNextPage,
+		isFetchingNextPage,
+		isLoading,
+		error,
+	} = useFetchDoctorsByFilterInfiniteScroll(filters);
+
+	useEffect(() => {
+		if (!loadMoreRef.current) return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const first = entries[0];
+				if (first.isIntersecting && hasNextPage && !isFetchingNextPage) {
+					fetchNextPage();
+				}
+			},
+			{
+				root: null,
+				rootMargin: "250px",
+				threshold: 0,
+			},
+		);
+
+		observer.observe(loadMoreRef.current);
+
+		return () => {
+			observer.disconnect();
+		};
+	}, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+
+	const doctors = data?.pages.flatMap((page) => page.doctorList) ?? [];
+
+	function onCall(doctorId: number) {
+		const selectedDoctor = doctors.find((doctor) => doctor?.id === doctorId);
+		setSelectedDoctor(selectedDoctor as Doctor);
+		setIsCallSpecialtiesOpen(true);
+	}
+
+	if ((error as unknown as AxiosError) instanceof AxiosError) {
+		throw new Error("An error occurred !");
+	}
+
+	return (
+		<PageWrapper className="relative space-y-4">
+			<DynamicBreadcrumbs
+				items={[
+					{
+						link: location.pathname,
+						title: t("navigationLinks.doctors"),
+					},
+				]}
+			/>
+			<div className="space-y-4 bg-background rounded-lg p-4">
+				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+					{t("navigationLinks.doctors")}
+				</H2>
+				<SpecialistFilterPanel
+					searchQuery={searchQuery}
+					setSearchQuery={setSearchQuery}
+					debouncedSearchQuery={debouncedSearchQuery}
+					cancelDebouncedSearch={cancelDebouncedSearch}
+				/>
+				<div
+					id="page__main__"
+					className={cn(
+						"sticky top-0 left-0 w-full",
+						"grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4",
+					)}
+				>
+					{doctors?.map((specialist) => (
+						<div className="col-span-3" key={specialist?.id}>
+							<ExpertCard
+								expertInfo={specialist as Doctor}
+								className="border border-[rgba(0, 13, 36, 0.1)]"
+								onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
+								actions={{
+									onChat: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
+									onCall: (id) => onCall(id),
+								}}
+							/>
+						</div>
+					))}
+					{isLoading && (
+						<div className="col-span-3 md:col-span-6 lg:col-span-9">
+							<ExpertCardLoadingGrid count={18} />
+						</div>
+					)}
+					<div
+						ref={loadMoreRef}
+						className="col-span-3 md:col-span-6 lg:col-span-9 h-10"
+					/>
+				</div>
+			</div>
+			<CallSpecialties
+				dialogValues={{
+					open: isCallSpecialtiesOpen,
+					setOpen: setIsCallSpecialtiesOpen,
+				}}
+				specialties={selectedDoctor as Doctor}
+			/>
+		</PageWrapper>
+	);
+}

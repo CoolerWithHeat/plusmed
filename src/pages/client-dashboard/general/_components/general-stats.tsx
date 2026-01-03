@@ -1,0 +1,84 @@
+import { Label, Switch } from "@/components";
+import { DoctorStatus } from "@/enums/doctor-status";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { Pen } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { Link, useNavigate } from "react-router-dom";
+
+const { getUserInfo, saveUserInfo } = new TempRegisteredUserStorage();
+
+export default function GeneralStats() {
+	const { t } = useTranslation();
+	const navigate = useNavigate();
+	const socket = useStompSocket();
+	const [doctorStatus, setDoctorStatus] = useState(false);
+	const user = getUserInfo();
+
+	function handleDoctorStatusChange(open: boolean) {
+		if (!socket.client) {
+			console.log("Socket not connected yet");
+			return;
+		}
+
+		setDoctorStatus(open);
+		saveUserInfo({
+			...user,
+			isOnline: open,
+			sharedUserCount: user?.sharedUserCount ?? 0,
+			sharedUserTransactionCount: user?.sharedUserTransactionCount ?? 0,
+		});
+
+		socket.client.publish({
+			destination: "/instantencounter",
+			body: JSON.stringify({
+				action: open ? DoctorStatus.ONLINE : DoctorStatus.OFFLINE,
+				doctorId: user?.id,
+			}),
+		});
+	}
+
+	return (
+		<div className="flex flex-col w-200 space-y-1">
+			<h2 className="text-2xl select-none inline-flex items-center gap-x-2 font-montserrat">
+				<span className="font-medium">{t("dashboard.general.hello")}, </span>
+				<span className="text-2xl font-semibold">{user?.fullName}!</span>
+				<Pen
+					className="size-5 text-gray-300 ml-2"
+					role="button"
+					onClick={() => navigate("/dashboard/settings")}
+				/>
+			</h2>
+
+			<p className="text-gray-300 font-montserrat">ID: {user?.id}</p>
+
+			<Link to={`tel:${user?.mobileNumber}`} className="font-montserrat">
+				{formatPhoneNumberIntl(user?.mobileNumber?.slice(1) as string)}
+			</Link>
+
+			{user?.email !== "null" && (
+				<Link to={`mailto:${user?.email}`} className="font-montserrat">
+					{user?.email}
+				</Link>
+			)}
+
+			{user?.role !== "patient" && (
+				<div className="flex items-center gap-2">
+					<Switch
+						id="doctor-status"
+						checked={doctorStatus}
+						onCheckedChange={(open) => handleDoctorStatusChange(open)}
+					/>
+					<Label
+						htmlFor="doctor-status"
+						className="text-sm cursor-pointer font-semibold font-montserrat"
+					>
+						{doctorStatus ? "Online" : "Offline"}
+					</Label>
+				</div>
+			)}
+		</div>
+	);
+}

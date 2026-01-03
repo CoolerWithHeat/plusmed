@@ -1,7 +1,7 @@
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/stores/auth-store";
 import { removeAuthToken, removeRefreshToken } from "@/utils/token-service";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { ConfirmDialog } from "./confirm-dialog";
 
 interface SignOutDialogProps {
@@ -40,6 +40,7 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
 			confirmText={t("common.signOut")}
 			handleConfirm={handleSignOut}
 			className="sm:max-w-sm"
+			cancelBtnText={t("common.cancel")}
 		/>
 	);
 }

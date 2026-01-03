@@ -1,6 +1,3 @@
-import { AxiosError } from "axios";
-import { MoveRight } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -8,19 +5,27 @@ import {
 	BreadcrumbList,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { FullScreenLoader } from "@/components/loader";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { NewsAPI } from "@/services/news";
+import { AxiosError } from "axios";
+import { MoveRight, Newspaper } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { RatePagination } from "../../../../components/ui/rate-pagination";
+import { initialPaginationParams } from "../../../../constants/pagination";
 
 const { useGetNewsList } = new NewsAPI();
 
 export default function NewsPage() {
 	const { t } = useTranslation();
 	const { page, take } = usePagination();
+	const navigate = useNavigate();
 
-	const { isLoading, error } = useGetNewsList({
-		offset: Number(take),
-		page: Number(page),
+	const { data, isLoading, error } = useGetNewsList({
+		offset: +take || +initialPaginationParams.pageSize,
+		page: +page || +initialPaginationParams.page,
 	});
 
 	if (isLoading) {
@@ -52,8 +57,8 @@ export default function NewsPage() {
 				<h2 className="text-foreground text-xl font-semibold font-montserrat ">
 					{t("navigationLinks.news")}
 				</h2>
-				{/* 
-				{!hasNews ? (
+
+				{!data?.data?.object || data.data.object.length === 0 ? (
 					<EmptyPlaceholder>
 						<EmptyPlaceholder.Icon
 							icon={<Newspaper className="w-8 h-8 text-muted-foreground" />}
@@ -66,35 +71,40 @@ export default function NewsPage() {
 						</EmptyPlaceholder.Description>
 					</EmptyPlaceholder>
 				) : (
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-						{newsData.data.object.map((news) => (
-							<Card
-								onClick={() => navigate(`/news/${news.id}`)}
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+						{/* News cards will be displayed here when implemented */}
+						{data.data.object.map((news) => (
+							<div
 								key={news.id}
-								className="overflow-hidden hover:shadow-md transition-shadow cursor-pointer border border-border"
+								onClick={() => navigate(`/news/${news.id}`)}
+								className="overflow-hidden border border-border rounded-lg hover:shadow-md transition-shadow cursor-pointer bg-card"
 							>
-								<div className="relative aspect-[4/3] overflow-hidden">
-									<img
-										src={news.imageUrl || "/placeholder.svg"}
-										alt={news.title}
-										style={{ width: "100%", height: "100%", objectFit: "cover" }}
-									/>
+								<div className="relative aspect-[4/3] overflow-hidden bg-muted">
+									{news.imageUrl && (
+										<img
+											src={news.imageUrl}
+											alt={news.title}
+											className="w-full h-full object-cover"
+										/>
+									)}
 								</div>
-								<CardContent className="p-4">
+								<div className="p-4">
 									<h3 className="font-medium text-sm leading-relaxed mb-3 line-clamp-2 min-h-[2.5rem]">
-										{news.title}
+										{news?.title}
 									</h3>
-									<p className="text-xs text-muted-foreground">
-										{formatDateLocal(news.createdDate as string)}
-									</p>
-								</CardContent>
-							</Card>
+									{news?.createdDate && (
+										<p className="text-xs text-muted-foreground">
+											{new Date(news.createdDate).toLocaleDateString()}
+										</p>
+									)}
+								</div>
+							</div>
 						))}
 					</div>
-				)} */}
-			</div>
+				)}
 
-			{/* {hasNews && <RatePagination total={newsData?.totalPages as number} />} */}
+				<RatePagination total={data?.data?.totalElements} />
+			</div>
 		</PageWrapper>
 	);
 }

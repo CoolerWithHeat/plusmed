@@ -1,6 +1,6 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
 // Payment Provider Types
 export type PaymentProviderType =
@@ -47,7 +47,6 @@ export interface TransactionStatus {
 	updatedAt: string;
 }
 
-/* eslint-disable react-hooks/rules-of-hooks */
 export class PaymentProvidersService {
 	public static async fillBalance(
 		params: FillBalanceParams,

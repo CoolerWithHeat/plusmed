@@ -1,12 +1,12 @@
-import type { ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import "../config/i18n";
+import { ConfirmProvider } from "@/contexts/confirm-modal/confirm-provider";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import type { ReactNode } from "react";
 import { useParams } from "react-router-dom";
-import { ConfirmProvider } from "@/contexts/confirm-modal/confirm-provider";
+import "../config/i18n";
 import { DirectionProvider } from "./direction-provider";
 import { FontProvider } from "./font-provider";
 import { ThemeProvider } from "./theme-provider";
@@ -41,7 +41,7 @@ function GlobalProvider(props: Props) {
 				<ThemeProvider>
 					<FontProvider>
 						<DirectionProvider>
-							<Toaster richColors={true} theme="light" />
+							<Toaster richColors={true} closeButton theme="light" />
 							<ReactQueryDevtools
 								position="top"
 								theme="light"

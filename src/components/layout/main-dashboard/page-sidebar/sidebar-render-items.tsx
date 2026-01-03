@@ -1,11 +1,11 @@
-import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
-import { memo, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import type { RouteConfig } from "@/config/configure-route";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { cn } from "@/lib/utils";
 import { useSidebar } from "@/stores/sidebar-store";
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
+import { memo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 interface Props {
 	sidebarRoutes: RouteConfig[];
@@ -50,7 +50,7 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 							<Link
 								to={menuItem.path as string}
 								className={cn(
-									"relative flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-3 my-1 transition-all duration-200",
+									"relative flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2.5 my-1 transition-all duration-200",
 									"text-gray-600 hover:text-primary dark:text-gray-300",
 									"hover:bg-primary/5 dark:hover:bg-primary/10",
 									isActive &&
@@ -104,13 +104,13 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 
 							{menuItem.children && isOpen && (
 								<div className="ml-6 border-l-2 border-gray-200 dark:border-gray-700 pl-4">
-									{menuItem.children.map((child) => {
+									{menuItem.children.map((child, childIndex) => {
 										const childIsActive = location.pathname.includes(child.path);
 										const ChildIcon = child.icon;
 										return (
 											<Link
 												to={child.path as string}
-												key={child.id}
+												key={`${child.id}_${childIndex}`}
 												className={cn(
 													"relative my-1 flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2 text-sm transition-all duration-200",
 													"text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary/90",

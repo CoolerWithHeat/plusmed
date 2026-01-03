@@ -1,18 +1,27 @@
 import Dexie from "dexie";
+import type { ConversationItem } from "../types/_authenticated/messenger/chat";
 
-const db = new Dexie("xmeddb");
+class MessengerDatabase extends Dexie {
+	public messenger!: Dexie.Table<ConversationItem, string | number>;
 
-db.version(1).stores({
-	messenger: "id,lastSeen,name,type",
-});
+	constructor() {
+		super("xmeddb");
+
+		this.version(1).stores({
+			messenger: "id,lastSeen,name,type",
+		});
+	}
+}
+
+const db = new MessengerDatabase();
 
 db
 	.open()
-	.then((res) => {
-		console.log("Opened database: ", res);
+	.then(() => {
+		console.log("Database opened successfully");
 	})
-	.catch((e) => {
-		console.error(`Open failed: ${e}`);
+	.catch((error: Error) => {
+		console.error(`Database open failed: ${error.message}`);
 	});
 
 export default db;

@@ -1,3 +1,4 @@
+import { useLocale } from "@/hooks/use-locale";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ChevronDown } from "lucide-react";
 import * as React from "react";
@@ -5,7 +6,6 @@ import * as RPNInput from "react-phone-number-input";
 import flags from "react-phone-number-input/flags";
 import en from "react-phone-number-input/locale/en.json";
 import ru from "react-phone-number-input/locale/ru.json";
-import { useLocale } from "@/hooks/use-locale";
 import { cn } from "../../lib/utils";
 import { Button } from "./button";
 import { Command, CommandGroup, CommandItem, CommandList } from "./command";
@@ -55,7 +55,6 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 			},
 			ref,
 		) => {
-			const [activeSeparator, setActiveSeparator] = React.useState<boolean>(false);
 			const { currentLanguage } = useLocale();
 
 			return (
@@ -68,8 +67,6 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 					labels={localesMap[currentLanguage.split("-")[0]]}
 					addInternationalOption={false}
 					focusInputOnCountrySelection
-					onFocus={() => setActiveSeparator(true)}
-					onBlur={() => setActiveSeparator(false)}
 					countrySelectComponent={CountrySelect}
 					inputComponent={InputComponent}
 					numberInputProps={{
@@ -78,7 +75,6 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
 							"rounded-s-none rounded-e-md w-full",
 							className,
 						),
-						activeSeparator,
 					}}
 					initialValueFormat="national"
 					countrySelectProps={{
@@ -98,7 +94,6 @@ PhoneInput.displayName = "PhoneInput";
 const InputComponent = React.forwardRef<
 	HTMLInputElement,
 	React.ComponentProps<"input"> & {
-		activeSeparator: boolean;
 		size?: "sm" | "md" | "lg";
 	}
 >(({ className, ...props }, ref) => {

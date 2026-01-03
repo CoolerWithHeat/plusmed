@@ -1,7 +1,7 @@
-import { Slot } from "@radix-ui/react-slot";
-import * as React from "react";
 import { useComposedRefs } from "@/lib/compose-refs";
 import { cn } from "@/lib/utils";
+import { Slot } from "@radix-ui/react-slot";
+import * as React from "react";
 
 const PAST_YEARS_LIMIT = 120;
 const FUTURE_YEARS_LIMIT = 10;
@@ -968,7 +968,6 @@ function MaskInput(props: MaskInputProps) {
 	);
 
 	const onInputValidate = React.useCallback(
-		// eslint-disable-next-line react-hooks/preserve-manual-memoization
 		(unmaskedValue: string) => {
 			if (onValidate && maskPattern?.validate) {
 				const isValid = maskPattern.validate(unmaskedValue, validationOpts);
@@ -1483,17 +1482,17 @@ function MaskInput(props: MaskInputProps) {
 }
 
 export {
-	MaskInput,
-	//
-	MASK_PATTERNS,
+	applyCurrencyMask,
 	//
 	applyMask,
-	applyCurrencyMask,
 	applyPercentageMask,
-	getUnmaskedValue,
-	toUnmaskedIndex,
 	fromUnmaskedIndex,
+	getUnmaskedValue,
+	//
+	MASK_PATTERNS,
+	MaskInput,
+	toUnmaskedIndex,
+	type MaskInputProps,
 	//
 	type MaskPattern,
-	type MaskInputProps,
 };

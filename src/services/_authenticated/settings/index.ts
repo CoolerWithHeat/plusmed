@@ -1,11 +1,11 @@
-import { useMutation } from "@tanstack/react-query";
 import type { StatusCodeEnum } from "@/enums/status-code";
 import { apiConfig } from "@/services/axios";
 import type {
 	IVitals,
 	UpdateUserChangeParams,
-} from "@/types/_authentificated/settings";
+} from "@/types/_authenticated/settings";
 import type { UserInfo } from "@/types/auth-user";
+import { useMutation } from "@tanstack/react-query";
 
 export interface IUpdateAccount {
 	status: number;
@@ -56,7 +56,10 @@ export class SettingsService {
 	}
 
 	public static async changeLanguage({ language }: ICommonChangeLanguage) {
-		const response = await apiConfig.post(`/common/changeLanguage?language=${language}`, {});
+		const response = await apiConfig.post(
+			`/common/changeLanguage?language=${language}`,
+			{},
+		);
 		return response.data;
 	}
 

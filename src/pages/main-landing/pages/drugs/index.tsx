@@ -53,7 +53,7 @@ function Drugs() {
 
 	if (isPending) {
 		return (
-			<PageWrapper className="min-h-screen bg-background ">
+			<PageWrapper className="min-h-screen bg-background">
 				<div className="container mx-auto space-y-4">
 					<div className="flex flex-col items-start gap-4">
 						<Breadcrumb>
@@ -108,7 +108,7 @@ function Drugs() {
 
 	if (!isPending && drugData) {
 		return (
-			<PageWrapper className="min-h-screen bg-background ">
+			<PageWrapper className="min-h-screen bg-background my-10">
 				<div className="container mx-auto space-y-4 ">
 					<div className="flex flex-col items-start gap-4">
 						<Breadcrumb>
@@ -144,9 +144,9 @@ function Drugs() {
 											{columnItems.map((item) => (
 												<div
 													key={item.id}
-													className="text-sm text-[rgba(22,82,188,1)] whitespace-nowrap overflow-hidden text-ellipsis"
+													className="text-sm hover:underline text-[rgba(22,82,188,1)] whitespace-nowrap overflow-hidden text-ellipsis"
 												>
-													<Link to={`/medicines/${item.slug}`}>{item.name}</Link>
+													<Link  to={`/medicines/${item.slug}`}>{item.name}</Link>
 												</div>
 											))}
 										</div>
