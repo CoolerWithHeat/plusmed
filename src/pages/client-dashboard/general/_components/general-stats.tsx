@@ -3,19 +3,27 @@ import { DoctorStatus } from "@/enums/doctor-status";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { Pen } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
+import { AuthCheck } from "../../../../services/auth/check";
+import { useAuthStore } from "../../../../stores/auth-store";
 
-const { getUserInfo, saveUserInfo } = new TempRegisteredUserStorage();
+const { saveUserInfo } = new TempRegisteredUserStorage();
+const { useGetDoctorProfile } = new AuthCheck();
 
 export default function GeneralStats() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const socket = useStompSocket();
-	const [doctorStatus, setDoctorStatus] = useState(false);
-	const user = getUserInfo();
+	const {
+		auth: { setUser, user },
+	} = useAuthStore();
+	const isDoctor = user?.role === "doctor";
+
+	const { data: doctorProfile } = useGetDoctorProfile(isDoctor);
+	const [doctorStatus, setDoctorStatus] = useState(user?.isOnline || false);
 
 	function handleDoctorStatusChange(open: boolean) {
 		if (!socket.client) {
@@ -38,7 +46,28 @@ export default function GeneralStats() {
 				doctorId: user?.id,
 			}),
 		});
+
+		setUser({
+			...user,
+			isOnline: open,
+			sharedUserCount: user?.sharedUserCount ?? 0,
+			sharedUserTransactionCount: user?.sharedUserTransactionCount ?? 0,
+		});
 	}
+
+	useEffect(() => {
+		if (doctorProfile) {
+			setUser({
+				...user,
+				balance: doctorProfile?.data?.balance ?? 0,
+				isOnline: doctorProfile?.data?.isOnline ?? false,
+				sharedUserCount: doctorProfile?.data?.sharedUserCount ?? 0,
+				sharedUserTransactionCount:
+					doctorProfile?.data.sharedUserTransactionCount ?? 0,
+				fullName: doctorProfile?.data?.fullName,
+			});
+		}
+	}, [doctorProfile]);
 
 	return (
 		<div className="flex flex-col w-200 space-y-1">
@@ -69,6 +98,7 @@ export default function GeneralStats() {
 					<Switch
 						id="doctor-status"
 						checked={doctorStatus}
+						defaultChecked={user?.isOnline || false}
 						onCheckedChange={(open) => handleDoctorStatusChange(open)}
 					/>
 					<Label

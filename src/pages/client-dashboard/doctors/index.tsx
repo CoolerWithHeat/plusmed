@@ -14,19 +14,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import CallSpecialties from "../../../components/common/call-specialities";
-import { IncomeCallService } from "../../../services/_authenticated/income-call";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
-const { useIsReadyToCall } = new IncomeCallService();
 
 export default function DoctorsPage() {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchQuery, setSearchQuery] = useState<string>("");
-	const { mutateAsync: isReadyToCall, isPending: isReadyToCallPending } =
-		useIsReadyToCall();
 
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,

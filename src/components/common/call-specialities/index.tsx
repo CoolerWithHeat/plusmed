@@ -1,3 +1,4 @@
+import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { Phone, Star, X } from "lucide-react";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
@@ -7,6 +8,8 @@ import type { Doctor } from "../../../types/doctor";
 import { Button } from "../../ui/button";
 import { Dialog, DialogClose, DialogContent } from "../../ui/dialog";
 import CallPopup from "../call-popup";
+
+// import { CallTypes } from "../../../enums/call-types";
 
 interface Props {
 	readonly specialties: Partial<Doctor>;
@@ -19,6 +22,8 @@ interface Props {
 export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	const { t } = useTranslation();
 	const [showCallPopup, setShowCallPopup] = useState(false);
+	const [audio] = useState(new Audio(outgoingCallRingtone));
+	const [readyStatus, setReadyStatus] = useState(false);
 
 	const doctorLanguages = LANGUAGES.filter((lang) =>
 		specialties?.consultationLanguages?.some((docLang) =>
@@ -46,6 +51,10 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		setShowCallPopup(true);
 		dialogValues.setOpen(false); // Close the specialties dialog
 	};
+
+	function onStartCall() {
+		audio.play();
+	}
 
 	return (
 		<>
@@ -151,10 +160,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 				<CallPopup
 					doctorInfo={specialties as Doctor}
 					onClose={() => setShowCallPopup(false)}
-					onStartCall={() => {
-						// Handle actual call start logic here
-						console.log("Starting video call with", specialties.fullName);
-					}}
+					onStartCall={() => onStartCall()}
 				/>
 			)}
 		</>

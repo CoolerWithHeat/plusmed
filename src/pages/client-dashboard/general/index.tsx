@@ -9,6 +9,7 @@ import type { ISpecialities } from "@/types/specialities";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { formatPrice } from "../../../lib/helpers/price-formatter";
 import GeneralStats from "./_components/general-stats";
 import { DoctorGeneral } from "./_doctor";
 import { PatientGeneral } from "./_patient";
@@ -68,19 +69,21 @@ export default function GeneralDashboardStats() {
             <GeneralStats />
           </div>
 
-          <div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">
-            <p className="text-sm text-[#FFFFFFB2]">
-              {t("dashboard.general.balans")}
-            </p>
-            <span className="text-3xl">450,000 UZS</span>
-            <button
-              type="button"
-              className="w-100 rounded-sm bg-background h-8 text-black text-sm font-semibold"
-              onClick={() => navigate("/dashboard/credit-cards")}
-            >
-              {t("dashboard.general.recharge")}
-            </button>
-          </div>
+          {user?.balance && (
+            <div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">
+              <p className="text-sm text-[#FFFFFFB2]">
+                {t("dashboard.general.balans")}
+              </p>
+              <span className="text-3xl">{formatPrice(user?.balance as number)}</span>
+              <button
+                type="button"
+                className="w-100 rounded-sm bg-background h-8 text-black text-sm font-semibold"
+                onClick={() => navigate("/dashboard/credit-cards")}
+              >
+                {t("dashboard.general.recharge")}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
