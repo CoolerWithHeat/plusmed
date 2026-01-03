@@ -10,19 +10,19 @@ import type { ICard, UserCard } from "../_shared/payment-card-carousel";
 const { useGetCardsList } = new CreditCardsAPI();
 
 export interface ConfirmationStepProps {
-	consultationPlans: TariffCard[];
-	selectedPlan: string;
-	selectedDuration: number;
-	doctorFee: number;
-	cardsCarouselApi: CarouselApi | undefined;
-	setCardsCarouselApi: (api: CarouselApi) => void;
-	currentCardSlide: number;
-	setCurrentCardSlide: (index: number) => void;
-	isTopUpDialogOpen: boolean;
-	setIsTopUpDialogOpen: (open: boolean) => void;
+	consultationPlans?: TariffCard[];
+	selectedPlan?: string;
+	selectedDuration?: number;
+	doctorFee?: number;
+	cardsCarouselApi?: CarouselApi | undefined;
+	setCardsCarouselApi?: (api: CarouselApi) => void;
+	currentCardSlide?: number;
+	setCurrentCardSlide?: (index: number) => void;
+	isTopUpDialogOpen?: boolean;
+	setIsTopUpDialogOpen?: (open: boolean) => void;
 	cards?: UserCard[];
-	onContinue: () => void;
-	onCancel: () => void;
+	onContinue?: () => void;
+	onCancel?: () => void;
 }
 
 export function ConfirmationStep({
@@ -41,18 +41,17 @@ export function ConfirmationStep({
 }: ConfirmationStepProps) {
 	const { t } = useTranslation();
 
-	const selectedTariff = consultationPlans.find(
+	const selectedTariff = consultationPlans?.find(
 		(plan) => String(plan.id) === selectedPlan,
 	);
 
-	const consultationDuration = selectedTariff?.duration || selectedDuration;
+	const consultationDuration = selectedTariff?.duration || selectedDuration || 0;
 	const totalCost =
 		selectedTariff?.price && selectedTariff.price > 0
 			? selectedTariff.price
-			: doctorFee * consultationDuration;
+			: doctorFee && doctorFee * consultationDuration;
 
 	const { data: cardList } = useGetCardsList();
-	console.log(cardList);
 
 	return (
 		<div className="px-5 pb-4">
@@ -61,7 +60,7 @@ export function ConfirmationStep({
 				<p className="text-sm text-white font-montserrat leading-relaxed">
 					{t("landing-parts.doctor-profile.consultation-cost-message", {
 						duration: consultationDuration,
-						amount: totalCost.toLocaleString(),
+						amount: totalCost?.toLocaleString(),
 					})}
 				</p>
 			</div>
@@ -74,7 +73,7 @@ export function ConfirmationStep({
 			{/* Payment Card Carousel */}
 			<PaymentCardCarousel
 				totalCost={totalCost}
-				onTopUp={() => setIsTopUpDialogOpen(true)}
+				onTopUp={() => setIsTopUpDialogOpen?.(true)}
 				carouselApi={cardsCarouselApi}
 				setCarouselApi={setCardsCarouselApi}
 				currentSlide={currentCardSlide}
@@ -84,9 +83,9 @@ export function ConfirmationStep({
 
 			{/* Top Up Dialog */}
 			<TopUpDialog
-				open={isTopUpDialogOpen}
+				open={isTopUpDialogOpen || false}
 				onSubmit={(values) => console.log(values)}
-				onOpenChange={setIsTopUpDialogOpen}
+				onOpenChange={() => setIsTopUpDialogOpen}
 			/>
 
 			{/* Action Buttons */}

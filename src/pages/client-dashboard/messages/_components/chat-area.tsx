@@ -5,6 +5,7 @@ import type { MessageType } from "../../../../types/_authenticated/messenger/mes
 import { formatDateLocal } from "../../../../utils/date-format";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
+import { Refiner } from "./refiner";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -41,9 +42,9 @@ export function ChatArea({
 		return message.fromUserId === currentUserId;
 	};
 
-	function onReply() {}
+	function onReply() { }
 
-	function onDelete() {}
+	function onDelete() { }
 
 	return (
 		<div className="flex flex-col h-full bg-background">
@@ -66,6 +67,7 @@ export function ChatArea({
 						</span>
 					)}
 				</div>
+				<Refiner />
 			</div>
 
 			{/* Messages - Scrollable Area */}

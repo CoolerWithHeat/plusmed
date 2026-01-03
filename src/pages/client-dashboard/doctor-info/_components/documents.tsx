@@ -49,7 +49,7 @@ export const Documents = ({ doctorId }: { doctorId: string }) => {
 				{data?.documents?.map((document) => (
 					<CarouselItem
 						key={document.documentName}
-						className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6"
+						className="basis-1/3 sm:basis-1/4 md:basis-1/6"
 					>
 						<DocumentPreviewDrawer
 							document={document}
