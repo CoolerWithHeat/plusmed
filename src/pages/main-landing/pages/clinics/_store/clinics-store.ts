@@ -15,7 +15,7 @@ interface ClinicStoreState {
 	clearAllClinics: () => void;
 }
 
-export const useClinicsStore = create<ClinicStoreState>()((set, _get) => ({
+export const useClinicsStore = create<ClinicStoreState>()((set) => ({
 	selectedClinic: null,
 	clinics: [],
 
