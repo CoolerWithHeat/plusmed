@@ -1,9 +1,3 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Copy, Loader2, RefreshCw } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { CouponPaymentDialog } from "@/components/common/coupon-payment-dialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -18,6 +12,13 @@ import {
 import { NumberInput } from "@/components/ui/number-input";
 import { cn, formatNumberWithSpace, openLink } from "@/lib/utils";
 import { PaymentProvidersService } from "@/services/_authenticated/payments/payment-providers";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { TFunction } from "i18next";
+import { Copy, Loader2, RefreshCw } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
 	MINIMUM_AMOUNT,
 	paymentMethods,
@@ -153,143 +154,145 @@ export function TopUpDialog({
 	return (
 		<Dialog open={open} onOpenChange={handleClose}>
 			<DialogContent className={cn("sm:max-w-md", className)}>
-				<div className="flex justify-between items-center mb-2">
-					<h3 className="text-lg font-bold font-montserrat dark:text-gray-200">
-						{t("landing-parts.doctor-profile.top-up-card")}
-					</h3>
-				</div>
+				<div className="max-h-[calc(100vh-2rem)] overflow-y-auto">
+					<div className="flex justify-between items-center mb-2">
+						<h3 className="text-lg font-bold font-montserrat dark:text-gray-200">
+							{t("landing-parts.doctor-profile.top-up-card")}
+						</h3>
+					</div>
 
-				<Form {...form}>
-					<form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
-						{/* Payment Methods */}
-						<FormField
-							control={form.control}
-							name="paymentMethod"
-							render={({ field }) => (
-								<FormItem>
-									<FormLabel className="text-sm font-semibold dark:text-gray-200">
-										{t("landing-parts.doctor-profile.select-payment-method")}
-									</FormLabel>
-									<FormControl>
-										<div className="grid grid-cols-3 gap-3 mt-1">
-											{PAYMENT_METHODS.map((method) => (
-												<PaymentMethodButton
-													key={method.id}
-													method={method}
-													isSelected={field.value === method.id}
-													onClick={() => handlePaymentMethodClick(method.id)}
-												/>
-											))}
-										</div>
-									</FormControl>
-									<FormMessage />
-								</FormItem>
-							)}
-						/>
-
-						{/* Bank Transfer Card Details */}
-						{form.watch("paymentMethod") === paymentMethods.transfer && (
-							<BankTransferDetails t={t} />
-						)}
-
-						{/* Amount Input - Hide when Transfer is selected */}
-						{form.watch("paymentMethod") !== paymentMethods.transfer && (
-							<>
-								<FormField
-									control={form.control}
-									name="amount"
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel className="text-sm font-semibold dark:text-gray-200">
-												{t("landing-parts.doctor-profile.enter-amount")}
-											</FormLabel>
-											<FormControl>
-												<div className="flex flex-col">
-													<NumberInput
-														thousandSeparator=" "
-														value={field.value}
-														onValueChange={(num) => field.onChange(num)}
-														placeholder="0 UZS"
-														suffix="sum"
-														disabled={fillBalanceMutation.isPending}
+					<Form {...form}>
+						<form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+							{/* Payment Methods */}
+							<FormField
+								control={form.control}
+								name="paymentMethod"
+								render={({ field }) => (
+									<FormItem>
+										<FormLabel className="text-sm font-semibold dark:text-gray-200">
+											{t("landing-parts.doctor-profile.select-payment-method")}
+										</FormLabel>
+										<FormControl>
+											<div className="grid grid-cols-3 gap-3 mt-1">
+												{PAYMENT_METHODS.map((method) => (
+													<PaymentMethodButton
+														key={method.id}
+														method={method}
+														isSelected={field.value === method.id}
+														onClick={() => handlePaymentMethodClick(method.id)}
 													/>
+												))}
+											</div>
+										</FormControl>
+										<FormMessage />
+									</FormItem>
+								)}
+							/>
 
-													{/* Info text */}
-													<p className="text-xs text-muted-foreground dark:text-gray-400 mt-2">
-														{t("payment.minimumAmountInfo", {
-															amount: "50,000",
-														}) || "Minimum amount: 50,000 UZS"}
-													</p>
+							{/* Bank Transfer Card Details */}
+							{form.watch("paymentMethod") === paymentMethods.transfer && (
+								<BankTransferDetails t={t} />
+							)}
 
-													{/* Quick Amount Buttons */}
-													<div className="grid grid-cols-4 gap-2 mt-3">
-														{QUICK_AMOUNTS.map((quickAmount) => (
-															<Button
-																key={quickAmount}
-																type="button"
-																variant="ghost"
-																size="sm"
-																disabled={fillBalanceMutation.isPending}
-																onClick={() => handleQuickAmountClick(quickAmount)}
-																className={cn(
-																	"h-8 text-xs",
-																	field.value === quickAmount && "bg-primary/10 text-primary",
-																)}
-															>
-																{formatNumberWithSpace(quickAmount, "regular")}
-															</Button>
-														))}
+							{/* Amount Input - Hide when Transfer is selected */}
+							{form.watch("paymentMethod") !== paymentMethods.transfer && (
+								<>
+									<FormField
+										control={form.control}
+										name="amount"
+										render={({ field }) => (
+											<FormItem>
+												<FormLabel className="text-sm font-semibold dark:text-gray-200">
+													{t("landing-parts.doctor-profile.enter-amount")}
+												</FormLabel>
+												<FormControl>
+													<div className="flex flex-col">
+														<NumberInput
+															thousandSeparator=" "
+															value={field.value}
+															onValueChange={(num) => field.onChange(num)}
+															placeholder="0"
+															suffix="sum"
+															disabled={fillBalanceMutation.isPending}
+														/>
+
+														{/* Info text */}
+														<p className="text-xs text-muted-foreground dark:text-gray-400 mt-2">
+															{t("payment.minimumAmountInfo", {
+																amount: "50,000",
+															}) || "Minimum amount: 50,000 UZS"}
+														</p>
+
+														{/* Quick Amount Buttons */}
+														<div className="grid grid-cols-4 gap-2 mt-3">
+															{QUICK_AMOUNTS.map((quickAmount) => (
+																<Button
+																	key={quickAmount}
+																	type="button"
+																	variant="ghost"
+																	size="sm"
+																	disabled={fillBalanceMutation.isPending}
+																	onClick={() => handleQuickAmountClick(quickAmount)}
+																	className={cn(
+																		"h-8 text-sm font-medium font-montserrat",
+																		field.value === quickAmount && "bg-primary/10 text-primary",
+																	)}
+																>
+																	{formatNumberWithSpace(quickAmount, "regular")}
+																</Button>
+															))}
+														</div>
 													</div>
-												</div>
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
+												</FormControl>
+												<FormMessage />
+											</FormItem>
+										)}
+									/>
 
-								<Button
-									type="submit"
-									disabled={
-										!form.formState.isValid ||
-										fillBalanceMutation.isPending ||
-										((form.watch("amount") || 0) <= MINIMUM_AMOUNT &&
-											form.watch("paymentMethod") !== paymentMethods.coupon)
-									}
-									className={cn(
-										"w-full rounded-lg h-12 font-semibold",
-										form.formState.isValid &&
-											!fillBalanceMutation.isPending &&
-											((form.watch("amount") || 0) > MINIMUM_AMOUNT ||
-												form.watch("paymentMethod") === paymentMethods.coupon)
-											? "!bg-primary hover:!bg-primary dark:hover:!bg-primary/90 text-white"
-											: "!bg-gray-400 dark:!bg-gray-600 text-white cursor-not-allowed",
-									)}
-								>
-									{fillBalanceMutation.isPending ? (
-										<>
-											<Loader2 className="mr-2 h-4 w-4 animate-spin" />
-											{t("common.processing")}
-										</>
-									) : form.watch("paymentMethod") === paymentMethods.coupon ? (
-										t("payment.coupon.apply") || "Apply Coupon"
-									) : (
-										t("landing-parts.doctor-profile.top-up")
-									)}
-								</Button>
-							</>
-						)}
-					</form>
-				</Form>
+									<Button
+										type="submit"
+										disabled={
+											!form.formState.isValid ||
+											fillBalanceMutation.isPending ||
+											((form.watch("amount") || 0) <= MINIMUM_AMOUNT &&
+												form.watch("paymentMethod") !== paymentMethods.coupon)
+										}
+										className={cn(
+											"w-full rounded-lg h-12 font-semibold text-base",
+											form.formState.isValid &&
+												!fillBalanceMutation.isPending &&
+												((form.watch("amount") || 0) > MINIMUM_AMOUNT ||
+													form.watch("paymentMethod") === paymentMethods.coupon)
+												? "!bg-primary hover:!bg-primary dark:hover:!bg-primary/90 text-white"
+												: "!bg-gray-400 dark:!bg-gray-600 text-white cursor-not-allowed",
+										)}
+									>
+										{fillBalanceMutation.isPending ? (
+											<>
+												<Loader2 className="mr-2 h-4 w-4 animate-spin" />
+												{t("common.processing")}
+											</>
+										) : form.watch("paymentMethod") === paymentMethods.coupon ? (
+											t("payment.coupon.apply") || "Apply Coupon"
+										) : (
+											t("landing-parts.doctor-profile.top-up")
+										)}
+									</Button>
+								</>
+							)}
+						</form>
+					</Form>
 
-				{/* Coupon Dialog */}
-				<CouponPaymentDialog
-					open={isCouponDialogOpen}
-					onOpenChange={setIsCouponDialogOpen}
-					onSuccess={() => {
-						onSuccess?.();
-						onOpenChange(false);
-					}}
-				/>
+					{/* Coupon Dialog */}
+					<CouponPaymentDialog
+						open={isCouponDialogOpen}
+						onOpenChange={setIsCouponDialogOpen}
+						onSuccess={() => {
+							onSuccess?.();
+							onOpenChange(false);
+						}}
+					/>
+				</div>
 			</DialogContent>
 		</Dialog>
 	);
@@ -312,9 +315,9 @@ function PaymentMethodButton({
 			variant="outline"
 			onClick={onClick}
 			className={cn(
-				"p-3 h-24 w-full flex items-center justify-center",
+				"p-3 h-24 w-full flex items-center justify-center rounded-lg",
 				isSelected
-					? "border-primary bg-primary/5 dark:bg-primary/10 ring-2 ring-primary"
+					? "border-primary bg-primary/5 dark:bg-primary/10 ring-0 ring-primary"
 					: "bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700",
 			)}
 		>
@@ -328,14 +331,14 @@ function PaymentMethodButton({
 					/>
 				</div>
 			) : method.id === "TRANSFER" ? (
-				<div className="text-center text-primary dark:text-primary/90">
+				<div className="text-center text-primary dark:text-primary/90 flex flex-col items-center gap-2 justify-center">
 					<RefreshCw className="h-6 w-6 mx-auto" />
-					<div className="text-[10px] font-medium mt-1">{method.label}</div>
+					<div className="text-sm font-medium mt-1">{method.label}</div>
 				</div>
 			) : method.isIcon ? (
 				<div className="text-center dark:text-gray-200">
 					<div className="text-2xl">{method.id === "COUPON" ? "%" : "$"}</div>
-					<div className="text-xs">{method.label}</div>
+					<div className="text-sm">{method.label}</div>
 				</div>
 			) : method.label ? (
 				<div className="text-center font-semibold text-sm dark:text-gray-200">
@@ -345,7 +348,7 @@ function PaymentMethodButton({
 				<img
 					src={method.icon}
 					alt={method.id}
-					className="h-12 w-auto object-contain"
+					className="h-14 w-auto object-contain"
 				/>
 			)}
 		</Button>
@@ -353,7 +356,7 @@ function PaymentMethodButton({
 }
 
 interface BankTransferDetailsProps {
-	t: (key: string, options?: Record<string, unknown>) => string;
+	t: TFunction;
 }
 
 function BankTransferDetails({ t }: BankTransferDetailsProps) {

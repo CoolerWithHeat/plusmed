@@ -1,10 +1,8 @@
 import type { ChatVisibility } from "@/enums/chat-enum";
+import type { MessageType } from "./messenger/message";
 
-export interface ChatMessage {
+export interface ChatMessage extends MessageType {
 	id: string;
-	fromUserId: string;
-	toUserId: string;
-	content: string;
 	timestamp: string;
 	visibility: ChatVisibility;
 }

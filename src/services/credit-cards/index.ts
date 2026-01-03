@@ -1,6 +1,5 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 export interface AddCardParams {

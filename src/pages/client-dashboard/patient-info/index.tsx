@@ -1,9 +1,9 @@
+import { Button } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
+import UserDialogram from "@/pages/client-dashboard/general/_components/user-diogram";
 import { MessageCircleIcon, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
-import { Button } from "@/components";
-import PageWrapper from "@/components/common/page-wrapper";
-import UserDialogram from "@/pages/dashboard/general/_components/user-diogram";
 
 const PatientInfo = () => {
 	const { t } = useTranslation();
@@ -32,10 +32,10 @@ const PatientInfo = () => {
 					<div className="flex">
 						<UserDialogram
 							userInfo={{
-								height: 1.87,
-								weight: 98,
-								heartRate: 101,
-								bloodPressure: 2,
+								height: "1.87",
+								weight: "98",
+								heartRate: "101",
+								bloodPressure: "2",
 							}}
 						/>
 					</div>

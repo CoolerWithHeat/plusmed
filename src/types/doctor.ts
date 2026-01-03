@@ -38,6 +38,12 @@ export interface Doctor {
 	lastUpdatedDate: string;
 	clientOs: string; // Could be parsed as number if always numeric version
 	mobileNumber?: string;
+	sharedUserCount: number;
+	sharedUserTransactionCount: number;
+	balance: number;
+	dob: string;
+	email: string;
+	patientId?: number;
 }
 
 // For better type safety with known values:

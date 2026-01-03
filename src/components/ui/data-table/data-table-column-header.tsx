@@ -1,7 +1,7 @@
+import { cn } from "@/lib/utils";
 import type { Column } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { cn } from "@/lib/utils";
 import { Button } from "../button";
 import {
 	DropdownMenu,
@@ -38,15 +38,17 @@ export function DataTableColumnHeader<TData, TValue>({
 					>
 						<span>{title}</span>
 						{column.getIsSorted() === "desc" ? (
-							<ArrowDownIcon className="ml-2 h-4 w-4" />
+							<ArrowDownIcon stroke="1.1" className="ml-2 h-4 w-4" />
 						) : column.getIsSorted() === "asc" ? (
-							<ArrowUpIcon className="ml-2 h-4 w-4" />
+							<ArrowUpIcon stroke="1.1" className="ml-2 h-4 w-4" />
 						) : (
 							<svg
 								width="15"
 								height="15"
 								viewBox="0 0 15 15"
 								fill="none"
+								stroke="currentColor"
+								strokeWidth={1.1}
 								xmlns="http://www.w3.org/2000/svg"
 							>
 								<path

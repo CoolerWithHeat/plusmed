@@ -1,13 +1,3 @@
-import React, { type SyntheticEvent } from "react";
-import { useTranslation } from "react-i18next";
-
-import ReactCrop, {
-	type Crop,
-	centerCrop,
-	makeAspectCrop,
-	type PixelCrop,
-} from "react-image-crop";
-
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,10 +7,17 @@ import {
 	DialogFooter,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-
-import "react-image-crop/dist/ReactCrop.css";
 import { CropIcon, Trash2Icon } from "lucide-react";
+import React, { type SyntheticEvent } from "react";
 import type { FileWithPath } from "react-dropzone";
+import { useTranslation } from "react-i18next";
+import ReactCrop, {
+	centerCrop,
+	makeAspectCrop,
+	type Crop,
+	type PixelCrop,
+} from "react-image-crop";
+import "react-image-crop/dist/ReactCrop.css";
 
 export type FileWithPreview = FileWithPath & {
 	preview: string;
@@ -102,15 +99,17 @@ export function ImageCropper({
 
 	return (
 		<Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-			<DialogTrigger>
-				<Avatar className="size-24 cursor-pointer ring-offset-2 ring-2 ring-slate-200">
-					<AvatarImage
-						src={croppedImage ? croppedImage : selectedFile?.preview}
-						alt={t("imageCropper.avatarAlt")}
-						className="w-full h-full object-cover"
-					/>
-					<AvatarFallback>{t("imageCropper.avatarFallback")}</AvatarFallback>
-				</Avatar>
+			<DialogTrigger asChild>
+				<Button asChild>
+					<Avatar className="size-24 cursor-pointer ring-offset-2 ring-2 ring-slate-200">
+						<AvatarImage
+							src={croppedImage ? croppedImage : selectedFile?.preview}
+							alt={t("imageCropper.avatarAlt")}
+							className="w-full h-full object-cover"
+						/>
+						<AvatarFallback>{t("imageCropper.avatarFallback")}</AvatarFallback>
+					</Avatar>
+				</Button>
 			</DialogTrigger>
 			<DialogContent className="p-0 gap-0">
 				<div className="p-8 size-full">

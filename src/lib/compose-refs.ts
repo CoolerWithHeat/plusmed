@@ -53,7 +53,6 @@ function composeRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
 function useComposedRefs<T>(...refs: PossibleRef<T>[]): React.RefCallback<T> {
 	return React.useCallback((node) => {
 		composeRefs(...refs)(node);
-		// eslint-disable-next-line react-hooks/use-memo
 	}, refs);
 }
 

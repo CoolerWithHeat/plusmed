@@ -1,7 +1,7 @@
+import { getAuthToken } from "@/utils/token-service";
 import { Client } from "@stomp/stompjs";
 import { useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
-import { getAuthToken } from "@/utils/token-service";
 
 export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);

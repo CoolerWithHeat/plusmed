@@ -18,4 +18,5 @@ export interface News {
 export interface NewsListParams {
 	page?: number;
 	offset?: number;
+	language?: string;
 }

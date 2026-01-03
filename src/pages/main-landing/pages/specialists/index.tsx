@@ -1,8 +1,3 @@
-import { AxiosError } from "axios";
-import { MoveRight, Search, UserX } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
@@ -28,6 +23,11 @@ import { DoctorsAPI } from "@/services/doctors";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useAuthStore } from "@/stores/auth-store";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { AxiosError } from "axios";
+import { MoveRight, Search, UserX } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
 import { ExpertCardLoadingGrid } from "./_components/specialists-loading";
@@ -116,7 +116,6 @@ const Specialists = () => {
 
 	useEffect(() => {
 		mutateAsync(fetchParams);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [fetchParams]);
 
 	function onValueChange(value: string) {
@@ -157,7 +156,6 @@ const Specialists = () => {
 		}
 
 		addQueryParams(params);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [debouncedSearchQuery]);
 
 	function handleSearchSubmit(event?: React.FormEvent) {

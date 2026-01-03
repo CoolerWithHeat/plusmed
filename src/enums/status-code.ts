@@ -10,4 +10,5 @@ export enum StatusCodeEnum {
 	doctor_speciality_cant_be_more_than_5 = "doctor_speciality_cant_be_more_than_5",
 	successfully_edited = "successfully_edited",
 	successfully_found = "successfully_found",
+	ready_to_call_success = "ready_to_call_success",
 }

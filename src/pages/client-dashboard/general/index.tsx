@@ -9,7 +9,9 @@ import type { ISpecialities } from "@/types/specialities";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { formatPrice } from "../../../lib/helpers/price-formatter";
 import GeneralStats from "./_components/general-stats";
+import UserDialogram from "./_components/user-diogram";
 import { DoctorGeneral } from "./_doctor";
 import { PatientGeneral } from "./_patient";
 
@@ -34,7 +36,7 @@ export default function GeneralDashboardStats() {
 	);
 
 	return (
-		<PageWrapper className="space-y-6">
+		<PageWrapper className="space-y-6 dark:bg-background dark:p-3 rounded-lg">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
 				<div className="absolute inset-0 flex justify-between items-start">
 					<div className="w-64 h-6 rounded-half bg-gradient-to-b from-white/20 to-white blur-2xl"></div>
@@ -68,22 +70,35 @@ export default function GeneralDashboardStats() {
 						<GeneralStats />
 					</div>
 
-					<div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">
-						<p className="text-sm text-[#FFFFFFB2]">
-							{t("dashboard.general.balans")}
-						</p>
-						<span className="text-3xl">450,000 UZS</span>
-						<button
-							type="button"
-							className="w-100 rounded-sm bg-background h-8 text-black text-sm font-semibold"
-							onClick={() => navigate("/dashboard/credit-cards")}
-						>
-							{t("dashboard.general.recharge")}
-						</button>
-					</div>
+					{user?.vitals ? (
+						<UserDialogram
+							userInfo={{
+								bloodPressure: user?.vitals?.bloodPressure as string,
+								heartRate: user?.vitals?.heartRate as string,
+								height: user?.vitals?.height as string,
+								weight: user?.vitals?.weight as string,
+							}}
+							variant="secondary"
+						/>
+					) : null}
+
+					{user?.balance && (
+						<div className="flex flex-col lg:text-end justify-start lg:justify-end gap-2">
+							<p className="text-sm text-[#FFFFFFB2]">
+								{t("dashboard.general.balans")}
+							</p>
+							<span className="text-3xl">{formatPrice(user?.balance as number)}</span>
+							<button
+								type="button"
+								className="w-100 rounded-sm bg-background h-8 text-foreground text-sm font-semibold"
+								onClick={() => navigate("/dashboard/credit-cards")}
+							>
+								{t("dashboard.general.recharge")}
+							</button>
+						</div>
+					)}
 				</div>
 			</div>
-
 			<div className="space-y-2">
 				<h2 className="text-xl font-semibold font-montserrat">
 					{t("dashboard.general.quick")}

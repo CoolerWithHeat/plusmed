@@ -1,7 +1,3 @@
-import { AxiosError } from "axios";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
@@ -13,6 +9,11 @@ import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_c
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { AxiosError } from "axios";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import CallSpecialties from "../../../components/common/call-specialities";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
@@ -22,12 +23,16 @@ export default function DoctorsPage() {
 	const { t } = useTranslation();
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchQuery, setSearchQuery] = useState<string>("");
+
 	const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
 		searchQuery,
 		500,
 		{ leading: false },
 	);
 
+	const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+	const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+		useState<boolean>(false);
 	const { queryParams } = useQueryParamUtils();
 
 	const filters = useMemo(
@@ -87,6 +92,12 @@ export default function DoctorsPage() {
 
 	const doctors = data?.pages.flatMap((page) => page.doctorList) ?? [];
 
+	function onCall(doctorId: number) {
+		const selectedDoctor = doctors.find((doctor) => doctor?.id === doctorId);
+		setSelectedDoctor(selectedDoctor as Doctor);
+		setIsCallSpecialtiesOpen(true);
+	}
+
 	if ((error as unknown as AxiosError) instanceof AxiosError) {
 		throw new Error("An error occurred !");
 	}
@@ -101,10 +112,7 @@ export default function DoctorsPage() {
 					},
 				]}
 			/>
-			<div
-				id={"page__header__"}
-				className="space-y-4 bg-background rounded-lg p-4"
-			>
+			<div className="space-y-4 bg-background rounded-lg p-4">
 				<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 					{t("navigationLinks.doctors")}
 				</H2>
@@ -125,11 +133,11 @@ export default function DoctorsPage() {
 						<div className="col-span-3" key={specialist?.id}>
 							<ExpertCard
 								expertInfo={specialist as Doctor}
-								className="borde border-[rgba(0, 13, 36, 0.1)]"
+								className="border border-[rgba(0, 13, 36, 0.1)]"
 								onClick={() => navigate(`/dashboard/doctors/${specialist?.id}`)}
 								actions={{
 									onChat: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
-									onCall: (id) => navigate(`/dashboard/messages?doctorId=${id}`),
+									onCall: (id) => onCall(id),
 								}}
 							/>
 						</div>
@@ -145,6 +153,13 @@ export default function DoctorsPage() {
 					/>
 				</div>
 			</div>
+			<CallSpecialties
+				dialogValues={{
+					open: isCallSpecialtiesOpen,
+					setOpen: setIsCallSpecialtiesOpen,
+				}}
+				specialties={selectedDoctor as Doctor}
+			/>
 		</PageWrapper>
 	);
 }

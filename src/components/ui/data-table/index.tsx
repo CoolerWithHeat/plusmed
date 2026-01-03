@@ -1,3 +1,11 @@
+import { FullScreenLoader } from "@/components/loader";
+import {
+	type DataTableProps,
+	type ExtendedColumnDef,
+	type FixedColType,
+	getCommonPinningStyles,
+} from "@/components/types/data-table";
+import { cn } from "@/lib/utils";
 import {
 	type ColumnFiltersState,
 	flexRender,
@@ -13,14 +21,6 @@ import {
 	type VisibilityState,
 } from "@tanstack/react-table";
 import React, { type JSX, useState } from "react";
-import { FullScreenLoader } from "@/components/loader";
-import {
-	type DataTableProps,
-	type ExtendedColumnDef,
-	type FixedColType,
-	getCommonPinningStyles,
-} from "@/components/types/data-table";
-import { cn } from "@/lib/utils";
 import {
 	Table,
 	TableBody,
@@ -87,7 +87,7 @@ const MemoizedTableHeader = React.memo(
 		fixedColumn,
 		columns,
 	}: TableHeaderProps<TData, TValue>) => (
-		<TableRow className="bg-layout-background">
+		<TableRow>
 			{headerGroup.headers.map((header, i: number) => {
 				const styles = getCommonPinningStyles(fixedColumn, columns, i);
 

@@ -1,16 +1,8 @@
-// messages-db.ts
 import Dexie from "dexie";
-
-export interface ChatData {
-	id: string | number;
-	lastSeen?: Date | string;
-	name?: string;
-	type?: string;
-	[key: string]: unknown;
-}
+import type { ConversationItem } from "../types/_authenticated/messenger/chat";
 
 class MessengerDatabase extends Dexie {
-	public messenger!: Dexie.Table<ChatData, string | number>;
+	public messenger!: Dexie.Table<ConversationItem, string | number>;
 
 	constructor() {
 		super("xmeddb");

@@ -1,11 +1,11 @@
+import { Button, Card } from "@/components";
+import { useLocale } from "@/hooks/use-locale";
+import type { IAppointment } from "@/types/_authenticated/appointment";
 import { formatDistance } from "date-fns";
 import { Phone, Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
-import { Button, Card } from "@/components";
-import { useLocale } from "@/hooks/use-locale";
-import type { IAppointment } from "@/types/_authentificated/appointment";
 
 interface AppointmentCardProps {
 	appointment: IAppointment;
@@ -93,7 +93,8 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 						<div className="pt-2 border-t">
 							{appointment.cancelledReason && (
 								<div className="text-xs text-gray-500 mt-1">
-									<span>{t("dashboard.make-appointment.reason")}</span>: {appointment.cancelledReason}
+									<span>{t("dashboard.make-appointment.reason")}</span>:{" "}
+									{appointment.cancelledReason}
 								</div>
 							)}
 						</div>
@@ -101,7 +102,9 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 				</div>
 			</div>
 			<div className="flex gap-x-4">
-				<Button className={"w-1/2"}>{t("dashboard.make-appointment.reschedule")}</Button>
+				<Button className={"w-1/2"}>
+					{t("dashboard.make-appointment.reschedule")}
+				</Button>
 			</div>
 		</Card>
 	);

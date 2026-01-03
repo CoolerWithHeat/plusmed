@@ -1,3 +1,14 @@
+import { DataTablePagination, DataTableToolbar } from "@/components/data-table";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
+import { useTableUrlState } from "@/hooks/use-table-url-state";
+import { cn } from "@/lib/utils";
 import {
   flexRender,
   getCoreRowModel,
@@ -12,20 +23,9 @@ import {
 } from "@tanstack/react-table";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DataTablePagination, DataTableToolbar } from "@/components/data-table";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { useTableUrlState } from "@/hooks/use-table-url-state";
-import { cn } from "@/lib/utils";
 import { priorities, statuses } from "./data";
-import type { Task } from "./data/schema";
 import { DataTableBulkActions } from "./data-table-bulk-actions";
+import type { Task } from "./data/schema";
 import { tasksColumns as columns } from "./tasks-columns";
 
 type DataTableProps = {
@@ -63,26 +63,25 @@ export default function TasksTable({ data }: DataTableProps) {
     ],
   });
 
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
-    data,
-    columns,
-    state: {
-      sorting,
-      columnVisibility,
-      rowSelection,
-      columnFilters,
-      globalFilter,
-      pagination,
-    },
-    enableRowSelection: true,
-    onRowSelectionChange: setRowSelection,
-    onSortingChange: setSorting,
-    onColumnVisibilityChange: setColumnVisibility,
-    globalFilterFn: (row, _columnId, filterValue) => {
-      const id = String(row.getValue("id")).toLowerCase();
-      const title = String(row.getValue("title")).toLowerCase();
-      const searchValue = String(filterValue).toLowerCase();
+	const table = useReactTable({
+		data,
+		columns,
+		state: {
+			sorting,
+			columnVisibility,
+			rowSelection,
+			columnFilters,
+			globalFilter,
+			pagination,
+		},
+		enableRowSelection: true,
+		onRowSelectionChange: setRowSelection,
+		onSortingChange: setSorting,
+		onColumnVisibilityChange: setColumnVisibility,
+		globalFilterFn: (row, _columnId, filterValue) => {
+			const id = String(row.getValue("id")).toLowerCase();
+			const title = String(row.getValue("title")).toLowerCase();
+			const searchValue = String(filterValue).toLowerCase();
 
       return id.includes(searchValue) || title.includes(searchValue);
     },

@@ -1,115 +1,39 @@
 import PageWrapper from "@/components/common/page-wrapper";
 import { ChatVisibility } from "@/enums/chat-enum";
 import { MessagesService } from "@/services/_authenticated/messages";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useQueryParamUtils } from "../../../hooks/use-query-param-utils";
+import { useAuthStore } from "../../../stores/auth-store";
+import type { ConversationItem } from "../../../types/_authenticated/messenger/chat";
+import type { MessageType } from "../../../types/_authenticated/messenger/message";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
-
-const mockConversations = [
-	{
-		id: "1",
-		name: "Dr. Prem Sharma",
-		avatar:
-			"https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face",
-		lastMessage: "New messages",
-		time: "11.01.2025",
-		unreadCount: 2,
-		isRead: false,
-	},
-	{
-		id: "2",
-		name: "Dr. Prem Sharma",
-		avatar:
-			"https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face",
-		lastMessage: "You: Okay",
-		time: "11.01.2025",
-		unreadCount: 0,
-		isRead: true,
-	},
-	{
-		id: "3",
-		name: "Dr. Prem Sharma",
-		avatar:
-			"https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face",
-		lastMessage: "You: Okay",
-		time: "11.01.2025",
-		unreadCount: 0,
-		isRead: true,
-	},
-	{
-		id: "4",
-		name: "Dr. Prem Sharma",
-		avatar:
-			"https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=150&h=150&fit=crop&crop=face",
-		lastMessage: "Dr. PS: Take care",
-		time: "Yesterday",
-		unreadCount: 0,
-		isRead: true,
-	},
-];
-
-const mockMessages = [
-	{
-		id: "1",
-		content:
-			"Salom, bemor! Sizning yurak sog'lig'ingizni yaxshilash uchun muntazam ravishda tekshiruvlardan o'tishingiz muhimdir.",
-		time: "16:49",
-		isSent: false,
-		isRead: true,
-	},
-	{
-		id: "2",
-		content: "Yuragingizni sog'lom saqlash uchun to'g'ri ovqatlaning.",
-		time: "16:49",
-		isSent: false,
-		isRead: true,
-	},
-	{
-		id: "3",
-		content: "Okay?",
-		time: "16:49",
-		isSent: false,
-		isRead: true,
-	},
-	{
-		id: "4",
-		content: "Tushunarli, rahmat!",
-		time: "16:49",
-		isSent: true,
-		isRead: true,
-	},
-	{
-		id: "5",
-		time: "16:49",
-		isSent: true,
-		isRead: true,
-		images: [
-			"https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=300&h=200&fit=crop",
-			"https://images.unsplash.com/photo-1584515933487-779824d29309?w=300&h=200&fit=crop",
-		],
-	},
-	{
-		id: "6",
-		time: "16:49",
-		isSent: true,
-		isRead: true,
-		isAudio: true,
-		audioDuration: "1:24",
-	},
-];
 
 const { useGetMessages, useGetChatList } = new MessagesService();
 
 export default function MessagesPage() {
+	const containerRef = useRef<HTMLDivElement | null>(null);
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 
-	const { mutateAsync } = useGetMessages();
+	const { mutateAsync, data: messagesData } = useGetMessages();
 
-	const [activeConversation, setActiveConversation] = useState("1");
-	const [messages, setMessages] = useState(mockMessages);
+	const {
+		auth: { user },
+	} = useAuthStore();
+
+	const [activeConversationId, setActiveConversationId] = useState<
+		string | null
+	>(doctorId ?? null);
+
+	console.log(messagesData?.data?.object);
+
+	const [_selectedConversation, setSelectedConversation] =
+		useState<ConversationItem | null>(null);
+
+	const { addQueryParams } = useQueryParamUtils();
 
 	useEffect(() => {
 		const fetchMessages = async () => {
@@ -124,87 +48,221 @@ export default function MessagesPage() {
 				console.error("Error fetching messages:", error);
 			}
 		};
-		fetchMessages();
+
+		if (doctorId) {
+			fetchMessages();
+		}
 	}, [doctorId, mutateAsync]);
-
-	const handleSendMessage = (content: string) => {
-		const newMessage = {
-			id: Date.now().toString(),
-			content,
-			time: new Date().toLocaleTimeString("en-US", {
-				hour: "2-digit",
-				minute: "2-digit",
-				hour12: false,
-			}),
-			isSent: true,
-			isRead: false,
-		};
-		setMessages([...messages, newMessage]);
-	};
-
-	const activeContact = mockConversations.find(
-		(c) => c.id === activeConversation,
-	);
 
 	const {
 		data: chatList,
 		fetchNextPage,
 		hasNextPage,
 		isFetchingNextPage,
+		isLoading,
 	} = useGetChatList({
-		page: 1,
-		size: 12,
+		size: 10, // Load 10 chats per page
 	});
 
+	// Track if we should load more
+	const [isLoadMoreEnabled, setIsLoadMoreEnabled] = useState(false);
+
+	// Enable load more only after initial render
 	useEffect(() => {
-		if (!loadMoreRef.current) return;
+		const timer = setTimeout(() => {
+			setIsLoadMoreEnabled(true);
+		}, 1000); // Wait 1 second before enabling load more
 
-		const observer = new IntersectionObserver(
-			(entries) => {
-				const first = entries[0];
-				console.log(hasNextPage);
-				if (first.isIntersecting && hasNextPage && !isFetchingNextPage) {
-					fetchNextPage();
+		return () => clearTimeout(timer);
+	}, []);
+
+	useEffect(() => {
+		if (!loadMoreRef.current || !containerRef.current || !hasNextPage) {
+			return;
+		}
+
+		// Don't setup observer until user has scrolled at least once
+		let hasUserScrolled = false;
+
+		const handleFirstScroll = () => {
+			hasUserScrolled = true;
+			containerRef.current?.removeEventListener("scroll", handleFirstScroll);
+		};
+
+		containerRef.current?.addEventListener("scroll", handleFirstScroll);
+
+		// Setup observer after a delay and only if user scrolled
+		const timer = setTimeout(() => {
+			if (!hasUserScrolled) return;
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					const first = entries[0];
+					if (first.isIntersecting && hasNextPage && !isFetchingNextPage) {
+						fetchNextPage();
+					}
+				},
+				{
+					root: containerRef.current,
+					rootMargin: "50px",
+					threshold: 0.5, // Higher threshold = need to scroll more
+				},
+			);
+
+			const currentRef = loadMoreRef.current;
+			if (currentRef) {
+				observer.observe(currentRef);
+			}
+
+			return () => {
+				if (currentRef) {
+					observer.unobserve(currentRef);
 				}
-			},
-			{
-				root: null,
-				rootMargin: "50px",
-				threshold: 0,
-			},
-		);
-
-		observer.observe(loadMoreRef.current);
+			};
+		}, 2000); // Wait 2 seconds before enabling
 
 		return () => {
-			observer.disconnect();
+			clearTimeout(timer);
+			containerRef.current?.removeEventListener("scroll", handleFirstScroll);
 		};
 	}, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
+	const handleScroll = useCallback(() => {
+		if (
+			!containerRef.current ||
+			!hasNextPage ||
+			isFetchingNextPage ||
+			!isLoadMoreEnabled
+		) {
+			return;
+		}
+
+		const container = containerRef.current;
+		const { scrollTop, scrollHeight, clientHeight } = container;
+		const scrollPosition = scrollTop + clientHeight;
+
+		// Load more when scrolled to 80% of container
+		if (
+			scrollPosition >= scrollHeight * 0.8 &&
+			hasNextPage &&
+			!isFetchingNextPage
+		) {
+			fetchNextPage();
+		}
+	}, [fetchNextPage, hasNextPage, isFetchingNextPage, isLoadMoreEnabled]);
+
+	// Add scroll event listener
+	useEffect(() => {
+		const container = containerRef.current;
+		if (!container) return;
+
+		container.addEventListener("scroll", handleScroll);
+
+		return () => {
+			container.removeEventListener("scroll", handleScroll);
+		};
+	}, [handleScroll]);
+
+	const allConversations = useMemo(() => {
+		if (!chatList?.pages) return [];
+
+		return chatList.pages.flatMap((page) => page.data.object);
+	}, [chatList]);
+
+	// Find selected chat from all conversations
+	const selectedChat = activeConversationId
+		? allConversations.find((chat) => String(chat.id) === activeConversationId)
+		: null;
+
+	function onSelectConversation(id: string) {
+		setActiveConversationId(id);
+		addQueryParams({ doctorId: id });
+
+		const selected = allConversations.find((chat) => String(chat.id) === id);
+		setSelectedConversation(selected || null);
+	}
+
+	useEffect(() => {
+		if (doctorId) {
+			const conversation = allConversations.find(
+				(chat) => String(chat.id) === doctorId,
+			);
+
+			if (conversation) {
+				setActiveConversationId(doctorId);
+				setSelectedConversation(conversation);
+			}
+		}
+	}, [doctorId, allConversations]);
+
+	// Reset scroll position when conversations change
+	useEffect(() => {
+		if (containerRef.current && allConversations.length > 0) {
+			// Scroll to top when new conversations are loaded
+			containerRef.current.scrollTop = 0;
+		}
+	}, [allConversations]);
+
 	return (
 		<PageWrapper className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
-			<div className="w-80 shrink-0 hidden md:block h-full">
-				{chatList?.pages && chatList.pages.length > 0 ? (
+			<div
+				ref={containerRef}
+				id="messages-list"
+				className="w-96 shrink-0 hidden md:block h-full overflow-y-auto"
+			>
+				{allConversations.length > 0 ? (
 					<>
 						<ConversationList
-							conversations={chatList?.pages?.[0]?.data?.object}
-							activeId={activeConversation}
-							onSelect={setActiveConversation}
+							conversations={allConversations}
+							activeId={activeConversationId}
+							onSelect={onSelectConversation}
 						/>
-						<div ref={loadMoreRef} className="w-full h-10" />
+
+						{hasNextPage && (
+							<div
+								ref={loadMoreRef}
+								className="w-full min-h-[20px] flex items-center justify-center py-2"
+							>
+								{isFetchingNextPage ? (
+									<div className="text-sm text-muted-foreground bg-background px-2 py-1 rounded shadow-sm">
+										Loading more...
+									</div>
+								) : (
+									<div className="text-sm text-muted-foreground">↓ Scroll for more</div>
+								)}
+							</div>
+						)}
+
+						{!hasNextPage && allConversations.length > 0 && (
+							<div className="text-sm text-muted-foreground text-center p-4">
+								No more conversations
+							</div>
+						)}
 					</>
-				) : null}
+				) : !isLoading ? (
+					<div className="flex items-center justify-center h-full">
+						<div className="text-muted-foreground">No conversations yet</div>
+					</div>
+				) : (
+					<div className="flex items-center justify-center h-full">
+						<div className="text-muted-foreground">Loading conversations...</div>
+					</div>
+				)}
 			</div>
 
 			<div className="flex-1 min-w-0 h-full">
-				{activeContact && (
+				{selectedChat ? (
 					<ChatArea
-						contactName={activeContact.name}
-						contactAvatar={activeContact.avatar}
-						messages={messages}
-						dateSeparator="10 November"
-						onSendMessage={handleSendMessage}
+						currentUserId={user?.id}
+						conversationItem={selectedChat}
+						messages={messagesData?.data?.object as MessageType[]}
 					/>
+				) : (
+					<div className="flex items-center justify-center h-full">
+						<div className="text-muted-foreground">
+							Select a conversation to start messaging
+						</div>
+					</div>
 				)}
 			</div>
 		</PageWrapper>

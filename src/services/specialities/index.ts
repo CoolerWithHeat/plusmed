@@ -1,7 +1,6 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-import { useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type { IDoctorSpecialities, ISpecialities } from "@/types/specialities";
+import { useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 interface IGetTopSpecialitiesParams {

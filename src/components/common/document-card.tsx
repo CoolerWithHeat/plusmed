@@ -21,16 +21,16 @@ export const DocumentCard = memo(({ document }: { document: IDocument }) => {
 			onMouseLeave={onMouseUp}
 			className="w-full flex flex-col space-y-1 p-3 gap-3 select-none cursor-grab"
 		>
-			<div className="w-25 h-25 rounded-md overflow-hidden">
+			<div className="w-20 h-20 rounded-md overflow-hidden">
 				<img
 					src={document.imageThumbnailUrl}
 					alt={document.documentName}
 					loading="lazy"
-					className="w-full h-full object-contain"
+					className="w-full h-full object-fill"
 				/>
 			</div>
 			<h3
-				className="text-sm font-semibold capitalize line-clamp-1"
+				className="inline-block text-sm font-semibold capitalize line-clamp-1"
 				title={document.documentName}
 			>
 				{document.documentName}

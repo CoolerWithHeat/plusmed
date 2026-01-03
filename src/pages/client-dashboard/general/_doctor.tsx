@@ -32,7 +32,6 @@ export const DoctorGeneral = () => {
 		onSelectDate,
 	} = useTimeSlotAvailability({ doctorId: `${user?.id}` });
 
-
 	return (
 		<div className="space-y-8">
 			<div className="space-y-4">
@@ -47,7 +46,6 @@ export const DoctorGeneral = () => {
 					setSelectedTimeSlot={setSelectedTimeSlot}
 				/>
 			</div>
-			
 
 			<div className="space-y-4">
 				<h2 className="text-xl font-semibold font-montserrat">

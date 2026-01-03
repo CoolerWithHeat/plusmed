@@ -5,15 +5,7 @@ import { io, type Socket } from "socket.io-client";
 import MessageRingtone from "@/assets/ringtones/message-ringtone.mp3";
 import { socketConfig } from "@/constants/socket-url";
 import { getAuthToken } from "@/utils/token-service";
-
-export interface Chat {
-	id: string | number;
-	lastConversationTime?: string;
-	object?: Record<string, unknown>;
-	messages?: Message[];
-	currentPage?: number;
-	count?: number;
-}
+import type { ConversationItem } from "../types/_authenticated/messenger/chat";
 
 export interface Message {
 	chatId: string | number;
@@ -231,7 +223,7 @@ export function useChatNotification(webView = false) {
 	}, []);
 
 	const handleChatList = useCallback(
-		(chat: Chat, oldBadge = 0) => {
+		(chat: ConversationItem, oldBadge = 0) => {
 			if (chat.count && chat.count !== oldBadge) {
 				setBadgeCount(chat.count);
 
@@ -250,15 +242,15 @@ export function useChatNotification(webView = false) {
 	return { badgeCount, handleChatList, resetBadge };
 }
 
-export function useSortedChatList(initial: Chat[] = []) {
-	const [chatList, setChatList] = useState<Chat[]>(initial);
+export function useSortedChatList(initial: ConversationItem[] = []) {
+	const [chatList, setChatList] = useState<ConversationItem[]>(initial);
 
-	const sortByTime = (list: Chat[]) =>
+	const sortByTime = (list: ConversationItem[]) =>
 		list.sort((a, b) =>
 			(b.lastConversationTime || "").localeCompare(a.lastConversationTime || ""),
 		);
 
-	const addOrUpdateChat = useCallback((chat: Chat) => {
+	const addOrUpdateChat = useCallback((chat: ConversationItem) => {
 		setChatList((prev) => {
 			const index = prev.findIndex((c) => c.id === chat.id);
 			if (index === -1) return sortByTime([...prev, chat]);

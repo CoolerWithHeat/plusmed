@@ -1,9 +1,3 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, FileXCorner, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import {
 	Button,
 	Form,
@@ -16,9 +10,6 @@ import {
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
-import { DocumentModalViewModal } from "@/components/modal/document-view-modal";
-import type { ExtendedColumnDef } from "@/components/types/data-table";
-import { Badge } from "@/components/ui/badge";
 import { Credenza, CredenzaContent } from "@/components/ui/credenza";
 import { DataTable } from "@/components/ui/data-table";
 import { AcceptedFileCard } from "@/components/ui/file-upload/accepted-file-card";
@@ -29,13 +20,20 @@ import {
 } from "@/components/ui/file-upload/drop-zone";
 import { queryClient } from "@/providers/global-provider";
 import { DocumentsApi, type IDocument } from "@/services/documents";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FileXCorner, Plus } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { H2 } from "../../../components/typography";
 import {
 	DocumentSchema,
 	type IDocumentSchema,
 } from "../doctor-info/_components/schema";
+import { useDocumentDataTableColumns } from "./_components/data-table-columns";
 
-const { useDoctorDocuments, usePostDocument, useDeleteDocument } =
-	new DocumentsApi();
+const { useDoctorDocuments, usePostDocument } = new DocumentsApi();
 
 interface ICreateDocumentCredenzaProps {
 	open: boolean;
@@ -58,7 +56,7 @@ const CreateDocumentCredenza = ({
 		mode: "onChange",
 	});
 
-	const { mutateAsync } = usePostDocument();
+	const { mutateAsync, isPending } = usePostDocument();
 
 	const handleDrop = (files: File[]) => {
 		setFiles(files);
@@ -78,13 +76,11 @@ const CreateDocumentCredenza = ({
 						queryKey: ["doctor-documents"],
 					});
 					setOpen(false);
-					form.reset({
-						documentName: "",
-						file: undefined,
-					});
+					form.reset();
 					setFiles(undefined);
 				},
-				onError() {
+				onError(err) {
+					console.log(err);
 					toast.error(t("dashboard.myDocuments.documentAddedError"));
 				},
 			},
@@ -96,8 +92,8 @@ const CreateDocumentCredenza = ({
 			open={open}
 			onOpenChange={(openState: boolean) => setOpen(openState)}
 		>
-			<CredenzaContent className="w-full md:max-w-lg">
-				<h3 className="text-lg font-semibold">
+			<CredenzaContent className="w-full md:max-w-lg h-[calc(100vh-4rem)] md:h-full">
+				<h3 className="text-lg font-semibold mb-3">
 					{t("dashboard.myDocuments.addDocument")}
 				</h3>
 				<div className="relative h-full">
@@ -174,8 +170,13 @@ const CreateDocumentCredenza = ({
 								<Button className="py-4" variant={"outline"} type="reset">
 									{t("dashboard.myDocuments.reset")}
 								</Button>
-								<Button className="py-4" type="submit">
-									{t("dashboard.myDocuments.add")}
+								<Button
+									disabled={isPending}
+									className="py-4"
+									isLoading={isPending}
+									type="submit"
+								>
+									{t("dashboard.myDocuments.addDocument")}
 								</Button>
 							</div>
 						</form>
@@ -189,83 +190,8 @@ const CreateDocumentCredenza = ({
 export default function Documents() {
 	const { t } = useTranslation();
 	const [open, setOpen] = useState<boolean>(false);
-
 	const { data, isLoading } = useDoctorDocuments();
-
-	const { mutateAsync, isPending } = useDeleteDocument();
-
-	const columns: ExtendedColumnDef<IDocument, string>[] = [
-		{
-			accessorKey: "id",
-			header: "ID",
-			cell: ({ row }) => row.index + 1,
-			cellId: "0",
-		},
-		{
-			accessorKey: "imageThumbnailUrl",
-			header: t("dashboard.myDocuments.document"),
-			cell: ({ row }) => (
-				<DocumentModalViewModal
-					document={row.original as IDocument}
-					trigger={
-						<img
-							src={row.getValue("imageThumbnailUrl") as string}
-							alt="User avatar"
-							className="h-10 w-10 object-contain rounded-sm overflow-hidden"
-						/>
-					}
-				/>
-			),
-			cellId: "1",
-		},
-		{
-			accessorKey: "document_name",
-			header: t("dashboard.myDocuments.documentName_column"),
-			cell: ({ row }) => (
-				<Badge variant={"outline"}>{row.original.documentName}</Badge>
-			),
-			cellId: "2",
-		},
-		{
-			accessorKey: "action",
-			header: t(""),
-			cell: ({ row }) => {
-				const doc = row.original;
-
-				return (
-					<div className="flex gap-2 justify-end">
-						<DocumentModalViewModal
-							document={doc}
-							trigger={
-								<Button size="sm" variant="ghost" className="p-0 px-2">
-									<Eye className="size-4" />
-								</Button>
-							}
-						/>
-						<Button
-							size="sm"
-							disabled={isPending}
-							variant="destructive"
-							onClick={() =>
-								mutateAsync(doc?.doctorDocumentId as number, {
-									onSuccess() {
-										toast.success(t("dashboard.myDocuments.documentDeletedSuccess"));
-										queryClient.invalidateQueries({
-											queryKey: ["doctor-documents"],
-										});
-									},
-								})
-							}
-							className="p-0 px-2"
-						>
-							<Trash2 className="size-4 text-white" />
-						</Button>
-					</div>
-				);
-			},
-			cellId: "3",
-		},
-	];
+	const columns = useDocumentDataTableColumns();
 
 	return (
 		<PageWrapper className="space-y-4">
@@ -279,12 +205,12 @@ export default function Documents() {
 			/>
 			<div className="px-4 bg-background p-4 rounded-lg space-y-4">
 				<div className="flex items-center justify-between">
-					<h1 className="text-xl font-semibold text-gray-600">
+					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
 						{t("dashboard.myDocuments.title")}
-					</h1>
+					</H2>
 					<Button onClick={() => setOpen(true)}>
 						<Plus className="size-4 text-primary-foreground" />
-						<span>{t("dashboard.myDocuments.add")}</span>
+						<span>{t("dashboard.myDocuments.addDocument")}</span>
 					</Button>
 				</div>
 				<DataTable

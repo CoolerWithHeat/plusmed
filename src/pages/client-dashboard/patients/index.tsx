@@ -10,7 +10,8 @@ import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { PatientsService } from "@/services/_authenticated/patients";
-import type { IPatient } from "@/types/_authentificated/patient";
+import type { IPatient } from "@/types/_authenticated/patient";
+import { format } from "date-fns";
 import { MinusIcon, Users } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,7 +19,8 @@ import {
 	formatPhoneNumberIntl,
 	isValidPhoneNumber,
 } from "react-phone-number-input";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useLocale } from "../../../hooks/use-locale";
 
 const { useFetchMyPatients } = new PatientsService();
 
@@ -32,6 +34,8 @@ export default function PatientsPage() {
 		offset: take || initialPaginationParams.pageSize,
 	});
 
+	const { currentLocale } = useLocale();
+
 	const currentPage = Math.max(1, Number(page) || 1);
 	const pageSize = Math.max(
 		1,
@@ -42,6 +46,8 @@ export default function PatientsPage() {
 		() => data?.appointmentResponses || [],
 		[data],
 	);
+
+	const navigation = useNavigate();
 
 	const total = allPatients.length;
 
@@ -55,11 +61,10 @@ export default function PatientsPage() {
 	}, [allPatients, currentPage, pageSize]);
 
 	const columns: ExtendedColumnDef<IPatient, string>[] = [
-
 		{
 			accessorKey: "patientId",
 			header: "ID",
-			cell: ({row}) => <span>#{row?.original?.patientId}</span>,
+			cell: ({ row }) => <span>#{row?.original?.patientId}</span>,
 			cellId: "0",
 		},
 
@@ -80,20 +85,55 @@ export default function PatientsPage() {
 			},
 			cellId: "1",
 		},
+
 		{
 			accessorKey: "age",
-			header: ({column}) => <DataTableColumnHeader title={t("dashboard.myPatients.age")} column={column}/>,
-			cell: ({ row }) =>
-				row.original.age ? (
-					<span>{row.original.age}</span>
-				) : (
-					<MinusIcon className="size-4 text-muted-foreground" />
-				),
+			header: ({ column }) => (
+				<DataTableColumnHeader
+					title={t("dashboard.myPatients.age")}
+					column={column}
+				/>
+			),
+			cell: ({ row }) => {
+				const dateOfBirth = row.original.age;
+
+				if (!dateOfBirth) {
+					return <MinusIcon className="size-4 text-muted-foreground" />;
+				}
+
+				const birthDate = new Date(dateOfBirth);
+				const today = new Date();
+				let age = today.getFullYear() - birthDate.getFullYear();
+				const monthDiff = today.getMonth() - birthDate.getMonth();
+
+				if (
+					monthDiff < 0 ||
+					(monthDiff === 0 && today.getDate() < birthDate.getDate())
+				) {
+					age--;
+				}
+
+				return (
+					<div className="flex flex-col">
+						<span>
+							{age} {t("common.year")}
+						</span>
+						<span className="text-xs text-muted-foreground">
+							{format(birthDate, "MMM dd, yyyy", { locale: currentLocale })}
+						</span>
+					</div>
+				);
+			},
 			cellId: "2",
 		},
 		{
 			accessorKey: "mobileNumber",
-			header: ({column}) => <DataTableColumnHeader title={t("dashboard.myPatients.phone")} column={column}/>,
+			header: ({ column }) => (
+				<DataTableColumnHeader
+					title={t("dashboard.myPatients.phone")}
+					column={column}
+				/>
+			),
 			cell: ({ row }) =>
 				row.original.mobileNumber ? (
 					<span className="font-mono text-sm">
@@ -131,14 +171,17 @@ export default function PatientsPage() {
 
 			<PageWrapper className="bg-background rounded-lg p-4">
 				<div className="flex items-center justify-between">
-									<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-										{t("navigationLinks.my-patients")}
-									</H2>
-								</div>
+					<H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+						{t("navigationLinks.my-patients")}
+					</H2>
+				</div>
 				<div className="space-y-4 mt-5">
 					<DataTable
 						columns={columns}
 						data={patients}
+						onRowClick={(row) =>
+							navigation(`/dashboard/my-patients/${row.patientId}`)
+						}
 						isLoading={isPending}
 						empty={{
 							icon: (

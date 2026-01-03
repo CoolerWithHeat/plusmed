@@ -7,7 +7,7 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
 	return (
-		<div className="flex bg-accent h-screen">
+		<div className="flex bg-accent h-screen overflow-hidden">
 			<div className="m-1">
 				<PageSidebar />
 			</div>

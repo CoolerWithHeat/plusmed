@@ -1,13 +1,3 @@
-"use client";
-
-import { zodResolver } from "@hookform/resolvers/zod";
-import type { TFunction } from "i18next";
-import { useCallback, useState } from "react";
-import { type FileWithPath, useDropzone } from "react-dropzone";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { z } from "zod";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components";
 import GenderSelect from "@/components/common/gender-select";
 import { type FileWithPreview, ImageCropper } from "@/components/image-cropper";
@@ -26,6 +16,15 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { SettingsService } from "@/services/_authenticated/settings";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { formatDateLocal } from "@/utils/date-format";
+import { zodResolver } from "@hookform/resolvers/zod";
+import type { TFunction } from "i18next";
+import { useCallback, useState } from "react";
+import { type FileWithPath, useDropzone } from "react-dropzone";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { z } from "zod";
+import { useAuthStore } from "../../../../../stores/auth-store";
 
 const { useUpdateDoctorProfile, useUploadProfile } = new SettingsService();
 
@@ -52,6 +51,9 @@ const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 
 export function DoctorAccountForm() {
 	const user = getUserInfo();
+	const {
+		auth: { user: authUser, setUser },
+	} = useAuthStore();
 	const { t } = useTranslation();
 	const [imageCropperOpen, setImageCropperOpen] = useState(false);
 	const [selectedFile, setSelectedFile] = useState<FileWithPreview | null>(null);
@@ -66,11 +68,11 @@ export function DoctorAccountForm() {
 			mobileNumber: user?.mobileNumber,
 			dob: user?.dob ? new Date(user.dob) : undefined,
 			profileImageUrl: user?.profileImageUrl,
+			gender: user?.gender === 0 ? "male" : "female",
 		},
 	});
 
 	// Handle image drop for cropper
-	// eslint-disable-next-line react-hooks/preserve-manual-memoization
 	const onDrop = useCallback((acceptedFiles: FileWithPath[]) => {
 		const file = acceptedFiles[0];
 		if (!file) return;
@@ -110,8 +112,13 @@ export function DoctorAccountForm() {
 						delete res.message;
 						saveUserInfo({
 							...res.data,
+							...authUser,
 							profileImageUrl: data.profileImageUrl,
-							role: user?.role,
+						});
+						setUser({
+							...authUser,
+							...res.data,
+							profileImageUrl: data.profileImageUrl,
 						});
 					},
 					onError: (err: Error) => toast.error(err.message),

@@ -1,7 +1,9 @@
-import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
-import type { ChatMessage } from "@/types/_authentificated/chat";
+import type { ChatMessage } from "@/types/_authenticated/chat";
+import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import type { ApiResponse } from "../../../api-response";
+import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
 	toUserId: string;
@@ -26,7 +28,7 @@ interface IChatListParams {
 export class MessagesService {
 	public static async getAllMessages(
 		params: IMessageResponse,
-	): Promise<ChatMessage[]> {
+	): Promise<ApiResponse<{ object: Array<ChatMessage>; isFeedback: boolean }>> {
 		const response = await apiConfig.post("/message/list", params);
 		return response.data;
 	}
@@ -39,23 +41,25 @@ export class MessagesService {
 		});
 	}
 
-	public static async getChatList(params: IChatListParams) {
-		const resposne = await apiConfig.post("/chat/list", params);
-		return resposne.data;
+	public static async getChatList(
+		params: IChatListParams,
+	): Promise<IChatResult> {
+		const res = await apiConfig.post("/chat/list", params);
+		return res.data;
 	}
 
-	public useGetChatList(params: IChatListParams) {
-		return useInfiniteQuery({
+	public useGetChatList(params: Omit<IChatListParams, "page">) {
+		return useInfiniteQuery<IChatResult>({
 			queryKey: ["get-chat-list", params],
 			queryFn: ({ pageParam }) => {
 				return MessagesService.getChatList({
 					...params,
-					page: pageParam,
+					page: pageParam as number,
 				});
 			},
 			getNextPageParam: (lastPage, allPages) => {
 				const currentPage = allPages.length;
-				const totalPages: number = lastPage.totalPages || 1;
+				const totalPages: number = lastPage?.data?.totalPages || 1;
 
 				if (currentPage < totalPages) {
 					return currentPage + 1;
