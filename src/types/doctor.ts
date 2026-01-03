@@ -43,6 +43,7 @@ export interface Doctor {
 	balance: number;
 	dob: string;
 	email: string;
+	patientId?: number;
 }
 
 // For better type safety with known values:
