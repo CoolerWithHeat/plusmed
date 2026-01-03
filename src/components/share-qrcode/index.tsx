@@ -184,14 +184,6 @@ export function QRCodeShare({
 			return;
 		}
 
-		// Create the SVG data directly instead of getting from DOM
-		const svgString = `
-		<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-			<rect width="100%" height="100%" fill="#FFFFFF"/>
-			${/* You would need to generate the QR code path data here */ ""}
-		</svg>
-	`;
-
 		// Since we can't easily get the SVG path data, let's use a simpler approach
 		// Create canvas and generate QR code directly
 		const canvas = document.createElement("canvas");

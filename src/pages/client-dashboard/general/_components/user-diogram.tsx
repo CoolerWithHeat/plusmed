@@ -58,10 +58,6 @@ export default function UserDialogram({
 
 	const labelColorClasses = isSecondary ? "text-gray-300" : "text-black";
 
-	const bmiCategoryColorClasses = isSecondary
-		? "text-gray-400"
-		: "text-gray-500";
-
 	return (
 		<div className={`flex flex-row justify-between gap-6`}>
 			{/* Height */}

@@ -17,7 +17,7 @@ export default function Notifications({ children }: Props) {
 		auth: { user },
 	} = useAuthStore();
 
-	const [messages, setMessages] = useState<ConversationItem[]>([]);
+	const [_messages, setMessages] = useState<ConversationItem[]>([]);
 
 	const setFCM = useMutation({
 		mutationFn: async (token: string) => {
