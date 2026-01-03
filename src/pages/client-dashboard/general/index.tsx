@@ -36,7 +36,7 @@ export default function GeneralDashboardStats() {
 	);
 
 	return (
-		<PageWrapper className="space-y-6 bg-background">
+		<PageWrapper className="space-y-6 dark:bg-background dark:p-3 rounded-lg">
 			<div className="w-full h-96  lg:h-52 xl:h-40 rounded-2xl bg-[hsl(219,52%,10%)] relative">
 				<div className="absolute inset-0 flex justify-between items-start">
 					<div className="w-64 h-6 rounded-half bg-gradient-to-b from-white/20 to-white blur-2xl"></div>
@@ -90,7 +90,7 @@ export default function GeneralDashboardStats() {
 							<span className="text-3xl">{formatPrice(user?.balance as number)}</span>
 							<button
 								type="button"
-								className="w-100 rounded-sm bg-background h-8 text-black text-sm font-semibold"
+								className="w-100 rounded-sm bg-background h-8 text-foreground text-sm font-semibold"
 								onClick={() => navigate("/dashboard/credit-cards")}
 							>
 								{t("dashboard.general.recharge")}

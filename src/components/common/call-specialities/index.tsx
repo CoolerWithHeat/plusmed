@@ -1,6 +1,6 @@
 import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { useQueryClient } from "@tanstack/react-query";
-import { Phone, Star, X } from "lucide-react";
+import { Copy, Phone, Star, X } from "lucide-react";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,11 +8,10 @@ import { useNavigate } from "react-router-dom";
 import { LANGUAGES } from "../../../constants/locale";
 import { CallTypes, DOCTOR_TO_DOCTOR } from "../../../enums/call-types";
 import { useStompSocket } from "../../../hooks/socket/use-general-socket";
+import { useClipboard } from "../../../hooks/use-copy";
 import { cn } from "../../../lib/utils";
-import {
-	AddNewCardButton,
-	PaymentCard,
-} from "../../../pages/main-landing/pages/specialist-profile/_components/_shared";
+import { getCardsImagePath } from "../../../pages/client-dashboard/credit-cards";
+import { AddNewCardButton } from "../../../pages/main-landing/pages/specialist-profile/_components/_shared";
 import {
 	type CreditCard,
 	CreditCardsAPI,
@@ -43,6 +42,9 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	const creditCardsApi = new CreditCardsAPI();
 	const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
 	const cards = cardsResponse?.data || [];
+
+	console.log(cards);
+
 	const [showCallPopup, setShowCallPopup] = useState(false);
 	const [audio] = useState(new Audio(outgoingCallRingtone));
 	const [topUpDialogOpen, setIsTopUpDialogOpen] = useState<boolean>(false);
@@ -114,6 +116,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		dialogValues.setOpen(false); // Close the specialties dialog
 	};
 
+	const { copyToClipboard, isCopied } = useClipboard();
+
 	function onStartCall() {
 		const content = JSON.stringify({
 			action: CallTypes.startCall,
@@ -148,23 +152,26 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 			return;
 		}
 
-		const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
+		// Only proceed if client is connected
+		if (client?.connected) {
+			const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
 
-		const subscription = client?.subscribe(path, (message) => {
-			const response = JSON.parse(message.body);
+			const subscription = client.subscribe(path, (message) => {
+				const response = JSON.parse(message.body);
 
-			if (
-				response.action === CallTypes.declineCall ||
-				response.action === CallTypes.acceptedCall
-			) {
-				dialogValues.setOpen(false);
-			}
-		});
+				if (
+					response.action === CallTypes.declineCall ||
+					response.action === CallTypes.acceptedCall
+				) {
+					dialogValues.setOpen(false);
+				}
+			});
 
-		return () => {
-			subscription?.unsubscribe();
-		};
-	}, [client, user]);
+			return () => {
+				subscription?.unsubscribe();
+			};
+		}
+	}, [client, client?.connected, user]);
 
 	function onTopUp(e: MouseEvent<HTMLButtonElement, MouseEvent>) {
 		e.stopPropagation();
@@ -259,27 +266,114 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 						</div>
 					</div>
 
-					<Carousel
-						setApi={setCarouselApi}
-						className="w-full"
-						opts={{ align: "start" }}
-					>
-						<CarouselContent className="-ml-2 h-[200px]">
-							{cards.map((card) => (
-								<CarouselItem key={card.id} className="pl-2">
-									<PaymentCard
-										card={{
-											...card,
-											removed: 0,
-										}}
+					<div className="p-4">
+						<Carousel
+							setApi={setCarouselApi}
+							className="w-full"
+							opts={{ align: "start" }}
+						>
+							<CarouselContent className="-ml-2 h-[200px]">
+								{cards.map((card) => {
+									const imageURL = getCardsImagePath(card?.image);
+									return (
+										<CarouselItem key={card.id} className="pl-2">
+											<div
+												key={card.id}
+												className={cn(
+													"relative group max-w-xl",
+													!card.verify && "cursor-pointer",
+												)}
+												onClick={(e) => {
+													// if card is not verified, open verify card dialog
+													if (!card.verify) {
+														e.preventDefault();
+														e.stopPropagation();
+													}
+												}}
+											>
+												<div className="transition-transform duration-300 relative">
+													<img
+														src={imageURL}
+														alt={card.name}
+														className="w-full h-auto rounded-3xl object-cover aspect-[358/184]"
+													/>
+
+													{card.cardTypeImage && (
+														<img
+															src={card.cardTypeImage}
+															alt={`${card.cardType} icon`}
+															className="absolute top-4 right-4 w-12 h-12 object-contain"
+														/>
+													)}
+
+													<div className="absolute inset-0 p-4 flex flex-col justify-between text-white">
+														<div className="flex justify-between items-start">
+															<div className="text-white">
+																<button
+																	type="button"
+																	onClick={(e) =>
+																		onTopUp(
+																			e as unknown as MouseEvent<HTMLButtonElement, MouseEvent>,
+																		)
+																	}
+																	className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
+																>
+																	{t("creditCards.topUp")}
+																</button>
+																<div className="text-md opacity-90 mt-2">{card.name}</div>
+															</div>
+														</div>
+
+														{/* Bottom Section */}
+														<div className="space-y-3">
+															<div className="flex items-center justify-between">
+																<div className="flex items-center gap-2">
+																	<span className="text-base font-mono tracking-wider">
+																		{card?.number}
+																	</span>
+																	{card.number && (
+																		<button
+																			type="button"
+																			onClick={(e) => {
+																				e.stopPropagation();
+																				copyToClipboard(
+																					card.number.replace(/\s/g, ""),
+																					t("creditCards.cardNumberCopied"),
+																				);
+																			}}
+																			className="hover:opacity-70 transition-opacity active:scale-95"
+																			aria-label="Copy card number"
+																		>
+																			<Copy
+																				className={`h-4 w-4 cursor-pointer ${
+																					isCopied ? "text-white" : ""
+																				}`}
+																			/>
+																		</button>
+																	)}
+																</div>
+																<span className="text-xs">{card.expireDate || ""}</span>
+															</div>
+															{!card.verify && (
+																<div className="text-xs bg-yellow-500/20 text-yellow-300 px-3 py-1.5 rounded-md font-medium">
+																	{t("creditCards.pendingVerification")}
+																</div>
+															)}
+														</div>
+													</div>
+												</div>
+											</div>
+										</CarouselItem>
+									);
+								})}
+								<CarouselItem className="pl-2">
+									<AddNewCardButton
+										onClick={() => navigate("/dashboard/credit-cards")}
 									/>
 								</CarouselItem>
-							))}
-							<CarouselItem className="pl-2">
-								<AddNewCardButton onClick={() => navigate("/dashboard/credit-cards")} />
-							</CarouselItem>
-						</CarouselContent>
-					</Carousel>
+							</CarouselContent>
+						</Carousel>
+					</div>
 
 					<div className="flex justify-center gap-2">
 						{[...Array(cards.length + 1)].map((_, index) => (

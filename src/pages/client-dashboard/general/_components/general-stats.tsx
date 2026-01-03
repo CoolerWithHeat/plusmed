@@ -95,9 +95,11 @@ export default function GeneralStats() {
 
 			<p className="text-gray-300 font-montserrat">ID: {user?.id}</p>
 
-			<Link to={`tel:${user?.mobileNumber}`} className="font-montserrat">
-				{formatPhoneNumberIntl(user?.mobileNumber?.slice(1) as string)}
-			</Link>
+			{user?.mobileNumber && (
+				<Link to={`tel:${user?.mobileNumber}`} className="font-montserrat">
+					{formatPhoneNumberIntl(user?.mobileNumber)}
+				</Link>
+			)}
 
 			{user?.email !== "null" && (
 				<Link to={`mailto:${user?.email}`} className="font-montserrat">
