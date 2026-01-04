@@ -6,6 +6,7 @@ import { useAuthStore } from "../../../stores/auth-store";
 import type { StartCallResponse } from "../../../types/_authenticated/call";
 import { setEncounterUrl } from "../../../utils/token-service";
 import IncomeCall from "../income-call";
+import { useCallStartStore } from "./call-store";
 
 let callSubscription = null;
 let doctorCallSubscription = null;
@@ -16,6 +17,8 @@ export default function GetDoctorCalls() {
 	const {
 		auth: { user },
 	} = useAuthStore();
+
+	const { startCall } = useCallStartStore();
 	const [isCalling, setIsCalling] = useState(false);
 
 	function onClose() {
@@ -51,9 +54,13 @@ export default function GetDoctorCalls() {
 		doctorCallSubscription = client.subscribe(
 			`/topic/patient-${user?.id}`,
 			(message) => {
-				const response = JSON.parse(message.body);
+				const response = JSON.parse(message.body) as StartCallResponse;
 
-				// setCallCredentials(response);
+				console.log(response);
+
+				startCall(response);
+
+				startCall(response);
 
 				if (response.action === CallTypes.startCall && response.incomingCall) {
 					setIsCalling(true);
@@ -78,7 +85,7 @@ export default function GetDoctorCalls() {
 		);
 	}, [client]);
 
-	return <IncomeCall isCalling={isCalling} />;
+	return <IncomeCall setIsCalling={setIsCalling} isCalling={isCalling} />;
 }
 
 export function OutgoingCallView() {

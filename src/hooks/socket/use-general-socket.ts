@@ -73,9 +73,6 @@ export function useStompSocket() {
 		};
 	}, [token]);
 
-	/**
-	 * 🔎 Helper: debug bilan publish
-	 */
 	const publish = (
 		destination: string,
 		body: unknown,
@@ -101,9 +98,6 @@ export function useStompSocket() {
 		});
 	};
 
-	/**
-	 * 🔎 Helper: debug bilan subscribe
-	 */
 	const subscribe = (
 		destination: string,
 		callback: (message: IMessage) => void,

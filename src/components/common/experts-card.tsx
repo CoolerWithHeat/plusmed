@@ -138,6 +138,7 @@ export function ExpertCard({
 						if (!expertInfo?.id) return;
 						actions?.onCall?.(expertInfo?.id);
 					}}
+					disabled={!expertInfo?.isOnline}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 bg-background border gap-2 rounded-lg text-primary text-sm"
 				>
 					<Phone size={14} className="text-primary fill-primary" />

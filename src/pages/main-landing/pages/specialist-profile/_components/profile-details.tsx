@@ -1,9 +1,9 @@
-import { Mars, Venus } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { type GenderValue, mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { LANGUAGES } from "@/constants/locale";
 import { formatDateLocal } from "@/utils/date-format";
+import { Mars, Venus } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useDoctorStore } from "../_store/doctor-store";
 import AppointmentDialog from "./appointment-dialog";
 import { TimeSlotSelection } from "./time-slot-selection";
@@ -50,7 +50,7 @@ export default function UserProfile({
 	);
 
 	return (
-		<div className="p-4">
+		<>
 			<AppointmentDialog localSetSelectedTimeSlot={setSelectedTimeSlot}>
 				<div />
 			</AppointmentDialog>
@@ -160,6 +160,6 @@ export default function UserProfile({
 					/>
 				</div>
 			</div>
-		</div>
+		</>
 	);
 }
