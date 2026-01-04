@@ -8,10 +8,12 @@ import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthCheck } from "../../../../services/auth/check";
+import { AuthService } from "../../../../services/auth/log-in";
 import { useAuthStore } from "../../../../stores/auth-store";
 
 const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 const { useGetDoctorProfile } = new AuthCheck();
+const { setLoggedInUser } = new AuthService();
 
 export default function GeneralStats() {
 	const { t } = useTranslation();
@@ -54,6 +56,8 @@ export default function GeneralStats() {
 			sharedUserCount: user?.sharedUserCount ?? 0,
 			sharedUserTransactionCount: user?.sharedUserTransactionCount ?? 0,
 		});
+
+		setLoggedInUser({ ...user, isOnline: open });
 	}
 
 	useEffect(() => {

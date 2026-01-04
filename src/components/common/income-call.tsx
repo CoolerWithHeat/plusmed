@@ -1,5 +1,5 @@
 import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
-import { PhoneIcon, VideoIcon, XIcon } from "lucide-react";
+import { PhoneIcon, VideoIcon } from "lucide-react";
 import { type MouseEvent, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { CallTypes } from "../../enums/call-types";
@@ -138,21 +138,12 @@ export default function IncomeCall({ isCalling }: Props) {
 						<VideoIcon className="h-5 w-5" />
 					</div>
 					<div>
-						<h3 className="font-medium">Video Call</h3>
+						<h3 className="font-medium">{t("Video Call")}</h3>
 						<p className="text-sm text-primary-foreground/80">
-							{isCalling && "Calling"}
+							{isCalling && t("Calling")}
 						</p>
 					</div>
 				</div>
-				<Button
-					variant="ghost"
-					size="icon"
-					className="h-8 w-8 hover:bg-primary-foreground/20"
-					onClick={handleEndCall}
-				>
-					<XIcon className="h-4 w-4" />
-					<span className="sr-only">Close</span>
-				</Button>
 			</div>
 
 			{/* Call Content */}
@@ -176,15 +167,24 @@ export default function IncomeCall({ isCalling }: Props) {
 							size="icon"
 						>
 							<PhoneIcon className="h-6 w-6 rotate-135" />
-							<span className="sr-only">End Call</span>
+							<span className="sr-only">{t("End call")}</span>
+						</Button>
+
+						<Button
+							onClick={handleEndCall}
+							className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
+							size="icon"
+						>
+							<PhoneIcon className="h-6 w-6 rotate-135" />
+							<span className="sr-only">{t("Accept call")}</span>
 						</Button>
 					</div>
 				</div>
 
 				{/* Additional Info */}
 				<div className="mt-6 text-center text-xs text-muted-foreground">
-					<p>Drag the header to move this window</p>
-					<p>Click the X button to cancel the call</p>
+					<p>{t("Drag the header to move this window")}</p>
+					<p>{t("Click the X button to cancel the call")}</p>
 				</div>
 			</div>
 		</div>
