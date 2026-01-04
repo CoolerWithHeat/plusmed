@@ -1,14 +1,46 @@
+import moment from "moment";
+import { useState } from "react";
+import { useCallStartStore } from "../../components/common/call-specialities/call-store";
+import { CallTypes } from "../../enums/call-types";
+import { useStompSocket } from "../../hooks/socket/use-general-socket";
+import { useLocale } from "../../hooks/use-locale";
+import { useAuthStore } from "../../stores/auth-store";
+import { getEncounterUrl } from "../../utils/token-service";
+
 declare global {
 	interface Window {
 		JitsiMeetExternalAPI: any;
 	}
 }
 
-export default function VidoeConfirence() {
-	const loadJitsiScript = () => {
-		let resolveLoadJitsiScriptPromise = null;
+const jitsiContainerId = "app-jitsi-platform";
+const timeout: NodeJS.Timeout | null = null;
 
-		const loadJitsiScriptPromise = new Promise((resolve) => {
+interface Props {
+	isVideoConferenceWebApp?: boolean;
+}
+
+export default function VidoeConfirence({
+	isVideoConferenceWebApp = false,
+}: Props) {
+	const { currentCall } = useCallStartStore();
+	const {
+		auth: { user },
+	} = useAuthStore();
+	const encounterUrl = getEncounterUrl();
+	const [isClosed, setIsClosed] = useState(false);
+	const [startCounter, setStartCounter] = useState(false);
+
+	const { currentLanguage } = useLocale();
+	const [loading, setLoading] = useState<boolean>(false);
+	const [time, setTime] = useState(moment.duration(0, "m"));
+
+	const { client } = useStompSocket();
+
+	const loadJitsiScript = (): Promise<boolean> => {
+		let resolveLoadJitsiScriptPromise!: (value: boolean) => void;
+
+		const loadJitsiScriptPromise = new Promise<boolean>((resolve) => {
 			resolveLoadJitsiScriptPromise = resolve;
 		});
 
@@ -16,7 +48,8 @@ export default function VidoeConfirence() {
 		script.src = "https://meet.jit.si/external_api.js";
 		script.async = true;
 		script.onload = () => resolveLoadJitsiScriptPromise(true);
-		document?.body?.appendChild(script);
+
+		document.body?.appendChild(script);
 
 		return loadJitsiScriptPromise;
 	};
@@ -26,7 +59,6 @@ export default function VidoeConfirence() {
 			await loadJitsiScript();
 		}
 
-		const { fullName, encounterUrl, role } = getUserCredentials();
 		const roomName = encounterUrl?.split("/")[3];
 
 		if (!roomName) {
@@ -43,10 +75,10 @@ export default function VidoeConfirence() {
 		const options = {
 			parentNode: container,
 			roomName,
-			height: VideoConferenceWebApp ? "95vh" : window?.innerHeight - 150,
+			height: isVideoConferenceWebApp ? "95vh" : window?.innerHeight - 150,
 			configOverwrite: {
 				prejoinPageEnabled: false,
-				startWithVideoMuted: role === roles.patient,
+				startWithVideoMuted: user?.role === "patient",
 				disableDeepLinking: true,
 				disableInviteFunctions: true,
 				prejoinConfig: {
@@ -59,8 +91,8 @@ export default function VidoeConfirence() {
 				DISABLE_DOMINANT_SPEAKER_INDICATOR: true,
 				HIDE_INVITE_MORE_HEADER: true,
 			},
-			userInfo: { displayName: fullName },
-			lang: currentLang,
+			userInfo: { displayName: user?.fullName },
+			lang: currentLanguage,
 		};
 		const url = new URL(encounterUrl);
 		const baseUrl = url.host;
@@ -69,15 +101,56 @@ export default function VidoeConfirence() {
 
 		setLoading(false);
 		jitsiApi.addEventListener("videoConferenceJoined", () => {
-			if (role === roles.patient) {
-				setTime(moment.duration(callCredentials.availableMinutes, "m"));
-				setStartCounter(callCredentials.extendable);
+			if (user?.role === "patient") {
+				setTime(moment.duration(currentCall?.availableMinutes, "m"));
+				setStartCounter(currentCall?.extendable ?? false);
 			}
 			sendJoinedJitsi();
 		});
 
 		jitsiApi.addEventListener("readyToClose", handleClose);
 		return jitsiApi;
+	};
+
+	const handleClose = () => {
+		if (!client?.connected) {
+			return;
+		}
+
+		const content = JSON.stringify({
+			action: CallTypes.endCall,
+			appointmentId: currentCall?.appointmentId,
+			callId: currentCall?.callId,
+			patientId: currentCall?.patientId,
+			doctorId: currentCall?.doctorId,
+			endedBy: user?.id,
+		});
+
+		client.publish({
+			destination: `/encounter`,
+			body: content,
+		});
+
+		setStartCounter(false);
+		setIsClosed(true);
+	};
+
+	const sendJoinedJitsi = () => {
+		if (!client?.connected) return;
+
+		const content = JSON.stringify({
+			action: CallTypes.joinedJitsi,
+			appointmentId: currentCall?.appointmentId,
+			encounterUrl: currentCall?.encounterUrl,
+			callId: currentCall?.callId,
+			patientId: currentCall?.patientId,
+			doctorId: currentCall?.doctorId,
+		});
+
+		client.publish({
+			destination: `/encounter`,
+			body: content,
+		});
 	};
 
 	return <div>VidoeConfirence</div>;
