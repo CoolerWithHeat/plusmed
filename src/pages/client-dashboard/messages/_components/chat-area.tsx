@@ -45,7 +45,7 @@ export function ChatArea({
 		}
 	};
 
-	function onReply(chatId: number) {}
+	function onReply(chatId: number) { }
 
 	function onDelete(chatId: number, toUserId: number) {
 		confirm({
@@ -91,7 +91,7 @@ export function ChatArea({
 		});
 	}
 
-	function onEdit(message: MessageType) {}
+	function onEdit(message: MessageType) { }
 
 	return (
 		<div className="flex flex-col h-full bg-background">

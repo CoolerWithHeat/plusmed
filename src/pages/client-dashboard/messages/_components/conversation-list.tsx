@@ -84,8 +84,8 @@ export function ConversationList({
 	};
 
 	return (
-		<div className="flex flex-col h-full bg-card border-r border-border rounded-md">
-			<div className="relative">
+		<div className="flex flex-col h-full bg-card border-r border-border ">
+			<div className="relative hidden md:block">
 				<div className="p-4 pt-5">
 					<div className="flex items-center justify-between">
 						<h1 className="text-xl font-bold text-foreground">
