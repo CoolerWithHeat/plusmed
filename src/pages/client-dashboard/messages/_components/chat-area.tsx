@@ -3,9 +3,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import type { ConversationItem } from "../../../../types/_authenticated/messenger/chat";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
 import { formatDateLocal } from "../../../../utils/date-format";
+import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
-import { Refiner } from "./refiner";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -35,9 +35,11 @@ export function ChatArea({
 		}
 	};
 
-	function onReply() {}
+	function onReply(chatId: number) {}
 
-	function onDelete() {}
+	function onDelete(chatId: number) {}
+
+	function onEdit(chatId: number) {}
 
 	return (
 		<div className="flex flex-col h-full bg-background">
@@ -60,7 +62,7 @@ export function ChatArea({
 						</span>
 					)}
 				</div>
-				<Refiner />
+				<ChatActions />
 			</div>
 
 			{/* Messages - Scrollable Area */}
@@ -85,6 +87,8 @@ export function ChatArea({
 							messageType={message.messageType}
 							onDelete={onDelete}
 							onReply={onReply}
+							id={message?.chatId}
+							onEdit={onEdit}
 							fromUserId={message.fromUserId}
 							toUserId={message.toUserId}
 						/>

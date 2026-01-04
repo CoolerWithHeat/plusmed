@@ -12,12 +12,15 @@ import {
 	Check,
 	CheckCheck,
 	Copy,
+	EditIcon,
 	MoreVertical,
 	Pause,
 	Play,
 	Reply,
+	Trash,
 } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { useAuthStore } from "../../../../stores/auth-store";
 
@@ -28,11 +31,13 @@ interface MessageBubbleProps {
 	images?: string[];
 	isAudio?: boolean;
 	audioDuration?: string;
-	onDelete?: () => void;
-	onReply?: () => void;
+	onDelete?: (chatId: number) => void;
+	onReply?: (chatId: number) => void;
+	onEdit?: (chatId: number) => void;
 	messageType?: string;
 	fromUserId: number;
 	toUserId: number;
+	id: number;
 }
 
 export function MessageBubble({
@@ -46,7 +51,10 @@ export function MessageBubble({
 	onReply,
 	messageType = "MESSAGE",
 	fromUserId,
+	onEdit,
+	id,
 }: MessageBubbleProps) {
+	const { t } = useTranslation();
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [audioProgress, setAudioProgress] = useState([30]);
 	const [showActions, setShowActions] = useState(false);
@@ -63,14 +71,18 @@ export function MessageBubble({
 		}
 	};
 
-	const handleReply = () => {
-		onReply?.();
-		toast.info("Reply feature coming soon");
+	const handleReply = (chatId: number) => {
+		onReply?.(chatId);
 	};
 
-	const handleDelete = () => {
-		onDelete?.();
+	const handleDelete = (chatId: number) => {
+		onDelete?.(chatId);
 		toast.error("Message deleted");
+	};
+
+	const handleEdit = (chatId: number) => {
+		onEdit?.(chatId);
+		toast.info("Message edited");
 	};
 
 	// Handle different message types
@@ -137,14 +149,14 @@ export function MessageBubble({
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="start" className="w-40">
-							<DropdownMenuItem onClick={handleReply}>
+							<DropdownMenuItem onClick={() => handleReply(id)}>
 								<Reply className="h-4 w-4 mr-2" />
 								Reply
 							</DropdownMenuItem>
 							{content && (
 								<DropdownMenuItem onClick={handleCopy}>
 									<Copy className="h-4 w-4 mr-2" />
-									Copy
+									{t("share.copy")}
 								</DropdownMenuItem>
 							)}
 						</DropdownMenuContent>
@@ -249,19 +261,31 @@ export function MessageBubble({
 								<MoreVertical className="h-3.5 w-3.5 text-muted-foreground" />
 							</Button>
 						</DropdownMenuTrigger>
-						<DropdownMenuContent align="end" className="w-40">
+						<DropdownMenuContent align="end" className="w-44">
 							{content && (
-								<DropdownMenuItem onClick={handleCopy}>
+								<DropdownMenuItem className="cursor-pointer" onClick={handleCopy}>
 									<Copy className="h-4 w-4 mr-2" />
-									Copy text
+									{t("share.copy")}
 								</DropdownMenuItem>
 							)}
+
+							{content && (
+								<DropdownMenuItem
+									className="cursor-pointer"
+									onClick={() => handleEdit(id)}
+								>
+									<EditIcon className="h-4 w-4 mr-2" />
+									{t("creditCards.edit")}
+								</DropdownMenuItem>
+							)}
+
 							<DropdownMenuSeparator />
 							<Button
-								onClick={handleDelete}
+								onClick={() => handleDelete(id)}
 								variant="destructive"
-								className="w-full flex h-8 items-center justify-start gap-0 font-semibold"
+								className="w-full cursor-pointer flex h-8 items-center justify-start gap-0 font-semibold pl-2"
 							>
+								<Trash className="h-4 w-4 mr-2" />
 								<span>Delete</span>
 							</Button>
 						</DropdownMenuContent>
