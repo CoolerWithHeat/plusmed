@@ -1,29 +1,44 @@
-import PageWrapper from "@/components/common/page-wrapper";
-import { ChatVisibility } from "@/enums/chat-enum";
-import { MessagesService } from "@/services/_authenticated/messages";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { ChatVisibility } from "@/enums/chat-enum";
+import { MessagesService } from "@/services/_authenticated/messages";
 import { useQueryParamUtils } from "../../../hooks/use-query-param-utils";
 import type { ConversationItem } from "../../../types/_authenticated/messenger/chat";
 import type { MessageType } from "../../../types/_authenticated/messenger/message";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
+import { useTranslation } from "react-i18next";
+import PageWrapper from "@/components/common/page-wrapper";
+import { cn } from "@/lib/utils";
 
 const { useGetMessages, useGetChatList } = new MessagesService();
 
+export function ConversationSkeleton() {
+	return (
+		<Card className="flex flex-row items-center gap-x-3 p-3">
+			<Skeleton className="w-12 h-12 rounded-full" />
+			<div className="flex-1 space-y-2">
+				<Skeleton className="h-4 w-3/4" />
+				<Skeleton className="h-3 w-1/2" />
+			</div>
+		</Card>
+	);
+}
+
 export default function MessagesPage() {
+	const { t } = useTranslation()
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
+	const [isOpenChatList, setOpenChatList] = useState<boolean>(false)
 
 	const { mutateAsync, data: messagesData } = useGetMessages();
 
 	const [activeConversationId, setActiveConversationId] = useState<
 		string | null
 	>(doctorId ?? null);
-
-	console.log(messagesData?.data?.object);
 
 	const [_selectedConversation, setSelectedConversation] =
 		useState<ConversationItem | null>(null);
@@ -100,7 +115,7 @@ export default function MessagesPage() {
 				{
 					root: containerRef.current,
 					rootMargin: "50px",
-					threshold: 0.5, // Higher threshold = need to scroll more
+					threshold: 0.5,
 				},
 			);
 
@@ -190,57 +205,86 @@ export default function MessagesPage() {
 		}
 	}, [doctorId, allConversations]);
 
-	// Reset scroll position when conversations change
-	useEffect(() => {
-		if (containerRef.current && allConversations.length > 0) {
-			// Scroll to top when new conversations are loaded
-			containerRef.current.scrollTop = 0;
-		}
-	}, [allConversations]);
+	console.log(isFetchingNextPage, hasNextPage, allConversations, "--- isFetchingNextPage");
 
 	return (
 		<PageWrapper className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
 			<div
 				ref={containerRef}
 				id="messages-list"
-				className="w-96 shrink-0 hidden md:block h-full overflow-y-auto"
+				className={cn("w-full md:max-w-96 shrink-0 block h-full overflow-y-auto transition-all delay-150 duration-150", isOpenChatList ? "max-w-full" : "max-w-0")}
 			>
-				{allConversations.length > 0 ? (
-					<>
+				{isLoading && allConversations.length === 0 ? (
+					<div className="space-y-2 hidden md:block">
+						<div className="px-4 pb-2 pt-4">
+							<div className="flex items-center justify-between">
+								<h1 className="text-xl font-bold text-foreground">
+									{t("dashboard.messages.conversations")}
+								</h1>
+							</div>
+						</div>
+
+						<div className="px-4">
+							<Tabs
+								value={"all"}
+							>
+								<TabsList className="w-full">
+									<TabsTrigger value="all" className="flex-1">
+										{t("dashboard.messages.all")}
+										<span className="ml-2 text-xs text-muted-foreground"> 0 </span>
+									</TabsTrigger>
+									<TabsTrigger value="unread" className="flex-1 relative">
+										{t("dashboard.messages.unread")}
+										<span className="ml-2 text-xs">0</span>
+									</TabsTrigger>
+								</TabsList>
+							</Tabs>
+						</div>
+						<div className="space-y-2 px-2">
+							{
+								Array.from({ length: 5 }).map((_, idx) => (
+									<ConversationSkeleton key={idx} />
+								))
+							}
+						</div>
+					</div>
+				) : null}
+
+				{allConversations.length > 0 && (
+					<div ref={loadMoreRef} className="h-full">
 						<ConversationList
 							conversations={allConversations}
 							activeId={activeConversationId}
 							onSelect={onSelectConversation}
+							isOpenChatList={isOpenChatList}
+							setOpenChatList={() => setOpenChatList(prev => !prev)}
 						/>
 
-						{hasNextPage && (
-							<div
-								ref={loadMoreRef}
-								className="w-full min-h-[20px] flex items-center justify-center py-2"
-							>
-								{isFetchingNextPage ? (
-									<div className="text-sm text-muted-foreground bg-background px-2 py-1 rounded shadow-sm">
-										Loading more...
-									</div>
-								) : (
-									<div className="text-sm text-muted-foreground">↓ Scroll for more</div>
-								)}
-							</div>
+						{/* LOAD MORE */}
+						{isFetchingNextPage && (
+							<>
+								<ConversationList
+									conversations={allConversations}
+									activeId={activeConversationId}
+									onSelect={onSelectConversation}
+									isOpenChatList={isOpenChatList}
+									setOpenChatList={() => setOpenChatList(prev => !prev)}
+								/>
+								<div className="px-2 space-y-2" ref={loadMoreRef}>
+									<ConversationSkeleton />
+									<ConversationSkeleton />
+								</div>
+							</>
 						)}
-
-						{!hasNextPage && allConversations.length > 0 && (
-							<div className="text-sm text-muted-foreground text-center p-4">
-								No more conversations
-							</div>
-						)}
-					</>
-				) : !isLoading ? (
-					<div className="flex items-center justify-center h-full">
-						<div className="text-muted-foreground">No conversations yet</div>
 					</div>
-				) : (
+				)}
+
+
+				{!isLoading && allConversations.length === 0 && (
 					<div className="flex items-center justify-center h-full">
-						<div className="text-muted-foreground">Loading conversations...</div>
+						<div className="text-muted-foreground">
+							No conversations yet
+						</div>
 					</div>
 				)}
 			</div>
@@ -250,6 +294,8 @@ export default function MessagesPage() {
 					<ChatArea
 						conversationItem={selectedChat}
 						messages={messagesData?.data?.object as MessageType[]}
+						isOpenChatList={isOpenChatList}
+						setOpenChatList={() => setOpenChatList(prev => !prev)}
 					/>
 				) : (
 					<div className="flex items-center justify-center h-full">

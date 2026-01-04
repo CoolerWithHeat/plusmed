@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { toast } from "sonner";
 import { useConfirm } from "../../../../contexts/confirm-modal/confirm-provider";
 import { MessengerDBService } from "../../../../db/db-instance";
 import { ChatActionsEnum } from "../../../../enums/chat-enum";
@@ -11,17 +12,23 @@ import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
+import { Button } from "@/components";
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
 	messages: MessageType[];
 	onSendMessage?: (message: string) => void;
+	isOpenChatList: boolean;
+	setOpenChatList: () => void;
 }
 
 export function ChatArea({
 	conversationItem,
 	messages,
 	onSendMessage,
+	isOpenChatList,
+	setOpenChatList
 }: ChatAreaProps) {
 	const { client } = useStompSocket();
 	const { updateChat } = new MessengerDBService();
@@ -44,7 +51,7 @@ export function ChatArea({
 		}
 	};
 
-	function onReply(chatId: number) {}
+	function onReply(chatId: number) { }
 
 	function onDelete(chatId: number, toUserId: number) {
 		confirm({
@@ -85,15 +92,22 @@ export function ChatArea({
 				destination: "/message/list",
 				body: messageContent,
 			});
+
+			toast.error("Message deleted");
 		});
 	}
 
-	function onEdit(chatId: number) {}
+	function onEdit(message: MessageType) { }
 
 	return (
 		<div className="flex flex-col h-full bg-background">
 			{/* Header */}
 			<div className="flex items-center gap-3 p-4 bg-card border-b border-border shrink-0">
+				<Button role="button" className="block md:hidden p-2" variant={"ghost"} onClick={() => setOpenChatList()}>
+					{
+						isOpenChatList ? <PanelLeftOpen size={20} className="text-foreground" /> : <PanelRightOpen size={20} className="text-foreground" />
+					}
+				</Button>
 				<Avatar className="h-12 w-12 shrink-0 shadow-soft border border-border">
 					<AvatarImage
 						src={conversationItem?.imageUrl as string}
@@ -140,6 +154,7 @@ export function ChatArea({
 							onEdit={onEdit}
 							fromUserId={message.fromUserId}
 							toUserId={message.toUserId}
+							message={message}
 						/>
 					))}
 				</div>
