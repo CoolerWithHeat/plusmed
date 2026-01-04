@@ -23,8 +23,6 @@ export default function MessagesPage() {
 		string | null
 	>(doctorId ?? null);
 
-	console.log(messagesData?.data?.object);
-
 	const [_selectedConversation, setSelectedConversation] =
 		useState<ConversationItem | null>(null);
 
@@ -100,7 +98,7 @@ export default function MessagesPage() {
 				{
 					root: containerRef.current,
 					rootMargin: "50px",
-					threshold: 0.5, // Higher threshold = need to scroll more
+					threshold: 0.5,
 				},
 			);
 

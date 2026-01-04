@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { toast } from "sonner";
 import { useConfirm } from "../../../../contexts/confirm-modal/confirm-provider";
 import { MessengerDBService } from "../../../../db/db-instance";
 import { ChatActionsEnum } from "../../../../enums/chat-enum";
@@ -85,10 +86,12 @@ export function ChatArea({
 				destination: "/message/list",
 				body: messageContent,
 			});
+
+			toast.error("Message deleted");
 		});
 	}
 
-	function onEdit(chatId: number) {}
+	function onEdit(message: MessageType) {}
 
 	return (
 		<div className="flex flex-col h-full bg-background">
@@ -140,6 +143,7 @@ export function ChatArea({
 							onEdit={onEdit}
 							fromUserId={message.fromUserId}
 							toUserId={message.toUserId}
+							message={message}
 						/>
 					))}
 				</div>
