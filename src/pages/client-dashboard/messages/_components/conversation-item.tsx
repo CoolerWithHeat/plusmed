@@ -103,7 +103,7 @@ export function ConversationItem({
 				</Avatar>
 			</div>
 
-			<div className="flex-1 min-w-0 overflow-hidden">
+			<div className="flex-1 min-w-0 overflow-hidden block">
 				<div className="flex items-start justify-between gap-2 mb-0.5">
 					<h3 className="font-semibold text-foreground text-sm truncate flex-1">
 						{name}
