@@ -22,7 +22,13 @@
     "save-success": "Vaqt slotlari muvaffaqiyatli saqlandi",
     "save-error": "Vaqt slotlarini saqlashda xatolik",
     "delete-success": "Vaqt slotlari muvaffaqiyatli o'chirildi",
-    "delete-error": "Vaqt slotlarini o'chirishda xatolik"
+    "delete-error": "Vaqt slotlarini o'chirishda xatolik",
+    "already-booked": "slot band qilingan",
+    "confirmation": {
+      "title": "Maslahat olish bo'yicha so'rovingiz shifokor",
+      "payment-info": "Sizning kartangizdan 10 daqiqa tibbiy maslahat uchun 70,000 UZS miqdorda pul yechib olinadi",
+      "sms-notification": "So'rovingiz natijasini sizga SMS orqali ma`lum qilamiz"
+    }
   },
 
   "share": {
@@ -312,6 +318,7 @@
     "continue": "Davom etish",
     "confirm": "Tasdiqlash",
     "close": "Yopish",
+    "ok": "Ok",
     "signOut": "Chiqish",
     "user": "Foydalanuvchi",
     "leader": "Lider",
