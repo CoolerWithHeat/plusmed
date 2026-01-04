@@ -76,7 +76,7 @@ export function ConversationItem({
 		<div
 			onClick={onClick}
 			className={cn(
-				"flex items-center gap-3 p-2 cursor-pointer transition-all duration-200 md:p-3",
+				"flex items-center gap-3 p-3 cursor-pointer transition-all duration-200",
 				"hover:bg-accent/50 active:bg-accent/70 dark:hover:bg-zinc-900/50 dark:active:bg-zinc-900/70",
 				isActive && "bg-accent dark:bg-zinc-800 dark:border dark:border-zinc-700",
 				isPinned && "border-l-4 border-l-primary",
@@ -103,7 +103,7 @@ export function ConversationItem({
 				</Avatar>
 			</div>
 
-			<div className="flex-1 min-w-0 overflow-hidden hidden md:block">
+			<div className="flex-1 min-w-0 overflow-hidden block">
 				<div className="flex items-start justify-between gap-2 mb-0.5">
 					<h3 className="font-semibold text-foreground text-sm truncate flex-1">
 						{name}

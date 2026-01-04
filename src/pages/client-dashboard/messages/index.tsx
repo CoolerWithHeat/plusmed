@@ -10,6 +10,7 @@ import { ConversationList } from "./_components/conversation-list";
 import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
 import { useTranslation } from "react-i18next";
 import PageWrapper from "@/components/common/page-wrapper";
+import { cn } from "@/lib/utils";
 
 const { useGetMessages, useGetChatList } = new MessagesService();
 
@@ -31,6 +32,7 @@ export default function MessagesPage() {
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
+	const [isOpenChatList, setOpenChatList] = useState<boolean>(false)
 
 	const { mutateAsync, data: messagesData } = useGetMessages();
 
@@ -210,7 +212,7 @@ export default function MessagesPage() {
 			<div
 				ref={containerRef}
 				id="messages-list"
-				className="w-full max-w-16 md:max-w-96 shrink-0 block h-full overflow-y-auto"
+				className={cn("w-full md:max-w-96 shrink-0 block h-full overflow-y-auto transition-all delay-150 duration-150", isOpenChatList ? "max-w-full" : "max-w-0")}
 			>
 				{isLoading && allConversations.length === 0 ? (
 					<div className="space-y-2 hidden md:block">
@@ -254,6 +256,8 @@ export default function MessagesPage() {
 							conversations={allConversations}
 							activeId={activeConversationId}
 							onSelect={onSelectConversation}
+							isOpenChatList={isOpenChatList}
+							setOpenChatList={() => setOpenChatList(prev => !prev)}
 						/>
 
 						{/* LOAD MORE */}
@@ -263,6 +267,8 @@ export default function MessagesPage() {
 									conversations={allConversations}
 									activeId={activeConversationId}
 									onSelect={onSelectConversation}
+									isOpenChatList={isOpenChatList}
+									setOpenChatList={() => setOpenChatList(prev => !prev)}
 								/>
 								<div className="px-2 space-y-2" ref={loadMoreRef}>
 									<ConversationSkeleton />
@@ -288,6 +294,8 @@ export default function MessagesPage() {
 					<ChatArea
 						conversationItem={selectedChat}
 						messages={messagesData?.data?.object as MessageType[]}
+						isOpenChatList={isOpenChatList}
+						setOpenChatList={() => setOpenChatList(prev => !prev)}
 					/>
 				) : (
 					<div className="flex items-center justify-center h-full">

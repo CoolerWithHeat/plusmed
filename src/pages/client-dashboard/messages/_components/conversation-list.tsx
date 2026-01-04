@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Tabs, TabsList, TabsTrigger } from "../../../../components";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";
+import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface ConversationListProps {
 	conversations: ConversationItemType[];
 	activeId?: string | null;
 	onSelect?: (id: string) => void;
+	isOpenChatList: boolean,
+	setOpenChatList: () => void
 }
 
 type TabValue = "all" | "unread";
@@ -17,11 +21,12 @@ export function ConversationList({
 	conversations,
 	activeId,
 	onSelect,
+	isOpenChatList,
+	setOpenChatList
 }: ConversationListProps) {
 	const { t } = useTranslation();
-	const {
-		auth: { user },
-	} = useAuthStore();
+	const { auth: { user } } = useAuthStore();
+
 	const [activeTab, setActiveTab] = useState<TabValue>("all");
 
 	// Filter out conversations where user.id equals conversation.id
@@ -84,13 +89,18 @@ export function ConversationList({
 	};
 
 	return (
-		<div className="flex flex-col h-full bg-card border-r border-border ">
-			<div className="relative hidden md:block">
+		<div className="relative flex flex-col h-full bg-card border-r border-border ">
+			<div className={"relative block"}>
 				<div className="p-4 pt-5">
 					<div className="flex items-center justify-between">
 						<h1 className="text-xl font-bold text-foreground">
 							{t("dashboard.messages.conversations")}
 						</h1>
+						<Button role="button" className="block md:hidden p-2" variant={"ghost"} onClick={() => setOpenChatList()}>
+							{
+								isOpenChatList ? <PanelLeftOpen size={20} className="text-foreground" /> : <PanelRightOpen size={20} className="text-foreground" />
+							}
+						</Button>
 					</div>
 				</div>
 
