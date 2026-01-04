@@ -4,59 +4,76 @@
     "description": "Are you sure you want to sign out? You will need to sign in again to access your account."
   },
 
-	"call": {
-		"startCall": "Incoming Call"
-	},
+  "call": {
+    "startCall": "Incoming Call"
+  },
 
-	"share": {
-		"title": "Share App",
-		"description": "Share this app with your friends and colleagues",
-		"tabs": {
-			"qr": "QR Code",
-			"link": "Share Link"
-		},
-		"warning": {
-			"title": "Important Notice",
-			"deprecated": "Dynamic Links Service",
-			"deprecatedDescription": "Firebase Dynamic Links is being deprecated. Please consider alternative solutions for future development."
-		},
-		"qr": {
-			"title": "Scan QR Code",
-			"description": "Scan this code to open the app"
-		},
-		"link": {
-			"title": "Shareable Link",
-			"description": "Copy and share this link"
-		},
-		"platforms": {
-			"title": "Share to",
-			"whatsapp": "WhatsApp",
-			"telegram": "Telegram",
-			"facebook": "Facebook",
-			"twitter": "Twitter"
-		},
-		"stats": {
-			"connectedUsers": "Connected Users",
-			"appUsers": "Active Users"
-		},
-		"button": "Share",
-		"close": "Close",
-		"app": "Share App",
-		"copy": "Copy",
-		"copied": {
-			"title": "Copied!",
-			"description": "Link copied to clipboard"
-		},
-		"download": "Download QR",
-		"retry": "Retry",
-		"generating": "Generating link...",
-		"error": {
-			"title": "Error",
-			"noUrl": "No shareable URL available",
-			"generationFailed": "Failed to generate share link",
-			"copyFailed": "Failed to copy to clipboard"
-		}
-	},
+  "time-slot-management": {
+    "title": "Manage Time Slots",
+    "doctor": "Doctor",
+    "selected-date": "Selected Date",
+    "click-to-select": "Click on time slots to select or deselect",
+    "selected": "selected",
+    "save": "Save",
+    "delete": "Delete",
+    "select-date": "Please select a date",
+    "select-at-least-one-slot": "Please select at least one time slot",
+    "no-slots-to-delete": "No existing slots to delete",
+    "save-success": "Time slots saved successfully",
+    "save-error": "Failed to save time slots",
+    "delete-success": "Time slots deleted successfully",
+    "delete-error": "Failed to delete time slots"
+  },
+
+  "share": {
+    "title": "Share App",
+    "description": "Share this app with your friends and colleagues",
+    "tabs": {
+      "qr": "QR Code",
+      "link": "Share Link"
+    },
+    "warning": {
+      "title": "Important Notice",
+      "deprecated": "Dynamic Links Service",
+      "deprecatedDescription": "Firebase Dynamic Links is being deprecated. Please consider alternative solutions for future development."
+    },
+    "qr": {
+      "title": "Scan QR Code",
+      "description": "Scan this code to open the app"
+    },
+    "link": {
+      "title": "Shareable Link",
+      "description": "Copy and share this link"
+    },
+    "platforms": {
+      "title": "Share to",
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "facebook": "Facebook",
+      "twitter": "Twitter"
+    },
+    "stats": {
+      "connectedUsers": "Connected Users",
+      "appUsers": "Active Users"
+    },
+    "button": "Share",
+    "close": "Close",
+    "app": "Share App",
+    "copy": "Copy",
+    "copied": {
+      "title": "Copied!",
+      "description": "Link copied to clipboard"
+    },
+    "download": "Download QR",
+    "retry": "Retry",
+    "generating": "Generating link...",
+    "error": {
+      "title": "Error",
+      "noUrl": "No shareable URL available",
+      "generationFailed": "Failed to generate share link",
+      "copyFailed": "Failed to copy to clipboard"
+    }
+  },
 
   "navigationLinks": {
     "home": "Home",
@@ -77,7 +94,8 @@
     "settings": "Settings",
     "users": "Users",
     "feedbacks": "My Feedbacks",
-    "my-patients": "My Patients"
+    "my-patients": "My Patients",
+    "time-slot-management": "Manage Time Slots"
   },
   "breadcrumbs": {
     "home": "Home",
@@ -116,6 +134,7 @@
     "navigationMenu": "Navigation menu",
     "navigationDescription": "You can navigate here by clicking on the links",
     "more": "More",
+    "please-select-another-date": "Please select another date",
     "dataTable": {
       "selected": "selected",
       "clearSelection": "Clear selection",
@@ -525,6 +544,10 @@
       "select-payment-method": "Select payment method",
       "enter-amount": "Enter amount",
       "insufficient-balance": "Insufficient card balance",
+      "no-card-selected": "Please select a payment card",
+      "no-tariff-selected": "Please select a consultation plan",
+      "booking-success": "Appointment booked successfully!",
+      "booking-error": "Failed to book appointment. Please try again.",
       "appointment-times": "Appointment times",
       "available-times": "Available Times",
       "no-available-times": "No available times for this date",
