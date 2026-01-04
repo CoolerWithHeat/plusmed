@@ -64,12 +64,14 @@ export default function Carousels({
 						>
 							<Card
 								onClick={() => {
-									onClick
-										? onClick(specialty.code)
-										: navigate({
-												pathname: "/specialists",
-												search: `?profession=${specialty.code}`,
-											});
+									if (onClick) {
+										onClick(specialty.code);
+									} else {
+										navigate({
+											pathname: "/specialists",
+											search: `?profession=${specialty.code}`,
+										});
+									}
 								}}
 								className="w-[120px] h-[125px] rounded-xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4 dark:border-gray-600"
 							>
