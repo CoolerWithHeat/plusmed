@@ -1,6 +1,13 @@
 import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
 import { PhoneIcon, VideoIcon } from "lucide-react";
-import { type MouseEvent, useCallback, useEffect, useRef } from "react";
+import {
+	type Dispatch,
+	type MouseEvent,
+	type SetStateAction,
+	useCallback,
+	useEffect,
+	useRef,
+} from "react";
 import { useTranslation } from "react-i18next";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
@@ -10,9 +17,10 @@ import { useCallStartStore } from "./call-specialities/call-store";
 
 interface Props {
 	isCalling: boolean;
+	setIsCalling: Dispatch<SetStateAction<boolean>>;
 }
 
-export default function IncomeCall({ isCalling }: Props) {
+export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 	const callAudio = new Audio(incomeCallRingtone);
 	const modalRef = useRef<HTMLDivElement>(null);
 
@@ -108,7 +116,20 @@ export default function IncomeCall({ isCalling }: Props) {
 		}
 	}, []);
 
-	function handleEndCall() {}
+	function handleEndCall() {
+		const content = JSON.stringify({
+			action: CallTypes.missedCall,
+			doctorId: currentCall?.doctorId,
+			patientId: currentCall?.patientId,
+			callId: currentCall?.callId,
+			appointmentId: currentCall?.appointmentId,
+		});
+		client?.publish({
+			destination: `/encounter`,
+			body: content,
+		});
+		setIsCalling(false);
+	}
 
 	if (!isCalling) return null;
 

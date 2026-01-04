@@ -56,6 +56,8 @@ export default function GetDoctorCalls() {
 			(message) => {
 				const response = JSON.parse(message.body) as StartCallResponse;
 
+				console.log(response);
+
 				startCall(response);
 
 				startCall(response);
@@ -83,7 +85,7 @@ export default function GetDoctorCalls() {
 		);
 	}, [client]);
 
-	return <IncomeCall isCalling={isCalling} />;
+	return <IncomeCall setIsCalling={setIsCalling} isCalling={isCalling} />;
 }
 
 export function OutgoingCallView() {
