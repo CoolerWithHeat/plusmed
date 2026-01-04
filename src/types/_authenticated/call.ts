@@ -30,4 +30,5 @@ export interface StartCallResponse {
 	callId: number;
 	type: CallProviders;
 	scheduleCall: boolean;
+	encounterUrl: string;
 }
