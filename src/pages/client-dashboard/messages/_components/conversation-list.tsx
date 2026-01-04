@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "../../../../stores/auth-store";
-import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
+import type { ConversationItem as ConversationItemType } from "@/types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";
 import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface ConversationListProps {
 	conversations: ConversationItemType[];
