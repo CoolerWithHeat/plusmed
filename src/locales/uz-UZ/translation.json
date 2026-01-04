@@ -4,6 +4,10 @@
 		"description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
 	},
 
+	"call": {
+		"startCall": "Kiruvchi qo'ng'iroq"
+	},
+
 	"share": {
 		"title": "Ilovani ulashish",
 		"description": "Ilovani do'stlaringiz va hamkasblaringiz bilan ulashing",

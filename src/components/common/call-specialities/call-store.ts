@@ -23,7 +23,6 @@ export interface CallStoreState {
 	setConnecting: (connecting: boolean) => void;
 }
 
-// Create the store
 export const useCallStartStore = create<CallStoreState>()(
 	persist(
 		(set, get) => ({

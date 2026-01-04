@@ -4,6 +4,10 @@
 		"description": "Are you sure you want to sign out? You will need to sign in again to access your account."
 	},
 
+	"call": {
+		"startCall": "Incoming Call"
+	},
+
 	"share": {
 		"title": "Share App",
 		"description": "Share this app with your friends and colleagues",
