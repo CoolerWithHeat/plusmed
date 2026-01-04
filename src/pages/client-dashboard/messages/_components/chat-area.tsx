@@ -11,14 +11,12 @@ interface ChatAreaProps {
 	conversationItem: ConversationItem;
 	messages: MessageType[];
 	onSendMessage?: (message: string) => void;
-	currentUserId?: number;
 }
 
 export function ChatArea({
 	conversationItem,
 	messages,
 	onSendMessage,
-	currentUserId,
 }: ChatAreaProps) {
 	const initials =
 		conversationItem.name
@@ -37,14 +35,9 @@ export function ChatArea({
 		}
 	};
 
-	// Helper to check if message is sent by current user
-	const isSentByCurrentUser = (message: any) => {
-		return message.fromUserId === currentUserId;
-	};
+	function onReply() {}
 
-	function onReply() { }
-
-	function onDelete() { }
+	function onDelete() {}
 
 	return (
 		<div className="flex flex-col h-full bg-background">
@@ -87,14 +80,13 @@ export function ChatArea({
 							key={message.chatId}
 							content={message.message}
 							time={formatMessageTime(message.createdDate)}
-							isSent={isSentByCurrentUser(message)}
 							isRead={message.status === "READ"}
 							images={message.documentUrl ? [message.documentUrl] : []}
-							fromUser={message.fromFullName}
-							toUser={message.toFullName}
 							messageType={message.messageType}
 							onDelete={onDelete}
 							onReply={onReply}
+							fromUserId={message.fromUserId}
+							toUserId={message.toUserId}
 						/>
 					))}
 				</div>

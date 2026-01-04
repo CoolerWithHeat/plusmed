@@ -16,30 +16,28 @@ import {
 	Pause,
 	Play,
 	Reply,
-	Trash2,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { useAuthStore } from "../../../../stores/auth-store";
 
 interface MessageBubbleProps {
 	content?: string;
 	time: string;
-	isSent: boolean;
 	isRead?: boolean;
 	images?: string[];
 	isAudio?: boolean;
 	audioDuration?: string;
 	onDelete?: () => void;
 	onReply?: () => void;
-	fromUser?: string;
-	toUser?: string;
 	messageType?: string;
+	fromUserId: number;
+	toUserId: number;
 }
 
 export function MessageBubble({
 	content,
 	time,
-	isSent,
 	isRead = false,
 	images,
 	isAudio = false,
@@ -47,12 +45,16 @@ export function MessageBubble({
 	onDelete,
 	onReply,
 	messageType = "MESSAGE",
-	fromUser,
-	toUser,
+	fromUserId,
 }: MessageBubbleProps) {
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [audioProgress, setAudioProgress] = useState([30]);
 	const [showActions, setShowActions] = useState(false);
+	const {
+		auth: { user },
+	} = useAuthStore();
+	const currentUserId = Number(user?.id);
+	const isSent = Number(fromUserId) === currentUserId;
 
 	const handleCopy = () => {
 		if (content) {
@@ -145,14 +147,6 @@ export function MessageBubble({
 									Copy
 								</DropdownMenuItem>
 							)}
-							<DropdownMenuSeparator />
-							<DropdownMenuItem
-								onClick={handleDelete}
-								className="text-destructive focus:text-destructive"
-							>
-								<Trash2 className="h-4 w-4 mr-2" color="red" />
-								Delete
-							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
 				)}
@@ -256,10 +250,6 @@ export function MessageBubble({
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end" className="w-40">
-							<DropdownMenuItem onClick={handleReply}>
-								<Reply className="h-4 w-4 mr-2" />
-								Reply
-							</DropdownMenuItem>
 							{content && (
 								<DropdownMenuItem onClick={handleCopy}>
 									<Copy className="h-4 w-4 mr-2" />
@@ -267,13 +257,13 @@ export function MessageBubble({
 								</DropdownMenuItem>
 							)}
 							<DropdownMenuSeparator />
-							<DropdownMenuItem
+							<Button
 								onClick={handleDelete}
-								className="text-destructive focus:text-destructive"
+								variant="destructive"
+								className="w-full flex h-8 items-center justify-start gap-0 font-semibold"
 							>
-								<Trash2 className="h-4 w-4 mr-2" />
-								Delete
-							</DropdownMenuItem>
+								<span>Delete</span>
+							</Button>
 						</DropdownMenuContent>
 					</DropdownMenu>
 				)}

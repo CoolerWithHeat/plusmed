@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/file-upload/drop-zone";
 import { Paperclip } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
 	Button,
@@ -18,6 +19,8 @@ import { AcceptedFileCard } from "../../../../components/ui/file-upload/accepted
 
 export default function AttachmentUpload() {
 	const [open, setOpen] = useState<boolean>(false);
+
+	const { t } = useTranslation();
 
 	const [files, setFiles] = useState<File[] | undefined>(undefined);
 
@@ -40,7 +43,7 @@ export default function AttachmentUpload() {
 			<DialogContent className="data-[state=open]:!zoom-in-100 data-[state=open]:slide-in-from-bottom-20 data-[state=open]:duration-600 sm:max-w-[425px]">
 				<DialogHeader>
 					<DialogTitle className="text-lg font-semibold">
-						Choose an attachment
+						{t("fileUpload.uploadFile")} {t("fileUpload.files")}
 					</DialogTitle>
 				</DialogHeader>
 
