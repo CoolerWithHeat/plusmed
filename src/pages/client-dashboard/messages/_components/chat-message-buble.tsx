@@ -31,7 +31,7 @@ interface MessageBubbleProps {
 	images?: string[];
 	isAudio?: boolean;
 	audioDuration?: string;
-	onDelete?: (chatId: number) => void;
+	onDelete?: (chatId: number, toUserId: number) => void;
 	onReply?: (chatId: number) => void;
 	onEdit?: (chatId: number) => void;
 	messageType?: string;
@@ -53,6 +53,7 @@ export function MessageBubble({
 	fromUserId,
 	onEdit,
 	id,
+	toUserId,
 }: MessageBubbleProps) {
 	const { t } = useTranslation();
 	const [isPlaying, setIsPlaying] = useState(false);
@@ -75,8 +76,8 @@ export function MessageBubble({
 		onReply?.(chatId);
 	};
 
-	const handleDelete = (chatId: number) => {
-		onDelete?.(chatId);
+	const handleDelete = (chatId: number, toUserId: number) => {
+		onDelete?.(chatId, toUserId);
 		toast.error("Message deleted");
 	};
 
@@ -281,12 +282,12 @@ export function MessageBubble({
 
 							<DropdownMenuSeparator />
 							<Button
-								onClick={() => handleDelete(id)}
+								onClick={() => handleDelete(id, toUserId)}
 								variant="destructive"
 								className="w-full cursor-pointer flex h-8 items-center justify-start gap-0 font-semibold pl-2"
 							>
 								<Trash className="h-4 w-4 mr-2" />
-								<span>Delete</span>
+								<span>{t("creditCards.delete")}</span>
 							</Button>
 						</DropdownMenuContent>
 					</DropdownMenu>

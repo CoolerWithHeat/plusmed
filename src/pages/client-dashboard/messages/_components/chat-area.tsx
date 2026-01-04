@@ -1,8 +1,13 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useConfirm } from "../../../../contexts/confirm-modal/confirm-provider";
+import { MessengerDBService } from "../../../../db/db-instance";
+import { ChatActionsEnum } from "../../../../enums/chat-enum";
+import { useStompSocket } from "../../../../hooks/socket/use-general-socket";
 import type { ConversationItem } from "../../../../types/_authenticated/messenger/chat";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
 import { formatDateLocal } from "../../../../utils/date-format";
+import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
@@ -18,6 +23,10 @@ export function ChatArea({
 	messages,
 	onSendMessage,
 }: ChatAreaProps) {
+	const { client } = useStompSocket();
+	const { updateChat } = new MessengerDBService();
+	const confirm = useConfirm();
+
 	const initials =
 		conversationItem.name
 			?.split(" ")
@@ -37,7 +46,47 @@ export function ChatArea({
 
 	function onReply(chatId: number) {}
 
-	function onDelete(chatId: number) {}
+	function onDelete(chatId: number, toUserId: number) {
+		confirm({
+			title: "Delete Message",
+			body: "Are you sure you want to delete this message?",
+			actionButton: "Delete",
+			cancelButton: "Cancel",
+		}).then(async () => {
+			if (!client?.connected) return;
+
+			const cachedData = await hasCachedChat(chatId);
+			if (cachedData?.messages) {
+				const messages = cachedData.messages.filter(
+					// @ts-expect-error
+					(item) => item.chatId !== chatId,
+				);
+				const newData = { ...cachedData, messages };
+				await updateChat(cachedData.id, newData);
+			}
+
+			const deleteMessage = JSON.stringify({
+				id: chatId,
+				chatStatus: ChatActionsEnum.DELETED,
+			});
+
+			client.publish({
+				destination: "/addOrReadMessage",
+				body: deleteMessage,
+			});
+
+			const messageContent = JSON.stringify({
+				toUserId: toUserId,
+				page: 1,
+				size: 30,
+			});
+
+			client?.publish({
+				destination: "/message/list",
+				body: messageContent,
+			});
+		});
+	}
 
 	function onEdit(chatId: number) {}
 
