@@ -9,6 +9,10 @@ import {
 	useRef,
 } from "react";
 import { useTranslation } from "react-i18next";
+import {
+	formatPhoneNumberIntl,
+	isValidPhoneNumber,
+} from "react-phone-number-input";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { cn } from "../../lib/utils";
@@ -39,10 +43,11 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 	const { client } = useStompSocket();
 
 	useEffect(() => {
+		callAudio.play();
+		callAudio.loop = true;
+
 		if (!client) return;
 		if (currentCall?.action === CallTypes.startCall) {
-			callAudio.play();
-			callAudio.loop = true;
 			const content = JSON.stringify({
 				action: CallTypes.arrivedCall,
 				patientId: currentCall?.patientId,
@@ -131,6 +136,27 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 		setIsCalling(false);
 	}
 
+	function handleAcceptCall() {
+		if (!client || !currentCall) return;
+
+		const endPoint = currentCall?.encounterUrl
+			? "/encounter"
+			: "/instantencounter";
+
+		const content = JSON.stringify({
+			action: CallTypes.acceptedCall,
+			patientId: currentCall.patientId,
+			doctorId: currentCall.doctorId,
+			appointmentId: currentCall.appointmentId,
+			callId: currentCall.callId,
+		});
+
+		client.publish({
+			destination: endPoint,
+			body: content,
+		});
+	}
+
 	if (!isCalling) return null;
 
 	return (
@@ -174,7 +200,7 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 						{currentCall?.callerName || "Doctor"}
 					</h4>
 					<p className="text-sm text-muted-foreground mt-1">
-						{`${currentCall?.mobileNumber}`}
+						{`${isValidPhoneNumber(currentCall?.mobileNumber as string) ? formatPhoneNumberIntl(currentCall?.mobileNumber as string) : currentCall?.mobileNumber}`}
 					</p>
 				</div>
 
@@ -192,7 +218,7 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 						</Button>
 
 						<Button
-							onClick={handleEndCall}
+							onClick={handleAcceptCall}
 							className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
 							size="icon"
 						>

@@ -6,9 +6,12 @@ import {
 	useRef,
 	useState,
 } from "react";
+import { CallTypes } from "../../enums/call-types";
+import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { cn } from "../../lib/utils";
 import type { Doctor } from "../../types/doctor";
 import { Button } from "../ui/button";
+import { useCallStartStore } from "./call-specialities/call-store";
 
 interface Props {
 	doctorInfo: Doctor;
@@ -32,6 +35,10 @@ export default function CallPopup({
 		translateX: 0,
 		translateY: 0,
 	});
+
+	const { client } = useStompSocket();
+
+	const { currentCall } = useCallStartStore();
 
 	const doctorImage = doctorInfo?.profileImageUrl || "/placeholder-doctor.png";
 
@@ -108,8 +115,23 @@ export default function CallPopup({
 
 	const handleEndCall = () => {
 		setCallStarted(false);
-		onClose();
 		onEndCall?.();
+		onDeclineCall();
+	};
+
+	const onDeclineCall = () => {
+		const content = JSON.stringify({
+			action: CallTypes.declineCall,
+			patientId: currentCall?.patientId,
+			doctorId: currentCall?.doctorId,
+			appointmentId: currentCall?.appointmentId,
+			callId: currentCall?.callId,
+		});
+
+		client?.publish({
+			destination: `/encounter`,
+			body: content,
+		});
 	};
 
 	return (

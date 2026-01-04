@@ -18,7 +18,7 @@ export default function GetDoctorCalls() {
 		auth: { user },
 	} = useAuthStore();
 
-	const { startCall } = useCallStartStore();
+	const { startCall, endCall } = useCallStartStore();
 	const [isCalling, setIsCalling] = useState(false);
 
 	function onClose() {
@@ -33,7 +33,7 @@ export default function GetDoctorCalls() {
 			(message) => {
 				const response = JSON.parse(message.body) as StartCallResponse;
 
-				// setCallCredentials(response);
+				startCall(response);
 
 				if (response.action === CallTypes.startCall && response.incomingCall) {
 					setIsCalling(true);
@@ -56,10 +56,6 @@ export default function GetDoctorCalls() {
 			(message) => {
 				const response = JSON.parse(message.body) as StartCallResponse;
 
-				console.log(response);
-
-				startCall(response);
-
 				startCall(response);
 
 				if (response.action === CallTypes.startCall && response.incomingCall) {
@@ -67,12 +63,11 @@ export default function GetDoctorCalls() {
 				}
 
 				if (response.action === CallTypes.declineCall) {
-					// setOutgoingCall(false);
-					// setCallReceiver(null);
+					endCall();
+					setIsCalling(false);
 				}
 
 				if (response.action === CallTypes.acceptedCall) {
-					// setOutgoingCall(false);
 					setEncounterUrl(response.encounterUrl);
 
 					navigate("/doctor/consultation");
@@ -86,8 +81,4 @@ export default function GetDoctorCalls() {
 	}, [client]);
 
 	return <IncomeCall setIsCalling={setIsCalling} isCalling={isCalling} />;
-}
-
-export function OutgoingCallView() {
-	return <div>OutgoingCalls</div>;
 }
