@@ -233,6 +233,10 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		};
 	}, [carouselApi, cards]);
 
+	function onEndCall() {
+		audio.pause();
+	}
+
 	return (
 		<>
 			<Dialog onOpenChange={onDialogClose} open={dialogValues.open}>
@@ -482,6 +486,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 					doctorInfo={specialties as Doctor}
 					onClose={() => setShowCallPopup(false)}
 					onStartCall={() => onStartCall()}
+					onEndCall={() => onEndCall()}
 				/>
 			)}
 
@@ -494,7 +499,6 @@ function ChatCardCarouselSkeleton() {
 	return (
 		<CarouselItem className="pl-2">
 			<div className="relative max-w-xl animate-pulse">
-				{/* Card image skeleton */}
 				<div
 					className={cn(
 						"w-full aspect-[358/184] rounded-3xl overflow-hidden",
@@ -502,33 +506,24 @@ function ChatCardCarouselSkeleton() {
 					)}
 				/>
 
-				{/* Overlay */}
 				<div className="absolute inset-0 p-4 flex flex-col justify-between">
-					{/* Top section */}
 					<div className="flex justify-between items-start">
 						<div className="space-y-3">
-							{/* Button skeleton */}
 							<div className="h-9 w-24 rounded-lg bg-gray-300 dark:bg-gray-700" />
 
-							{/* Card name */}
 							<div className="h-4 w-32 rounded bg-gray-300 dark:bg-gray-700" />
 						</div>
 
-						{/* Card type icon */}
 						<div className="h-12 w-12 rounded-full bg-gray-300 dark:bg-gray-700" />
 					</div>
 
-					{/* Bottom section */}
 					<div className="space-y-3">
 						<div className="flex items-center justify-between">
-							{/* Card number */}
 							<div className="h-4 w-40 rounded bg-gray-300 dark:bg-gray-700" />
 
-							{/* Expire date */}
 							<div className="h-3 w-10 rounded bg-gray-300 dark:bg-gray-700" />
 						</div>
 
-						{/* Verification badge */}
 						<div className="h-6 w-44 rounded-md bg-gray-300 dark:bg-gray-700" />
 					</div>
 				</div>

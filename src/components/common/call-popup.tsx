@@ -14,9 +14,15 @@ interface Props {
 	doctorInfo: Doctor;
 	onClose: () => void;
 	onStartCall?: () => void;
+	onEndCall?: () => void;
 }
 
-export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
+export default function CallPopup({
+	doctorInfo,
+	onClose,
+	onStartCall,
+	onEndCall,
+}: Props) {
 	const modalRef = useRef<HTMLDivElement>(null);
 	const [callStarted, setCallStarted] = useState(false);
 	const dragState = useRef({
@@ -103,6 +109,7 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 	const handleEndCall = () => {
 		setCallStarted(false);
 		onClose();
+		onEndCall?.();
 	};
 
 	return (

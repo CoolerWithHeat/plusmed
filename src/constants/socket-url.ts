@@ -1,11 +1,11 @@
 const getBaseSocketUrl = () => {
 	if (import.meta.env.NODE_ENV === "development")
-		return "https://prod.xmed.uz/Tele-medicine-0.0.1-SNAPSHOT";
+		return "https://api-dev.plusmed.uz/";
 
 	if (import.meta.env.NODE_ENV === "production")
-		return "https://prod.xmed.uz/Tele-medicine-0.0.1-SNAPSHOT";
+		return "https://api-dev.plusmed.uz/";
 
-	return "https://prod.xmed.uz/Tele-medicine-0.0.1-SNAPSHOT";
+	return "https://api-dev.plusmed.uz/";
 };
 
 export const socketConfig = {
