@@ -22,3 +22,7 @@ export enum MessageCallEnums {
 	prescription = "PRESCRIPTION",
 	appointmentRequest = "APPOINTMENT_REQUEST",
 }
+
+export enum ChatActionsEnum {
+	DELETED = "DELETED",
+}

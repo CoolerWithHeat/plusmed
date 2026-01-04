@@ -49,7 +49,9 @@ function GlobalProvider(props: Props) {
 								client={queryClient}
 							/>
 							<TooltipProvider>
-								<GoogleOAuthProvider clientId="835313542112-jee5ne723pmdn240hsd9c7clmk2cr7j1.apps.googleusercontent.com">
+								<GoogleOAuthProvider
+									clientId={`${import.meta.env.VITE_GOOGLE_CLIENT_ID}`}
+								>
 									{children}
 								</GoogleOAuthProvider>
 							</TooltipProvider>

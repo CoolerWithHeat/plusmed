@@ -9,4 +9,8 @@ export enum CallTypes {
 	joinedJitsi = "JOINED_JITSI",
 }
 
-export const DOCTOR_TO_DOCTOR = "DOCTOR_TO_DOCTOR";
+export enum CallProviders {
+	DOCTOR_TO_DOCTOR = "DOCTOR_TO_DOCTOR",
+	PATIENT_TO_DOCTOR = "PATIENT_TO_DOCTOR",
+	DOCTOR_TO_PATIENT = "DOCTOR_TO_PATIENT",
+}

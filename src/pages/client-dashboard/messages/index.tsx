@@ -4,7 +4,6 @@ import { MessagesService } from "@/services/_authenticated/messages";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQueryParamUtils } from "../../../hooks/use-query-param-utils";
-import { useAuthStore } from "../../../stores/auth-store";
 import type { ConversationItem } from "../../../types/_authenticated/messenger/chat";
 import type { MessageType } from "../../../types/_authenticated/messenger/message";
 import { ChatArea } from "./_components/chat-area";
@@ -19,10 +18,6 @@ export default function MessagesPage() {
 	const doctorId = searchParams.get("doctorId");
 
 	const { mutateAsync, data: messagesData } = useGetMessages();
-
-	const {
-		auth: { user },
-	} = useAuthStore();
 
 	const [activeConversationId, setActiveConversationId] = useState<
 		string | null
@@ -253,7 +248,6 @@ export default function MessagesPage() {
 			<div className="flex-1 min-w-0 h-full">
 				{selectedChat ? (
 					<ChatArea
-						currentUserId={user?.id}
 						conversationItem={selectedChat}
 						messages={messagesData?.data?.object as MessageType[]}
 					/>

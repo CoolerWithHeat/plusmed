@@ -12,34 +12,37 @@ import {
 	Check,
 	CheckCheck,
 	Copy,
+	EditIcon,
 	MoreVertical,
 	Pause,
 	Play,
 	Reply,
-	Trash2,
+	Trash,
 } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { useAuthStore } from "../../../../stores/auth-store";
 
 interface MessageBubbleProps {
 	content?: string;
 	time: string;
-	isSent: boolean;
 	isRead?: boolean;
 	images?: string[];
 	isAudio?: boolean;
 	audioDuration?: string;
-	onDelete?: () => void;
-	onReply?: () => void;
-	fromUser?: string;
-	toUser?: string;
+	onDelete?: (chatId: number, toUserId: number) => void;
+	onReply?: (chatId: number) => void;
+	onEdit?: (chatId: number) => void;
 	messageType?: string;
+	fromUserId: number;
+	toUserId: number;
+	id: number;
 }
 
 export function MessageBubble({
 	content,
 	time,
-	isSent,
 	isRead = false,
 	images,
 	isAudio = false,
@@ -47,12 +50,20 @@ export function MessageBubble({
 	onDelete,
 	onReply,
 	messageType = "MESSAGE",
-	fromUser,
-	toUser,
+	fromUserId,
+	onEdit,
+	id,
+	toUserId,
 }: MessageBubbleProps) {
+	const { t } = useTranslation();
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [audioProgress, setAudioProgress] = useState([30]);
 	const [showActions, setShowActions] = useState(false);
+	const {
+		auth: { user },
+	} = useAuthStore();
+	const currentUserId = Number(user?.id);
+	const isSent = Number(fromUserId) === currentUserId;
 
 	const handleCopy = () => {
 		if (content) {
@@ -61,14 +72,18 @@ export function MessageBubble({
 		}
 	};
 
-	const handleReply = () => {
-		onReply?.();
-		toast.info("Reply feature coming soon");
+	const handleReply = (chatId: number) => {
+		onReply?.(chatId);
 	};
 
-	const handleDelete = () => {
-		onDelete?.();
+	const handleDelete = (chatId: number, toUserId: number) => {
+		onDelete?.(chatId, toUserId);
 		toast.error("Message deleted");
+	};
+
+	const handleEdit = (chatId: number) => {
+		onEdit?.(chatId);
+		toast.info("Message edited");
 	};
 
 	// Handle different message types
@@ -135,24 +150,16 @@ export function MessageBubble({
 							</Button>
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="start" className="w-40">
-							<DropdownMenuItem onClick={handleReply}>
+							<DropdownMenuItem onClick={() => handleReply(id)}>
 								<Reply className="h-4 w-4 mr-2" />
 								Reply
 							</DropdownMenuItem>
 							{content && (
 								<DropdownMenuItem onClick={handleCopy}>
 									<Copy className="h-4 w-4 mr-2" />
-									Copy
+									{t("share.copy")}
 								</DropdownMenuItem>
 							)}
-							<DropdownMenuSeparator />
-							<DropdownMenuItem
-								onClick={handleDelete}
-								className="text-destructive focus:text-destructive"
-							>
-								<Trash2 className="h-4 w-4 mr-2" color="red" />
-								Delete
-							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
 				)}
@@ -255,25 +262,33 @@ export function MessageBubble({
 								<MoreVertical className="h-3.5 w-3.5 text-muted-foreground" />
 							</Button>
 						</DropdownMenuTrigger>
-						<DropdownMenuContent align="end" className="w-40">
-							<DropdownMenuItem onClick={handleReply}>
-								<Reply className="h-4 w-4 mr-2" />
-								Reply
-							</DropdownMenuItem>
+						<DropdownMenuContent align="end" className="w-44">
 							{content && (
-								<DropdownMenuItem onClick={handleCopy}>
+								<DropdownMenuItem className="cursor-pointer" onClick={handleCopy}>
 									<Copy className="h-4 w-4 mr-2" />
-									Copy text
+									{t("share.copy")}
 								</DropdownMenuItem>
 							)}
+
+							{content && (
+								<DropdownMenuItem
+									className="cursor-pointer"
+									onClick={() => handleEdit(id)}
+								>
+									<EditIcon className="h-4 w-4 mr-2" />
+									{t("creditCards.edit")}
+								</DropdownMenuItem>
+							)}
+
 							<DropdownMenuSeparator />
-							<DropdownMenuItem
-								onClick={handleDelete}
-								className="text-destructive focus:text-destructive"
+							<Button
+								onClick={() => handleDelete(id, toUserId)}
+								variant="destructive"
+								className="w-full cursor-pointer flex h-8 items-center justify-start gap-0 font-semibold pl-2"
 							>
-								<Trash2 className="h-4 w-4 mr-2" />
-								Delete
-							</DropdownMenuItem>
+								<Trash className="h-4 w-4 mr-2" />
+								<span>{t("creditCards.delete")}</span>
+							</Button>
 						</DropdownMenuContent>
 					</DropdownMenu>
 				)}

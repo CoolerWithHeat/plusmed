@@ -31,3 +31,7 @@ export const removeChatMessengerCaches = async () => {
 	const db = new MessengerDBService();
 	await db.deleteDatabase();
 };
+
+export const setEncounterUrl = (url: string): void => {
+	window.sessionStorage.setItem("encounter_url", url);
+};

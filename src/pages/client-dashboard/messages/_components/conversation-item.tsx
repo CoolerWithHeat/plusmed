@@ -77,8 +77,8 @@ export function ConversationItem({
 			onClick={onClick}
 			className={cn(
 				"flex items-center gap-3 p-3 cursor-pointer transition-all duration-200",
-				"hover:bg-accent/50 active:bg-accent/70",
-				isActive && "bg-accent",
+				"hover:bg-accent/50 active:bg-accent/70 dark:hover:bg-zinc-900/50 dark:active:bg-zinc-900/70",
+				isActive && "bg-accent dark:bg-zinc-800 dark:border dark:border-zinc-700",
 				isPinned && "border-l-4 border-l-primary",
 			)}
 		>

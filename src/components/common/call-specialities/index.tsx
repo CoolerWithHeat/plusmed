@@ -1,12 +1,15 @@
 import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import { Copy, Phone, Star, X } from "lucide-react";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { LANGUAGES } from "../../../constants/locale";
-import { CallTypes, DOCTOR_TO_DOCTOR } from "../../../enums/call-types";
+import { CallProviders, CallTypes } from "../../../enums/call-types";
+import { StatusCodeEnum } from "../../../enums/status-code";
 import { useStompSocket } from "../../../hooks/socket/use-general-socket";
 import { useClipboard } from "../../../hooks/use-copy";
 import { cn } from "../../../lib/utils";
@@ -18,7 +21,10 @@ import {
 	CreditCardsAPI,
 } from "../../../services/credit-cards";
 import { useAuthStore } from "../../../stores/auth-store";
-import type { DoctorAvailabilityResponse } from "../../../types/_authenticated/call";
+import type {
+	DoctorAvailabilityResponse,
+	StartCallResponse,
+} from "../../../types/_authenticated/call";
 import type { Doctor } from "../../../types/doctor";
 import { Button } from "../../ui/button";
 import {
@@ -66,6 +72,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	} = useAuthStore();
 
 	const navigate = useNavigate();
+	const { copyToClipboard, isCopied } = useClipboard();
 	const queryClient = useQueryClient();
 
 	const doctorLanguages = LANGUAGES.filter((lang) =>
@@ -102,10 +109,9 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		}
 	};
 
-	// Fix: Use useEffect to handle side effects
 	useEffect(() => {
 		if (data) {
-			handleDoctorAvailability(data as DoctorAvailabilityResponse);
+			handleDoctorAvailability(data?.data as DoctorAvailabilityResponse);
 		}
 	}, [data]);
 
@@ -124,12 +130,26 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 
 	const handleCallClick = () => {
-		setShowCallPopup(true);
-		dialogValues.setOpen(false); // Close the specialties dialog
-		mutateAsync({ doctorId: specialties?.id as number });
+		mutateAsync(
+			{ doctorId: specialties?.id as number },
+			{
+				onSuccess: (res) => {
+					if (res.statusName === StatusCodeEnum.ready_to_call_success) {
+						toast.success(res?.message);
+					}
+					setShowCallPopup(true);
+					dialogValues.setOpen(false); // Close the specialties dialog
+				},
+				onError: (err) => {
+					if (err instanceof AxiosError) {
+						toast.error(
+							err.response?.data.message || t("errors.something_went_wrong"),
+						);
+					}
+				},
+			},
+		);
 	};
-
-	const { copyToClipboard, isCopied } = useClipboard();
 
 	function onStartCall() {
 		const content = JSON.stringify({
@@ -138,7 +158,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 			doctorId: specialties.id as number,
 			cardId: card?.id,
 			instantWithdrawal: readyStatus,
-			type: DOCTOR_TO_DOCTOR,
+			type: CallProviders.DOCTOR_TO_DOCTOR,
 		});
 
 		client?.publish({
@@ -170,7 +190,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
 
 		const subscription = client.subscribe(path, (message) => {
-			const response = JSON.parse(message.body);
+			const response = JSON.parse(message.body) as StartCallResponse;
 
 			if (
 				response.action === CallTypes.declineCall ||
@@ -201,9 +221,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		audio.pause();
 	}
 
-	// Use useMemo for derived values without side effects
 	const isDoctorBusy = useMemo(() => {
-		return !readyStatus && data?.readyToCall === false;
+		return !readyStatus && data?.data?.readyToCall === false;
 	}, [readyStatus, data]);
 
 	// Handle carousel slide change
@@ -232,6 +251,10 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 			carouselApi.off("select", onSelect);
 		};
 	}, [carouselApi, cards]);
+
+	function onEndCall() {
+		audio.pause();
+	}
 
 	return (
 		<>
@@ -482,6 +505,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 					doctorInfo={specialties as Doctor}
 					onClose={() => setShowCallPopup(false)}
 					onStartCall={() => onStartCall()}
+					onEndCall={() => onEndCall()}
 				/>
 			)}
 
@@ -494,7 +518,6 @@ function ChatCardCarouselSkeleton() {
 	return (
 		<CarouselItem className="pl-2">
 			<div className="relative max-w-xl animate-pulse">
-				{/* Card image skeleton */}
 				<div
 					className={cn(
 						"w-full aspect-[358/184] rounded-3xl overflow-hidden",
@@ -502,33 +525,24 @@ function ChatCardCarouselSkeleton() {
 					)}
 				/>
 
-				{/* Overlay */}
 				<div className="absolute inset-0 p-4 flex flex-col justify-between">
-					{/* Top section */}
 					<div className="flex justify-between items-start">
 						<div className="space-y-3">
-							{/* Button skeleton */}
 							<div className="h-9 w-24 rounded-lg bg-gray-300 dark:bg-gray-700" />
 
-							{/* Card name */}
 							<div className="h-4 w-32 rounded bg-gray-300 dark:bg-gray-700" />
 						</div>
 
-						{/* Card type icon */}
 						<div className="h-12 w-12 rounded-full bg-gray-300 dark:bg-gray-700" />
 					</div>
 
-					{/* Bottom section */}
 					<div className="space-y-3">
 						<div className="flex items-center justify-between">
-							{/* Card number */}
 							<div className="h-4 w-40 rounded bg-gray-300 dark:bg-gray-700" />
 
-							{/* Expire date */}
 							<div className="h-3 w-10 rounded bg-gray-300 dark:bg-gray-700" />
 						</div>
 
-						{/* Verification badge */}
 						<div className="h-6 w-44 rounded-md bg-gray-300 dark:bg-gray-700" />
 					</div>
 				</div>
