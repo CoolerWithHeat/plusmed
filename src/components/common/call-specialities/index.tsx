@@ -1,12 +1,15 @@
 import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import { Copy, Phone, Star, X } from "lucide-react";
 import type { Dispatch, MouseEvent, SetStateAction } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { LANGUAGES } from "../../../constants/locale";
-import { CallTypes, DOCTOR_TO_DOCTOR } from "../../../enums/call-types";
+import { CallProviders, CallTypes } from "../../../enums/call-types";
+import { StatusCodeEnum } from "../../../enums/status-code";
 import { useStompSocket } from "../../../hooks/socket/use-general-socket";
 import { useClipboard } from "../../../hooks/use-copy";
 import { cn } from "../../../lib/utils";
@@ -18,7 +21,10 @@ import {
 	CreditCardsAPI,
 } from "../../../services/credit-cards";
 import { useAuthStore } from "../../../stores/auth-store";
-import type { DoctorAvailabilityResponse } from "../../../types/_authenticated/call";
+import type {
+	DoctorAvailabilityResponse,
+	StartCallResponse,
+} from "../../../types/_authenticated/call";
 import type { Doctor } from "../../../types/doctor";
 import { Button } from "../../ui/button";
 import {
@@ -66,6 +72,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	} = useAuthStore();
 
 	const navigate = useNavigate();
+	const { copyToClipboard, isCopied } = useClipboard();
 	const queryClient = useQueryClient();
 
 	const doctorLanguages = LANGUAGES.filter((lang) =>
@@ -102,10 +109,9 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		}
 	};
 
-	// Fix: Use useEffect to handle side effects
 	useEffect(() => {
 		if (data) {
-			handleDoctorAvailability(data as DoctorAvailabilityResponse);
+			handleDoctorAvailability(data?.data as DoctorAvailabilityResponse);
 		}
 	}, [data]);
 
@@ -124,12 +130,26 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 
 	const handleCallClick = () => {
-		setShowCallPopup(true);
-		dialogValues.setOpen(false); // Close the specialties dialog
-		mutateAsync({ doctorId: specialties?.id as number });
+		mutateAsync(
+			{ doctorId: specialties?.id as number },
+			{
+				onSuccess: (res) => {
+					if (res.statusName === StatusCodeEnum.ready_to_call_success) {
+						toast.success(res?.message);
+					}
+					setShowCallPopup(true);
+					dialogValues.setOpen(false); // Close the specialties dialog
+				},
+				onError: (err) => {
+					if (err instanceof AxiosError) {
+						toast.error(
+							err.response?.data.message || t("errors.something_went_wrong"),
+						);
+					}
+				},
+			},
+		);
 	};
-
-	const { copyToClipboard, isCopied } = useClipboard();
 
 	function onStartCall() {
 		const content = JSON.stringify({
@@ -138,7 +158,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 			doctorId: specialties.id as number,
 			cardId: card?.id,
 			instantWithdrawal: readyStatus,
-			type: DOCTOR_TO_DOCTOR,
+			type: CallProviders.DOCTOR_TO_DOCTOR,
 		});
 
 		client?.publish({
@@ -170,7 +190,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
 
 		const subscription = client.subscribe(path, (message) => {
-			const response = JSON.parse(message.body);
+			const response = JSON.parse(message.body) as StartCallResponse;
 
 			if (
 				response.action === CallTypes.declineCall ||
@@ -201,9 +221,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		audio.pause();
 	}
 
-	// Use useMemo for derived values without side effects
 	const isDoctorBusy = useMemo(() => {
-		return !readyStatus && data?.readyToCall === false;
+		return !readyStatus && data?.data?.readyToCall === false;
 	}, [readyStatus, data]);
 
 	// Handle carousel slide change
