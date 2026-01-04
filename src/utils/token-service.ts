@@ -35,3 +35,7 @@ export const removeChatMessengerCaches = async () => {
 export const setEncounterUrl = (url: string): void => {
 	window.sessionStorage.setItem("encounter_url", url);
 };
+
+export const getEncounterUrl = (): string | null => {
+	return window.sessionStorage.getItem("encounter_url");
+};
