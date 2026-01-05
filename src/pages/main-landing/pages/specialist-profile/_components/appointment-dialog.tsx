@@ -250,7 +250,7 @@ export default function AppointmentDialog({
           }T${appointmentTimeSlot.split(" - ")[0]}:00.000`;
 
           try {
-            await bookAppointment({
+            const response = await bookAppointment({
               doctorId: selectedDoctor?.id || 0,
               appointmentDateTime: formattedDateTime,
               reason: symptomsDescription,
@@ -259,7 +259,12 @@ export default function AppointmentDialog({
               appointmentMinute: selectedTariff.duration,
             });
 
-            toast.success(t("landing-parts.doctor-profile.booking-success"));
+            // Display the message from the response if available
+            const successMessage =
+              response?.message ||
+              t("landing-parts.doctor-profile.booking-success");
+            toast.success(successMessage);
+
             onConfirm?.({
               plan: selectedPlan,
               date: selectedAppointmentDate,
@@ -268,8 +273,13 @@ export default function AppointmentDialog({
               symptoms: symptomsDescription,
             });
             handleOpenChange(false);
-          } catch (error) {
-            toast.error(t("landing-parts.doctor-profile.booking-error"));
+          } catch (error: any) {
+            // Display the error message from the response if available
+            const errorMessage =
+              error?.response?.data?.message ||
+              error?.message ||
+              t("landing-parts.doctor-profile.booking-error");
+            toast.error(errorMessage);
             console.error("Booking error:", error);
           }
         }

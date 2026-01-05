@@ -36,17 +36,19 @@ export default function TimeSlotManagementPage() {
   const { mutateAsync: deleteAvailability, isPending: isDeleting } =
     availabilityService.useDeleteDoctorAvailability();
 
-  // Load existing slots when data changes
   useEffect(() => {
     if (availabilityData?.data?.availableTimeSlots) {
       const slots = availabilityData.data.availableTimeSlots;
+      console.log('slots', slots);
+      
       setSelectedSlots(slots);
       setPreviousSlots(slots);
-    } else {
-      setSelectedSlots([]);
-      setPreviousSlots([]);
-    }
+    } 
   }, [availabilityData]);
+
+  
+
+  
 
   const handleSlotClick = (slot: string) => {
     setSelectedSlots((prev) => {
@@ -129,6 +131,8 @@ export default function TimeSlotManagementPage() {
 
   const isLoading = isSaving || isDeleting;
 
+  
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -197,7 +201,7 @@ export default function TimeSlotManagementPage() {
                       onClick={() => handleSlotClick(slot)}
                       disabled={isLoading}
                       className={cn(
-                        "h-12 font-medium text-lg transition-all duration-200",
+                        "h-12 font-medium text-lg transition-all duration-200 rounded-2xl",
                         getSlotStyle(slot)
                       )}
                     >
