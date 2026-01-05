@@ -36,6 +36,7 @@ import {
 import { Dialog, DialogClose, DialogContent } from "../../ui/dialog";
 import CallPopup from "../call-popup";
 import { TopUpDialog } from "../transfer-money-modal";
+import { useCallStartStore } from "./call-store";
 
 interface Props {
 	readonly specialties: Partial<Doctor>;
@@ -66,6 +67,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
 	const [readyStatus, setReadyStatus] = useState(false);
 	const { client } = useStompSocket();
+	const { isCalling } = useCallStartStore();
 	const [card, setCard] = useState<CreditCard | null>(null);
 	const {
 		auth: { user },
@@ -181,6 +183,12 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 		};
 	}, []);
 
+	useEffect(() => {
+		if (isCalling) {
+			audio.pause();
+		}
+	}, [isCalling]);
+
 	// Subscribe to WebSocket for call responses
 	useEffect(() => {
 		if (!user || !user.role || !client?.connected) {
@@ -251,10 +259,6 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 			carouselApi.off("select", onSelect);
 		};
 	}, [carouselApi, cards]);
-
-	function onEndCall() {
-		audio.pause();
-	}
 
 	return (
 		<>
@@ -505,7 +509,6 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 					doctorInfo={specialties as Doctor}
 					onClose={() => setShowCallPopup(false)}
 					onStartCall={() => onStartCall()}
-					onEndCall={() => onEndCall()}
 				/>
 			)}
 

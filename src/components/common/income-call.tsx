@@ -26,7 +26,7 @@ export default function IncomeCall() {
 	});
 
 	const { t } = useTranslation();
-	const { currentCall, isCalling, setIsCalling } = useCallStartStore();
+	const { currentCall, isCalling, setIsCalling, endCall } = useCallStartStore();
 	const { client } = useStompSocket();
 
 	// Initialize audio and handle call logic
@@ -155,6 +155,7 @@ export default function IncomeCall() {
 		}
 
 		setIsCalling(false);
+		endCall();
 	}
 
 	function handleAcceptCall() {
