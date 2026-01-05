@@ -95,3 +95,10 @@ export function sanitizeBrandName(text: string | null | undefined): string {
 		.replace(/Xmed/g, "PlusMed")
 		.replace(/xmed/g, "plusmed");
 }
+
+export function cannotSetBeforeToday(date: Date): boolean {
+	const today = new Date();
+	today.setHours(0, 0, 0, 0);
+	if (date?.getTime() < today.getTime()) return false;
+	return true;
+}
