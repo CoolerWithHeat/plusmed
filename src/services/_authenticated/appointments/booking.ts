@@ -1,6 +1,6 @@
+import { useMutation } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
-import { useMutation } from "@tanstack/react-query";
 
 export interface BookAppointmentParams {
 	doctorId: number;

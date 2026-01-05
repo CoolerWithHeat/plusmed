@@ -7,6 +7,7 @@ export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);
 	const [connected, setConnected] = useState(false);
 	const token = getAuthToken();
+	
 
 	useEffect(() => {
 		if (!token) return;

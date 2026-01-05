@@ -1,3 +1,9 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FileXCorner, Plus } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
 	Button,
 	Form,
@@ -20,12 +26,6 @@ import {
 } from "@/components/ui/file-upload/drop-zone";
 import { queryClient } from "@/providers/global-provider";
 import { DocumentsApi, type IDocument } from "@/services/documents";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { FileXCorner, Plus } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { H2 } from "../../../components/typography";
 import {
 	DocumentSchema,
@@ -86,6 +86,11 @@ const CreateDocumentCredenza = ({
 			},
 		);
 	};
+
+	function onReset() {
+		form.reset();
+		setFiles(undefined);
+	}
 
 	return (
 		<Credenza
@@ -167,7 +172,7 @@ const CreateDocumentCredenza = ({
 								)}
 							/>
 							<div className="absolute w-full bottom-0 flex flex-col space-y-2">
-								<Button className="py-4" variant={"outline"} type="reset">
+								<Button onClick={onReset} className="py-4" variant={"outline"} type="reset">
 									{t("dashboard.myDocuments.reset")}
 								</Button>
 								<Button

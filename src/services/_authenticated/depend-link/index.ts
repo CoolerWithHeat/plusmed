@@ -1,6 +1,6 @@
+import axios, { type AxiosResponse } from "axios";
 import { firebaseConfig } from "@/config/firebase-config";
 import { DependLinksSuffix } from "@/enums/depend-links-suffix";
-import axios, { type AxiosResponse } from "axios";
 
 interface ISocialParams {
 	link: string;

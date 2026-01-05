@@ -1,18 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import { ChatVisibility } from "@/enums/chat-enum";
 import { MessagesService } from "@/services/_authenticated/messages";
 import { useQueryParamUtils } from "../../../hooks/use-query-param-utils";
 import type { ConversationItem } from "../../../types/_authenticated/messenger/chat";
-import type { MessageType } from "../../../types/_authenticated/messenger/message";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
-import { useTranslation } from "react-i18next";
 import PageWrapper from "@/components/common/page-wrapper";
 import { cn } from "@/lib/utils";
 
-const { useGetMessages, useGetChatList } = new MessagesService();
+const { useGetChatList } = new MessagesService();
 
 export function ConversationSkeleton() {
 	return (
@@ -27,42 +25,19 @@ export function ConversationSkeleton() {
 }
 
 export default function MessagesPage() {
-	const { t } = useTranslation()
+	const { t } = useTranslation();
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
-	const [isOpenChatList, setOpenChatList] = useState<boolean>(false)
+	const [isOpenChatList, setOpenChatList] = useState<boolean>(false);
 
-	const { mutateAsync, data: messagesData } = useGetMessages();
-
-	const [activeConversationId, setActiveConversationId] = useState<
-		string | null
-	>(doctorId ?? null);
+	const [activeConversationId, setActiveConversationId] = useState<string | null>(doctorId ?? null);
 
 	const [_selectedConversation, setSelectedConversation] =
 		useState<ConversationItem | null>(null);
 
 	const { addQueryParams } = useQueryParamUtils();
-
-	useEffect(() => {
-		const fetchMessages = async () => {
-			try {
-				await mutateAsync({
-					toUserId: doctorId as string,
-					type: ChatVisibility.PRIVATE,
-					size: 50,
-					page: 0,
-				});
-			} catch (error) {
-				console.error("Error fetching messages:", error);
-			}
-		};
-
-		if (doctorId) {
-			fetchMessages();
-		}
-	}, [doctorId, mutateAsync]);
 
 	const {
 		data: chatList,
@@ -71,7 +46,7 @@ export default function MessagesPage() {
 		isFetchingNextPage,
 		isLoading,
 	} = useGetChatList({
-		size: 10, // Load 10 chats per page
+		size: 10,
 	});
 
 	// Track if we should load more
@@ -205,14 +180,15 @@ export default function MessagesPage() {
 		}
 	}, [doctorId, allConversations]);
 
-	console.log(isFetchingNextPage, hasNextPage, allConversations, "--- isFetchingNextPage");
-
 	return (
 		<PageWrapper className="flex w-full h-[calc(100vh-6rem)] overflow-hidden bg-background rounded-lg">
 			<div
 				ref={containerRef}
 				id="messages-list"
-				className={cn("w-full md:max-w-96 shrink-0 block h-full overflow-y-auto transition-all delay-150 duration-150", isOpenChatList ? "max-w-full" : "max-w-0")}
+				className={cn(
+					"w-full md:max-w-96 shrink-0 block h-full overflow-y-auto transition-all delay-150 duration-150",
+					isOpenChatList ? "max-w-full" : "max-w-0",
+				)}
 			>
 				{isLoading && allConversations.length === 0 ? (
 					<div className="space-y-2 hidden md:block">
@@ -225,9 +201,7 @@ export default function MessagesPage() {
 						</div>
 
 						<div className="px-4">
-							<Tabs
-								value={"all"}
-							>
+							<Tabs value={"all"}>
 								<TabsList className="w-full">
 									<TabsTrigger value="all" className="flex-1">
 										{t("dashboard.messages.all")}
@@ -241,50 +215,40 @@ export default function MessagesPage() {
 							</Tabs>
 						</div>
 						<div className="space-y-2 px-2">
-							{
-								Array.from({ length: 5 }).map((_, idx) => (
-									<ConversationSkeleton key={idx} />
-								))
-							}
+							{Array.from({ length: 10 }).map((_, idx) => (
+								<ConversationSkeleton key={idx} />
+							))}
 						</div>
 					</div>
 				) : null}
 
-				{allConversations.length > 0 && (
-					<div ref={loadMoreRef} className="h-full">
-						<ConversationList
-							conversations={allConversations}
-							activeId={activeConversationId}
-							onSelect={onSelectConversation}
-							isOpenChatList={isOpenChatList}
-							setOpenChatList={() => setOpenChatList(prev => !prev)}
-						/>
-
-						{/* LOAD MORE */}
-						{isFetchingNextPage && (
-							<>
+				<div>
+					{allConversations.length > 0 && (
+						<>
+							<div ref={loadMoreRef} className="h-full">
 								<ConversationList
 									conversations={allConversations}
 									activeId={activeConversationId}
 									onSelect={onSelectConversation}
 									isOpenChatList={isOpenChatList}
-									setOpenChatList={() => setOpenChatList(prev => !prev)}
+									setOpenChatList={() => setOpenChatList((prev) => !prev)}
 								/>
-								<div className="px-2 space-y-2" ref={loadMoreRef}>
+							</div>
+							{isFetchingNextPage && (
+								<div ref={loadMoreRef} className="px-2 space-y-2">
 									<ConversationSkeleton />
 									<ConversationSkeleton />
 								</div>
-							</>
-						)}
-					</div>
-				)}
+							)}
+						</>
+					)}
+				</div>
 
+				{/* LOAD MORE */}
 
 				{!isLoading && allConversations.length === 0 && (
 					<div className="flex items-center justify-center h-full">
-						<div className="text-muted-foreground">
-							No conversations yet
-						</div>
+						<div className="text-muted-foreground">No conversations yet</div>
 					</div>
 				)}
 			</div>
@@ -293,9 +257,8 @@ export default function MessagesPage() {
 				{selectedChat ? (
 					<ChatArea
 						conversationItem={selectedChat}
-						messages={messagesData?.data?.object as MessageType[]}
 						isOpenChatList={isOpenChatList}
-						setOpenChatList={() => setOpenChatList(prev => !prev)}
+						setOpenChatList={() => setOpenChatList((prev) => !prev)}
 					/>
 				) : (
 					<div className="flex items-center justify-center h-full">

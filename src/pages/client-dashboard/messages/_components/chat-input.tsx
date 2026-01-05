@@ -1,3 +1,6 @@
+import { Camera, Mic, Send, Smile } from "lucide-react";
+import { useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -5,9 +8,6 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
-import { Camera, Mic, Send, Smile } from "lucide-react";
-import { useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { EMOJI_CATEGORIES } from "../emoji";
 import AttachmentUpload from "./attachement-upload";
 

@@ -1,6 +1,3 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import { cn } from "@/lib/utils";
 import {
 	format,
 	formatDistanceToNow,
@@ -10,6 +7,9 @@ import {
 	isYesterday,
 } from "date-fns";
 import { Check, CheckCheck, VolumeX } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface ConversationItemProps {
 	name: string;

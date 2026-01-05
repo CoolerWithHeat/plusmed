@@ -1,4 +1,11 @@
 import {
+	BanIcon,
+	CircleDollarSign,
+	EllipsisVertical,
+	Shield,
+} from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
 	Button,
 	Dialog,
 	DialogContent,
@@ -7,17 +14,17 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components";
+import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
 import { cn } from "@/lib/utils";
 import { ConfirmationStep } from "@/pages/main-landing/pages/specialist-profile/_components/appointment-steps";
-import {
-	BanIcon,
-	CircleDollarSign,
-	EllipsisVertical,
-	Shield,
-} from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { MessagesService } from "@/services/_authenticated/messages";
+import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
+import { useCallback } from "react";
+import { toast } from "sonner";
 
-export const ChatActions = () => {
+const { useSpam } = new MessagesService()
+
+export const ChatActions = ({ conversationItem }: { conversationItem: ConversationItem }) => {
 	const { t } = useTranslation();
 
 	const chatActions = [
@@ -39,10 +46,31 @@ export const ChatActions = () => {
 		},
 	];
 
+	const { data: spamResponse, mutateAsync } = useSpam()
+
+	const confirm = useConfirm();
+
 	const handleActionClick = (actionLabel: string) => {
 		// Handle action logic here
+		if (actionLabel === "spam") {
+			confirm({
+				title: t("Spam"),
+				body: t("Mark this user as spam"),
+				actionButton: t("common.delete"),
+				cancelButton: t("common.back"),
+				cancelActionDisabled: false,
+			}).then(() => onDelete())
+		}
 		console.log(`Action clicked: ${actionLabel}`);
 	};
+
+	const onDelete = useCallback(() => {
+		mutateAsync({ chatId: "79978520", toUserId: conversationItem.id as unknown as string, reason: "", type: "CHAT_GROUP" }, {
+			onSuccess() {
+				toast.success(spamResponse?.message);
+			}
+		})
+	}, []);
 
 	return (
 		<Popover>
@@ -86,7 +114,7 @@ export const ChatActions = () => {
 												"hover:bg-muted/50 transition-colors duration-150",
 												"focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-1",
 												action.isDisabled &&
-													"opacity-50 cursor-not-allowed hover:bg-transparent",
+												"opacity-50 cursor-not-allowed hover:bg-transparent",
 											)}
 											type="button"
 											disabled={action.isDisabled}
@@ -116,36 +144,47 @@ export const ChatActions = () => {
 							);
 						}
 
-						return (
-							<button
-								type="button"
-								key={action.label}
-								className={cn(
-									"w-full flex items-start gap-3 p-3 rounded-lg",
-									"hover:bg-muted/50 transition-colors duration-150",
-									"focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-1",
-									action.isDisabled &&
-										"opacity-50 cursor-not-allowed hover:bg-transparent",
-								)}
-								onClick={() => handleActionClick(action.label)}
-								disabled={action.isDisabled}
-							>
-								<div
-									className={cn(
-										"p-2 rounded-md",
-										action.variant === "default" && "bg-primary/10 text-primary",
-									)}
-								>
-									<action.icon className="size-4" />
-								</div>
-								<div className="flex-1 text-left">
-									<span className={cn("text-sm font-medium block")}>{action.title}</span>
-									<span className="text-xs text-muted-foreground mt-0.5">
-										{action.description}
-									</span>
-								</div>
-							</button>
-						);
+						if (action.label === "spam") {
+							return (
+								<Dialog key={action.label}>
+									<DialogTrigger asChild>
+										<button
+											type="button"
+											key={action.label}
+											className={cn(
+												"w-full flex items-start gap-3 p-3 rounded-lg",
+												"hover:bg-muted/50 transition-colors duration-150",
+												"focus:outline-none focus:ring-2 focus:ring-primary/20 focus:ring-offset-1",
+												action.isDisabled &&
+												"opacity-50 cursor-not-allowed hover:bg-transparent",
+											)}
+											onClick={() => handleActionClick(action.label)}
+											disabled={action.isDisabled}
+										>
+											<div
+												className={cn(
+													"p-2 rounded-md",
+													action.variant === "default" && "bg-primary/10 text-primary",
+												)}
+											>
+												<action.icon className="size-4" />
+											</div>
+											<div className="flex-1 text-left">
+												<span className={cn("text-sm font-medium block")}>{action.title}</span>
+												<span className="text-xs text-muted-foreground mt-0.5">
+													{action.description}
+												</span>
+											</div>
+										</button>
+									</DialogTrigger>
+									<DialogContent>
+
+									</DialogContent>
+								</Dialog>
+							);
+						}
+
+						return null
 					})}
 				</div>
 

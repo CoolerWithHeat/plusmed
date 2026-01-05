@@ -16,14 +16,20 @@
     "selected": "selected",
     "save": "Save",
     "delete": "Delete",
+    "reactivate": "Reactivate",
     "select-date": "Please select a date",
     "select-at-least-one-slot": "Please select at least one time slot",
+    "select-disabled-slots": "Please select disabled slots",
     "no-slots-to-delete": "No existing slots to delete",
     "save-success": "Time slots saved successfully",
     "save-error": "Failed to save time slots",
     "delete-success": "Time slots deleted successfully",
     "delete-error": "Failed to delete time slots",
+    "slots-reactivated": "Time slots reactivated successfully",
     "already-booked": "slot already booked",
+    "available-legend": "Available slots",
+    "disabled-legend": "Disabled slots",
+    "selected-legend": "Selected slots",
     "confirmation": {
       "title": "Your consultation request with the doctor",
       "payment-info": "70,000 UZS will be deducted from your card for 10 minutes of medical consultation",
@@ -104,7 +110,8 @@
   },
   "breadcrumbs": {
     "home": "Home",
-    "symptoms": "Symptoms"
+    "symptoms": "Symptoms",
+    "treatments": "Treatments"
   },
 
   "general-roles": {
@@ -1037,6 +1044,12 @@
           "filterDesc": "Enable this action to view public feedbacks"
         },
         "sameDrugs": "Same drugs",
+        "no-drugs": "No medicines found",
+        "no-drugs-description": "There are no medicines in this category yet or no medicines match your search criteria",
+        "no-similar-drugs": "No similar medicines found",
+        "no-similar-drugs-description": "There are no similar medicines in this category",
+        "no-new-drugs": "No new medicines found",
+        "no-new-drugs-description": "No new medicines have been added yet",
         "instruction": "Instructions",
         "alerts": {
           "warning": {
@@ -1049,6 +1062,12 @@
     "treatments": {
       "open-button": "All",
       "close-button": "Close"
+    },
+    "treatment": {
+      "specialties-title": "Doctor Specialties",
+      "doctors": "Doctors",
+      "no-doctors": "No doctors found",
+      "loading": "Loading..."
     },
     "symptom": {
       "open-button": "All",
@@ -1283,6 +1302,10 @@
       "age": "Age",
       "phone": "Phone",
       "appointmentType": "Appointment Type",
+      "documents": "Documents",
+      "noDocuments": "No documents",
+      "prescriptions":"Prescriptions",
+      "noPrescriptions":"No prescriptions yet",
       "date": "Date",
       "time": "Time",
       "calls": "Calls",
@@ -1358,6 +1381,10 @@
       "empty_title": "No comments found.",
       "empty_description": "You don't have any comments yet.",
       "public_feedbacks": "Public Feedbacks"
+    },
+    "myDoctors": {
+      "no-doctors": "No doctors found",
+      "no-doctors-description": "You don't have any doctors yet or no doctors match your search criteria"
     },
     "myDocuments": {
       "documentName": "Document Name",

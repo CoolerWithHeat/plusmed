@@ -1,4 +1,3 @@
-import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
 import { PhoneIcon, VideoIcon } from "lucide-react";
 import { type MouseEvent, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,6 +5,7 @@ import {
 	formatPhoneNumberIntl,
 	isValidPhoneNumber,
 } from "react-phone-number-input";
+import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { cn } from "../../lib/utils";
@@ -26,7 +26,7 @@ export default function IncomeCall() {
 	});
 
 	const { t } = useTranslation();
-	const { currentCall, isCalling, setIsCalling } = useCallStartStore();
+	const { currentCall, isCalling, setIsCalling, endCall } = useCallStartStore();
 	const { client } = useStompSocket();
 
 	// Initialize audio and handle call logic
@@ -155,6 +155,7 @@ export default function IncomeCall() {
 		}
 
 		setIsCalling(false);
+		endCall();
 	}
 
 	function handleAcceptCall() {

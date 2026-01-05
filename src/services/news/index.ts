@@ -1,6 +1,6 @@
+import { useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type { News, NewsListParams } from "@/types/news";
-import { useQuery } from "@tanstack/react-query";
 import { getHeaderLanguage } from "../../utils/get-accept-language";
 import { apiConfig } from "../axios";
 
