@@ -1,12 +1,13 @@
+import { getAuthToken } from "@/utils/token-service";
 import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
 import { useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
-import { getAuthToken } from "@/utils/token-service";
 
 export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);
 	const [connected, setConnected] = useState(false);
 	const token = getAuthToken();
+	
 
 	useEffect(() => {
 		if (!token) return;
@@ -48,7 +49,7 @@ export function useStompSocket() {
 
 			onStompError: (frame) => {
 				console.error("🔥 STOMP ERROR");
-				console.error("Message:", frame.headers.message);
+				console.error("Message:", frame.headers["message"]);
 				console.error("Details:", frame.body);
 			},
 

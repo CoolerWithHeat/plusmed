@@ -25,6 +25,13 @@ interface IChatListParams {
 	size?: number;
 }
 
+interface ISpamParams {
+	chatId?: string | null;
+	toUserId?: string | null;
+	reason?: string;
+	type?: "CHAT" | "CHAT_GROUP";
+}
+
 export class MessagesService {
 	public static async getAllMessages(
 		params: IMessageResponse,
@@ -33,11 +40,10 @@ export class MessagesService {
 		return response.data;
 	}
 
-	public useGetMessages() {
-		return useMutation({
-			mutationFn: (params: IMessageResponse) =>
-				MessagesService.getAllMessages(params),
-			mutationKey: ["get-messages"],
+	public useGetMessages(params: IMessageResponse) {
+		return useQuery({
+			queryKey: ["get-messages", params],
+			queryFn: () => MessagesService.getAllMessages(params),
 		});
 	}
 
@@ -80,6 +86,18 @@ export class MessagesService {
 		return useMutation({
 			mutationFn: (params: IPayForChat) => MessagesService.payForChat(params),
 			mutationKey: ["pay-for-chat"],
+		});
+	}
+
+	public static async spam(params: ISpamParams) {
+		const response = await apiConfig.post("/common/chatGroupSpam", params);
+		return response.data;
+	}
+
+	public useSpam() {
+		return useMutation({
+			mutationKey: ["spam"],
+			mutationFn: (params: ISpamParams) => MessagesService.spam(params),
 		});
 	}
 }
