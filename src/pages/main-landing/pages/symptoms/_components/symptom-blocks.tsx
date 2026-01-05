@@ -1,7 +1,7 @@
-import { FullScreenLoader } from "@/components/loader";
-import { SymptomsService } from "@/services/symptoms";
 import { AxiosError } from "axios";
 import { useTranslation } from "react-i18next";
+import { FullScreenLoader } from "@/components/loader";
+import { SymptomsService } from "@/services/symptoms";
 import CommonToggle from "./toggle-symptom-item";
 
 interface SymptomBlocksProps {
@@ -31,7 +31,6 @@ export default function SymptomBlocks({
 			error?.response?.data?.message || t("landing-parts.symptom.error"),
 		);
 	}
-
 
 	return (
 		<CommonToggle

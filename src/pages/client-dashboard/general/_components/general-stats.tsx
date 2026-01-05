@@ -1,12 +1,12 @@
-import { Label, Switch } from "@/components";
-import { DoctorStatus } from "@/enums/doctor-status";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { Pen } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { Link, useNavigate } from "react-router-dom";
+import { Label, Switch } from "@/components";
+import { DoctorStatus } from "@/enums/doctor-status";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { AuthCheck } from "../../../../services/auth/check";
 import { AuthService } from "../../../../services/auth/log-in";
 import { useAuthStore } from "../../../../stores/auth-store";

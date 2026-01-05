@@ -1,3 +1,13 @@
+import { CropIcon, Trash2Icon } from "lucide-react";
+import React, { type SyntheticEvent } from "react";
+import type { FileWithPath } from "react-dropzone";
+import { useTranslation } from "react-i18next";
+import ReactCrop, {
+	type Crop,
+	centerCrop,
+	makeAspectCrop,
+	type PixelCrop,
+} from "react-image-crop";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -7,16 +17,6 @@ import {
 	DialogFooter,
 	DialogTrigger,
 } from "@/components/ui/dialog";
-import { CropIcon, Trash2Icon } from "lucide-react";
-import React, { type SyntheticEvent } from "react";
-import type { FileWithPath } from "react-dropzone";
-import { useTranslation } from "react-i18next";
-import ReactCrop, {
-	centerCrop,
-	makeAspectCrop,
-	type Crop,
-	type PixelCrop,
-} from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 
 export type FileWithPreview = FileWithPath & {

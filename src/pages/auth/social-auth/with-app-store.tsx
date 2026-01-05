@@ -38,7 +38,7 @@ const WithAppStore = () => {
 			onClick={() => login()}
 			isComingSoon
 			disabled
->
+		>
 			<AppleIcon width={29} height={29} /> {t("auth.login.loginWithApple")}
 		</Button>
 	);

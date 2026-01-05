@@ -1,7 +1,7 @@
+import { useMutation } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
 import type { IFeedback } from "@/types/_authenticated/feedbacks";
-import { useMutation } from "@tanstack/react-query";
 
 interface IFetchFeedbacks {
 	doctorId: number;

@@ -1,3 +1,15 @@
+import { useQuery } from "@tanstack/react-query";
+import {
+	Copy,
+	Download,
+	Link as LinkIcon,
+	QrCode as QrCodeIcon,
+	Share2,
+} from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -23,18 +35,6 @@ import {
 } from "@/services/_authenticated/depend-link";
 import type { UserInfo } from "@/types/auth-user";
 import { openShareWindow } from "@/utils/share/share-user-info";
-import { useQuery } from "@tanstack/react-query";
-import {
-	Copy,
-	Download,
-	Link as LinkIcon,
-	QrCode as QrCodeIcon,
-	Share2,
-} from "lucide-react";
-import { QRCodeSVG } from "qrcode.react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 
 interface QRCodeShareProps {
 	open: boolean;
@@ -217,7 +217,7 @@ export function QRCodeShare({
 
 		// Create download link
 		const downloadLink = document.createElement("a");
-		const timestamp = new Date().getTime();
+		const timestamp = Date.now();
 		const filename = `plusmed-qr-${userId || "share"}-${timestamp}.png`;
 		downloadLink.download = filename;
 		downloadLink.href = pngUrl;

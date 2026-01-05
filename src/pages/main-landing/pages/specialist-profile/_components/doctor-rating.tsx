@@ -1,14 +1,14 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { Star } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { Card } from "@/components";
 import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/raiting";
 import { cn } from "@/lib/utils";
 import { DoctorsAPI } from "@/services/doctors";
-import { useQueryClient } from "@tanstack/react-query";
-import { Star } from "lucide-react";
-import { useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { useDoctorStore } from "../_store/doctor-store";
 import { ReviewDialog } from "./review-dialog";
 

@@ -1,7 +1,7 @@
-import { cn } from "@/lib/utils";
 import type { Column } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 import { Button } from "../button";
 import {
 	DropdownMenu,

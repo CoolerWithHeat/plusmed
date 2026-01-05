@@ -1,5 +1,11 @@
 /** @format */
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Clock, MailIcon } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import {
 	Button,
 	Checkbox,
@@ -32,12 +38,6 @@ import {
 import { PhoneInput } from "@/components/ui/phone-input";
 import { mapConfig } from "@/config/map-config";
 import { CompanyRegistrationAPI } from "@/services/register-company";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Clock, MailIcon } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { companySchema, type ICompanySchema } from "../schema";
 import { GroupTimePicker } from "./time-picker";
 import FileDropzone from "./upload-certificates";

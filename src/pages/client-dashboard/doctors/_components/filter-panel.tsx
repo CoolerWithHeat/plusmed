@@ -1,3 +1,6 @@
+import { Search } from "lucide-react";
+import { useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	InputGroup,
 	InputGroupAddon,
@@ -6,9 +9,6 @@ import {
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { DoctorsAPI } from "@/services/doctors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
-import { Search } from "lucide-react";
-import { useEffect, useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import { ProfesionRefiner } from "./profesion-refiner";
 import { RefinerDrawer } from "./refiner";
 
