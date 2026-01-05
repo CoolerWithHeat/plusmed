@@ -1,9 +1,9 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn, formatNumberWithSpace } from "@/lib/utils";
-import type { Doctor } from "@/types/doctor";
 import * as Separator from "@radix-ui/react-separator";
 import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { cn, formatNumberWithSpace } from "@/lib/utils";
+import type { Doctor } from "@/types/doctor";
 import { Button } from "../ui/button";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {

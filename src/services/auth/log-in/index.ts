@@ -1,5 +1,5 @@
-import type { UserInfo } from "@/types/auth-user";
 import { useMutation } from "@tanstack/react-query";
+import type { UserInfo } from "@/types/auth-user";
 import type { GlobalRoleEnum } from "../../../enums/roles";
 import { apiConfig } from "../../axios";
 

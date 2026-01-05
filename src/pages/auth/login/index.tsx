@@ -130,7 +130,7 @@ export default function LoginPage() {
 
 				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
 					toast.success(result?.message || t("auth.login.deviceNotVerified"));
-					
+
 					navigate("/auth/verify-sms");
 				}
 			}

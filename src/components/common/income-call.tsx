@@ -1,4 +1,3 @@
-import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
 import { PhoneIcon, VideoIcon } from "lucide-react";
 import {
 	type Dispatch,
@@ -13,6 +12,7 @@ import {
 	formatPhoneNumberIntl,
 	isValidPhoneNumber,
 } from "react-phone-number-input";
+import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { cn } from "../../lib/utils";

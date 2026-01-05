@@ -1,3 +1,4 @@
+import { useMutation } from "@tanstack/react-query";
 import type { StatusCodeEnum } from "@/enums/status-code";
 import { apiConfig } from "@/services/axios";
 import type {
@@ -5,7 +6,6 @@ import type {
 	UpdateUserChangeParams,
 } from "@/types/_authenticated/settings";
 import type { UserInfo } from "@/types/auth-user";
-import { useMutation } from "@tanstack/react-query";
 
 export interface IUpdateAccount {
 	status: number;

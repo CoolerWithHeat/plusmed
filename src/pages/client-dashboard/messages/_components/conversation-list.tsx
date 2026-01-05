@@ -1,18 +1,17 @@
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";
-import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
-import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 interface ConversationListProps {
 	conversations: ConversationItemType[];
 	activeId?: string | null;
 	onSelect?: (id: string) => void;
-	isOpenChatList: boolean,
-	setOpenChatList: () => void
+	isOpenChatList: boolean;
+	setOpenChatList: () => void;
 }
 
 type TabValue = "all" | "unread";
@@ -22,10 +21,12 @@ export function ConversationList({
 	activeId,
 	onSelect,
 	isOpenChatList,
-	setOpenChatList
+	setOpenChatList,
 }: ConversationListProps) {
 	const { t } = useTranslation();
-	const { auth: { user } } = useAuthStore();
+	const {
+		auth: { user },
+	} = useAuthStore();
 
 	const [activeTab, setActiveTab] = useState<TabValue>("all");
 
@@ -96,10 +97,17 @@ export function ConversationList({
 						<h1 className="text-xl font-bold text-foreground">
 							{t("dashboard.messages.conversations")}
 						</h1>
-						<Button role="button" className="block md:hidden p-2" variant={"ghost"} onClick={() => setOpenChatList()}>
-							{
-								isOpenChatList ? <PanelLeftOpen size={20} className="text-foreground" /> : <PanelRightOpen size={20} className="text-foreground" />
-							}
+						<Button
+							role="button"
+							className="block md:hidden p-2"
+							variant={"ghost"}
+							onClick={() => setOpenChatList()}
+						>
+							{isOpenChatList ? (
+								<PanelLeftOpen size={20} className="text-foreground" />
+							) : (
+								<PanelRightOpen size={20} className="text-foreground" />
+							)}
 						</Button>
 					</div>
 				</div>

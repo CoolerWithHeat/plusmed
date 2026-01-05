@@ -1,4 +1,11 @@
 import {
+	BanIcon,
+	CircleDollarSign,
+	EllipsisVertical,
+	Shield,
+} from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
 	Button,
 	Dialog,
 	DialogContent,
@@ -9,13 +16,6 @@ import {
 } from "@/components";
 import { cn } from "@/lib/utils";
 import { ConfirmationStep } from "@/pages/main-landing/pages/specialist-profile/_components/appointment-steps";
-import {
-	BanIcon,
-	CircleDollarSign,
-	EllipsisVertical,
-	Shield,
-} from "lucide-react";
-import { useTranslation } from "react-i18next";
 
 export const ChatActions = () => {
 	const { t } = useTranslation();

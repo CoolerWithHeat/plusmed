@@ -1,3 +1,7 @@
+import { Share1Icon } from "@radix-ui/react-icons";
+import { X } from "lucide-react";
+import { type FC, memo, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Logo } from "@/components/common/logo";
 import { QRCodeShare } from "@/components/share-qrcode";
 import { Button } from "@/components/ui/button";
@@ -9,10 +13,6 @@ import { useAuthStore } from "@/stores/auth-store";
 import { useSidebar } from "@/stores/sidebar-store";
 import type { UserInfo } from "@/types/auth-user";
 import { checkingRoutesByRoute } from "@/utils/checking-route-by-role";
-import { Share1Icon } from "@radix-ui/react-icons";
-import { X } from "lucide-react";
-import { type FC, memo, useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { sidebarData } from "../data/sidebar-data";
 import { RenderItems } from "./sidebar-render-items";
 

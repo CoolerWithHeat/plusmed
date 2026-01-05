@@ -1,6 +1,6 @@
-import { useFormatBytes } from "@/hooks/use-format-bytes";
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useFormatBytes } from "@/hooks/use-format-bytes";
 import { Button } from "../button";
 import { Card } from "../card";
 import { FileIcon } from "./file-icon";

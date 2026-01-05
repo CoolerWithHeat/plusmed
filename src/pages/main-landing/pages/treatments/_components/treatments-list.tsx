@@ -1,28 +1,24 @@
+import { ChevronUp } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { TreatmentsService } from "@/services/treatments";
-import { ChevronUp } from "lucide-react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 
 interface TreatmentListProps {
 	selectedLetter: string;
 }
 
-const {useFetchTreatmentsList} = new TreatmentsService()
+const { useFetchTreatmentsList } = new TreatmentsService();
 
 const VISIBLE_LINKS_COUNT = 8;
 
 export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
-	const {
-		data: treatments,
-		isLoading,
-		error,
-	} = useFetchTreatmentsList();
+	const { data: treatments, isLoading, error } = useFetchTreatmentsList();
 	const { t } = useTranslation();
 
 	const [expandedLetter, setExpandedLetter] = useState<string | null>(null);
@@ -40,15 +36,15 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 	if (selectedLetter !== "all" && selectedLetter.length === 1) {
 		// Find the specific treatment for this letter
 		const treatmentForLetter = treatments.find(
-			(treatment) => treatment.letter === selectedLetter
+			(treatment) => treatment.letter === selectedLetter,
 		);
-		
+
 		if (!treatmentForLetter) {
 			return <p>Нет данных для буквы {selectedLetter}</p>;
 		}
 
 		const links = treatmentForLetter.links || [];
-		
+
 		return (
 			<div className="">
 				<h4 className="font-semibold text-lg mb-2">{selectedLetter}</h4>
@@ -57,9 +53,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 					{links.length > 0 ? (
 						links.map((link) => (
 							<li key={link.slug} className="text-blue-500 text-base hover:underline">
-								<Link to={`/treatments/${link.slug}`}>
-									{link.title}
-								</Link>
+								<Link to={`/treatments/${link.slug}`}>{link.title}</Link>
 							</li>
 						))
 					) : (
@@ -125,8 +119,8 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 							<ul className="space-y-1">
 								{visibleLinks.map((link: { slug: string; title: string }) => (
 									<li key={link.slug}>
-										<Link 
-											to={`/treatments/${link.slug}`} 
+										<Link
+											to={`/treatments/${link.slug}`}
 											className="text-blue-500 text-base hover:underline"
 										>
 											{link.title}

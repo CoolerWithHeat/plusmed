@@ -94,12 +94,12 @@ export const Navbar = () => {
 	// Helper function to find active route
 	const findActiveRoute = () => {
 		if (location.pathname === "/") return "/";
-		
+
 		// Find the first route that matches the beginning of the path
-		const activeRoute = routeList.find(route => 
-			route.href !== "/" && location.pathname.startsWith(route.href)
+		const activeRoute = routeList.find(
+			(route) => route.href !== "/" && location.pathname.startsWith(route.href),
 		);
-		
+
 		return activeRoute?.href || "";
 	};
 
@@ -180,7 +180,7 @@ export const Navbar = () => {
 					<nav className="hidden xl:flex gap-2">
 						{routeList.map((route: RouteProps) => {
 							const isActive = isRouteActive(route.href);
-							
+
 							return (
 								<motion.div
 									key={route.label}
@@ -214,15 +214,12 @@ export const Navbar = () => {
 									>
 										<span className="relative z-20 inline-block">{route.label}</span>
 
-										{(isActive ||
-											activeIndex.pointerActivatedIdx === route.href) && (
+										{(isActive || activeIndex.pointerActivatedIdx === route.href) && (
 											<motion.div
 												layoutId="active"
 												className={cn(
 													"absolute inset-[-4px] rounded-md text-white",
-													isActive
-														? "bg-[hsl(0,0%,93%)]"
-														: "bg-[hsl(0,0%,93%)]",
+													isActive ? "bg-[hsl(0,0%,93%)]" : "bg-[hsl(0,0%,93%)]",
 													"dark:bg-[hsl(0,0%,14%)]",
 												)}
 												style={{ zIndex: 10 }}

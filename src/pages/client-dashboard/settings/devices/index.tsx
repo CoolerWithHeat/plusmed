@@ -1,12 +1,12 @@
-import { Card } from "@/components";
-import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { DevicesService } from "@/services/_authenticated/devices";
-import type { IDevice } from "@/types/_authenticated/devices";
 import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { Globe, Monitor, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { Card } from "@/components";
+import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
+import { DevicesService } from "@/services/_authenticated/devices";
+import type { IDevice } from "@/types/_authenticated/devices";
 import { ContentSection } from "../_components/content-section";
 
 const { useFetchDevices, useDeleteTrustedDevice } = new DevicesService();

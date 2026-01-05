@@ -1,6 +1,6 @@
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "@/services/axios";
 import type { IAppointment } from "@/types/_authenticated/appointment";
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 interface IAppointmentParams {
 	status: string;

@@ -1,6 +1,6 @@
+import { createContext, useContext, useEffect, useState } from "react";
 import { fonts } from "@/config/fonts";
 import { getCookie, removeCookie, setCookie } from "@/lib/cookies";
-import { createContext, useContext, useEffect, useState } from "react";
 
 type Font = (typeof fonts)[number];
 

@@ -10,7 +10,7 @@ export interface MessengerService {
 		id: string | number,
 		data: Partial<ConversationItem>,
 	) => Promise<number | Error>;
-	deleteDatabase: () => Promise<void | Error>;
+	deleteDatabase: () => Promise<undefined | Error>;
 }
 
 export default function createMessengerService(): MessengerService {
@@ -47,7 +47,7 @@ export default function createMessengerService(): MessengerService {
 		}
 	};
 
-	const deleteDatabase = async (): Promise<void | Error> => {
+	const deleteDatabase = async (): Promise<undefined | Error> => {
 		try {
 			return await db.delete();
 		} catch (error) {

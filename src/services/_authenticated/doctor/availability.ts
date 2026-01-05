@@ -1,7 +1,7 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type { Days } from "@/enums/days";
 import { apiConfig } from "@/services/axios";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export interface DoctorAvailability {
 	availableTimeSlots: string[];
@@ -11,7 +11,7 @@ export interface DoctorAvailability {
 }
 
 export interface AddDoctorAvailabilityParams {
-	availableDates: string[]; 
+	availableDates: string[];
 }
 
 export interface DeleteDoctorAvailabilityParams {
@@ -23,11 +23,10 @@ export class DoctorAvailabilityService {
 	public static async getDoctorAvailability(
 		doctorId: string,
 		date: string,
-	): Promise<ApiResponse<DoctorAvailability>> {
-		const response = await apiConfig.get<ApiResponse<DoctorAvailability>>(
+	): Promise<Array<DoctorAvailability>> {
+		const response = await apiConfig.get<Array<DoctorAvailability>>(
 			`/patient/availability`,
-			{params: { doctorId, date }},
-			
+			{ params: { doctorId, date } },
 		);
 		return response.data;
 	}
@@ -65,8 +64,8 @@ export class DoctorAvailabilityService {
 	}
 
 	// Hooks
-	public 	useGetDoctorAvailability(doctorId: string, date: string) {
-		return useQuery({
+	public useGetDoctorAvailability(doctorId: string, date: string) {
+		return useQuery<Array<DoctorAvailability>>({
 			queryKey: ["doctor-availability-edit", doctorId, date],
 			queryFn: () =>
 				DoctorAvailabilityService.getDoctorAvailability(doctorId, date),

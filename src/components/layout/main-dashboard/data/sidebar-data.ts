@@ -1,9 +1,3 @@
-import Balance from "@/components/icons/dashboard/balance";
-import DoctorIcon from "@/components/icons/dashboard/doctor";
-import DocumentsIcon from "@/components/icons/dashboard/documents";
-import DashboardGeneralIcon from "@/components/icons/dashboard/general";
-import MyPatientsIcon from "@/components/icons/dashboard/patients";
-import RecipeIcon from "@/components/icons/dashboard/recipe";
 import { CalendarIcon } from "@radix-ui/react-icons";
 import type { TFunction } from "i18next";
 import {
@@ -12,6 +6,12 @@ import {
 	MessageSquareMore,
 	Settings,
 } from "lucide-react";
+import Balance from "@/components/icons/dashboard/balance";
+import DoctorIcon from "@/components/icons/dashboard/doctor";
+import DocumentsIcon from "@/components/icons/dashboard/documents";
+import DashboardGeneralIcon from "@/components/icons/dashboard/general";
+import MyPatientsIcon from "@/components/icons/dashboard/patients";
+import RecipeIcon from "@/components/icons/dashboard/recipe";
 import type { BaseNavItem } from "../nav-item";
 
 export const sidebarData = (t: TFunction): BaseNavItem[] => {
