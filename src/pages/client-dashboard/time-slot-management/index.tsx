@@ -1,13 +1,15 @@
 /** biome-ignore-all lint/suspicious/useIterableCallbackReturn: <explanation> */
 import { addDays, format } from "date-fns";
-import { ru } from "date-fns/locale";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+import { Separator } from "@/components";
+import { H3 } from "@/components/typography";
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
 import { Card } from "@/components/ui/card";
 import { TIME_SLOTS } from "@/constants/time-slots";
+import { useLocale } from "@/hooks/use-locale";
 import { DoctorAvailabilityService } from "@/services/_authenticated/doctor/availability";
 import { useAuthStore } from "@/stores/auth-store";
 import { BulkActionButtons } from "./_components/bulk-actions";
@@ -31,7 +33,9 @@ export default function TimeSlotManagement() {
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
   const [availableSlots, setAvailableSlots] = useState<string[]>([]);
   const [previousDaySlots, setPreviousDaySlots] = useState<string[]>([]);
-  const [showPreviousDayOption, setShowPreviousDayOption] = useState(false);
+  const [_showPreviousDayOption, setShowPreviousDayOption] = useState(false);
+
+  const { currentLocale } = useLocale();
 
   const doctorId = String(user?.id ?? "");
   const doctorName = user?.fullName;
@@ -215,55 +219,71 @@ export default function TimeSlotManagement() {
   );
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="space-y-5">
       {/* Header */}
-      <div className="space-y-2">
-        <h1 className="text-3xl md:text-4xl font-bold text-balance">
-          {t("time-slot-management.title")}
-        </h1>
-        {doctorName && (
-          <div className="flex items-center gap-2">
-            <span className="text-muted-foreground">
-              {t("time-slot-management.doctor")}:
-            </span>
-            <Badge variant="secondary" className="text-sm">
-              {doctorName}
-            </Badge>
-          </div>
-        )}
+
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="space-y-1">
+          <H3 className="font-bold text-start">
+            {t("time-slot-management.title")}
+          </H3>
+          {doctorName && (
+            <div className="flex items-center gap-2">
+              <span className="text-muted-foreground">
+                {t("time-slot-management.doctor")}:
+              </span>
+              <Badge variant="secondary" className="text-sm">
+                {doctorName}
+              </Badge>
+            </div>
+          )}
+        </div>
+
+        {/* Bulk Action Buttons */}
+        <BulkActionButtons
+          onSave={handleSave}
+          onDelete={handleDelete}
+          slotsToSaveCount={slotsToSave.length}
+          slotsToDeleteCount={slotsToDelete.length}
+          isSaving={isSaving}
+          isDeleting={isDeleting}
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Calendar Sidebar */}
         <div className="lg:col-span-1">
           <Card className="p-4 border-0 shadow-md">
-            <Calendar
-              mode="single"
-              selected={date}
-              onSelect={setDate}
-              locale={ru}
-              disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
-              className="w-full"
-            />
-            {date && (
-              <div className="mt-4 p-3 bg-muted rounded-lg text-sm">
-                <p className="font-medium">
-                  {format(date, "EEEE, MMMM d", { locale: ru })}
-                </p>
-              </div>
-            )}
+            <div>
+              <Calendar
+                mode="single"
+                selected={date}
+                onSelect={setDate}
+                locale={currentLocale}
+                disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
+                className="w-full"
+              />
+              {date && (
+                <div className="mt-4 p-3 bg-muted rounded-lg text-sm">
+                  <p className="font-medium">
+                    {format(date, "EEEE, MMMM d", { locale: currentLocale })}
+                  </p>
+                </div>
+              )}
+            </div>
+            <Separator />
+            <div>
+              <ScheduleStats
+                totalSlots={TIME_SLOTS.length}
+                availableCount={availableSlots.length}
+                selectedCount={selectedSlots.length}
+              />
+            </div>
           </Card>
         </div>
 
         {/* Main Content */}
         <div className="lg:col-span-3 space-y-6">
-          {/* Stats */}
-          <ScheduleStats
-            totalSlots={TIME_SLOTS.length}
-            availableCount={availableSlots.length}
-            selectedCount={selectedSlots.length}
-          />
-
           {/* Quick Select Buttons */}
           <QuickSelectButtons
             onQuickSelect={handleQuickSelect}
@@ -278,16 +298,6 @@ export default function TimeSlotManagement() {
             availableSlots={availableSlots}
             onSlotClick={handleSlotClick}
             isLoading={isLoading}
-          />
-
-          {/* Bulk Action Buttons */}
-          <BulkActionButtons
-            onSave={handleSave}
-            onDelete={handleDelete}
-            slotsToSaveCount={slotsToSave.length}
-            slotsToDeleteCount={slotsToDelete.length}
-            isSaving={isSaving}
-            isDeleting={isDeleting}
           />
         </div>
       </div>
