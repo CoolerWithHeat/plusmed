@@ -109,7 +109,7 @@ export function PaymentCard({ card, onTopUp }: PaymentCardProps) {
 	const { t } = useTranslation();
 	const { copyToClipboard, isCopied } = useClipboard();
 
-	const imageURL = getCardsImagePath(card?.image);
+	const imageURL = getCardsImagePath(card?.image as string);
 
 	return (
 		<div

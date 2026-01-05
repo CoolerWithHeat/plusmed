@@ -23,6 +23,15 @@ export interface IDocument {
 	message?: string;
 }
 
+export interface IPatientDocument {
+	description?: string;
+	patientDocumentId?: number;
+	fileUrl?: string;
+	imageThumbnailUrl?: string;
+	documentName?: string;
+	message?: string;
+}
+
 export interface IDocumentsCatchingResponse {
 	documents: Array<IDocument> | [];
 	total: number;

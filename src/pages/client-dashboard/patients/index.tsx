@@ -46,6 +46,7 @@ export default function PatientsPage() {
 		() => data?.appointmentResponses || [],
 		[data],
 	);
+	console.log(allPatients, "allPatients");
 
 	const navigation = useNavigate();
 
@@ -180,7 +181,9 @@ export default function PatientsPage() {
 						columns={columns}
 						data={patients}
 						onRowClick={(row) =>
-							navigation(`/dashboard/my-patients/${row.patientId}`)
+							navigation(`/dashboard/my-patients/${row.patientId}`, {
+								state: { mobileNumber: row.mobileNumber },
+							})
 						}
 						isLoading={isPending}
 						empty={{

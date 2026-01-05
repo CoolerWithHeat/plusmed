@@ -24,9 +24,7 @@ export function ConversationList({
 	setOpenChatList,
 }: ConversationListProps) {
 	const { t } = useTranslation();
-	const {
-		auth: { user },
-	} = useAuthStore();
+	const { auth: { user } } = useAuthStore();
 
 	const [activeTab, setActiveTab] = useState<TabValue>("all");
 
