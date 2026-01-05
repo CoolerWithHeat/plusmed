@@ -1042,6 +1042,12 @@
           "filterDesc": "Bu amalni ommaviy fikrlarni ko'rish uchun belgilang"
         },
         "sameDrugs": "O'xshash dorilar",
+        "no-drugs": "Dorilar topilmadi",
+        "no-drugs-description": "Ushbu toifada hozircha dorilar mavjud emas yoki qidiruv mezonlariga mos keladigan dorilar topilmadi",
+        "no-similar-drugs": "O'xshash dorilar topilmadi",
+        "no-similar-drugs-description": "Ushbu toifada o'xshash dorilar mavjud emas",
+        "no-new-drugs": "Yangi dorilar topilmadi",
+        "no-new-drugs-description": "Hozircha yangi dorilar qo'shilmagan",
         "instruction": "Qo'llanma",
         "alerts": {
           "warning": {
@@ -1055,12 +1061,11 @@
       "open-button": "Barchasi",
       "close-button": "Yopish"
     },
-    "treatment":{
-      "specialties-title":"Shifokor mutaxassisliklari",
-      "doctors":"Shifokorlar",
-      "no-doctors":"Shifokorlar topilmadi",
-      "loading":"Yuklanmoqda..."
-
+    "treatment": {
+      "specialties-title": "Shifokor mutaxassisliklari",
+      "doctors": "Shifokorlar",
+      "no-doctors": "Shifokorlar topilmadi",
+      "loading": "Yuklanmoqda..."
     },
     "symptom": {
       "open-button": "Barchasi",
@@ -1334,6 +1339,10 @@
         "CANCELLED": "Bekor qilingan",
         "IN_PROGRESS": "Jarayonda"
       }
+    },
+    "myDoctors": {
+      "no-doctors": "Shifokorlar topilmadi",
+      "no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi"
     },
     "myDocuments": {
       "documentName": "Hujjat nomi",

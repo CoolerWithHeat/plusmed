@@ -1041,6 +1041,12 @@
           "filterDesc": "Enable this action to view public feedbacks"
         },
         "sameDrugs": "Same drugs",
+        "no-drugs": "No medicines found",
+        "no-drugs-description": "There are no medicines in this category yet or no medicines match your search criteria",
+        "no-similar-drugs": "No similar medicines found",
+        "no-similar-drugs-description": "There are no similar medicines in this category",
+        "no-new-drugs": "No new medicines found",
+        "no-new-drugs-description": "No new medicines have been added yet",
         "instruction": "Instructions",
         "alerts": {
           "warning": {
@@ -1054,11 +1060,11 @@
       "open-button": "All",
       "close-button": "Close"
     },
-    "treatment":{
-      "specialties-title":"Doctor Specialties",
-      "doctors":"Doctors",
-      "no-doctors":"No doctors found",
-      "loading":"Loading..."
+    "treatment": {
+      "specialties-title": "Doctor Specialties",
+      "doctors": "Doctors",
+      "no-doctors": "No doctors found",
+      "loading": "Loading..."
     },
     "symptom": {
       "open-button": "All",
@@ -1368,6 +1374,10 @@
       "empty_title": "No comments found.",
       "empty_description": "You don't have any comments yet.",
       "public_feedbacks": "Public Feedbacks"
+    },
+    "myDoctors": {
+      "no-doctors": "No doctors found",
+      "no-doctors-description": "You don't have any doctors yet or no doctors match your search criteria"
     },
     "myDocuments": {
       "documentName": "Document Name",
