@@ -7,7 +7,15 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+<<<<<<< HEAD
 import { TreatmentsService } from "@/services/treatments";
+=======
+import { TreatmentsService, type TreatmentLink } from "@/services/treatments";
+import { ChevronUp } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+>>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
 
 interface TreatmentListProps {
 	selectedLetter: string;
@@ -23,9 +31,9 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 
 	const [expandedLetter, setExpandedLetter] = useState<string | null>(null);
 
-	if (isLoading) return <p>Загрузка...</p>;
-	if (error) return <p>Ошибка: {(error as Error).message}</p>;
-	if (!treatments || treatments.length === 0) return <p>Лечений нет</p>;
+	if (isLoading) return <p>{t("landing-parts.treatment.loading") || "Загрузка..."}</p>;
+	if (error) return <p>{t("landing-parts.treatment.error") || "Ошибка"}: {(error as Error).message}</p>;
+	if (!treatments || treatments.length === 0) return <p>{t("landing-parts.treatment.noTreatments") || "Лечений нет"}</p>;
 
 	const filteredTreatments =
 		selectedLetter === "all"
@@ -40,7 +48,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 		);
 
 		if (!treatmentForLetter) {
-			return <p>Нет данных для буквы {selectedLetter}</p>;
+			return <p>{t("landing-parts.treatment.no-data-for-letter") || "Нет данных для буквы"} {selectedLetter}</p>;
 		}
 
 		const links = treatmentForLetter.links || [];
@@ -51,13 +59,19 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 
 				<ul className="space-y-1 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 					{links.length > 0 ? (
-						links.map((link) => (
+						links.map((link: TreatmentLink) => (
 							<li key={link.slug} className="text-blue-500 text-base hover:underline">
+<<<<<<< HEAD
 								<Link to={`/treatments/${link.slug}`}>{link.title}</Link>
+=======
+								<Link to={`/treatments/${link.slug}`}>
+									{link.label || link.title}
+								</Link>
+>>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
 							</li>
 						))
 					) : (
-						<li>Нет ссылок</li>
+						<li>{t("landing-parts.treatment.no-links") || "Нет ссылок"}</li>
 					)}
 				</ul>
 			</div>
@@ -82,48 +96,54 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 							<div className="flex justify-between mr-4">
 								<h4 className="font-semibold text-lg">{treatment.letter}</h4>
 								{links.length > VISIBLE_LINKS_COUNT && (
-									<button
-										type="button"
-										className="text-base font-semibold mt-1"
-										onClick={() =>
-											setExpandedLetter(isExpanded ? null : treatment.letter)
-										}
-									>
+									<div className="text-base font-semibold mt-1">
 										{isExpanded ? (
 											<Tooltip>
 												<TooltipTrigger asChild>
-													<button type="button" className="ml-2">
+													<button
+														type="button"
+														className="ml-2"
+														onClick={() =>
+															setExpandedLetter(isExpanded ? null : treatment.letter)
+														}
+													>
 														<ChevronUp className="text-primary" />
 													</button>
 												</TooltipTrigger>
 												<TooltipContent>
-													<p> {t("landing-parts.treatments.close-button")}</p>
+													<p> {t("landing-parts.treatment.close-button") || "Скрыть"}</p>
 												</TooltipContent>
 											</Tooltip>
 										) : (
 											<Tooltip>
-												<TooltipTrigger asChild className="flex gap-1">
-													<button type="button" className="ml-2">
+												<TooltipTrigger asChild>
+													<button
+														type="button"
+														className="flex gap-1 ml-2"
+														onClick={() =>
+															setExpandedLetter(isExpanded ? null : treatment.letter)
+														}
+													>
 														<ChevronUp className="" /> ({hiddenCount})
 													</button>
 												</TooltipTrigger>
 												<TooltipContent>
-													<p> {t("landing-parts.treatments.open-button")}</p>
+													<p> {t("landing-parts.treatment.open-button") || "Показать больше"}</p>
 												</TooltipContent>
 											</Tooltip>
 										)}
-									</button>
+									</div>
 								)}
 							</div>
 
 							<ul className="space-y-1">
-								{visibleLinks.map((link: { slug: string; title: string }) => (
+								{visibleLinks.map((link: TreatmentLink) => (
 									<li key={link.slug}>
 										<Link
 											to={`/treatments/${link.slug}`}
 											className="text-blue-500 text-base hover:underline"
 										>
-											{link.title}
+											{link.label || link.title}
 										</Link>
 									</li>
 								))}

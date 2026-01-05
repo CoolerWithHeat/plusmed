@@ -87,6 +87,11 @@ const SettingsAppearancePage = lazy(
 const SettingsNotificationsPage = lazy(
 	() => import("@/pages/client-dashboard/settings/notifications"),
 );
+
+const Consultation = lazy(
+	() => import("@/pages/client-dashboard/consultation"),
+);
+
 const SettingsDisplayPage = lazy(
 	() => import("@/pages/client-dashboard/settings/display"),
 );
@@ -414,6 +419,14 @@ export const applicationRoutes: RouteConfig[] = [
 		path: "/dashboard/my-patients/:patientId",
 		element: <PatientInfoPage />,
 		roles: ["doctor", "admin"],
+		requiresAuth: true,
+		layout: "dashboard",
+	},
+
+	{
+		path: "/doctor/consultation",
+		element: <Consultation />,
+		roles: ["doctor", "admin", "patient"],
 		requiresAuth: true,
 		layout: "dashboard",
 	},

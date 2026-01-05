@@ -108,7 +108,8 @@
   },
   "breadcrumbs": {
     "home": "Bosh sahifa",
-    "symptoms": "Alomatlar"
+    "symptoms": "Alomatlar",
+    "treatments": "Muolajalar"
   },
   "chatAssistant": {
     "title": "Plusmed yordamchisi",
@@ -1053,6 +1054,13 @@
     "treatments": {
       "open-button": "Barchasi",
       "close-button": "Yopish"
+    },
+    "treatment":{
+      "specialties-title":"Shifokor mutaxassisliklari",
+      "doctors":"Shifokorlar",
+      "no-doctors":"Shifokorlar topilmadi",
+      "loading":"Yuklanmoqda..."
+
     },
     "symptom": {
       "open-button": "Barchasi",

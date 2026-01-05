@@ -28,6 +28,8 @@ export default function CallPopup({
 }: Props) {
 	const modalRef = useRef<HTMLDivElement>(null);
 	const [callStarted, setCallStarted] = useState(false);
+	const { setIsCalling } = useCallStartStore();
+
 	const dragState = useRef({
 		isDragging: false,
 		startX: 0,
@@ -132,6 +134,7 @@ export default function CallPopup({
 			destination: `/encounter`,
 			body: content,
 		});
+		setIsCalling(false);
 	};
 
 	return (

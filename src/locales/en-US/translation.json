@@ -107,7 +107,8 @@
   },
   "breadcrumbs": {
     "home": "Home",
-    "symptoms": "Symptoms"
+    "symptoms": "Symptoms",
+    "treatments": "Treatments"
   },
 
   "general-roles": {
@@ -1052,6 +1053,12 @@
     "treatments": {
       "open-button": "All",
       "close-button": "Close"
+    },
+    "treatment":{
+      "specialties-title":"Doctor Specialties",
+      "doctors":"Doctors",
+      "no-doctors":"No doctors found",
+      "loading":"Loading..."
     },
     "symptom": {
       "open-button": "All",
