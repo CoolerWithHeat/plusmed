@@ -1,8 +1,8 @@
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse, PaginatedResponse } from "@/api-response";
 import type { Doctor, GetDoctorsResponse } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import { getAuthToken } from "@/utils/token-service";
-import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "../axios";
 
 interface IFetchDoctorsBySearchParams {

@@ -1,4 +1,3 @@
-import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { Copy, Phone, Star, X } from "lucide-react";
@@ -7,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
+import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
 import { LANGUAGES } from "../../../constants/locale";
 import { CallProviders, CallTypes } from "../../../enums/call-types";
 import { StatusCodeEnum } from "../../../enums/status-code";

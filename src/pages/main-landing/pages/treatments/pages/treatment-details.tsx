@@ -110,6 +110,12 @@ export default function TreatmentDetails() {
 	const isLoading = loadingTreatment || loadingCategories || isLoadingDoctors;
 
 	return (
+<<<<<<< HEAD
+		<PageWrapper className="py-10">
+			<div className="container mx-auto">
+				<H2 className="text-2xl font-bold mb-4 border-none">Treatment Details</H2>
+				<p>This is the treatment details page.</p>
+=======
 		<PageWrapper className="container mx-auto py-8 space-y-6">
 			{/* Breadcrumbs */}
 			<Breadcrumb>
@@ -188,6 +194,7 @@ export default function TreatmentDetails() {
 						<RatePagination total={totalElements} />
 					</>
 				)}
+>>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
 			</div>
 		</PageWrapper>
 	);

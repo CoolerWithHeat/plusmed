@@ -1,3 +1,9 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FileXCorner, Plus } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
 	Button,
 	Form,
@@ -20,12 +26,6 @@ import {
 } from "@/components/ui/file-upload/drop-zone";
 import { queryClient } from "@/providers/global-provider";
 import { DocumentsApi, type IDocument } from "@/services/documents";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { FileXCorner, Plus } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { H2 } from "../../../components/typography";
 import {
 	DocumentSchema,

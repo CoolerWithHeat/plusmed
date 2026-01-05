@@ -1,7 +1,7 @@
-import { inputVariants } from "@/lib/helpers/input-variants";
-import { cn } from "@/lib/utils";
 import type { VariantProps } from "class-variance-authority";
 import * as React from "react";
+import { inputVariants } from "@/lib/helpers/input-variants";
+import { cn } from "@/lib/utils";
 
 export interface InputProps
 	extends React.InputHTMLAttributes<HTMLInputElement>,

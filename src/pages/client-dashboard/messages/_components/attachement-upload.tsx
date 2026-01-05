@@ -1,12 +1,12 @@
+import { Paperclip } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
 	Dropzone,
 	DropzoneContent,
 	DropzoneEmptyState,
 } from "@/components/ui/file-upload/drop-zone";
-import { Paperclip } from "lucide-react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import {
 	Button,
 	Dialog,

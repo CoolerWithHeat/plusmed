@@ -1,28 +1,28 @@
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 export function ForbiddenError() {
-  const navigate = useNavigate();
-  const { t } = useTranslation();
+	const navigate = useNavigate();
+	const { t } = useTranslation();
 
-  return (
-    <div className="h-svh">
-      <div className="m-auto flex h-full w-full flex-col items-center justify-center gap-2">
-        <h1 className="text-[7rem] leading-tight font-bold">403</h1>
-        <span className="font-medium">{t("errors.forbidden.title")}</span>
-        <p className="text-muted-foreground text-center">
-          {t("errors.forbidden.description")}
-        </p>
-        <div className="mt-6 flex gap-4">
-          <Button variant="outline" onClick={() => navigate(-1)}>
-            {t("errors.forbidden.goBack")}
-          </Button>
-          <Button onClick={() => navigate("/")}>
-            {t("errors.forbidden.backToHome")}
-          </Button>
-        </div>
-      </div>
-    </div>
-  );
+	return (
+		<div className="h-svh">
+			<div className="m-auto flex h-full w-full flex-col items-center justify-center gap-2">
+				<h1 className="text-[7rem] leading-tight font-bold">403</h1>
+				<span className="font-medium">{t("errors.forbidden.title")}</span>
+				<p className="text-muted-foreground text-center">
+					{t("errors.forbidden.description")}
+				</p>
+				<div className="mt-6 flex gap-4">
+					<Button variant="outline" onClick={() => navigate(-1)}>
+						{t("errors.forbidden.goBack")}
+					</Button>
+					<Button onClick={() => navigate("/")}>
+						{t("errors.forbidden.backToHome")}
+					</Button>
+				</div>
+			</div>
+		</div>
+	);
 }

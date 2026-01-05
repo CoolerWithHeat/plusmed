@@ -1,11 +1,3 @@
-import { FullScreenLoader } from "@/components/loader";
-import {
-	type DataTableProps,
-	type ExtendedColumnDef,
-	type FixedColType,
-	getCommonPinningStyles,
-} from "@/components/types/data-table";
-import { cn } from "@/lib/utils";
 import {
 	type ColumnFiltersState,
 	flexRender,
@@ -21,6 +13,14 @@ import {
 	type VisibilityState,
 } from "@tanstack/react-table";
 import React, { type JSX, useState } from "react";
+import { FullScreenLoader } from "@/components/loader";
+import {
+	type DataTableProps,
+	type ExtendedColumnDef,
+	type FixedColType,
+	getCommonPinningStyles,
+} from "@/components/types/data-table";
+import { cn } from "@/lib/utils";
 import {
 	Table,
 	TableBody,

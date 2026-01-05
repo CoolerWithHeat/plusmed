@@ -1,10 +1,10 @@
+import { useTranslation } from "react-i18next";
 import AccessibilityIcon from "@/components/icons/accessibility";
 import BmiIcon from "@/components/icons/bmi";
 import CardiogramIcon from "@/components/icons/cardiogram";
 import RuleIcon from "@/components/icons/rule-icon";
 import ScaleIcon from "@/components/icons/scale";
 import { UserEnumMensurements } from "@/enums/user-info-meansurements";
-import { useTranslation } from "react-i18next";
 
 interface UserInfo {
 	height: string; // cm

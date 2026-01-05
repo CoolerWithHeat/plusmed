@@ -1,7 +1,11 @@
+<<<<<<< HEAD
+=======
 import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
+>>>>>>> 94a6582d93982378b3211368ba010d9cbd40db7f
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";

@@ -1,7 +1,7 @@
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
 import type { IDevice } from "@/types/_authenticated/devices";
-import { useMutation, useQuery } from "@tanstack/react-query";
 
 export class DevicesService {
 	public static async getDevices(): Promise<ApiResponse<IDevice[]>> {

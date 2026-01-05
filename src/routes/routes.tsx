@@ -1,6 +1,6 @@
+import { lazy } from "react";
 import type { RouteConfig } from "@/config/configure-route";
 import ComponentsView from "@/pages/components/view";
-import { lazy } from "react";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));

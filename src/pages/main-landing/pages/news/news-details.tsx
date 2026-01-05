@@ -1,3 +1,7 @@
+import { MoveRight } from "lucide-react";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -7,10 +11,6 @@ import {
 import PageWrapper from "@/components/common/page-wrapper";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { NewsAPI } from "@/services/news";
-import { MoveRight } from "lucide-react";
-import { useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
 
 const { useGetNewsList } = new NewsAPI();
 

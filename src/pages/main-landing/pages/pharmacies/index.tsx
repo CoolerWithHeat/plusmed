@@ -1,3 +1,7 @@
+import { AxiosError } from "axios";
+import { MoveRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -10,10 +14,6 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { PharmaciesAPI } from "@/services/pharmacies";
-import { AxiosError } from "axios";
-import { MoveRight } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import PharmaciesRefiner from "./_components/pharmacies-refiner";
 import PharmacyList from "./_components/pharmacy-list";
 

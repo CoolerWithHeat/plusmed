@@ -146,7 +146,7 @@ function Drugs() {
 													key={item.id}
 													className="text-sm hover:underline text-[rgba(22,82,188,1)] whitespace-nowrap overflow-hidden text-ellipsis"
 												>
-													<Link  to={`/medicines/${item.slug}`}>{item.name}</Link>
+													<Link to={`/medicines/${item.slug}`}>{item.name}</Link>
 												</div>
 											))}
 										</div>

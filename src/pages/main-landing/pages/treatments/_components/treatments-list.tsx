@@ -1,28 +1,32 @@
+import { ChevronUp } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+<<<<<<< HEAD
+import { TreatmentsService } from "@/services/treatments";
+=======
 import { TreatmentsService, type TreatmentLink } from "@/services/treatments";
 import { ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+>>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
 
 interface TreatmentListProps {
 	selectedLetter: string;
 }
 
-const {useFetchTreatmentsList} = new TreatmentsService()
+const { useFetchTreatmentsList } = new TreatmentsService();
 
 const VISIBLE_LINKS_COUNT = 8;
 
 export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
-	const {
-		data: treatments,
-		isLoading,
-		error,
-	} = useFetchTreatmentsList();
+	const { data: treatments, isLoading, error } = useFetchTreatmentsList();
 	const { t } = useTranslation();
 
 	const [expandedLetter, setExpandedLetter] = useState<string | null>(null);
@@ -40,7 +44,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 	if (selectedLetter !== "all" && selectedLetter.length === 1) {
 		// Find the specific treatment for this letter
 		const treatmentForLetter = treatments.find(
-			(treatment) => treatment.letter === selectedLetter
+			(treatment) => treatment.letter === selectedLetter,
 		);
 
 		if (!treatmentForLetter) {
@@ -57,9 +61,13 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 					{links.length > 0 ? (
 						links.map((link: TreatmentLink) => (
 							<li key={link.slug} className="text-blue-500 text-base hover:underline">
+<<<<<<< HEAD
+								<Link to={`/treatments/${link.slug}`}>{link.title}</Link>
+=======
 								<Link to={`/treatments/${link.slug}`}>
 									{link.label || link.title}
 								</Link>
+>>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
 							</li>
 						))
 					) : (
