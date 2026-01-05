@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
@@ -44,6 +44,8 @@ export class MessagesService {
 		return useQuery({
 			queryKey: ["get-messages", params],
 			queryFn: () => MessagesService.getAllMessages(params),
+			refetchInterval: 1000,
+    		refetchIntervalInBackground: true,
 		});
 	}
 

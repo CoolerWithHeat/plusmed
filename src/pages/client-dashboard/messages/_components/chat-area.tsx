@@ -73,17 +73,15 @@ export function ChatArea({
 			actionButton: "Delete",
 			cancelButton: "Cancel",
 		}).then(async () => {
-			if (!connected) return;
+			if (!client?.connected) return;
 
 			const cachedData = await hasCachedChat(chatId);
-			console.log(cachedData, messages);
-
 			if (cachedData?.messages) {
 				const messages = cachedData.messages.filter(
 					// @ts-expect-error
 					(item) => item.chatId !== chatId,
 				);
-				const newData = { ...cachedData, messages: [...messages] };
+				const newData = { ...cachedData, messages };
 				await updateChat(cachedData.id, newData);
 			}
 
@@ -103,12 +101,12 @@ export function ChatArea({
 				size: 30,
 			});
 
-			removeMessage(chatId)
-
 			client?.publish({
 				destination: "/message/list",
 				body: messageContent,
 			});
+
+			removeMessage(chatId)
 			toast.error("Message deleted");
 		});
 	}, [])
