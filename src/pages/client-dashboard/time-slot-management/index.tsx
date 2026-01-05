@@ -1,19 +1,27 @@
-import { format } from "date-fns";
+/** biome-ignore-all lint/suspicious/useIterableCallbackReturn: <explanation> */
+import { addDays, format } from "date-fns";
 import { ru } from "date-fns/locale";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-
-import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
+import { Card } from "@/components/ui/card";
 import { TIME_SLOTS } from "@/constants/time-slots";
-import { cn } from "@/lib/utils";
 import { DoctorAvailabilityService } from "@/services/_authenticated/doctor/availability";
 import { useAuthStore } from "@/stores/auth-store";
+import { BulkActionButtons } from "./_components/bulk-actions";
+import { QuickSelectButtons } from "./_components/quck-select-button";
+import { ScheduleStats } from "./_components/schedule-stats";
+import { TimeSlotGrid } from "./_components/time-slot-grid";
 
-const availabilityService = new DoctorAvailabilityService();
+const {
+  useGetDoctorAvailability,
+  useAddDoctorAvailability,
+  useDeleteDoctorAvailability,
+} = new DoctorAvailabilityService();
 
-export default function TimeSlotManagementPage() {
+export default function TimeSlotManagement() {
   const { t } = useTranslation();
   const {
     auth: { user },
@@ -22,21 +30,27 @@ export default function TimeSlotManagementPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
   const [availableSlots, setAvailableSlots] = useState<string[]>([]);
+  const [previousDaySlots, setPreviousDaySlots] = useState<string[]>([]);
+  const [showPreviousDayOption, setShowPreviousDayOption] = useState(false);
 
   const doctorId = String(user?.id ?? "");
   const doctorName = user?.fullName;
   const dateString = date ? format(date, "yyyy-MM-dd") : "";
 
-  const { data: availabilityData } =
-    availabilityService.useGetDoctorAvailability(doctorId, dateString);
+  const { data: availabilityData } = useGetDoctorAvailability(
+    doctorId,
+    dateString
+  );
+  const { data: previousDayData } = useGetDoctorAvailability(
+    doctorId,
+    format(addDays(date as Date, -1), "yyyy-MM-dd")
+  );
 
   const { mutateAsync: saveAvailability, isPending: isSaving } =
-    availabilityService.useAddDoctorAvailability();
-
+    useAddDoctorAvailability();
   const { mutateAsync: deleteAvailability, isPending: isDeleting } =
-    availabilityService.useDeleteDoctorAvailability();
+    useDeleteDoctorAvailability();
 
-  /* ---------------- SYNC API DATA ---------------- */
   useEffect(() => {
     if (availabilityData?.[0]?.availableTimeSlots) {
       setAvailableSlots(availabilityData[0].availableTimeSlots);
@@ -46,43 +60,92 @@ export default function TimeSlotManagementPage() {
     setSelectedSlots([]);
   }, [availabilityData]);
 
-  /* ---------------- SLOT CLICK ---------------- */
+  useEffect(() => {
+    if (previousDayData?.[0]?.availableTimeSlots) {
+      setPreviousDaySlots(previousDayData[0].availableTimeSlots);
+      setShowPreviousDayOption(true);
+    } else {
+      setPreviousDaySlots([]);
+      setShowPreviousDayOption(false);
+    }
+  }, [previousDayData]);
+
+  const handleQuickSelect = (
+    type: "all" | "clear" | "morning" | "afternoon" | "evening"
+  ) => {
+    switch (type) {
+      case "all": {
+        const unselectedSlots = TIME_SLOTS.filter(
+          (slot) => !availableSlots.includes(slot)
+        );
+        setSelectedSlots(unselectedSlots);
+        break;
+      }
+      case "clear":
+        setSelectedSlots([]);
+        break;
+      case "morning":
+        selectTimeRange(6, 12);
+        break;
+      case "afternoon":
+        selectTimeRange(12, 18);
+        break;
+      case "evening":
+        selectTimeRange(18, 22);
+        break;
+    }
+  };
+
+  const selectTimeRange = (startHour: number, endHour: number) => {
+    const rangeSlots = TIME_SLOTS.filter((slot) => {
+      const hour = Number.parseInt(slot.split(":")[0]);
+      return hour >= startHour && hour < endHour;
+    }).filter((slot) => !availableSlots.includes(slot));
+
+    setSelectedSlots((prev) => {
+      const newSlots = new Set(prev);
+      rangeSlots.forEach((slot) => newSlots.add(slot));
+      return Array.from(newSlots);
+    });
+  };
+
   const handleSlotClick = (slot: string) => {
     setSelectedSlots((prev) =>
       prev.includes(slot) ? prev.filter((s) => s !== slot) : [...prev, slot]
     );
   };
 
-  /* ---------------- SLOT STYLES ---------------- */
-  const getSlotStyle = (slot: string) => {
-    const isSelected = selectedSlots.includes(slot);
-    const isAvailable = availableSlots.includes(slot);
-
-    if (isSelected) {
-      return "!bg-primary !text-white !border-primary";
+  const handleCopyPreviousDay = async () => {
+    if (!previousDaySlots.length) {
+      toast.error(t("time-slot-management.no-previous-slots"));
+      return;
     }
 
-    if (isAvailable) {
-      return `
-        bg-gray-200
-        dark:bg-gray-700
-        text-gray-500
-        border-gray-300
-        hover:!bg-red-100
-        hover:!border-red-400
-      `;
+    const slotsNotAlreadySet = previousDaySlots.filter(
+      (slot) => !availableSlots.includes(slot)
+    );
+
+    if (!slotsNotAlreadySet.length) {
+      toast.info(t("time-slot-management.slots-already-exist"));
+      return;
     }
 
-    return `
-      bg-background
-      text-foreground
-      border-gray-300
-      hover:!bg-primary/10
-      hover:!border-primary
-    `;
+    try {
+      const formattedDate = format(date!, "yyyy-MM-dd");
+      const availableDates = slotsNotAlreadySet.map(
+        (slot) => `${formattedDate}T${slot.slice(0, 5)}:00.000`
+      );
+
+      await saveAvailability({ availableDates });
+
+      toast.success(t("time-slot-management.copy-success"));
+      setAvailableSlots((prev) => [...prev, ...slotsNotAlreadySet]);
+      setSelectedSlots([]);
+    } catch {
+      toast.error(t("time-slot-management.copy-error"));
+    }
   };
 
-  /* ---------------- SAVE NEW SLOTS ---------------- */
   const handleSave = async () => {
     const slotsToSave = selectedSlots.filter(
       (slot) => !availableSlots.includes(slot)
@@ -101,7 +164,9 @@ export default function TimeSlotManagementPage() {
 
       await saveAvailability({ availableDates });
 
-      toast.success(t("time-slot-management.save-success"));
+      toast.success(
+        t("time-slot-management.save-success", { count: slotsToSave.length })
+      );
       setAvailableSlots((prev) => [...prev, ...slotsToSave]);
       setSelectedSlots([]);
     } catch {
@@ -109,7 +174,6 @@ export default function TimeSlotManagementPage() {
     }
   };
 
-  /* ---------------- DELETE AVAILABLE SLOTS ---------------- */
   const handleDelete = async () => {
     const slotsToDelete = selectedSlots.filter((slot) =>
       availableSlots.includes(slot)
@@ -128,7 +192,11 @@ export default function TimeSlotManagementPage() {
 
       await deleteAvailability({ availableDates });
 
-      toast.success(t("time-slot-management.slots-reactivated"));
+      toast.success(
+        t("time-slot-management.slots-reactivated", {
+          count: slotsToDelete.length,
+        })
+      );
       setAvailableSlots((prev) =>
         prev.filter((slot) => !slotsToDelete.includes(slot))
       );
@@ -139,103 +207,88 @@ export default function TimeSlotManagementPage() {
   };
 
   const isLoading = isSaving || isDeleting;
+  const slotsToSave = selectedSlots.filter(
+    (slot) => !availableSlots.includes(slot)
+  );
+  const slotsToDelete = selectedSlots.filter((slot) =>
+    availableSlots.includes(slot)
+  );
 
-  /* ---------------- UI ---------------- */
   return (
-    <div className="space-y-6">
+    <div className="max-w-7xl mx-auto space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold">
+      <div className="space-y-2">
+        <h1 className="text-3xl md:text-4xl font-bold text-balance">
           {t("time-slot-management.title")}
         </h1>
         {doctorName && (
-          <p className="text-muted-foreground">
-            {t("time-slot-management.doctor")}: {doctorName}
-          </p>
+          <div className="flex items-center gap-2">
+            <span className="text-muted-foreground">
+              {t("time-slot-management.doctor")}:
+            </span>
+            <Badge variant="secondary" className="text-sm">
+              {doctorName}
+            </Badge>
+          </div>
         )}
       </div>
 
-      <div className="flex gap-8">
-        {/* Calendar */}
-        <div className="w-1/4">
-          <div className="border rounded-xl p-6">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {/* Calendar Sidebar */}
+        <div className="lg:col-span-1">
+          <Card className="p-4 border-0 shadow-md">
             <Calendar
               mode="single"
               selected={date}
               onSelect={setDate}
               locale={ru}
               disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
+              className="w-full"
             />
-          </div>
+            {date && (
+              <div className="mt-4 p-3 bg-muted rounded-lg text-sm">
+                <p className="font-medium">
+                  {format(date, "EEEE, MMMM d", { locale: ru })}
+                </p>
+              </div>
+            )}
+          </Card>
         </div>
 
-        {/* Slots */}
-        <div className="flex-1 space-y-6">
-          <div className="border rounded-xl p-6 space-y-4">
-            <p className="text-sm text-muted-foreground">
-              {selectedSlots.length} selected
-            </p>
+        {/* Main Content */}
+        <div className="lg:col-span-3 space-y-6">
+          {/* Stats */}
+          <ScheduleStats
+            totalSlots={TIME_SLOTS.length}
+            availableCount={availableSlots.length}
+            selectedCount={selectedSlots.length}
+          />
 
-            <div
-              className="
-                grid
-                grid-cols-2
-                sm:grid-cols-4
-                md:grid-cols-5
-                lg:grid-cols-6
-                xl:grid-cols-7
-                gap-3
-                max-h-[60vh]
-                overflow-y-auto
-                pr-2
-              "
-            >
-              {TIME_SLOTS.map((slot) => (
-                <Button
-                  key={slot}
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  disabled={isLoading}
-                  onClick={() => handleSlotClick(slot)}
-                  className={cn(
-                    "h-12 rounded-xl transition-all active:scale-95",
-                    getSlotStyle(slot)
-                  )}
-                >
-                  {slot}
-                </Button>
-              ))}
-            </div>
-          </div>
+          {/* Quick Select Buttons */}
+          <QuickSelectButtons
+            onQuickSelect={handleQuickSelect}
+            isDisabled={isLoading}
+            previousDaySlotsCount={previousDaySlots.length}
+          />
 
-          {/* Actions */}
-          <div className="flex gap-4">
-            <Button
-              variant="outline"
-              className="flex-1 h-12"
-              disabled={
-                isDeleting ||
-                selectedSlots.filter((s) => availableSlots.includes(s))
-                  .length === 0
-              }
-              onClick={handleDelete}
-            >
-              Delete
-            </Button>
+          {/* Time Slots Grid */}
+          <TimeSlotGrid
+            slots={TIME_SLOTS}
+            selectedSlots={selectedSlots}
+            availableSlots={availableSlots}
+            onSlotClick={handleSlotClick}
+            isLoading={isLoading}
+          />
 
-            <Button
-              className="flex-1 h-12"
-              disabled={
-                isSaving ||
-                selectedSlots.filter((s) => !availableSlots.includes(s))
-                  .length === 0
-              }
-              onClick={handleSave}
-            >
-              {isSaving ? t("common.loading") : t("common.save")}
-            </Button>
-          </div>
+          {/* Bulk Action Buttons */}
+          <BulkActionButtons
+            onSave={handleSave}
+            onDelete={handleDelete}
+            slotsToSaveCount={slotsToSave.length}
+            slotsToDeleteCount={slotsToDelete.length}
+            isSaving={isSaving}
+            isDeleting={isDeleting}
+          />
         </div>
       </div>
     </div>
