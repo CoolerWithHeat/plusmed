@@ -27,6 +27,9 @@
     "delete-error": "Vaqt slotlarini o'chirishda xatolik",
     "slots-reactivated": "Vaqt slotlari muvaffaqiyatli qayta faollashtirildi",
     "already-booked": "slot band qilingan",
+    "available-legend": "Mavjud slotlar",
+    "disabled-legend": "O'chirilgan slotlar",
+    "selected-legend": "Tanlangan slotlar",
     "confirmation": {
       "title": "Maslahat olish bo'yicha so'rovingiz shifokor",
       "payment-info": "Sizning kartangizdan 10 daqiqa tibbiy maslahat uchun 70,000 UZS miqdorda pul yechib olinadi",

@@ -27,6 +27,9 @@
     "delete-error": "Failed to delete time slots",
     "slots-reactivated": "Time slots reactivated successfully",
     "already-booked": "slot already booked",
+    "available-legend": "Available slots",
+    "disabled-legend": "Disabled slots",
+    "selected-legend": "Selected slots",
     "confirmation": {
       "title": "Your consultation request with the doctor",
       "payment-info": "70,000 UZS will be deducted from your card for 10 minutes of medical consultation",

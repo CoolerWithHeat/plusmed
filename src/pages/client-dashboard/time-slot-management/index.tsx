@@ -20,7 +20,6 @@ export default function TimeSlotManagementPage() {
 
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
-  const [previousSlots, setPreviousSlots] = useState<string[]>([]);
   const [availableSlots, setAvailableSlots] = useState<string[]>([]);
 
   const doctorId = `${user?.id || ""}`;
@@ -39,10 +38,8 @@ export default function TimeSlotManagementPage() {
   useEffect(() => {
     if (availabilityData?.[0]) {
       setAvailableSlots(availabilityData[0].availableTimeSlots);
-      setPreviousSlots(availabilityData[0].availableTimeSlots);
     } else {
       setAvailableSlots([]);
-      setPreviousSlots([]);
     }
     setSelectedSlots([]);
   }, [availabilityData]);
@@ -63,11 +60,11 @@ export default function TimeSlotManagementPage() {
       return "!bg-primary !text-white !border-primary";
     }
 
-    if (!isAvailable) {
-      return "bg-gray-200 dark:bg-gray-700 text-gray-400 hover:!bg-red-100 dark:hover:!bg-red-900/30 hover:!border-red-400 cursor-pointer";
+    if (isAvailable) {
+      return "!bg-background dark:!border-muted-foreground/50 !text-foreground !border-gray-300 hover:!bg-primary/10 hover:!border-primary";
     }
 
-    return "!bg-background dark:!border-muted-foreground/50 !text-foreground !border-gray-300 hover:!bg-primary/10 hover:!border-primary";
+    return "bg-gray-200 dark:bg-gray-700 text-gray-400 hover:!bg-red-100 dark:hover:!bg-red-900/30 hover:!border-red-400 cursor-pointer";
   };
 
   const handleSave = async () => {
@@ -76,8 +73,8 @@ export default function TimeSlotManagementPage() {
       return;
     }
 
-    const slotsToSave = selectedSlots.filter((slot) =>
-      availableSlots.includes(slot)
+    const slotsToSave = selectedSlots.filter(
+      (slot) => !availableSlots.includes(slot)
     );
 
     if (slotsToSave.length === 0) {
@@ -93,7 +90,7 @@ export default function TimeSlotManagementPage() {
 
       await saveAvailability({ availableDates });
       toast.success(t("time-slot-management.save-success"));
-      setPreviousSlots((prev) => [...prev, ...slotsToSave]);
+      setAvailableSlots((prev) => [...prev, ...slotsToSave]);
       setSelectedSlots([]);
     } catch (error) {
       console.error("Save error:", error);
@@ -107,8 +104,8 @@ export default function TimeSlotManagementPage() {
       return;
     }
 
-    const slotsToDelete = selectedSlots.filter(
-      (slot) => !availableSlots.includes(slot)
+    const slotsToDelete = selectedSlots.filter((slot) =>
+      availableSlots.includes(slot)
     );
 
     if (slotsToDelete.length === 0) {
@@ -124,8 +121,9 @@ export default function TimeSlotManagementPage() {
 
       await deleteAvailability({ availableDates });
       toast.success(t("time-slot-management.slots-reactivated"));
-      setAvailableSlots((prev) => [...prev, ...slotsToDelete]);
-      setPreviousSlots((prev) => [...prev, ...slotsToDelete]);
+      setAvailableSlots((prev) =>
+        prev.filter((slot) => !slotsToDelete.includes(slot))
+      );
       setSelectedSlots([]);
     } catch (error) {
       console.error("Delete error:", error);
@@ -192,7 +190,23 @@ export default function TimeSlotManagementPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-5 gap-3 max-h-[600px] overflow-y-auto pr-2">
+              {/* Legend */}
+              <div className="flex flex-wrap gap-4 text-xs sm:text-sm p-3 bg-muted/50 rounded-lg">
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded bg-background border border-gray-300" />
+                  <span>{t("time-slot-management.available-legend")}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded bg-gray-200" />
+                  <span>{t("time-slot-management.disabled-legend")}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-4 h-4 rounded bg-primary" />
+                  <span>{t("time-slot-management.selected-legend")}</span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 max-h-[600px] overflow-y-auto pr-2">
                 {TIME_SLOTS.map((slot) => (
                   <Button
                     key={slot}
@@ -202,11 +216,11 @@ export default function TimeSlotManagementPage() {
                     onClick={() => handleSlotClick(slot)}
                     disabled={isLoading}
                     className={cn(
-                      "h-12 font-medium text-lg transition-all duration-200 rounded-2xl",
+                      "h-12 font-medium text-sm sm:text-base transition-all duration-200 rounded-xl",
                       getSlotStyle(slot)
                     )}
                   >
-                    {slot.split(" - ")[0]}
+                    {slot}
                   </Button>
                 ))}
               </div>
@@ -221,7 +235,7 @@ export default function TimeSlotManagementPage() {
               onClick={handleDelete}
               disabled={
                 isDeleting ||
-                selectedSlots.filter((slot) => !availableSlots.includes(slot))
+                selectedSlots.filter((slot) => availableSlots.includes(slot))
                   .length === 0
               }
               className="flex-1 h-12 font-montserrat font-semibold text-base"
@@ -235,7 +249,7 @@ export default function TimeSlotManagementPage() {
               onClick={handleSave}
               disabled={
                 isSaving ||
-                selectedSlots.filter((slot) => availableSlots.includes(slot))
+                selectedSlots.filter((slot) => !availableSlots.includes(slot))
                   .length === 0
               }
               className="flex-1 h-12 !bg-primary hover:!bg-primary font-montserrat font-semibold text-base"
