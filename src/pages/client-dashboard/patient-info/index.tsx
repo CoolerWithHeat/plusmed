@@ -20,6 +20,7 @@ const PatientInfo = () => {
 	const { patientId } = useParams();
 	const navigate = useNavigate();
 	const location = useLocation();
+	const mobileNumber = location.state?.mobileNumber || "-";
 	const { copyToClipboard } = useClipboard();
 
 	const { data: patient, isLoading } =
@@ -39,7 +40,8 @@ const PatientInfo = () => {
 	if (isLoading) return <div>Loading...</div>;
 	if (!patient) return <div>Patient not found</div>;
 	const birthDate = formatDateLocal(patient.dob);
-
+	
+	
 	// Documents table columns
 	const documentsColumns: ExtendedColumnDef<IPatientDocument, string>[] = [
 		{
@@ -153,7 +155,9 @@ const PatientInfo = () => {
 								<span>
 									{birthDate}
 								</span>
-
+								<span>
+									{mobileNumber}
+								</span>
 								<div className="flex mb-8 gap-2 justify-start">
 									<Badge className="flex items-center gap-2 w-40 bg-vibe-pure-pink text-primary hover:bg-vibe-pure-pink px-6 py-2 rounded-lg border-0 [&>svg]:size-6">
 										{patient.gender === "1" ? <Mars size={20} /> : <Venus size={20} />}
@@ -204,7 +208,7 @@ const PatientInfo = () => {
 
 				</div>
 
-				<div className="border rounded-lg p-4">
+				<div className=" rounded-lg p-4">
 					<h2 className="text-lg font-semibold mb-4">
 						{t("dashboard.myPatients.documents")}
 					</h2>
@@ -223,7 +227,7 @@ const PatientInfo = () => {
 					/>
 				</div>
 
-				<div className="border rounded-lg p-4">
+				<div className="rounded-lg p-4">
 					<h2 className="text-lg font-semibold mb-4">
 						{t("dashboard.myPatients.prescriptions")}
 					</h2>
