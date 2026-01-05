@@ -6,11 +6,16 @@ export interface CallStoreState {
 
 	startCall: (callData: StartCallResponse) => void;
 	endCall: () => void;
+
+	isCalling: boolean;
+
+	setIsCalling: (isCalling: boolean) => void;
 }
 
 export const useCallStartStore = create<CallStoreState>()((set, get) => ({
 	// Initial state
 	currentCall: null,
+	isCalling: false,
 
 	// Start a new call
 	startCall: (callData: StartCallResponse) => {
@@ -29,10 +34,9 @@ export const useCallStartStore = create<CallStoreState>()((set, get) => ({
 		}
 	},
 
-	// Update current call
-	updateCall: (updates: Partial<StartCallResponse>) => {
-		set((state) => ({
-			currentCall: state.currentCall ? { ...state.currentCall, ...updates } : null,
-		}));
+	setIsCalling: (isCalling: boolean) => {
+		set({
+			isCalling,
+		});
 	},
 }));
