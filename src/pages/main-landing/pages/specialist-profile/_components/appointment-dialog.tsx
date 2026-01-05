@@ -41,6 +41,7 @@ export default function AppointmentDialog({
   children,
   onConfirm,
   localSetSelectedTimeSlot,
+  backgroundOnSelectDate,
 }: AppointmentDialogProps) {
   const { t } = useTranslation();
 
@@ -142,6 +143,17 @@ export default function AppointmentDialog({
 
   const timeSlots = backendTimeSlots;
   const availableDates = generateAvailableDates(selectedAppointmentDate);
+
+  // Wrapper function to sync both dialog and background calendar
+  const handleDateChange = useCallback(
+    (date: Date) => {
+      backendOnSelectDate(date);
+      if (backgroundOnSelectDate) {
+        backgroundOnSelectDate(date);
+      }
+    },
+    [backendOnSelectDate, backgroundOnSelectDate]
+  );
 
   const resetState = useCallback(() => {
     setCurrentStep("select-time");
@@ -347,7 +359,7 @@ export default function AppointmentDialog({
             availableDates={availableDates}
             selectedAppointmentDate={selectedAppointmentDate}
             setAppointmentDialogDate={setAppointmentDialogDate}
-            backendOnSelectDate={backendOnSelectDate}
+            backendOnSelectDate={handleDateChange}
             timeSlots={timeSlots}
             appointmentTimeSlot={appointmentTimeSlot}
             setAppointmentDialogTimeSlot={setAppointmentDialogTimeSlot}
