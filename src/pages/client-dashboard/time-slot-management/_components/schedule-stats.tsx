@@ -1,4 +1,5 @@
 import { BarChart3, Briefcase, Clock } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
 
 interface ScheduleStatsProps {
@@ -12,23 +13,24 @@ export function ScheduleStats({
   availableCount,
   selectedCount,
 }: ScheduleStatsProps) {
+  const { t } = useTranslation();
   const pendingCount = selectedCount;
 
   const stats = [
     {
-      label: "Total Slots",
+      label: t("time-slot-management.total-slots"),
       value: totalSlots,
       icon: Clock,
       color: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
     },
     {
-      label: "Available",
+      label: t("time-slot-management.available"),
       value: availableCount,
       icon: Briefcase,
       color: "bg-green-500/10 text-green-600 dark:text-green-400",
     },
     {
-      label: "Pending Changes",
+      label: t("time-slot-management.pending-changes"),
       value: pendingCount,
       icon: BarChart3,
       color: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
@@ -42,7 +44,7 @@ export function ScheduleStats({
         return (
           <Card
             key={stat.label}
-            className="p-4 border-0 shadow-sm hover:shadow-md transition-shadow"
+            className="p-4 transition-colors hover:bg-muted/50"
           >
             <div className="flex items-start justify-between">
               <div>
@@ -51,7 +53,9 @@ export function ScheduleStats({
                 </p>
                 <p className="text-2xl font-bold">
                   {typeof stat.value === "number"
-                    ? stat.value.toString().padStart(2, "0")
+                    ? stat.value === 0
+                      ? "-"
+                      : stat.value
                     : stat.value}
                 </p>
               </div>
