@@ -99,7 +99,8 @@
 	},
 	"breadcrumbs": {
 		"home": "Главная",
-		"symptoms": "Симптомы"
+		"symptoms": "Симптомы",
+		"treatments": "Лечения"
 	},
 	"chatAssistant": {
 		"title": "Ассистент Plusmed",
@@ -1090,6 +1091,12 @@
 		"treatments": {
 			"open-button": "Показать все",
 			"close-button": "Закрыть"
+		},
+		"treatment":{
+			"specialties-title":"Специальности врачей",
+			"doctors":"Врачи",
+			"no-doctors":"Врачи не найдены",
+			"loading":"Загрузка..."
 		},
 		"symptom": {
 			"open-button": "Показать все",
