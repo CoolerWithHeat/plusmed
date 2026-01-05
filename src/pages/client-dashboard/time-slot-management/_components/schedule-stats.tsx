@@ -48,7 +48,7 @@ export function ScheduleStats({
           >
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                <p className="text-sm font-bold text-muted-foreground tracking-wider mb-1">
                   {stat.label}
                 </p>
                 <p className="text-2xl font-bold">
