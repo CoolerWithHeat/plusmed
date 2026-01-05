@@ -17,18 +17,12 @@ interface Props {
 	doctorInfo: Doctor;
 	onClose: () => void;
 	onStartCall?: () => void;
-	onEndCall?: () => void;
 }
 
-export default function CallPopup({
-	doctorInfo,
-	onClose,
-	onStartCall,
-	onEndCall,
-}: Props) {
+export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 	const modalRef = useRef<HTMLDivElement>(null);
 	const [callStarted, setCallStarted] = useState(false);
-	const { setIsCalling } = useCallStartStore();
+	const { setIsCalling, endCall, currentCall, isCalling } = useCallStartStore();
 
 	const dragState = useRef({
 		isDragging: false,
@@ -39,8 +33,6 @@ export default function CallPopup({
 	});
 
 	const { client } = useStompSocket();
-
-	const { currentCall } = useCallStartStore();
 
 	const doctorImage = doctorInfo?.profileImageUrl || "/placeholder-doctor.png";
 
@@ -117,7 +109,6 @@ export default function CallPopup({
 
 	const handleEndCall = () => {
 		setCallStarted(false);
-		onEndCall?.();
 		onDeclineCall();
 	};
 
@@ -134,8 +125,16 @@ export default function CallPopup({
 			destination: `/encounter`,
 			body: content,
 		});
+
+		endCall();
 		setIsCalling(false);
 	};
+
+	useEffect(() => {
+		if (!isCalling) {
+			setCallStarted(false);
+		}
+	}, [isCalling]);
 
 	return (
 		<div
@@ -207,7 +206,7 @@ export default function CallPopup({
 				<div className="flex flex-col gap-4">
 					{/* Main Call Button */}
 					<div className="flex justify-center">
-						{!callStarted ? (
+						{!callStarted && !currentCall && !isCalling ? (
 							<Button
 								onClick={handleStartCall}
 								className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
