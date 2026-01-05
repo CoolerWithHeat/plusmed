@@ -1,9 +1,10 @@
-import * as Separator from "@radix-ui/react-separator";
-import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn, formatNumberWithSpace } from "@/lib/utils";
 import type { Doctor } from "@/types/doctor";
+import * as Separator from "@radix-ui/react-separator";
+import { MessageCircleMore, MinusIcon, Phone, Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "../../stores/auth-store";
 import { Button } from "../ui/button";
 
 interface ExpertCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -35,6 +36,9 @@ export function ExpertCard({
 }: ExpertCardProps) {
 	const { t } = useTranslation();
 	const isLeader = expertInfo?.isLeader;
+	const {
+		auth: { user },
+	} = useAuthStore();
 
 	return (
 		<div
@@ -126,6 +130,7 @@ export function ExpertCard({
 						actions?.onChat(expertInfo?.id);
 						actions?.onChat(expertInfo?.id);
 					}}
+					disabled={user?.id === expertInfo?.id}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-lg border text-primary text-sm"
 				>
 					<MessageCircleMore size={14} />{" "}

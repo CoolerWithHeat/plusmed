@@ -1,4 +1,5 @@
 // src/pages/main-landing/pages/treatments/pages/treatment-details.tsx
+
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { FullScreenLoader } from "@/components/loader";
@@ -11,9 +12,9 @@ import {
 	BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { RatePagination } from "@/components/ui/rate-pagination";
+import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { TreatmentsService } from "@/services/treatments";
-import { initialPaginationParams } from "@/constants/pagination";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import { ChevronRight } from "lucide-react";
@@ -46,21 +47,23 @@ export default function TreatmentDetails() {
 
 	const { data: categories, isLoading: loadingCategories } =
 		treatmentsService.useFetchSymptomByThreatment({ category: treatmentSlug });
-	
+
 	useEffect(() => {
 		const loadDoctors = async () => {
 			if (categories && categories.length > 0) {
 				setIsLoadingDoctors(true);
 				try {
-					const slugList = categories.map((cat: { slug: string; label: string }) => cat.slug);
-					
+					const slugList = categories.map(
+						(cat: { slug: string; label: string }) => cat.slug,
+					);
+
 					const response = await TreatmentsService.fetchDoctorsByTreatments({
 						slugList,
 						page: Number(page) || +initialPaginationParams.page,
 						pageSize: Number(take) || +initialPaginationParams.pageSize,
 						name: "",
 					});
-					
+
 					if (response) {
 						const doctorsList = response.doctorList || [];
 						const total = response?.totalElements || doctorsList.length;
@@ -110,12 +113,6 @@ export default function TreatmentDetails() {
 	const isLoading = loadingTreatment || loadingCategories || isLoadingDoctors;
 
 	return (
-<<<<<<< HEAD
-		<PageWrapper className="py-10">
-			<div className="container mx-auto">
-				<H2 className="text-2xl font-bold mb-4 border-none">Treatment Details</H2>
-				<p>This is the treatment details page.</p>
-=======
 		<PageWrapper className="container mx-auto py-8 space-y-6">
 			{/* Breadcrumbs */}
 			<Breadcrumb>
@@ -194,7 +191,6 @@ export default function TreatmentDetails() {
 						<RatePagination total={totalElements} />
 					</>
 				)}
->>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
 			</div>
 		</PageWrapper>
 	);
