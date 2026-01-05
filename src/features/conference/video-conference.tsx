@@ -1,6 +1,7 @@
 import moment from "moment";
 import { useState } from "react";
 import { useCallStartStore } from "../../components/common/call-specialities/call-store";
+import { useBrowserSupport } from "../../config/socket";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { useLocale } from "../../hooks/use-locale";
@@ -36,6 +37,7 @@ export default function VideoConference({
 	const [time, setTime] = useState(moment.duration(0, "m"));
 
 	const { client } = useStompSocket();
+	const { isSupported } = useBrowserSupport();
 
 	const loadJitsiScript = (): Promise<boolean> => {
 		let resolveLoadJitsiScriptPromise!: (value: boolean) => void;
