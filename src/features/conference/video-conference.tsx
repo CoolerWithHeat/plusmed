@@ -20,7 +20,7 @@ interface Props {
 	isVideoConferenceWebApp?: boolean;
 }
 
-export default function VidoeConfirence({
+export default function VideoConference({
 	isVideoConferenceWebApp = false,
 }: Props) {
 	const { currentCall } = useCallStartStore();
@@ -153,5 +153,5 @@ export default function VidoeConfirence({
 		});
 	};
 
-	return <div>VidoeConfirence</div>;
+	return <div></div>;
 }
