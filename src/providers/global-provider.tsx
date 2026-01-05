@@ -1,4 +1,4 @@
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ConfirmProvider } from "@/contexts/confirm-modal/confirm-provider";
 import { GoogleOAuthProvider } from "@react-oauth/google";
