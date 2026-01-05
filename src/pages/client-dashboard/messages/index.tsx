@@ -46,7 +46,7 @@ export default function MessagesPage() {
 		isFetchingNextPage,
 		isLoading,
 	} = useGetChatList({
-		size: 10, // Load 10 chats per page
+		size: 10,
 	});
 
 	// Track if we should load more
@@ -215,26 +215,17 @@ export default function MessagesPage() {
 							</Tabs>
 						</div>
 						<div className="space-y-2 px-2">
-							{Array.from({ length: 5 }).map((_, idx) => (
+							{Array.from({ length: 10 }).map((_, idx) => (
 								<ConversationSkeleton key={idx} />
 							))}
 						</div>
 					</div>
 				) : null}
 
-				{allConversations.length > 0 && (
-					<div ref={loadMoreRef} className="h-full">
-						<ConversationList
-							conversations={allConversations}
-							activeId={activeConversationId}
-							onSelect={onSelectConversation}
-							isOpenChatList={isOpenChatList}
-							setOpenChatList={() => setOpenChatList((prev) => !prev)}
-						/>
-
-						{/* LOAD MORE */}
-						{isFetchingNextPage && (
-							<>
+				<div>
+					{allConversations.length > 0 && (
+						<>
+							<div ref={loadMoreRef} className="h-full">
 								<ConversationList
 									conversations={allConversations}
 									activeId={activeConversationId}
@@ -242,14 +233,18 @@ export default function MessagesPage() {
 									isOpenChatList={isOpenChatList}
 									setOpenChatList={() => setOpenChatList((prev) => !prev)}
 								/>
-								<div className="px-2 space-y-2" ref={loadMoreRef}>
+							</div>
+							{isFetchingNextPage && (
+								<div ref={loadMoreRef} className="px-2 space-y-2">
 									<ConversationSkeleton />
 									<ConversationSkeleton />
 								</div>
-							</>
-						)}
-					</div>
-				)}
+							)}
+						</>
+					)}
+				</div>
+
+				{/* LOAD MORE */}
 
 				{!isLoading && allConversations.length === 0 && (
 					<div className="flex items-center justify-center h-full">

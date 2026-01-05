@@ -40,8 +40,8 @@ const PatientInfo = () => {
 	if (isLoading) return <div>Loading...</div>;
 	if (!patient) return <div>Patient not found</div>;
 	const birthDate = formatDateLocal(patient.dob);
-	
-	
+
+
 	// Documents table columns
 	const documentsColumns: ExtendedColumnDef<IPatientDocument, string>[] = [
 		{
@@ -227,10 +227,13 @@ const PatientInfo = () => {
 					/>
 				</div>
 
-				<div className="rounded-lg p-4">
-					<h2 className="text-lg font-semibold mb-4">
-						{t("dashboard.myPatients.prescriptions")}
-					</h2>
+				<div className="border rounded-lg p-4 space-y-4">
+					<div className="flex items-center justify-between">
+						<h2 className="text-lg font-semibold ">
+							{t("dashboard.myPatients.prescriptions")}
+						</h2>
+
+					</div>
 					<DataTable
 						columns={prescriptionsColumns}
 						data={patient.prescriptionList || []}
