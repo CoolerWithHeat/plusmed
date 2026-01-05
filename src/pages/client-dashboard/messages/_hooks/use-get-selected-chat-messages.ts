@@ -1,8 +1,8 @@
+import { MessengerDBService } from "@/db/db-instance";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { useAuthStore } from "@/stores/auth-store";
+import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import { useEffect, useRef, useState } from "react";
-import { MessengerDBService } from "../../../../db/db-instance";
-import { useStompSocket } from "../../../../hooks/socket/use-general-socket";
-import { useAuthStore } from "../../../../stores/auth-store";
-import type { ConversationItem } from "../../../../types/_authenticated/messenger/chat";
 
 interface UseGetSelectedChatMessagesProps {
 	selectedChat: ConversationItem;
@@ -11,7 +11,7 @@ interface UseGetSelectedChatMessagesProps {
 export default function useGetSelectedChatMessages({
 	selectedChat,
 }: UseGetSelectedChatMessagesProps) {
-	const { client } = useStompSocket();
+	const { client, connected } = useStompSocket();
 	const [messageList, setMessageList] = useState([]);
 	const [messagesLoading, setMessagesLoading] = useState<boolean>(false);
 	const subscriptionRef = useRef<{ unsubscribe: () => void } | null>(null);
@@ -31,8 +31,9 @@ export default function useGetSelectedChatMessages({
 	}, []);
 
 	useEffect(() => {
-		if (selectedChat && user?.id && client?.connected) {
+		if (Object.keys(selectedChat).length && user?.id && client?.connected) {
 			const userId = user?.id;
+			console.log(subscriptionRef.current);
 
 			// Unsubscribe from previous subscription if exists
 			if (subscriptionRef.current) {
@@ -45,17 +46,19 @@ export default function useGetSelectedChatMessages({
 					console.warn("STOMP client is not connected");
 					return;
 				}
+				console.log(selectedChat, connected, userId, "--- connected socket");
 
 				const subscription = client.subscribe(
 					`/topic/message/list/${userId}/${selectedChat?.id}`,
 					(messages) => {
+						console.log(messages.body);
 						const chatMessages = JSON.parse(messages.body);
 						console.log("Received messages:", chatMessages);
 
 						const chat = { ...selectedChat, ...chatMessages };
 						console.log("Chat with messages", chat);
 
-						setMessagesLoading(false);
+						// setMessagesLoading(false);
 
 						if (selectedChat?.count > 0) {
 							const lastMessage = chatMessages.object[chatMessages.object.length - 1];
@@ -81,8 +84,6 @@ export default function useGetSelectedChatMessages({
 								});
 							}
 						}
-
-						// TODO: implement set messages
 					},
 				);
 

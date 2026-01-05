@@ -141,6 +141,24 @@ export function MessageBubble({
 				return (
 					<p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
 						{content}
+
+						{/* Timestamp and read status - hidden during edit */}
+						{!isEditing && (
+							<div
+								className={cn(
+									"flex items-center gap-1 mt-1 px-1",
+									isSent ? "flex-row-reverse" : "justify-start",
+								)}
+							>
+								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								{isSent &&
+									(isRead ? (
+										<CheckCheck className="h-3 w-3 text-primary-foreground" />
+									) : (
+										<Check className="h-3 w-3 text-primary-foreground" />
+									))}
+							</div>
+						)}
 					</p>
 				);
 			case "SYSTEM":
@@ -148,12 +166,48 @@ export function MessageBubble({
 				return (
 					<div className="text-xs text-muted-foreground italic bg-muted/50 p-2 rounded">
 						{content}
+
+						{/* Timestamp and read status - hidden during edit */}
+						{!isEditing && (
+							<div
+								className={cn(
+									"flex items-center gap-1 mt-1 px-1",
+									isSent ? "flex-row-reverse" : "justify-start",
+								)}
+							>
+								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								{isSent &&
+									(isRead ? (
+										<CheckCheck className="h-3 w-3 text-primary" />
+									) : (
+										<Check className="h-3 w-3 text-muted-foreground" />
+									))}
+							</div>
+						)}
 					</div>
 				);
 			default:
 				return (
 					<p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
 						{content}
+
+						{/* Timestamp and read status - hidden during edit */}
+						{!isEditing && (
+							<div
+								className={cn(
+									"flex items-center gap-1 mt-1 px-1",
+									isSent ? "flex-row-reverse" : "justify-start",
+								)}
+							>
+								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								{isSent &&
+									(isRead ? (
+										<CheckCheck className="h-3 w-3 text-primary-foreground" />
+									) : (
+										<Check className="h-3 w-3 text-primary-foreground" />
+									))}
+							</div>
+						)}
 					</p>
 				);
 		}
@@ -206,7 +260,7 @@ export function MessageBubble({
 	if (messageType === "SYSTEM" || messageType === "NOTIFICATION") {
 		return (
 			<div className="flex justify-center my-2">
-				<div className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
+				<div className="p-1 text-xs text-muted-foreground bg-muted rounded-full">
 					{content}
 				</div>
 			</div>
@@ -216,13 +270,13 @@ export function MessageBubble({
 	return (
 		<div
 			className={cn(
-				"group flex flex-col max-w-[75%] animate-fade-in relative mb-3",
+				"group flex flex-col max-w-full md:max-w-[75%] animate-fade-in relative mb-3",
 				isSent ? "items-end ml-auto" : "items-start mr-auto",
 			)}
 			onMouseEnter={() => !isEditing && setShowActions(true)}
 			onMouseLeave={() => !isEditing && setShowActions(false)}
 		>
-			<div className="flex items-center gap-1">
+			<div className="flex items-end gap-1">
 				{/* Actions for received messages */}
 				{!isSent && !isEditing && (
 					<DropdownMenu>
@@ -256,7 +310,7 @@ export function MessageBubble({
 				{/* Message bubble / Edit mode */}
 				<div
 					className={cn(
-						"rounded-2xl px-4 py-2.5 transition-all duration-200 min-w-[200px]",
+						"rounded-2xl p-2 transition-all duration-200 min-w-[200px]",
 						isEditing
 							? "bg-background border border-input shadow-sm w-full"
 							: isSent
@@ -390,24 +444,6 @@ export function MessageBubble({
 					</DropdownMenu>
 				)}
 			</div>
-
-			{/* Timestamp and read status - hidden during edit */}
-			{!isEditing && (
-				<div
-					className={cn(
-						"flex items-center gap-1 mt-1 px-1",
-						isSent ? "flex-row-reverse" : "justify-start",
-					)}
-				>
-					<span className="text-xs text-muted-foreground">{time}</span>
-					{isSent &&
-						(isRead ? (
-							<CheckCheck className="h-3 w-3 text-primary" />
-						) : (
-							<Check className="h-3 w-3 text-muted-foreground" />
-						))}
-				</div>
-			)}
 		</div>
 	);
 }

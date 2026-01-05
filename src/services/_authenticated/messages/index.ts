@@ -1,7 +1,7 @@
 import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
-import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "../../../api-response";
 import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
@@ -40,11 +40,10 @@ export class MessagesService {
 		return response.data;
 	}
 
-	public useGetMessages() {
-		return useMutation({
-			mutationFn: (params: IMessageResponse) =>
-				MessagesService.getAllMessages(params),
-			mutationKey: ["get-messages"],
+	public useGetMessages(params: IMessageResponse) {
+		return useQuery({
+			queryKey: ["get-messages", params],
+			queryFn: () => MessagesService.getAllMessages(params),
 		});
 	}
 

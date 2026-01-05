@@ -1,12 +1,15 @@
+import { useSocketStore } from "@/stores/socket-store";
 import { getAuthToken } from "@/utils/token-service";
 import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import SockJS from "sockjs-client";
 
 export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);
-	const [connected, setConnected] = useState(false);
 	const token = getAuthToken();
+
+	const connected = useSocketStore((state) => state.connected);
+	const setConnected = useSocketStore((state) => state.setConnected);
 
 	useEffect(() => {
 		if (!token) return;
