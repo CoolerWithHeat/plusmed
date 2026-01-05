@@ -1,21 +1,13 @@
-import { ChevronUp } from "lucide-react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-<<<<<<< HEAD
-import { TreatmentsService } from "@/services/treatments";
-=======
-import { TreatmentsService, type TreatmentLink } from "@/services/treatments";
+import { type TreatmentLink, TreatmentsService } from "@/services/treatments";
 import { ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
->>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
 
 interface TreatmentListProps {
 	selectedLetter: string;
@@ -31,9 +23,16 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 
 	const [expandedLetter, setExpandedLetter] = useState<string | null>(null);
 
-	if (isLoading) return <p>{t("landing-parts.treatment.loading") || "Загрузка..."}</p>;
-	if (error) return <p>{t("landing-parts.treatment.error") || "Ошибка"}: {(error as Error).message}</p>;
-	if (!treatments || treatments.length === 0) return <p>{t("landing-parts.treatment.noTreatments") || "Лечений нет"}</p>;
+	if (isLoading)
+		return <p>{t("landing-parts.treatment.loading") || "Загрузка..."}</p>;
+	if (error)
+		return (
+			<p>
+				{t("landing-parts.treatment.error") || "Ошибка"}: {(error as Error).message}
+			</p>
+		);
+	if (!treatments || treatments.length === 0)
+		return <p>{t("landing-parts.treatment.noTreatments") || "Лечений нет"}</p>;
 
 	const filteredTreatments =
 		selectedLetter === "all"
@@ -48,7 +47,12 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 		);
 
 		if (!treatmentForLetter) {
-			return <p>{t("landing-parts.treatment.no-data-for-letter") || "Нет данных для буквы"} {selectedLetter}</p>;
+			return (
+				<p>
+					{t("landing-parts.treatment.no-data-for-letter") || "Нет данных для буквы"}{" "}
+					{selectedLetter}
+				</p>
+			);
 		}
 
 		const links = treatmentForLetter.links || [];
@@ -61,13 +65,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 					{links.length > 0 ? (
 						links.map((link: TreatmentLink) => (
 							<li key={link.slug} className="text-blue-500 text-base hover:underline">
-<<<<<<< HEAD
-								<Link to={`/treatments/${link.slug}`}>{link.title}</Link>
-=======
-								<Link to={`/treatments/${link.slug}`}>
-									{link.label || link.title}
-								</Link>
->>>>>>> d0caee3462b6d1bdfe3d5d0f6e8944ac1202644b
+								<Link to={`/treatments/${link.slug}`}>{link.label || link.title}</Link>
 							</li>
 						))
 					) : (
@@ -128,7 +126,10 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 													</button>
 												</TooltipTrigger>
 												<TooltipContent>
-													<p> {t("landing-parts.treatment.open-button") || "Показать больше"}</p>
+													<p>
+														{" "}
+														{t("landing-parts.treatment.open-button") || "Показать больше"}
+													</p>
 												</TooltipContent>
 											</Tooltip>
 										)}
