@@ -1,14 +1,14 @@
+import { Copy } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import {
 	Carousel,
 	type CarouselApi,
 	CarouselContent,
 	CarouselItem,
 } from "@/components/ui/carousel";
-import { cn } from "@/lib/utils";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { Copy } from "lucide-react";
 import { useClipboard } from "@/hooks/use-copy";
+import { cn } from "@/lib/utils";
 import { getCardsImagePath } from "@/pages/client-dashboard/credit-cards";
 
 export interface UserCard {
@@ -73,9 +73,7 @@ export function PaymentCardCarousel({
 						</CarouselItem>
 					))}
 					<CarouselItem className="pl-2">
-						<AddNewCardButton
-							onClick={() => navigate("/dashboard/credit-cards")}
-						/>
+						<AddNewCardButton onClick={() => navigate("/dashboard/credit-cards")} />
 					</CarouselItem>
 				</CarouselContent>
 			</Carousel>
@@ -93,7 +91,7 @@ export function PaymentCardCarousel({
 							"w-2.5 h-2.5 rounded-full transition-all",
 							currentSlide === index
 								? "bg-primary w-5"
-								: "bg-gray-300 dark:bg-gray-600"
+								: "bg-gray-300 dark:bg-gray-600",
 						)}
 					/>
 				))}
@@ -115,10 +113,7 @@ export function PaymentCard({ card, onTopUp }: PaymentCardProps) {
 
 	return (
 		<div
-			className={cn(
-				"relative group max-w-xl",
-				!card.verify && "cursor-pointer"
-			)}
+			className={cn("relative group max-w-xl", !card.verify && "cursor-pointer")}
 			onClick={(e) => {
 				// if card is not verified, prevent default action
 				if (!card.verify) {
@@ -175,15 +170,14 @@ export function PaymentCard({ card, onTopUp }: PaymentCardProps) {
 											e.stopPropagation();
 											copyToClipboard(
 												card.number?.replace(/\s/g, "") || "",
-												t("creditCards.cardNumberCopied")
+												t("creditCards.cardNumberCopied"),
 											);
 										}}
 										className="hover:opacity-70 transition-opacity active:scale-95"
 										aria-label="Copy card number"
 									>
 										<Copy
-											className={`h-4 w-4 cursor-pointer ${isCopied ? "text-white" : ""
-												}`}
+											className={`h-4 w-4 cursor-pointer ${isCopied ? "text-white" : ""}`}
 										/>
 									</button>
 								)}

@@ -1,4 +1,11 @@
 import {
+	BanIcon,
+	CircleDollarSign,
+	EllipsisVertical,
+	Shield,
+} from "lucide-react";
+import { useTranslation } from "react-i18next";
+import {
 	Button,
 	Dialog,
 	DialogContent,
@@ -12,14 +19,7 @@ import { cn } from "@/lib/utils";
 import { ConfirmationStep } from "@/pages/main-landing/pages/specialist-profile/_components/appointment-steps";
 import { MessagesService } from "@/services/_authenticated/messages";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import {
-	BanIcon,
-	CircleDollarSign,
-	EllipsisVertical,
-	Shield,
-} from "lucide-react";
 import { useCallback } from "react";
-import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 const { useSpam } = new MessagesService()

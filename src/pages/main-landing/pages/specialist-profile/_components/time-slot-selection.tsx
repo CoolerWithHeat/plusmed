@@ -68,7 +68,7 @@ export function TimeSlotSelection({
 
 					<div className="flex-1 w-full max-h-[580px] overflow-y-auto">
 						{timeSlots.length > 0 ? (
-							<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 ">
+							<div className="grid grid-cols-2 px-4 py-1 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 ">
 								{timeSlots.map((slot) => {
 									const isSelected = selectedTimeSlot === slot.time;
 									return (
@@ -78,9 +78,9 @@ export function TimeSlotSelection({
 											disabled={slot.isBooked}
 											onClick={() => handleTimeSlotClick(slot.time)}
 											className={cn(
-												"font-montserrat  font-medium text-sm sm:text-base leading-tight h-12 rounded-2xl transition-all duration-200",
+												"font-montserrat  font-medium text-sm sm:text-base leading-tight h-12 rounded-xl transition-all duration-200",
 												slot.isBooked &&
-												"!bg-red-50 !text-red-400 !border-red-300 cursor-not-allowed opacity-60",
+													"!bg-red-50 !text-red-400 !border-red-300 cursor-not-allowed opacity-60",
 												isSelected
 													? "!bg-primary !text-white !border-primary hover:!bg-primary shadow-md scale-105"
 													: "!bg-background dark:!border-muted-foreground/50 !text-muted-foreground !border-gray-300 hover:!bg-gray-50/15 hover:border-primary hover:shadow-sm",

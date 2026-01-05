@@ -1,3 +1,8 @@
+import { LogOutIcon, Settings } from "lucide-react";
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { useLocation, useNavigate } from "react-router-dom";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
 import { SignOutDialog } from "@/components/sign-out-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -12,11 +17,6 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { LogOutIcon, Settings } from "lucide-react";
-import React from "react";
-import { useTranslation } from "react-i18next";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
-import { useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../../../stores/auth-store";
 
 export function UserMenu() {

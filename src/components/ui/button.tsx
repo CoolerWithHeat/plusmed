@@ -1,9 +1,9 @@
-import { buttonVariants } from "@/lib/helpers/button-variants";
-import { cn } from "@/lib/utils";
 import { Slot } from "@radix-ui/react-slot";
 import type { VariantProps } from "class-variance-authority";
 import { forwardRef } from "react";
 import { useTranslation } from "react-i18next";
+import { buttonVariants } from "@/lib/helpers/button-variants";
+import { cn } from "@/lib/utils";
 
 interface ButtonProps
 	extends React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -44,21 +44,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		};
 
 		return (
-				<Comp
-					data-slot="button"
-					data-coming-soon={isComingSoon}
-					className={cn(
-						buttonVariants({ variant, size }),
-						isComingSoon && "opacity-80",
-						className
-					)}
-					ref={ref}
-					onClick={handleClick}
-					disabled={isDisabled}
-					{...props}
-				>
-					{isLoading ? <span>{t("common.loading")}</span> : children}
-				</Comp>
+			<Comp
+				data-slot="button"
+				data-coming-soon={isComingSoon}
+				className={cn(
+					buttonVariants({ variant, size }),
+					isComingSoon && "opacity-80",
+					className,
+				)}
+				ref={ref}
+				onClick={handleClick}
+				disabled={isDisabled}
+				{...props}
+			>
+				{isLoading ? <span>{t("common.loading")}</span> : children}
+			</Comp>
 		);
 	},
 );

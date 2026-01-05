@@ -1,5 +1,5 @@
-import type { IDocument } from "@/services/documents";
 import type { ReactNode } from "react";
+import type { IDocument } from "@/services/documents";
 import GlobalPdfViewer from "../../../../../components/pdf-viewer";
 import {
 	Credenza,

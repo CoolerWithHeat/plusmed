@@ -1,3 +1,5 @@
+import { AxiosError } from "axios";
+import { useTranslation } from "react-i18next";
 import { CarouselItem } from "@/components";
 import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
 import { DocumentCard } from "@/components/common/document-card";
@@ -5,8 +7,6 @@ import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { FullScreenLoader } from "@/components/loader";
 import { DocumentPreviewDrawer } from "@/pages/client-dashboard/documents/_components/doc-view-drawer";
 import { DocumentsApi } from "@/services/documents";
-import { AxiosError } from "axios";
-import { useTranslation } from "react-i18next";
 
 const { useFetchAllDocumentsByDoctor } = new DocumentsApi();
 

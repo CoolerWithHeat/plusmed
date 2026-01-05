@@ -1,27 +1,20 @@
-import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
 import { PhoneIcon, VideoIcon } from "lucide-react";
-import {
-	type Dispatch,
-	type MouseEvent,
-	type SetStateAction,
-	useCallback,
-	useEffect,
-	useRef,
-} from "react";
+import { type MouseEvent, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import {
+	formatPhoneNumberIntl,
+	isValidPhoneNumber,
+} from "react-phone-number-input";
+import incomeCallRingtone from "@/assets/ringtones/income-ringtone.mp3";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { useCallStartStore } from "./call-specialities/call-store";
 
-interface Props {
-	isCalling: boolean;
-	setIsCalling: Dispatch<SetStateAction<boolean>>;
-}
-
-export default function IncomeCall({ isCalling, setIsCalling }: Props) {
-	const callAudio = new Audio(incomeCallRingtone);
+export default function IncomeCall() {
+	// Store Audio instance in ref to avoid recreating on every render
+	const callAudioRef = useRef<HTMLAudioElement | null>(null);
 	const modalRef = useRef<HTMLDivElement>(null);
 
 	const dragState = useRef({
@@ -33,16 +26,33 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 	});
 
 	const { t } = useTranslation();
-
-	const { currentCall } = useCallStartStore();
-
+	const { currentCall, isCalling, setIsCalling, endCall } = useCallStartStore();
 	const { client } = useStompSocket();
 
+	// Initialize audio and handle call logic
 	useEffect(() => {
-		if (!client) return;
-		if (currentCall?.action === CallTypes.startCall) {
-			callAudio.play();
-			callAudio.loop = true;
+		if (!isCalling) {
+			// Stop audio when not calling
+			if (callAudioRef.current) {
+				callAudioRef.current.pause();
+				callAudioRef.current.currentTime = 0;
+			}
+			return;
+		}
+
+		// Initialize audio when call starts
+		if (!callAudioRef.current) {
+			callAudioRef.current = new Audio(incomeCallRingtone);
+			callAudioRef.current.loop = true;
+		}
+
+		// Play audio
+		callAudioRef.current.play().catch((error) => {
+			console.error("Error playing ringtone:", error);
+		});
+
+		// Send arrived call notification
+		if (client && currentCall?.action === CallTypes.startCall) {
 			const content = JSON.stringify({
 				action: CallTypes.arrivedCall,
 				patientId: currentCall?.patientId,
@@ -51,15 +61,25 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 				callId: currentCall?.callId,
 			});
 
-			client?.publish({
+			client.publish({
 				destination: `/encounter`,
 				body: content,
 			});
 		}
-	}, [client]);
+
+		// Cleanup function to pause audio when component unmounts
+		return () => {
+			if (callAudioRef.current) {
+				callAudioRef.current.pause();
+				callAudioRef.current.currentTime = 0;
+			}
+		};
+	}, [isCalling, client, currentCall]); // Added isCalling as dependency
 
 	// Initial position (top-right)
 	useEffect(() => {
+		if (!isCalling) return;
+
 		const updatePosition = () => {
 			if (modalRef.current) {
 				const x = window.innerWidth - modalRef.current.offsetWidth - 20;
@@ -74,7 +94,7 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 		updatePosition();
 		window.addEventListener("resize", updatePosition);
 		return () => window.removeEventListener("resize", updatePosition);
-	}, []);
+	}, [isCalling]); // Only position when calling
 
 	const handleMouseDown = useCallback((e: MouseEvent<HTMLDivElement>) => {
 		if ((e.target as HTMLElement).closest("[data-draggable]")) {
@@ -87,7 +107,6 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 				startY: e.clientY - dragState.current.translateY,
 			};
 
-			// Add global mouse listeners
 			document.addEventListener("mousemove", handleMouseMove as any);
 			document.addEventListener("mouseup", handleMouseUp);
 		}
@@ -99,7 +118,6 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 		const translateX = e.clientX - dragState.current.startX;
 		const translateY = e.clientY - dragState.current.startY;
 
-		// Use translate3d for GPU acceleration
 		modalRef.current.style.transform = `translate3d(${translateX}px, ${translateY}px, 0)`;
 
 		dragState.current.translateX = translateX;
@@ -109,28 +127,69 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 	const handleMouseUp = useCallback(() => {
 		if (dragState.current.isDragging) {
 			dragState.current.isDragging = false;
-
-			// Remove global listeners
 			document.removeEventListener("mousemove", handleMouseMove as any);
 			document.removeEventListener("mouseup", handleMouseUp as any);
 		}
 	}, []);
 
 	function handleEndCall() {
+		// Stop audio
+		if (callAudioRef.current) {
+			callAudioRef.current.pause();
+			callAudioRef.current.currentTime = 0;
+		}
+
+		// Send missed call notification
+		if (client && currentCall) {
+			const content = JSON.stringify({
+				action: CallTypes.missedCall,
+				doctorId: currentCall?.doctorId,
+				patientId: currentCall?.patientId,
+				callId: currentCall?.callId,
+				appointmentId: currentCall?.appointmentId,
+			});
+			client.publish({
+				destination: `/encounter`,
+				body: content,
+			});
+		}
+
+		setIsCalling(false);
+		endCall();
+	}
+
+	function handleAcceptCall() {
+		// Stop audio
+		if (callAudioRef.current) {
+			callAudioRef.current.pause();
+			callAudioRef.current.currentTime = 0;
+		}
+
+		// Send accepted call notification
+		if (!client || !currentCall) return;
+
+		const endPoint = currentCall?.encounterUrl
+			? "/encounter"
+			: "/instantencounter";
+
 		const content = JSON.stringify({
-			action: CallTypes.missedCall,
-			doctorId: currentCall?.doctorId,
-			patientId: currentCall?.patientId,
-			callId: currentCall?.callId,
-			appointmentId: currentCall?.appointmentId,
+			action: CallTypes.acceptedCall,
+			patientId: currentCall.patientId,
+			doctorId: currentCall.doctorId,
+			appointmentId: currentCall.appointmentId,
+			callId: currentCall.callId,
 		});
-		client?.publish({
-			destination: `/encounter`,
+
+		client.publish({
+			destination: endPoint,
 			body: content,
 		});
+
+		// Close the income call modal
 		setIsCalling(false);
 	}
 
+	// Only render when isCalling is true
 	if (!isCalling) return null;
 
 	return (
@@ -160,9 +219,7 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 					</div>
 					<div>
 						<h3 className="font-medium">{t("Video Call")}</h3>
-						<p className="text-sm text-primary-foreground/80">
-							{isCalling && t("Calling")}
-						</p>
+						<p className="text-sm text-primary-foreground/80">{t("Incoming Call")}</p>
 					</div>
 				</div>
 			</div>
@@ -174,30 +231,30 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 						{currentCall?.callerName || "Doctor"}
 					</h4>
 					<p className="text-sm text-muted-foreground mt-1">
-						{`${currentCall?.mobileNumber}`}
+						{`${isValidPhoneNumber(currentCall?.mobileNumber as string) ? formatPhoneNumberIntl(currentCall?.mobileNumber as string) : currentCall?.mobileNumber}`}
 					</p>
 				</div>
 
 				{/* Call Controls */}
 				<div className="flex flex-col gap-4">
 					{/* Main Call Button */}
-					<div className="flex justify-center">
+					<div className="flex justify-center gap-4">
 						<Button
 							onClick={handleEndCall}
 							className="h-14 w-14 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 transition-transform"
 							size="icon"
 						>
 							<PhoneIcon className="h-6 w-6 rotate-135" />
-							<span className="sr-only">{t("End call")}</span>
+							<span className="sr-only">{t("Decline")}</span>
 						</Button>
 
 						<Button
-							onClick={handleEndCall}
+							onClick={handleAcceptCall}
 							className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
 							size="icon"
 						>
-							<PhoneIcon className="h-6 w-6 rotate-135" />
-							<span className="sr-only">{t("Accept call")}</span>
+							<PhoneIcon className="h-6 w-6" />
+							<span className="sr-only">{t("Accept")}</span>
 						</Button>
 					</div>
 				</div>
@@ -205,7 +262,7 @@ export default function IncomeCall({ isCalling, setIsCalling }: Props) {
 				{/* Additional Info */}
 				<div className="mt-6 text-center text-xs text-muted-foreground">
 					<p>{t("Drag the header to move this window")}</p>
-					<p>{t("Click the X button to cancel the call")}</p>
+					<p>{t("Click the buttons to accept or decline the call")}</p>
 				</div>
 			</div>
 		</div>

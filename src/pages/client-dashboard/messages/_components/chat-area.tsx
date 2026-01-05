@@ -1,6 +1,6 @@
+import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { toast } from "sonner";
 import { useConfirm } from "../../../../contexts/confirm-modal/confirm-provider";
 import { MessengerDBService } from "../../../../db/db-instance";
 import { ChatActionsEnum, ChatVisibility } from "../../../../enums/chat-enum";
@@ -64,7 +64,7 @@ export function ChatArea({
 		}
 	}, [])
 
-	const onReply = useCallback((_chatId: number) => { }, [])
+	function onReply(_chatId: number) { }
 
 	const onDelete = useCallback((chatId: number, toUserId: number) => {
 		confirm({
@@ -141,15 +141,21 @@ export function ChatArea({
 			console.log("CHAT LIST:", data);
 		});
 	}
-
 	return (
 		<div className="flex flex-col h-full bg-background">
 			{/* Header */}
 			<div className="flex items-center gap-3 p-4 bg-card border-b border-border shrink-0">
-				<Button role="button" className="block md:hidden p-2" variant={"ghost"} onClick={() => setOpenChatList()}>
-					{
-						isOpenChatList ? <PanelLeftOpen size={20} className="text-foreground" /> : <PanelRightOpen size={20} className="text-foreground" />
-					}
+				<Button
+					role="button"
+					className="block md:hidden p-2"
+					variant={"ghost"}
+					onClick={() => setOpenChatList()}
+				>
+					{isOpenChatList ? (
+						<PanelLeftOpen size={20} className="text-foreground" />
+					) : (
+						<PanelRightOpen size={20} className="text-foreground" />
+					)}
 				</Button>
 				<Avatar className="h-12 w-12 shrink-0 shadow-soft border border-border">
 					<AvatarImage

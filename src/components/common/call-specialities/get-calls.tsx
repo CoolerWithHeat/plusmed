@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { CallTypes } from "../../../enums/call-types";
 import { useStompSocket } from "../../../hooks/socket/use-general-socket";
@@ -8,18 +8,17 @@ import { setEncounterUrl } from "../../../utils/token-service";
 import IncomeCall from "../income-call";
 import { useCallStartStore } from "./call-store";
 
-let callSubscription = null;
-let doctorCallSubscription = null;
-
 export default function GetDoctorCalls() {
+	let callSubscription = null;
+	let doctorCallSubscription = null;
+
 	const { client } = useStompSocket();
 	const navigate = useNavigate();
 	const {
 		auth: { user },
 	} = useAuthStore();
 
-	const { startCall } = useCallStartStore();
-	const [isCalling, setIsCalling] = useState(false);
+	const { startCall, endCall, setIsCalling } = useCallStartStore();
 
 	function onClose() {
 		setIsCalling(false);
@@ -33,7 +32,7 @@ export default function GetDoctorCalls() {
 			(message) => {
 				const response = JSON.parse(message.body) as StartCallResponse;
 
-				// setCallCredentials(response);
+				startCall(response);
 
 				if (response.action === CallTypes.startCall && response.incomingCall) {
 					setIsCalling(true);
@@ -56,10 +55,6 @@ export default function GetDoctorCalls() {
 			(message) => {
 				const response = JSON.parse(message.body) as StartCallResponse;
 
-				console.log(response);
-
-				startCall(response);
-
 				startCall(response);
 
 				if (response.action === CallTypes.startCall && response.incomingCall) {
@@ -67,12 +62,11 @@ export default function GetDoctorCalls() {
 				}
 
 				if (response.action === CallTypes.declineCall) {
-					// setOutgoingCall(false);
-					// setCallReceiver(null);
+					endCall();
+					setIsCalling(false);
 				}
 
 				if (response.action === CallTypes.acceptedCall) {
-					// setOutgoingCall(false);
 					setEncounterUrl(response.encounterUrl);
 
 					navigate("/doctor/consultation");
@@ -85,9 +79,5 @@ export default function GetDoctorCalls() {
 		);
 	}, [client]);
 
-	return <IncomeCall setIsCalling={setIsCalling} isCalling={isCalling} />;
-}
-
-export function OutgoingCallView() {
-	return <div>OutgoingCalls</div>;
+	return <IncomeCall />;
 }

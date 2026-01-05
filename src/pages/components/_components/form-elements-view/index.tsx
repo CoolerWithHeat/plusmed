@@ -40,9 +40,6 @@ const FormPart = () => {
 
 	return (
 		<div className="w-full pb-24">
-			<h1 className="text-2xl font-bold text-center mb-8 md:mb-12">
-				Form Components
-			</h1>
 			<div className="w-full px-4 md:px-8 lg:px-10 py-8 md:py-12 lg:py-14 flex flex-col gap-8 md:gap-10 ">
 				<Section title="Input">
 					<InputShowcases form={form} onSubmit={onSubmit} />

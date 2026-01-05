@@ -1,14 +1,14 @@
+import { format } from "date-fns";
+import { ru } from "date-fns/locale";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { TIME_SLOTS } from "@/constants/time-slots";
 import { cn } from "@/lib/utils";
 import { DoctorAvailabilityService } from "@/services/_authenticated/doctor/availability";
 import { useAuthStore } from "@/stores/auth-store";
-import { format } from "date-fns";
-import { ru } from "date-fns/locale";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 
 const availabilityService = new DoctorAvailabilityService();
 
@@ -21,12 +21,12 @@ export default function TimeSlotManagementPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
   const [previousSlots, setPreviousSlots] = useState<string[]>([]);
+  const [availableSlots, setAvailableSlots] = useState<string[]>([]);
 
   const doctorId = `${user?.id || ""}`;
   const doctorName = user?.fullName;
   const dateString = date ? format(date, "yyyy-MM-dd") : "";
 
-  // Fetch availability for selected date
   const { data: availabilityData } =
     availabilityService.useGetDoctorAvailability(doctorId, dateString);
 
@@ -36,33 +36,35 @@ export default function TimeSlotManagementPage() {
   const { mutateAsync: deleteAvailability, isPending: isDeleting } =
     availabilityService.useDeleteDoctorAvailability();
 
-  // Load existing slots when data changes
   useEffect(() => {
-    if (availabilityData?.data?.availableTimeSlots) {
-      const slots = availabilityData.data.availableTimeSlots;
-      setSelectedSlots(slots);
-      setPreviousSlots(slots);
+    if (availabilityData?.[0]) {
+      setAvailableSlots(availabilityData[0].availableTimeSlots);
+      setPreviousSlots(availabilityData[0].availableTimeSlots);
     } else {
-      setSelectedSlots([]);
+      setAvailableSlots([]);
       setPreviousSlots([]);
     }
+    setSelectedSlots([]);
   }, [availabilityData]);
 
   const handleSlotClick = (slot: string) => {
-    setSelectedSlots((prev) => {
-      const isSelected = prev.find((time) => time === slot);
-      if (isSelected) {
-        return prev.filter((time) => time !== slot);
-      }
-      return [...prev, slot];
-    });
+    setSelectedSlots((prev) =>
+      prev.includes(slot)
+        ? prev.filter((time) => time !== slot)
+        : [...prev, slot]
+    );
   };
 
   const getSlotStyle = (slot: string) => {
-    const isSelected = selectedSlots.find((time) => time === slot);
+    const isSelected = selectedSlots.includes(slot);
+    const isAvailable = availableSlots.includes(slot);
 
     if (isSelected) {
       return "!bg-primary !text-white !border-primary";
+    }
+
+    if (!isAvailable) {
+      return "bg-gray-200 dark:bg-gray-700 text-gray-400 hover:!bg-red-100 dark:hover:!bg-red-900/30 hover:!border-red-400 cursor-pointer";
     }
 
     return "!bg-background dark:!border-muted-foreground/50 !text-foreground !border-gray-300 hover:!bg-primary/10 hover:!border-primary";
@@ -74,21 +76,25 @@ export default function TimeSlotManagementPage() {
       return;
     }
 
-    if (selectedSlots.length === 0) {
+    const slotsToSave = selectedSlots.filter((slot) =>
+      availableSlots.includes(slot)
+    );
+
+    if (slotsToSave.length === 0) {
       toast.error(t("time-slot-management.select-at-least-one-slot"));
       return;
     }
 
     try {
       const formattedDate = format(date, "yyyy-MM-dd");
-      const availableDates = selectedSlots.map((slot) => {
-        const time = slot.substring(0, 5);
-        return `${formattedDate}T${time}:00.000`;
-      });
+      const availableDates = slotsToSave.map(
+        (slot) => `${formattedDate}T${slot.substring(0, 5)}:00.000`
+      );
 
       await saveAvailability({ availableDates });
       toast.success(t("time-slot-management.save-success"));
-      setPreviousSlots(selectedSlots);
+      setPreviousSlots((prev) => [...prev, ...slotsToSave]);
+      setSelectedSlots([]);
     } catch (error) {
       console.error("Save error:", error);
       toast.error(t("time-slot-management.save-error"));
@@ -101,26 +107,26 @@ export default function TimeSlotManagementPage() {
       return;
     }
 
-    const slotsToDelete = selectedSlots.filter((slot) =>
-      previousSlots.find((prevSlot) => prevSlot === slot)
+    const slotsToDelete = selectedSlots.filter(
+      (slot) => !availableSlots.includes(slot)
     );
 
     if (slotsToDelete.length === 0) {
-      toast.error(t("time-slot-management.no-slots-to-delete"));
+      toast.error(t("time-slot-management.select-disabled-slots"));
       return;
     }
 
     try {
       const formattedDate = format(date, "yyyy-MM-dd");
-      const availableDates = slotsToDelete.map((slot) => {
-        const time = slot.substring(0, 5);
-        return `${formattedDate}T${time}:00.000`;
-      });
+      const availableDates = slotsToDelete.map(
+        (slot) => `${formattedDate}T${slot.substring(0, 5)}:00.000`
+      );
 
       await deleteAvailability({ availableDates });
-      toast.success(t("time-slot-management.delete-success"));
+      toast.success(t("time-slot-management.slots-reactivated"));
+      setAvailableSlots((prev) => [...prev, ...slotsToDelete]);
+      setPreviousSlots((prev) => [...prev, ...slotsToDelete]);
       setSelectedSlots([]);
-      setPreviousSlots([]);
     } catch (error) {
       console.error("Delete error:", error);
       toast.error(t("time-slot-management.delete-error"));
@@ -187,24 +193,22 @@ export default function TimeSlotManagementPage() {
               </div>
 
               <div className="grid grid-cols-5 gap-3 max-h-[600px] overflow-y-auto pr-2">
-                {TIME_SLOTS.map((slot) => {
-                  return (
-                    <Button
-                      key={slot}
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleSlotClick(slot)}
-                      disabled={isLoading}
-                      className={cn(
-                        "h-12 font-medium text-lg transition-all duration-200",
-                        getSlotStyle(slot)
-                      )}
-                    >
-                      {slot.split(" - ")[0]}
-                    </Button>
-                  );
-                })}
+                {TIME_SLOTS.map((slot) => (
+                  <Button
+                    key={slot}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleSlotClick(slot)}
+                    disabled={isLoading}
+                    className={cn(
+                      "h-12 font-medium text-lg transition-all duration-200 rounded-2xl",
+                      getSlotStyle(slot)
+                    )}
+                  >
+                    {slot.split(" - ")[0]}
+                  </Button>
+                ))}
               </div>
             </div>
           </div>
@@ -215,17 +219,25 @@ export default function TimeSlotManagementPage() {
               type="button"
               variant="outline"
               onClick={handleDelete}
-              disabled={isLoading || selectedSlots.length === 0}
+              disabled={
+                isDeleting ||
+                selectedSlots.filter((slot) => !availableSlots.includes(slot))
+                  .length === 0
+              }
               className="flex-1 h-12 font-montserrat font-semibold text-base"
             >
               {isDeleting
                 ? t("common.loading")
-                : t("time-slot-management.delete")}
+                : t("time-slot-management.reactivate")}
             </Button>
             <Button
               type="button"
               onClick={handleSave}
-              disabled={isLoading || selectedSlots.length === 0}
+              disabled={
+                isSaving ||
+                selectedSlots.filter((slot) => availableSlots.includes(slot))
+                  .length === 0
+              }
               className="flex-1 h-12 !bg-primary hover:!bg-primary font-montserrat font-semibold text-base"
             >
               {isSaving ? t("common.loading") : t("time-slot-management.save")}
