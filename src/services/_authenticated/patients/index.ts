@@ -1,11 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiConfig } from "@/services/axios";
-<<<<<<< HEAD
-import type { IPatient, IPatientProfile, IPatientsResponse } from "@/types/_authenticated/patient";
-import { useQuery } from "@tanstack/react-query";
-=======
-import type { IPatientsResponse } from "@/types/_authenticated/patient";
->>>>>>> origin/dev
+import type { IPatientProfile, IPatientsResponse } from "@/types/_authenticated/patient";
 
 interface IGetMyPatientsParams {
   page?: string;
