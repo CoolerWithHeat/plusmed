@@ -12,55 +12,55 @@ import { FontProvider } from "./font-provider";
 import { ThemeProvider } from "./theme-provider";
 
 const queryClient = new QueryClient({
-	defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
+  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
 });
 
 interface Props {
-	readonly children: ReactNode;
+  readonly children: ReactNode;
 }
 
 function GlobalProvider(props: Props) {
-	const params = useParams();
-	const { children } = props;
+  const params = useParams();
+  const { children } = props;
 
-	const safeParams: Record<string, string> = {};
+  const safeParams: Record<string, string> = {};
 
-	if (params) {
-		Object.entries(params).forEach(([key, value]) => {
-			if (value !== undefined && value !== null) {
-				safeParams[key] = String(value);
-			}
-		});
-	}
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) {
+        safeParams[key] = String(value);
+      }
+    });
+  }
 
-	if (!children) return null;
+  if (!children) return null;
 
-	return (
-		<QueryClientProvider client={queryClient}>
-			<ConfirmProvider>
-				<ThemeProvider>
-					<FontProvider>
-						<DirectionProvider>
-							<Toaster richColors={true} closeButton theme="light" />
-							<ReactQueryDevtools
-								position="top"
-								theme="light"
-								buttonPosition="bottom-left"
-								client={queryClient}
-							/>
-							<TooltipProvider>
-								<GoogleOAuthProvider
-									clientId={`${import.meta.env.VITE_GOOGLE_CLIENT_ID}`}
-								>
-									{children}
-								</GoogleOAuthProvider>
-							</TooltipProvider>
-						</DirectionProvider>
-					</FontProvider>
-				</ThemeProvider>
-			</ConfirmProvider>
-		</QueryClientProvider>
-	);
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ConfirmProvider>
+        <ThemeProvider>
+          <FontProvider>
+            <DirectionProvider>
+              <Toaster richColors={true} closeButton theme="light" />
+              <ReactQueryDevtools
+                position="top"
+                theme="light"
+                buttonPosition="bottom-left"
+                client={queryClient}
+              />
+              <TooltipProvider>
+                <GoogleOAuthProvider
+                  clientId={`${import.meta.env.VITE_GOOGLE_CLIENT_ID}`}
+                >
+                  {children}
+                </GoogleOAuthProvider>
+              </TooltipProvider>
+            </DirectionProvider>
+          </FontProvider>
+        </ThemeProvider>
+      </ConfirmProvider>
+    </QueryClientProvider>
+  );
 }
 
 export { GlobalProvider, queryClient };

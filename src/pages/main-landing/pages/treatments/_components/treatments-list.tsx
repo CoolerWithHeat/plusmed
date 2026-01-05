@@ -3,7 +3,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { TreatmentsService, type TreatmentLink } from "@/services/treatments";
+import { type TreatmentLink, TreatmentsService } from "@/services/treatments";
 import { ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -13,23 +13,26 @@ interface TreatmentListProps {
 	selectedLetter: string;
 }
 
-const {useFetchTreatmentsList} = new TreatmentsService()
+const { useFetchTreatmentsList } = new TreatmentsService();
 
 const VISIBLE_LINKS_COUNT = 8;
 
 export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
-	const {
-		data: treatments,
-		isLoading,
-		error,
-	} = useFetchTreatmentsList();
+	const { data: treatments, isLoading, error } = useFetchTreatmentsList();
 	const { t } = useTranslation();
 
 	const [expandedLetter, setExpandedLetter] = useState<string | null>(null);
 
-	if (isLoading) return <p>{t("landing-parts.treatment.loading") || "Загрузка..."}</p>;
-	if (error) return <p>{t("landing-parts.treatment.error") || "Ошибка"}: {(error as Error).message}</p>;
-	if (!treatments || treatments.length === 0) return <p>{t("landing-parts.treatment.noTreatments") || "Лечений нет"}</p>;
+	if (isLoading)
+		return <p>{t("landing-parts.treatment.loading") || "Загрузка..."}</p>;
+	if (error)
+		return (
+			<p>
+				{t("landing-parts.treatment.error") || "Ошибка"}: {(error as Error).message}
+			</p>
+		);
+	if (!treatments || treatments.length === 0)
+		return <p>{t("landing-parts.treatment.noTreatments") || "Лечений нет"}</p>;
 
 	const filteredTreatments =
 		selectedLetter === "all"
@@ -40,11 +43,16 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 	if (selectedLetter !== "all" && selectedLetter.length === 1) {
 		// Find the specific treatment for this letter
 		const treatmentForLetter = treatments.find(
-			(treatment) => treatment.letter === selectedLetter
+			(treatment) => treatment.letter === selectedLetter,
 		);
 
 		if (!treatmentForLetter) {
-			return <p>{t("landing-parts.treatment.no-data-for-letter") || "Нет данных для буквы"} {selectedLetter}</p>;
+			return (
+				<p>
+					{t("landing-parts.treatment.no-data-for-letter") || "Нет данных для буквы"}{" "}
+					{selectedLetter}
+				</p>
+			);
 		}
 
 		const links = treatmentForLetter.links || [];
@@ -57,9 +65,7 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 					{links.length > 0 ? (
 						links.map((link: TreatmentLink) => (
 							<li key={link.slug} className="text-blue-500 text-base hover:underline">
-								<Link to={`/treatments/${link.slug}`}>
-									{link.label || link.title}
-								</Link>
+								<Link to={`/treatments/${link.slug}`}>{link.label || link.title}</Link>
 							</li>
 						))
 					) : (
@@ -120,7 +126,10 @@ export default function TreatmentsList({ selectedLetter }: TreatmentListProps) {
 													</button>
 												</TooltipTrigger>
 												<TooltipContent>
-													<p> {t("landing-parts.treatment.open-button") || "Показать больше"}</p>
+													<p>
+														{" "}
+														{t("landing-parts.treatment.open-button") || "Показать больше"}
+													</p>
 												</TooltipContent>
 											</Tooltip>
 										)}

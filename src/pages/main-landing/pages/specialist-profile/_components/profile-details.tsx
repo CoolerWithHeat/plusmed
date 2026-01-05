@@ -1,10 +1,10 @@
+import { Mars, Venus } from "lucide-react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { type GenderValue, mapGender } from "@/components/common/gender-mapper";
 import { Badge } from "@/components/ui/badge";
 import { LANGUAGES } from "@/constants/locale";
 import { formatDateLocal } from "@/utils/date-format";
-import { Mars, Venus } from "lucide-react";
-import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
 import { useDialogStore } from "../_store/dialog-store";
 import { useDoctorStore } from "../_store/doctor-store";
 import AppointmentDialog from "./appointment-dialog";
@@ -31,7 +31,6 @@ export default function UserProfile({
     onSelectDate,
   } = useTimeSlotAvailability({ doctorId });
 
-  // Sync background calendar with dialog date changes
   useEffect(() => {
     if (
       appointmentDialogDate &&
@@ -155,18 +154,16 @@ export default function UserProfile({
         </div>
 
         <div>
-          <div className="flex flex-col mb-6">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-              <h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
-                {t("landing-parts.doctor-profile.appointment-times")}
-              </h2>
-              {selectedDoctor?.lastUpdatedDate && (
-                <span className="text-sm font-semibold text-specialist-text-muted font-montserrat mt-2 md:mt-0">
-                  {t("landing-parts.doctor-profile.updated")}{" "}
-                  {formatDateLocal(selectedDoctor?.lastUpdatedDate)}
-                </span>
-              )}
-            </div>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pt-6 pr-6">
+            <h2 className="text-base sm:text-lg md:text-lg font-bold font-montserrat leading-tight text-left">
+              {t("landing-parts.doctor-profile.appointment-times")}
+            </h2>
+            {selectedDoctor?.lastUpdatedDate && (
+              <span className="text-sm text-muted-foreground font-montserrat">
+                {t("landing-parts.doctor-profile.updated")}{" "}
+                {formatDateLocal(selectedDoctor?.lastUpdatedDate)}
+              </span>
+            )}
           </div>
           <TimeSlotSelection
             selectedDate={selectedDate}

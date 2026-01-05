@@ -1,3 +1,6 @@
+import { Download, FileText, Mars, PhoneIcon, Pill, Share2Icon, Venus } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
@@ -5,14 +8,12 @@ import { Badge } from "@/components/ui/badge";
 import { DataTable } from "@/components/ui/data-table";
 import type { ExtendedColumnDef } from "@/components/types/data-table";
 import UserDialogram from "@/pages/client-dashboard/general/_components/user-diogram";
-import { PatientsService } from "@/services/_authenticated/patients";
-import type { IPatientDocument, IPrescription } from "@/types/_authenticated/patient";
-import { PhoneIcon, Share2Icon, FileText, Mars, Venus, Download, Pill } from "lucide-react";
-import MessageIcon from "@/components/icons/message";
-import { useClipboard } from "@/hooks/use-copy";
-import { useTranslation } from "react-i18next";
-import { useNavigate, useParams, useLocation } from "react-router-dom";
+import type { IPrescription } from "@/types/_authenticated/patient";
+import type { IPatientDocument } from "@/services/documents";
 import { formatDateLocal } from "@/utils/date-format";
+import { useClipboard } from "@/hooks/use-copy";
+import { PatientsService } from "@/services/_authenticated/patients";
+import MessageIcon from "@/components/icons/message";
 
 const PatientInfo = () => {
 	const { t } = useTranslation();

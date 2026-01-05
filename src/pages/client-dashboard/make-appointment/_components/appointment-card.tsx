@@ -1,11 +1,11 @@
-import { Button, Card } from "@/components";
-import { useLocale } from "@/hooks/use-locale";
-import type { IAppointment } from "@/types/_authenticated/appointment";
 import { formatDistance } from "date-fns";
 import { Phone, Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
+import { Button, Card } from "@/components";
+import { useLocale } from "@/hooks/use-locale";
+import type { IAppointment } from "@/types/_authenticated/appointment";
 
 interface AppointmentCardProps {
 	appointment: IAppointment;

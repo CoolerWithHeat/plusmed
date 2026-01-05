@@ -1,3 +1,62 @@
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
+import * as SliderRadixPrimitive from "@radix-ui/react-slider";
+import {
+	Slider as SliderPrimitive,
+	Range as SliderRange,
+	Thumb as SliderThumb,
+	Track as SliderTrack,
+} from "@radix-ui/react-slider";
+import { cva, type VariantProps } from "class-variance-authority";
+import * as motion from "framer-motion/client";
+import {
+	AppleIcon,
+	ArrowBigDown,
+	ArrowBigUp,
+	ArrowLeftIcon,
+	ArrowRight,
+	ArrowRightIcon,
+	BananaIcon,
+	BellIcon,
+	Check,
+	CherryIcon,
+	ChevronDown,
+	CircleFadingArrowUp,
+	CircleHelpIcon,
+	CitrusIcon,
+	Copy,
+	ExternalLink,
+	GrapeIcon,
+	Heart,
+	HeartIcon,
+	Instagram,
+	Loader,
+	MessageCircleIcon,
+	Minus,
+	MoonIcon,
+	MoreHorizontalIcon,
+	OctagonAlert,
+	Plus,
+	Quote,
+	Rocket,
+	Settings2,
+	Shapes,
+	ShareIcon,
+	Star,
+	StarIcon,
+	SunIcon,
+	Trash,
+	Twitch,
+	Twitter,
+	X,
+	XIcon,
+	Zap,
+} from "lucide-react";
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { Bar, BarChart, ResponsiveContainer } from "recharts";
+import { toast } from "sonner";
 import {
 	Accordion,
 	AccordionContent,
@@ -78,65 +137,6 @@ import { Badge } from "@/components/ui/badge";
 import { badgeVariants } from "@/lib/helpers/badge-variants";
 import { buttonVariants } from "@/lib/helpers/button-variants";
 import { cn } from "@/lib/utils";
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
-import * as SliderRadixPrimitive from "@radix-ui/react-slider";
-import {
-	Slider as SliderPrimitive,
-	Range as SliderRange,
-	Thumb as SliderThumb,
-	Track as SliderTrack,
-} from "@radix-ui/react-slider";
-import { cva, type VariantProps } from "class-variance-authority";
-import * as motion from "framer-motion/client";
-import {
-	AppleIcon,
-	ArrowBigDown,
-	ArrowBigUp,
-	ArrowLeftIcon,
-	ArrowRight,
-	ArrowRightIcon,
-	BananaIcon,
-	BellIcon,
-	Check,
-	CherryIcon,
-	ChevronDown,
-	CircleFadingArrowUp,
-	CircleHelpIcon,
-	CitrusIcon,
-	Copy,
-	ExternalLink,
-	GrapeIcon,
-	Heart,
-	HeartIcon,
-	Instagram,
-	Loader,
-	MessageCircleIcon,
-	Minus,
-	MoonIcon,
-	MoreHorizontalIcon,
-	OctagonAlert,
-	Plus,
-	Quote,
-	Rocket,
-	Settings2,
-	Shapes,
-	ShareIcon,
-	Star,
-	StarIcon,
-	SunIcon,
-	Trash,
-	Twitch,
-	Twitter,
-	X,
-	XIcon,
-	Zap,
-} from "lucide-react";
-import React, { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
-import { Bar, BarChart, ResponsiveContainer } from "recharts";
-import { toast } from "sonner";
 import { Showcase } from "./card-overview";
 
 const fruits = [

@@ -1,6 +1,11 @@
 import moment from "moment";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { useCallStartStore } from "../../components/common/call-specialities/call-store";
+import PageWrapper from "../../components/common/page-wrapper";
+import { FullScreenLoader } from "../../components/loader";
+import { useBrowserSupport } from "../../config/socket";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { useLocale } from "../../hooks/use-locale";
@@ -20,22 +25,27 @@ interface Props {
 	isVideoConferenceWebApp?: boolean;
 }
 
-export default function VidoeConfirence({
+export default function VideoConference({
 	isVideoConferenceWebApp = false,
 }: Props) {
 	const { currentCall } = useCallStartStore();
 	const {
 		auth: { user },
 	} = useAuthStore();
+	const { t } = useTranslation();
 	const encounterUrl = getEncounterUrl();
 	const [isClosed, setIsClosed] = useState(false);
 	const [startCounter, setStartCounter] = useState(false);
+	const [jitsi, setJitsi] = useState<any>(null);
 
 	const { currentLanguage } = useLocale();
 	const [loading, setLoading] = useState<boolean>(false);
+	console.log(encounterUrl);
+
 	const [time, setTime] = useState(moment.duration(0, "m"));
 
 	const { client } = useStompSocket();
+	const { isSupported } = useBrowserSupport();
 
 	const loadJitsiScript = (): Promise<boolean> => {
 		let resolveLoadJitsiScriptPromise!: (value: boolean) => void;
@@ -53,6 +63,19 @@ export default function VidoeConfirence({
 
 		return loadJitsiScriptPromise;
 	};
+
+	useEffect(() => {
+		if (!isSupported) {
+			toast.warning(t("browser_not_supported"));
+		}
+		if (!jitsi) {
+			initialiseJitsi().then((response) => {
+				console.log(response, "jitsi response");
+
+				setJitsi(response);
+			});
+		}
+	}, [jitsi]);
 
 	const initialiseJitsi = async () => {
 		if (!window.JitsiMeetExternalAPI) {
@@ -153,5 +176,13 @@ export default function VidoeConfirence({
 		});
 	};
 
-	return <div>VidoeConfirence</div>;
+	if (loading) {
+		return <FullScreenLoader />;
+	}
+
+	return (
+		<PageWrapper>
+			{!isClosed && <div className="rounded" id={jitsiContainerId} />}
+		</PageWrapper>
+	);
 }

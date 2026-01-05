@@ -46,13 +46,6 @@ export interface IPatientVitals {
   bmi: number | null;
 }
 
-export interface IPatientDocument {
-  patientDocumentId: number;
-  fileUrl: string;
-  imageThumbnailUrl: string | null;
-  documentName: string;
-}
-
 export interface IPatientDrugPrescription {
   id?: number;
   drugName?: string;
@@ -82,7 +75,14 @@ export interface IPatientProfile {
   email: string;
   profileImageUrl: string | null;
   vitals: IPatientVitals | null;
-  patientDocumentList: IPatientDocument[];
+  patientDocumentList: Array<{
+    patientDocumentId?: number;
+    fileUrl?: string;
+    imageThumbnailUrl?: string;
+    documentName?: string;
+    description?: string;
+    message?: string;
+  }>;
   prescriptionList: IPrescription[];
 }
 

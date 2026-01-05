@@ -16,13 +16,16 @@
     "selected": "tanlandi",
     "save": "Saqlash",
     "delete": "O'chirish",
+    "reactivate": "Qayta faollashtirish",
     "select-date": "Iltimos, sanani tanlang",
     "select-at-least-one-slot": "Iltimos, kamida bitta vaqt slotini tanlang",
+    "select-disabled-slots": "Iltimos, o'chirilgan slotlarni tanlang",
     "no-slots-to-delete": "O'chirish uchun mavjud slotlar yo'q",
     "save-success": "Vaqt slotlari muvaffaqiyatli saqlandi",
     "save-error": "Vaqt slotlarini saqlashda xatolik",
     "delete-success": "Vaqt slotlari muvaffaqiyatli o'chirildi",
     "delete-error": "Vaqt slotlarini o'chirishda xatolik",
+    "slots-reactivated": "Vaqt slotlari muvaffaqiyatli qayta faollashtirildi",
     "already-booked": "slot band qilingan",
     "confirmation": {
       "title": "Maslahat olish bo'yicha so'rovingiz shifokor",
@@ -1039,6 +1042,12 @@
           "filterDesc": "Bu amalni ommaviy fikrlarni ko'rish uchun belgilang"
         },
         "sameDrugs": "O'xshash dorilar",
+        "no-drugs": "Dorilar topilmadi",
+        "no-drugs-description": "Ushbu toifada hozircha dorilar mavjud emas yoki qidiruv mezonlariga mos keladigan dorilar topilmadi",
+        "no-similar-drugs": "O'xshash dorilar topilmadi",
+        "no-similar-drugs-description": "Ushbu toifada o'xshash dorilar mavjud emas",
+        "no-new-drugs": "Yangi dorilar topilmadi",
+        "no-new-drugs-description": "Hozircha yangi dorilar qo'shilmagan",
         "instruction": "Qo'llanma",
         "alerts": {
           "warning": {
@@ -1052,12 +1061,11 @@
       "open-button": "Barchasi",
       "close-button": "Yopish"
     },
-    "treatment":{
-      "specialties-title":"Shifokor mutaxassisliklari",
-      "doctors":"Shifokorlar",
-      "no-doctors":"Shifokorlar topilmadi",
-      "loading":"Yuklanmoqda..."
-
+    "treatment": {
+      "specialties-title": "Shifokor mutaxassisliklari",
+      "doctors": "Shifokorlar",
+      "no-doctors": "Shifokorlar topilmadi",
+      "loading": "Yuklanmoqda..."
     },
     "symptom": {
       "open-button": "Barchasi",
@@ -1335,6 +1343,10 @@
         "CANCELLED": "Bekor qilingan",
         "IN_PROGRESS": "Jarayonda"
       }
+    },
+    "myDoctors": {
+      "no-doctors": "Shifokorlar topilmadi",
+      "no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi"
     },
     "myDocuments": {
       "documentName": "Hujjat nomi",
