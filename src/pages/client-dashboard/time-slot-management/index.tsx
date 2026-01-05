@@ -2,8 +2,11 @@
 import { addDays, format } from "date-fns";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import { Separator } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { H3 } from "@/components/typography";
 import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
@@ -210,6 +213,8 @@ export default function TimeSlotManagement() {
     }
   };
 
+  const location = useLocation();
+
   const isLoading = isSaving || isDeleting;
   const slotsToSave = selectedSlots.filter(
     (slot) => !availableSlots.includes(slot)
@@ -219,88 +224,103 @@ export default function TimeSlotManagement() {
   );
 
   return (
-    <div className="space-y-5">
-      {/* Header */}
-
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div className="space-y-1">
-          <H3 className="font-bold text-start">
-            {t("time-slot-management.title")}
-          </H3>
-          {doctorName && (
-            <div className="flex items-center gap-2">
-              <span className="text-muted-foreground">
-                {t("time-slot-management.doctor")}:
-              </span>
-              <Badge variant="secondary" className="text-sm">
-                {doctorName}
-              </Badge>
-            </div>
-          )}
-        </div>
-
-        {/* Bulk Action Buttons */}
-        <BulkActionButtons
-          onSave={handleSave}
-          onDelete={handleDelete}
-          slotsToSaveCount={slotsToSave.length}
-          slotsToDeleteCount={slotsToDelete.length}
-          isSaving={isSaving}
-          isDeleting={isDeleting}
+    <>
+      <div className="my-4">
+        <DynamicBreadcrumbs
+          items={[
+            {
+              link: location.pathname,
+              title: t("navigationLinks.time-slot-management"),
+            },
+          ]}
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {/* Calendar Sidebar */}
-        <div className="lg:col-span-1">
-          <Card className="p-4 border-0 shadow-md">
-            <div>
-              <Calendar
-                mode="single"
-                selected={date}
-                onSelect={setDate}
-                locale={currentLocale}
-                disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
-                className="w-full"
-              />
-              {date && (
-                <div className="mt-4 p-3 bg-muted rounded-lg text-sm">
-                  <p className="font-medium">
-                    {format(date, "EEEE, MMMM d", { locale: currentLocale })}
-                  </p>
-                </div>
-              )}
-            </div>
-            <Separator />
-            <div>
-              <ScheduleStats
-                totalSlots={TIME_SLOTS.length}
-                availableCount={availableSlots.length}
-                selectedCount={selectedSlots.length}
-              />
-            </div>
-          </Card>
-        </div>
+      <PageWrapper className="bg-background p-4 rounded-lg space-y-5">
+        {/* Header */}
 
-        {/* Main Content */}
-        <div className="lg:col-span-3 space-y-6">
-          {/* Quick Select Buttons */}
-          <QuickSelectButtons
-            onQuickSelect={handleQuickSelect}
-            isDisabled={isLoading}
-            previousDaySlotsCount={previousDaySlots.length}
-          />
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="space-y-1">
+            <H3 className="font-bold text-start">
+              {t("time-slot-management.title")}
+            </H3>
+            {doctorName && (
+              <div className="flex items-center gap-2">
+                <span className="text-muted-foreground">
+                  {t("time-slot-management.doctor")}:
+                </span>
+                <Badge variant="secondary" className="text-sm">
+                  {doctorName}
+                </Badge>
+              </div>
+            )}
+          </div>
 
-          {/* Time Slots Grid */}
-          <TimeSlotGrid
-            slots={TIME_SLOTS}
-            selectedSlots={selectedSlots}
-            availableSlots={availableSlots}
-            onSlotClick={handleSlotClick}
-            isLoading={isLoading}
+          {/* Bulk Action Buttons */}
+          <BulkActionButtons
+            onSave={handleSave}
+            onDelete={handleDelete}
+            slotsToSaveCount={slotsToSave.length}
+            slotsToDeleteCount={slotsToDelete.length}
+            isSaving={isSaving}
+            isDeleting={isDeleting}
           />
         </div>
-      </div>
-    </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          {/* Calendar Sidebar */}
+          <div className="lg:col-span-1">
+            <Card className="p-4">
+              <div>
+                <Calendar
+                  mode="single"
+                  selected={date}
+                  onSelect={setDate}
+                  locale={currentLocale}
+                  disabled={(d) =>
+                    d < new Date(new Date().setHours(0, 0, 0, 0))
+                  }
+                  className="w-full"
+                />
+                {date && (
+                  <div className="mt-4 p-3 bg-muted rounded-lg text-sm">
+                    <p className="font-medium">
+                      {format(date, "EEEE, MMMM d", { locale: currentLocale })}
+                    </p>
+                  </div>
+                )}
+              </div>
+              <Separator />
+              <div>
+                <ScheduleStats
+                  totalSlots={TIME_SLOTS.length}
+                  availableCount={availableSlots.length}
+                  selectedCount={selectedSlots.length}
+                />
+              </div>
+            </Card>
+          </div>
+
+          {/* Main Content */}
+          <div className="lg:col-span-3 space-y-6">
+            {/* Quick Select Buttons */}
+            <QuickSelectButtons
+              onQuickSelect={handleQuickSelect}
+              isDisabled={isLoading}
+              previousDaySlotsCount={previousDaySlots.length}
+            />
+
+            {/* Time Slots Grid */}
+            <TimeSlotGrid
+              slots={TIME_SLOTS}
+              selectedSlots={selectedSlots}
+              availableSlots={availableSlots}
+              onSlotClick={handleSlotClick}
+              isLoading={isLoading}
+            />
+          </div>
+        </div>
+      </PageWrapper>
+    </>
   );
 }

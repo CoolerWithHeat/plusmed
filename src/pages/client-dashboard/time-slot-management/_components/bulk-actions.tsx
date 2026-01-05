@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2, Save, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -21,6 +22,7 @@ export function BulkActionButtons({
   isSaving,
   isDeleting,
 }: BulkActionButtonsProps) {
+  const { t } = useTranslation();
   const isLoading = isSaving || isDeleting;
 
   return (
@@ -37,9 +39,9 @@ export function BulkActionButtons({
         ) : (
           <Trash2 className="w-4 h-4" />
         )}
-        <span>Remove Slots</span>
+        <span>{t("time-slot-management.remove-slots")}</span>
         {slotsToDeleteCount > 0 && (
-          <Badge variant="secondary" className="ml-auto">
+          <Badge variant="default" className="ml-1">
             {slotsToDeleteCount}
           </Badge>
         )}
@@ -56,9 +58,9 @@ export function BulkActionButtons({
         ) : (
           <Save className="w-4 h-4" />
         )}
-        <span>Add Slots</span>
+        <span>{t("time-slot-management.add-slots")}</span>
         {slotsToSaveCount > 0 && (
-          <Badge variant="secondary" className="ml-auto">
+          <Badge variant="outline" className="ml-1  bg-white dark:bg-gray-800">
             {slotsToSaveCount}
           </Badge>
         )}
