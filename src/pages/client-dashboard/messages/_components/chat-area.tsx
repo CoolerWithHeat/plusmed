@@ -2,7 +2,6 @@ import { toast } from "sonner";
 import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { useMessengerStore } from "@/stores/messenger-store";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 import { ChatActions } from "./chat-actions";
@@ -13,6 +12,7 @@ import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
 import { ChatActionsEnum } from "@/enums/chat-enum";
 import { formatDateLocal } from "@/utils/date-format";
 import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
+import { useMessangerStore } from "@/stores/messanger-store";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -31,8 +31,8 @@ export function ChatArea({
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 
 	const {
-		messages: messagesData, setStatus, removeMessage
-	} = useMessengerStore();
+		messages: messagesData, setStatus, removeMessage, replyMessage, clearReplyMessage
+	} = useMessangerStore();
 
 	const initials =
 		conversationItem.name
@@ -50,8 +50,6 @@ export function ChatArea({
 			return dateString;
 		}
 	}, []);
-
-	function onReply(_chatId: number) { }
 
 	const onDelete = useCallback((chatId: number, toUserId: number) => {
 		confirm({
@@ -115,7 +113,7 @@ export function ChatArea({
 			message,
 			chatStatus: "SENT",
 			type: conversationItem.type,
-			replyId: null,
+			replyId: replyMessage?.chatId || null,
 		};
 
 		client?.publish({
@@ -127,7 +125,7 @@ export function ChatArea({
 			destination: "/chat/list",
 			body: JSON.stringify({ page: 1, size: 30 }),
 		});
-
+		clearReplyMessage()
 		setStatus("SEND")
 	};
 
@@ -196,7 +194,6 @@ export function ChatArea({
 								images={message.documentUrl ? [message.documentUrl] : []}
 								messageType={message.messageType}
 								onDelete={onDelete}
-								onReply={onReply}
 								id={message?.chatId}
 								fromUserId={message.fromUserId}
 								toUserId={message.toUserId}
