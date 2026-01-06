@@ -31,7 +31,7 @@ export function ChatArea({
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 
 	const {
-		messages: messagesData, setStatus
+		messages: messagesData, setStatus, removeMessage
 	} = useMessengerStore();
 
 	const initials =
@@ -99,6 +99,7 @@ export function ChatArea({
 					size: 30,
 				}),
 			});
+			removeMessage(chatId);
 			setStatus("DELETE")
 			toast.error("Message deleted");
 		});
@@ -107,7 +108,6 @@ export function ChatArea({
 
 	const onSendMessage = (message: string) => {
 		if (!message.trim()) return;
-		console.log(connected);
 		if (!connected) return;
 
 		const payload = {
@@ -128,14 +128,8 @@ export function ChatArea({
 			body: JSON.stringify({ page: 1, size: 30 }),
 		});
 
-		client?.subscribe("/topic/chat/list", (msg) => {
-			const data = JSON.parse(msg.body);
-			console.log("CHAT LIST:", data);
-		});
-
 		setStatus("SEND")
 	};
-
 
 	useEffect(() => {
 		if (!bottomRef.current) return;
