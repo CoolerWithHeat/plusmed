@@ -5,9 +5,9 @@ import { toast } from "sonner";
 import { useCallStartStore } from "../../components/common/call-specialities/call-store";
 import PageWrapper from "../../components/common/page-wrapper";
 import { FullScreenLoader } from "../../components/loader";
-import { useBrowserSupport } from "../../config/socket";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
+import { useCheckBrowserSupport } from "../../hooks/use-browser-support";
 import { useLocale } from "../../hooks/use-locale";
 import { useAuthStore } from "../../stores/auth-store";
 import { getEncounterUrl } from "../../utils/token-service";
@@ -43,7 +43,7 @@ export default function VideoConference({
 	const [_time, setTime] = useState(moment.duration(0, "m"));
 
 	const { client } = useStompSocket();
-	const { isSupported } = useBrowserSupport();
+	const { isBrowserSupported } = useCheckBrowserSupport();
 
 	const loadJitsiScript = (): Promise<boolean> => {
 		let resolveLoadJitsiScriptPromise!: (value: boolean) => void;
@@ -63,7 +63,7 @@ export default function VideoConference({
 	};
 
 	useEffect(() => {
-		if (!isSupported) {
+		if (!isBrowserSupported) {
 			toast.warning(t("browser_not_supported"));
 		}
 		if (!jitsi) {
