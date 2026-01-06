@@ -3,11 +3,9 @@
     "title": "Chiqish",
     "description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
   },
-
   "call": {
     "startCall": "Kiruvchi qo'ng'iroq"
   },
-
   "time-slot-management": {
     "title": "Slotlarni boshqarish",
     "doctor": "Shifokor",
@@ -33,7 +31,6 @@
       "sms-notification": "So'rovingiz natijasini sizga SMS orqali ma`lum qilamiz"
     }
   },
-
   "share": {
     "title": "Ilovani ulashish",
     "description": "Ilovani do'stlaringiz va hamkasblaringiz bilan ulashing",
@@ -83,7 +80,6 @@
       "copyFailed": "Buferga nusxalab bo'lmadi"
     }
   },
-
   "navigationLinks": {
     "home": "Bosh sahifa",
     "doctors": "Mening shifokorlar",
@@ -316,6 +312,8 @@
   },
   "common": {
     "loading": "Yuklanmoqda...",
+    "unknown-doctor": "Noma'lum shifokor",
+    "patient-not-found": "Bemor topilmadi",
     "cancel": "Bekor qilish",
     "delete": "O'chirish",
     "back": "Orqaga",
@@ -327,7 +325,7 @@
     "user": "Foydalanuvchi",
     "leader": "Lider",
     "actions": "Amallar",
-    "yil": "yil",
+    "age": "yosh",
     "copied": "Buferga nusxalandi",
     "processing": "Qayta ishlanmoqda...",
     "yes": "Ha",
@@ -336,6 +334,7 @@
     "navigationMenu": "Navigatsiya menyusi",
     "navigationDescription": "Siz havolalar ustiga bosish orqali bu erda harakat qilishingiz mumkin",
     "more": "Ko'proq",
+    "no-additional-notes": "Qo'shimcha izoh, agar mavjud bo'lsa",
     "please-select-another-date": "Iltimos, boshqa sanani tanlang",
     "dataTable": {
       "selected": "tanlangan",
@@ -959,7 +958,8 @@
         "average-call-cost": "Shifokor bilan video qo'ng'iroqning o'rtacha narxi: 70,000 UZS",
         "total-balance": "Umumiy balans",
         "add-new-card": "Yangi karta qo'shish",
-        "call-button": "Chaqiruv"
+        "call-button": "Chaqiruv",
+        "today": "Bugun"
       },
       "minute": "minut",
       "book-appointment": "Ko'rikka yozilish",
@@ -993,7 +993,11 @@
         "title": "Eng tajribali mutaxassislar",
         "prefix": "Eng tajribali",
         "suffix": "shifokorlari"
-      }
+      },
+      "selected-specialty": "Tanlangan mutaxassislik",
+      "available-times": "Mavjud vaqtlar",
+      "selected-time": "Tanlangan vaqt",
+      "confirm-appointment": "Uchrashuvni tasdiqlash"
     },
     "expert-card": {
       "direction": "Yo'nalish:",
@@ -1242,6 +1246,9 @@
       "gender": {
         "man": "Erkak",
         "women": "Ayol"
+      },
+      "messages": {
+        "conversations": "Suhbatlar"
       }
     },
     "feedbacks": {
@@ -1390,7 +1397,35 @@
       "noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
     },
     "prescriptions": {
+      "medication": "Dori-darmonlar",
+      "new-prescription": "Yangi retsept",
+      "create-prescription": "Retsept yaratish",
+      "consultation-date": "Konsultatsiya sanasi",
+      "select-date": "Sana tanlang",
+      "diagnosis":"Tashxis",
+      "diagnosis-placeholder":"Bemorlar uchun ko'rsatmalar (masalan, ovqatdan keyin qabul qiling)...",
+      "drug-name":"Dori nomi",
+      "drug-name-placeholder":"masalan: Paratsetamol",
+      "dosage":"Dozasi",
+      "dosage-placeholder":"masalan: 500mg",
+      "mg":"mg",
+      "ml":"ml",
+      "intake-time":"Qabul vaqti",
+      "select-time":"Vaqtni tanlang",
+      "select-start-date":"Boshlanish sanasini tanlang",
+      "start-date-placeholder":"DD.MM.YYYY",
+      "duration":"Davomiyligi",
+      "duration-placeholder":"Davomiyligini kiriting",
+      "frequency":"Qabul qilish chastotasi",
+      "frequency-placeholder":"Chastotani tanlang",
+      "1x":"1 marta",
+      "2x":"2 marta",
+      "3x":"3 marta",
+      "add-medicine":"Dori qo'shish",
+      "additional-note": "Qo'shimcha izoh",
+      "create": "Yaratish",
       "title": "Mening retseptlarim",
+      "new": "Yangi retsept",
       "noPrescriptions": "Hali retseptlar yo'q",
       "noPrescriptionsDescription": "Sizda hali retseptlar mavjud emas",
       "doctor": "Doktor Klaus Xayss",
@@ -1401,6 +1436,9 @@
       "startDateLabel": "Boshlanish sanasi",
       "durationLabel": "Davomiyligi",
       "durationValue": "hafta",
+      "quantity": "Miqdori",
+      "refills": "Takrorlanishlar",
+      "regime": "Rejim",
       "prescriptionsForm": {
         "newButton": "+ Yangi retsept",
         "title": "Retsept qo‘shish",
@@ -1685,7 +1723,6 @@
       "password_reset": "Parolni tasdiqlang",
       "select_an_expert_options": "Tanlang",
       "fee": "Shifokorning ro'yxatdan o'tish to'lovi",
-
       "fullname_required": "To‘liq ismni kiriting",
       "phone_required": "Telefon raqamini kiriting",
       "specialization_required": "Ixtisoslikni tanlang",

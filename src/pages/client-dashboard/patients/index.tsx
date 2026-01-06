@@ -21,6 +21,7 @@ import { usePagination } from "@/hooks/pagination/use-pagination";
 import { PatientsService } from "@/services/_authenticated/patients";
 import type { IPatient } from "@/types/_authenticated/patient";
 import { useLocale } from "../../../hooks/use-locale";
+import { getAgeLabel } from "@/utils/age-label";
 
 const { useFetchMyPatients } = new PatientsService();
 
@@ -28,6 +29,8 @@ export default function PatientsPage() {
 	const { t } = useTranslation();
 	const location = useLocation();
 	const { page, take } = usePagination();
+	const { i18n } = useTranslation();
+	const lang = i18n.language as "uz-UZ" | "en-US" | "ru-RU";
 
 	const { data, isPending } = useFetchMyPatients({
 		page: page || initialPaginationParams.page,
@@ -46,7 +49,6 @@ export default function PatientsPage() {
 		() => data?.appointmentResponses || [],
 		[data],
 	);
-	console.log(allPatients, "allPatients");
 
 	const navigation = useNavigate();
 
@@ -117,13 +119,14 @@ export default function PatientsPage() {
 				return (
 					<div className="flex flex-col">
 						<span>
-							{age} {t("common.year")}
+							{age} {getAgeLabel(age, lang)}
 						</span>
 						<span className="text-xs text-muted-foreground">
 							{format(birthDate, "MMM dd, yyyy", { locale: currentLocale })}
 						</span>
 					</div>
 				);
+
 			},
 			cellId: "2",
 		},
