@@ -9,7 +9,7 @@ import { ConversationItem } from "./conversation-item";
 interface ConversationListProps {
 	conversations: ConversationItemType[];
 	activeId?: string | null;
-	onSelect?: (id: string) => void;
+	onSelect?: (conversation: ConversationItemType) => void;
 	isOpenChatList: boolean;
 	setOpenChatList: () => void;
 }
@@ -158,7 +158,7 @@ export function ConversationList({
 							time={conversation?.lastConversationTime as string}
 							unreadCount={conversation?.count}
 							isActive={activeId === String(conversation.id)}
-							onClick={() => onSelect?.(String(conversation.id))}
+							onClick={() => onSelect?.(conversation)}
 							isOnline={conversation?.isOnline ?? false}
 							lastSeen={
 								conversation?.lastSeen ? new Date(conversation.lastSeen) : undefined

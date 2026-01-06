@@ -14,7 +14,7 @@ import { formatDateLocal } from "@/utils/date-format";
 import { useClipboard } from "@/hooks/use-copy";
 import { PatientsService } from "@/services/_authenticated/patients";
 import MessageIcon from "@/components/icons/message";
-import { formatPhoneNumber, formatPhoneNumberIntl } from "react-phone-number-input";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
 
 const PatientInfo = () => {
 	const { t } = useTranslation();

@@ -18,7 +18,9 @@ export interface ConversationItem {
 	messages: Array<IMessage>;
 }
 
-type IMessage = {};
+type IMessage = {
+	chatId: number;
+};
 
 export interface IChatResult {
 	status: number;
