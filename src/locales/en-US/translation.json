@@ -253,7 +253,9 @@
     "aiResponse": "Sure! I'd be happy to help. What would you like to know?",
     "autoResponse": "This is an AI response to your message.",
     "placeholder": "Type your message...",
-    "send": "Send"
+    "send": "Send",
+    "connecting": "Connecting...",
+    "loginRequired": "Please log in to chat with the assistant."
   },
   "imageCropper": {
     "error": "Something went wrong!",
@@ -442,7 +444,7 @@
       "technical-support": "Technical Support",
       "mail": "Mail",
       "address": "Address",
-      "address-description": "Uzbekistan, Tashkent, Yashnobod district, Sarbon street 1A, landmark: Mehmonxona GARNET",
+      "address-description": "Uzbekistan, Tashkent city, Yashnabad district, Chigil 32A",
       "working-hours": "Working hours",
       "weekdays": "Monday-Friday",
       "navigation-1-subtitle": "Navigation",
@@ -1328,8 +1330,8 @@
       "appointmentType": "Appointment Type",
       "documents": "Documents",
       "noDocuments": "No documents",
-      "prescriptions":"Prescriptions",
-      "noPrescriptions":"No prescriptions yet",
+      "prescriptions": "Prescriptions",
+      "noPrescriptions": "No prescriptions yet",
       "date": "Date",
       "time": "Time",
       "calls": "Calls",
