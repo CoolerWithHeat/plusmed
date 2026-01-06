@@ -153,7 +153,6 @@ export default function CallDialog({ children }: CallDialogProps) {
     };
   }, [cardsCarouselApi]);
 
-  // Cleanup audio and queries
   useEffect(() => {
     return () => {
       audio.pause();
@@ -170,14 +169,12 @@ export default function CallDialog({ children }: CallDialogProps) {
     }
   }, [isCalling]);
 
-  // Update selected card when carousel changes
   useEffect(() => {
     if (cards && cards.length > 0) {
       setCard(cards[currentCardSlide] as CreditCard);
     }
   }, [currentCardSlide, cards]);
 
-  // Subscribe to WebSocket for call responses
   useEffect(() => {
     if (!user || !user.role || !client?.connected) {
       return;
@@ -256,14 +253,12 @@ export default function CallDialog({ children }: CallDialogProps) {
           showCloseButton={false}
           className="sm:max-w-[400px] p-0 gap-0 rounded-3xl overflow-hidden border-none shadow-xl"
         >
-          {/* Header with close button */}
           <div className="flex justify-end px-4 pt-3 pb-0">
             <DialogClose className="rounded-full p-2 mr-2 mb-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
               <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </DialogClose>
           </div>
 
-          {/* Doctor Info Section */}
           <div className="px-5 pb-3">
             <div className="flex gap-3">
               <img
@@ -305,7 +300,6 @@ export default function CallDialog({ children }: CallDialogProps) {
             </div>
           </div>
 
-          {/* Consultation Language & Price Section */}
           <div className="px-5 pb-3 border-b border-gray-100 dark:border-gray-700">
             <p className="text-xs text-gray-600 dark:text-gray-400 font-montserrat mb-2 font-medium">
               {t("landing-parts.doctor-profile.consultation-language")}
@@ -347,7 +341,6 @@ export default function CallDialog({ children }: CallDialogProps) {
             />
           </div>
 
-          {/* Payment Card Section */}
           <div className="px-5 py-4">
             <h4 className="text-sm font-bold font-montserrat text-[#000D24] dark:text-gray-300 mb-3">
               {t("landing-parts.doctor-profile.select-card")}

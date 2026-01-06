@@ -5,9 +5,12 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import CallSpecialties from "@/components/common/call-specialities";
-import { ExpertCard } from "@/components/common/experts-card";
+import {
+  ExpertCard,
+  ExpertCardSkeleton,
+} from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
-import { FullScreenLoader } from "@/components/loader";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -118,10 +121,8 @@ export default function TreatmentDetails() {
     }
   };
 
-  const isLoading = loadingTreatment || loadingCategories || isLoadingDoctors;
-
   return (
-    <PageWrapper className="container mx-auto py-8 space-y-6">
+    <PageWrapper className="container mx-auto py-8 space-y-6 mb-20">
       {/* Breadcrumbs */}
       <Breadcrumb>
         <BreadcrumbList>
@@ -142,7 +143,7 @@ export default function TreatmentDetails() {
             <ChevronRight className="h-4 w-4" />
           </BreadcrumbSeparator>
           <BreadcrumbItem>
-            <BreadcrumbPage>
+            <BreadcrumbPage className="text-foreground">
               {treatmentData?.title || treatmentSlug}
             </BreadcrumbPage>
           </BreadcrumbItem>
@@ -155,52 +156,95 @@ export default function TreatmentDetails() {
         setSelectedLetter={setSelectedLetter}
       />
 
-      {/* Treatment Title and Description */}
-      <div className="space-y-4">
-        <h1 className="text-2xl font-bold">
-          {treatmentData?.title || "Загрузка..."}
-        </h1>
-        {treatmentData?.metaDesc && (
-          <p className="text-gray-600 text-lg">{treatmentData.metaDesc}</p>
-        )}
-      </div>
+      {loadingTreatment ? (
+        <div className="space-y-4 animate-pulse">
+          <div className="h-8 w-2/3 bg-gray-200 dark:bg-gray-700 rounded" />
+          <div className="h-5 w-full bg-gray-200 dark:bg-gray-700 rounded" />
+          <div className="h-5 w-4/5 bg-gray-200 dark:bg-gray-700 rounded" />
+        </div>
+      ) : (
+        <>
+          {/* Treatment Title and Description */}
+          <div className="space-y-4">
+            <h1 className="text-2xl font-bold">
+              {treatmentData?.title || "Загрузка..."}
+            </h1>
+            {treatmentData?.metaDesc && (
+              <p className="text-gray-600 text-lg dark:text-gray-400">
+                {treatmentData.metaDesc}
+              </p>
+            )}
+          </div>
 
-      {/* Specialty Links */}
-      {categories && categories.length > 0 && (
-        <SpecialtyLinks categories={categories} />
+          {/* Specialty Links */}
+          {categories && categories.length > 0 && (
+            <SpecialtyLinks categories={categories} />
+          )}
+        </>
       )}
 
       {/* Doctors Section */}
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold">
+        <h2 className="text-xl font-semibold text-foreground">
           {t("landing-parts.treatment.doctors") || "Врачи по специальности"}
         </h2>
 
-        {isLoading && <FullScreenLoader />}
-
-        {!isLoading && doctors.length === 0 && (
-          <div className="text-center py-12 text-gray-500">
-            <p>
-              {t("landing-parts.treatment.no-doctors") || "Врачи не найдены"}
-            </p>
+        {isLoadingDoctors ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <ExpertCardSkeleton key={i} />
+            ))}
           </div>
-        )}
-
-        {!isLoading && doctors.length > 0 && (
+        ) : (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {doctors.map((doctor) => (
-                <ExpertCard
-                  key={doctor.id}
-                  expertInfo={doctor}
-                  actions={{
-                    onChat: () => handleChat(doctor.id),
-                    onCall: () => handleCall(doctor.id),
-                  }}
+            {doctors.length === 0 && (
+              <EmptyPlaceholder className="h-[400px]">
+                <EmptyPlaceholder.Icon
+                  icon={
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth={1.5}
+                      stroke="currentColor"
+                      className="w-8 h-8"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                      />
+                    </svg>
+                  }
                 />
-              ))}
-            </div>
-            <RatePagination total={totalElements} />
+                <EmptyPlaceholder.Title>
+                  {t("landing-parts.treatment.no-doctors") ||
+                    "Врачи не найдены"}
+                </EmptyPlaceholder.Title>
+                <EmptyPlaceholder.Description>
+                  {t("landing-parts.treatment.no-doctors-description") ||
+                    "К сожалению, по данной специальности врачи не найдены. Попробуйте выбрать другую категорию."}
+                </EmptyPlaceholder.Description>
+              </EmptyPlaceholder>
+            )}
+
+            {doctors.length > 0 && (
+              <>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {doctors.map((doctor) => (
+                    <ExpertCard
+                      key={doctor.id}
+                      expertInfo={doctor}
+                      actions={{
+                        onChat: () => handleChat(doctor.id),
+                        onCall: () => handleCall(doctor.id),
+                      }}
+                    />
+                  ))}
+                </div>
+                <RatePagination total={totalElements} />
+              </>
+            )}
           </>
         )}
       </div>
