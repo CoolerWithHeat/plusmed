@@ -1,13 +1,21 @@
-import { Route } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import type { RouteConfig } from "@/config/configure-route";
-// import { PrivateRoute } from "@/routes/private-route";
+import { PrivateRoute } from "@/routes/private-route";
+import { Route } from "react-router-dom";
 
 export function renderRoutes(routes: RouteConfig[]) {
 	return routes?.map((route) => {
-		const { path, element, layout, children } = route;
+		const {
+			path,
+			element,
+			layout,
+			children,
+			requiresAuth: isPrivate,
+			isComingSoon,
+			isMaintenance,
+		} = route;
 
 		const LayoutWrapper = ({
 			children: routeChildren,
@@ -32,7 +40,15 @@ export function renderRoutes(routes: RouteConfig[]) {
 				<Route
 					key={path}
 					path={path}
-					element={<LayoutWrapper>{element}</LayoutWrapper>}
+					element={
+						<PrivateRoute
+							requiresAuth={isPrivate}
+							isComingSoon={isComingSoon}
+							isMaintenance={isMaintenance}
+						>
+							<LayoutWrapper>{element}</LayoutWrapper>
+						</PrivateRoute>
+					}
 				>
 					{renderRoutes(children)}
 				</Route>
@@ -43,7 +59,15 @@ export function renderRoutes(routes: RouteConfig[]) {
 			<Route
 				key={path}
 				path={path}
-				element={<LayoutWrapper>{element}</LayoutWrapper>}
+				element={
+					<PrivateRoute
+						requiresAuth={isPrivate}
+						isComingSoon={isComingSoon}
+						isMaintenance={isMaintenance}
+					>
+						<LayoutWrapper>{element}</LayoutWrapper>
+					</PrivateRoute>
+				}
 			/>
 		);
 	});

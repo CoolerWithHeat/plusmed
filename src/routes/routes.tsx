@@ -1,6 +1,6 @@
-import { lazy } from "react";
 import type { RouteConfig } from "@/config/configure-route";
 import ComponentsView from "@/pages/components/view";
+import { lazy } from "react";
 
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
@@ -130,18 +130,23 @@ export const applicationRoutes: RouteConfig[] = [
 		element: <ComponentsView />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "none",
+		requiresAuth: false,
 	},
 	{
 		path: "/error/401",
 		element: <Unauthorized />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "none",
+
+		requiresAuth: false,
 	},
 	{
 		path: "/error/maintenance",
 		element: <Maintenance />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "none",
+
+		requiresAuth: false,
 	},
 
 	// Main Landing Layout Routes
@@ -149,6 +154,7 @@ export const applicationRoutes: RouteConfig[] = [
 		path: "/",
 		element: <MainLanding />,
 		roles: ["admin", "doctor", "patient", "guest"],
+		requiresAuth: false,
 		layout: "main-landing",
 	},
 	{
@@ -156,18 +162,21 @@ export const applicationRoutes: RouteConfig[] = [
 		element: <ContactsPage />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/pharmacies",
 		element: <PharmaciesPage />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/pharmacies/:id",
 		element: <PharmacyPage />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/specialists",
@@ -180,30 +189,35 @@ export const applicationRoutes: RouteConfig[] = [
 		element: <Symptoms />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/symptoms/letter/:letter",
 		element: <SymptomsByLetter />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/symptoms/:id",
 		element: <SymptomDetails />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/symptoms/:id/page/:page",
 		element: <SymptomsPaginated />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/clinics",
 		element: <Clinics />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/clinics/:id",
@@ -216,73 +230,87 @@ export const applicationRoutes: RouteConfig[] = [
 		element: <Treatments />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
-		isComingSoon: true,
+		isComingSoon: false,
+		requiresAuth: false,
 	},
 	{
 		path: "/treatments/:slug",
 		element: <TreatmentDetails />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/medicines",
 		element: <Drugs />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/medicines/:slug",
 		element: <DrugsDetails />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/medicine/:category/:drugId",
 		element: <ProductDrugDetailPage />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/news",
 		element: <News />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
+		isComingSoon: true,
 	},
 	{
 		path: "/news/:id",
 		element: <NewsDetails />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		isComingSoon: true,
 	},
 	{
 		path: "/company-registration",
 		element: <CompanyRegistration />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
+		isComingSoon: false,
 	},
 	{
 		path: "/specialists/:id",
 		element: <SpecialistsAccountPage />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/terms-of-use/doctors-public-offer",
 		element: <DoctorsPublicOffer />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/terms-of-use/patient-public-offer",
 		element: <PatientPublicOffer />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 	{
 		path: "/terms-of-use/privacy-policy",
 		element: <PrivacyPolicy />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "main-landing",
+		requiresAuth: false,
 	},
 
 	// Auth routes - accessible to all unauthenticated users
@@ -443,32 +471,38 @@ export const applicationRoutes: RouteConfig[] = [
 				path: "",
 				element: <SettingsAccountPage />,
 				roles: ["admin", "doctor", "patient"],
+				requiresAuth: true,
 				index: true,
 			},
 			{
 				path: "account",
 				element: <SettingsAccountPage />,
 				roles: ["admin", "doctor", "patient"],
+				requiresAuth: true,
 			},
 			{
 				path: "appearance",
 				element: <SettingsAppearancePage />,
 				roles: ["admin", "doctor", "patient"],
+				requiresAuth: true,
 			},
 			{
 				path: "notifications",
 				element: <SettingsNotificationsPage />,
+				requiresAuth: true,
 				roles: ["admin", "doctor", "patient"],
 			},
 			{
 				path: "display",
 				element: <SettingsDisplayPage />,
+				requiresAuth: true,
 				roles: ["admin"],
 				isComingSoon: true,
 			},
 			{
 				path: "devices",
 				element: <SettingsDevicesPage />,
+				requiresAuth: true,
 				roles: ["admin", "doctor", "patient"],
 			},
 		],

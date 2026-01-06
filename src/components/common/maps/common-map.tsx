@@ -84,7 +84,7 @@ const CommonMap: React.FC<CommonMapProps> = ({
 	}, [mapInstance]);
 
 	return (
-		<YMaps query={{ apikey: "b9e0ee9d-bfd1-4044-b7df-e043795fd893" }}>
+		<YMaps query={{ apikey: import.meta.env.VITE_COMMON_MAP_API_KEY }}>
 			<Map
 				// @ts-expect-error
 				instanceRef={handleMapInstance as unknown as React.RefObject<unknown>}

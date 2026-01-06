@@ -404,7 +404,10 @@
       "fri": "Jum",
       "sat": "Shan"
     },
-    "search": {},
+    "search": {
+      "clinicPlaceholder": "Qidirish...",
+      "clearSearch": "Qidiruvni tozalash"
+    },
     "filter": {
       "filterDrawerTitle": "Filtrlar",
       "specialistsRefiner": "Mutaxassislar filtrini sozlash",
@@ -423,6 +426,10 @@
       "clearSelection": "Tanlashni bekor qilish",
       "apply": "Qo'llash",
       "noYetExprience": "Hech qanday tajriba yo'q"
+    },
+    "empty-clinics": {
+      "title": "Klinikalar topilmadi",
+      "description": "Sizning qidiruvingizga mos keladigan klinikalar hozircha mavjud emas. Iltimos, keyinroq qayta urinib ko'ring."
     },
     "year": "yil",
     "emptyStates": {
@@ -1728,6 +1735,48 @@
     "validators": {
       "requiredPhone": "Telefon raqam kiritilmagan.",
       "requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
+    }
+  },
+  "contacts-page": {
+    "breadcrumb": {
+      "home": "Bosh sahifa",
+      "contacts": "Aloqa"
+    },
+    "title": "Aloqa",
+    "support-center": {
+      "title": "Aloqa markazi",
+      "description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
+    },
+    "info": {
+      "address": {
+        "title": "Manzil",
+        "value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+      },
+      "phone": {
+        "title": "Telefon raqam"
+      },
+      "email": {
+        "title": "Elektron pochta"
+      },
+      "working-hours": {
+        "title": "Ish vaqti",
+        "value": "Dushanba-Juma, 09:00-18:00"
+      },
+      "company": {
+        "title": "\"TeleDoctor\" MChJ haqida ma'lumot",
+        "account": "Hisob raqam: 20208 000 0 05400719 001",
+        "bank": "Bank: \"Milliy bank\" Olmazor filiali",
+        "mfo-inn": "MFO: 00876 INN: 308561903",
+        "oked": "OKED: 86900"
+      }
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Sahifa topilmadi",
+      "description": "Siz qidirayotgan sahifa mavjud emas.",
+      "goBack": "Orqaga",
+      "backToHome": "Bosh sahifaga"
     }
   }
 }
