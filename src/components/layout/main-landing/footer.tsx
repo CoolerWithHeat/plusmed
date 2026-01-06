@@ -27,7 +27,7 @@ export default function Footer() {
                 {t("layout.footer.mail")}:
               </p>
               <a
-                href="mailto:info@medplus.uz"
+                href="mailto:info@plusmed.uz"
                 className="text-sm md:text-sm lg:text-base hover:underline break-all"
               >
                 info@plusmed.uz
