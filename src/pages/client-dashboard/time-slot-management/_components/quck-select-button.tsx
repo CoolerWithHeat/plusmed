@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Cloud, Copy, Moon, Sun, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -20,11 +21,13 @@ export function QuickSelectButtons({
   isDisabled,
   previousDaySlotsCount,
 }: QuickSelectButtonsProps) {
+  const { t } = useTranslation();
+
   return (
-    <Card className="p-4 border-0 shadow-md">
+    <Card className="p-4">
       <div className="space-y-3">
         <p className="text-sm font-medium text-muted-foreground">
-          Quick Select Options
+          {t("time-slot-management.quick-select-options")}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           <Button
@@ -35,8 +38,10 @@ export function QuickSelectButtons({
             className="gap-2"
           >
             <Check className="w-4 h-4" />
-            <span className="hidden sm:inline">Select All</span>
-            <span className="sm:hidden">All</span>
+            <span className="hidden sm:inline">
+              {t("time-slot-management.select-all")}
+            </span>
+            <span className="sm:hidden">{t("time-slot-management.all")}</span>
           </Button>
 
           <Button
@@ -47,8 +52,10 @@ export function QuickSelectButtons({
             className="gap-2"
           >
             <Sun className="w-4 h-4" />
-            <span className="hidden sm:inline">Morning</span>
-            <span className="sm:hidden">AM</span>
+            <span className="hidden sm:inline">
+              {t("time-slot-management.morning")}
+            </span>
+            <span className="sm:hidden">{t("time-slot-management.am")}</span>
           </Button>
 
           <Button
@@ -59,8 +66,10 @@ export function QuickSelectButtons({
             className="gap-2"
           >
             <Cloud className="w-4 h-4" />
-            <span className="hidden sm:inline">Afternoon</span>
-            <span className="sm:hidden">PM</span>
+            <span className="hidden sm:inline">
+              {t("time-slot-management.afternoon")}
+            </span>
+            <span className="sm:hidden">{t("time-slot-management.pm")}</span>
           </Button>
 
           <Button
@@ -71,8 +80,10 @@ export function QuickSelectButtons({
             className="gap-2"
           >
             <Moon className="w-4 h-4" />
-            <span className="hidden sm:inline">Evening</span>
-            <span className="sm:hidden">Eve</span>
+            <span className="hidden sm:inline">
+              {t("time-slot-management.evening")}
+            </span>
+            <span className="sm:hidden">{t("time-slot-management.eve")}</span>
           </Button>
 
           <Button
@@ -83,7 +94,9 @@ export function QuickSelectButtons({
             className="gap-2"
           >
             <X className="w-4 h-4" />
-            <span className="hidden sm:inline">Clear</span>
+            <span className="hidden sm:inline">
+              {t("time-slot-management.clear")}
+            </span>
           </Button>
         </div>
 
@@ -96,7 +109,7 @@ export function QuickSelectButtons({
             className="w-full gap-2 justify-center"
           >
             <Copy className="w-4 h-4" />
-            Copy Previous Day
+            {t("time-slot-management.copy-previous-day")}
             <Badge variant="default" className="ml-2">
               {previousDaySlotsCount}
             </Badge>
