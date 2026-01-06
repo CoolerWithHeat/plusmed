@@ -2,6 +2,7 @@ import { ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
+import CallSpecialties from "@/components/common/call-specialities";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import {
@@ -34,6 +35,9 @@ export default function SymptomsDetails() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [totalElements, setTotalElements] = useState(0);
   const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
+  const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+  const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+    useState<boolean>(false);
 
   const {
     auth: { isAuthenticated },
@@ -100,12 +104,16 @@ export default function SymptomsDetails() {
     });
   };
 
-  const handleCall = () => {
+  const handleCall = (id: number) => {
     if (!isAuthenticated) {
       navigate("/auth/login");
       return;
     }
-    // Handle call logic
+    const doctor = doctors.find((d) => d.id === id);
+    if (doctor) {
+      setSelectedDoctor(doctor);
+      setIsCallSpecialtiesOpen(true);
+    }
   };
 
   const isLoading = loadingSymptom || loadingCategories || isLoadingDoctors;
@@ -224,7 +232,7 @@ export default function SymptomsDetails() {
                       expertInfo={doctor}
                       actions={{
                         onChat: () => handleChat(doctor.id),
-                        onCall: () => handleCall(),
+                        onCall: () => handleCall(doctor.id),
                       }}
                     />
                   ))}
@@ -235,6 +243,13 @@ export default function SymptomsDetails() {
           </>
         )}
       </div>
+      <CallSpecialties
+        dialogValues={{
+          open: isCallSpecialtiesOpen,
+          setOpen: setIsCallSpecialtiesOpen,
+        }}
+        specialties={selectedDoctor as Doctor}
+      />
     </PageWrapper>
   );
 }
