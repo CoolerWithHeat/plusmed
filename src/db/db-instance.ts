@@ -49,7 +49,7 @@ export default function createMessengerService(): MessengerService {
 
 	const deleteDatabase = async (): Promise<undefined | Error> => {
 		try {
-			return await db.delete();
+			await db.delete();
 		} catch (error) {
 			return error as Error;
 		}

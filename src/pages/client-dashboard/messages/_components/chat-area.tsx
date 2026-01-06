@@ -1,6 +1,14 @@
-import { toast } from "sonner";
+import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { MessagesService } from "@/services/_authenticated/messages";
+import { useMessengerStore } from "@/stores/messenger-store";
+import type { MessageType } from "@/types/_authenticated/messenger/message";
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
+import { useCallback, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 import { useConfirm } from "../../../../contexts/confirm-modal/confirm-provider";
 import { MessengerDBService } from "../../../../db/db-instance";
 import { ChatActionsEnum, ChatVisibility } from "../../../../enums/chat-enum";
@@ -10,14 +18,6 @@ import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
-import { Button } from "@/components";
-import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { MessagesService } from "@/services/_authenticated/messages";
-import { useSearchParams } from "react-router-dom";
-import { useMessengerStore } from "@/stores/messanger-store";
-import { useCallback, useEffect } from "react";
-import type { MessageType } from "@/types/_authenticated/messenger/message";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -25,7 +25,7 @@ interface ChatAreaProps {
 	setOpenChatList: () => void;
 }
 
-const { useGetMessages } = new MessagesService()
+const { useGetMessages } = new MessagesService();
 
 export function ChatArea({
 	conversationItem,
@@ -34,7 +34,7 @@ export function ChatArea({
 }: ChatAreaProps) {
 	const { updateChat } = new MessengerDBService();
 	const confirm = useConfirm();
-	const { client, connected } = useStompSocket()
+	const { client, connected } = useStompSocket();
 
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
@@ -46,13 +46,22 @@ export function ChatArea({
 		page: 0,
 	});
 
-	const { setMessages, messages: messagesData, addMessage, removeMessage } = useMessengerStore()
+	const {
+		setMessages,
+		messages: messagesData,
+		removeMessage,
+	} = useMessengerStore();
 
 	useEffect(() => {
-		setMessages(messages?.data?.object as MessageType[])
-	}, [conversationItem, messages])
+		setMessages(messages?.data?.object as MessageType[]);
+	}, [conversationItem, messages]);
 
-	const initials = conversationItem.name?.split(" ").map((n) => n[0]).join("").slice(0, 2) || "??";
+	const initials =
+		conversationItem.name
+			?.split(" ")
+			.map((n) => n[0])
+			.join("")
+			.slice(0, 2) || "??";
 
 	// Helper function to format time
 	const formatMessageTime = useCallback((dateString: string) => {
@@ -62,9 +71,9 @@ export function ChatArea({
 		} catch {
 			return dateString;
 		}
-	}, [])
+	}, []);
 
-	function onReply(_chatId: number) { }
+	function onReply(_chatId: number) {}
 
 	const onDelete = useCallback((chatId: number, toUserId: number) => {
 		confirm({
@@ -106,10 +115,10 @@ export function ChatArea({
 				body: messageContent,
 			});
 
-			removeMessage(chatId)
+			removeMessage(chatId);
 			toast.error("Message deleted");
 		});
-	}, [])
+	}, []);
 
 	const onSendMessage = (message: string) => {
 		if (!message.trim()) return;
@@ -138,7 +147,7 @@ export function ChatArea({
 			const data = JSON.parse(msg.body);
 			console.log("CHAT LIST:", data);
 		});
-	}
+	};
 	return (
 		<div className="flex flex-col h-full bg-background">
 			{/* Header */}

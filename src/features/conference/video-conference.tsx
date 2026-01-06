@@ -5,9 +5,9 @@ import { toast } from "sonner";
 import { useCallStartStore } from "../../components/common/call-specialities/call-store";
 import PageWrapper from "../../components/common/page-wrapper";
 import { FullScreenLoader } from "../../components/loader";
-import { useBrowserSupport } from "../../config/socket";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
+import { useCheckBrowserSupport } from "../../hooks/use-browser-support";
 import { useLocale } from "../../hooks/use-locale";
 import { useAuthStore } from "../../stores/auth-store";
 import { getEncounterUrl } from "../../utils/token-service";
@@ -19,7 +19,6 @@ declare global {
 }
 
 const jitsiContainerId = "app-jitsi-platform";
-const timeout: NodeJS.Timeout | null = null;
 
 interface Props {
 	isVideoConferenceWebApp?: boolean;
@@ -35,17 +34,16 @@ export default function VideoConference({
 	const { t } = useTranslation();
 	const encounterUrl = getEncounterUrl();
 	const [isClosed, setIsClosed] = useState(false);
-	const [startCounter, setStartCounter] = useState(false);
+	const [_startCounter, setStartCounter] = useState(false);
 	const [jitsi, setJitsi] = useState<any>(null);
 
 	const { currentLanguage } = useLocale();
 	const [loading, setLoading] = useState<boolean>(false);
-	console.log(encounterUrl);
 
-	const [time, setTime] = useState(moment.duration(0, "m"));
+	const [_time, setTime] = useState(moment.duration(0, "m"));
 
 	const { client } = useStompSocket();
-	const { isSupported } = useBrowserSupport();
+	const { isBrowserSupported } = useCheckBrowserSupport();
 
 	const loadJitsiScript = (): Promise<boolean> => {
 		let resolveLoadJitsiScriptPromise!: (value: boolean) => void;
@@ -65,11 +63,11 @@ export default function VideoConference({
 	};
 
 	useEffect(() => {
-		if (!isSupported) {
+		if (!isBrowserSupported) {
 			toast.warning(t("browser_not_supported"));
 		}
 		if (!jitsi) {
-			initialiseJitsi().then((response) => {
+			initializeJitsi().then((response) => {
 				console.log(response, "jitsi response");
 
 				setJitsi(response);
@@ -77,7 +75,7 @@ export default function VideoConference({
 		}
 	}, [jitsi]);
 
-	const initialiseJitsi = async () => {
+	const initializeJitsi = async () => {
 		if (!window.JitsiMeetExternalAPI) {
 			await loadJitsiScript();
 		}

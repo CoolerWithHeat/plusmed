@@ -28,7 +28,31 @@
     "slots-reactivated": "Слоты времени успешно восстановлены",
     "available-legend": "Доступные слоты",
     "disabled-legend": "Отключенные слоты",
-    "selected-legend": "Выбранные слоты"
+    "selected-legend": "Выбранные слоты",
+    "quick-select-options": "Быстрый выбор",
+    "select-all": "Выбрать все",
+    "all": "Все",
+    "morning": "Утро",
+    "am": "Утро",
+    "afternoon": "День",
+    "pm": "День",
+    "evening": "Вечер",
+    "eve": "Веч",
+    "clear": "Очистить",
+    "copy-previous-day": "Копировать предыдущий день",
+    "available-slots": "Доступные слоты",
+    "click-to-remove": "Нажмите, чтобы удалить этот слот",
+    "click-to-add": "Нажмите, чтобы добавить этот слот",
+    "total-slots": "Всего слотов",
+    "available": "Доступно",
+    "pending-changes": "Ожидающие изменения",
+    "remove-slots": "Удалить слоты",
+    "add-slots": "Добавить слоты",
+    "confirmation": {
+      "title": "Ваш запрос на консультацию с врачом",
+      "payment-info": "С вашей карты будет списано 70 000 UZS за 10 минут медицинской консультации",
+      "sms-notification": "Мы сообщим вам результат вашего запроса по SMS"
+    }
   },
 
   "share": {
@@ -1341,6 +1365,10 @@
       "phone": "Телефон",
       "appointmentType": "Тип приема",
       "date": "Дата",
+      "documents":"Документы",
+      "noDocuments":"Документов нет",
+      "prescriptions":"Рецепты",
+      "noPrescriptions":"Рецептов нет",
       "time": "Время",
       "calls": "Звонки",
       "fee": "Стоимость",
