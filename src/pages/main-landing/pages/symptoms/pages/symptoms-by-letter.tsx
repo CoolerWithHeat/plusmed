@@ -29,7 +29,7 @@ export default function SymptomsByLetter() {
       />
 
       <div className="space-y-4">
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-2xl font-bold text-foreground">
           {t("landing-parts.symptom.symptom-on-letter")} &quot;{letter}&quot;
         </h1>
 
@@ -40,7 +40,7 @@ export default function SymptomsByLetter() {
         )}
 
         {!isLoading && (!symptoms || symptoms.length === 0) && (
-          <p className="text-gray-500 text-center py-8">
+          <p className="text-gray-500 dark:text-gray-400 text-center py-8">
             {t("landing-parts.symptom.no-symptoms-found")}
           </p>
         )}
