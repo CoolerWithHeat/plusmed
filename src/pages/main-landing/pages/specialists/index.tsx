@@ -235,7 +235,7 @@ const Specialists = () => {
           </H2>
         </div>
 
-        <div className="flex flex-col lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0">
+        <div className="flex lg:items-center lg:flex-row justify-between gap-2 w-full container pl-0">
           <form onSubmit={handleSearchSubmit} className="w-fit max-w-full">
             <InputGroup
               variant="filled"
@@ -325,7 +325,7 @@ const Specialists = () => {
             <form onSubmit={handleSearchSubmit} className="w-fit max-w-full">
               <InputGroup
                 variant="filled"
-                className=" !bg-[#000D240D] border-none flex items-center justify-center"
+                className="!bg-[#000D240D] border-none flex items-center justify-center"
               >
                 <InputGroupInput
                   variant="filled"
@@ -341,17 +341,16 @@ const Specialists = () => {
                   <Search className="cursor-pointer" />
                 </InputGroupAddon>
               </InputGroup>
-              <div className="flex items-center gap-3 flex-shrink-0">
-                <SelectProfession
-                  value={selectedProfession}
-                  defaultValue={queryParams.profession}
-                  onValueChange={(value) => onValueChange(value)}
-                />
-                <RefinerDrawer isLoading={false} />
-              </div>
             </form>
+            <div className="flex items-center gap-3 flex-shrink-0">
+              <SelectProfession
+                value={selectedProfession}
+                defaultValue={queryParams.profession}
+                onValueChange={(value) => onValueChange(value)}
+              />
+              <RefinerDrawer isLoading={false} />
+            </div>
           </div>
-
           <EmptyPlaceholder>
             <EmptyPlaceholder.Icon icon={<UserX />} />
             <EmptyPlaceholder.Title>

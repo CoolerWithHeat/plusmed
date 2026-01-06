@@ -108,7 +108,8 @@ export default function UserDialogram({
 			</div>
 
 			{/* Heart Rate */}
-			<div className="flex flex-col items-center">
+			{(userInfo?.heartRate && userInfo?.heartRate !== "0") && (
+				<div className="flex flex-col items-center">
 				<div
 					className={`h-14 w-14 ${iconBgClasses} rounded-full mb-1 flex items-center justify-center`}
 				>
@@ -121,6 +122,7 @@ export default function UserDialogram({
 					{t("dashboard.general.heart")}
 				</p>
 			</div>
+			)}
 
 			{/* Blood Pressure */}
 			<div className="flex flex-col items-center text-center">
