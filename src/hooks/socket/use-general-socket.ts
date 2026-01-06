@@ -28,14 +28,13 @@ export function useStompSocket() {
 		if (!token) return;
 
 		const client = new Client({
-			webSocketFactory: () =>
-				new SockJS(import.meta.env.VITE_SOCKET_URL),
+			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
 
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
 
-			reconnectDelay: 3000,
+			reconnectDelay: 500,
 			heartbeatIncoming: 10000,
 			heartbeatOutgoing: 10000,
 
@@ -44,16 +43,12 @@ export function useStompSocket() {
 				setConnected(true);
 
 				// 🔁 RESUBSCRIBE
-				savedSubscriptions.current.forEach(sub => {
-					client.subscribe(
-						sub.destination,
-						sub.callback,
-						sub.headers,
-					);
+				savedSubscriptions.current.forEach((sub) => {
+					client.subscribe(sub.destination, sub.callback, sub.headers);
 				});
 
 				// 📤 FLUSH PUBLISH QUEUE
-				pendingPublishes.current.forEach(msg => {
+				pendingPublishes.current.forEach((msg) => {
 					client.publish(msg);
 				});
 
@@ -91,8 +86,7 @@ export function useStompSocket() {
 		body: unknown,
 		headers?: Record<string, string>,
 	) => {
-		const payload =
-			typeof body === "string" ? body : JSON.stringify(body);
+		const payload = typeof body === "string" ? body : JSON.stringify(body);
 
 		if (!clientRef.current?.connected) {
 			// 🧺 QUEUE
@@ -122,11 +116,7 @@ export function useStompSocket() {
 
 		if (!clientRef.current?.connected) return;
 
-		return clientRef.current.subscribe(
-			destination,
-			callback,
-			headers,
-		);
+		return clientRef.current.subscribe(destination, callback, headers);
 	};
 
 	return {
