@@ -7,7 +7,7 @@ import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
 	toUserId: string;
-	type: ChatVisibility;
+	type: "PUBLIC" | "PRIVATE" | "GROUP";
 	page?: number;
 	size: number;
 }

@@ -76,7 +76,8 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <div className="text-xs font-semibold text-gray-600 pl-5 dark:text-gray-400">
-                {appointment.date
+                {appointment.date &&
+                !isNaN(new Date(appointment.date).getTime())
                   ? formatDistance(new Date(appointment.date), new Date(), {
                       addSuffix: true,
                       locale: currentLocale,

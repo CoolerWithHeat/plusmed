@@ -114,7 +114,7 @@ export default function DoctorsPage() {
           },
         ]}
       />
-      <div className="space-y-4 bg-background rounded-lg p-4">
+      <div className="space-y-4 bg-background rounded-lg p-4 mb-20">
         <H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
           {t("navigationLinks.doctors")}
         </H2>
