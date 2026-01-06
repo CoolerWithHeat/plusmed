@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/_authenticated/messages";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { useAuthStore } from "@/stores/auth-store";
-import { useMessengerStore } from "@/stores/messenger-store";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import { ConversationList } from "./_components/conversation-list";
 import { ChatArea } from "./_components/chat-area";
+import { useMessangerStore } from "@/stores/messanger-store";
 
 const { useGetChatList } = new MessagesService();
 
@@ -39,7 +39,7 @@ export default function MessagesPage() {
 	const { addQueryParams } = useQueryParamUtils();
 	const { client } = useStompSocket();
 	const { auth: { user } } = useAuthStore();
-	const { setMessages, status, setStatus } = useMessengerStore();
+	const { setMessages, status, setStatus } = useMessangerStore();
 
 	const [searchParams] = useSearchParams();
 	const doctorIdFromUrl = searchParams.get("doctorId");
