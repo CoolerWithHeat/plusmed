@@ -1,3 +1,4 @@
+import { hasCachedChat } from "@/pages/client-dashboard/messages/_hooks/use-get-selected-chat-messages";
 import type { ConversationItem } from "../types/_authenticated/messenger/chat";
 import db from "./messages-db";
 
@@ -121,6 +122,16 @@ export class MessengerDBService {
 			throw error;
 		}
 	}
-
-	
 }
+
+export const getCachedMessages = async (chat: ConversationItem) => {
+	const cachedData = await hasCachedChat(chat.id);
+
+	if (cachedData) {
+		return {
+			messages: cachedData.messages,
+		};
+	}
+
+	return { messages: [], currentPage: 1 };
+};

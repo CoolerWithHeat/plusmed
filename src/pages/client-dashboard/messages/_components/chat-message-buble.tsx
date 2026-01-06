@@ -270,7 +270,7 @@ export function MessageBubble({
 	return (
 		<div
 			className={cn(
-				"group flex flex-col max-w-full md:max-w-[75%] animate-fade-in relative mb-3",
+				"group flex flex-col max-w-full md:max-w-[75%] animate-fade-in relative",
 				isSent ? "items-end ml-auto" : "items-start mr-auto",
 			)}
 			onMouseEnter={() => !isEditing && setShowActions(true)}
