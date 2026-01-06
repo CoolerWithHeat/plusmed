@@ -44,8 +44,8 @@ export interface UploadDocumentParams {
 // Web Assistant ID from socket config
 export const WEB_ASSISTANT_ID = socketConfig.webAssistantIdentifier;
 
-export class ChatbotService {
-	public static async getMessageList(
+export const ChatbotService = {
+	async getMessageList(
 		params: GetMessagesParams,
 	): Promise<ApiResponse<ChatbotMessageListResponse>> {
 		const response = await apiConfig.post("/message/list", {
@@ -55,10 +55,10 @@ export class ChatbotService {
 			size: params.size || 50,
 		});
 		return response.data;
-	}
+	},
 
 	// Upload file/document to chat
-	public static async uploadDocument(
+	async uploadDocument(
 		data: FormData,
 	): Promise<ApiResponse<ChatbotMessage>> {
 		const response = await apiConfig.post("/message/fileUpload", data, {
@@ -67,8 +67,8 @@ export class ChatbotService {
 			},
 		});
 		return response.data;
-	}
-}
+	},
+};
 
 // React Query Hooks
 export function useGetChatbotMessages(params: GetMessagesParams) {

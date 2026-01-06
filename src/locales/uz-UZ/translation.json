@@ -439,9 +439,6 @@
         "title": "Yangiliklar yo'q",
         "description": "Hozirda ko'rsatish uchun yangiliklar mavjud emas. Iltimos, keyinroq tekshiring."
       }
-    },
-    "empty-clinics": {
-      "title": "Klinika topilmadi"
     }
   },
   "layout": {
@@ -1231,7 +1228,8 @@
           "label": "Mavzu",
           "description": "Boshqaruv paneli uchun mavzuni tanlang.",
           "light": "Yorug‘",
-          "dark": "Qorong‘i"
+          "dark": "Qorong‘i",
+          "system": "Moslashuvchi tizim"
         },
         "submit": "Sozlamalarni yangilash"
       },

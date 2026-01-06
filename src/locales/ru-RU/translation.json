@@ -1266,7 +1266,8 @@
           "label": "Тема",
           "description": "Выберите тему для панели управления.",
           "light": "Светлая",
-          "dark": "Тёмная"
+          "dark": "Тёмная",
+          "system": "Системная"
         },
         "submit": "Обновить настройки"
       },
@@ -1367,10 +1368,10 @@
       "phone": "Телефон",
       "appointmentType": "Тип приема",
       "date": "Дата",
-      "documents":"Документы",
-      "noDocuments":"Документов нет",
-      "prescriptions":"Рецепты",
-      "noPrescriptions":"Рецептов нет",
+      "documents": "Документы",
+      "noDocuments": "Документов нет",
+      "prescriptions": "Рецепты",
+      "noPrescriptions": "Рецептов нет",
       "time": "Время",
       "calls": "Звонки",
       "fee": "Стоимость",

@@ -1225,7 +1225,8 @@
           "label": "Theme",
           "description": "Select the theme for the dashboard.",
           "light": "Light",
-          "dark": "Dark"
+          "dark": "Dark",
+          "system": "System"
         },
         "submit": "Update preferences"
       },
