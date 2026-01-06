@@ -32,8 +32,8 @@ const AlphabetList = ({
 
   return (
     <div className="flex flex-col ">
-      <div className="w-full bg-[#f2f6fb] rounded-xl overflow-x-auto scrollbar-hide px-2 ">
-        <ul className="flex gap-6 p-4 font-semibold text-lg text-[#43799b] w-max whitespace-nowrap xl:w-full xl:justify-center">
+      <div className="w-full bg-[#f2f6fb] dark:bg-gray-800 rounded-xl overflow-x-auto scrollbar-hide px-2 ">
+        <ul className="flex gap-6 p-4 font-semibold text-lg text-[#43799b] dark:text-gray-300 w-max whitespace-nowrap xl:w-full xl:justify-center">
           {alphabet?.map((letterObj: Letter) => {
             const isActive = selectedSymbol === letterObj.label;
 

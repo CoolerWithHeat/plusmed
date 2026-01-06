@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { AuthModal } from "@/components/auth-require/auth-dialog";
+import CallSpecialties from "@/components/common/call-specialities";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
@@ -27,6 +28,7 @@ import { AuthModalProvider } from "@/providers/auth/auth-modal-provider";
 import { DoctorsAPI } from "@/services/doctors";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useAuthStore } from "@/stores/auth-store";
+import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
@@ -44,6 +46,9 @@ const Specialists = () => {
     queryParams.name || ""
   );
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+  const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+    useState<boolean>(false);
 
   const { page, take } = usePagination();
 
@@ -194,7 +199,11 @@ const Specialists = () => {
       setShowAuthModal(true);
       return;
     }
-    console.log("Call:", id);
+    const doctor = data?.doctorList?.find((d) => d.id === id);
+    if (doctor) {
+      setSelectedDoctor(doctor as Doctor);
+      setIsCallSpecialtiesOpen(true);
+    }
   };
 
   // Handle loading state first
@@ -466,6 +475,13 @@ const Specialists = () => {
           </div>
           <RatePagination total={data.totalElements} />
           <AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
+          <CallSpecialties
+            dialogValues={{
+              open: isCallSpecialtiesOpen,
+              setOpen: setIsCallSpecialtiesOpen,
+            }}
+            specialties={selectedDoctor as Doctor}
+          />
         </div>
       </PageWrapper>
     </AuthModalProvider>
