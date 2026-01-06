@@ -46,7 +46,7 @@ export default function MessagesPage() {
 		isFetchingNextPage,
 		isLoading,
 	} = useGetChatList({
-		size: 10,
+		size: 15,
 	});
 
 	// Track if we should load more

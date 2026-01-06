@@ -6,7 +6,7 @@ import { MessagesService } from "@/services/_authenticated/messages";
 import { useMessengerStore } from "@/stores/messenger-store";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useConfirm } from "../../../../contexts/confirm-modal/confirm-provider";
@@ -36,11 +36,13 @@ export function ChatArea({
 	const confirm = useConfirm();
 	const { client, connected } = useStompSocket();
 
+	const bottomRef = useRef<HTMLDivElement | null>(null);
+
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 
 
-	const { data: messages } = useGetMessages({
+	const { data: messages, isSuccess } = useGetMessages({
 		toUserId: doctorId as string,
 		type: ChatVisibility.PRIVATE,
 		size: 50,
@@ -69,6 +71,7 @@ export function ChatArea({
 	}, [conversationItem, messages, messageList]);
 
 	useEffect(() => {
+		if (!client?.connected) return;
 		const messageSubsscriptions = client?.subscribe(`/topic/message/list/${doctorId}/${conversationItem.id}`, (messages) => {
 			const chatMessages = JSON.parse(messages.body);
 			setMessages(chatMessages.objet)
@@ -169,6 +172,20 @@ export function ChatArea({
 			console.log("CHAT LIST:", data);
 		});
 	};
+
+
+	useEffect(() => {
+		console.log(isSuccess);
+
+		if (!bottomRef.current) return;
+		console.log(bottomRef.current?.scrollHeight);
+
+		bottomRef.current.scroll({
+			top: bottomRef.current.scrollHeight + 100,
+			behavior: "smooth"
+		})
+	}, [messagesData]);
+
 	return (
 		<div className="flex flex-col h-full bg-background">
 			{/* Header */}
@@ -205,10 +222,8 @@ export function ChatArea({
 				<ChatActions conversationItem={conversationItem} />
 			</div>
 
-			{/* Messages - Scrollable Area */}
-			<ScrollArea className="flex-1 overflow-y-auto">
-				<div className="p-4 space-y-4">
-					{/* Date Separator */}
+			<div className="flex-1 overflow-y-auto" ref={bottomRef}>
+				<div className="h-full mb-5">
 					{conversationItem?.lastConversationTime && (
 						<div className="flex justify-center">
 							<span className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
@@ -216,25 +231,26 @@ export function ChatArea({
 							</span>
 						</div>
 					)}
-
-					{messagesData?.map((message) => (
-						<MessageBubble
-							key={message.chatId}
-							content={message.message}
-							time={formatMessageTime(message.createdDate)}
-							isRead={message.status === "READ"}
-							images={message.documentUrl ? [message.documentUrl] : []}
-							messageType={message.messageType}
-							onDelete={onDelete}
-							onReply={onReply}
-							id={message?.chatId}
-							fromUserId={message.fromUserId}
-							toUserId={message.toUserId}
-							message={message}
-						/>
-					))}
+					<div className="space-y-3 pb-5">
+						{messagesData?.map((message) => (
+							<MessageBubble
+								key={message.chatId}
+								content={message.message}
+								time={formatMessageTime(message.createdDate)}
+								isRead={message.status === "READ"}
+								images={message.documentUrl ? [message.documentUrl] : []}
+								messageType={message.messageType}
+								onDelete={onDelete}
+								onReply={onReply}
+								id={message?.chatId}
+								fromUserId={message.fromUserId}
+								toUserId={message.toUserId}
+								message={message}
+							/>
+						))}
+					</div>
 				</div>
-			</ScrollArea>
+			</div>
 
 			{/* Input Area */}
 			<div className="shrink-0">
