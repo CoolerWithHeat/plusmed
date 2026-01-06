@@ -1,9 +1,3 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import {
@@ -18,17 +12,18 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NumberInput } from "@/components/ui/number-input";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Plus } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { z } from "zod";
 
 const addMedicineSchema = z.object({
 	name: z.string().min(1),
 	dosage: z.number().min(1),
 	time: z.string().min(1),
-	date: z
-		.date()
-		.nullable()
-		.refine((val) => val !== null, {
-			message: "required",
-		}),
+	date: z.date(),
 });
 
 type AddMedicineForm = z.infer<typeof addMedicineSchema>;
@@ -46,6 +41,9 @@ export default function AddMedicines() {
 		reset,
 	} = useForm<AddMedicineForm>({
 		resolver: zodResolver(addMedicineSchema),
+		defaultValues: {
+			date: new Date(),
+		},
 	});
 
 	const selectedDate = watch("date");

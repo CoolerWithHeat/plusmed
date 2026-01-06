@@ -45,7 +45,6 @@ export interface UploadDocumentParams {
 export const WEB_ASSISTANT_ID = socketConfig.webAssistantIdentifier;
 
 export class ChatbotService {
-	// Get message history with the web assistant
 	public static async getMessageList(
 		params: GetMessagesParams,
 	): Promise<ApiResponse<ChatbotMessageListResponse>> {

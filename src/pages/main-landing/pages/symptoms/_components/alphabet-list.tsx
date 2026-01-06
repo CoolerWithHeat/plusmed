@@ -26,7 +26,6 @@ const AlphabetList = ({
   const { data: alphabet, isLoading } =
     new SymptomsService().useFetchAlphabetList();
 
-  // Check if we're on the main symptoms page
   const isMainSymptomsPage = location.pathname === "/symptoms";
 
   if (isLoading) return <AlphabetListSkeleton />;

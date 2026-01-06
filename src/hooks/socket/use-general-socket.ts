@@ -3,11 +3,14 @@ import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
 import { useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
 
+const RECONNECT_DELAY = 3000;
+const HEARTBEAT_INCOMING = 10000;
+const HEARTBEAT_OUTGOING = 10000;
+
 export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);
 	const [connected, setConnected] = useState(false);
 	const token = getAuthToken();
-	
 
 	useEffect(() => {
 		if (!token) return;
@@ -32,9 +35,9 @@ export function useStompSocket() {
 				console.log("🟣 STOMP DEBUG:", msg);
 			},
 
-			reconnectDelay: 3000,
-			heartbeatIncoming: 10000,
-			heartbeatOutgoing: 10000,
+			reconnectDelay: RECONNECT_DELAY,
+			heartbeatIncoming: HEARTBEAT_INCOMING,
+			heartbeatOutgoing: HEARTBEAT_OUTGOING,
 
 			onConnect: (frame) => {
 				console.log("✅ STOMP CONNECTED");
@@ -49,7 +52,7 @@ export function useStompSocket() {
 
 			onStompError: (frame) => {
 				console.error("🔥 STOMP ERROR");
-				console.error("Message:", frame.headers["message"]);
+				console.error("Message:", frame.headers.message);
 				console.error("Details:", frame.body);
 			},
 

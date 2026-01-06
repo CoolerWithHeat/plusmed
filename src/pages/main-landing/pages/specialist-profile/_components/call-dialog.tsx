@@ -1,6 +1,3 @@
-import { Phone, Star, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { Button } from "@/components/ui/button";
 import type { CarouselApi } from "@/components/ui/carousel";
@@ -13,6 +10,9 @@ import {
 import { LANGUAGES } from "@/constants/locale";
 import { CreditCardsAPI } from "@/services/credit-cards";
 import { DoctorsAPI, type TariffCard } from "@/services/doctors";
+import { Phone, Star, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDoctorStore } from "../_store/doctor-store";
 import { PaymentCardCarousel, TariffPlanCarousel } from "./_shared";
 import type { ICard } from "./_shared/payment-card-carousel";
@@ -69,16 +69,6 @@ export default function CallDialog({ children }: CallDialogProps) {
 			setSelectedPlan(String(consultationPlans[0].id));
 		}
 	}, [consultationPlans, selectedPlan]);
-
-	// Calculate consultation cost
-	const selectedTariff = consultationPlans.find(
-		(plan) => String(plan.id) === selectedPlan,
-	);
-	const consultationDuration = selectedTariff?.duration || 10;
-	const totalCost =
-		selectedTariff?.price && selectedTariff.price > 0
-			? selectedTariff.price
-			: (selectedDoctor?.fee || 0) * consultationDuration;
 
 	useEffect(() => {
 		if (!cardsCarouselApi) return;
