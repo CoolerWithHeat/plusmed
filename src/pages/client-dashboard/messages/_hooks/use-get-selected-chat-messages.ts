@@ -29,11 +29,10 @@ export default function useGetSelectedChatMessages({
 			}
 		};
 	}, []);
-
+	
 	useEffect(() => {
-		if (Object.keys(selectedChat).length && user?.id && client?.connected) {
+		if (user?.id && client?.connected) {
 			const userId = user?.id;
-			console.log(subscriptionRef.current);
 
 			// Unsubscribe from previous subscription if exists
 			if (subscriptionRef.current) {
@@ -46,44 +45,45 @@ export default function useGetSelectedChatMessages({
 					console.warn("STOMP client is not connected");
 					return;
 				}
-				console.log(selectedChat, connected, userId, "--- connected socket");
+				console.log(selectedChat.id, connected, userId, "--- connected socket");
 
 				const subscription = client.subscribe(
-					`/topic/message/list/${userId}/${selectedChat?.id}`,
+					`/topic/message/list/${userId}/${selectedChat.id}`,
 					(messages) => {
 						console.log(messages.body);
 						const chatMessages = JSON.parse(messages.body);
-						console.log("Received messages:", chatMessages);
+						console.log("Received messages:", chatMessages.object);
 
 						const chat = { ...selectedChat, ...chatMessages };
 						console.log("Chat with messages", chat);
+						
+						setMessagesLoading(false);
+						setMessageList(chatMessages.object)
+						// if (selectedChat?.count) {
+						// 	const lastMessage = chatMessages.object[chatMessages.object.length - 1];
+						// 	console.log("Chat with messages", chat);
 
-						// setMessagesLoading(false);
+						// 	const data = JSON.stringify({ page: 1, size: 30 });
 
-						if (selectedChat?.count > 0) {
-							const lastMessage = chatMessages.object[chatMessages.object.length - 1];
+						// 	// Check connection before publishing
+						// 	if (client.connected) {
+						// 		client.publish({
+						// 			destination: `/chat/list`,
+						// 			body: data,
+						// 		});
 
-							const data = JSON.stringify({ page: 1, size: 30 });
+						// 		const messageContent = JSON.stringify({
+						// 			id: lastMessage?.chatId,
+						// 			chatStatus: "READ",
+						// 			type: selectedChat?.type,
+						// 		});
 
-							// Check connection before publishing
-							if (client.connected) {
-								client.publish({
-									destination: `/chat/list`,
-									body: data,
-								});
-
-								const messageContent = JSON.stringify({
-									id: lastMessage?.chatId,
-									chatStatus: "READ",
-									type: selectedChat?.type,
-								});
-
-								client.publish({
-									destination: `/addOrReadMessage`,
-									body: messageContent,
-								});
-							}
-						}
+						// 		client.publish({
+						// 			destination: `/addOrReadMessage`,
+						// 			body: messageContent,
+						// 		});
+						// 	}
+						// }
 					},
 				);
 
