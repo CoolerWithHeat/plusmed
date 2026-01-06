@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
-import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
+import type { ChatForPayEnum } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
 import type { ApiResponse } from "../../../api-response";

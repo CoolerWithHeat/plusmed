@@ -1,23 +1,18 @@
+import { toast } from "sonner";
 import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { MessagesService } from "@/services/_authenticated/messages";
 import { useMessengerStore } from "@/stores/messenger-store";
-import type { MessageType } from "@/types/_authenticated/messenger/message";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
-import { toast } from "sonner";
-import { useConfirm } from "../../../../contexts/confirm-modal/confirm-provider";
-import { MessengerDBService } from "../../../../db/db-instance";
-import { ChatActionsEnum, ChatVisibility } from "../../../../enums/chat-enum";
-import type { ConversationItem } from "../../../../types/_authenticated/messenger/chat";
-import { formatDateLocal } from "../../../../utils/date-format";
-import useGetSelectedChatMessages, { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
+import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
+import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
+import { ChatActionsEnum } from "@/enums/chat-enum";
+import { formatDateLocal } from "@/utils/date-format";
+import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -25,60 +20,19 @@ interface ChatAreaProps {
 	setOpenChatList: () => void;
 }
 
-const { useGetMessages } = new MessagesService();
-
 export function ChatArea({
 	conversationItem,
 	isOpenChatList,
 	setOpenChatList,
 }: ChatAreaProps) {
-	const { updateChat } = new MessengerDBService();
 	const confirm = useConfirm();
 	const { client, connected } = useStompSocket();
 
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 
-	const [searchParams] = useSearchParams();
-	const doctorId = searchParams.get("doctorId");
-
-
-	const { data: messages, isSuccess } = useGetMessages({
-		toUserId: doctorId as string,
-		type: ChatVisibility.PRIVATE,
-		size: 50,
-		page: 0,
-	});
-
-	const { messageList } = useGetSelectedChatMessages({ selectedChat: conversationItem })
-	console.log(messageList, conversationItem);
-
 	const {
-		setMessages,
-		messages: messagesData,
-		removeMessage,
+		messages: messagesData, setStatus
 	} = useMessengerStore();
-	console.log(messagesData, messageList);
-
-	useEffect(() => {
-		if (messageList.length) {
-			setMessages(messageList as MessageType[]);
-			console.log(messages, "--- by socket");
-			return
-		}
-		setMessages(messages?.data?.object as MessageType[]);
-		console.log(messages, "--- by query");
-		return
-	}, [conversationItem, messages, messageList]);
-
-	useEffect(() => {
-		if (!client?.connected) return;
-		const messageSubsscriptions = client?.subscribe(`/topic/message/list/${doctorId}/${conversationItem.id}`, (messages) => {
-			const chatMessages = JSON.parse(messages.body);
-			setMessages(chatMessages.objet)
-		})
-
-		return messageSubsscriptions?.unsubscribe()
-	}, [doctorId])
 
 	const initials =
 		conversationItem.name
@@ -106,43 +60,50 @@ export function ChatArea({
 			actionButton: "Delete",
 			cancelButton: "Cancel",
 		}).then(async () => {
-			if (!client?.connected) return;
 
-			const cachedData = await hasCachedChat(chatId);
-			if (cachedData?.messages) {
-				const messages = cachedData.messages.filter(
-					// @ts-expect-error
-					(item) => item.chatId !== chatId,
-				);
-				const newData = { ...cachedData, messages };
-				await updateChat(cachedData.id, newData);
+			// ❗ STOMP GUARD
+			if (!client || !client.connected) {
+				console.warn("STOMP is not connected");
+				return;
 			}
 
-			const deleteMessage = JSON.stringify({
-				id: chatId,
-				chatStatus: ChatActionsEnum.DELETED,
-			});
+			const cachedData = await hasCachedChat(chatId);
 
-			client?.publish({
+			if (cachedData?.messages) {
+				cachedData.messages.filter(
+					item => item.chatId !== chatId
+				);
+			}
+
+			// DELETE MESSAGE
+			client.publish({
 				destination: "/addOrReadMessage",
-				body: deleteMessage,
+				body: JSON.stringify({
+					id: chatId,
+					chatStatus: ChatActionsEnum.DELETED,
+				}),
 			});
 
-			const messageContent = JSON.stringify({
-				toUserId: toUserId,
-				page: 1,
-				size: 30,
+			// REFRESH CHAT LIST
+			client.publish({
+				destination: "/chat/list",
+				body: JSON.stringify({ page: 1, size: 30 }),
 			});
 
-			client?.publish({
+			// REFRESH MESSAGE LIST
+			client.publish({
 				destination: "/message/list",
-				body: messageContent,
+				body: JSON.stringify({
+					toUserId,
+					page: 1,
+					size: 30,
+				}),
 			});
-
-			removeMessage(chatId);
+			setStatus("DELETE")
 			toast.error("Message deleted");
 		});
-	}, []);
+	}, [client]);
+
 
 	const onSendMessage = (message: string) => {
 		if (!message.trim()) return;
@@ -171,12 +132,12 @@ export function ChatArea({
 			const data = JSON.parse(msg.body);
 			console.log("CHAT LIST:", data);
 		});
+
+		setStatus("SEND")
 	};
 
 
 	useEffect(() => {
-		console.log(isSuccess);
-
 		if (!bottomRef.current) return;
 		console.log(bottomRef.current?.scrollHeight);
 
@@ -223,7 +184,7 @@ export function ChatArea({
 			</div>
 
 			<div className="flex-1 overflow-y-auto" ref={bottomRef}>
-				<div className="h-full mb-5">
+				<div className="h-full space-y-3 py-5">
 					{conversationItem?.lastConversationTime && (
 						<div className="flex justify-center">
 							<span className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
