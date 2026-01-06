@@ -30,7 +30,7 @@ export default function Footer() {
                 href="mailto:info@medplus.uz"
                 className="text-sm md:text-sm lg:text-base hover:underline break-all"
               >
-                info@medplus.uz
+                info@plusmed.uz
               </a>
             </div>
 
