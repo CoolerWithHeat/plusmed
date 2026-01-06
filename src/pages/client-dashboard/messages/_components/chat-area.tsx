@@ -14,7 +14,7 @@ import { MessengerDBService } from "../../../../db/db-instance";
 import { ChatActionsEnum, ChatVisibility } from "../../../../enums/chat-enum";
 import type { ConversationItem } from "../../../../types/_authenticated/messenger/chat";
 import { formatDateLocal } from "../../../../utils/date-format";
-import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
+import useGetSelectedChatMessages, { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
@@ -39,6 +39,7 @@ export function ChatArea({
 	const [searchParams] = useSearchParams();
 	const doctorId = searchParams.get("doctorId");
 
+
 	const { data: messages } = useGetMessages({
 		toUserId: doctorId as string,
 		type: ChatVisibility.PRIVATE,
@@ -46,15 +47,35 @@ export function ChatArea({
 		page: 0,
 	});
 
+	const { messageList } = useGetSelectedChatMessages({ selectedChat: conversationItem })
+	console.log(messageList, conversationItem);
+
 	const {
 		setMessages,
 		messages: messagesData,
 		removeMessage,
 	} = useMessengerStore();
+	console.log(messagesData, messageList);
 
 	useEffect(() => {
+		if (messageList.length) {
+			setMessages(messageList as MessageType[]);
+			console.log(messages, "--- by socket");
+			return
+		}
 		setMessages(messages?.data?.object as MessageType[]);
-	}, [conversationItem, messages]);
+		console.log(messages, "--- by query");
+		return
+	}, [conversationItem, messages, messageList]);
+
+	useEffect(() => {
+		const messageSubsscriptions = client?.subscribe(`/topic/message/list/${doctorId}/${conversationItem.id}`, (messages) => {
+			const chatMessages = JSON.parse(messages.body);
+			setMessages(chatMessages.objet)
+		})
+
+		return messageSubsscriptions?.unsubscribe()
+	}, [doctorId])
 
 	const initials =
 		conversationItem.name
@@ -73,7 +94,7 @@ export function ChatArea({
 		}
 	}, []);
 
-	function onReply(_chatId: number) {}
+	function onReply(_chatId: number) { }
 
 	const onDelete = useCallback((chatId: number, toUserId: number) => {
 		confirm({
