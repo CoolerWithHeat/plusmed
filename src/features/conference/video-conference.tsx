@@ -19,7 +19,6 @@ declare global {
 }
 
 const jitsiContainerId = "app-jitsi-platform";
-const timeout: NodeJS.Timeout | null = null;
 
 interface Props {
 	isVideoConferenceWebApp?: boolean;
@@ -35,14 +34,13 @@ export default function VideoConference({
 	const { t } = useTranslation();
 	const encounterUrl = getEncounterUrl();
 	const [isClosed, setIsClosed] = useState(false);
-	const [startCounter, setStartCounter] = useState(false);
+	const [_startCounter, setStartCounter] = useState(false);
 	const [jitsi, setJitsi] = useState<any>(null);
 
 	const { currentLanguage } = useLocale();
 	const [loading, setLoading] = useState<boolean>(false);
-	console.log(encounterUrl);
 
-	const [time, setTime] = useState(moment.duration(0, "m"));
+	const [_time, setTime] = useState(moment.duration(0, "m"));
 
 	const { client } = useStompSocket();
 	const { isSupported } = useBrowserSupport();
@@ -69,7 +67,7 @@ export default function VideoConference({
 			toast.warning(t("browser_not_supported"));
 		}
 		if (!jitsi) {
-			initialiseJitsi().then((response) => {
+			initializeJitsi().then((response) => {
 				console.log(response, "jitsi response");
 
 				setJitsi(response);
@@ -77,7 +75,7 @@ export default function VideoConference({
 		}
 	}, [jitsi]);
 
-	const initialiseJitsi = async () => {
+	const initializeJitsi = async () => {
 		if (!window.JitsiMeetExternalAPI) {
 			await loadJitsiScript();
 		}
