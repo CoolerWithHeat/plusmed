@@ -27,6 +27,8 @@ import { Textarea } from "@/components/ui/textarea"; // Assuming you have a Text
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { useMessengerStore } from "@/stores/messenger-store";
 
 interface MessageBubbleProps {
 	content?: string;
@@ -77,12 +79,16 @@ export function MessageBubble({
 	const currentUserId = Number(user?.id);
 	const isSent = Number(fromUserId) === currentUserId;
 
+	const { client } = useStompSocket()
+
 	const handleCopy = () => {
 		if (content) {
 			navigator.clipboard.writeText(content);
 			toast.success("Copied to clipboard!");
 		}
 	};
+
+	const { setStatus, } = useMessengerStore()
 
 	const handleReply = (chatId: number) => {
 		onReply?.(chatId);
@@ -110,15 +116,35 @@ export function MessageBubble({
 		}
 
 		try {
+			if (!client) return;
+
+			const editContent = JSON.stringify({
+				id: message.chatId,
+				chatStatus: "EDIT",
+				message: editedContent,
+				type: message.type,
+			});
+
+			client.publish({ destination: `/addOrReadMessage`, body: editContent })
+
 			setIsSaving(true);
-			if (onSaveEdit) {
-				await onSaveEdit(id, editedContent);
-			}
+
+			const data = JSON.stringify({ page: 1, size: 30 });
+			client.publish({ destination: `/chat/list`, body: data });
+
+			// const messageContent = JSON.stringify({
+			// 	toUserId: message.toUserId,
+			// 	page: 1,
+			// 	size: 30,
+			// });
+			// client.publish({ destination: `/message/list`, body: messageContent });
+
 			setIsEditing(false);
 		} catch (error) {
 			toast.error("Failed to update message");
 			console.error("Error updating message:", error);
 		} finally {
+			setStatus("UPDATE")
 			setIsSaving(false);
 		}
 	};

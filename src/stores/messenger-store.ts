@@ -2,13 +2,13 @@ import { create } from "zustand";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
 
 interface MessengerState {
-	status: "SEND" | "DELETE" | "GET";
+	status: "SEND" | "DELETE" | "GET" | "UPDATE";
 	messages: MessageType[];
 	setMessages: (messages: MessageType[]) => void;
 	addMessage: (message: MessageType) => void;
 	removeMessage: (messageId: number) => void;
 	clearMessages: () => void;
-	setStatus: (status: "SEND" | "DELETE" | "GET") => void;
+	setStatus: (status: "SEND" | "DELETE" | "GET" | "UPDATE") => void;
 }
 
 export const useMessengerStore = create<MessengerState>((set) => ({
