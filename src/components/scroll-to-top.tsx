@@ -5,13 +5,12 @@ export default function ScrollToTop() {
 	const { pathname } = useLocation();
 
 	useEffect(() => {
-		// Scrolls to the top instantly on route change
 		window.scrollTo({
 			top: 0,
 			left: 0,
-			behavior: "instant", // Use "smooth" for animated scrolling
+			behavior: "instant",
 		});
-	}, [pathname]); // Dependency array ensures it runs when pathname changes
+	}, [pathname]);
 
-	return null; // This component doesn't render anything
+	return null;
 }
