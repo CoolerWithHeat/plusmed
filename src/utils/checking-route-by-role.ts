@@ -1,11 +1,12 @@
 import type { BaseNavItem } from "@/components/layout/main-dashboard/nav-item";
 import type { RouteConfig, UserRole } from "@/config/configure-route";
 
-const PROTECTED_ROLES = ["admin", "patient", "doctor"];
+const PROTECTED_ROLES: Array<UserRole> = ["admin", "patient", "doctor"];
+const GUEST_ROLE: UserRole = "guest";
 
 export const checkingRoutesByRoute = (
 	routeData: RouteConfig[] | BaseNavItem[],
-	role: UserRole,
+	role: UserRole = GUEST_ROLE,
 ): RouteConfig[] => {
 	if (!PROTECTED_ROLES.includes(role as UserRole)) {
 		return routeData as RouteConfig[];

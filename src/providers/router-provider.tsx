@@ -31,10 +31,6 @@ export function RouterProvider() {
 	}, [user, accessToken]);
 
 	const filteredRoutes = useMemo(() => {
-		if (!user) {
-			return null;
-		}
-
 		const accessByRole = checkingRoutesByRoute(
 			applicationRoutes,
 			user?.role as UserRole,
