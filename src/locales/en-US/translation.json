@@ -168,7 +168,7 @@
     },
     "search": {
       "clearSearch": "Clear Search",
-      "clinicPlaceholder": "Search clinic"
+      "clinicPlaceholder": "Search..."
     },
     "months": {
       "jan": "Jan",
@@ -212,6 +212,10 @@
       "noYetExprience": "No yet experience"
     },
     "year": "year",
+    "empty-clinics": {
+      "title": "No clinics found",
+      "description": "There are currently no clinics matching your search. Please try again later."
+    },
     "emptyStates": {
       "news": {
         "title": "No news available",

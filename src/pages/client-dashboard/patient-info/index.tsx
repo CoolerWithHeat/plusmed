@@ -14,6 +14,7 @@ import { formatDateLocal } from "@/utils/date-format";
 import { useClipboard } from "@/hooks/use-copy";
 import { PatientsService } from "@/services/_authenticated/patients";
 import MessageIcon from "@/components/icons/message";
+import { formatPhoneNumber, formatPhoneNumberIntl } from "react-phone-number-input";
 
 const PatientInfo = () => {
 	const { t } = useTranslation();
@@ -156,8 +157,9 @@ const PatientInfo = () => {
 									{birthDate}
 								</span>
 								<span>
-									{mobileNumber}
+									{formatPhoneNumberIntl(mobileNumber)}
 								</span>
+								{patient?.email && <span>{patient.email}</span>}
 								<div className="flex mb-8 gap-2 justify-start">
 									<Badge className="flex items-center gap-2 w-40 bg-vibe-pure-pink text-primary hover:bg-vibe-pure-pink px-6 py-2 rounded-lg border-0 [&>svg]:size-6">
 										{patient.gender === "1" ? <Mars size={20} /> : <Venus size={20} />}
@@ -202,6 +204,7 @@ const PatientInfo = () => {
 								bloodPressure:
 									patient.vitals.blood_pressure?.toString() ?? "-",
 							}}
+							variant="default"
 						/>
 					)}
 

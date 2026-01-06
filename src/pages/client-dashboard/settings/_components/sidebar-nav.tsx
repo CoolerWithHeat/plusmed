@@ -72,7 +72,7 @@ export function SidebarNav({ className, items, ...props }: SidebarNavProps) {
 							className={cn(
 								buttonVariants({ variant: "ghost" }),
 								pathname === item.href
-									? "bg-muted hover:bg-accent"
+									? "bg-muted hover:bg-muted dark:hover:bg-muted"
 									: "hover:bg-accent hover:underline",
 								"justify-start",
 							)}
