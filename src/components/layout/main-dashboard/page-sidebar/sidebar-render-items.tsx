@@ -112,10 +112,10 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 											key={`${child.id}_${childIndex}`}
 											className={cn(
 												"relative my-1 flex cursor-pointer items-center justify-start gap-3 rounded-xl px-4 py-2 text-sm transition-all duration-200",
-												"text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary/90",
+												"text-gray-600 hover:text-primary dark:text-gray-400 dark:hover:text-primary",
 												"hover:bg-primary/5 dark:hover:bg-primary/10",
 												childIsActive &&
-													"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white",
+													"bg-primary text-white hover:bg-primary hover:text-white dark:bg-primary dark:text-white dark:hover:bg-primary hover:dark:text-white",
 												"group",
 											)}
 											onClick={() => {

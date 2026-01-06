@@ -83,8 +83,9 @@ export function UserMenu() {
 							className={cn(
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/general"
+
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
+									: "text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 focus:bg-primary/5 dark:focus:bg-primary/10 focus:text-primary dark:focus:text-primary",
 							)}
 						>
 							<DashboardGeneralIcon
@@ -94,7 +95,7 @@ export function UserMenu() {
 									"transition-colors",
 									location.pathname === "/dashboard/general"
 										? "text-white"
-										: "text-gray-600 group-hover:text-primary",
+										: "text-gray-600 dark:text-gray-300 group-hover:text-primary dark:group-hover:text-primary",
 								)}
 							/>
 							<span className="font-medium text-sm">
@@ -107,7 +108,7 @@ export function UserMenu() {
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/settings"
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
+									: "text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 focus:bg-primary/5 dark:focus:bg-primary/10 focus:text-primary dark:focus:text-primary",
 							)}
 						>
 							<Settings
@@ -117,7 +118,7 @@ export function UserMenu() {
 									"transition-colors",
 									location.pathname === "/dashboard/settings"
 										? "text-white"
-										: "text-gray-600 group-hover:text-primary",
+										: "text-gray-600 dark:text-gray-300 group-hover:text-primary dark:group-hover:text-primary",
 								)}
 							/>
 							<span className="font-medium text-sm">
@@ -128,9 +129,9 @@ export function UserMenu() {
 					<DropdownMenuSeparator className="my-1" />
 					<DropdownMenuItem
 						onClick={() => setSignOutOpen(true)}
-						className="rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 text-red-600 hover:text-red-600 hover:bg-red-50 focus:bg-red-50 focus:text-red-600"
+						className="rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 text-red-600 hover:bg-destructive hover:text-white focus:bg-destructive focus:text-white dark:text-red-400 dark:hover:bg-destructive/60 dark:hover:text-white dark:focus:bg-destructive/60 dark:focus:text-white group"
 					>
-						<LogOutIcon width={18} height={18} className="text-red-600" />
+						<LogOutIcon width={18} height={18} className="text-red-600 dark:text-red-400 group-hover:text-white dark:group-hover:text-white" />
 						<span className="font-medium text-sm">{t("common.signOut")}</span>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
