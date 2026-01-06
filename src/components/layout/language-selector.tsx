@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { localeMap } from "@/config/i18n-config";
+import { i18nConfig, localeMap } from "@/config/i18n-config";
 import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
 import { SettingsService } from "@/services/_authenticated/settings";
@@ -38,7 +38,7 @@ export const LanguageSelector = ({
 	const { i18n, t } = useTranslation();
 	const [currentLanguage, setCurrentLanguage] = useState(() => {
 		const storedLanguage = localStorage.getItem("language");
-		return storedLanguage || "en-US";
+		return storedLanguage || i18nConfig.defaultLocale;
 	});
 
 	const { mutateAsync } = useChangeLanguage();
