@@ -140,7 +140,9 @@
     "aiResponse": "Albatta! Men sizga yordam berishdan xursandman. Nima haqida bilmoqchisiz?",
     "autoResponse": "Bu sizning xabaringizga avtomatik javob.",
     "placeholder": "Xabaringizni kiriting...",
-    "send": "Yuborish"
+    "send": "Yuborish",
+    "connecting": "Ulanmoqda...",
+    "loginRequired": "Yordamchi bilan suhbatlashish uchun tizimga kiring."
   },
   "imageCropper": {
     "error": "Nimadir noto'g'ri ketdi!",
@@ -404,7 +406,9 @@
       "fri": "Jum",
       "sat": "Shan"
     },
-    "search": {},
+    "search": {
+      "clinicPlaceholder": "Klinika qidirish"
+    },
     "filter": {
       "filterDrawerTitle": "Filtrlar",
       "specialistsRefiner": "Mutaxassislar filtrini sozlash",
@@ -430,6 +434,9 @@
         "title": "Yangiliklar yo'q",
         "description": "Hozirda ko'rsatish uchun yangiliklar mavjud emas. Iltimos, keyinroq tekshiring."
       }
+    },
+    "empty-clinics": {
+      "title": "Klinika topilmadi"
     }
   },
   "layout": {
@@ -437,7 +444,7 @@
       "mail": "Pochta",
       "technical-support": "Texnik yordam",
       "address": "Manzil",
-      "address-description": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A, Mo'jal: Mehmonxona GARNET",
+      "address-description": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Chigil 32A",
       "working-hours": "Ish vaqti",
       "weekdays": "Dushanba-Juma",
       "navigation-1-subtitle": "Navigatsiya",
