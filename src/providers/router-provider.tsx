@@ -36,7 +36,7 @@ export function RouterProvider() {
 			user?.role as UserRole,
 		);
 		return renderRoutes(accessByRole);
-	}, [user]);
+	}, [user, applicationRoutes]);
 
 	return (
 		<Router>
