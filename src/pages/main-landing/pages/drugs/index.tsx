@@ -109,7 +109,7 @@ function Drugs() {
 	if (!isPending && drugData) {
 		return (
 			<PageWrapper className="min-h-screen bg-background my-10">
-				<div className="container mx-auto space-y-4 ">
+				<div className="container mx-auto space-y-4 mb-20">
 					<div className="flex flex-col items-start gap-4">
 						<Breadcrumb>
 							<BreadcrumbList>

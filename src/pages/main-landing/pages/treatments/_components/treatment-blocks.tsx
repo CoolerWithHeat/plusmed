@@ -1,7 +1,7 @@
-import { FullScreenLoader } from "@/components/loader";
-import { TreatmentsService } from "@/services/treatments";
 import { AxiosError } from "axios";
 import { useTranslation } from "react-i18next";
+import { FullScreenLoader } from "@/components/loader";
+import { TreatmentsService } from "@/services/treatments";
 import CommonToggle from "./toggle-treatment-item";
 
 interface TreatmentBlocksProps {
@@ -15,7 +15,11 @@ export default function TreatmentBlocks({
 	selectedLetter,
 	showAll,
 }: TreatmentBlocksProps) {
-	const { data: treatments, isLoading, error } = apiService.useFetchTreatmentsList();
+	const {
+		data: treatments,
+		isLoading,
+		error,
+	} = apiService.useFetchTreatmentsList();
 	const { t } = useTranslation();
 
 	if (isLoading) {
@@ -23,15 +27,18 @@ export default function TreatmentBlocks({
 	}
 
 	if (!treatments) {
-		return <p>{t("landing-parts.treatment.noTreatments") || "Нет заболеваний"}</p>;
+		return (
+			<p>{t("landing-parts.treatment.noTreatments") || "Нет заболеваний"}</p>
+		);
 	}
 
 	if (error instanceof AxiosError) {
 		throw new Error(
-			error?.response?.data?.message || t("landing-parts.treatment.error") || "Ошибка загрузки",
+			error?.response?.data?.message ||
+				t("landing-parts.treatment.error") ||
+				"Ошибка загрузки",
 		);
 	}
-
 
 	return (
 		<CommonToggle

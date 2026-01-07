@@ -1,6 +1,6 @@
 import { Share1Icon } from "@radix-ui/react-icons";
 import { X } from "lucide-react";
-import { type FC, memo, useEffect, useRef, useState } from "react";
+import { type FC, memo, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Logo } from "@/components/common/logo";
 import { QRCodeShare } from "@/components/share-qrcode";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import type { RouteConfig } from "@/config/configure-route";
 import { useDeviceWidth } from "@/hooks/use-device-width";
 import { useOutsideAlerter } from "@/hooks/use-outside-alerter";
+import { useQrShare } from "@/hooks/use-qrshare";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/auth-store";
 import { useSidebar } from "@/stores/sidebar-store";
@@ -23,20 +24,24 @@ interface SidebarProps {
 const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 	const sideRef = useRef<HTMLDivElement | null>(null);
 	const sidebarStore = useSidebar();
-	const { isMobile } = useDeviceWidth();
+	const { isMobile, isTablet, isDesktop } = useDeviceWidth();
 	const {
 		auth: { user },
 	} = useAuthStore();
-	const [shareUserInfo, setShareUserInfo] = useState<boolean>(false);
 
 	const { t } = useTranslation();
 	const sidebarNavigationItems = sidebarData(t);
-	const sidebarFilteredByRole = checkingRoutesByRoute(sidebarNavigationItems);
+	const sidebarFilteredByRole = checkingRoutesByRoute(
+		sidebarNavigationItems,
+		user?.role,
+	);
+
+	const { setShareUserInfo, shareUserInfo } = useQrShare();
 
 	useOutsideAlerter({
 		ref: sideRef,
 		handler: () => {
-			if (isMobile) sidebarStore?.setIsOpen(false);
+			if (isTablet || isMobile) sidebarStore?.setIsOpen(false);
 		},
 	});
 
@@ -72,7 +77,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 		>
 			<div className="flex items-center justify-between px-6 py-6">
 				<Logo />
-				{isMobile && (
+				{(isMobile || isTablet) && (
 					<button
 						type="button"
 						onClick={sidebarStore?.onClose}
@@ -86,18 +91,17 @@ const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 					onClick={() => setShareUserInfo(true)}
 					variant="secondary"
 					size="icon"
+					className="hidden lg:inline-flex items-center justify-center"
 				>
 					<Share1Icon />
 				</Button>
 			</div>
-
 			<QRCodeShare
 				open={shareUserInfo}
 				onClose={() => setShareUserInfo(false)}
 				userId={user?.id}
 				userInfo={user as UserInfo}
 			/>
-
 			<main className="px-4">
 				<RenderItems sidebarRoutes={sidebarFilteredByRole as RouteConfig[]} />
 			</main>

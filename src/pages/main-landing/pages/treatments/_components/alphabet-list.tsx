@@ -1,7 +1,7 @@
 import { MenuSquareIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
-import { TreatmentsService, type Alphabet } from "@/services/treatments";
+import { type Alphabet, TreatmentsService } from "@/services/treatments";
 
 interface AlphabetListProps {
 	alphabetData?: Alphabet[];
@@ -29,12 +29,17 @@ const AlphabetList = ({
 	// Check if we're on the main treatments page
 	const isMainTreatmentsPage = location.pathname === "/treatments";
 
-	if (!alphabetData && isLoading) return <p>{t("landing-parts.treatment.loading-alphabet") || "Загрузка алфавита..."}</p>;
+	if (!alphabetData && isLoading)
+		return (
+			<p className="text-muted-foreground">
+				{t("landing-parts.treatment.loading-alphabet") || "Загрузка алфавита..."}
+			</p>
+		);
 
 	return (
 		<div className="flex flex-col ">
-			<div className="w-full bg-[#f2f6fb] rounded-xl overflow-x-auto scrollbar-hide px-2 ">
-				<ul className="flex gap-6 p-4 font-semibold text-lg text-[#43799b] w-max whitespace-nowrap xl:w-full xl:justify-center">
+			<div className="w-full bg-[#f2f6fb] dark:bg-gray-800 rounded-xl overflow-x-auto scrollbar-hide px-2 ">
+				<ul className="flex gap-6 p-4 font-semibold text-lg text-[#43799b] dark:text-gray-300 w-max whitespace-nowrap xl:w-full xl:justify-center">
 					{alphabet?.map((letterObj: Alphabet) => {
 						const isActive = selectedLetter === letterObj.label;
 

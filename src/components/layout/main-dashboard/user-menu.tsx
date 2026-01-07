@@ -1,9 +1,11 @@
+import { Share1Icon } from "@radix-ui/react-icons";
 import { LogOutIcon, Settings } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useLocation, useNavigate } from "react-router-dom";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
+import { QRCodeShare } from "@/components/share-qrcode";
 import { SignOutDialog } from "@/components/sign-out-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -16,13 +18,16 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useQrShare } from "@/hooks/use-qrshare";
 import { cn } from "@/lib/utils";
+import type { UserInfo } from "@/types/auth-user";
 import { useAuthStore } from "../../../stores/auth-store";
 
 export function UserMenu() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
+	const { setShareUserInfo, shareUserInfo } = useQrShare();
 	const [signOutOpen, setSignOutOpen] = React.useState(false);
 	const user = useAuthStore((state) => state.auth.user);
 	const userName = user?.fullName || t("common.user");
@@ -59,7 +64,7 @@ export function UserMenu() {
 					align="end"
 				>
 					<DropdownMenuLabel className="p-0 font-normal mb-1">
-						<div className="flex items-center gap-2 px-2 py-1.5 text-left text-sm">
+						<div className="flex items-center gap-2 p-1.5 text-left text-sm">
 							<Avatar className="size-8 rounded-full">
 								<AvatarImage src={user?.profileImageUrl} alt={userName} />
 								<AvatarFallback className="rounded-full bg-primary text-primary-foreground">
@@ -74,6 +79,14 @@ export function UserMenu() {
 									</span>
 								)}
 							</div>
+							<Button
+								onClick={() => setShareUserInfo(true)}
+								variant="secondary"
+								size="icon"
+								className="inline-flex lg:hidden items-center"
+							>
+								<Share1Icon />
+							</Button>
 						</div>
 					</DropdownMenuLabel>
 					<DropdownMenuSeparator className="mb-1" />
@@ -84,7 +97,7 @@ export function UserMenu() {
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/general"
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
+									: "text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 focus:bg-primary/5 dark:focus:bg-primary/10 focus:text-primary dark:focus:text-primary",
 							)}
 						>
 							<DashboardGeneralIcon
@@ -94,7 +107,7 @@ export function UserMenu() {
 									"transition-colors",
 									location.pathname === "/dashboard/general"
 										? "text-white"
-										: "text-gray-600 group-hover:text-primary",
+										: "text-gray-600 dark:text-gray-300 group-hover:text-primary dark:group-hover:text-primary",
 								)}
 							/>
 							<span className="font-medium text-sm">
@@ -107,7 +120,7 @@ export function UserMenu() {
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/settings"
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
-									: "text-gray-600 hover:text-primary hover:bg-primary/5 focus:bg-primary/5 focus:text-primary",
+									: "text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 focus:bg-primary/5 dark:focus:bg-primary/10 focus:text-primary dark:focus:text-primary",
 							)}
 						>
 							<Settings
@@ -117,7 +130,7 @@ export function UserMenu() {
 									"transition-colors",
 									location.pathname === "/dashboard/settings"
 										? "text-white"
-										: "text-gray-600 group-hover:text-primary",
+										: "text-gray-600 dark:text-gray-300 group-hover:text-primary dark:group-hover:text-primary",
 								)}
 							/>
 							<span className="font-medium text-sm">
@@ -128,14 +141,23 @@ export function UserMenu() {
 					<DropdownMenuSeparator className="my-1" />
 					<DropdownMenuItem
 						onClick={() => setSignOutOpen(true)}
-						className="rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 text-red-600 hover:text-red-600 hover:bg-red-50 focus:bg-red-50 focus:text-red-600"
+						className="rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 text-red-600 hover:bg-destructive hover:text-white focus:bg-destructive focus:text-white dark:text-red-400 dark:hover:bg-destructive/60 dark:hover:text-white dark:focus:bg-destructive/60 dark:focus:text-white group"
 					>
-						<LogOutIcon width={18} height={18} className="text-red-600" />
+						<LogOutIcon
+							width={18}
+							height={18}
+							className="text-red-600 dark:text-red-400 group-hover:text-white dark:group-hover:text-white"
+						/>
 						<span className="font-medium text-sm">{t("common.signOut")}</span>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
-
+			<QRCodeShare
+				open={shareUserInfo}
+				onClose={() => setShareUserInfo(false)}
+				userId={user?.id}
+				userInfo={user as UserInfo}
+			/>
 			<SignOutDialog open={signOutOpen} onOpenChange={setSignOutOpen} />
 		</>
 	);

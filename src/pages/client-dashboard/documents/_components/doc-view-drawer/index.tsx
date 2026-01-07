@@ -1,5 +1,5 @@
-import { useState } from "react";
 import type { ReactNode } from "react";
+import { useState } from "react";
 import type { IDocument } from "@/services/documents";
 import GlobalPdfViewer from "../../../../../components/pdf-viewer";
 import {
@@ -22,9 +22,7 @@ export const DocumentPreviewDrawer = ({ document, trigger }: IParams) => {
 			<CredenzaTrigger asChild>{trigger}</CredenzaTrigger>
 
 			<CredenzaContent className="lg:w-3/4 w-full h-full bg-background">
-				<h3 className="text-lg font-semibold mb-3">
-					{document.documentName}
-				</h3>
+				<h3 className="text-lg font-semibold mb-3">{document.documentName}</h3>
 
 				{isPdf ? (
 					<GlobalPdfViewer
@@ -34,13 +32,10 @@ export const DocumentPreviewDrawer = ({ document, trigger }: IParams) => {
 					/>
 				) : (
 					<div className="sm:w-screen mx-auto p-2 flex flex-col items-center space-y-4">
-						
 						{/* Loader */}
 						{imageLoading && (
 							<div className="flex items-center justify-center w-full h-full">
-								<span className="text-sm text-muted-foreground">
-									Loading image...
-								</span>
+								<span className="text-sm text-muted-foreground">Loading image...</span>
 							</div>
 						)}
 

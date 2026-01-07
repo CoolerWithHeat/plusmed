@@ -15,7 +15,7 @@ interface UserInfo {
 
 interface UserDialogramProps {
 	userInfo: Partial<UserInfo>;
-	variant?: "default" | "secondary";
+	variant?: "default" | "secondary" | "compact";
 }
 
 const calculateBMI = (height?: string, weight?: string): number | null => {
@@ -51,21 +51,30 @@ export default function UserDialogram({
 	const bmiCategory = bmiValue ? getBMICategory(bmiValue) : null;
 
 	const isSecondary = variant === "secondary";
+	const isCompact = variant === "compact";
 
-	const iconBgClasses = isSecondary ? "bg-gray-800" : "bg-[#FDE7EB]";
+	const iconBgClasses = isCompact
+		? "bg-[#000D2410]"
+		: isSecondary
+			? "bg-gray-800"
+			: "bg-[#FDE7EB]";
 
 	const textColorClasses = isSecondary ? "text-white" : "text-black";
 
 	const labelColorClasses = isSecondary ? "text-gray-300" : "text-black";
 
+	const iconShapeClasses = isCompact ? "rounded-full" : "rounded-full";
+
+	const iconTextColorClasses = isCompact ? "text-[#000D24]" : "text-primary";
+
 	return (
-		<div className={`flex flex-row justify-between gap-6`}>
+		<div className="flex flex-row justify-between gap-6">
 			{/* Height */}
 			<div className="flex flex-col items-center">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} rounded-full mb-1 flex items-center justify-center`}
+					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<RuleIcon className={isSecondary ? "text-gray-300" : ""} />
+					<RuleIcon className={iconTextColorClasses} />
 				</div>
 				<span className={`font-semibold text-base ${textColorClasses}`}>
 					{formatValue(userInfo?.height, UserEnumMensurements.height)}
@@ -78,9 +87,9 @@ export default function UserDialogram({
 			{/* Weight */}
 			<div className="flex flex-col items-center">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} rounded-full mb-1 flex items-center justify-center`}
+					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<ScaleIcon className={isSecondary ? "text-gray-300" : ""} />
+					<ScaleIcon className={iconTextColorClasses} />
 				</div>
 				<span className={`font-semibold text-base ${textColorClasses}`}>
 					{formatValue(userInfo?.weight, UserEnumMensurements.weight)}
@@ -90,12 +99,12 @@ export default function UserDialogram({
 				</p>
 			</div>
 
-			{/* BMI */}
+			{/* BMI - only show when not compact */}
 			<div className="flex flex-col items-center">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} rounded-full mb-1 flex items-center justify-center`}
+					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<BmiIcon className="text-primary" />
+					<BmiIcon className={iconTextColorClasses} />
 				</div>
 				<span className={`font-semibold text-base ${textColorClasses}`}>
 					{bmiValue || "-"}
@@ -110,9 +119,9 @@ export default function UserDialogram({
 			{/* Heart Rate */}
 			<div className="flex flex-col items-center">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} rounded-full mb-1 flex items-center justify-center`}
+					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<CardiogramIcon className={isSecondary ? "text-gray-300" : ""} />
+					<CardiogramIcon className={iconTextColorClasses} />
 				</div>
 				<span className={`font-semibold text-base ${textColorClasses}`}>
 					{userInfo?.heartRate || "-"}
@@ -125,9 +134,9 @@ export default function UserDialogram({
 			{/* Blood Pressure */}
 			<div className="flex flex-col items-center text-center">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} rounded-full mb-1 flex items-center justify-center`}
+					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<AccessibilityIcon className={isSecondary ? "text-gray-300" : ""} />
+					<AccessibilityIcon className={iconTextColorClasses} />
 				</div>
 				<span className={`font-semibold text-base ${textColorClasses}`}>
 					{userInfo?.bloodPressure || "-"}

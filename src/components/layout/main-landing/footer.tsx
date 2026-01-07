@@ -25,10 +25,10 @@ export default function Footer() {
 						<div className="mb-4">
 							<p className="text-sm font-semibold mb-1">{t("layout.footer.mail")}:</p>
 							<a
-								href="mailto:info@medplus.uz"
+								href="mailto:info@plusmed.uz"
 								className="text-sm md:text-sm lg:text-base hover:underline break-all"
 							>
-								info@medplus.uz
+								info@plusmed.uz
 							</a>
 						</div>
 
@@ -203,13 +203,13 @@ export default function Footer() {
 						</ul>
 
 						<div className="pt-2 sm:pt-2 md:pt-3 lg:pt-2">
-							<div className="space-y-3 md:space-y-2 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start">
+							<div className="space-y-4 md:space-y-2 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start w-full">
 								<Link
 									to={"https://apps.apple.com/uz/app/plusmed/id6753886166"}
 									target="_blank"
 									rel="noopener noreferrer"
 									type="button"
-									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
+									className="w-full h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
 									<AppStore fill="white" />
 									<span className="text-sm sm:text-sm md:text-sm lg:text-base font-semibold">
@@ -222,7 +222,7 @@ export default function Footer() {
 									target="_blank"
 									rel="noopener noreferrer"
 									type="button"
-									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
+									className="w-full h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
 									<PlayMarket fill="white" />
 									<span className="text-sm sm:text-sm md:text-sm lg:text-base font-semibold">

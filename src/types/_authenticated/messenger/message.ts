@@ -34,3 +34,9 @@ export interface MessageType {
 	doctor_id: number | null;
 	isAIMessage: boolean | null;
 }
+
+export interface ReplyTo {
+	id: number;
+	fromUserId: number;
+	message: string;
+}

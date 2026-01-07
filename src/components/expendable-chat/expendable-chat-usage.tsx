@@ -1,6 +1,9 @@
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { useChatbot } from "@/hooks/use-chatbot";
+import { WEB_ASSISTANT_ID } from "@/services/_authenticated/chatbot";
+import { useAuthStore } from "@/stores/auth-store";
 import { ChatBubble, ChatBubbleAvatar, ChatBubbleMessage } from "./chat-buble";
 import { ChatInput } from "./chat-input";
 import { ChatMessageList } from "./chat-message-list";
@@ -11,94 +14,114 @@ import {
 	ExpandableChatHeader,
 } from "./expendable-chat";
 
+const ASSISTANT_AVATAR =
+	"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&q=80&crop=faces&fit=crop";
+
 export function ExpandableChatUsage() {
 	const { t } = useTranslation();
-	const [messages, setMessages] = useState([
-		{
-			id: 1,
-			content: t("chatAssistant.greeting"),
-			sender: "ai",
-		},
-		{
-			id: 2,
-			content: t("chatAssistant.userQuestion"),
-			sender: "user",
-		},
-		{
-			id: 3,
-			content: t("chatAssistant.aiResponse"),
-			sender: "ai",
-		},
-	]);
-
 	const [input, setInput] = useState("");
-	const [isLoading, setIsLoading] = useState(false);
+
+	const {
+		auth: { user, isAuthenticated },
+	} = useAuthStore();
+
+	const { messages, isLoading, isSending, isConnected, sendMessage } =
+		useChatbot();
+
+	const sortedMessages = useMemo(() => {
+		return [...messages].sort(
+			(a, b) =>
+				new Date(a.createdDate).getTime() - new Date(b.createdDate).getTime(),
+		);
+	}, [messages]);
 
 	const handleSubmit = (e: FormEvent) => {
 		e.preventDefault();
-		if (!input.trim()) return;
+		if (!input.trim() || isSending) return;
 
-		setMessages((prev) => [
-			...prev,
-			{
-				id: prev.length + 1,
-				content: input,
-				sender: "user",
-			},
-		]);
+		sendMessage(input);
 		setInput("");
-		setIsLoading(true);
+	};
 
-		setTimeout(() => {
-			setMessages((prev) => [
-				...prev,
-				{
-					id: prev.length + 1,
-					content: t("chatAssistant.autoResponse"),
-					sender: "ai",
-				},
-			]);
-			setIsLoading(false);
-		}, 1000);
+	const isUserMessage = (fromUserId: number) => {
+		return fromUserId !== WEB_ASSISTANT_ID;
+	};
+
+	const getUserAvatar = () => {
+		return (
+			user?.profileImageUrl ||
+			"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&q=80&crop=faces&fit=crop"
+		);
 	};
 
 	return (
 		<ExpandableChat size="sm" position="bottom-right" icon={<ChatBotIcon />}>
 			<ExpandableChatHeader className="bg-primary text-white">
 				<h1 className="p-2">{t("chatAssistant.title")}</h1>
+				{!isConnected && isAuthenticated && (
+					<span className="text-xs text-yellow-200 px-2">
+						{t("chatAssistant.connecting")}
+					</span>
+				)}
 			</ExpandableChatHeader>
 			<ExpandableChatBody>
 				<ChatMessageList>
-					{messages.map((message) => (
-						<ChatBubble
-							key={message.id}
-							variant={message.sender === "user" ? "sent" : "received"}
-						>
-							<ChatBubbleAvatar
-								className="h-8 w-8 shrink-0"
-								src={
-									message.sender === "user"
-										? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=64&h=64&q=80&crop=faces&fit=crop"
-										: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&q=80&crop=faces&fit=crop"
-								}
-								fallback={message.sender === "user" ? "US" : "AI"}
-							/>
-							<ChatBubbleMessage
-								variant={message.sender === "user" ? "sent" : "received"}
-							>
-								{message.content}
-							</ChatBubbleMessage>
-						</ChatBubble>
-					))}
+					{isLoading && messages.length === 0 && (
+						<div className="flex justify-center items-center h-32">
+							<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+						</div>
+					)}
 
-					{isLoading && (
+					{!isAuthenticated && (
+						<div className="flex flex-col items-center justify-center h-32 text-center px-4">
+							<p className="text-muted-foreground text-sm">
+								{t("chatAssistant.loginRequired")}
+							</p>
+						</div>
+					)}
+
+					{isAuthenticated &&
+						sortedMessages.map((message) => (
+							<ChatBubble
+								key={message.chatId}
+								variant={isUserMessage(message.fromUserId) ? "sent" : "received"}
+							>
+								<ChatBubbleAvatar
+									className="h-8 w-8 shrink-0"
+									src={
+										isUserMessage(message.fromUserId) ? getUserAvatar() : ASSISTANT_AVATAR
+									}
+									fallback={isUserMessage(message.fromUserId) ? "US" : "AI"}
+								/>
+								<ChatBubbleMessage
+									variant={isUserMessage(message.fromUserId) ? "sent" : "received"}
+								>
+									{message.message}
+								</ChatBubbleMessage>
+							</ChatBubble>
+						))}
+
+					{isSending && (
 						<ChatBubble variant="received">
 							<ChatBubbleAvatar
 								className="h-8 w-8 shrink-0"
-								src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&q=80&crop=faces&fit=crop"
+								src={ASSISTANT_AVATAR}
 								fallback="AI"
 							/>
 							<ChatBubbleMessage isLoading />
+						</ChatBubble>
+					)}
+
+					{isAuthenticated && !isLoading && messages.length === 0 && (
+						<ChatBubble variant="received">
+							<ChatBubbleAvatar
+								className="h-8 w-8 shrink-0"
+								src={ASSISTANT_AVATAR}
+								fallback="AI"
+							/>
+							<ChatBubbleMessage variant="received">
+								{t("chatAssistant.greeting")}
+							</ChatBubbleMessage>
 						</ChatBubble>
 					)}
 				</ChatMessageList>
@@ -111,13 +134,14 @@ export function ExpandableChatUsage() {
 							value={input}
 							onChange={(e) => setInput(e.target.value)}
 							placeholder={t("chatAssistant.placeholder")}
+							disabled={!isAuthenticated || !isConnected}
 							className=" "
 						/>
 
 						<Button
 							type="submit"
 							size="sm"
-							disabled={!input.length}
+							disabled={!input.length || isSending || !isAuthenticated || !isConnected}
 							className="ml-auto gap-1.5 h-full !py-2.5 !px-4"
 						>
 							{t("chatAssistant.send")}

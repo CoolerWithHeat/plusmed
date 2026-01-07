@@ -21,7 +21,7 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 
 	if (isLoading) {
 		return (
-			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-3">
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4">
 				{Array.from({ length: 9 }).map((_, i) => (
 					<div
 						key={i}
@@ -47,7 +47,7 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 	}
 
 	return (
-		<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-2 cursor-pointer">
+		<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 cursor-pointer">
 			{clinics.map((clinic) => (
 				<div
 					key={clinic.id}

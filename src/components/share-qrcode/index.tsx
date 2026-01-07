@@ -62,17 +62,18 @@ export function QRCodeShare({
 	onClose,
 	userId,
 	userInfo,
-	title = "XMed.uz",
-	description = "XMed.uz",
+	title = "PlusMed.uz",
+	description = "PusMed.uz",
 	image,
 }: QRCodeShareProps) {
 	const { t } = useTranslation();
 	const [shareUrl, setShareUrl] = useState<string>("");
 	const [isCopying, setIsCopying] = useState(false);
 	const [activeTab, setActiveTab] = useState("qr");
+	console.log(open);
 
 	const getShareData = () => {
-		const baseUrl = import.meta.env.VITE_HOST || "https://xmed.uz";
+		const baseUrl = import.meta.env.VITE_HOST || "https://plusmed.uz";
 
 		if (userId) {
 			return {

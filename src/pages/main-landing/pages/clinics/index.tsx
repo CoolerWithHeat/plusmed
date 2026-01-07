@@ -74,7 +74,7 @@ export default function Clinics() {
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto  space-y-4">
+			<div className="container mx-auto  space-y-4 mb-20">
 				<Breadcrumb>
 					<BreadcrumbList>
 						<BreadcrumbItem className="text-sm text-foreground">

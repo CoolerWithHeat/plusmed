@@ -11,7 +11,7 @@ import {
 	Trash,
 	X,
 } from "lucide-react";
-import { useState } from "react";
+import { forwardRef, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -24,7 +24,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea"; // Assuming you have a Textarea component
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { cn } from "@/lib/utils";
+import { useMessangerStore } from "@/stores/messanger-store";
+import { useMessengerStore } from "@/stores/messenger-store";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
 
@@ -38,31 +41,32 @@ interface MessageBubbleProps {
 	onDelete?: (chatId: number, toUserId: number) => void;
 	onReply?: (chatId: number) => void;
 	onEdit?: (message: MessageType) => void;
-	onSaveEdit?: (messageId: number, newContent: string) => Promise<void> | void;
 	messageType?: string;
 	fromUserId: number;
 	toUserId: number;
 	id: number;
 	message: MessageType;
+	onScrollToExactlyMessage: ({ chatId }: { chatId: number }) => void;
 }
 
-export function MessageBubble({
-	content,
-	time,
-	isRead = false,
-	images,
-	isAudio = false,
-	audioDuration = "0:00",
-	onDelete,
-	onReply,
-	messageType = "MESSAGE",
-	fromUserId,
-	onEdit,
-	onSaveEdit,
-	id,
-	toUserId,
-	message,
-}: MessageBubbleProps) {
+export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((props, ref) => {
+	const {
+		content,
+		time,
+		isRead = false,
+		images,
+		isAudio = false,
+		audioDuration = "0:00",
+		onDelete,
+		onEdit,
+		messageType = "MESSAGE",
+		fromUserId,
+		toUserId,
+		id,
+		message,
+		onScrollToExactlyMessage,
+	} = props;
+
 	const { t } = useTranslation();
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [audioProgress, setAudioProgress] = useState([30]);
@@ -71,11 +75,15 @@ export function MessageBubble({
 	const [editedContent, setEditedContent] = useState(content || "");
 	const [isSaving, setIsSaving] = useState(false);
 
+	const { setReplyMessage, replyId, setReplyId } = useMessangerStore();
+
 	const {
 		auth: { user },
 	} = useAuthStore();
 	const currentUserId = Number(user?.id);
 	const isSent = Number(fromUserId) === currentUserId;
+
+	const { client } = useStompSocket();
 
 	const handleCopy = () => {
 		if (content) {
@@ -84,9 +92,11 @@ export function MessageBubble({
 		}
 	};
 
-	const handleReply = (chatId: number) => {
-		onReply?.(chatId);
-	};
+	const { setStatus } = useMessengerStore();
+
+	const handleReply = useCallback(() => {
+		setReplyMessage(message);
+	}, []);
 
 	const handleDelete = (chatId: number, toUserId: number) => {
 		onDelete?.(chatId, toUserId);
@@ -110,15 +120,28 @@ export function MessageBubble({
 		}
 
 		try {
+			if (!client) return;
+
+			const editContent = JSON.stringify({
+				id: message.chatId,
+				chatStatus: "EDIT",
+				message: editedContent,
+				type: message.type,
+			});
+
+			client.publish({ destination: `/addOrReadMessage`, body: editContent });
+
 			setIsSaving(true);
-			if (onSaveEdit) {
-				await onSaveEdit(id, editedContent);
-			}
+
+			const data = JSON.stringify({ page: 1, size: 30 });
+			client.publish({ destination: `/chat/list`, body: data });
+
 			setIsEditing(false);
 		} catch (error) {
 			toast.error("Failed to update message");
 			console.error("Error updating message:", error);
 		} finally {
+			setStatus("UPDATE");
 			setIsSaving(false);
 		}
 	};
@@ -131,6 +154,14 @@ export function MessageBubble({
 			handleCancelEdit();
 		}
 	};
+
+	useEffect(() => {
+		const interval = setTimeout(() => {
+			setReplyId(null)
+		}, 1500)
+
+		return () => clearInterval(interval)
+	}, [replyId])
 
 	// Handle different message types
 	const renderContent = () => {
@@ -146,17 +177,24 @@ export function MessageBubble({
 						{!isEditing && (
 							<div
 								className={cn(
-									"flex items-center gap-1 mt-1 px-1",
-									isSent ? "flex-row-reverse" : "justify-start",
+									"flex items-center justify-end gap-1 mt-1 px-1",
+									// isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
-								{isSent &&
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
+								{/* {isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary-foreground" />
 									) : (
 										<Check className="h-3 w-3 text-primary-foreground" />
-									))}
+									))} */}
 							</div>
 						)}
 					</p>
@@ -175,7 +213,14 @@ export function MessageBubble({
 									isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary" />
@@ -199,7 +244,14 @@ export function MessageBubble({
 									isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary-foreground" />
@@ -270,135 +322,159 @@ export function MessageBubble({
 	return (
 		<div
 			className={cn(
-				"group flex flex-col max-w-full md:max-w-[75%] animate-fade-in relative mb-3",
+				"group flex flex-col max-w-full md:max-w-[100%] animate-fade-in relative p-1",
 				isSent ? "items-end ml-auto" : "items-start mr-auto",
+				replyId === message.chatId ? "bg-red-500/15" : "null",
+				"transition-all duration-150 delay-150"
 			)}
 			onMouseEnter={() => !isEditing && setShowActions(true)}
 			onMouseLeave={() => !isEditing && setShowActions(false)}
+			ref={ref}
 		>
-			<div className="flex items-end gap-1">
-				{/* Actions for received messages */}
-				{!isSent && !isEditing && (
-					<DropdownMenu>
-						<DropdownMenuTrigger asChild>
-							<Button
-								variant="ghost"
-								size="icon"
-								className={cn(
-									"h-6 w-6 rounded-full opacity-0 transition-opacity hover:bg-accent",
-									showActions && "opacity-100",
-								)}
-							>
-								<MoreVertical className="h-3.5 w-3.5 text-muted-foreground" />
-							</Button>
-						</DropdownMenuTrigger>
-						<DropdownMenuContent align="start" className="w-40">
-							<DropdownMenuItem onClick={() => handleReply(id)}>
-								<Reply className="h-4 w-4 mr-2" />
-								Reply
-							</DropdownMenuItem>
-							{content && (
-								<DropdownMenuItem onClick={handleCopy}>
-									<Copy className="h-4 w-4 mr-2" />
-									{t("share.copy")}
-								</DropdownMenuItem>
-							)}
-						</DropdownMenuContent>
-					</DropdownMenu>
-				)}
-
-				{/* Message bubble / Edit mode */}
-				<div
-					className={cn(
-						"rounded-2xl p-2 transition-all duration-200 min-w-[200px]",
-						isEditing
-							? "bg-background border border-input shadow-sm w-full"
-							: isSent
-								? "bg-primary text-primary-foreground rounded-br-md"
-								: "bg-muted text-foreground rounded-bl-md",
-					)}
-				>
-					{isEditing ? (
-						renderEditMode()
-					) : (
-						<>
-							{renderContent()}
-
-							{/* Images */}
-							{images && images.length > 0 && (
-								<div
-									className={cn("grid gap-2 mt-3", images.length > 1 && "grid-cols-2")}
-								>
-									{images.map((img, idx) => (
-										<img
-											key={idx}
-											src={img}
-											alt="Attachment"
-											className="rounded-lg w-full h-32 object-cover cursor-pointer hover:opacity-90 transition-opacity"
-											onClick={() => window.open(img, "_blank")}
-										/>
-									))}
-								</div>
-							)}
-
-							{/* Audio player */}
-							{isAudio && (
-								<div className="flex items-center gap-3 min-w-[200px] mt-2">
-									<button
-										type="button"
-										onClick={() => setIsPlaying(!isPlaying)}
+			<div className="flex items-end">
+				<div className="space-y-1">
+					<div className="flex items-end gap-1">
+						{/* Actions for received messages */}
+						{!isSent && !isEditing && (
+							<DropdownMenu>
+								<DropdownMenuTrigger asChild>
+									<Button
+										variant="ghost"
+										size="icon"
 										className={cn(
-											"h-8 w-8 rounded-full flex items-center justify-center shrink-0 transition-colors",
-											isSent
-												? "bg-primary-foreground/20 hover:bg-primary-foreground/30"
-												: "bg-primary/20 hover:bg-primary/30",
+											"h-6 w-6 rounded-full opacity-0 transition-opacity hover:bg-accent",
+											showActions && "opacity-100",
 										)}
 									>
-										{isPlaying ? (
-											<Pause
-												className={cn(
-													"h-4 w-4",
-													isSent ? "text-primary-foreground" : "text-primary",
-												)}
-											/>
-										) : (
-											<Play
-												className={cn(
-													"h-4 w-4 ml-0.5",
-													isSent ? "text-primary-foreground" : "text-primary",
-												)}
-											/>
-										)}
-									</button>
-									<div className="flex-1">
-										<Slider
-											value={audioProgress}
-											onValueChange={setAudioProgress}
-											max={100}
-											step={1}
-											className={cn(
-												"w-full",
+										<MoreVertical className="h-3.5 w-3.5 text-muted-foreground" />
+									</Button>
+								</DropdownMenuTrigger>
+								<DropdownMenuContent align="start" className="w-40">
+									<DropdownMenuItem onClick={() => handleReply()}>
+										<Reply className="h-4 w-4 mr-2" />
+										Reply
+									</DropdownMenuItem>
+									{content && (
+										<DropdownMenuItem onClick={handleCopy}>
+											<Copy className="h-4 w-4 mr-2" />
+											{t("share.copy")}
+										</DropdownMenuItem>
+									)}
+								</DropdownMenuContent>
+							</DropdownMenu>
+						)}
+						{/* Message bubble / Edit mode */}
+
+						<div
+							className={cn(
+								"rounded-2xl p-2 transition-all duration-200 min-w-[200px]",
+								isEditing
+									? "bg-background border border-input shadow-sm w-full"
+									: isSent
+										? "bg-primary text-primary-foreground rounded-br-xs"
+										: "bg-muted text-foreground rounded-bl-xs",
+							)}
+						>
+							{isEditing ? (
+								renderEditMode()
+							) : (
+								<>
+									{
+										message.replyId ? (
+											<div className={cn(
+												"p-1 px-2 rounded-lg w-full bg-primary/50 text-sm text-muted cursor-pointer mb-2",
 												isSent
-													? "[&_[role=slider]]:bg-primary-foreground [&_.bg-primary]:bg-primary-foreground"
-													: "",
-											)}
-										/>
-									</div>
-									<span
-										className={cn(
-											"text-xs shrink-0",
-											isSent ? "text-primary-foreground/80" : "text-muted-foreground",
-										)}
-									>
-										{audioDuration}
-									</span>
-								</div>
-							)}
-						</>
-					)}
-				</div>
+													? "bg-white/15 text-foreground rounded-br-xs"
+													: "bg-white/15 text-foreground rounded-bl-xs",)}
+												onClick={() => onScrollToExactlyMessage({ chatId: message.replyId as number })}
+											>
+												{message.replyMessage}
+											</div>
+										) : null
+									}
+									{renderContent()}
 
-				{/* Actions for sent messages */}
+									{/* Images */}
+									{
+										images && images.length > 0 && (
+											<div
+												className={cn("grid gap-2 mt-3", images.length > 1 && "grid-cols-2")}
+											>
+												{images.map((img, idx) => (
+													<img
+														key={idx}
+														src={img}
+														alt="Attachment"
+														className="rounded-lg w-full h-32 object-cover cursor-pointer hover:opacity-90 transition-opacity"
+														onClick={() => window.open(img, "_blank")}
+													/>
+												))}
+											</div>
+										)
+									}
+
+									{/* Audio player */}
+									{
+										isAudio && (
+											<div className="flex items-center gap-3 min-w-[200px] mt-2">
+												<button
+													type="button"
+													onClick={() => setIsPlaying(!isPlaying)}
+													className={cn(
+														"h-8 w-8 rounded-full flex items-center justify-center shrink-0 transition-colors",
+														isSent
+															? "bg-primary-foreground/20 hover:bg-primary-foreground/30"
+															: "bg-primary/20 hover:bg-primary/30",
+													)}
+												>
+													{isPlaying ? (
+														<Pause
+															className={cn(
+																"h-4 w-4",
+																isSent ? "text-primary-foreground" : "text-primary",
+															)}
+														/>
+													) : (
+														<Play
+															className={cn(
+																"h-4 w-4 ml-0.5",
+																isSent ? "text-primary-foreground" : "text-primary",
+															)}
+														/>
+													)}
+												</button>
+												<div className="flex-1">
+													<Slider
+														value={audioProgress}
+														onValueChange={setAudioProgress}
+														max={100}
+														step={1}
+														className={cn(
+															"w-full",
+															isSent
+																? "[&_[role=slider]]:bg-primary-foreground [&_.bg-primary]:bg-primary-foreground"
+																: "",
+														)}
+													/>
+												</div>
+												<span
+													className={cn(
+														"text-xs shrink-0",
+														isSent ? "text-primary-foreground/80" : "text-muted-foreground",
+													)}
+												>
+													{audioDuration}
+												</span>
+											</div>
+										)
+									}
+								</>
+							)}
+						</div >
+
+						{/* Actions for sent messages */}
+					</div >
+				</div >
 				{isSent && !isEditing && (
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
@@ -443,7 +519,8 @@ export function MessageBubble({
 						</DropdownMenuContent>
 					</DropdownMenu>
 				)}
-			</div>
-		</div>
+			</div >
+		</div >
 	);
 }
+)

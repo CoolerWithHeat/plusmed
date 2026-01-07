@@ -51,7 +51,7 @@ export default function Pharmacies() {
 	}
 
 	return (
-		<PageWrapper className="container mx-auto space-y-4  mb-3">
+		<PageWrapper className="container mx-auto space-y-4  mb-20">
 			<div className="">
 				<Breadcrumb>
 					<BreadcrumbList>

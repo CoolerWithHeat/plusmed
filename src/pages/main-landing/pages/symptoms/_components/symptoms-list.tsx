@@ -12,9 +12,9 @@ export default function SymptomsList({ symptoms }: SymptomsListProps) {
 				<Link
 					key={symptom.slug}
 					to={`/symptoms/${symptom.slug}`}
-					className="p-4 border rounded-lg hover:shadow-md hover:border-primary transition-all duration-200 bg-white"
+					className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:shadow-md hover:border-primary dark:hover:border-primary transition-all duration-200 bg-white dark:bg-gray-800"
 				>
-					<p className="text-blue-600 hover:underline font-medium">
+					<p className="text-blue-600 dark:text-blue-400 hover:underline font-medium">
 						{symptom.label}
 					</p>
 				</Link>

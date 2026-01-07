@@ -1,3 +1,4 @@
+// src/components/ui/date-picker/date-picker.tsx
 import { cva, type VariantProps } from "class-variance-authority";
 import { forwardRef, useMemo } from "react";
 import type { Matcher } from "react-day-picker";
@@ -114,7 +115,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 							disabled={disabled || !selected}
 							size="sm"
 						>
-							{t("Tozalash")}
+							{t("common.clear")}
 						</Button>
 					</div>
 				</PopoverContent>

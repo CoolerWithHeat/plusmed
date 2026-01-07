@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CarouselContent, CarouselItem } from "@/components";
+import CallSpecialties from "@/components/common/call-specialities";
 import CarouselComponent from "@/components/common/carousel";
 import {
 	ExpertCard,
@@ -19,6 +21,17 @@ export default function LeaderDoctorsSection({
 	onClick,
 }: DoctorCarouselProps) {
 	const navigate = useNavigate();
+	const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+	const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+		useState<boolean>(false);
+
+	const handleCall = (id: number) => {
+		const doctor = doctors.find((d) => d.id === id);
+		if (doctor) {
+			setSelectedDoctor(doctor);
+			setIsCallSpecialtiesOpen(true);
+		}
+	};
 
 	if (isLoading) {
 		return (
@@ -56,12 +69,10 @@ export default function LeaderDoctorsSection({
 								}}
 								actions={{
 									onChat: (id) => {
-										console.log(id);
-
 										navigate(`/dashboard/messages?doctorId=${id}`);
 									},
 									onCall: (id) => {
-										navigate(`/dashboard/messages?doctorId=${id}`);
+										handleCall(id);
 									},
 								}}
 							/>
@@ -69,6 +80,13 @@ export default function LeaderDoctorsSection({
 					))}
 				</CarouselContent>
 			</CarouselComponent>
+			<CallSpecialties
+				dialogValues={{
+					open: isCallSpecialtiesOpen,
+					setOpen: setIsCallSpecialtiesOpen,
+				}}
+				specialties={selectedDoctor as Doctor}
+			/>
 		</div>
 	);
 }

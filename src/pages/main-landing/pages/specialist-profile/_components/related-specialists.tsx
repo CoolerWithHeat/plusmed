@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { AuthModal } from "@/components/auth-require/auth-dialog";
+import CallSpecialties from "@/components/common/call-specialities";
 import {
 	ExpertCard,
 	ExpertCardSkeleton,
@@ -35,10 +36,17 @@ export function RelatedSpecialists({
 		auth: { isAuthenticated },
 	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
+	const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+	const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+		useState<boolean>(false);
 
 	// Build dynamic title using the specialty name
 	const dynamicTitle = specialtyName
-		? `${t("landing-parts.doctor-profile.related-specialists.prefix")} ${specialtyName.toLowerCase()} ${t("landing-parts.doctor-profile.related-specialists.suffix")}`
+		? `${t(
+				"landing-parts.doctor-profile.related-specialists.prefix",
+			)} ${specialtyName.toLowerCase()} ${t(
+				"landing-parts.doctor-profile.related-specialists.suffix",
+			)}`
 		: t("landing-parts.doctor-profile.related-specialists.title");
 
 	const handleChat = (id: number) => {
@@ -46,7 +54,10 @@ export function RelatedSpecialists({
 			setShowAuthModal(true);
 			return;
 		}
-		console.log("Chat:", id);
+		navigate({
+			pathname: "/dashboard/messages",
+			search: `?doctorId=${id}`,
+		});
 	};
 
 	const handleCall = (id: number) => {
@@ -54,7 +65,11 @@ export function RelatedSpecialists({
 			setShowAuthModal(true);
 			return;
 		}
-		console.log("Call:", id);
+		const doctor = specialists.find((d) => d.id === id);
+		if (doctor) {
+			setSelectedDoctor(doctor);
+			setIsCallSpecialtiesOpen(true);
+		}
 	};
 
 	return (
@@ -114,6 +129,13 @@ export function RelatedSpecialists({
 					</CarouselContent>
 				</Carousel>
 				<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
+				<CallSpecialties
+					dialogValues={{
+						open: isCallSpecialtiesOpen,
+						setOpen: setIsCallSpecialtiesOpen,
+					}}
+					specialties={selectedDoctor as Doctor}
+				/>
 			</div>
 		</div>
 	);

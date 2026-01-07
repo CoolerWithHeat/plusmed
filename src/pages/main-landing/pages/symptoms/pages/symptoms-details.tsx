@@ -2,9 +2,12 @@ import { ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
-import { ExpertCard } from "@/components/common/experts-card";
+import CallSpecialties from "@/components/common/call-specialities";
+import {
+	ExpertCard,
+	ExpertCardSkeleton,
+} from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
-import { FullScreenLoader } from "@/components/loader";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -35,6 +38,9 @@ export default function SymptomsDetails() {
 	const [doctors, setDoctors] = useState<Doctor[]>([]);
 	const [totalElements, setTotalElements] = useState(0);
 	const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
+	const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+	const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+		useState<boolean>(false);
 
 	const {
 		auth: { isAuthenticated },
@@ -101,18 +107,22 @@ export default function SymptomsDetails() {
 		});
 	};
 
-	const handleCall = () => {
+	const handleCall = (id: number) => {
 		if (!isAuthenticated) {
 			navigate("/auth/login");
 			return;
 		}
-		// Handle call logic
+		const doctor = doctors.find((d) => d.id === id);
+		if (doctor) {
+			setSelectedDoctor(doctor);
+			setIsCallSpecialtiesOpen(true);
+		}
 	};
 
 	const isLoading = loadingSymptom || loadingCategories || isLoadingDoctors;
 
 	return (
-		<PageWrapper className="container mx-auto py-8 space-y-6">
+		<PageWrapper className="container mx-auto py-8 space-y-6 mb-20">
 			{/* Breadcrumbs */}
 			<Breadcrumb>
 				<BreadcrumbList>
@@ -144,19 +154,31 @@ export default function SymptomsDetails() {
 				setSelectedSymbol={setSelectedSymbol}
 			/>
 
-			{/* Symptom Title and Description */}
-			<div className="space-y-4">
-				<h1 className="text-2xl font-bold">
-					{symptomData?.label || "Загрузка..."}
-				</h1>
-				{symptomData?.description && (
-					<p className="text-gray-600 text-lg">{symptomData.description}</p>
-				)}
-			</div>
+			{loadingSymptom ? (
+				<div className="space-y-4 animate-pulse">
+					<div className="h-8 w-2/3 bg-gray-200 dark:bg-gray-700 rounded" />
+					<div className="h-5 w-full bg-gray-200 dark:bg-gray-700 rounded" />
+					<div className="h-5 w-4/5 bg-gray-200 dark:bg-gray-700 rounded" />
+				</div>
+			) : (
+				<>
+					{/* Symptom Title and Description */}
+					<div className="space-y-4">
+						<h1 className="text-2xl font-bold">
+							{symptomData?.label || "Загрузка..."}
+						</h1>
+						{symptomData?.description && (
+							<p className="text-gray-600 text-lg dark:text-gray-400">
+								{symptomData.description}
+							</p>
+						)}
+					</div>
 
-			{/* Specialty Links */}
-			{categories && categories.length > 0 && (
-				<SpecialtyLinks categories={categories} />
+					{/* Specialty Links */}
+					{categories && categories.length > 0 && (
+						<SpecialtyLinks categories={categories} />
+					)}
+				</>
 			)}
 
 			{/* Doctors Section */}
@@ -165,32 +187,47 @@ export default function SymptomsDetails() {
 					{t("landing-parts.symptom.doctors") || "Врачи по специальности"}
 				</h2>
 
-				{isLoading && <FullScreenLoader />}
-
-				{!isLoading && doctors.length === 0 && (
-					<div className="text-center py-12 text-gray-500">
-						<p>{t("landing-parts.symptom.no-doctors") || "Врачи не найдены"}</p>
+				{isLoadingDoctors ? (
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+						{Array.from({ length: 6 }).map((_, i) => (
+							<ExpertCardSkeleton key={i} />
+						))}
 					</div>
-				)}
-
-				{!isLoading && doctors.length > 0 && (
+				) : (
 					<>
-						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-							{doctors.map((doctor) => (
-								<ExpertCard
-									key={doctor.id}
-									expertInfo={doctor}
-									actions={{
-										onChat: () => handleChat(doctor.id),
-										onCall: () => handleCall(),
-									}}
-								/>
-							))}
-						</div>
-						<RatePagination total={totalElements} />
+						{doctors.length === 0 && (
+							<div className="text-center py-12 text-gray-500">
+								<p>{t("landing-parts.symptom.no-doctors") || "Врачи не найдены"}</p>
+							</div>
+						)}
+
+						{doctors.length > 0 && (
+							<>
+								<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+									{doctors.map((doctor) => (
+										<ExpertCard
+											key={doctor.id}
+											expertInfo={doctor}
+											actions={{
+												onChat: () => handleChat(doctor.id),
+												onCall: () => handleCall(doctor.id),
+											}}
+										/>
+									))}
+								</div>
+								<RatePagination total={totalElements} />
+							</>
+						)}
 					</>
 				)}
 			</div>
+			<CallSpecialties
+				dialogValues={{
+					open: isCallSpecialtiesOpen,
+					setOpen: setIsCallSpecialtiesOpen,
+				}}
+				specialties={selectedDoctor as Doctor}
+			/>
 		</PageWrapper>
 	);
 }

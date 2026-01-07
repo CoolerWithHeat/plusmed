@@ -77,7 +77,6 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 		resolver: zodResolver(verifyOtpSchema(t)),
 	});
 
-	// Handle login form submission
 	async function onLoginSubmit(values: AuthSchemaType) {
 		await handleLoginSubmitUtil(values, {
 			checkPhoneNumber,

@@ -1,0 +1,13 @@
+{
+	"name": "PlusMed",
+	"short_name": "plusmed",
+	"icons": [
+		{
+			"src": "/favicon.ico",
+			"type": "image/x-icon"
+		}
+	],
+	"theme_color": "#ffffff",
+	"background_color": "#ffffff",
+	"display": "standalone"
+}

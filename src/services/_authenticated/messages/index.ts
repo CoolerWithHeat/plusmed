@@ -1,5 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
-import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
+import type { ChatForPayEnum } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
 import type { ApiResponse } from "../../../api-response";
@@ -7,7 +7,7 @@ import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
 	toUserId: string;
-	type: ChatVisibility;
+	type: "PUBLIC" | "PRIVATE" | "GROUP";
 	page?: number;
 	size: number;
 }
@@ -45,7 +45,7 @@ export class MessagesService {
 			queryKey: ["get-messages", params],
 			queryFn: () => MessagesService.getAllMessages(params),
 			refetchInterval: 1000,
-    		refetchIntervalInBackground: true,
+			refetchIntervalInBackground: true,
 		});
 	}
 

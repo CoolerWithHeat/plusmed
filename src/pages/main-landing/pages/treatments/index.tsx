@@ -8,7 +8,7 @@ export default function Treatments() {
 	const [selectedLetter, setSelectedLetter] = useState<string>("all");
 	const [showAll, setShowAll] = useState<boolean>(false);
 	return (
-		<PageWrapper className="container space-y-4 py-10">
+		<PageWrapper className="container space-y-4 py-10 mb-20">
 			<AlphabetList
 				selectedLetter={selectedLetter}
 				setSelectedLetter={setSelectedLetter}
