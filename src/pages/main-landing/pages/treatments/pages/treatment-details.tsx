@@ -52,8 +52,9 @@ export default function TreatmentDetails() {
 	const { data: treatmentData, isLoading: loadingTreatment } =
 		treatmentsService.useFetchTreatmentInfo({ treatment: treatmentSlug });
 
-	const { data: categories, isLoading: loadingCategories } =
-		treatmentsService.useFetchSymptomByThreatment({ category: treatmentSlug });
+	const { data: categories } = treatmentsService.useFetchSymptomByThreatment({
+		category: treatmentSlug,
+	});
 
 	useEffect(() => {
 		const loadDoctors = async () => {

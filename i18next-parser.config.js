@@ -1,11 +1,11 @@
 export default {
-	contextSeparator: '_',
+	contextSeparator: "_",
 	// Key separator used in your translation keys
 
 	createOldCatalogs: false,
 	// Save the \_old files
 
-	defaultNamespace: 'translation',
+	defaultNamespace: "translation",
 	// Default namespace used in your i18next config
 
 	defaultValue: (_, __, key, value) => value || key,
@@ -27,37 +27,37 @@ export default {
 
 	// see below for more details
 	lexers: {
-		hbs: ['HandlebarsLexer'],
-		handlebars: ['HandlebarsLexer'],
+		hbs: ["HandlebarsLexer"],
+		handlebars: ["HandlebarsLexer"],
 
-		htm: ['HTMLLexer'],
-		html: ['HTMLLexer'],
+		htm: ["HTMLLexer"],
+		html: ["HTMLLexer"],
 
-		mjs: ['JavascriptLexer'],
-		js: ['JavascriptLexer'], // if you're writing jsx inside .js files, change this to JsxLexer
-		ts: ['JavascriptLexer'],
-		jsx: ['JsxLexer'],
-		tsx: ['JsxLexer'],
+		mjs: ["JavascriptLexer"],
+		js: ["JavascriptLexer"], // if you're writing jsx inside .js files, change this to JsxLexer
+		ts: ["JavascriptLexer"],
+		jsx: ["JsxLexer"],
+		tsx: ["JsxLexer"],
 
-		default: ['JavascriptLexer'],
+		default: ["JavascriptLexer"],
 	},
 
-	lineEnding: 'auto',
+	lineEnding: "auto",
 	// Control the line ending. See options at https://github.com/ryanve/eol
 
-	locales: ['uz', 'ru', 'en'],
+	locales: ["uz", "ru", "en"],
 	// An array of the locales in your applications
 
 	namespaceSeparator: false,
 	// Namespace separator used in your translation keys
 	// If you want to use plain english keys, separators such as `.` and `:` will conflict. You might want to set `keySeparator: false` and `namespaceSeparator: false`. That way, `t('Status: Loading...')` will not think that there are a namespace and three separator dots for instance.
 
-	output: 'src/locales/$LOCALE/$NAMESPACE.json',
+	output: "src/locales/$LOCALE/$NAMESPACE.json",
 	// Supports $LOCALE and $NAMESPACE injection
 	// Supports JSON (.json) and YAML (.yml) file formats
 	// Where to write the locale files relative to process.cwd()
 
-	pluralSeparator: '_',
+	pluralSeparator: "_",
 	// Plural separator used in your translation keys
 	// If you want to use plain english keys, separators such as `_` might conflict. You might want to set `pluralSeparator` to a different string that does not occur in your keys.
 	// If you don't want to generate keys for plurals (for example, in case you are using ICU format), set `pluralSeparator: false`.

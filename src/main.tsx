@@ -5,11 +5,11 @@ import { RouterProvider } from "./providers/router-provider.tsx";
 import "./styles/globals.css";
 
 scan({
-  enabled: true,
+	enabled: true,
 });
 
 createRoot(document.getElementById("root")!).render(
-  <GlobalProvider>
-    <RouterProvider />
-  </GlobalProvider>,
+	<GlobalProvider>
+		<RouterProvider />
+	</GlobalProvider>,
 );

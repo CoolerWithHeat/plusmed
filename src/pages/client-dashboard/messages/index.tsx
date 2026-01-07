@@ -1,17 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-
-import PageWrapper from "@/components/common/page-wrapper";
 import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
-import { cn } from "@/lib/utils";
-
-import { MessagesService } from "@/services/_authenticated/messages";
+import PageWrapper from "@/components/common/page-wrapper";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { cn } from "@/lib/utils";
+import { MessagesService } from "@/services/_authenticated/messages";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import { ConversationList } from "./_components/conversation-list";
 import { ChatArea } from "./_components/chat-area";
+import { ConversationList } from "./_components/conversation-list";
 
 const { useGetChatList } = new MessagesService();
 
@@ -41,20 +39,15 @@ export default function MessagesPage() {
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
-	const [activeConversationId, setActiveConversationId] = useState<string | null>(
-		doctorIdFromUrl,
-	);
+	const [activeConversationId, setActiveConversationId] = useState<
+		string | null
+	>(doctorIdFromUrl);
 	const [isOpenChatList, setOpenChatList] = useState(false);
 
 	/* -------------------- CHAT LIST QUERY -------------------- */
 
-	const {
-		data,
-		fetchNextPage,
-		hasNextPage,
-		isFetchingNextPage,
-		isLoading,
-	} = useGetChatList({ size: 15 });
+	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+		useGetChatList({ size: 15 });
 
 	const conversations = useMemo(() => {
 		if (!data?.pages) return [];
@@ -66,8 +59,7 @@ export default function MessagesPage() {
 	const selectedChat = useMemo<ConversationItem | null>(() => {
 		if (!activeConversationId) return null;
 		return (
-			conversations.find((c) => String(c.id) === activeConversationId) ||
-			null
+			conversations.find((c) => String(c.id) === activeConversationId) || null
 		);
 	}, [activeConversationId, conversations]);
 
@@ -76,9 +68,7 @@ export default function MessagesPage() {
 	useEffect(() => {
 		if (!doctorIdFromUrl) return;
 
-		const exists = conversations.find(
-			(c) => String(c.id) === doctorIdFromUrl,
-		);
+		const exists = conversations.find((c) => String(c.id) === doctorIdFromUrl);
 
 		if (exists) {
 			setActiveConversationId(doctorIdFromUrl);
@@ -99,20 +89,11 @@ export default function MessagesPage() {
 	/* -------------------- INFINITE SCROLL -------------------- */
 
 	useEffect(() => {
-		if (
-			!loadMoreRef.current ||
-			!containerRef.current ||
-			!hasNextPage
-		)
-			return;
+		if (!loadMoreRef.current || !containerRef.current || !hasNextPage) return;
 
 		const observer = new IntersectionObserver(
 			([entry]) => {
-				if (
-					entry.isIntersecting &&
-					hasNextPage &&
-					!isFetchingNextPage
-				) {
+				if (entry.isIntersecting && hasNextPage && !isFetchingNextPage) {
 					fetchNextPage();
 				}
 			},
@@ -164,9 +145,7 @@ export default function MessagesPage() {
 							activeId={activeConversationId}
 							onSelect={onSelectConversation}
 							isOpenChatList={isOpenChatList}
-							setOpenChatList={() =>
-								setOpenChatList((p) => !p)
-							}
+							setOpenChatList={() => setOpenChatList((p) => !p)}
 						/>
 
 						{/* LOAD MORE TRIGGER */}
@@ -196,9 +175,7 @@ export default function MessagesPage() {
 					<ChatArea
 						conversationItem={selectedChat}
 						isOpenChatList={isOpenChatList}
-						setOpenChatList={() =>
-							setOpenChatList((p) => !p)
-						}
+						setOpenChatList={() => setOpenChatList((p) => !p)}
 					/>
 				) : (
 					<div className="flex h-full items-center justify-center text-muted-foreground">
