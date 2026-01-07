@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/_authenticated/messages";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { useAuthStore } from "@/stores/auth-store";
-import { useMessengerStore } from "@/stores/messenger-store";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import { ConversationList } from "./_components/conversation-list";
 import { ChatArea } from "./_components/chat-area";
+import { useMessangerStore } from "@/stores/messanger-store";
 
 const { useGetChatList } = new MessagesService();
 
@@ -39,7 +39,7 @@ export default function MessagesPage() {
 	const { addQueryParams } = useQueryParamUtils();
 	const { client } = useStompSocket();
 	const { auth: { user } } = useAuthStore();
-	const { setMessages, status, setStatus } = useMessengerStore();
+	const { setMessages, status, setStatus } = useMessangerStore();
 
 	const [searchParams] = useSearchParams();
 	const doctorIdFromUrl = searchParams.get("doctorId");
@@ -128,20 +128,21 @@ export default function MessagesPage() {
 			body: JSON.stringify({
 				toUserId: selectedChat.id,
 				page: 1,
-				size: 100,
+				size: 200,
 				type: selectedChat.type,
 			}),
 		});
 
 		return () => {
 			subscription.unsubscribe();
-			setStatus("GET")
+			setStatus("GET");
 		}
 	}, [client, user?.id, selectedChat, status]);
 
 	/* -------------------- LOAD MORE (SCROLL) -------------------- */
 
 	const onScroll = useCallback(() => {
+		console.log("scrolling...");
 		if (!containerRef.current || !hasNextPage || isFetchingNextPage) return;
 
 		const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
@@ -199,7 +200,7 @@ export default function MessagesPage() {
 			</div>
 
 			{/* CHAT AREA */}
-			<div className="flex-1 min-w-0">
+			<div className="flex-1 min-w-0" ref={containerRef}>
 				{selectedChat ? (
 					<ChatArea
 						conversationItem={selectedChat}

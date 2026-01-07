@@ -43,6 +43,12 @@
     "available-slots": "Доступные слоты",
     "click-to-remove": "Нажмите, чтобы удалить этот слот",
     "click-to-add": "Нажмите, чтобы добавить этот слот",
+    "legend": {
+      "active": "Активный",
+      "adding": "Добавление",
+      "removing": "Удаление",
+      "inactive": "Неактивный"
+    },
     "total-slots": "Всего слотов",
     "available": "Доступно",
     "pending-changes": "Ожидающие изменения",
@@ -1266,7 +1272,8 @@
           "label": "Тема",
           "description": "Выберите тему для панели управления.",
           "light": "Светлая",
-          "dark": "Тёмная"
+          "dark": "Тёмная",
+          "system": "Системная"
         },
         "submit": "Обновить настройки"
       },
@@ -1367,10 +1374,10 @@
       "phone": "Телефон",
       "appointmentType": "Тип приема",
       "date": "Дата",
-      "documents":"Документы",
-      "noDocuments":"Документов нет",
-      "prescriptions":"Рецепты",
-      "noPrescriptions":"Рецептов нет",
+      "documents": "Документы",
+      "noDocuments": "Документов нет",
+      "prescriptions": "Рецепты",
+      "noPrescriptions": "Рецептов нет",
       "time": "Время",
       "calls": "Звонки",
       "fee": "Стоимость",
@@ -2671,8 +2678,8 @@
             "description": "Введите сумму для вывода",
             "amountLabel": "Сумма",
             "amountPlaceholder": "Введите сумму",
-            "minimumInfo": "Минимальная сумма: {minimum} сум",
-            "minimumError": "Минимальная сумма вывода {minimum} сум",
+            "minimumInfo": "Минимальная сумма: 200000 сум",
+            "minimumError": "Минимальная сумма вывода 200000 сум",
             "insufficientFunds": "Недостаточно средств для вывода",
             "submitButton": "Отправить запрос",
             "processing": "Обработка...",

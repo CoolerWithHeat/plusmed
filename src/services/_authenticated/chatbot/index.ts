@@ -3,7 +3,6 @@ import { socketConfig } from "@/constants/socket-url";
 import { apiConfig } from "@/services/axios";
 import type { ApiResponse } from "../../../api-response";
 
-// Types for chatbot messages
 export interface ChatbotMessage {
 	chatId: number;
 	fromUserId: number;
@@ -41,11 +40,10 @@ export interface UploadDocumentParams {
 	toUserId: number;
 }
 
-// Web Assistant ID from socket config
 export const WEB_ASSISTANT_ID = socketConfig.webAssistantIdentifier;
 
-export class ChatbotService {
-	public static async getMessageList(
+export const ChatbotService = {
+	async getMessageList(
 		params: GetMessagesParams,
 	): Promise<ApiResponse<ChatbotMessageListResponse>> {
 		const response = await apiConfig.post("/message/list", {
@@ -55,22 +53,18 @@ export class ChatbotService {
 			size: params.size || 50,
 		});
 		return response.data;
-	}
+	},
 
-	// Upload file/document to chat
-	public static async uploadDocument(
-		data: FormData,
-	): Promise<ApiResponse<ChatbotMessage>> {
+	async uploadDocument(data: FormData): Promise<ApiResponse<ChatbotMessage>> {
 		const response = await apiConfig.post("/message/fileUpload", data, {
 			headers: {
 				"Content-Type": "multipart/form-data",
 			},
 		});
 		return response.data;
-	}
-}
+	},
+};
 
-// React Query Hooks
 export function useGetChatbotMessages(params: GetMessagesParams) {
 	return useQuery({
 		queryKey: ["chatbot-messages", params.toUserId, params.page],

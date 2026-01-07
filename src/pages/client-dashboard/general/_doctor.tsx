@@ -73,7 +73,7 @@ export const DoctorGeneral = () => {
           />
 
           {/* Slots */}
-          <div className="flex-1 max-h-[580px] overflow-y-auto">
+          <div className="flex-1 max-h-[300px] overflow-y-auto">
             {availableSlots.length > 0 ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 px-2">
                 {availableSlots.map((slot) => (
