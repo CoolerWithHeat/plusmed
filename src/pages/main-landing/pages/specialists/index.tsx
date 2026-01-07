@@ -1,8 +1,3 @@
-import { AxiosError } from "axios";
-import { MoveRight, Search, UserX } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { AuthModal } from "@/components/auth-require/auth-dialog";
 import CallSpecialties from "@/components/common/call-specialities";
 import { ExpertCard } from "@/components/common/experts-card";
@@ -30,6 +25,11 @@ import { SpecialitiesAPI } from "@/services/specialities";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { AxiosError } from "axios";
+import { MoveRight, Search, UserX } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { RefinerDrawer } from "./_components/refiner";
 import { SelectProfession } from "./_components/select-profesion";
 import { ExpertCardLoadingGrid } from "./_components/specialists-loading";
@@ -43,7 +43,7 @@ const Specialists = () => {
   const { addQueryParams, queryParams } = useQueryParamUtils();
 
   const [searchQuery, setSearchQuery] = useState<string>(
-    queryParams.name || ""
+    queryParams.name || "",
   );
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
@@ -60,7 +60,7 @@ const Specialists = () => {
   const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
     searchQuery,
     500,
-    { leading: false }
+    { leading: false },
   );
 
   const {
@@ -78,7 +78,7 @@ const Specialists = () => {
       return null;
     }
     const specialty = doctorSpecialities.data.find(
-      (spec) => spec.value === selectedProfession
+      (spec) => spec.value === selectedProfession,
     );
     return specialty?.label || null;
   }, [selectedProfession, doctorSpecialities]);
@@ -98,8 +98,8 @@ const Specialists = () => {
         queryParams.consultation === "online"
           ? true
           : queryParams.consultation === "offline"
-          ? false
-          : null,
+            ? false
+            : null,
       minFee: queryParams.priceFrom
         ? Number(queryParams.priceFrom.toString().replace(/,/g, ""))
         : 0,
@@ -118,7 +118,7 @@ const Specialists = () => {
           ? [queryParams.profession]
           : [],
     }),
-    [debouncedSearchQuery, queryParams, page, take, today]
+    [debouncedSearchQuery, queryParams, page, take, today],
   );
 
   useEffect(() => {
@@ -181,18 +181,6 @@ const Specialists = () => {
     cancelDebouncedSearch();
     addQueryParams({ name: undefined });
   }
-
-  const handleChat = (id: number) => {
-    if (!isAuthenticated) {
-      setShowAuthModal(true);
-      return;
-    }
-
-    navigate({
-      pathname: "/dashboard/messages",
-      search: `?doctorId=${id}`,
-    });
-  };
 
   const handleCall = (id: number) => {
     if (!isAuthenticated) {
@@ -371,7 +359,7 @@ const Specialists = () => {
             <EmptyPlaceholder.Description>
               {searchQuery
                 ? t(
-                    "landing-parts.specialists.no-doctors-search-description"
+                    "landing-parts.specialists.no-doctors-search-description",
                   ) ||
                   `${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
                 : t("landing-parts.specialists.no-doctors-description")}
