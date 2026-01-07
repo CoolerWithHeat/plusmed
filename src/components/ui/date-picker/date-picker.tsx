@@ -115,7 +115,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 							disabled={disabled || !selected}
 							size="sm"
 						>
-							{t("Tozalash")}
+							{t("common.clear")}
 						</Button>
 					</div>
 				</PopoverContent>

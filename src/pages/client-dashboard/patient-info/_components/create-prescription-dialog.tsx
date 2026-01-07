@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
     Dialog,
     DialogContent,
@@ -16,18 +16,24 @@ interface Props {
 }
 
 type BaseData = {
-    consultationDate: Date | null;
+    consultationDate: Date;
     diagnosis: string;
 };
 
 export default function CreatePrescriptionDialog({ open, onClose }: Props) {
     const [step, setStep] = useState<1 | 2>(1);
-    const [baseData, setBaseData] = useState<BaseData>({
-        consultationDate: null,
-        diagnosis: "",
-    });
+    const [baseData, setBaseData] = useState<BaseData | undefined>(undefined);
 
     const { t } = useTranslation();
+
+    // Reset state when dialog is closed
+    useEffect(() => {
+        if (!open) {
+            setStep(1);
+            setBaseData(undefined);
+        }
+    }, [open]);
+
     const handleContinueFromStepOne = (data: BaseData) => {
         setBaseData(data);
         setStep(2);
@@ -38,7 +44,8 @@ export default function CreatePrescriptionDialog({ open, onClose }: Props) {
     };
 
     const handleCancel = () => {
-        // optional: reset state or call onClose
+        setStep(1);
+        setBaseData(undefined);
         onClose?.();
     };
 
@@ -59,11 +66,11 @@ export default function CreatePrescriptionDialog({ open, onClose }: Props) {
                     />
                 )}
 
-                {step === 2 && (
+                {step === 2 && baseData && (
                     <CreatePrescriptionStepTwo
                         baseData={baseData}
                         onBack={handleBackFromStepTwo}
-                        onClose={onClose}
+                        onClose={handleCancel}
                     />
                 )}
             </DialogContent>
