@@ -159,7 +159,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 	useEffect(() => {
 		const interval = setTimeout(() => {
 			setReplyId(null)
-		}, 1000)
+		}, 1500)
 
 		return () => clearInterval(interval)
 	}, [replyId])

@@ -177,17 +177,16 @@ export function ChatArea({
 	}
 
 	const onScrollToExactlyMessage = ({ chatId }: { chatId: number }) => {
-		setReplyId(null);
 		const el = messageRef.current[chatId];
-		console.log(chatId, el);
 
 		if (!el) return;
 
 		el.scrollIntoView({
 			behavior: "smooth",
-			block: "start"
+			block: "start",
 		});
-		setReplyId(chatId)
+
+		setReplyId(chatId);
 	}
 
 	return (
