@@ -13,18 +13,15 @@ export interface CallStoreState {
 }
 
 export const useCallStartStore = create<CallStoreState>()((set, get) => ({
-	// Initial state
 	currentCall: null,
 	isCalling: false,
 
-	// Start a new call
 	startCall: (callData: StartCallResponse) => {
 		set({
 			currentCall: callData,
 		});
 	},
 
-	// End current call
 	endCall: () => {
 		const { currentCall } = get();
 		if (currentCall) {
