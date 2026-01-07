@@ -27,7 +27,6 @@ import { Textarea } from "@/components/ui/textarea"; // Assuming you have a Text
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { cn } from "@/lib/utils";
 import { useMessangerStore } from "@/stores/messanger-store";
-import { useMessengerStore } from "@/stores/messenger-store";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
 
@@ -92,7 +91,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 		}
 	};
 
-	const { setStatus } = useMessengerStore();
+	const { setStatus } = useMessangerStore();
 
 	const handleReply = useCallback(() => {
 		setReplyMessage(message);
@@ -170,7 +169,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 		switch (messageType) {
 			case "MESSAGE":
 				return (
-					<p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
+					<p className="relative text-sm leading-relaxed whitespace-pre-wrap break-words pb-2">
 						{content}
 
 						{/* Timestamp and read status - hidden during edit */}
@@ -178,6 +177,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 							<div
 								className={cn(
 									"flex items-center justify-end gap-1 mt-1 px-1",
+									"absolute -bottom-2 right-0"
 									// isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>

@@ -45,7 +45,7 @@ export function ChatArea({
 		updateMessage,
 		setReplyId,
 		status,
-		setMessages
+		setMessages,
 	} = useMessangerStore();
 
 	const subscriptionRef = useRef<any>(null);
@@ -68,9 +68,7 @@ export function ChatArea({
 		return () => {
 			subscription.unsubscribe(); setStatus("GET");
 		};
-	}, [client, user?.id, conversationItem, status]);
-
-	console.log(messagesData);
+	}, [client, conversationItem, status, user]);
 
 	const initials = conversationItem.name
 		?.split(" ")
@@ -209,10 +207,11 @@ export function ChatArea({
 		});
 	}
 
-	const onScrollToExactlyMessage = ({ chatId }: { chatId: number }) => {
+	const onScrollToExactlyMessage = useCallback(({ chatId }: { chatId: number }) => {
 		const el = messageRef.current[chatId];
 
 		if (!el) return;
+		setReplyId(null);
 
 		el.scrollIntoView({
 			behavior: "smooth",
@@ -220,7 +219,7 @@ export function ChatArea({
 		});
 
 		setReplyId(chatId);
-	}
+	}, [setReplyId])
 
 	return (
 		<div className="flex flex-col h-full bg-background">
