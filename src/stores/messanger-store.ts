@@ -15,12 +15,16 @@ interface MessangerState {
 	replyMessage: MessageType | null;
 	setReplyMessage: (message: MessageType) => void;
 	clearReplyMessage: () => void;
+
+	replyId: number | null;
+	setReplyId: (chatId: number | null) => void;
 }
 
 export const useMessangerStore = create<MessangerState>((set) => ({
 	status: "GET",
 	messages: [],
 	replyMessage: null,
+	replyId: null,
 
 	setMessages: (messages) => set({ messages }),
 
@@ -47,4 +51,6 @@ export const useMessangerStore = create<MessangerState>((set) => ({
 	clearReplyMessage: () => set({ replyMessage: null }),
 
 	setStatus: (status) => set({ status }),
+
+	setReplyId: (chatId) => set({ replyId: chatId }),
 }));

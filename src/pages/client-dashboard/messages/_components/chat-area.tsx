@@ -26,13 +26,15 @@ export function ChatArea({
 	isOpenChatList,
 	setOpenChatList,
 }: ChatAreaProps) {
+	const dateRef = useRef<Record<string, HTMLDivElement | null>>({});
+	const bottomRef = useRef<HTMLDivElement | null>(null);
+	const messageRef = useRef<Record<string, HTMLDivElement | null>>({})
+
 	const confirm = useConfirm();
 	const { client, connected } = useStompSocket();
 
-	const bottomRef = useRef<HTMLDivElement | null>(null);
-
 	const {
-		messages: messagesData, setStatus, removeMessage, replyMessage, clearReplyMessage, updateMessage
+		messages: messagesData, setStatus, removeMessage, replyMessage, clearReplyMessage, updateMessage, setReplyId
 	} = useMessangerStore();
 
 	const initials =
@@ -156,13 +158,37 @@ export function ChatArea({
 			top: bottomRef.current.scrollHeight + 100,
 			behavior: "smooth"
 		})
+
 	}, [messagesData]);
 
 	const groupedMessages = useMemo(() => {
 		return groupMessagesByDate(messagesData ?? []);
 	}, [messagesData]);
 
-	console.log(groupedMessages);
+	const scrollToExactlyDate = (date: string) => {
+		const el = dateRef.current[date];
+
+		if (!el) return;
+
+		el.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+	}
+
+	const onScrollToExactlyMessage = ({ chatId }: { chatId: number }) => {
+		setReplyId(null);
+		const el = messageRef.current[chatId];
+		console.log(chatId, el);
+
+		if (!el) return;
+
+		el.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+		setReplyId(chatId)
+	}
 
 	return (
 		<div className="flex flex-col h-full bg-background">
@@ -204,29 +230,40 @@ export function ChatArea({
 				<div className="h-full py-5">
 					{
 						groupedMessages.map(message => (
-							<div key={message?.date} className="space-y-3 pb-5">
-								<div className="sticky top-2 z-10 flex justify-center pointer-events-none">
-									<span className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
+							<div
+								ref={(el) => { if (el) dateRef.current[message.date] = el }}
+								key={message?.date}
+								className="relative space-y-3 pb-5 flex flex-col items-center isolate"
+							>
+								<div
+									className="sticky top-2 z-10 inline-flex justify-center"
+
+								>
+									<button type="button" onClick={() => scrollToExactlyDate(message?.date)} className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full cursor-pointer">
 										{message?.date}
-									</span>
+									</button>
 								</div>
-								<div className="space-y-2">
+
+								<div className="w-full space-y-2">
 									{
 										message?.content.map(message => (
-											<div key={message.chatId} className="space-y-2">
-												<MessageBubble
-													content={message.message}
-													time={formatMessageTime(message.createdDate)}
-													isRead={message.status === "READ"}
-													images={message.documentUrl ? [message.documentUrl] : []}
-													messageType={message.messageType}
-													onDelete={onDelete}
-													id={message.chatId}
-													fromUserId={message.fromUserId}
-													toUserId={message.toUserId}
-													message={message}
-												/>
-											</div>
+											<MessageBubble
+												ref={(el) => {
+													if (el) messageRef.current[message.chatId] = el;
+												}}
+												key={message.chatId}
+												content={message.message}
+												time={formatMessageTime(message.createdDate)}
+												isRead={message.status === "READ"}
+												images={message.documentUrl ? [message.documentUrl] : []}
+												messageType={message.messageType}
+												onDelete={onDelete}
+												id={message.chatId}
+												fromUserId={message.fromUserId}
+												toUserId={message.toUserId}
+												message={message}
+												onScrollToExactlyMessage={onScrollToExactlyMessage}
+											/>
 										))
 									}
 								</div>

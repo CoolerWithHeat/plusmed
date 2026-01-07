@@ -11,7 +11,7 @@ import {
 	Trash,
 	X,
 } from "lucide-react";
-import { useCallback, useState } from "react";
+import { forwardRef, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -46,23 +46,27 @@ interface MessageBubbleProps {
 	toUserId: number;
 	id: number;
 	message: MessageType;
+	onScrollToExactlyMessage: ({ chatId }: { chatId: number }) => void;
 }
 
-export function MessageBubble({
-	content,
-	time,
-	isRead = false,
-	images,
-	isAudio = false,
-	audioDuration = "0:00",
-	onDelete,
-	messageType = "MESSAGE",
-	fromUserId,
-	onEdit,
-	id,
-	toUserId,
-	message,
-}: MessageBubbleProps) {
+export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((props, ref) => {
+	const {
+		content,
+		time,
+		isRead = false,
+		images,
+		isAudio = false,
+		audioDuration = "0:00",
+		onDelete,
+		onEdit,
+		messageType = "MESSAGE",
+		fromUserId,
+		toUserId,
+		id,
+		message,
+		onScrollToExactlyMessage,
+	} = props;
+
 	const { t } = useTranslation();
 	const [isPlaying, setIsPlaying] = useState(false);
 	const [audioProgress, setAudioProgress] = useState([30]);
@@ -71,7 +75,7 @@ export function MessageBubble({
 	const [editedContent, setEditedContent] = useState(content || "");
 	const [isSaving, setIsSaving] = useState(false);
 
-	const { setReplyMessage } = useMessangerStore();
+	const { setReplyMessage, replyId, setReplyId } = useMessangerStore();
 
 	const {
 		auth: { user },
@@ -151,6 +155,14 @@ export function MessageBubble({
 			handleCancelEdit();
 		}
 	};
+
+	useEffect(() => {
+		const interval = setTimeout(() => {
+			setReplyId(null)
+		}, 1000)
+
+		return () => clearInterval(interval)
+	}, [replyId])
 
 	// Handle different message types
 	const renderContent = () => {
@@ -290,23 +302,17 @@ export function MessageBubble({
 	return (
 		<div
 			className={cn(
-				"group flex flex-col max-w-full md:max-w-[75%] animate-fade-in relative",
+				"group flex flex-col max-w-full md:max-w-[100%] animate-fade-in relative p-1",
 				isSent ? "items-end ml-auto" : "items-start mr-auto",
+				replyId === message.chatId ? "bg-red-500/15" : "null",
+				"transition-all duration-150 delay-150"
 			)}
 			onMouseEnter={() => !isEditing && setShowActions(true)}
 			onMouseLeave={() => !isEditing && setShowActions(false)}
+			ref={ref}
 		>
 			<div className="flex items-end">
 				<div className="space-y-1">
-					{
-						message.replyId ? (
-							<div className={cn(
-								"p-1 px-2 rounded-full w-full bg-primary/50 text-sm text-muted",
-								isSent
-									? "bg-[#FF8800]/75 text-foreground rounded-br-md"
-									: "bg-primary/50 text-foreground rounded-bl-md",)}>{message.replyMessage}</div>
-						) : null
-					}
 					<div className="flex items-end gap-1">
 						{/* Actions for received messages */}
 						{!isSent && !isEditing && (
@@ -338,21 +344,34 @@ export function MessageBubble({
 							</DropdownMenu>
 						)}
 						{/* Message bubble / Edit mode */}
+
 						<div
 							className={cn(
 								"rounded-2xl p-2 transition-all duration-200 min-w-[200px]",
 								isEditing
 									? "bg-background border border-input shadow-sm w-full"
 									: isSent
-										? "bg-primary text-primary-foreground rounded-br-md"
-										: "bg-muted text-foreground rounded-bl-md",
+										? "bg-primary text-primary-foreground rounded-br-xs"
+										: "bg-muted text-foreground rounded-bl-xs",
 							)}
 						>
 							{isEditing ? (
 								renderEditMode()
 							) : (
 								<>
-
+									{
+										message.replyId ? (
+											<div className={cn(
+												"p-1 px-2 rounded-lg w-full bg-primary/50 text-sm text-muted cursor-pointer mb-2",
+												isSent
+													? "bg-white/15 text-foreground rounded-br-xs"
+													: "bg-white/15 text-foreground rounded-bl-xs",)}
+												onClick={() => onScrollToExactlyMessage({ chatId: message.replyId as number })}
+											>
+												{message.replyMessage}
+											</div>
+										) : null
+									}
 									{renderContent()}
 
 									{/* Images */}
@@ -481,3 +500,4 @@ export function MessageBubble({
 		</div>
 	);
 }
+)
