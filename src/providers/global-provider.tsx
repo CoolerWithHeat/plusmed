@@ -4,7 +4,7 @@ import { ConfirmProvider } from "@/contexts/confirm-modal/confirm-provider";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import "../config/i18n";
@@ -12,7 +12,7 @@ import { DirectionProvider } from "./direction-provider";
 import { FontProvider } from "./font-provider";
 import { ThemeProvider } from "./theme-provider";
 
-const queryClient = new QueryClient({
+export const queryClient = new QueryClient({
   defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
 });
 
