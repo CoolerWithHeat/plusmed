@@ -13,6 +13,7 @@ export function NewPrescriptionCard({ onClick }: { onClick?: () => void }) {
                  hover:border-primary hover:bg-primary/5 dark:hover:bg-primary/10
                  transition-colors
                  text-center"
+				 type="button"
 		>
 			<Plus size={20} className="text-gray-600" />
 
