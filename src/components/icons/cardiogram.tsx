@@ -5,7 +5,12 @@ interface ChatIcon extends SVGProps<SVGSVGElement> {
 	height?: number;
 }
 
-const CardiogramIcon = ({ width = 24, height = 24, className, ...props }: ChatIcon) => {
+const CardiogramIcon = ({
+	width = 24,
+	height = 24,
+	className,
+	...props
+}: ChatIcon) => {
 	const useGradient = !className || !className.includes("text-");
 
 	return (

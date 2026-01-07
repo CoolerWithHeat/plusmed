@@ -1,7 +1,7 @@
-import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Button, Tabs, TabsList, TabsTrigger } from "@/components";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { ConversationItem as ConversationItemType } from "../../../../types/_authenticated/messenger/chat";
 import { ConversationItem } from "./conversation-item";
@@ -24,7 +24,9 @@ export function ConversationList({
 	setOpenChatList,
 }: ConversationListProps) {
 	const { t } = useTranslation();
-	const { auth: { user } } = useAuthStore();
+	const {
+		auth: { user },
+	} = useAuthStore();
 
 	const [activeTab, setActiveTab] = useState<TabValue>("all");
 

@@ -20,8 +20,8 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { PatientsService } from "@/services/_authenticated/patients";
 import type { IPatient } from "@/types/_authenticated/patient";
-import { useLocale } from "../../../hooks/use-locale";
 import { getAgeLabel } from "@/utils/age-label";
+import { useLocale } from "../../../hooks/use-locale";
 
 const { useFetchMyPatients } = new PatientsService();
 
@@ -126,7 +126,6 @@ export default function PatientsPage() {
 						</span>
 					</div>
 				);
-
 			},
 			cellId: "2",
 		},

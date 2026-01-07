@@ -8,10 +8,10 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@/components/ui/popover";
+import { useMessangerStore } from "@/stores/messanger-store";
 import { EMOJI_CATEGORIES } from "../emoji";
 import AttachmentUpload from "./attachement-upload";
 import { ReplyPreview } from "./reply-viewer";
-import { useMessangerStore } from "@/stores/messanger-store";
 
 interface ChatInputProps {
 	onSendMessage?: (message: string) => void;
@@ -19,13 +19,12 @@ interface ChatInputProps {
 
 export function ChatInput({ onSendMessage }: ChatInputProps) {
 	const { t } = useTranslation();
-	const { replyMessage } = useMessangerStore()
+	const { replyMessage } = useMessangerStore();
 	const [message, setMessage] = useState(replyMessage?.message || "");
 	const [isEmojiOpen, setIsEmojiOpen] = useState(false);
 	const [activeCategory, setActiveCategory] =
 		useState<keyof typeof EMOJI_CATEGORIES>("smileys");
 	const inputRef = useRef<HTMLInputElement>(null);
-
 
 	const handleSend = () => {
 		if (message.trim() && onSendMessage) {
@@ -55,11 +54,7 @@ export function ChatInput({ onSendMessage }: ChatInputProps) {
 
 	return (
 		<div>
-			{
-				replyMessage && Object.keys(replyMessage).length ? (
-					<ReplyPreview />
-				) : null
-			}
+			{replyMessage && Object.keys(replyMessage).length ? <ReplyPreview /> : null}
 			<div className="flex items-center gap-2 p-4 bg-card border-t border-border">
 				<Popover open={isEmojiOpen} onOpenChange={setIsEmojiOpen}>
 					<PopoverTrigger asChild>

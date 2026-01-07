@@ -3,10 +3,10 @@ import { MoveRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
+	Breadcrumb,
+	BreadcrumbItem,
+	BreadcrumbLink,
+	BreadcrumbList,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { RatePagination } from "@/components/ui/rate-pagination";
@@ -20,61 +20,59 @@ import PharmacyList from "./_components/pharmacy-list";
 const { useFetchPharmaciesBySearch } = new PharmaciesAPI();
 
 export default function Pharmacies() {
-  const { t } = useTranslation();
-  const { queryParams } = useQueryParamUtils();
-  const { page, take } = usePagination();
-  const [searchQuery, setSearchQuery] = useState<string>("");
+	const { t } = useTranslation();
+	const { queryParams } = useQueryParamUtils();
+	const { page, take } = usePagination();
+	const [searchQuery, setSearchQuery] = useState<string>("");
 
-  const { mutateAsync, data, isPending, error } = useFetchPharmaciesBySearch();
+	const { mutateAsync, data, isPending, error } = useFetchPharmaciesBySearch();
 
-  // Effect to fetch data when query params change
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        await mutateAsync({
-          name: searchQuery || "",
-          page: page || initialPaginationParams.page,
-          pageSize: take || initialPaginationParams.pageSize,
-          regionSlug: queryParams.regionSlug,
-        });
-      } catch (err) {
-        console.error("Error fetching pharmacies:", err);
-      }
-    };
+	// Effect to fetch data when query params change
+	useEffect(() => {
+		const fetchData = async () => {
+			try {
+				await mutateAsync({
+					name: searchQuery || "",
+					page: page || initialPaginationParams.page,
+					pageSize: take || initialPaginationParams.pageSize,
+					regionSlug: queryParams.regionSlug,
+				});
+			} catch (err) {
+				console.error("Error fetching pharmacies:", err);
+			}
+		};
 
-    fetchData();
-  }, [searchQuery, queryParams.regionSlug, page, take]);
+		fetchData();
+	}, [searchQuery, queryParams.regionSlug, page, take]);
 
-  // Handle error state
-  if ((error as unknown as AxiosError) instanceof AxiosError) {
-    throw new Error("An error occurred while fetching pharmacies!");
-  }
+	// Handle error state
+	if ((error as unknown as AxiosError) instanceof AxiosError) {
+		throw new Error("An error occurred while fetching pharmacies!");
+	}
 
-  return (
-    <PageWrapper className="container mx-auto space-y-4  mb-20">
-      <div className="">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem className="text-sm text-foreground">
-              <BreadcrumbLink href="/">
-                {t("navigationLinks.home")}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <MoveRight size={12} />
-            <BreadcrumbItem className="text-sm text-foreground">
-              <BreadcrumbLink href="/pharmacies">
-                {t("navigationLinks.pharmacies")}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
-      <h2 className="text-foreground text-xl font-semibold font-montserrat ">
-        {t("landing-parts.pharmacies.title")}
-      </h2>
-      <PharmaciesRefiner onSearch={setSearchQuery} />
-      <PharmacyList pharmacies={data?.object || []} isLoading={isPending} />
-      <RatePagination total={data?.totalPages || 0} />
-    </PageWrapper>
-  );
+	return (
+		<PageWrapper className="container mx-auto space-y-4  mb-20">
+			<div className="">
+				<Breadcrumb>
+					<BreadcrumbList>
+						<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+						</BreadcrumbItem>
+						<MoveRight size={12} />
+						<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbLink href="/pharmacies">
+								{t("navigationLinks.pharmacies")}
+							</BreadcrumbLink>
+						</BreadcrumbItem>
+					</BreadcrumbList>
+				</Breadcrumb>
+			</div>
+			<h2 className="text-foreground text-xl font-semibold font-montserrat ">
+				{t("landing-parts.pharmacies.title")}
+			</h2>
+			<PharmaciesRefiner onSearch={setSearchQuery} />
+			<PharmacyList pharmacies={data?.object || []} isLoading={isPending} />
+			<RatePagination total={data?.totalPages || 0} />
+		</PageWrapper>
+	);
 }

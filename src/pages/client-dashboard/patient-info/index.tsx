@@ -1,27 +1,31 @@
-import { Download, FileText, Mars, PhoneIcon, Share2Icon, Venus } from "lucide-react";
+import {
+	Download,
+	FileText,
+	Mars,
+	PhoneIcon,
+	Share2Icon,
+	Venus,
+} from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import MessageIcon from "@/components/icons/message";
+import type { ExtendedColumnDef } from "@/components/types/data-table";
 import { Badge } from "@/components/ui/badge";
 import { DataTable } from "@/components/ui/data-table";
-import type { ExtendedColumnDef } from "@/components/types/data-table";
+import { useClipboard } from "@/hooks/use-copy";
 import UserDialogram from "@/pages/client-dashboard/general/_components/user-diogram";
+import { useTheme } from "@/providers/theme-provider";
+import { PatientsService } from "@/services/_authenticated/patients";
 import type { IPatientDocument } from "@/services/documents";
 import { formatDateLocal } from "@/utils/date-format";
-import { useClipboard } from "@/hooks/use-copy";
-import { PatientsService } from "@/services/_authenticated/patients";
-import MessageIcon from "@/components/icons/message";
-import { formatPhoneNumberIntl } from "react-phone-number-input";
-<<<<<<< HEAD
-import PrescriptionCard from "./_components/prescription-card";
 import { NewPrescriptionCard } from "./_components/create-prescription";
-import { useTheme } from "@/providers/theme-provider";
-import { useState } from "react";
 import CreatePrescriptionDialog from "./_components/create-prescription-dialog";
-=======
->>>>>>> 6450b976595d061b9dd7ebc35990dd46b810cb70
+import PrescriptionCard from "./_components/prescription-card";
 
 const PatientInfo = () => {
 	const { t } = useTranslation();
@@ -35,9 +39,7 @@ const PatientInfo = () => {
 	const [prescriptionOpen, setPrescriptionOpen] = useState(false);
 
 	const { data: patient, isLoading } =
-		new PatientsService().useFetchPatientProfile(
-			Number(patientId),
-		);
+		new PatientsService().useFetchPatientProfile(Number(patientId));
 
 	const handleShare = () => {
 		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
@@ -51,7 +53,6 @@ const PatientInfo = () => {
 	if (isLoading) return <div>{t("common.loading")}</div>;
 	if (!patient) return <div>{t("common.patient-not-found")}</div>;
 	const birthDate = formatDateLocal(patient.dob);
-
 
 	// Documents table columns
 	const documentsColumns: ExtendedColumnDef<IPatientDocument, string>[] = [
@@ -76,11 +77,7 @@ const PatientInfo = () => {
 			accessorKey: "actions",
 			header: t("common.actions"),
 			cell: ({ row }) => (
-				<a
-					href={row.original.fileUrl}
-					target="_blank"
-					rel="noopener noreferrer"
-				>
+				<a href={row.original.fileUrl} target="_blank" rel="noopener noreferrer">
 					<Button variant="ghost" size="sm" className="h-8 w-8 p-0">
 						<Download className="w-4 h-4" />
 					</Button>
@@ -118,16 +115,10 @@ const PatientInfo = () => {
 								/>
 
 								<div className="space-y-2 flex flex-col justify-center">
-									<h2 className="text-2xl font-semibold">
-										{patient.fullName}
-									</h2>
+									<h2 className="text-2xl font-semibold">{patient.fullName}</h2>
 
-									<span>
-										{birthDate}
-									</span>
-									<span>
-										{formatPhoneNumberIntl(mobileNumber)}
-									</span>
+									<span>{birthDate}</span>
+									<span>{formatPhoneNumberIntl(mobileNumber)}</span>
 									{patient?.email && <span>{patient.email}</span>}
 									<div className="flex mb-8 gap-2 justify-start">
 										<Badge className="flex items-center gap-2 w-40 bg-vibe-pure-pink text-primary hover:bg-vibe-pure-pink px-6 py-2 rounded-lg border-0 [&>svg]:size-6">
@@ -169,14 +160,15 @@ const PatientInfo = () => {
 								userInfo={{
 									height: patient.vitals.height?.toString() ?? "-",
 									weight: patient.vitals.weight?.toString() ?? "-",
-									heartRate: patient?.vitals?.heart_beat && patient?.vitals?.heart_beat > 0 ? String(patient.vitals.heart_beat) : "-",
+									heartRate:
+										patient?.vitals?.heart_beat && patient?.vitals?.heart_beat > 0
+											? String(patient.vitals.heart_beat)
+											: "-",
 									bloodPressure: patient.vitals.blood_pressure?.toString() ?? "-",
 								}}
 								variant={resolvedTheme === "dark" ? "secondary" : "compact"}
 							/>
 						)}
-
-
 					</div>
 				</PageWrapper>
 				<PageWrapper className="bg-background p-4 rounded-lg space-y-4">
@@ -186,21 +178,18 @@ const PatientInfo = () => {
 						</h2>
 
 						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
-							<NewPrescriptionCard onClick={() => {
-								setPrescriptionOpen(true);
-							}} />
+							<NewPrescriptionCard
+								onClick={() => {
+									setPrescriptionOpen(true);
+								}}
+							/>
 
 							{patient.prescriptionList?.map((prescription) => (
-								<PrescriptionCard
-									key={prescription.id}
-									prescription={prescription}
-								/>
+								<PrescriptionCard key={prescription.id} prescription={prescription} />
 							))}
 						</div>
-
 					</div>
 				</PageWrapper>
-
 
 				<PageWrapper className="bg-background p-4 rounded-lg space-y-4">
 					<div className=" rounded-lg p-4">
@@ -222,62 +211,13 @@ const PatientInfo = () => {
 						/>
 					</div>
 				</PageWrapper>
-
 			</div>
 			<CreatePrescriptionDialog
 				open={prescriptionOpen}
 				onClose={() => setPrescriptionOpen(false)}
 			/>
-
-<<<<<<< HEAD
-=======
-				</div>
-
-				<div className=" rounded-lg p-4">
-					<h2 className="text-lg font-semibold mb-4">
-						{t("dashboard.myPatients.documents")}
-					</h2>
-					<DataTable
-						columns={documentsColumns}
-						data={patient.patientDocumentList || []}
-						isLoading={isLoading}
-						empty={{
-							icon: (
-								<Button size="icon-xl" variant="outline" className="rounded-full">
-									<FileText size={20} />
-								</Button>
-							),
-							title: t("dashboard.myPatients.noDocuments"),
-						}}
-					/>
-				</div>
-
-				<div className="border rounded-lg p-4 space-y-4">
-					<div className="flex items-center justify-between">
-						<h2 className="text-lg font-semibold ">
-							{t("dashboard.myPatients.prescriptions")}
-						</h2>
-
-					</div>
-					<DataTable
-						columns={prescriptionsColumns}
-						data={patient.prescriptionList || []}
-						isLoading={isLoading}
-						empty={{
-							icon: (
-								<Button size="icon-xl" variant="outline" className="rounded-full">
-									<FileText size={20} />
-								</Button>
-							),
-							title: t("dashboard.myPatients.noPrescriptions"),
-						}}
-					/>
-				</div>
-			</PageWrapper>
->>>>>>> 6450b976595d061b9dd7ebc35990dd46b810cb70
 		</>
 	);
 };
-
 
 export default PatientInfo;
