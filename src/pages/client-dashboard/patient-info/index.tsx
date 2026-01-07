@@ -14,11 +14,14 @@ import { useClipboard } from "@/hooks/use-copy";
 import { PatientsService } from "@/services/_authenticated/patients";
 import MessageIcon from "@/components/icons/message";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
+<<<<<<< HEAD
 import PrescriptionCard from "./_components/prescription-card";
 import { NewPrescriptionCard } from "./_components/create-prescription";
 import { useTheme } from "@/providers/theme-provider";
 import { useState } from "react";
 import CreatePrescriptionDialog from "./_components/create-prescription-dialog";
+=======
+>>>>>>> 6450b976595d061b9dd7ebc35990dd46b810cb70
 
 const PatientInfo = () => {
 	const { t } = useTranslation();
@@ -226,6 +229,52 @@ const PatientInfo = () => {
 				onClose={() => setPrescriptionOpen(false)}
 			/>
 
+<<<<<<< HEAD
+=======
+				</div>
+
+				<div className=" rounded-lg p-4">
+					<h2 className="text-lg font-semibold mb-4">
+						{t("dashboard.myPatients.documents")}
+					</h2>
+					<DataTable
+						columns={documentsColumns}
+						data={patient.patientDocumentList || []}
+						isLoading={isLoading}
+						empty={{
+							icon: (
+								<Button size="icon-xl" variant="outline" className="rounded-full">
+									<FileText size={20} />
+								</Button>
+							),
+							title: t("dashboard.myPatients.noDocuments"),
+						}}
+					/>
+				</div>
+
+				<div className="border rounded-lg p-4 space-y-4">
+					<div className="flex items-center justify-between">
+						<h2 className="text-lg font-semibold ">
+							{t("dashboard.myPatients.prescriptions")}
+						</h2>
+
+					</div>
+					<DataTable
+						columns={prescriptionsColumns}
+						data={patient.prescriptionList || []}
+						isLoading={isLoading}
+						empty={{
+							icon: (
+								<Button size="icon-xl" variant="outline" className="rounded-full">
+									<FileText size={20} />
+								</Button>
+							),
+							title: t("dashboard.myPatients.noPrescriptions"),
+						}}
+					/>
+				</div>
+			</PageWrapper>
+>>>>>>> 6450b976595d061b9dd7ebc35990dd46b810cb70
 		</>
 	);
 };

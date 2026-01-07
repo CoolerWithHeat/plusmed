@@ -1,14 +1,10 @@
 import type { BaseNavItem } from "@/components/layout/main-dashboard/nav-item";
 import type { RouteConfig, UserRole } from "@/config/configure-route";
-import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-
-const { getUserInfo } = new TempRegisteredUserStorage();
 
 export const checkingRoutesByRoute = (
 	routeData: RouteConfig[] | BaseNavItem[],
+	role: UserRole = "guest",
 ): RouteConfig[] => {
-	const role = getUserInfo()?.role;
-
 	return routeData
 		.map((route) => {
 			if (route.roles && !route.roles.includes(role as UserRole)) {

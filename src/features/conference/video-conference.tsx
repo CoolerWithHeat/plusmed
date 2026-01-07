@@ -5,12 +5,13 @@ import { toast } from "sonner";
 import { useCallStartStore } from "../../components/common/call-specialities/call-store";
 import PageWrapper from "../../components/common/page-wrapper";
 import { FullScreenLoader } from "../../components/loader";
-import { useBrowserSupport } from "../../config/socket";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
+import { useCheckBrowserSupport } from "../../hooks/use-browser-support";
 import { useLocale } from "../../hooks/use-locale";
 import { useAuthStore } from "../../stores/auth-store";
 import { getEncounterUrl } from "../../utils/token-service";
+import "./conference.css";
 
 declare global {
 	interface Window {
@@ -19,7 +20,6 @@ declare global {
 }
 
 const jitsiContainerId = "app-jitsi-platform";
-const timeout: NodeJS.Timeout | null = null;
 
 interface Props {
 	isVideoConferenceWebApp?: boolean;
@@ -35,17 +35,16 @@ export default function VideoConference({
 	const { t } = useTranslation();
 	const encounterUrl = getEncounterUrl();
 	const [isClosed, setIsClosed] = useState(false);
-	const [startCounter, setStartCounter] = useState(false);
+	const [_startCounter, setStartCounter] = useState(false);
 	const [jitsi, setJitsi] = useState<any>(null);
 
 	const { currentLanguage } = useLocale();
 	const [loading, setLoading] = useState<boolean>(false);
-	console.log(encounterUrl);
 
-	const [time, setTime] = useState(moment.duration(0, "m"));
+	const [_time, setTime] = useState(moment.duration(0, "m"));
 
 	const { client } = useStompSocket();
-	const { isSupported } = useBrowserSupport();
+	const { error } = useCheckBrowserSupport();
 
 	const loadJitsiScript = (): Promise<boolean> => {
 		let resolveLoadJitsiScriptPromise!: (value: boolean) => void;
@@ -65,19 +64,19 @@ export default function VideoConference({
 	};
 
 	useEffect(() => {
-		if (!isSupported) {
-			toast.warning(t("browser_not_supported"));
+		if (error) {
+			toast.error(error);
 		}
-		if (!jitsi) {
-			initialiseJitsi().then((response) => {
-				console.log(response, "jitsi response");
 
+		if (!jitsi) {
+			initializeJitsi().then((response) => {
+				console.log(response, "jitsi response");
 				setJitsi(response);
 			});
 		}
 	}, [jitsi]);
 
-	const initialiseJitsi = async () => {
+	const initializeJitsi = async () => {
 		if (!window.JitsiMeetExternalAPI) {
 			await loadJitsiScript();
 		}
@@ -95,30 +94,107 @@ export default function VideoConference({
 			return;
 		}
 
+		const height = isVideoConferenceWebApp
+			? "95vh"
+			: `${window.innerHeight - 150}px`;
+
+		const url = new URL(encounterUrl);
+		const baseUrl = url.host;
+
 		const options = {
-			parentNode: container,
+			parentNode: document.getElementById(jitsiContainerId)!,
 			roomName,
-			height: isVideoConferenceWebApp ? "95vh" : window?.innerHeight - 150,
+			height,
 			configOverwrite: {
 				prejoinPageEnabled: false,
 				startWithVideoMuted: user?.role === "patient",
+				startWithAudioMuted: false,
 				disableDeepLinking: true,
 				disableInviteFunctions: true,
-				prejoinConfig: {
-					enabled: false,
-				},
+				fontFamily:
+					"-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
+				toolbarButtons: [
+					"microphone",
+					"camera",
+					"closedcaptions",
+					"desktop",
+					"fullscreen",
+					"fodeviceselection",
+					"hangup",
+					"profile",
+					"chat",
+					"recording",
+					"livestreaming",
+					"etherpad",
+					"sharedvideo",
+					"settings",
+					"raisehand",
+					"videoquality",
+					"filmstrip",
+					"invite",
+					"feedback",
+					"stats",
+					"shortcuts",
+					"tileview",
+					"videobackgroundblur",
+					"download",
+					"help",
+					"mute-everyone",
+					"security",
+				],
+				filmStripOnly: false,
+				prejoinConfig: { enabled: false },
+				disableRemoteMute: true,
+				enableNoAudioDetection: true,
+				enableNoisyMicDetection: true,
 			},
 			interfaceConfigOverwrite: {
 				TOOLBAR_ALWAYS_VISIBLE: true,
 				INITIAL_TOOLBAR_TIMEOUT: 2000,
 				DISABLE_DOMINANT_SPEAKER_INDICATOR: true,
 				HIDE_INVITE_MORE_HEADER: true,
+				MOBILE_APP_PROMO: false,
+				SHOW_CHROME_EXTENSION_BANNER: false,
+				SHOW_POWERED_BY: false,
+				SHOW_JITSI_WATERMARK: false,
+				SHOW_WATERMARK_FOR_GUESTS: false,
+				TOOLBAR_BUTTONS: [
+					"microphone",
+					"camera",
+					"closedcaptions",
+					"desktop",
+					"fullscreen",
+					"fodeviceselection",
+					"hangup",
+					"profile",
+					"chat",
+					"recording",
+					"livestreaming",
+					"etherpad",
+					"sharedvideo",
+					"settings",
+					"raisehand",
+					"videoquality",
+					"filmstrip",
+					"invite",
+					"feedback",
+					"stats",
+					"shortcuts",
+					"tileview",
+					"videobackgroundblur",
+					"download",
+					"help",
+					"mute-everyone",
+					"security",
+				],
+				VERTICAL_FILMSTRIP: false,
 			},
-			userInfo: { displayName: user?.fullName },
+			userInfo: {
+				displayName: user?.fullName || t("anonymous_user"),
+				email: user?.email,
+			},
 			lang: currentLanguage,
 		};
-		const url = new URL(encounterUrl);
-		const baseUrl = url.host;
 
 		const jitsiApi = new window.JitsiMeetExternalAPI(baseUrl, options);
 
@@ -178,6 +254,14 @@ export default function VideoConference({
 
 	if (loading) {
 		return <FullScreenLoader />;
+	}
+
+	if (isClosed) {
+		return (
+			<div className="flex flex-col h-screen justify-center items-center">
+				<p>{t("call_ended")}</p>
+			</div>
+		);
 	}
 
 	return (

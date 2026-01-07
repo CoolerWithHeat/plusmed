@@ -26,7 +26,7 @@ export class DoctorAvailabilityService {
 	): Promise<Array<DoctorAvailability>> {
 		const response = await apiConfig.get<Array<DoctorAvailability>>(
 			`/patient/availability`,
-			{ params: { doctorId, date } },
+			{ params: { date, doctorId } },
 		);
 		return response.data;
 	}

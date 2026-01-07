@@ -1,3 +1,4 @@
+import { hasCachedChat } from "@/pages/client-dashboard/messages/_hooks/use-get-selected-chat-messages";
 import type { ConversationItem } from "../types/_authenticated/messenger/chat";
 import db from "./messages-db";
 
@@ -49,7 +50,7 @@ export default function createMessengerService(): MessengerService {
 
 	const deleteDatabase = async (): Promise<undefined | Error> => {
 		try {
-			return await db.delete();
+			await db.delete();
 		} catch (error) {
 			return error as Error;
 		}
@@ -122,3 +123,15 @@ export class MessengerDBService {
 		}
 	}
 }
+
+export const getCachedMessages = async (chat: ConversationItem) => {
+	const cachedData = await hasCachedChat(chat.id);
+
+	if (cachedData) {
+		return {
+			messages: cachedData.messages,
+		};
+	}
+
+	return { messages: [], currentPage: 1 };
+};

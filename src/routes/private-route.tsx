@@ -1,8 +1,8 @@
-import { Navigate, Outlet } from "react-router-dom";
 import { ComingSoon } from "@/components/comming-soon";
 import type { UserRole } from "@/config/configure-route";
 import Maintenance from "@/pages/errors/maintenance-error";
 import { useAuthStore } from "@/stores/auth-store";
+import { Navigate, Outlet } from "react-router-dom";
 
 interface PrivateRouteProps {
 	allowedRoles?: UserRole[];
@@ -21,7 +21,6 @@ export function PrivateRoute({
 	const {
 		auth: { isAuthenticated },
 	} = useAuthStore();
-
 	// Handle maintenance mode
 	if (isMaintenance) {
 		return <Maintenance />;
@@ -33,8 +32,7 @@ export function PrivateRoute({
 	}
 
 	// Handle authentication
-	if (requiresAuth && isAuthenticated) {
-		console.log("Not authenticated, redirecting to login");
+	if (requiresAuth && !isAuthenticated) {
 		return <Navigate to="/auth/login" replace />;
 	}
 

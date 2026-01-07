@@ -27,6 +27,34 @@
     "delete-error": "Failed to delete time slots",
     "slots-reactivated": "Time slots reactivated successfully",
     "already-booked": "slot already booked",
+    "available-legend": "Available slots",
+    "disabled-legend": "Disabled slots",
+    "selected-legend": "Selected slots",
+    "quick-select-options": "Quick Select Options",
+    "select-all": "Select All",
+    "all": "All",
+    "morning": "Morning",
+    "am": "AM",
+    "afternoon": "Afternoon",
+    "pm": "PM",
+    "evening": "Evening",
+    "eve": "Eve",
+    "clear": "Clear",
+    "copy-previous-day": "Copy Previous Day",
+    "available-slots": "Available Slots",
+    "click-to-remove": "Click to remove this slot",
+    "click-to-add": "Click to add this slot",
+    "legend": {
+      "active": "Active",
+      "adding": "Adding",
+      "removing": "Removing",
+      "inactive": "Inactive"
+    },
+    "total-slots": "Total Slots",
+    "available": "Available",
+    "pending-changes": "Pending Changes",
+    "remove-slots": "Remove Slots",
+    "add-slots": "Add Slots",
     "confirmation": {
       "title": "Your consultation request with the doctor",
       "payment-info": "70,000 UZS will be deducted from your card for 10 minutes of medical consultation",
@@ -103,7 +131,8 @@
     "settings": "Settings",
     "users": "Users",
     "feedbacks": "My Feedbacks",
-    "my-patients": "My Patients"
+    "my-patients": "My Patients",
+    "time-slot-management": "Slot Management"
   },
   "breadcrumbs": {
     "home": "Home",
@@ -236,7 +265,9 @@
     "aiResponse": "Sure! I'd be happy to help. What would you like to know?",
     "autoResponse": "This is an AI response to your message.",
     "placeholder": "Type your message...",
-    "send": "Send"
+    "send": "Send",
+    "connecting": "Connecting...",
+    "loginRequired": "Please log in to chat with the assistant."
   },
   "imageCropper": {
     "error": "Something went wrong!",
@@ -425,7 +456,7 @@
       "technical-support": "Technical Support",
       "mail": "Mail",
       "address": "Address",
-      "address-description": "Uzbekistan, Tashkent, Yashnobod district, Sarbon street 1A, landmark: Mehmonxona GARNET",
+      "address-description": "Uzbekistan, Tashkent city, Yashnabad district, Chigil 32A",
       "working-hours": "Working hours",
       "weekdays": "Monday-Friday",
       "navigation-1-subtitle": "Navigation",
@@ -1206,7 +1237,8 @@
           "label": "Theme",
           "description": "Select the theme for the dashboard.",
           "light": "Light",
-          "dark": "Dark"
+          "dark": "Dark",
+          "system": "System"
         },
         "submit": "Update preferences"
       },
@@ -1294,8 +1326,8 @@
         "description": "Enter the amount you want to withdraw",
         "amountLabel": "Amount",
         "amountPlaceholder": "Enter amount",
-        "minimumInfo": "Minimum amount: {minimum} UZS",
-        "minimumError": "Minimum withdrawal amount is {minimum} UZS",
+        "minimumInfo": "Minimum amount: 200000 UZS",
+        "minimumError": "Minimum withdrawal amount is 200000 UZS",
         "insufficientFunds": "Insufficient funds for withdrawal",
         "submitButton": "Submit Request",
         "processing": "Processing...",
@@ -1311,8 +1343,8 @@
       "appointmentType": "Appointment Type",
       "documents": "Documents",
       "noDocuments": "No documents",
-      "prescriptions":"Prescriptions",
-      "noPrescriptions":"No prescriptions yet",
+      "prescriptions": "Prescriptions",
+      "noPrescriptions": "No prescriptions yet",
       "date": "Date",
       "time": "Time",
       "calls": "Calls",

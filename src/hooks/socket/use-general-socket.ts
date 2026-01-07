@@ -1,95 +1,102 @@
+import { getAuthToken } from "@/utils/token-service";
 import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
 import { useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
-import { getAuthToken } from "@/utils/token-service";
+
+type PendingPublish = {
+	destination: string;
+	body: string;
+	headers?: Record<string, string>;
+};
+
+type SavedSubscription = {
+	destination: string;
+	callback: (msg: IMessage) => void;
+	headers?: Record<string, string>;
+};
 
 export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);
+
+	const pendingPublishes = useRef<PendingPublish[]>([]);
+	const savedSubscriptions = useRef<SavedSubscription[]>([]);
+
 	const [connected, setConnected] = useState(false);
 	const token = getAuthToken();
 
 	useEffect(() => {
 		if (!token) return;
 
-		console.group("🧩 STOMP INIT");
-
 		const client = new Client({
-			webSocketFactory: () => {
-				console.log(
-					"🔌 Creating SockJS connection →",
-					import.meta.env.VITE_SOCKET_URL,
-				);
-				return new SockJS(import.meta.env.VITE_SOCKET_URL);
-			},
+			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
 
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
 
-			debug: (msg: string) => {
-				// STOMP internal frames (SEND, CONNECT, SUBSCRIBE, etc.)
-				console.log("🟣 STOMP DEBUG:", msg);
-			},
-
-			reconnectDelay: 3000,
+			reconnectDelay: 500,
 			heartbeatIncoming: 10000,
 			heartbeatOutgoing: 10000,
 
-			onConnect: (frame) => {
-				console.log("✅ STOMP CONNECTED");
-				console.log("📥 CONNECT FRAME:", frame.headers);
+			onConnect: () => {
+				console.log("STOMP CONNECTED");
 				setConnected(true);
+
+				// 🔁 RESUBSCRIBE
+				savedSubscriptions.current.forEach((sub) => {
+					client.subscribe(sub.destination, sub.callback, sub.headers);
+				});
+
+				// 📤 FLUSH PUBLISH QUEUE
+				pendingPublishes.current.forEach((msg) => {
+					client.publish(msg);
+				});
+
+				pendingPublishes.current = [];
 			},
 
 			onDisconnect: () => {
-				console.warn("⚠️ STOMP DISCONNECTED");
+				console.warn("STOMP DISCONNECTED");
+				setConnected(false);
+			},
+
+			onWebSocketClose: () => {
+				console.warn("WS CLOSED");
 				setConnected(false);
 			},
 
 			onStompError: (frame) => {
-				console.error("🔥 STOMP ERROR");
-				console.error("Message:", frame.headers.message);
-				console.error("Details:", frame.body);
-			},
-
-			onWebSocketClose: (event) => {
-				console.warn("❌ WS CLOSED", event);
-				setConnected(false);
-			},
-
-			onWebSocketError: (event) => {
-				console.error("💥 WS ERROR", event);
+				console.error("STOMP ERROR:", frame.headers.message);
 			},
 		});
 
 		client.activate();
 		clientRef.current = client;
 
-		console.groupEnd();
-
 		return () => {
-			console.log("🧹 STOMP CLEANUP");
 			client.deactivate();
+			clientRef.current = null;
+			setConnected(false);
 		};
 	}, [token]);
 
+	// 📤 SAFE PUBLISH
 	const publish = (
 		destination: string,
 		body: unknown,
 		headers?: Record<string, string>,
 	) => {
-		if (!clientRef.current?.connected) {
-			console.error("❌ STOMP publish failed: not connected");
-			return;
-		}
-
 		const payload = typeof body === "string" ? body : JSON.stringify(body);
 
-		console.group("📤 STOMP SEND");
-		console.log("Destination:", destination);
-		console.log("Headers:", headers);
-		console.log("Body:", payload);
-		console.groupEnd();
+		if (!clientRef.current?.connected) {
+			// 🧺 QUEUE
+			pendingPublishes.current.push({
+				destination,
+				body: payload,
+				headers,
+			});
+			return;
+		}
 
 		clientRef.current.publish({
 			destination,
@@ -98,34 +105,18 @@ export function useStompSocket() {
 		});
 	};
 
+	// 📥 SAFE SUBSCRIBE
 	const subscribe = (
 		destination: string,
-		callback: (message: IMessage) => void,
+		callback: (msg: IMessage) => void,
 		headers?: Record<string, string>,
 	): StompSubscription | undefined => {
-		if (!clientRef.current?.connected) {
-			console.error("❌ STOMP subscribe failed: not connected");
-			return;
-		}
+		// 💾 SAVE FOR RECONNECT
+		savedSubscriptions.current.push({ destination, callback, headers });
 
-		console.group("📥 STOMP SUBSCRIBE");
-		console.log("Destination:", destination);
-		console.log("Headers:", headers);
-		console.groupEnd();
+		if (!clientRef.current?.connected) return;
 
-		return clientRef.current.subscribe(
-			destination,
-			(message) => {
-				console.group("📨 STOMP RECEIVE");
-				console.log("From:", destination);
-				console.log("Headers:", message.headers);
-				console.log("Body:", message.body);
-				console.groupEnd();
-
-				callback(message);
-			},
-			headers,
-		);
+		return clientRef.current.subscribe(destination, callback, headers);
 	};
 
 	return {

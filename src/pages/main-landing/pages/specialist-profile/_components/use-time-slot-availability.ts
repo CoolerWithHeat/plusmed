@@ -1,10 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
+import { format } from "date-fns";
 import { useState } from "react";
-import { DoctorsAPI } from "@/services/doctors";
+import { DoctorAvailabilityService } from "@/services/_authenticated/doctor/availability";
 import type { TimeSlot } from "./time-slot.types";
 
-const doctorsAPI = new DoctorsAPI();
-const { useFetchDoctorAvailability } = doctorsAPI;
+const doctorsAPI = new DoctorAvailabilityService();
+const { useGetDoctorAvailability } = doctorsAPI;
 
 interface UseTimeSlotAvailabilityProps {
 	doctorId: string;
@@ -17,14 +18,12 @@ export function useTimeSlotAvailability({
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState<string | null>(null);
 
-	const dateString =
-		selectedDate?.toISOString().split("T")[0] ||
-		new Date().toISOString().split("T")[0];
+	const dateString = selectedDate ? format(selectedDate, "yyyy-MM-dd") : "";
 
-	const { data: availabilityData } = useFetchDoctorAvailability({
-		date: dateString,
-		doctorId: doctorId,
-	});
+	const { data: availabilityData } = useGetDoctorAvailability(
+		doctorId,
+		dateString,
+	);
 
 	const availabilityInfo = Array.isArray(availabilityData)
 		? availabilityData[0]
@@ -51,6 +50,8 @@ export function useTimeSlotAvailability({
 
 	const currentHour = now.getHours();
 	const currentMinute = now.getMinutes();
+
+	console.log(availabilityInfo?.availableTimeSlots, "availabilityInfo");
 
 	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || [])
 		.filter((timeSlot: string) => {

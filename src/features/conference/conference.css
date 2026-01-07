@@ -1,0 +1,11 @@
+#app-jitsi-platform * {
+	font-family: 'Mont Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif !important;
+}
+
+#app-jitsi-platform .jitsi-icon,
+#app-jitsi-platform .toolbox-button,
+#app-jitsi-platform .display-name,
+#app-jitsi-platform .chat-message,
+#app-jitsi-platform .settings-pane {
+	font-family: 'Mont Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif !important;
+}

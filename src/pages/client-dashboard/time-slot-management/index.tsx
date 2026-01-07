@@ -1,250 +1,293 @@
-import { format } from "date-fns";
-import { ru } from "date-fns/locale";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
+/** biome-ignore-all lint/suspicious/useIterableCallbackReturn: <explanation> */
+import { Separator } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
+import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
+import { H3 } from "@/components/typography";
+import { Badge } from "@/components/ui/badge";
 import { Calendar } from "@/components/ui/calendar";
+import { Card } from "@/components/ui/card";
 import { TIME_SLOTS } from "@/constants/time-slots";
-import { cn } from "@/lib/utils";
+import { useLocale } from "@/hooks/use-locale";
 import { DoctorAvailabilityService } from "@/services/_authenticated/doctor/availability";
 import { useAuthStore } from "@/stores/auth-store";
+import { addDays, format } from "date-fns";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { toast } from "sonner";
+import { BulkActionButtons } from "./_components/bulk-actions";
+import { QuickSelectButtons } from "./_components/quck-select-button";
+import { ScheduleStats } from "./_components/schedule-stats";
+import { TimeSlotGrid } from "./_components/time-slot-grid";
 
-const availabilityService = new DoctorAvailabilityService();
+const {
+	useGetDoctorAvailability,
+	useAddDoctorAvailability,
+	useDeleteDoctorAvailability,
+} = new DoctorAvailabilityService();
 
-export default function TimeSlotManagementPage() {
-  const { t } = useTranslation();
-  const {
-    auth: { user },
-  } = useAuthStore();
+export default function TimeSlotManagement() {
+	const { t } = useTranslation();
+	const {
+		auth: { user },
+	} = useAuthStore();
 
-  const [date, setDate] = useState<Date | undefined>(new Date());
-  const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
-  const [previousSlots, setPreviousSlots] = useState<string[]>([]);
-  const [availableSlots, setAvailableSlots] = useState<string[]>([]);
+	const [date, setDate] = useState<Date | undefined>(new Date());
+	const [selectedSlots, setSelectedSlots] = useState<string[]>([]);
+	const [availableSlots, setAvailableSlots] = useState<string[]>([]);
+	const [previousDaySlots, setPreviousDaySlots] = useState<string[]>([]);
+	const [_showPreviousDayOption, setShowPreviousDayOption] = useState(false);
 
-  const doctorId = `${user?.id || ""}`;
-  const doctorName = user?.fullName;
-  const dateString = date ? format(date, "yyyy-MM-dd") : "";
+	const { currentLocale } = useLocale();
 
-  const { data: availabilityData } =
-    availabilityService.useGetDoctorAvailability(doctorId, dateString);
+	const doctorId = String(user?.id ?? "");
+	const doctorName = user?.fullName;
+	const dateString = date ? format(date, "yyyy-MM-dd") : "";
 
-  const { mutateAsync: saveAvailability, isPending: isSaving } =
-    availabilityService.useAddDoctorAvailability();
+	const { data: availabilityData } = useGetDoctorAvailability(
+		doctorId,
+		dateString,
+	);
+	const { data: previousDayData } = useGetDoctorAvailability(
+		doctorId,
+		format(addDays(date as Date, -1), "yyyy-MM-dd"),
+	);
 
-  const { mutateAsync: deleteAvailability, isPending: isDeleting } =
-    availabilityService.useDeleteDoctorAvailability();
+	const { mutateAsync: saveAvailability, isPending: isSaving } =
+		useAddDoctorAvailability();
+	const { mutateAsync: deleteAvailability, isPending: isDeleting } =
+		useDeleteDoctorAvailability();
 
-  useEffect(() => {
-    if (availabilityData?.[0]) {
-      setAvailableSlots(availabilityData[0].availableTimeSlots);
-      setPreviousSlots(availabilityData[0].availableTimeSlots);
-    } else {
-      setAvailableSlots([]);
-      setPreviousSlots([]);
-    }
-    setSelectedSlots([]);
-  }, [availabilityData]);
+	useEffect(() => {
+		if (availabilityData?.[0]?.availableTimeSlots) {
+			setAvailableSlots(availabilityData[0].availableTimeSlots);
+		} else {
+			setAvailableSlots([]);
+		}
+		setSelectedSlots([]);
+	}, [availabilityData]);
 
-  const handleSlotClick = (slot: string) => {
-    setSelectedSlots((prev) =>
-      prev.includes(slot)
-        ? prev.filter((time) => time !== slot)
-        : [...prev, slot]
-    );
-  };
+	useEffect(() => {
+		if (previousDayData?.[0]?.availableTimeSlots) {
+			setPreviousDaySlots(previousDayData[0].availableTimeSlots);
+			setShowPreviousDayOption(true);
+		} else {
+			setPreviousDaySlots([]);
+			setShowPreviousDayOption(false);
+		}
+	}, [previousDayData]);
 
-  const getSlotStyle = (slot: string) => {
-    const isSelected = selectedSlots.includes(slot);
-    const isAvailable = availableSlots.includes(slot);
+	const handleQuickSelect = (
+		type: "all" | "clear" | "morning" | "afternoon" | "evening",
+	) => {
+		switch (type) {
+			case "all": {
+				const unselectedSlots = TIME_SLOTS.filter(
+					(slot) => !availableSlots.includes(slot),
+				);
+				setSelectedSlots(unselectedSlots);
+				break;
+			}
+			case "clear":
+				setSelectedSlots([]);
+				break;
+			case "morning":
+				selectTimeRange(6, 12);
+				break;
+			case "afternoon":
+				selectTimeRange(12, 18);
+				break;
+			case "evening":
+				selectTimeRange(18, 22);
+				break;
+		}
+	};
 
-    if (isSelected) {
-      return "!bg-primary !text-white !border-primary";
-    }
+	const selectTimeRange = (startHour: number, endHour: number) => {
+		const rangeSlots = TIME_SLOTS.filter((slot) => {
+			const hour = Number.parseInt(slot.split(":")[0]);
+			return hour >= startHour && hour < endHour;
+		}).filter((slot) => !availableSlots.includes(slot));
 
-    if (!isAvailable) {
-      return "bg-gray-200 dark:bg-gray-700 text-gray-400 hover:!bg-red-100 dark:hover:!bg-red-900/30 hover:!border-red-400 cursor-pointer";
-    }
+		setSelectedSlots((prev) => {
+			const newSlots = new Set(prev);
+			rangeSlots.forEach((slot) => newSlots.add(slot));
+			return Array.from(newSlots);
+		});
+	};
 
-    return "!bg-background dark:!border-muted-foreground/50 !text-foreground !border-gray-300 hover:!bg-primary/10 hover:!border-primary";
-  };
+	const handleSlotClick = (slot: string) => {
+		setSelectedSlots((prev) =>
+			prev.includes(slot) ? prev.filter((s) => s !== slot) : [...prev, slot],
+		);
+	};
 
-  const handleSave = async () => {
-    if (!date) {
-      toast.error(t("time-slot-management.select-date"));
-      return;
-    }
+	const handleSave = async () => {
+		const slotsToSave = selectedSlots.filter(
+			(slot) => !availableSlots.includes(slot),
+		);
 
-    const slotsToSave = selectedSlots.filter((slot) =>
-      availableSlots.includes(slot)
-    );
+		if (!slotsToSave.length) {
+			toast.error(t("time-slot-management.select-at-least-one-slot"));
+			return;
+		}
 
-    if (slotsToSave.length === 0) {
-      toast.error(t("time-slot-management.select-at-least-one-slot"));
-      return;
-    }
+		try {
+			const formattedDate = format(date!, "yyyy-MM-dd");
+			const availableDates = slotsToSave.map(
+				(slot) => `${formattedDate}T${slot.slice(0, 5)}:00.000`,
+			);
 
-    try {
-      const formattedDate = format(date, "yyyy-MM-dd");
-      const availableDates = slotsToSave.map(
-        (slot) => `${formattedDate}T${slot.substring(0, 5)}:00.000`
-      );
+			await saveAvailability({ availableDates });
 
-      await saveAvailability({ availableDates });
-      toast.success(t("time-slot-management.save-success"));
-      setPreviousSlots((prev) => [...prev, ...slotsToSave]);
-      setSelectedSlots([]);
-    } catch (error) {
-      console.error("Save error:", error);
-      toast.error(t("time-slot-management.save-error"));
-    }
-  };
+			toast.success(
+				t("time-slot-management.save-success", { count: slotsToSave.length }),
+			);
+			setAvailableSlots((prev) => [...prev, ...slotsToSave]);
+			setSelectedSlots([]);
+		} catch {
+			toast.error(t("time-slot-management.save-error"));
+		}
+	};
 
-  const handleDelete = async () => {
-    if (!date) {
-      toast.error(t("time-slot-management.select-date"));
-      return;
-    }
+	const handleDelete = async () => {
+		const slotsToDelete = selectedSlots.filter((slot) =>
+			availableSlots.includes(slot),
+		);
 
-    const slotsToDelete = selectedSlots.filter(
-      (slot) => !availableSlots.includes(slot)
-    );
+		if (!slotsToDelete.length) {
+			toast.error(t("time-slot-management.select-disabled-slots"));
+			return;
+		}
 
-    if (slotsToDelete.length === 0) {
-      toast.error(t("time-slot-management.select-disabled-slots"));
-      return;
-    }
+		try {
+			const formattedDate = format(date!, "yyyy-MM-dd");
+			const availableDates = slotsToDelete.map(
+				(slot) => `${formattedDate}T${slot.slice(0, 5)}:00.000`,
+			);
 
-    try {
-      const formattedDate = format(date, "yyyy-MM-dd");
-      const availableDates = slotsToDelete.map(
-        (slot) => `${formattedDate}T${slot.substring(0, 5)}:00.000`
-      );
+			await deleteAvailability({ availableDates });
 
-      await deleteAvailability({ availableDates });
-      toast.success(t("time-slot-management.slots-reactivated"));
-      setAvailableSlots((prev) => [...prev, ...slotsToDelete]);
-      setPreviousSlots((prev) => [...prev, ...slotsToDelete]);
-      setSelectedSlots([]);
-    } catch (error) {
-      console.error("Delete error:", error);
-      toast.error(t("time-slot-management.delete-error"));
-    }
-  };
+			toast.success(
+				t("time-slot-management.slots-reactivated", {
+					count: slotsToDelete.length,
+				}),
+			);
+			setAvailableSlots((prev) =>
+				prev.filter((slot) => !slotsToDelete.includes(slot)),
+			);
+			setSelectedSlots([]);
+		} catch {
+			toast.error(t("time-slot-management.delete-error"));
+		}
+	};
 
-  const isLoading = isSaving || isDeleting;
+	const location = useLocation();
 
-  return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="space-y-2">
-        <h1 className="text-2xl font-bold font-montserrat">
-          {t("time-slot-management.title")}
-        </h1>
-        {doctorName && (
-          <p className="text-muted-foreground">
-            {t("time-slot-management.doctor")}: {doctorName}
-          </p>
-        )}
-      </div>
+	const isLoading = isSaving || isDeleting;
+	const slotsToSave = selectedSlots.filter(
+		(slot) => !availableSlots.includes(slot),
+	);
+	const slotsToDelete = selectedSlots.filter((slot) =>
+		availableSlots.includes(slot),
+	);
 
-      {/* Content Grid */}
-      <div className="grid lg:grid-cols-[400px_1fr] gap-8">
-        {/* Calendar Section */}
-        <div className="space-y-4">
-          <div className="bg-card rounded-xl border p-6">
-            <h2 className="text-lg font-semibold font-montserrat mb-4">
-              {t("time-slot-management.selected-date")}
-            </h2>
-            <Calendar
-              mode="single"
-              selected={date}
-              onSelect={setDate}
-              locale={ru}
-              className="rounded-md border w-full"
-              disabled={(date) => {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                return date < today;
-              }}
-            />
-            {date && (
-              <div className="mt-4 p-3 bg-primary/10 rounded-lg">
-                <p className="text-sm font-medium">
-                  {format(date, "dd MMMM yyyy", { locale: ru })}
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
+	return (
+		<>
+			<div className="my-4">
+				<DynamicBreadcrumbs
+					items={[
+						{
+							link: location.pathname,
+							title: t("navigationLinks.time-slot-management"),
+						},
+					]}
+				/>
+			</div>
 
-        {/* Time Slots Section */}
-        <div className="space-y-6">
-          <div className="bg-card rounded-xl border p-6">
-            <div className="space-y-4">
-              <div>
-                <h2 className="text-lg font-semibold font-montserrat mb-2">
-                  {t("time-slot-management.click-to-select")}
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  {selectedSlots.length} {t("time-slot-management.selected")}
-                </p>
-              </div>
+			<PageWrapper className="bg-background p-4 rounded-lg space-y-5">
+				{/* Header */}
 
-              <div className="grid grid-cols-5 gap-3 max-h-[600px] overflow-y-auto pr-2">
-                {TIME_SLOTS.map((slot) => (
-                  <Button
-                    key={slot}
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => handleSlotClick(slot)}
-                    disabled={isLoading}
-                    className={cn(
-                      "h-12 font-medium text-lg transition-all duration-200 rounded-2xl",
-                      getSlotStyle(slot)
-                    )}
-                  >
-                    {slot.split(" - ")[0]}
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </div>
+				<div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+					<div className="space-y-1">
+						<H3 className="font-bold text-start">
+							{t("time-slot-management.title")}
+						</H3>
+						{doctorName && (
+							<div className="flex items-center gap-2">
+								<span className="text-muted-foreground">
+									{t("time-slot-management.doctor")}:
+								</span>
+								<Badge variant="secondary" className="text-sm">
+									{doctorName}
+								</Badge>
+							</div>
+						)}
+					</div>
 
-          {/* Action Buttons */}
-          <div className="flex gap-4">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleDelete}
-              disabled={
-                isDeleting ||
-                selectedSlots.filter((slot) => !availableSlots.includes(slot))
-                  .length === 0
-              }
-              className="flex-1 h-12 font-montserrat font-semibold text-base"
-            >
-              {isDeleting
-                ? t("common.loading")
-                : t("time-slot-management.reactivate")}
-            </Button>
-            <Button
-              type="button"
-              onClick={handleSave}
-              disabled={
-                isSaving ||
-                selectedSlots.filter((slot) => availableSlots.includes(slot))
-                  .length === 0
-              }
-              className="flex-1 h-12 !bg-primary hover:!bg-primary font-montserrat font-semibold text-base"
-            >
-              {isSaving ? t("common.loading") : t("time-slot-management.save")}
-            </Button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+					{/* Bulk Action Buttons */}
+					<BulkActionButtons
+						onSave={handleSave}
+						onDelete={handleDelete}
+						slotsToSaveCount={slotsToSave.length}
+						slotsToDeleteCount={slotsToDelete.length}
+						isSaving={isSaving}
+						isDeleting={isDeleting}
+					/>
+				</div>
+
+				<div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+					{/* Calendar Sidebar */}
+					<div className="lg:col-span-1">
+						<Card className="p-4">
+							<div>
+								<Calendar
+									mode="single"
+									selected={date}
+									onSelect={setDate}
+									locale={currentLocale}
+									disabled={(d) => d < new Date(new Date().setHours(0, 0, 0, 0))}
+									className="w-full"
+								/>
+								{date && (
+									<div className="mt-4 p-3 bg-muted rounded-lg text-sm">
+										<p className="font-medium">
+											{format(date, "EEEE, MMMM d", { locale: currentLocale })}
+										</p>
+									</div>
+								)}
+							</div>
+							<Separator />
+							<div>
+								<ScheduleStats
+									totalSlots={TIME_SLOTS.length}
+									availableCount={availableSlots.length}
+									selectedCount={selectedSlots.length}
+								/>
+							</div>
+						</Card>
+					</div>
+
+					{/* Main Content */}
+					<div className="lg:col-span-3 space-y-6">
+						{/* Quick Select Buttons */}
+						<QuickSelectButtons
+							onQuickSelect={handleQuickSelect}
+							isDisabled={isLoading}
+							previousDaySlotsCount={previousDaySlots.length}
+						/>
+
+						{/* Time Slots Grid */}
+						<TimeSlotGrid
+							slots={TIME_SLOTS}
+							selectedSlots={selectedSlots}
+							availableSlots={availableSlots}
+							onSlotClick={handleSlotClick}
+							isLoading={isLoading}
+						/>
+					</div>
+				</div>
+			</PageWrapper>
+		</>
+	);
 }
