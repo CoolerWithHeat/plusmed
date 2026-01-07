@@ -464,9 +464,8 @@ const Specialists = () => {
               <ExpertCard
                 key={expert.id}
                 actions={{
-                  onChat: (id) =>
-                    navigate(`/dashboard/messages?doctorId=${id}`),
-                  onCall: (id) => handleCall(id),
+                  onChat: handleChat,
+                  onCall: handleCall,
                 }}
                 onClick={() => navigate(`/specialists/${expert.id}`)}
                 className="border border-[rgba(0, 13, 36, 0.1)]"

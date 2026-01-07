@@ -3,6 +3,7 @@ import { Stethoscope } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import CallSpecialties from "@/components/common/call-specialities";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
@@ -15,7 +16,6 @@ import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_c
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
-import CallSpecialties from "../../../components/common/call-specialities";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
@@ -35,6 +35,7 @@ export default function DoctorsPage() {
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
     useState<boolean>(false);
+
   const { queryParams } = useQueryParamUtils();
 
   const filters = useMemo(
