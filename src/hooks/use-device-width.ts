@@ -13,7 +13,7 @@ export function useDeviceWidth() {
 			const width = window.innerWidth;
 			setSizes({
 				isMobile: width < 760,
-				isTablet: width >= 760 && width < 768,
+				isTablet: width >= 760 && width < 1024,
 				isDesktop: width >= 768,
 				isSmallMobile: width < 375,
 			});

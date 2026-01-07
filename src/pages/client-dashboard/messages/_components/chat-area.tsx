@@ -3,16 +3,17 @@ import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
 import { ChatActionsEnum } from "@/enums/chat-enum";
-import { formatDateLocal } from "@/utils/date-format";
 import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { useMessangerStore } from "@/stores/messanger-store";
+import type { MessageType } from "@/types/_authenticated/messenger/message";
+import { groupMessagesByDate } from "../helper/group-messages-by-date";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -31,7 +32,7 @@ export function ChatArea({
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 
 	const {
-		messages: messagesData, setStatus, removeMessage, replyMessage, clearReplyMessage
+		messages: messagesData, setStatus, removeMessage, replyMessage, clearReplyMessage, updateMessage
 	} = useMessangerStore();
 
 	const initials =
@@ -103,7 +104,6 @@ export function ChatArea({
 		});
 	}, [client]);
 
-
 	const onSendMessage = (message: string) => {
 		if (!message.trim()) return;
 		if (!connected) return;
@@ -126,18 +126,43 @@ export function ChatArea({
 			body: JSON.stringify({ page: 1, size: 30 }),
 		});
 		clearReplyMessage()
-		setStatus("SEND")
+		onReadLastMessage(messagesData)
+	};
+
+	const onReadLastMessage = (list: MessageType[]) => {
+		if (!connected) return;
+		const lastMessage = list[list.length - 1]
+		if (lastMessage?.fromUserId === conversationItem?.id) return;
+
+		const readMessage = { ...lastMessage, status: "READ" };
+
+		const messageContent = JSON.stringify({
+			id: readMessage?.chatId,
+			chatStatus: readMessage?.status,
+			type: readMessage?.type
+		});
+
+		console.log(lastMessage);
+
+		client?.publish({ destination: `/addOrReadMessage`, body: messageContent });
+		updateMessage(readMessage)
+		setStatus("READ")
 	};
 
 	useEffect(() => {
 		if (!bottomRef.current) return;
-		console.log(bottomRef.current?.scrollHeight);
 
 		bottomRef.current.scroll({
 			top: bottomRef.current.scrollHeight + 100,
 			behavior: "smooth"
 		})
 	}, [messagesData]);
+
+	const groupedMessages = useMemo(() => {
+		return groupMessagesByDate(messagesData ?? []);
+	}, [messagesData]);
+
+	console.log(groupedMessages);
 
 	return (
 		<div className="flex flex-col h-full bg-background">
@@ -176,31 +201,38 @@ export function ChatArea({
 			</div>
 
 			<div className="flex-1 overflow-y-auto" ref={bottomRef}>
-				<div className="h-full space-y-3 py-5">
-					{conversationItem?.lastConversationTime && (
-						<div className="flex justify-center">
-							<span className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
-								{formatDateLocal(conversationItem?.lastConversationTime)}
-							</span>
-						</div>
-					)}
-					<div className="space-y-3 pb-5">
-						{messagesData?.map((message) => (
-							<MessageBubble
-								key={message.chatId}
-								content={message.message}
-								time={formatMessageTime(message.createdDate)}
-								isRead={message.status === "READ"}
-								images={message.documentUrl ? [message.documentUrl] : []}
-								messageType={message.messageType}
-								onDelete={onDelete}
-								id={message?.chatId}
-								fromUserId={message.fromUserId}
-								toUserId={message.toUserId}
-								message={message}
-							/>
-						))}
-					</div>
+				<div className="h-full py-5">
+					{
+						groupedMessages.map(message => (
+							<div key={message?.date} className="space-y-3 pb-5">
+								<div className="sticky top-2 z-10 flex justify-center pointer-events-none">
+									<span className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full">
+										{message?.date}
+									</span>
+								</div>
+								<div className="space-y-2">
+									{
+										message?.content.map(message => (
+											<div key={message.chatId} className="space-y-2">
+												<MessageBubble
+													content={message.message}
+													time={formatMessageTime(message.createdDate)}
+													isRead={message.status === "READ"}
+													images={message.documentUrl ? [message.documentUrl] : []}
+													messageType={message.messageType}
+													onDelete={onDelete}
+													id={message.chatId}
+													fromUserId={message.fromUserId}
+													toUserId={message.toUserId}
+													message={message}
+												/>
+											</div>
+										))
+									}
+								</div>
+							</div>
+						))
+					}
 				</div>
 			</div>
 

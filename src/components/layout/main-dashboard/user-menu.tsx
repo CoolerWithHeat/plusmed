@@ -18,11 +18,16 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "../../../stores/auth-store";
+import { Share1Icon } from "@radix-ui/react-icons";
+import { useQrShare } from "@/hooks/use-qrshare";
+import { QRCodeShare } from "@/components/share-qrcode";
+import type { UserInfo } from "@/types/auth-user";
 
 export function UserMenu() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
+	const { setShareUserInfo, shareUserInfo } = useQrShare()
 	const [signOutOpen, setSignOutOpen] = React.useState(false);
 	const user = useAuthStore((state) => state.auth.user);
 	const userName = user?.fullName || t("common.user");
@@ -59,7 +64,7 @@ export function UserMenu() {
 					align="end"
 				>
 					<DropdownMenuLabel className="p-0 font-normal mb-1">
-						<div className="flex items-center gap-2 px-2 py-1.5 text-left text-sm">
+						<div className="flex items-center gap-2 p-1.5 text-left text-sm">
 							<Avatar className="size-8 rounded-full">
 								<AvatarImage src={user?.profileImageUrl} alt={userName} />
 								<AvatarFallback className="rounded-full bg-primary text-primary-foreground">
@@ -74,6 +79,14 @@ export function UserMenu() {
 									</span>
 								)}
 							</div>
+							<Button
+								onClick={() => setShareUserInfo(true)}
+								variant="secondary"
+								size="icon"
+								className="inline-flex lg:hidden items-center"
+							>
+								<Share1Icon />
+							</Button>
 						</div>
 					</DropdownMenuLabel>
 					<DropdownMenuSeparator className="mb-1" />
@@ -136,7 +149,12 @@ export function UserMenu() {
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>
-
+			<QRCodeShare
+				open={shareUserInfo}
+				onClose={() => setShareUserInfo(false)}
+				userId={user?.id}
+				userInfo={user as UserInfo}
+			/>
 			<SignOutDialog open={signOutOpen} onOpenChange={setSignOutOpen} />
 		</>
 	);

@@ -128,20 +128,21 @@ export default function MessagesPage() {
 			body: JSON.stringify({
 				toUserId: selectedChat.id,
 				page: 1,
-				size: 100,
+				size: 200,
 				type: selectedChat.type,
 			}),
 		});
 
 		return () => {
 			subscription.unsubscribe();
-			setStatus("GET")
+			setStatus("GET");
 		}
 	}, [client, user?.id, selectedChat, status]);
 
 	/* -------------------- LOAD MORE (SCROLL) -------------------- */
 
 	const onScroll = useCallback(() => {
+		console.log("scrolling...");
 		if (!containerRef.current || !hasNextPage || isFetchingNextPage) return;
 
 		const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
@@ -199,7 +200,7 @@ export default function MessagesPage() {
 			</div>
 
 			{/* CHAT AREA */}
-			<div className="flex-1 min-w-0">
+			<div className="flex-1 min-w-0" ref={containerRef}>
 				{selectedChat ? (
 					<ChatArea
 						conversationItem={selectedChat}
