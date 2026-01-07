@@ -17,7 +17,8 @@
 			"!**/.next",
 			"!**/.nx",
 			"!**/.venv",
-			"!**/libs/services/src/generated/query-hooks-esm.ts"
+			"!**/libs/services/src/generated/query-hooks-esm.ts",
+			"!**/build"
 		]
 	},
 	"formatter": {
@@ -32,7 +33,8 @@
 			"!**/.git",
 			"!**/.DS_Store",
 			"!**/.next",
-			"!**/.nx"
+			"!**/.nx",
+			"!**/build"
 		],
 		"attributePosition": "auto",
 		"indentStyle": "tab",
