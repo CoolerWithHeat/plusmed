@@ -11,6 +11,7 @@ import { useCheckBrowserSupport } from "../../hooks/use-browser-support";
 import { useLocale } from "../../hooks/use-locale";
 import { useAuthStore } from "../../stores/auth-store";
 import { getEncounterUrl } from "../../utils/token-service";
+import "./conference.css";
 
 declare global {
 	interface Window {
@@ -43,7 +44,7 @@ export default function VideoConference({
 	const [_time, setTime] = useState(moment.duration(0, "m"));
 
 	const { client } = useStompSocket();
-	const { isBrowserSupported } = useCheckBrowserSupport();
+	const { error } = useCheckBrowserSupport();
 
 	const loadJitsiScript = (): Promise<boolean> => {
 		let resolveLoadJitsiScriptPromise!: (value: boolean) => void;
@@ -63,13 +64,13 @@ export default function VideoConference({
 	};
 
 	useEffect(() => {
-		if (!isBrowserSupported) {
-			toast.warning(t("browser_not_supported"));
+		if (error) {
+			toast.error(error);
 		}
+
 		if (!jitsi) {
 			initializeJitsi().then((response) => {
 				console.log(response, "jitsi response");
-
 				setJitsi(response);
 			});
 		}
@@ -93,30 +94,107 @@ export default function VideoConference({
 			return;
 		}
 
+		const height = isVideoConferenceWebApp
+			? "95vh"
+			: `${window.innerHeight - 150}px`;
+
+		const url = new URL(encounterUrl);
+		const baseUrl = url.host;
+
 		const options = {
-			parentNode: container,
+			parentNode: document.getElementById(jitsiContainerId)!,
 			roomName,
-			height: isVideoConferenceWebApp ? "95vh" : window?.innerHeight - 150,
+			height,
 			configOverwrite: {
 				prejoinPageEnabled: false,
 				startWithVideoMuted: user?.role === "patient",
+				startWithAudioMuted: false,
 				disableDeepLinking: true,
 				disableInviteFunctions: true,
-				prejoinConfig: {
-					enabled: false,
-				},
+				fontFamily:
+					"-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif",
+				toolbarButtons: [
+					"microphone",
+					"camera",
+					"closedcaptions",
+					"desktop",
+					"fullscreen",
+					"fodeviceselection",
+					"hangup",
+					"profile",
+					"chat",
+					"recording",
+					"livestreaming",
+					"etherpad",
+					"sharedvideo",
+					"settings",
+					"raisehand",
+					"videoquality",
+					"filmstrip",
+					"invite",
+					"feedback",
+					"stats",
+					"shortcuts",
+					"tileview",
+					"videobackgroundblur",
+					"download",
+					"help",
+					"mute-everyone",
+					"security",
+				],
+				filmStripOnly: false,
+				prejoinConfig: { enabled: false },
+				disableRemoteMute: true,
+				enableNoAudioDetection: true,
+				enableNoisyMicDetection: true,
 			},
 			interfaceConfigOverwrite: {
 				TOOLBAR_ALWAYS_VISIBLE: true,
 				INITIAL_TOOLBAR_TIMEOUT: 2000,
 				DISABLE_DOMINANT_SPEAKER_INDICATOR: true,
 				HIDE_INVITE_MORE_HEADER: true,
+				MOBILE_APP_PROMO: false,
+				SHOW_CHROME_EXTENSION_BANNER: false,
+				SHOW_POWERED_BY: false,
+				SHOW_JITSI_WATERMARK: false,
+				SHOW_WATERMARK_FOR_GUESTS: false,
+				TOOLBAR_BUTTONS: [
+					"microphone",
+					"camera",
+					"closedcaptions",
+					"desktop",
+					"fullscreen",
+					"fodeviceselection",
+					"hangup",
+					"profile",
+					"chat",
+					"recording",
+					"livestreaming",
+					"etherpad",
+					"sharedvideo",
+					"settings",
+					"raisehand",
+					"videoquality",
+					"filmstrip",
+					"invite",
+					"feedback",
+					"stats",
+					"shortcuts",
+					"tileview",
+					"videobackgroundblur",
+					"download",
+					"help",
+					"mute-everyone",
+					"security",
+				],
+				VERTICAL_FILMSTRIP: false,
 			},
-			userInfo: { displayName: user?.fullName },
+			userInfo: {
+				displayName: user?.fullName || t("anonymous_user"),
+				email: user?.email,
+			},
 			lang: currentLanguage,
 		};
-		const url = new URL(encounterUrl);
-		const baseUrl = url.host;
 
 		const jitsiApi = new window.JitsiMeetExternalAPI(baseUrl, options);
 
@@ -176,6 +254,14 @@ export default function VideoConference({
 
 	if (loading) {
 		return <FullScreenLoader />;
+	}
+
+	if (isClosed) {
+		return (
+			<div className="flex flex-col h-screen justify-center items-center">
+				<p>{t("call_ended")}</p>
+			</div>
+		);
 	}
 
 	return (
