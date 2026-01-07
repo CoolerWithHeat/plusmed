@@ -1,19 +1,19 @@
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
+import { ChatActionsEnum } from "@/enums/chat-enum";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useMessangerStore } from "@/stores/messanger-store";
+import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
+import type { MessageType } from "@/types/_authenticated/messenger/message";
+import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
+import { groupMessagesByDate } from "../helper/group-messages-by-date";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
-import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { ChatActionsEnum } from "@/enums/chat-enum";
-import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
-import { useMessangerStore } from "@/stores/messanger-store";
-import type { MessageType } from "@/types/_authenticated/messenger/message";
-import { groupMessagesByDate } from "../helper/group-messages-by-date";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -34,7 +34,12 @@ export function ChatArea({
 	const { client, connected } = useStompSocket();
 
 	const {
-		messages: messagesData, setStatus, removeMessage, replyMessage, clearReplyMessage, updateMessage, setReplyId
+		messages: messagesData,
+		setStatus,
+		removeMessage,
+		replyMessage,
+		clearReplyMessage,
+		updateMessage,
 	} = useMessangerStore();
 
 	const initials =
@@ -54,57 +59,57 @@ export function ChatArea({
 		}
 	}, []);
 
-	const onDelete = useCallback((chatId: number, toUserId: number) => {
-		confirm({
-			title: "Delete Message",
-			body: "Are you sure you want to delete this message?",
-			actionButton: "Delete",
-			cancelButton: "Cancel",
-		}).then(async () => {
+	const onDelete = useCallback(
+		(chatId: number, toUserId: number) => {
+			confirm({
+				title: "Delete Message",
+				body: "Are you sure you want to delete this message?",
+				actionButton: "Delete",
+				cancelButton: "Cancel",
+			}).then(async () => {
+				// ❗ STOMP GUARD
+				if (!client || !client.connected) {
+					console.warn("STOMP is not connected");
+					return;
+				}
 
-			// ❗ STOMP GUARD
-			if (!client || !client.connected) {
-				console.warn("STOMP is not connected");
-				return;
-			}
+				const cachedData = await hasCachedChat(chatId);
 
-			const cachedData = await hasCachedChat(chatId);
+				if (cachedData?.messages) {
+					cachedData.messages.filter((item) => item.chatId !== chatId);
+				}
 
-			if (cachedData?.messages) {
-				cachedData.messages.filter(
-					item => item.chatId !== chatId
-				);
-			}
+				// DELETE MESSAGE
+				client.publish({
+					destination: "/addOrReadMessage",
+					body: JSON.stringify({
+						id: chatId,
+						chatStatus: ChatActionsEnum.DELETED,
+					}),
+				});
 
-			// DELETE MESSAGE
-			client.publish({
-				destination: "/addOrReadMessage",
-				body: JSON.stringify({
-					id: chatId,
-					chatStatus: ChatActionsEnum.DELETED,
-				}),
+				// REFRESH CHAT LIST
+				client.publish({
+					destination: "/chat/list",
+					body: JSON.stringify({ page: 1, size: 30 }),
+				});
+
+				// REFRESH MESSAGE LIST
+				client.publish({
+					destination: "/message/list",
+					body: JSON.stringify({
+						toUserId,
+						page: 1,
+						size: 30,
+					}),
+				});
+				removeMessage(chatId);
+				setStatus("DELETE");
+				toast.error("Message deleted");
 			});
-
-			// REFRESH CHAT LIST
-			client.publish({
-				destination: "/chat/list",
-				body: JSON.stringify({ page: 1, size: 30 }),
-			});
-
-			// REFRESH MESSAGE LIST
-			client.publish({
-				destination: "/message/list",
-				body: JSON.stringify({
-					toUserId,
-					page: 1,
-					size: 30,
-				}),
-			});
-			removeMessage(chatId);
-			setStatus("DELETE")
-			toast.error("Message deleted");
-		});
-	}, [client]);
+		},
+		[client],
+	);
 
 	const onSendMessage = (message: string) => {
 		if (!message.trim()) return;
@@ -127,13 +132,13 @@ export function ChatArea({
 			destination: "/chat/list",
 			body: JSON.stringify({ page: 1, size: 30 }),
 		});
-		clearReplyMessage()
-		onReadLastMessage(messagesData)
+		clearReplyMessage();
+		onReadLastMessage(messagesData);
 	};
 
 	const onReadLastMessage = (list: MessageType[]) => {
 		if (!connected) return;
-		const lastMessage = list[list.length - 1]
+		const lastMessage = list[list.length - 1];
 		if (lastMessage?.fromUserId === conversationItem?.id) return;
 
 		const readMessage = { ...lastMessage, status: "READ" };
@@ -141,14 +146,14 @@ export function ChatArea({
 		const messageContent = JSON.stringify({
 			id: readMessage?.chatId,
 			chatStatus: readMessage?.status,
-			type: readMessage?.type
+			type: readMessage?.type,
 		});
 
 		console.log(lastMessage);
 
 		client?.publish({ destination: `/addOrReadMessage`, body: messageContent });
-		updateMessage(readMessage)
-		setStatus("READ")
+		updateMessage(readMessage);
+		setStatus("READ");
 	};
 
 	useEffect(() => {
@@ -156,9 +161,8 @@ export function ChatArea({
 
 		bottomRef.current.scroll({
 			top: bottomRef.current.scrollHeight + 100,
-			behavior: "smooth"
-		})
-
+			behavior: "smooth",
+		});
 	}, [messagesData]);
 
 	const groupedMessages = useMemo(() => {
@@ -236,7 +240,6 @@ export function ChatArea({
 							>
 								<div
 									className="sticky top-2 z-10 inline-flex justify-center"
-
 								>
 									<button type="button" onClick={() => scrollToExactlyDate(message?.date)} className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full cursor-pointer">
 										{message?.date}
@@ -267,15 +270,25 @@ export function ChatArea({
 									}
 								</div>
 							</div>
-						))
-					}
+							<div className="space-y-2">
+											onDelete={onDelete}
+											id={message.chatId}
+											fromUserId={message.fromUserId}
+											toUserId={message.toUserId}
+											message={message}
+										/>
+									</div>
+						))}
 				</div>
 			</div>
-
-			{/* Input Area */}
-			<div className="shrink-0">
-				<ChatInput onSendMessage={onSendMessage} />
-			</div>
+					))}
 		</div>
+			</div >
+
+		{/* Input Area */ }
+		< div className = "shrink-0" >
+			<ChatInput onSendMessage={onSendMessage} />
+			</div >
+		</div >
 	);
 }

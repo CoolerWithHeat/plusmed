@@ -24,12 +24,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea"; // Assuming you have a Textarea component
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { cn } from "@/lib/utils";
+import { useMessangerStore } from "@/stores/messanger-store";
+import { useMessengerStore } from "@/stores/messenger-store";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { useMessengerStore } from "@/stores/messenger-store";
-import { useMessangerStore } from "@/stores/messanger-store";
 
 interface MessageBubbleProps {
 	content?: string;
@@ -83,8 +83,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 	const currentUserId = Number(user?.id);
 	const isSent = Number(fromUserId) === currentUserId;
 
-
-	const { client } = useStompSocket()
+	const { client } = useStompSocket();
 
 	const handleCopy = () => {
 		if (content) {
@@ -93,11 +92,11 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 		}
 	};
 
-	const { setStatus, } = useMessengerStore()
+	const { setStatus } = useMessengerStore();
 
 	const handleReply = useCallback(() => {
-		setReplyMessage(message)
-	}, [])
+		setReplyMessage(message);
+	}, []);
 
 	const handleDelete = (chatId: number, toUserId: number) => {
 		onDelete?.(chatId, toUserId);
@@ -130,7 +129,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 				type: message.type,
 			});
 
-			client.publish({ destination: `/addOrReadMessage`, body: editContent })
+			client.publish({ destination: `/addOrReadMessage`, body: editContent });
 
 			setIsSaving(true);
 
@@ -142,7 +141,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 			toast.error("Failed to update message");
 			console.error("Error updating message:", error);
 		} finally {
-			setStatus("UPDATE")
+			setStatus("UPDATE");
 			setIsSaving(false);
 		}
 	};
@@ -182,7 +181,14 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 									// isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{/* {isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary-foreground" />
@@ -207,7 +213,14 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 									isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary" />
@@ -231,7 +244,14 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 									isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary-foreground" />
@@ -375,83 +395,86 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 									{renderContent()}
 
 									{/* Images */}
-									{images && images.length > 0 && (
-										<div
-											className={cn("grid gap-2 mt-3", images.length > 1 && "grid-cols-2")}
-										>
-											{images.map((img, idx) => (
-												<img
-													key={idx}
-													src={img}
-													alt="Attachment"
-													className="rounded-lg w-full h-32 object-cover cursor-pointer hover:opacity-90 transition-opacity"
-													onClick={() => window.open(img, "_blank")}
-												/>
-											))}
-										</div>
-									)}
+									{
+										images && images.length > 0 && (
+											<div
+												className={cn("grid gap-2 mt-3", images.length > 1 && "grid-cols-2")}
+											>
+												{images.map((img, idx) => (
+													<img
+														key={idx}
+														src={img}
+														alt="Attachment"
+														className="rounded-lg w-full h-32 object-cover cursor-pointer hover:opacity-90 transition-opacity"
+														onClick={() => window.open(img, "_blank")}
+													/>
+												))}
+											</div>
+										)
+									}
 
 									{/* Audio player */}
-									{isAudio && (
-										<div className="flex items-center gap-3 min-w-[200px] mt-2">
-											<button
-												type="button"
-												onClick={() => setIsPlaying(!isPlaying)}
-												className={cn(
-													"h-8 w-8 rounded-full flex items-center justify-center shrink-0 transition-colors",
-													isSent
-														? "bg-primary-foreground/20 hover:bg-primary-foreground/30"
-														: "bg-primary/20 hover:bg-primary/30",
-												)}
-											>
-												{isPlaying ? (
-													<Pause
-														className={cn(
-															"h-4 w-4",
-															isSent ? "text-primary-foreground" : "text-primary",
-														)}
-													/>
-												) : (
-													<Play
-														className={cn(
-															"h-4 w-4 ml-0.5",
-															isSent ? "text-primary-foreground" : "text-primary",
-														)}
-													/>
-												)}
-											</button>
-											<div className="flex-1">
-												<Slider
-													value={audioProgress}
-													onValueChange={setAudioProgress}
-													max={100}
-													step={1}
+									{
+										isAudio && (
+											<div className="flex items-center gap-3 min-w-[200px] mt-2">
+												<button
+													type="button"
+													onClick={() => setIsPlaying(!isPlaying)}
 													className={cn(
-														"w-full",
+														"h-8 w-8 rounded-full flex items-center justify-center shrink-0 transition-colors",
 														isSent
-															? "[&_[role=slider]]:bg-primary-foreground [&_.bg-primary]:bg-primary-foreground"
-															: "",
+															? "bg-primary-foreground/20 hover:bg-primary-foreground/30"
+															: "bg-primary/20 hover:bg-primary/30",
 													)}
-												/>
+												>
+													{isPlaying ? (
+														<Pause
+															className={cn(
+																"h-4 w-4",
+																isSent ? "text-primary-foreground" : "text-primary",
+															)}
+														/>
+													) : (
+														<Play
+															className={cn(
+																"h-4 w-4 ml-0.5",
+																isSent ? "text-primary-foreground" : "text-primary",
+															)}
+														/>
+													)}
+												</button>
+												<div className="flex-1">
+													<Slider
+														value={audioProgress}
+														onValueChange={setAudioProgress}
+														max={100}
+														step={1}
+														className={cn(
+															"w-full",
+															isSent
+																? "[&_[role=slider]]:bg-primary-foreground [&_.bg-primary]:bg-primary-foreground"
+																: "",
+														)}
+													/>
+												</div>
+												<span
+													className={cn(
+														"text-xs shrink-0",
+														isSent ? "text-primary-foreground/80" : "text-muted-foreground",
+													)}
+												>
+													{audioDuration}
+												</span>
 											</div>
-											<span
-												className={cn(
-													"text-xs shrink-0",
-													isSent ? "text-primary-foreground/80" : "text-muted-foreground",
-												)}
-											>
-												{audioDuration}
-											</span>
-										</div>
-									)}
+										)
+									}
 								</>
 							)}
-						</div>
+						</div >
 
 						{/* Actions for sent messages */}
-
-					</div>
-				</div>
+					</div >
+				</div >
 				{isSent && !isEditing && (
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
@@ -496,8 +519,8 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>((pro
 						</DropdownMenuContent>
 					</DropdownMenu>
 				)}
-			</div>
-		</div>
+			</div >
+		</div >
 	);
 }
 )

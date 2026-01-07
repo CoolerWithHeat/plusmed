@@ -30,7 +30,8 @@ export default function TreatmentByLetter() {
 
 			<div className="space-y-4">
 				<h1 className="text-2xl font-bold">
-					{t("landing-parts.treatment.treatment-on-letter") || " на букву"} &quot;{letter}&quot;
+					{t("landing-parts.treatment.treatment-on-letter") || " на букву"} &quot;
+					{letter}&quot;
 				</h1>
 
 				{isLoading && <FullScreenLoader />}

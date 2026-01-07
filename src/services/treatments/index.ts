@@ -1,7 +1,12 @@
 // src/services/treatments/index.ts
 import { useQuery } from "@tanstack/react-query";
+import type {
+	Alphabet,
+	TreatmentLink,
+	TreatmentSlugInfo,
+	TreatmentsList,
+} from "@/types/treatments";
 import { apiConfig } from "../axios";
-import type { Alphabet, TreatmentsList, TreatmentSlugInfo, TreatmentLink } from "@/types/treatments";
 
 // Re-export types for convenience
 export type { Alphabet, TreatmentsList, TreatmentSlugInfo, TreatmentLink };
@@ -133,9 +138,7 @@ export class TreatmentsService {
 		});
 	}
 
-	public static async fetchDoctorsByTreatments(
-		params: TreatmentDoctorsParams
-	) {
+	public static async fetchDoctorsByTreatments(params: TreatmentDoctorsParams) {
 		const payload = {
 			page: params.page,
 			pageSize: params.pageSize,
@@ -149,7 +152,6 @@ export class TreatmentsService {
 		return response.data?.data ?? response.data;
 	}
 
-
 	public useFetchDoctorsByTreatments(params: TreatmentDoctorsParams) {
 		return useQuery({
 			queryKey: ["doctors-by-treatment", params.slugList, params.page],
@@ -158,5 +160,4 @@ export class TreatmentsService {
 			staleTime: 5 * 60 * 1000,
 		});
 	}
-
 }

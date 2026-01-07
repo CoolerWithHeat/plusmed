@@ -172,7 +172,12 @@ const CreateDocumentCredenza = ({
 								)}
 							/>
 							<div className="absolute w-full bottom-0 flex flex-col space-y-2">
-								<Button onClick={onReset} className="py-4" variant={"outline"} type="reset">
+								<Button
+									onClick={onReset}
+									className="py-4"
+									variant={"outline"}
+									type="reset"
+								>
 									{t("dashboard.myDocuments.reset")}
 								</Button>
 								<Button

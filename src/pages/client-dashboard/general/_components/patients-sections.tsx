@@ -20,7 +20,7 @@ export default function PatientsSection({
 		auth: { user },
 	} = useAuthStore();
 	const navigate = useNavigate();
-	
+
 	if (isLoading) {
 		return (
 			<div className="relative">
