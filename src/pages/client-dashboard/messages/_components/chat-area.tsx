@@ -40,6 +40,7 @@ export function ChatArea({
 		replyMessage,
 		clearReplyMessage,
 		updateMessage,
+		setReplyId
 	} = useMessangerStore();
 
 	const initials =
@@ -270,25 +271,14 @@ export function ChatArea({
 									}
 								</div>
 							</div>
-							<div className="space-y-2">
-											onDelete={onDelete}
-											id={message.chatId}
-											fromUserId={message.fromUserId}
-											toUserId={message.toUserId}
-											message={message}
-										/>
-									</div>
 						))}
 				</div>
 			</div>
-					))}
-		</div>
-			</div >
 
-		{/* Input Area */ }
-		< div className = "shrink-0" >
-			<ChatInput onSendMessage={onSendMessage} />
-			</div >
-		</div >
+			{/* Input Area */}
+			<div className="shrink-0">
+				<ChatInput onSendMessage={onSendMessage} />
+			</div>
+		</div>
 	);
 }
