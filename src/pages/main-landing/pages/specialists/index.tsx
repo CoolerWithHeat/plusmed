@@ -182,18 +182,6 @@ const Specialists = () => {
     addQueryParams({ name: undefined });
   }
 
-  const handleChat = (id: number) => {
-    if (!isAuthenticated) {
-      setShowAuthModal(true);
-      return;
-    }
-
-    navigate({
-      pathname: "/dashboard/messages",
-      search: `?doctorId=${id}`,
-    });
-  };
-
   const handleCall = (id: number) => {
     if (!isAuthenticated) {
       setShowAuthModal(true);
@@ -464,8 +452,9 @@ const Specialists = () => {
               <ExpertCard
                 key={expert.id}
                 actions={{
-                  onChat: handleChat,
-                  onCall: handleCall,
+                  onChat: (id) =>
+                    navigate(`/dashboard/messages?doctorId=${id}`),
+                  onCall: (id) => handleCall(id),
                 }}
                 onClick={() => navigate(`/specialists/${expert.id}`)}
                 className="border border-[rgba(0, 13, 36, 0.1)]"

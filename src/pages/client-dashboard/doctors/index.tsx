@@ -35,7 +35,6 @@ export default function DoctorsPage() {
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
     useState<boolean>(false);
-
   const { queryParams } = useQueryParamUtils();
 
   const filters = useMemo(

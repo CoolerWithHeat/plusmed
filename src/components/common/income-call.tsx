@@ -159,11 +159,13 @@ export default function IncomeCall() {
   }
 
   function handleAcceptCall() {
+    // Stop audio
     if (callAudioRef.current) {
       callAudioRef.current.pause();
       callAudioRef.current.currentTime = 0;
     }
 
+    // Send accepted call notification
     if (!client || !currentCall) return;
 
     const endPoint = currentCall?.encounterUrl
@@ -183,9 +185,11 @@ export default function IncomeCall() {
       body: content,
     });
 
+    // Close the income call modal
     setIsCalling(false);
   }
 
+  // Only render when isCalling is true
   if (!isCalling) return null;
 
   return (
