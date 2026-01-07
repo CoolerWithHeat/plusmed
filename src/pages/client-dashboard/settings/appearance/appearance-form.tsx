@@ -3,6 +3,7 @@ import { ChevronDownIcon } from "@radix-ui/react-icons";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -20,6 +21,14 @@ import { cn } from "@/lib/utils";
 import { useFont } from "@/providers/font-provider";
 import { useTheme } from "@/providers/theme-provider";
 
+/* ===============================
+   CONSTANT
+================================ */
+const PREVIEW_HEIGHT = "min-h-[180px]";
+
+/* ===============================
+   SCHEMA
+================================ */
 const appearanceFormSchema = z.object({
   theme: z.enum(["light", "dark", "system"]),
   font: z.enum(fonts),
@@ -27,12 +36,14 @@ const appearanceFormSchema = z.object({
 
 type AppearanceFormValues = z.infer<typeof appearanceFormSchema>;
 
+/* ===============================
+   COMPONENT
+================================ */
 export function AppearanceForm() {
   const { t } = useTranslation();
   const { font, setFont } = useFont();
   const { theme, setTheme } = useTheme();
 
-  // This can come from your database or API.
   const defaultValues: Partial<AppearanceFormValues> = {
     theme: theme as "light" | "dark" | "system",
     font,
@@ -46,13 +57,12 @@ export function AppearanceForm() {
   function onSubmit(data: AppearanceFormValues) {
     if (data.font !== font) setFont(data.font);
     if (data.theme !== theme) setTheme(data.theme);
-
-    console.log(data);
   }
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        {/* ================= FONT ================= */}
         <FormField
           control={form.control}
           name="font"
@@ -61,15 +71,16 @@ export function AppearanceForm() {
               <FormLabel>
                 {t("dashboard.linkedDevices.appearance.font.label")}
               </FormLabel>
+
               <div className="relative w-max">
                 <FormControl>
                   <select
+                    {...field}
                     className={cn(
                       buttonVariants({ variant: "outline" }),
                       "w-[200px] appearance-none font-normal capitalize",
                       "dark:bg-background dark:hover:bg-background"
                     )}
-                    {...field}
                   >
                     {fonts.map((font) => (
                       <option key={font} value={font}>
@@ -80,6 +91,7 @@ export function AppearanceForm() {
                 </FormControl>
                 <ChevronDownIcon className="absolute end-3 top-2.5 h-4 w-4 opacity-50" />
               </div>
+
               <FormDescription className="font-manrope">
                 {t("dashboard.linkedDevices.appearance.font.description")}
               </FormDescription>
@@ -87,6 +99,8 @@ export function AppearanceForm() {
             </FormItem>
           )}
         />
+
+        {/* ================= THEME ================= */}
         <FormField
           control={form.control}
           name="theme"
@@ -95,25 +109,36 @@ export function AppearanceForm() {
               <FormLabel>
                 {t("dashboard.linkedDevices.appearance.theme.label")}
               </FormLabel>
+
               <FormDescription>
                 {t("dashboard.linkedDevices.appearance.theme.description")}
               </FormDescription>
+
               <FormMessage />
+
               <RadioGroup
                 onValueChange={field.onChange}
                 defaultValue={field.value}
                 className="grid grid-cols-3 gap-6 pt-2"
               >
+                {/* ============ LIGHT ============ */}
                 <FormItem>
-                  <div className="text-start font-normal text-sm mb-2">
+                  <div className="mb-2 text-sm font-medium">
                     {t("dashboard.linkedDevices.appearance.theme.light")}
                   </div>
+
                   <FormLabel className="[&:has([data-state=checked])>div]:border-primary cursor-pointer">
                     <FormControl>
                       <RadioGroupItem value="light" className="sr-only" />
                     </FormControl>
-                    <div className="items-center rounded-md border-2 border-muted p-1 hover:border-accent transition-colors">
-                      <div className="space-y-2 rounded-sm bg-[#ecedef] p-2">
+
+                    <div
+                      className={cn(
+                        "rounded-md border-2 border-muted p-1 transition-colors hover:border-accent h-full",
+                        PREVIEW_HEIGHT
+                      )}
+                    >
+                      <div className="space-y-2 rounded-sm bg-[#ecedef] p-2 h-full">
                         <div className="space-y-2 rounded-md bg-white p-2 shadow-sm">
                           <div className="h-2 w-[80px] rounded-lg bg-[#ecedef]" />
                           <div className="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
@@ -130,16 +155,25 @@ export function AppearanceForm() {
                     </div>
                   </FormLabel>
                 </FormItem>
+
+                {/* ============ DARK ============ */}
                 <FormItem>
-                  <div className="text-start font-normal text-sm mb-2">
+                  <div className="mb-2 text-sm font-medium">
                     {t("dashboard.linkedDevices.appearance.theme.dark")}
                   </div>
+
                   <FormLabel className="[&:has([data-state=checked])>div]:border-primary cursor-pointer">
                     <FormControl>
                       <RadioGroupItem value="dark" className="sr-only" />
                     </FormControl>
-                    <div className="items-center rounded-md border-2 border-muted p-1 hover:border-accent transition-colors">
-                      <div className="space-y-2 rounded-sm bg-slate-950 p-2">
+
+                    <div
+                      className={cn(
+                        "rounded-md border-2 border-muted p-1 transition-colors hover:border-accent h-full",
+                        PREVIEW_HEIGHT
+                      )}
+                    >
+                      <div className="space-y-2 rounded-sm bg-slate-950 p-2 h-full">
                         <div className="space-y-2 rounded-md bg-slate-800 p-2 shadow-sm">
                           <div className="h-2 w-[80px] rounded-lg bg-slate-400" />
                           <div className="h-2 w-[100px] rounded-lg bg-slate-400" />
@@ -156,16 +190,25 @@ export function AppearanceForm() {
                     </div>
                   </FormLabel>
                 </FormItem>
+
+                {/* ============ SYSTEM ============ */}
                 <FormItem>
-                  <div className="text-start font-normal text-sm mb-2">
+                  <div className="mb-2 text-sm font-medium">
                     {t("dashboard.linkedDevices.appearance.theme.system")}
                   </div>
+
                   <FormLabel className="[&:has([data-state=checked])>div]:border-primary cursor-pointer">
                     <FormControl>
                       <RadioGroupItem value="system" className="sr-only" />
                     </FormControl>
-                    <div className="items-center rounded-md border-2 border-muted p-1 hover:border-accent transition-colors">
-                      <div className="space-y-2 rounded-sm bg-gradient-to-r from-[#ecedef] from-50% to-slate-950 to-50% p-2">
+
+                    <div
+                      className={cn(
+                        "rounded-md border-2 border-muted p-1 transition-colors hover:border-accent h-full",
+                        PREVIEW_HEIGHT
+                      )}
+                    >
+                      <div className="space-y-2 rounded-sm bg-gradient-to-r from-[#ecedef] from-50% to-slate-950 to-50% p-2 h-full">
                         <div className="flex gap-1">
                           <div className="flex-1 space-y-2 rounded-md bg-white p-2 shadow-sm">
                             <div className="h-2 w-[80px] rounded-lg bg-[#ecedef]" />
