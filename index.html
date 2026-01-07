@@ -1,27 +1,31 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>PlusMed</title>
+  </head>
 
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
-  <title>PlusMed</title>
-</head>
-
-<body>
-  <div id="root"></div>
-  <div id="qr-code-svg"></div>
-  <script type="module" src="/src/main.tsx"></script>
-  <script>
-    var global = window;
-  </script>
-  <script src="https://unpkg.com/react-scan/dist/install-hook.global.js"></script>
-  <script src="https://unpkg.com/react-scan/dist/auto.global.js"></script>
-  <script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
-</body>
-
+  <body>
+    <div id="root"></div>
+    <div id="qr-code-svg"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      var global = window;
+    </script>
+    <script src="https://unpkg.com/react-scan/dist/install-hook.global.js"></script>
+    <script src="https://unpkg.com/react-scan/dist/auto.global.js"></script>
+    <script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+  </body>
 </html>
