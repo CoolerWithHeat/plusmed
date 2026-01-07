@@ -1,9 +1,11 @@
+import { Share1Icon } from "@radix-ui/react-icons";
 import { LogOutIcon, Settings } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
 import { useLocation, useNavigate } from "react-router-dom";
 import DashboardGeneralIcon from "@/components/icons/dashboard/general";
+import { QRCodeShare } from "@/components/share-qrcode";
 import { SignOutDialog } from "@/components/sign-out-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -16,18 +18,16 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
-import { useAuthStore } from "../../../stores/auth-store";
-import { Share1Icon } from "@radix-ui/react-icons";
 import { useQrShare } from "@/hooks/use-qrshare";
-import { QRCodeShare } from "@/components/share-qrcode";
+import { cn } from "@/lib/utils";
 import type { UserInfo } from "@/types/auth-user";
+import { useAuthStore } from "../../../stores/auth-store";
 
 export function UserMenu() {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const location = useLocation();
-	const { setShareUserInfo, shareUserInfo } = useQrShare()
+	const { setShareUserInfo, shareUserInfo } = useQrShare();
 	const [signOutOpen, setSignOutOpen] = React.useState(false);
 	const user = useAuthStore((state) => state.auth.user);
 	const userName = user?.fullName || t("common.user");
@@ -96,7 +96,6 @@ export function UserMenu() {
 							className={cn(
 								"rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 group",
 								location.pathname === "/dashboard/general"
-
 									? "bg-primary text-white hover:bg-primary hover:text-white focus:bg-primary focus:text-white"
 									: "text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-primary/5 dark:hover:bg-primary/10 focus:bg-primary/5 dark:focus:bg-primary/10 focus:text-primary dark:focus:text-primary",
 							)}
@@ -144,7 +143,11 @@ export function UserMenu() {
 						onClick={() => setSignOutOpen(true)}
 						className="rounded-xl px-3 py-2 cursor-pointer transition-all duration-200 text-red-600 hover:bg-destructive hover:text-white focus:bg-destructive focus:text-white dark:text-red-400 dark:hover:bg-destructive/60 dark:hover:text-white dark:focus:bg-destructive/60 dark:focus:text-white group"
 					>
-						<LogOutIcon width={18} height={18} className="text-red-600 dark:text-red-400 group-hover:text-white dark:group-hover:text-white" />
+						<LogOutIcon
+							width={18}
+							height={18}
+							className="text-red-600 dark:text-red-400 group-hover:text-white dark:group-hover:text-white"
+						/>
 						<span className="font-medium text-sm">{t("common.signOut")}</span>
 					</DropdownMenuItem>
 				</DropdownMenuContent>

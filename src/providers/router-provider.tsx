@@ -1,3 +1,5 @@
+import { useEffect, useMemo } from "react";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import ScrollToTop from "@/components/scroll-to-top";
 import NotFoundError from "@/pages/errors/not-found-error";
 import { ErrorBoundaryLayout } from "@/providers/error-boundary-layout";
@@ -6,8 +8,6 @@ import { applicationRoutes } from "@/routes/routes";
 import { useAuthStore } from "@/stores/auth-store";
 import { renderRoutes } from "@/utils/auth/route-renderer";
 import { checkingRoutesByRoute } from "@/utils/checking-route-by-role";
-import { useEffect, useMemo } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import type { UserRole } from "../config/configure-route";
 import { ClientFetcherEnum } from "../enums/client-fetcher-type";
 import { AuthCheck } from "../services/auth/check";

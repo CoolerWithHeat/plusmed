@@ -1,9 +1,9 @@
+import { Route } from "react-router-dom";
 import AuthLayout from "@/components/layout/auth";
 import DashboardLayout from "@/components/layout/main-dashboard";
 import MainLandingLayout from "@/components/layout/main-landing";
 import type { RouteConfig } from "@/config/configure-route";
 import { PrivateRoute } from "@/routes/private-route";
-import { Route } from "react-router-dom";
 
 export function renderRoutes(routes: RouteConfig[]) {
 	return routes?.map((route) => {

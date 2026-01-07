@@ -52,7 +52,7 @@ export const PatientGeneral = () => {
 	} = useTimeSlotAvailability({ doctorId: `${5559}` });
 
 	const { data, mutateAsync } = useGetPatientAppointment();
-	
+
 	useEffect(() => {
 		mutateAsync({ page: "1", size: "10" });
 	}, []);

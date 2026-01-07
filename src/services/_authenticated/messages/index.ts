@@ -45,7 +45,7 @@ export class MessagesService {
 			queryKey: ["get-messages", params],
 			queryFn: () => MessagesService.getAllMessages(params),
 			refetchInterval: 1000,
-    		refetchIntervalInBackground: true,
+			refetchIntervalInBackground: true,
 		});
 	}
 

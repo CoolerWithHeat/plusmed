@@ -7,7 +7,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import type { TreatmentsList, TreatmentLink } from "@/services/treatments";
+import type { TreatmentLink, TreatmentsList } from "@/services/treatments";
 
 interface CommonToggleProps {
 	list: TreatmentsList[];
@@ -90,7 +90,9 @@ export default function CommonToggle({
 														</button>
 													</TooltipTrigger>
 													<TooltipContent>
-														<p>{t("landing-parts.treatment.open-button") || "Показать больше"}</p>
+														<p>
+															{t("landing-parts.treatment.open-button") || "Показать больше"}
+														</p>
 													</TooltipContent>
 												</Tooltip>
 												<span>({links.length - VISIBLE_LINKS_COUNT})</span>
