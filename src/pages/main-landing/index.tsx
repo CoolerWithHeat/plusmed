@@ -6,13 +6,13 @@ import OnlineAdvice from "./_components/online-advice";
 import SymptomsSection from "./_components/symptoms";
 
 export default function MainLanding() {
-	return (
-		<PageWrapper className="flex flex-col space-y-10 overflow-hidden">
-			<Hero />
-			<SymptomsSection />
-			<OnlineAdvice />
-			<ExpandableChatUsage />
-			<FaqSection />
-		</PageWrapper>
-	);
+  return (
+    <PageWrapper className="flex flex-col space-y-10 overflow-hidden">
+      <Hero />
+      <SymptomsSection />
+      <OnlineAdvice />
+      <ExpandableChatUsage />
+      <FaqSection />
+    </PageWrapper>
+  );
 }
