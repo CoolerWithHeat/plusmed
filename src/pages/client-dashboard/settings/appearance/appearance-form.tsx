@@ -21,14 +21,8 @@ import { cn } from "@/lib/utils";
 import { useFont } from "@/providers/font-provider";
 import { useTheme } from "@/providers/theme-provider";
 
-/* ===============================
-   CONSTANT
-================================ */
 const PREVIEW_HEIGHT = "min-h-[180px]";
 
-/* ===============================
-   SCHEMA
-================================ */
 const appearanceFormSchema = z.object({
   theme: z.enum(["light", "dark", "system"]),
   font: z.enum(fonts),
@@ -36,9 +30,6 @@ const appearanceFormSchema = z.object({
 
 type AppearanceFormValues = z.infer<typeof appearanceFormSchema>;
 
-/* ===============================
-   COMPONENT
-================================ */
 export function AppearanceForm() {
   const { t } = useTranslation();
   const { font, setFont } = useFont();
@@ -62,7 +53,6 @@ export function AppearanceForm() {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-        {/* ================= FONT ================= */}
         <FormField
           control={form.control}
           name="font"
@@ -100,7 +90,6 @@ export function AppearanceForm() {
           )}
         />
 
-        {/* ================= THEME ================= */}
         <FormField
           control={form.control}
           name="theme"
@@ -121,7 +110,6 @@ export function AppearanceForm() {
                 defaultValue={field.value}
                 className="grid grid-cols-3 gap-6 pt-2"
               >
-                {/* ============ LIGHT ============ */}
                 <FormItem>
                   <div className="mb-2 text-sm font-medium">
                     {t("dashboard.linkedDevices.appearance.theme.light")}
@@ -156,7 +144,6 @@ export function AppearanceForm() {
                   </FormLabel>
                 </FormItem>
 
-                {/* ============ DARK ============ */}
                 <FormItem>
                   <div className="mb-2 text-sm font-medium">
                     {t("dashboard.linkedDevices.appearance.theme.dark")}
@@ -191,7 +178,6 @@ export function AppearanceForm() {
                   </FormLabel>
                 </FormItem>
 
-                {/* ============ SYSTEM ============ */}
                 <FormItem>
                   <div className="mb-2 text-sm font-medium">
                     {t("dashboard.linkedDevices.appearance.theme.system")}
@@ -237,7 +223,6 @@ export function AppearanceForm() {
             </FormItem>
           )}
         />
-
         <Button type="submit">
           {t("dashboard.linkedDevices.appearance.submit")}
         </Button>

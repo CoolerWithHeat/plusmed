@@ -44,6 +44,12 @@
     "available-slots": "Mavjud slotlar",
     "click-to-remove": "Bu slotni o'chirish uchun bosing",
     "click-to-add": "Bu slotni qo'shish uchun bosing",
+    "legend": {
+      "active": "Faol",
+      "adding": "Qo'shilmoqda",
+      "removing": "O'chirilmoqda",
+      "inactive": "Nofaol"
+    },
     "total-slots": "Jami slotlar",
     "available": "Mavjud",
     "pending-changes": "Kutilayotgan o'zgarishlar",
