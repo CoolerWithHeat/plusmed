@@ -44,6 +44,12 @@
     "available-slots": "Available Slots",
     "click-to-remove": "Click to remove this slot",
     "click-to-add": "Click to add this slot",
+    "legend": {
+      "active": "Active",
+      "adding": "Adding",
+      "removing": "Removing",
+      "inactive": "Inactive"
+    },
     "total-slots": "Total Slots",
     "available": "Available",
     "pending-changes": "Pending Changes",
@@ -1314,8 +1320,8 @@
         "description": "Enter the amount you want to withdraw",
         "amountLabel": "Amount",
         "amountPlaceholder": "Enter amount",
-        "minimumInfo": "Minimum amount: {minimum} UZS",
-        "minimumError": "Minimum withdrawal amount is {minimum} UZS",
+        "minimumInfo": "Minimum amount: 200000 UZS",
+        "minimumError": "Minimum withdrawal amount is 200000 UZS",
         "insufficientFunds": "Insufficient funds for withdrawal",
         "submitButton": "Submit Request",
         "processing": "Processing...",
