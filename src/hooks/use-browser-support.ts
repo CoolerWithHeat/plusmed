@@ -1,5 +1,6 @@
 /** biome-ignore-all lint/suspicious/useIterableCallbackReturn: <explanation> */
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export const useCheckBrowserSupport = () => {
 	const [isBrowserSupported, setIsBrowserSupported] = useState<boolean | null>(
@@ -7,14 +8,14 @@ export const useCheckBrowserSupport = () => {
 	);
 	const [isChecking, setIsChecking] = useState(false);
 	const [error, setError] = useState<string | null>(null);
-
+	const {t} = useTranslation("errors.browser-check-support");
 	const checkBrowserSupport = useCallback(async (): Promise<boolean> => {
 		setIsChecking(true);
 		setError(null);
 
 		// Check basic media devices support
 		if (!("mediaDevices" in navigator)) {
-			const errorMsg = "Browser does not support media devices.";
+			const errorMsg = t("browser_not_support_media");
 			setError(errorMsg);
 			setIsBrowserSupported(false);
 			setIsChecking(false);
@@ -22,7 +23,7 @@ export const useCheckBrowserSupport = () => {
 		}
 
 		if (!("getUserMedia" in navigator.mediaDevices)) {
-			const errorMsg = "Browser does not support getUserMedia API.";
+			const errorMsg = t("browser_not_support_getUserMedia");
 			setError(errorMsg);
 			setIsBrowserSupported(false);
 			setIsChecking(false);
@@ -36,7 +37,7 @@ export const useCheckBrowserSupport = () => {
 			const hasVideoInput = devices.some((device) => device.kind === "videoinput");
 
 			if (!hasAudioInput && !hasVideoInput) {
-				const errorMsg = "No audio or video input devices found.";
+				const errorMsg = t("no_audio_or_video_input_devices");
 				setError(errorMsg);
 				setIsBrowserSupported(false);
 				setIsChecking(false);
@@ -73,20 +74,20 @@ export const useCheckBrowserSupport = () => {
 				error.name === "DevicesNotFoundError"
 			) {
 				errorMsg =
-					"No camera or microphone found. Please connect a device and try again.";
+					t("no_camera_or_microphone_found");
 			} else if (
 				error.name === "NotAllowedError" ||
 				error.name === "PermissionDeniedError"
 			) {
 				errorMsg =
-					"Permission denied. Please allow camera and microphone access to use video calls.";
+					t("permission_denied");
 			} else if (
 				error.name === "NotReadableError" ||
 				error.name === "TrackStartError"
 			) {
-				errorMsg = "Camera or microphone is already in use by another application.";
+				errorMsg = t("camera_or_microphone_in_use");
 			} else if (error.name === "OverconstrainedError") {
-				errorMsg = "Cannot satisfy the requested video constraints.";
+				errorMsg = t("cannot_satisfy_video_constraints");
 			}
 
 			setError(errorMsg);

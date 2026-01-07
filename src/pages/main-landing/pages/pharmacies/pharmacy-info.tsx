@@ -39,9 +39,16 @@ export default function PharmacInfo({ pharmacy }: PharmacyInfoProps) {
 			{pharmacy?.phone && (
 				<>
 					<div className="border-t w-full"></div>
-					<h2 className="text-sm font-bold font-sans  flex gap-2">
+
+					<h2 className="text-sm font-bold font-sans flex gap-2">
 						{t("landing-parts.pharmacies-details.phone-number")}:
-						<span className="font-montserrat font-normal">{pharmacy.phone}</span>
+						<a
+							href={`tel:${pharmacy.phone.replace(/\s+/g, "")}`}
+							className="font-montserrat font-normal hover:underline"
+							aria-label={`Call ${pharmacy.phone}`}
+						>
+							{pharmacy.phone}
+						</a>
 					</h2>
 				</>
 			)}

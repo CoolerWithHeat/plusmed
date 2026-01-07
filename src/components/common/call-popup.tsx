@@ -12,6 +12,7 @@ import { cn } from "../../lib/utils";
 import type { Doctor } from "../../types/doctor";
 import { Button } from "../ui/button";
 import { useCallStartStore } from "./call-specialities/call-store";
+import { useTranslation } from "react-i18next";
 
 interface Props {
 	doctorInfo: Doctor;
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
+	const { t } = useTranslation();
 	const modalRef = useRef<HTMLDivElement>(null);
 	const [callStarted, setCallStarted] = useState(false);
 	const { setIsCalling, endCall, currentCall, isCalling } = useCallStartStore();
@@ -162,9 +164,9 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 						<VideoIcon className="h-5 w-5" />
 					</div>
 					<div>
-						<h3 className="font-medium">Video Call</h3>
+						<h3 className="font-medium">{t("call.startCall")}</h3>
 						<p className="text-sm text-primary-foreground/80">
-							{callStarted && "Connected"}
+							{callStarted && t("call.connected")}
 						</p>
 					</div>
 				</div>
@@ -175,7 +177,7 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 					onClick={onClose}
 				>
 					<XIcon className="h-4 w-4" />
-					<span className="sr-only">Close</span>
+					<span className="sr-only">{t("call.close")}</span>
 				</Button>
 			</div>
 
@@ -190,14 +192,14 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 						/>
 					</div>
 					<h4 className="text-lg font-semibold">
-						{doctorInfo.fullName || "Doctor"}
+						{doctorInfo.fullName || t("call.unknownDoctor")}
 					</h4>
 					<p className="text-sm text-muted-foreground mt-1">
-						{doctorInfo.speciality?.[0] || "General Physician"}
+						{doctorInfo.speciality?.[0] || t("call.generalPractitioner")}
 					</p>
 					{!callStarted && (
 						<p className="text-sm text-muted-foreground mt-2">
-							Ready to start video call
+							{t("call.readyToStartVideoCall")}
 						</p>
 					)}
 				</div>
@@ -213,7 +215,7 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 								size="icon"
 							>
 								<PhoneIcon className="h-6 w-6" />
-								<span className="sr-only">Start Call</span>
+								<span className="sr-only">{t("call.startCall")}</span>
 							</Button>
 						) : (
 							<Button
@@ -222,7 +224,7 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 								size="icon"
 							>
 								<PhoneIcon className="h-6 w-6 rotate-135" />
-								<span className="sr-only">End Call</span>
+								<span className="sr-only">{t("call.endCall")}</span>
 							</Button>
 						)}
 					</div>
@@ -230,8 +232,8 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
 
 				{/* Additional Info */}
 				<div className="mt-6 text-center text-xs text-muted-foreground">
-					<p>Drag the header to move this window</p>
-					<p>Click the X button to cancel the call</p>
+					<p>{t("call.dragHeaderToMove")}</p>
+					<p>{t("call.clickXButtonToCancelCall")}</p>
 				</div>
 			</div>
 		</div>

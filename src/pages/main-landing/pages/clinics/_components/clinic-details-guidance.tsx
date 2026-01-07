@@ -43,10 +43,18 @@ export default function ClinicDetailsGuidance({ clinic }: ClinicGuidanceProps) {
 
 			<div className="border-t w-full" />
 
-			<h2 className="text-sm font-bold font-sans">
-				{t("landing-parts.clinics-details.phone-number")}:
-				<span className="ml-1 font-montserrat font-normal">{clinic?.phone}</span>
-			</h2>
+			{clinic?.phone && (
+				<h2 className="text-sm font-bold font-sans">
+					{t("landing-parts.clinics-details.phone-number")}:
+					<a
+						href={`tel:${clinic.phone.replace(/\s+/g, "")}`}
+						className="ml-1 font-montserrat font-normal hover:underline"
+						aria-label={`Call ${clinic.phone}`}
+					>
+						{clinic.phone}
+					</a>
+				</h2>
+			)}
 		</div>
 	);
 }

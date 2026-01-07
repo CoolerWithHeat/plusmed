@@ -218,8 +218,8 @@ export default function IncomeCall() {
 						<VideoIcon className="h-5 w-5" />
 					</div>
 					<div>
-						<h3 className="font-medium">{t("Video Call")}</h3>
-						<p className="text-sm text-primary-foreground/80">{t("Incoming Call")}</p>
+						<h3 className="font-medium">{t("call.video-call")}</h3>
+						<p className="text-sm text-primary-foreground/80">{t("call.incoming-call")}</p>
 					</div>
 				</div>
 			</div>
@@ -228,7 +228,7 @@ export default function IncomeCall() {
 			<div className="p-4 bg-muted/50">
 				<div className="text-center mb-6">
 					<h4 className="text-lg font-semibold">
-						{currentCall?.callerName || "Doctor"}
+						{currentCall?.callerName || t("call.unknownDoctor")}
 					</h4>
 					<p className="text-sm text-muted-foreground mt-1">
 						{`${isValidPhoneNumber(currentCall?.mobileNumber as string) ? formatPhoneNumberIntl(currentCall?.mobileNumber as string) : currentCall?.mobileNumber}`}
@@ -245,7 +245,7 @@ export default function IncomeCall() {
 							size="icon"
 						>
 							<PhoneIcon className="h-6 w-6 rotate-135" />
-							<span className="sr-only">{t("Decline")}</span>
+							<span className="sr-only">{t("call.decline")}</span>
 						</Button>
 
 						<Button
@@ -254,15 +254,15 @@ export default function IncomeCall() {
 							size="icon"
 						>
 							<PhoneIcon className="h-6 w-6" />
-							<span className="sr-only">{t("Accept")}</span>
+							<span className="sr-only">{t("call.accept")}</span>
 						</Button>
 					</div>
 				</div>
 
 				{/* Additional Info */}
 				<div className="mt-6 text-center text-xs text-muted-foreground">
-					<p>{t("Drag the header to move this window")}</p>
-					<p>{t("Click the buttons to accept or decline the call")}</p>
+					<p>{t("call.dragHeaderToMove")}</p>
+					<p>{t("call.clickXButtonToCancelCall")}</p>
 				</div>
 			</div>
 		</div>
