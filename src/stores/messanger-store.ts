@@ -2,12 +2,13 @@ import { create } from "zustand";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
 
 interface MessangerState {
-	status: "SEND" | "DELETE" | "GET" | "UPDATE";
-	setStatus: (status: "SEND" | "DELETE" | "GET" | "UPDATE") => void;
+	status: "SEND" | "DELETE" | "GET" | "UPDATE" | "READ";
+	setStatus: (status: "SEND" | "DELETE" | "GET" | "UPDATE" | "READ") => void;
 
 	messages: MessageType[];
 	setMessages: (messages: MessageType[]) => void;
 	addMessage: (message: MessageType) => void;
+	updateMessage: (message: MessageType) => void;
 	removeMessage: (messageId: number) => void;
 	clearMessages: () => void;
 
@@ -26,6 +27,13 @@ export const useMessangerStore = create<MessangerState>((set) => ({
 	addMessage: (message) =>
 		set((state) => ({
 			messages: [...state.messages, message],
+		})),
+
+	updateMessage: (message) =>
+		set((state) => ({
+			messages: state.messages.map((msg) =>
+				msg.chatId === message.chatId ? message : msg,
+			),
 		})),
 
 	removeMessage: (messageId) =>

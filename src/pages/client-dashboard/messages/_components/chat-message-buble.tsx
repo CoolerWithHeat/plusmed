@@ -56,7 +56,6 @@ export function MessageBubble({
 	isAudio = false,
 	audioDuration = "0:00",
 	onDelete,
-	onReply,
 	messageType = "MESSAGE",
 	fromUserId,
 	onEdit,
@@ -72,7 +71,7 @@ export function MessageBubble({
 	const [editedContent, setEditedContent] = useState(content || "");
 	const [isSaving, setIsSaving] = useState(false);
 
-	const { setReplyMessage, replyMessage } = useMessangerStore();
+	const { setReplyMessage } = useMessangerStore();
 
 	const {
 		auth: { user },
@@ -89,8 +88,6 @@ export function MessageBubble({
 			toast.success("Copied to clipboard!");
 		}
 	};
-
-	console.log(message);
 
 	const { setStatus, } = useMessengerStore()
 
@@ -169,17 +166,17 @@ export function MessageBubble({
 						{!isEditing && (
 							<div
 								className={cn(
-									"flex items-center gap-1 mt-1 px-1",
-									isSent ? "flex-row-reverse" : "justify-start",
+									"flex items-center justify-end gap-1 mt-1 px-1",
+									// isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
 								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
-								{isSent &&
+								{/* {isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary-foreground" />
 									) : (
 										<Check className="h-3 w-3 text-primary-foreground" />
-									))}
+									))} */}
 							</div>
 						)}
 					</p>
