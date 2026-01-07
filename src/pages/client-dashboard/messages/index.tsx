@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
+
 import PageWrapper from "@/components/common/page-wrapper";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
 import { cn } from "@/lib/utils";
+
 import { MessagesService } from "@/services/_authenticated/messages";
-import { useAuthStore } from "@/stores/auth-store";
-import { useMessangerStore } from "@/stores/messanger-store";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { ChatArea } from "./_components/chat-area";
 
 const { useGetChatList } = new MessagesService();
 
@@ -19,9 +19,9 @@ const { useGetChatList } = new MessagesService();
 
 function ConversationSkeleton() {
 	return (
-		<Card className="flex items-center gap-3 p-3">
-			<Skeleton className="h-12 w-12 rounded-full" />
-			<div className="flex-1 space-y-2">
+		<Card className="flex flex-row items-center gap-3 p-3">
+			<Skeleton className="w-12 h-12 rounded-full" />
+			<div className="flex-1 w-full space-y-2">
 				<Skeleton className="h-4 w-3/4" />
 				<Skeleton className="h-3 w-1/2" />
 			</div>
@@ -34,129 +34,104 @@ function ConversationSkeleton() {
 export default function MessagesPage() {
 	const { t } = useTranslation();
 	const { addQueryParams } = useQueryParamUtils();
-	const { client } = useStompSocket();
-	const {
-		auth: { user },
-	} = useAuthStore();
-	const { setMessages, status, setStatus } = useMessangerStore();
 
 	const [searchParams] = useSearchParams();
 	const doctorIdFromUrl = searchParams.get("doctorId");
 
-	const containerRef = useRef<HTMLDivElement>(null);
-	const subscriptionRef = useRef<any>(null);
+	const containerRef = useRef<HTMLDivElement | null>(null);
+	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
-	const [activeConversationId, setActiveConversationId] = useState<
-		string | null
-	>(doctorIdFromUrl);
+	const [activeConversationId, setActiveConversationId] = useState<string | null>(
+		doctorIdFromUrl,
+	);
 	const [isOpenChatList, setOpenChatList] = useState(false);
 
-	/* -------------------- Chat list -------------------- */
+	/* -------------------- CHAT LIST QUERY -------------------- */
 
-	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
-		useGetChatList({ size: 15 });
+	const {
+		data,
+		fetchNextPage,
+		hasNextPage,
+		isFetchingNextPage,
+		isLoading,
+	} = useGetChatList({ size: 15 });
 
 	const conversations = useMemo(() => {
 		if (!data?.pages) return [];
-		return data.pages.flatMap((p) => p.data.object);
+		return data.pages.flatMap((page) => page.data.object);
 	}, [data]);
 
-	/* -------------------- Selected chat (SINGLE SOURCE) -------------------- */
+	/* -------------------- SELECTED CHAT -------------------- */
 
-	const selectedChat = useMemo(() => {
+	const selectedChat = useMemo<ConversationItem | null>(() => {
 		if (!activeConversationId) return null;
 		return (
-			conversations.find((c) => String(c.id) === activeConversationId) || null
+			conversations.find((c) => String(c.id) === activeConversationId) ||
+			null
 		);
 	}, [activeConversationId, conversations]);
-
-	/* -------------------- Select conversation -------------------- */
-
-	const onSelectConversation = (conversation: ConversationItem) => {
-		if (!conversation.id) return;
-
-		const id = String(conversation.id);
-		setActiveConversationId(id);
-		addQueryParams({ doctorId: id });
-
-		// clear old messages immediately
-		setMessages([]);
-	};
 
 	/* -------------------- URL → STATE -------------------- */
 
 	useEffect(() => {
 		if (!doctorIdFromUrl) return;
 
-		const exists = conversations.find((c) => String(c.id) === doctorIdFromUrl);
+		const exists = conversations.find(
+			(c) => String(c.id) === doctorIdFromUrl,
+		);
 
 		if (exists) {
 			setActiveConversationId(doctorIdFromUrl);
 		}
 	}, [doctorIdFromUrl, conversations]);
 
-	/* -------------------- SOCKET SUBSCRIPTION -------------------- */
+	/* -------------------- SELECT CONVERSATION -------------------- */
+
+	const onSelectConversation = useCallback(
+		(conversation: ConversationItem) => {
+			const id = String(conversation.id);
+			setActiveConversationId(id);
+			addQueryParams({ doctorId: id });
+		},
+		[addQueryParams],
+	);
+
+	/* -------------------- INFINITE SCROLL -------------------- */
 
 	useEffect(() => {
-		if (!client?.connected || !user?.id || !selectedChat) return;
+		if (
+			!loadMoreRef.current ||
+			!containerRef.current ||
+			!hasNextPage
+		)
+			return;
 
-		// unsubscribe old
-		subscriptionRef.current?.unsubscribe();
-
-		// subscribe new
-		const subscription = client.subscribe(
-			`/topic/message/list/${user.id}/${selectedChat.id}`,
-			(msg) => {
-				const payload = JSON.parse(msg.body);
-				setMessages(payload.object || []);
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (
+					entry.isIntersecting &&
+					hasNextPage &&
+					!isFetchingNextPage
+				) {
+					fetchNextPage();
+				}
+			},
+			{
+				root: containerRef.current,
+				rootMargin: "120px",
 			},
 		);
 
-		subscriptionRef.current = subscription;
+		observer.observe(loadMoreRef.current);
 
-		// initial fetch
-		client.publish({
-			destination: "/message/list",
-			body: JSON.stringify({
-				toUserId: selectedChat.id,
-				page: 1,
-				size: 200,
-				type: selectedChat.type,
-			}),
-		});
-
-		return () => {
-			subscription.unsubscribe();
-			setStatus("GET");
-		};
-	}, [client, user?.id, selectedChat, status]);
-
-	/* -------------------- LOAD MORE (SCROLL) -------------------- */
-
-	const onScroll = useCallback(() => {
-		console.log("scrolling...");
-		if (!containerRef.current || !hasNextPage || isFetchingNextPage) return;
-
-		const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
-
-		if (scrollTop + clientHeight >= scrollHeight * 0.8) {
-			fetchNextPage();
-		}
+		return () => observer.disconnect();
 	}, [fetchNextPage, hasNextPage, isFetchingNextPage]);
-
-	useEffect(() => {
-		const el = containerRef.current;
-		if (!el) return;
-
-		el.addEventListener("scroll", onScroll);
-		return () => el.removeEventListener("scroll", onScroll);
-	}, [onScroll]);
 
 	/* -------------------- RENDER -------------------- */
 
 	return (
 		<PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
-			{/* CHAT LIST */}
+			{/* ---------------- CHAT LIST ---------------- */}
 			<div
 				ref={containerRef}
 				className={cn(
@@ -164,6 +139,7 @@ export default function MessagesPage() {
 					isOpenChatList ? "max-w-full" : "max-w-0",
 				)}
 			>
+				{/* INITIAL LOADING */}
 				{isLoading && conversations.length === 0 && (
 					<div className="space-y-2 p-4">
 						<Tabs value="all">
@@ -180,24 +156,49 @@ export default function MessagesPage() {
 					</div>
 				)}
 
+				{/* CONVERSATIONS */}
 				{conversations.length > 0 && (
-					<ConversationList
-						conversations={conversations}
-						activeId={activeConversationId}
-						onSelect={onSelectConversation}
-						isOpenChatList={isOpenChatList}
-						setOpenChatList={() => setOpenChatList((p) => !p)}
-					/>
+					<div>
+						<ConversationList
+							conversations={conversations}
+							activeId={activeConversationId}
+							onSelect={onSelectConversation}
+							isOpenChatList={isOpenChatList}
+							setOpenChatList={() =>
+								setOpenChatList((p) => !p)
+							}
+						/>
+
+						{/* LOAD MORE TRIGGER */}
+						<div ref={loadMoreRef} />
+
+						{/* INFINITE LOADING */}
+						{isFetchingNextPage && (
+							<div className="p-2 space-y-2">
+								<ConversationSkeleton />
+								<ConversationSkeleton />
+							</div>
+						)}
+					</div>
+				)}
+
+				{/* EMPTY STATE */}
+				{!isLoading && conversations.length === 0 && (
+					<div className="flex h-full items-center justify-center text-muted-foreground">
+						No conversations yet
+					</div>
 				)}
 			</div>
 
-			{/* CHAT AREA */}
-			<div className="flex-1 min-w-0" ref={containerRef}>
+			{/* ---------------- CHAT AREA ---------------- */}
+			<div className="flex-1 min-w-0 h-full">
 				{selectedChat ? (
 					<ChatArea
 						conversationItem={selectedChat}
 						isOpenChatList={isOpenChatList}
-						setOpenChatList={() => setOpenChatList((p) => !p)}
+						setOpenChatList={() =>
+							setOpenChatList((p) => !p)
+						}
 					/>
 				) : (
 					<div className="flex h-full items-center justify-center text-muted-foreground">

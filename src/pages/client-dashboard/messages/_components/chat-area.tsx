@@ -40,6 +40,7 @@ export function ChatArea({
     replyMessage,
     clearReplyMessage,
     updateMessage,
+    setReplyId,
   } = useMessangerStore();
 
   const initials =
@@ -192,6 +193,7 @@ export function ChatArea({
       behavior: "smooth",
       block: "start",
     });
+    setReplyId(chatId);
   };
 
   return (
