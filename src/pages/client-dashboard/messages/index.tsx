@@ -1,20 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-
-import PageWrapper from "@/components/common/page-wrapper";
+import { useSearchParams } from "react-router-dom";
 import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
-import { cn } from "@/lib/utils";
-
-import { MessagesService } from "@/services/_authenticated/messages";
+import PageWrapper from "@/components/common/page-wrapper";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { useAuthStore } from "@/stores/auth-store";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-
-import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import { ConversationList } from "./_components/conversation-list";
-import { ChatArea } from "./_components/chat-area";
+import { cn } from "@/lib/utils";
+import { MessagesService } from "@/services/_authenticated/messages";
+import { useAuthStore } from "@/stores/auth-store";
 import { useMessangerStore } from "@/stores/messanger-store";
+import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
+import { ChatArea } from "./_components/chat-area";
+import { ConversationList } from "./_components/conversation-list";
 
 const { useGetChatList } = new MessagesService();
 
@@ -38,7 +35,9 @@ export default function MessagesPage() {
 	const { t } = useTranslation();
 	const { addQueryParams } = useQueryParamUtils();
 	const { client } = useStompSocket();
-	const { auth: { user } } = useAuthStore();
+	const {
+		auth: { user },
+	} = useAuthStore();
 	const { setMessages, status, setStatus } = useMessangerStore();
 
 	const [searchParams] = useSearchParams();
@@ -47,20 +46,15 @@ export default function MessagesPage() {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const subscriptionRef = useRef<any>(null);
 
-	const [activeConversationId, setActiveConversationId] = useState<string | null>(
-		doctorIdFromUrl,
-	);
+	const [activeConversationId, setActiveConversationId] = useState<
+		string | null
+	>(doctorIdFromUrl);
 	const [isOpenChatList, setOpenChatList] = useState(false);
 
 	/* -------------------- Chat list -------------------- */
 
-	const {
-		data,
-		fetchNextPage,
-		hasNextPage,
-		isFetchingNextPage,
-		isLoading,
-	} = useGetChatList({ size: 15 });
+	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
+		useGetChatList({ size: 15 });
 
 	const conversations = useMemo(() => {
 		if (!data?.pages) return [];
@@ -71,9 +65,9 @@ export default function MessagesPage() {
 
 	const selectedChat = useMemo(() => {
 		if (!activeConversationId) return null;
-		return conversations.find(
-			(c) => String(c.id) === activeConversationId,
-		) || null;
+		return (
+			conversations.find((c) => String(c.id) === activeConversationId) || null
+		);
 	}, [activeConversationId, conversations]);
 
 	/* -------------------- Select conversation -------------------- */
@@ -94,9 +88,7 @@ export default function MessagesPage() {
 	useEffect(() => {
 		if (!doctorIdFromUrl) return;
 
-		const exists = conversations.find(
-			(c) => String(c.id) === doctorIdFromUrl,
-		);
+		const exists = conversations.find((c) => String(c.id) === doctorIdFromUrl);
 
 		if (exists) {
 			setActiveConversationId(doctorIdFromUrl);
@@ -136,7 +128,7 @@ export default function MessagesPage() {
 		return () => {
 			subscription.unsubscribe();
 			setStatus("GET");
-		}
+		};
 	}, [client, user?.id, selectedChat, status]);
 
 	/* -------------------- LOAD MORE (SCROLL) -------------------- */

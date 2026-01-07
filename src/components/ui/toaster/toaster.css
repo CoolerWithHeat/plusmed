@@ -2,59 +2,59 @@
 
 /* Ensure each toast is a positioned element */
 [data-sonner-toaster] [data-sonner-toast] {
-  gap: 0.5rem !important;
-  padding-right: 2.5rem !important; /* right padding leaves room for the close button */
-  box-sizing: border-box !important;
-  opacity: 1; /* Keep all toasts fully visible, even when stacked */
+	gap: 0.5rem !important;
+	padding-right: 2.5rem !important; /* right padding leaves room for the close button */
+	box-sizing: border-box !important;
+	opacity: 1; /* Keep all toasts fully visible, even when stacked */
 }
 
 /* Force the close button to the far right inside the toast, vertically centered */
 [data-sonner-toaster] [data-close-button],
 [data-sonner-toaster] button[data-button][data-close-button] {
-  position: absolute !important;
-  right: 0.75rem !important;
-  top: 50% !important;
-  transform: translateY(-50%) !important;
-  margin: 0 !important;
-  margin-left: auto !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 0.5rem !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  width: 2rem !important;
-  height: 2rem !important;
+	position: absolute !important;
+	right: 0.75rem !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	margin: 0 !important;
+	margin-left: auto !important;
+	background: transparent !important;
+	border: none !important;
+	padding: 0.5rem !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	cursor: pointer !important;
+	width: 2rem !important;
+	height: 2rem !important;
 }
 
 /* Make the close button icon bigger */
 [data-sonner-toaster] [data-close-button] svg,
 [data-sonner-toaster] button[data-button][data-close-button] svg {
-  width: 1.25rem !important;
-  height: 1.25rem !important;
+	width: 1.25rem !important;
+	height: 1.25rem !important;
 }
 
 /* Ensure action button stays on the left side */
 [data-sonner-toaster] [data-button]:not([data-close-button]) {
-  margin-left: 0 !important;
-  margin-right: auto !important;
+	margin-left: 0 !important;
+	margin-right: auto !important;
 }
 
 /* Keep text visible even when toast has reduced opacity */
 [data-sonner-toaster] [data-sonner-toast] [data-title],
 [data-sonner-toaster] [data-sonner-toast] [data-description],
 [data-sonner-toaster] [data-sonner-toast] [data-content] {
-  opacity: 1 !important;
-  color: inherit !important;
+	opacity: 1 !important;
+	color: inherit !important;
 }
 
 /* Ensure icon stays visible */
 [data-sonner-toaster] [data-sonner-toast] [data-icon] {
-  opacity: 1 !important;
+	opacity: 1 !important;
 }
 
 /* Keep all text content visible regardless of toast opacity */
 [data-sonner-toaster] [data-sonner-toast] > div {
-  opacity: 1 !important;
+	opacity: 1 !important;
 }

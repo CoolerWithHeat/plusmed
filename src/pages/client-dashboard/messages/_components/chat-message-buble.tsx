@@ -24,12 +24,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea"; // Assuming you have a Textarea component
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { cn } from "@/lib/utils";
+import { useMessangerStore } from "@/stores/messanger-store";
+import { useMessengerStore } from "@/stores/messenger-store";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { useMessengerStore } from "@/stores/messenger-store";
-import { useMessangerStore } from "@/stores/messanger-store";
 
 interface MessageBubbleProps {
 	content?: string;
@@ -79,8 +79,7 @@ export function MessageBubble({
 	const currentUserId = Number(user?.id);
 	const isSent = Number(fromUserId) === currentUserId;
 
-
-	const { client } = useStompSocket()
+	const { client } = useStompSocket();
 
 	const handleCopy = () => {
 		if (content) {
@@ -89,11 +88,11 @@ export function MessageBubble({
 		}
 	};
 
-	const { setStatus, } = useMessengerStore()
+	const { setStatus } = useMessengerStore();
 
 	const handleReply = useCallback(() => {
-		setReplyMessage(message)
-	}, [])
+		setReplyMessage(message);
+	}, []);
 
 	const handleDelete = (chatId: number, toUserId: number) => {
 		onDelete?.(chatId, toUserId);
@@ -126,7 +125,7 @@ export function MessageBubble({
 				type: message.type,
 			});
 
-			client.publish({ destination: `/addOrReadMessage`, body: editContent })
+			client.publish({ destination: `/addOrReadMessage`, body: editContent });
 
 			setIsSaving(true);
 
@@ -138,7 +137,7 @@ export function MessageBubble({
 			toast.error("Failed to update message");
 			console.error("Error updating message:", error);
 		} finally {
-			setStatus("UPDATE")
+			setStatus("UPDATE");
 			setIsSaving(false);
 		}
 	};
@@ -170,7 +169,14 @@ export function MessageBubble({
 									// isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{/* {isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary-foreground" />
@@ -195,7 +201,14 @@ export function MessageBubble({
 									isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary" />
@@ -219,7 +232,14 @@ export function MessageBubble({
 									isSent ? "flex-row-reverse" : "justify-start",
 								)}
 							>
-								<span className={cn("text-xs text-primary-foreground", isSent ? "text-primary-foreground" : "text-muted-foreground")}>{time}</span>
+								<span
+									className={cn(
+										"text-xs text-primary-foreground",
+										isSent ? "text-primary-foreground" : "text-muted-foreground",
+									)}
+								>
+									{time}
+								</span>
 								{isSent &&
 									(isRead ? (
 										<CheckCheck className="h-3 w-3 text-primary-foreground" />
@@ -298,15 +318,18 @@ export function MessageBubble({
 		>
 			<div className="flex items-end">
 				<div className="space-y-1">
-					{
-						message.replyId ? (
-							<div className={cn(
+					{message.replyId ? (
+						<div
+							className={cn(
 								"p-1 px-2 rounded-full w-full bg-primary/50 text-sm text-muted",
 								isSent
 									? "bg-[#FF8800]/75 text-foreground rounded-br-md"
-									: "bg-primary/50 text-foreground rounded-bl-md",)}>{message.replyMessage}</div>
-						) : null
-					}
+									: "bg-primary/50 text-foreground rounded-bl-md",
+							)}
+						>
+							{message.replyMessage}
+						</div>
+					) : null}
 					<div className="flex items-end gap-1">
 						{/* Actions for received messages */}
 						{!isSent && !isEditing && (
@@ -352,7 +375,6 @@ export function MessageBubble({
 								renderEditMode()
 							) : (
 								<>
-
 									{renderContent()}
 
 									{/* Images */}
@@ -430,7 +452,6 @@ export function MessageBubble({
 						</div>
 
 						{/* Actions for sent messages */}
-
 					</div>
 				</div>
 				{isSent && !isEditing && (

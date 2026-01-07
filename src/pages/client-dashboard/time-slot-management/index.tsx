@@ -1,4 +1,10 @@
 /** biome-ignore-all lint/suspicious/useIterableCallbackReturn: <explanation> */
+
+import { addDays, format } from "date-fns";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
+import { toast } from "sonner";
 import { Separator } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
@@ -10,11 +16,6 @@ import { TIME_SLOTS } from "@/constants/time-slots";
 import { useLocale } from "@/hooks/use-locale";
 import { DoctorAvailabilityService } from "@/services/_authenticated/doctor/availability";
 import { useAuthStore } from "@/stores/auth-store";
-import { addDays, format } from "date-fns";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useLocation } from "react-router-dom";
-import { toast } from "sonner";
 import { BulkActionButtons } from "./_components/bulk-actions";
 import { QuickSelectButtons } from "./_components/quck-select-button";
 import { ScheduleStats } from "./_components/schedule-stats";

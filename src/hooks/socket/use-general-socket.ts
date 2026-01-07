@@ -1,7 +1,7 @@
-import { getAuthToken } from "@/utils/token-service";
 import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
 import { useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
+import { getAuthToken } from "@/utils/token-service";
 
 type PendingPublish = {
 	destination: string;
