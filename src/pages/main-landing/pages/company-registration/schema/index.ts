@@ -13,31 +13,33 @@ export const companySchema = (t: TFunction) =>
 		companyType: z.nativeEnum(CompanyTypeEnum, { error: "" }),
 		companyName: z
 			.string()
-			.min(2, t("Company name must be at least 2 characters")),
+			.min(2, t("company-registration.error.companyNameMin")),
 		heading: z.string().optional(),
 		website: z
 			.string()
-			.url("Please enter a valid URL")
+			.url(t("company-registration.error.websiteInvalid"))
 			.optional()
 			.or(z.literal("")),
 		officeAddress: z
 			.string()
-			.min(5, "Office address must be at least 5 characters"),
+			.min(5, t("company-registration.error.officeAddressMin")),
 		phoneNumber: z
-			.string({ error: t("Tel raqam notog'ri") })
+			.string({ error: t("company-registration.error.phoneInvalid") })
 			.refine((data) => isValidPhoneNumber(data), {
-				message: t("Telefon raqam noto'g'ri"),
+				message: t("company-registration.error.phoneInvalid"),
 			}),
-		email: z.string().email("Please enter a valid email address"),
+		email: z.string().email(t("company-registration.error.emailInvalid")),
 		inn: z
 			.string()
-			.min(10, "INN must be at least 10 digits")
-			.max(12, "INN must not exceed 12 digits"),
-		ogrn: z.string().min(13, "OGRN must be at least 13 digits"),
-		legalName: z.string().min(2, "Legal name must be at least 2 characters"),
-		description: z.string().min(20, "Description must be at least 20 characters"),
+			.min(10, t("company-registration.error.innMin"))
+			.max(12, t("company-registration.error.innMax")),
+		ogrn: z.string().min(13, t("company-registration.error.ogrnMin")),
+		legalName: z.string().min(2, t("company-registration.error.legalNameMin")),
+		description: z
+			.string()
+			.min(20, t("company-registration.error.descriptionMin")),
 		acceptTerms: z.boolean().refine((val) => val === true, {
-			message: "You must accept the terms and conditions",
+			message: t("company-registration.error.acceptTermsRequired"),
 		}),
 	});
 

@@ -3,8 +3,8 @@
 import { CloudUpload, X } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
-import { Button } from "@/components"; 
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components";
 
 const FileDropzone = () => {
 	const { t } = useTranslation();

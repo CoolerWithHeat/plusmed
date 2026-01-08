@@ -41,7 +41,7 @@ export default function BookingConfirmationDialog({
 		selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
 	const experience = selectedDoctor
-		? `${selectedDoctor.experience} ${t("common.yil")}`
+		? `${selectedDoctor.experience} ${t("common.year")}`
 		: "";
 	const rating = selectedDoctor?.rating || 4.5;
 
@@ -218,7 +218,7 @@ export default function BookingConfirmationDialog({
 						type="button"
 						variant="outline"
 						onClick={handleCancel}
-						className="!bg-white hover:!bg-gray-100 border border-primary rounded-xl h-10 text-primary font-montserrat font-medium text-base"
+						className="!bg-background hover:!bg-gray-100 border border-primary rounded-xl h-10 text-primary font-montserrat font-medium text-base"
 					>
 						{buttonLabels.cancel}
 					</Button>

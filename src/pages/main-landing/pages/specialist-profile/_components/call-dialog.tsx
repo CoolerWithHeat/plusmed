@@ -1,18 +1,15 @@
-import { Phone, RefreshCw, Star, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
+import { Phone, Star, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import CardIcon from "@/components/icons/card-icon";
+import { toast } from "sonner";
+import outgoingCallRingtone from "@/assets/ringtones/outgoing-call.mp3";
+import CallPopup from "@/components/common/call-popup";
+import { useCallStartStore } from "@/components/common/call-specialities/call-store";
+import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { Button } from "@/components/ui/button";
-import {
-	Carousel,
-	type CarouselApi,
-	CarouselContent,
-	CarouselItem,
-	CarouselNext,
-	CarouselPrevious,
-} from "@/components/ui/carousel";
-import { Input } from "@/components/ui/input";
+import type { CarouselApi } from "@/components/ui/carousel";
 import {
 	Dialog,
 	DialogClose,
@@ -20,37 +17,52 @@ import {
 	DialogTrigger,
 } from "@/components/ui/dialog";
 import { LANGUAGES } from "@/constants/locale";
-import { cn } from "@/lib/utils";
-import {
-	userCards,
-} from "@/mock-data";
-import { DoctorsAPI, type TariffCard } from "@/services/docstors";
+import { CallProviders, CallTypes } from "@/enums/call-types";
+import { StatusCodeEnum } from "@/enums/status-code";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { IncomeCallService } from "@/services/_authenticated/income-call";
+import { type CreditCard, CreditCardsAPI } from "@/services/credit-cards";
+import { DoctorsAPI, type TariffCard } from "@/services/doctors";
+import { useAuthStore } from "@/stores/auth-store";
+import type {
+	DoctorAvailabilityResponse,
+	StartCallResponse,
+} from "@/types/_authenticated/call";
 import { useDoctorStore } from "../_store/doctor-store";
+import { PaymentCardCarousel, TariffPlanCarousel } from "./_shared";
+import type { ICard } from "./_shared/payment-card-carousel";
 
 interface CallDialogProps {
 	children: React.ReactNode;
 }
 
-export default function CallDialog({
-	children,
-}: CallDialogProps) {
-	const { t } = useTranslation();
-	const navigate = useNavigate();
+const { useIsReadyToCall } = new IncomeCallService();
 
-	// Get doctor data from store
+export default function CallDialog({ children }: CallDialogProps) {
+	const { t } = useTranslation();
+	const queryClient = useQueryClient();
+	const { client } = useStompSocket();
+	const { isCalling } = useCallStartStore();
+	const {
+		auth: { user },
+	} = useAuthStore();
+
 	const { selectedDoctor } = useDoctorStore();
 
-	// Derive doctor info from store
 	const doctorName = selectedDoctor?.fullName || "Doctor";
-	const doctorImage = selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
+	const doctorImage =
+		selectedDoctor?.profileImageUrl || "/placeholder-doctor.png";
 	const specializations = selectedDoctor?.speciality || [];
-	const experience = selectedDoctor ? `${selectedDoctor.experience} ${t("common.yil")}` : "";
-	const consultationPrice = selectedDoctor 
-		? `1 ${t("landing-parts.doctor-profile.minute")} / ${selectedDoctor.fee.toLocaleString()} UZS` 
+	const experience = selectedDoctor
+		? `${selectedDoctor.experience} ${t("common.year")}`
+		: "";
+	const consultationPrice = selectedDoctor
+		? `1 ${t(
+				"landing-parts.doctor-profile.minute",
+			)} / ${selectedDoctor.fee.toLocaleString()} UZS`
 		: `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 	const rating = selectedDoctor?.rating || 4.5;
 
-	
 	const doctorLanguages = LANGUAGES.filter((lang) =>
 		selectedDoctor?.consultationLanguages?.some((docLang) =>
 			lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
@@ -58,9 +70,12 @@ export default function CallDialog({
 	);
 
 	const doctorsAPI = new DoctorsAPI();
-	const { data: tariffData, isLoading: loadingTariffs } = doctorsAPI.useFetchTariffCards(
-		selectedDoctor?.id || ""
-	);
+	const { data: tariffData, isLoading: loadingTariffs } =
+		doctorsAPI.useFetchTariffCards(selectedDoctor?.id || "");
+
+	const creditCardsAPI = new CreditCardsAPI();
+	const { data: cardsResponse } = creditCardsAPI.useGetCardsList();
+	const cards = cardsResponse?.data || [];
 
 	const consultationPlans: TariffCard[] = useMemo(() => {
 		if (!tariffData?.data) return [];
@@ -71,21 +86,59 @@ export default function CallDialog({
 	const [cardsCarouselApi, setCardsCarouselApi] = useState<CarouselApi>();
 	const [currentCardSlide, setCurrentCardSlide] = useState(0);
 	const [isTopUpDialogOpen, setIsTopUpDialogOpen] = useState(false);
-	const [topUpAmount, setTopUpAmount] = useState("");
+	const [showCallPopup, setShowCallPopup] = useState(false);
+	const [audio] = useState(new Audio(outgoingCallRingtone));
+	const [readyStatus, setReadyStatus] = useState(false);
+	const [card, setCard] = useState<CreditCard | null>(null);
+	const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-	
+	const {
+		mutateAsync,
+		isPending: isReadyToCallPending,
+		data: readyToCallData,
+	} = useIsReadyToCall();
+
 	useEffect(() => {
 		if (consultationPlans.length > 0 && !selectedPlan) {
 			setSelectedPlan(String(consultationPlans[0].id));
 		}
 	}, [consultationPlans, selectedPlan]);
 
-	// Calculate consultation cost
-	const selectedTariff = consultationPlans.find((plan) => String(plan.id) === selectedPlan);
-	const consultationDuration = selectedTariff?.duration || 10;
-	const totalCost = (selectedTariff?.price && selectedTariff.price > 0)
-		? selectedTariff.price
-		: (selectedDoctor?.fee || 0) * consultationDuration;
+	const handleDoctorAvailability = (response: DoctorAvailabilityResponse) => {
+		if (!response || !response.readyToCall) {
+			setReadyStatus(false);
+			return;
+		}
+
+		if (
+			response.readyToCall &&
+			response.scheduleCall &&
+			response?.appointmentId
+		) {
+			const content = JSON.stringify({
+				action: CallTypes.startCall,
+				appointmentId: response.appointmentId,
+			});
+
+			setReadyStatus(true);
+			client?.publish({
+				destination: "/encounter",
+				body: content,
+			});
+		}
+
+		if (response.readyToCall && !response.scheduleCall) {
+			setReadyStatus(true);
+		}
+	};
+
+	useEffect(() => {
+		if (readyToCallData) {
+			handleDoctorAvailability(
+				readyToCallData?.data as DoctorAvailabilityResponse,
+			);
+		}
+	}, [readyToCallData]);
 
 	useEffect(() => {
 		if (!cardsCarouselApi) return;
@@ -100,283 +153,245 @@ export default function CallDialog({
 		};
 	}, [cardsCarouselApi]);
 
+	useEffect(() => {
+		return () => {
+			audio.pause();
+			queryClient.removeQueries({
+				exact: true,
+				queryKey: ["isReadyToCall"],
+			});
+		};
+	}, []);
+
+	useEffect(() => {
+		if (isCalling) {
+			audio.pause();
+		}
+	}, [isCalling]);
+
+	useEffect(() => {
+		if (cards && cards.length > 0) {
+			setCard(cards[currentCardSlide] as CreditCard);
+		}
+	}, [currentCardSlide, cards]);
+
+	useEffect(() => {
+		if (!user || !user.role || !client?.connected) {
+			return;
+		}
+
+		const path = `/topic/${user.role.toLocaleLowerCase()}-${user.id}`;
+
+		const subscription = client.subscribe(path, (message) => {
+			const data = JSON.parse(message.body) as StartCallResponse;
+
+			if (data.action === CallTypes.startCall) {
+				setShowCallPopup(true);
+				setIsDialogOpen(false);
+			}
+		});
+
+		return () => {
+			subscription?.unsubscribe();
+		};
+	}, [client, user]);
+
+	const handleCallClick = () => {
+		if (!selectedDoctor?.id) return;
+
+		mutateAsync(
+			{ doctorId: selectedDoctor.id },
+			{
+				onSuccess: (res) => {
+					if (res.statusName === StatusCodeEnum.ready_to_call_success) {
+						toast.success(res?.message);
+					}
+					setShowCallPopup(true);
+					setIsDialogOpen(false);
+				},
+				onError: (err) => {
+					if (err instanceof AxiosError) {
+						toast.error(
+							err.response?.data.message || t("errors.something_went_wrong"),
+						);
+					}
+				},
+			},
+		);
+	};
+
+	function onStartCall() {
+		if (!selectedDoctor?.id || !user?.id) return;
+
+		const content = JSON.stringify({
+			action: CallTypes.startCall,
+			patientId: Number.parseInt(`${user.id}`),
+			doctorId: selectedDoctor.id,
+			cardId: card?.id,
+			instantWithdrawal: readyStatus,
+			type: CallProviders.DOCTOR_TO_DOCTOR,
+		});
+
+		client?.publish({
+			destination: "/instantencounter",
+			body: content,
+		});
+
+		audio.play();
+		audio.loop = true;
+	}
+
+	const isDoctorBusy = useMemo(() => {
+		return !readyStatus && readyToCallData?.data?.readyToCall === false;
+	}, [readyStatus, readyToCallData]);
+
 	return (
-		<Dialog>
-			<DialogTrigger asChild>{children}</DialogTrigger>
-			<DialogContent
-				showCloseButton={false}
-				className="sm:max-w-[460px]  p-0 gap-0 rounded-2xl overflow-hidden"
-			>
-				<div className="flex justify-end p-3 pb-0">
-					<DialogClose className="rounded-full p-1 hover:bg-gray-100 transition-colors">
-						<X className="w-5 h-5 text-gray-500" />
-					</DialogClose>
-				</div>
-				<div className="px-5 pb-4">
-					<div className="flex gap-4">
-						<img
-							src={doctorImage}
-							alt={doctorName}
-							className="w-[96px] h-[96px] rounded-xl object-cover"
-						/>
-						<div className="flex-1">
-							<div className="flex items-center justify-between pb-2 border-b">
-								<h3 className="font-bold font-montserrat text-lg text-[#000D24]">
-									{doctorName}
-								</h3>
-								<div className="flex items-center gap-1">
-									<span className="text-sm font-medium">{rating}</span>
-									<Star className="w-4 h-4 fill-danger text-danger" />
+		<>
+			<Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+				<DialogTrigger asChild>{children}</DialogTrigger>
+				<DialogContent
+					showCloseButton={false}
+					className="sm:max-w-[400px] p-0 gap-0 rounded-3xl overflow-hidden border-none shadow-xl"
+				>
+					<div className="flex justify-end px-4 pt-3 pb-0">
+						<DialogClose className="rounded-full p-2 mr-2 mb-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+							<X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+						</DialogClose>
+					</div>
+
+					<div className="px-5 pb-3">
+						<div className="flex gap-3">
+							<img
+								src={doctorImage}
+								alt={doctorName}
+								className="w-20 h-25 rounded-xl object-cover flex-shrink-0 shadow-sm"
+							/>
+							<div className="flex-1 min-w-0">
+								<div className="flex items-start justify-between gap-2 mb-2">
+									<h3 className="font-bold font-montserrat text-base dark:text-gray-300 text-[#000D24] leading-tight text-wrap">
+										{doctorName}
+									</h3>
+									<div className="flex items-center gap-0.5 bg-danger/10 px-2 py-0.5 rounded-full flex-shrink-0">
+										<span className="text-xs font-semibold text-danger">{rating}</span>
+										<Star className="w-3 h-3 fill-danger text-danger" />
+									</div>
 								</div>
-							</div>
-							<div className="flex flex-col mt-2">
-								<p className="text-xs text-text-secondary font-montserrat font-semibold mt-1">
-									{t("landing-parts.doctor-profile.specialization")}{" "}
-									<span className="text-[#000D24]">{specializations.join(", ")}</span>
-								</p>
-								<p className="text-xs mt-2 text-text-secondary font-montserrat font-semibold">
-									{t("landing-parts.doctor-profile.experience")}{" "}
-									<span className="text-[#000D24]">{experience}</span>
-								</p>
+								<div className="space-y-1.5">
+									<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
+										<span className="font-semibold dark:text-gray-300">
+											{t("landing-parts.doctor-profile.specialization")}:
+										</span>{" "}
+										<span className="text-[#000D24] dark:text-gray-300 font-medium">
+											{specializations.join(", ")}
+										</span>
+									</p>
+									<p className="text-[11px] text-text-secondary font-montserrat leading-tight">
+										<span className="font-semibold dark:text-gray-300">
+											{t("landing-parts.doctor-profile.experience")}:
+										</span>{" "}
+										<span className="text-[#000D24] font-medium dark:text-gray-300">
+											{experience}
+										</span>
+									</p>
+								</div>
 							</div>
 						</div>
 					</div>
-				</div>
-				<div className="px-5 pb-4">
-					<p className="text-sm text-gray-500 font-montserrat mb-3">
-						{t("landing-parts.doctor-profile.consultation-language")}
-					</p>
-					<div className="flex items-center justify-between">
-						<div className="flex gap-2">
-						{doctorLanguages.length > 0 ? (
-							doctorLanguages.map((lang) => (
-								<img
-									key={lang.value}
-									src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
-									alt={lang.label}
-									className="w-7 h-7 p-1 bg-[#EDEDED] rounded-full object-cover"
-								/>
-							))
-						) : (
-							<span className="text-sm text-gray-400">No languages specified</span>
-						)}
-						</div>
-						<p className="font-semibold font-montserrat text-base text-[#000D24]">
-							{consultationPrice}
+
+					<div className="px-5 pb-3 border-b border-gray-100 dark:border-gray-700">
+						<p className="text-xs text-gray-600 dark:text-gray-400 font-montserrat mb-2 font-medium">
+							{t("landing-parts.doctor-profile.consultation-language")}
 						</p>
-					</div>
-				</div>
-				<div className="px-5 pb-6 overflow-hidden">
-					<Carousel className="w-full" opts={{ align: "start", slidesToScroll: 1 }}>
-						<CarouselPrevious
-							iconSize={24}
-							variant={"customizable"}
-							className="left-0 md:-left-4 w-10 h-10 p-0  bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none rounded-full z-30 py-5"
-						/>
-						<CarouselNext
-							iconSize={24}
-							variant={"customizable"}
-							className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(349,43%,85%)] shadow-none hover:shadow-none z-30 rounded-full py-5"
-						/>
-						<CarouselContent className="-ml-2">
-					{loadingTariffs ? (
-					[1, 2, 3].map((index) => (
-							<CarouselItem key={index} className="pl-2 basis-1/3 min-w-0">
-								<div className="w-full py-2 px-2 rounded-2xl bg-[#FFE4EA] animate-pulse min-h-14 flex flex-col items-center justify-center gap-2">
-									<div className="h-4 w-16 bg-gray-300 rounded"></div>
-									<div className="h-3 w-12 bg-gray-300 rounded"></div>
-									<div className="h-4 w-20 bg-gray-300 rounded"></div>
-								</div>
-							</CarouselItem>
-						))
-					) : consultationPlans.length === 0 ? (
-						<div className="text-center py-6 text-gray-500">No tariff plans available</div>
-					) : consultationPlans.map((plan) => (
-								<CarouselItem key={plan.id} className="pl-2 basis-1/3 min-w-0">
-									<button
-										type="button"
-										onClick={() => setSelectedPlan(String(plan.id))}
-										className={cn(
-											"w-full py-2 px-2 rounded-2xl text-center transition-all flex flex-col items-center justify-center min-h-14",
-											selectedPlan === String(plan.id)
-												? "bg-primary text-white"
-												: "bg-[#FFE4EA] text-primary",
-										)}
-									>
-										<p className="font-bold font-montserrat text-sm mb-2">{plan.name}</p>
-										<p className="text-sm font-montserrat font-medium mb-3">
-											{plan.timeName}
-										</p>
-										<p className="font-bold font-montserrat text-sm">
-											{plan.price.toLocaleString()} so'm
-										</p>
-									</button>
-								</CarouselItem>
-							))}
-						</CarouselContent>
-					</Carousel>
-				</div>
-				<div className="px-5 pb-4">
-					<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-4">
-						{t("landing-parts.doctor-profile.select-card")}
-					</h4>
-					<Carousel
-						setApi={setCardsCarouselApi}
-						className="w-full"
-						opts={{ align: "start" }}
-					>
-						<CarouselContent className="-ml-2">
-							{userCards.map((card) => (
-								<CarouselItem key={card.id} className="pl-2 basis-full">
-									<div className="relative rounded-2xl p-5 text-white min-h-44 overflow-hidden">
-										<div className="absolute inset-0">
-											<CardIcon />
+						<div className="flex items-center justify-between gap-3">
+							<div className="flex gap-1.5 flex-wrap">
+								{doctorLanguages.length > 0 ? (
+									doctorLanguages.map((lang) => (
+										<div
+											key={lang.value}
+											className="w-6 h-6 rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden flex items-center justify-center shadow-sm"
+										>
+											<img
+												src={`https://flagcdn.com/w40/${lang.countryCode.toLowerCase()}.png`}
+												alt={lang.label}
+												className="w-full h-full object-cover"
+											/>
 										</div>
-										<div className="relative z-10">
-											<div className="flex justify-between items-start mb-5">
-												<div>
-													<p className="text-xs opacity-70">
-														{t("landing-parts.doctor-profile.call-dialog.total-balance")}
-													</p>
-													<p className="text-2xl font-bold font-montserrat mt-1">
-														{card.balance.toLocaleString()} {card.currency}
-													</p>
-												{card.balance < totalCost && (
-													<p className="text-xs text-yellow-300 mt-1">
-														{t("landing-parts.doctor-profile.insufficient-balance")}
-													</p>
-												)}
-											</div>
-											<Button
-												type="button"
-												onClick={() => setIsTopUpDialogOpen(true)}
-												className="!bg-white hover:!bg-white/80 text-gray-900 rounded-lg px-4 py-2 text-sm font-semibold font-montserrat"
-											>
-												{t("landing-parts.doctor-profile.top-up")}
-											</Button>
-											</div>
-											
-											<p className="text-xs opacity-70 mb-2">{card.holderName}</p>
-											<div className="flex items-center gap-2">
-												<p className="font-mono text-base tracking-wider">
-													{card.cardNumber}
-												</p>
-												<RefreshCw className="w-4 h-4 opacity-70" />
-											</div>
-										</div>
-									</div>
-								</CarouselItem>
-							))}
-							<CarouselItem className="pl-2 basis-full">
-							<button
-								type="button"
-								onClick={() => navigate("/dashboard/credit-cards")}
-								className="w-full bg-gray-100 rounded-2xl p-5 min-h-44 flex items-center justify-center border-2 border-dashed border-gray-300 hover:bg-gray-200 hover:border-primary transition-all cursor-pointer"
-							>
-								<p className="text-primary font-medium font-montserrat text-lg">
-									{t("landing-parts.doctor-profile.call-dialog.add-new-card")}
-								</p>	
-							</button>
-							</CarouselItem>
-						</CarouselContent>
-					</Carousel>
-					<div className="flex justify-center gap-2 mt-4">
-						{[...Array(userCards.length + 1)].map((_, index) => (
-							<button
-								type="button"
-								key={index}
-								onClick={() => cardsCarouselApi?.scrollTo(index)}
-								className={cn(
-									"w-2.5 h-2.5 rounded-full transition-all",
-									currentCardSlide === index ? "bg-primary w-5" : "bg-gray-300",
+									))
+								) : (
+									<span className="text-xs text-gray-400 dark:text-gray-500 italic">
+										{t("landing-parts.doctor-profile.no-languages")}
+									</span>
 								)}
-							/>
-						))}
+							</div>
+							<div className="text-right flex-shrink-0">
+								<p className="font-bold font-montserrat text-sm text-primary whitespace-nowrap">
+									{consultationPrice}
+								</p>
+							</div>
+						</div>
 					</div>
-				</div>
-				<Dialog open={isTopUpDialogOpen} onOpenChange={setIsTopUpDialogOpen}>
-					<DialogContent className="sm:max-w-md">
-						<div className="flex justify-between items-center mb-4">
-							<h3 className="text-lg font-bold font-montserrat">
-								{t("landing-parts.doctor-profile.top-up-card")}
-							</h3>
+					<div className="px-5 py-4 bg-gray-50/50 dark:bg-gray-800/50">
+						<TariffPlanCarousel
+							plans={consultationPlans}
+							isLoading={loadingTariffs}
+							selectedPlan={selectedPlan}
+							onSelectPlan={setSelectedPlan}
+						/>
+					</div>
+
+					<div className="px-5 py-4">
+						<h4 className="text-sm font-bold font-montserrat text-[#000D24] dark:text-gray-300 mb-3">
+							{t("landing-parts.doctor-profile.select-card")}
+						</h4>
+						<PaymentCardCarousel
+							onTopUp={() => setIsTopUpDialogOpen(true)}
+							carouselApi={cardsCarouselApi}
+							setCarouselApi={setCardsCarouselApi}
+							currentSlide={currentCardSlide}
+							onSlideChange={setCurrentCardSlide}
+							cards={cards as ICard[]}
+						/>
+					</div>
+
+					<TopUpDialog
+						onSubmit={(values) => console.log(values)}
+						open={isTopUpDialogOpen}
+						onOpenChange={setIsTopUpDialogOpen}
+					/>
+
+					{/* Doctor Busy Message */}
+					{isDoctorBusy && (
+						<div className="px-5 py-3 text-center text-sm text-gray-600 dark:text-gray-400">
+							{t(
+								"landing-parts.doctor-profile.doctor-busy",
+								"Right now doctor is consulting the patient, please call later",
+							)}
 						</div>
-						<div className="mb-4">
-							
-							<div className="grid grid-cols-4 gap-3">
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<img src="/payment-icons/payme.png" alt="Payme" className="w-full" />
-								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<img src="/payment-icons/click.png" alt="Click" className="w-full" />
-								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<img src="/payment-icons/ubank.png" alt="Ubank" className="w-full" />
-								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<img src="/payment-icons/visa-mastercard.png" alt="Visa/Mastercard" className="w-full" />
-								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<img src="/payment-icons/zoodpay.png" alt="Zoodpay" className="w-full" />
-								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<div className="text-center">
-										<div className="text-2xl">%</div>
-										<div className="text-xs">Coupon</div>
-									</div>
-								</Button>
-								<Button variant="outline" className="p-3 bg-gray-50 hover:bg-gray-100 h-auto">
-									<div className="text-center">
-										<div className="text-2xl">$</div>
-										<div className="text-xs">Cash</div>
-									</div>
-								</Button>
-							</div>
-						</div>
-						<div className="mb-4">
-							<label className="text-sm font-semibold mb-2 block">
-								{t("landing-parts.doctor-profile.enter-amount")}
-							</label>
-							<Input
-								type="text"
-								value={topUpAmount}
-								onChange={(e) => setTopUpAmount(e.target.value)}
-								placeholder="0 UZS"
-								className="w-full h-12"
-							/>
-							<div className="grid grid-cols-4 gap-2 mt-3">
-								{[50000, 70000, 100000, 130000, 150000, 170000, 200000].map((amount) => (
-									<Button
-										key={amount}
-										type="button"
-										variant="ghost"
-										onClick={() => setTopUpAmount(amount.toString())}
-										className="py-2 text-sm text-gray-600 hover:text-primary h-auto"
-									>
-										{amount.toLocaleString()}
-									</Button>
-								))}
-							</div>
-						</div>
+					)}
+
+					{/* Call Button */}
+					<div className="px-5 pb-5 pt-2">
 						<Button
-							type="button"
-							onClick={() => {
-								setIsTopUpDialogOpen(false);
-								setTopUpAmount("");
-							}}
-							className="w-full !bg-gray-400 hover:!bg-gray-500 text-white rounded-lg h-12 font-semibold"
+							isLoading={isReadyToCallPending}
+							onClick={handleCallClick}
+							disabled={isDoctorBusy}
+							className="w-full !bg-primary hover:!bg-primary dark:hover:!bg-primary/90 active:!bg-primary rounded-xl h-11 text-white font-montserrat font-semibold text-sm  transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
 						>
-							{t("landing-parts.doctor-profile.top-up")}
+							<Phone className="w-4 h-4 mr-2 text-white fill-white" />
+							{t("landing-parts.doctor-profile.call-dialog.call-button")}
 						</Button>
-					</DialogContent>
-				</Dialog>
-				<div className="p-5 pt-2">
-					<Button className="w-full !bg-primary hover:!bg-[#c40f2d] rounded-xl h-12 text-white font-montserrat font-medium text-base">
-						<Phone className="w-5 h-5 mr-2 text-white fill-white" />
-						{t("landing-parts.doctor-profile.call-dialog.call-button")}
-					</Button>
-				</div>
-			</DialogContent>
-		</Dialog>
+					</div>
+				</DialogContent>
+			</Dialog>
+
+			{/* CallPopup Modal */}
+			{showCallPopup && selectedDoctor && (
+				<CallPopup
+					doctorInfo={selectedDoctor}
+					onClose={() => setShowCallPopup(false)}
+					onStartCall={() => onStartCall()}
+				/>
+			)}
+		</>
 	);
 }

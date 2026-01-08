@@ -1,5 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-
 import { useMutation } from "@tanstack/react-query";
 import type { PaginatedResponse } from "@/api-response";
 import type { PharmacyLocation } from "@/types/pharmacies";

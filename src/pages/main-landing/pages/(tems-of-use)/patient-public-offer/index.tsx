@@ -12,7 +12,7 @@ export default function PatientPublicOffer() {
 	const { t } = useTranslation();
 
 	return (
-		<div className="container mx-auto flex flex-col gap-6 py-6">
+		<div className="container mx-auto flex flex-col gap-6 py-6 mb-20">
 			<Breadcrumb>
 				<BreadcrumbList>
 					<BreadcrumbItem className="text-sm text-foreground">

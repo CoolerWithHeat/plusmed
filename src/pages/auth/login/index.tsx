@@ -12,12 +12,13 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Button } from "@/components/ui/button";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { StatusCodeEnum } from "@/enums/status-code";
+import { createOtpExpireTime } from "@/hooks/use-verification-expired";
 import { AuthService } from "@/services/auth/log-in";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { getCurrentTimeForOTP } from "@/utils/otp-utils";
 import WithAppleId from "../social-auth/with-app-store";
 import WithGoogle from "../social-auth/with-google";
 import { type AuthSchemaType, authSchema } from "./schema";
@@ -34,35 +35,36 @@ export default function LoginPage() {
 	const loginSchemaInstance = authSchema(t);
 	const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
 	const { mutateAsync: doctorLoginMutation } = useDoctorLogin();
-	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } = useCheckPhoneNumber();
+	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } =
+		useCheckPhoneNumber();
 
 	const form = useForm<AuthSchemaType>({
 		mode: "onChange",
 		resolver: zodResolver(loginSchemaInstance),
 	});
-	
+
 	async function onSubmit(values: AuthSchemaType) {
 		try {
-			const otpTimeToken = getCurrentTimeForOTP();
+			const otpTimeToken: number = createOtpExpireTime({
+				durationInSeconds: 150,
+			});
 			const checkPhoneNumberRes = await checkPhoneNumber({
 				mobileNumber: values.mobileNumber,
 			});
 
 			// Check on the invalid phone number
 			if (checkPhoneNumberRes.isInvalidNumber) {
-				toast.error("Invalid phone number");
+				toast.error(t("auth.login.invalidPhoneNumber"));
 				return;
 			}
 
 			if (!checkPhoneNumberRes.isRegistered) {
-				toast.error("User not registered");
+				toast.error(t("auth.login.userNotRegistered"));
 				navigate("/auth/sign-up");
 				return;
 			}
 
 			if (checkPhoneNumberRes.isPatient) {
-				console.log(otpTimeToken);
-	
 				const result = await patientLoginMutation(
 					{
 						mobileNumber: values.mobileNumber,
@@ -75,67 +77,71 @@ export default function LoginPage() {
 						},
 					},
 				);
-				
+
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
+					expireDate: otpTimeToken,
+					isPatient: checkPhoneNumberRes.isPatient,
 				});
-	
-				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
-					toast.error(result.message || "User not registered");
+
+				if (result.statusName === StatusCodeEnum.user_not_registered) {
+					toast.error(result.message || t("auth.login.userNotRegistered"));
 					navigate("/auth/register");
 					return;
 				}
-	
-				if (result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified) {
-					toast.success(result?.message || "Device not verified");
+
+				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
+					toast.success(result?.message || t("auth.login.deviceNotVerified"));
 					navigate("/auth/verify-sms");
 				}
 			} else {
-
 				save({
 					mobilePhoneNumber: values.mobileNumber as string,
 					registeredDate: otpTimeToken,
+					isPatient: checkPhoneNumberRes.isPatient,
 				});
+				const result = await doctorLoginMutation(
+					{
+						mobileNumber: values.mobileNumber,
+					},
+					{
+						onError: (err) => {
+							if (err instanceof AxiosError) {
+								if (err.response?.data?.statusName === StatusCodeEnum.internal_error) {
+									toast.error(
+										err.response?.data?.error || t("auth.login.doctorNotRegistered"),
+									);
 
-				// Handle non-patient case
-				console.log("Doctor login started");
-				const result = await doctorLoginMutation({
-					mobileNumber: values.mobileNumber,
-				}, {
-          onError: (err) => {
-            if (err instanceof AxiosError) {
-              if (err.response?.data?.statusName === AuthLoginStatusCodeEnum.internal_error) {
-                toast.error(err.response?.data?.error || "Doctor not registered");
-                
-                return;
-              }
-            }
-          },
-        });
+									return;
+								}
+							}
+						},
+					},
+				);
 
-				if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
-					toast.error(result.message || "Doctor not registered");
+				if (result.statusName === StatusCodeEnum.user_not_registered) {
+					toast.error(result.message || t("auth.login.doctorNotRegistered"));
 					navigate("/auth/register");
 					return;
 				}
-	
-				if (result.statusName === AuthLoginStatusCodeEnum.user_device_not_verified) {
-					toast.success(result?.message || "Device not verified");
-					// login bganda otiw kk.
+
+				if (result.statusName === StatusCodeEnum.user_device_not_verified) {
+					toast.success(result?.message || t("auth.login.deviceNotVerified"));
+
 					navigate("/auth/verify-sms");
 				}
 			}
 		} catch (error) {
 			console.error("Login error:", error);
-			toast.error("Failed to login");
+			toast.error(t("auth.login.failedToLogin"));
 		}
 	}
 
 	const isLoading = checkPhoneNumberPending || isPending;
 
 	return (
-		<div className="max-w-350 mx-auto p-0 flex flex-col space-y-3 mt-20 xl:mt-0">
+		<PageWrapper className="max-w-350 mx-auto p-0 flex flex-col space-y-3 mt-20 xl:mt-0">
 			<h3 className="text-lg font-bold">{t("auth.login.title")}</h3>
 			<p className="text-sm font-semibold text-foreground">
 				{t("auth.login.text")}
@@ -182,13 +188,13 @@ export default function LoginPage() {
 				</Button>
 
 				<div className="flex justify-between items-center text-foreground text-base font-normal">
-					<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
+					<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 					{t("auth.login.or")}
-					<span className="block h-px rounded-lg w-[45%] bg-[#000D2414]"></span>
+					<span className="block h-px rounded-lg w-[45%] bg-[rgba(0,13,36,0.08)]"></span>
 				</div>
 				<WithGoogle />
 				<WithAppleId />
 			</Form>
-		</div>
+		</PageWrapper>
 	);
 }

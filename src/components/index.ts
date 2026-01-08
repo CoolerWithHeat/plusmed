@@ -1,5 +1,3 @@
-/** @format */
-
 export * from "./ui/accordion";
 export * from "./ui/alert";
 export * from "./ui/alert-dialog";
@@ -39,18 +37,15 @@ export * from "./ui/sheet";
 export * from "./ui/sidebar";
 export * from "./ui/skeleton";
 export * from "./ui/slider";
-export * from "./ui/sonner";
 export * from "./ui/spinner";
 export * from "./ui/switch";
 export * from "./ui/table";
 export * from "./ui/tabs";
 export * from "./ui/textarea";
 export * from "./ui/time-picker/time-picker";
-export * from "./ui/time-picker/time-picker";
-export * from "./ui/time-picker/time-picker-input";
 export * from "./ui/time-picker/time-picker-input";
 export * from "./ui/time-picker/time-picker-utils";
-export * from "./ui/time-picker/time-picker-utils";
+export * from "./ui/toaster/sonner";
 export * from "./ui/toggle";
 export * from "./ui/toggle-group";
 export * from "./ui/tooltip";

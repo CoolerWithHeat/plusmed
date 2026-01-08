@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 import { useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import type { IDoctorSpecialities, ISpecialities } from "@/types/specialities";
@@ -9,6 +8,21 @@ interface IGetTopSpecialitiesParams {
 }
 
 export class SpecialitiesAPI {
+	public static async fetchAllSpecialitities(): Promise<
+		ApiResponse<Array<ISpecialities>>
+	> {
+		const response = await apiConfig.get("/v2/doctor/getDoctorSpecialities");
+		return response.data;
+	}
+
+	public useGetAllSpecialities() {
+		return useQuery<ApiResponse<Array<ISpecialities>>>({
+			queryKey: ["all-specialities"],
+			queryFn: () => SpecialitiesAPI.fetchAllSpecialitities(),
+			staleTime: 30 * 60 * 1000,
+		});
+	}
+
 	public static async fetchTopSpecialities(
 		params: IGetTopSpecialitiesParams,
 	): Promise<ApiResponse<Array<ISpecialities>>> {

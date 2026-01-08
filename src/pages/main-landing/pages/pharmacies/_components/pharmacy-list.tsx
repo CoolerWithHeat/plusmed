@@ -47,18 +47,28 @@ export default function PharmacyList({
 						<Separator className="bg-line" />
 
 						<div className="space-y-1.5">
-							<div className="flex flex-row gap-7">
-								<h3 className="text-[#000D2480] text-sm">
+							<div className="flex flex-row gap-3">
+								<h3 className="text-muted-foreground text-sm ">
 									{t("landing-parts.pharmacies.address")}:
 								</h3>
-								<h3 className="text-foreground text-sm">{pharmacy?.address}</h3>
+								<h3
+									title={pharmacy?.address}
+									className="text-foreground text-sm truncate"
+								>
+									{pharmacy?.address}
+								</h3>
 							</div>
 
-							<div className="flex flex-row gap-4">
-								<h3 className="text-[#000D2480] text-sm">
+							<div className="flex flex-row gap-3">
+								<h3 className="text-muted-foreground text-sm text-nowrap">
 									{t("landing-parts.pharmacies.work-hours")}:
 								</h3>
-								<h3 className="text-foreground text-sm">{pharmacy?.mode}</h3>
+								<h3
+									title={pharmacy?.mode}
+									className="text-foreground text-sm truncate "
+								>
+									{pharmacy?.mode}
+								</h3>
 							</div>
 						</div>
 					</div>

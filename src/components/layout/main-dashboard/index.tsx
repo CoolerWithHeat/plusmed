@@ -1,24 +1,29 @@
-import { useTranslation } from "react-i18next";
-import { Outlet } from "react-router-dom";
-import { sidebarData } from "./data/sidebar-data";
+import { useAuthStore } from "../../../stores/auth-store";
+import GetDoctorCalls from "../../common/call-specialities/get-calls";
 import Header from "./header";
 import { PageSidebar } from "./page-sidebar";
 
-export default function DashboardLayout() {
-	const { t } = useTranslation();
-	const sidebarNavigationItems = sidebarData(t);
-	
+interface DashboardLayoutProps {
+	children: React.ReactNode;
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
+	const {
+		auth: { user },
+	} = useAuthStore();
+
 	return (
-		<div className="flex h-screen bg-accent">
+		<div className="relative flex bg-accent h-screen">
 			<div className="m-1">
-				<PageSidebar sidebarRoutes={sidebarNavigationItems} />
+				<PageSidebar />
 			</div>
-			<main className="relative flex w-full flex-col h-screen overflow-y-auto overflow-x-hidden gap-3">
+			{user?.role === "doctor" && <GetDoctorCalls />}
+			<div className="relative flex flex-col flex-1 min-w-0">
 				<Header />
-				<div className="mx-1.5">
-					<Outlet />
+				<div className="mx-1.5 flex-1 overflow-y-auto overflow-x-hidden px-1 py-2">
+					{children}
 				</div>
-			</main>
+			</div>
 		</div>
 	);
 }

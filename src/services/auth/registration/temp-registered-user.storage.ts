@@ -2,7 +2,9 @@ import type { VerifiedOtpResponse } from "../otp";
 
 export interface TempRegisteredUser {
 	mobilePhoneNumber: string;
-	registeredDate: string;
+	registeredDate?: string | number;
+	expireDate?: number;
+	isPatient?: boolean;
 }
 
 const STORAGE_KEY = "tempRegistredUser";
@@ -25,8 +27,19 @@ export class TempRegisteredUserStorage {
 	}
 
 	saveUserInfo(user: VerifiedOtpResponse) {
-		delete user.token
-		localStorage.setItem("logined_user", JSON.stringify(user))
+		delete user.token;
+		localStorage.setItem("logined_user", JSON.stringify(user));
+	}
+
+	getUserInfo(): VerifiedOtpResponse | null {
+		if (typeof window === "undefined") return null;
+		const raw = localStorage.getItem("logined_user");
+		if (!raw) return null;
+		try {
+			return JSON.parse(raw) as VerifiedOtpResponse;
+		} catch {
+			return null;
+		}
 	}
 
 	clear(): void {

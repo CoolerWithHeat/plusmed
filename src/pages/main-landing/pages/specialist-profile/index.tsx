@@ -1,10 +1,11 @@
 import { AxiosError } from "axios";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
+import PageWrapper from "@/components/common/page-wrapper";
 import { FullScreenLoader } from "@/components/loader";
 import { initialPaginationParams } from "@/constants/pagination";
 import { AuthModalProvider } from "@/providers/auth/auth-modal-provider";
-import { DoctorsAPI } from "@/services/docstors";
+import { DoctorsAPI } from "@/services/doctors";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
 import DoctorAbout from "./_components/doctor-about";
 import { DoctorRating } from "./_components/doctor-rating";
@@ -17,7 +18,7 @@ import { useDoctorStore } from "./_store/doctor-store";
 const { useFetchDoctorInfo, useFetchDoctorsByFilter } = new DoctorsAPI();
 
 const SpecialistsAccountPage = () => {
-	const { id } = useParams<{ id: string }>();
+	const { id } = useParams<{ id: string }>() as { id: string };
 	const { setSelectedDoctor } = useDoctorStore();
 
 	const {
@@ -42,15 +43,15 @@ const SpecialistsAccountPage = () => {
 	} = useFetchDoctorsByFilter();
 
 	useEffect(() => {
-		const specialityCodes = doctorData?.data?.specialityCodes;
+		const specialtyCodes = doctorData?.data?.specialityCodes;
 
-		if (!specialityCodes?.length) return;
+		if (!specialtyCodes?.length) return;
 
 		mutateAsync({
 			pageSize: +initialPaginationParams.pageSize,
 			date: formatDateDDMMYYYY(new Date()),
 			page: +initialPaginationParams.page,
-			specialityCode: specialityCodes,
+			speciality: [specialtyCodes[0]],
 		});
 	}, [doctorData?.data?.specialityCodes, mutateAsync]);
 
@@ -72,17 +73,22 @@ const SpecialistsAccountPage = () => {
 
 	return (
 		<AuthModalProvider>
-			<div >
-				<BreadcrumbDoctors />
-				<UserProfile />
-				<DoctorAbout />
-				<DoctorRating />
-				<DoctorReviews />
-				<RelatedSpecialists
-					specialists={relatedDoctorsData?.doctorList || []}
-					isLoading={isLoadingRelated}
-				/>
-			</div>
+			<PageWrapper className="my-3">
+				<div className="container mx-auto space-y-4 pt-6">
+					<BreadcrumbDoctors />
+					<UserProfile doctorId={id as string} />
+					<DoctorAbout />
+					<DoctorRating canBringToDoctorFeedback={true} />
+					<DoctorReviews />
+				</div>
+				<div className="px-10">
+					<RelatedSpecialists
+						specialists={relatedDoctorsData?.doctorList || []}
+						isLoading={isLoadingRelated}
+						specialtyName={doctorData?.data?.speciality?.[0]}
+					/>
+				</div>
+			</PageWrapper>
 		</AuthModalProvider>
 	);
 };

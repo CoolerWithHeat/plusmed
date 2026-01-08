@@ -6,7 +6,7 @@ type Props = {
 	value: number;
 	direction?: "up" | "down";
 	className?: string;
-	delay?: number; // delay in seconds
+	delay?: number;
 	decimalPlaces?: number;
 	suffix?: ReactNode;
 	locale?: string;
@@ -47,7 +47,6 @@ export function NumberTicker({
 	useEffect(() => {
 		if (isInView) {
 			const timeoutId = setTimeout(() => {
-				// Determine the target based on direction
 				const target = direction === "up" ? value : 0;
 				motionValue.set(target);
 			}, delay * 1000);
@@ -64,7 +63,6 @@ export function NumberTicker({
 		return () => unsubscribe();
 	}, [springValue, decimalPlaces]);
 
-	// Reset animation when value changes
 	useEffect(() => {
 		if (isInView) {
 			motionValue.set(direction === "up" ? 0 : value);

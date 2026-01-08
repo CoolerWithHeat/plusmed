@@ -1,17 +1,17 @@
 /** @format */
 
-import { Link } from "react-router-dom";
+import { AxiosError } from "axios";
 import { MoveRight } from "lucide-react";
-import { DrugsAPI } from "@/services/drugs";
 import { useTranslation } from "react-i18next";
-import PageWrapper from "@/components/common/page-wrapper";
+import { Link } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
 	BreadcrumbLink,
-	BreadcrumbList
+	BreadcrumbList,
 } from "@/components";
-import { AxiosError } from "axios";
+import PageWrapper from "@/components/common/page-wrapper";
+import { DrugsAPI } from "@/services/drugs";
 
 export interface DrugCategoryItem {
 	id: number;
@@ -53,8 +53,8 @@ function Drugs() {
 
 	if (isPending) {
 		return (
-			<PageWrapper className="min-h-screen bg-background py-8">
-				<div className="container mx-auto space-y-4 py-8">
+			<PageWrapper className="min-h-screen bg-background">
+				<div className="container mx-auto space-y-4">
 					<div className="flex flex-col items-start gap-4">
 						<Breadcrumb>
 							<BreadcrumbList>
@@ -71,16 +71,16 @@ function Drugs() {
 							{t("landing-parts.pages.drugs.title")}
 						</h1>
 					</div>
-					
+
 					<div className="w-full space-y-8">
 						{Array.from({ length: 3 }).map((_, i) => (
 							<div className="grid grid-cols-12 gap-5" key={i}>
-								<div className="col-span-12 h-5 w-56 bg-gray-200 rounded-md py-3" />
+								<div className="col-span-12 h-5 w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-3" />
 								{Array.from({ length: 4 }).map((_, idx) => (
 									<div className="col-span-3 space-y-4" key={idx + i}>
 										{Array.from({ length: 10 }).map((_, id) => (
 											<div
-												className="h-4 w-64 bg-gray-200 rounded-md py-2"
+												className="h-4 w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-2"
 												key={idx + id}
 											/>
 										))}
@@ -108,8 +108,8 @@ function Drugs() {
 
 	if (!isPending && drugData) {
 		return (
-			<PageWrapper className="min-h-screen bg-background py-8">
-				<div className="container mx-auto space-y-4 py-8">
+			<PageWrapper className="min-h-screen bg-background my-10">
+				<div className="container mx-auto space-y-4 mb-20">
 					<div className="flex flex-col items-start gap-4">
 						<Breadcrumb>
 							<BreadcrumbList>
@@ -144,7 +144,7 @@ function Drugs() {
 											{columnItems.map((item) => (
 												<div
 													key={item.id}
-													className="text-sm text-[rgba(22,82,188,1)] whitespace-nowrap overflow-hidden text-ellipsis"
+													className="text-sm hover:underline text-[rgba(22,82,188,1)] whitespace-nowrap overflow-hidden text-ellipsis"
 												>
 													<Link to={`/medicines/${item.slug}`}>{item.name}</Link>
 												</div>
@@ -156,7 +156,7 @@ function Drugs() {
 						);
 					})}
 				</div>
-			</PageWrapper> 
+			</PageWrapper>
 		);
 	}
 }

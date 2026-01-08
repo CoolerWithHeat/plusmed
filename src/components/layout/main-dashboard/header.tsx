@@ -21,9 +21,7 @@ const Header: FC = () => {
 			</div>
 
 			<div className="flex items-center gap-3">
-				<div className="block responsive-mobile:hidden">
-					<LanguageSelector />
-				</div>
+				<LanguageSelector />
 				<UserMenu />
 			</div>
 		</header>

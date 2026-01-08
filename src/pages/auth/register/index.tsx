@@ -1,12 +1,9 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AxiosError } from "axios";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { PhoneInput } from "@/components/ui/phone-input";
-import WithAppleId from "../social-auth/with-app-store";
-import WithGoogle from "../social-auth/with-google";
-import { authSchema, type AuthSchemaType } from "../login/schema";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
 import {
 	Form,
 	FormControl,
@@ -15,12 +12,16 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
+import { Button } from "@/components/ui/button";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { StatusCodeEnum } from "@/enums/status-code";
+import { createOtpExpireTime } from "@/hooks/use-verification-expired";
 import { AuthService } from "@/services/auth/log-in";
-import { toast } from "sonner";
-import { getCurrentTimeForOTP } from "@/utils/otp-utils";
-import { AxiosError } from "axios";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { type AuthSchemaType, authSchema } from "../login/schema";
+import WithAppleId from "../social-auth/with-app-store";
+import WithGoogle from "../social-auth/with-google";
 
 const { save } = new TempRegisteredUserStorage();
 
@@ -37,8 +38,7 @@ export default function SignUpPage() {
 		resolver: zodResolver(registerSchemaInstance),
 	});
 
-	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } =
-		useCheckPhoneNumber();
+	const { mutateAsync: checkPhoneNumber } = useCheckPhoneNumber();
 	const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
 
 	async function onSubmit(value: AuthSchemaType) {
@@ -48,18 +48,19 @@ export default function SignUpPage() {
 			});
 
 			if (checkPhoneNumberRes.isInvalidNumber) {
-				toast.error("Invalid phone number");
+				toast.error(t("auth.register.invalidPhoneNumber"));
 				return;
 			}
 
 			if (checkPhoneNumberRes.isRegistered) {
-				toast.warning("User already have an account");
+				toast.warning(t("auth.register.userAlreadyHasAccount"));
 				navigate("/auth/login");
 				return;
 			}
 
-			const otpTimeToken = getCurrentTimeForOTP();
-			console.log(otpTimeToken);
+			const otpTimeToken: number = createOtpExpireTime({
+				durationInSeconds: 150,
+			});
 
 			const result = await patientLoginMutation(
 				{
@@ -77,26 +78,28 @@ export default function SignUpPage() {
 			save({
 				mobilePhoneNumber: value.mobileNumber as string,
 				registeredDate: otpTimeToken,
+				expireDate: otpTimeToken,
+				isPatient: false,
 			});
 
-			if ( result.statusName === AuthLoginStatusCodeEnum.too_many_send_opts ) {
-				toast.warning(result.message || "Too many send request");
+			if (result.statusName === StatusCodeEnum.too_many_send_opts) {
+				toast.warning(result.message || t("auth.register.tooManySendRequests"));
 				return;
 			}
 
-			if (result.statusName === AuthLoginStatusCodeEnum.user_not_registered) {
-				toast.success(result?.message || "Device not verified");
+			if (result.statusName === StatusCodeEnum.user_not_registered) {
+				toast.success(result?.message || t("auth.register.deviceNotVerified"));
 				// login bganda otiw kk.
 				navigate("/auth/verify-sms");
 			}
-
 		} catch (error) {
-			throw new Error("Register error!");
+			console.error("Register error:", error);
+			toast.error(t("auth.register.registerError"));
 		}
 	}
 
 	return (
-		<div className="max-w-350 xl:w-full mx-auto p-0 flex flex-col space-y-3 mt-20">
+		<PageWrapper className="max-w-350 xl:w-full mx-auto p-0 flex flex-col space-y-3 mt-20">
 			<h3 className="text-lg font-bold">{t("auth.register.title")}</h3>
 			<p className="text-sm font-medium text-foreground">
 				{t("auth.register.text")}
@@ -130,8 +133,7 @@ export default function SignUpPage() {
 						disabled={isPending}
 						isLoading={isPending}
 					>
-						{/* {t("auth.register.registerButton")} */}
-						Register
+						{t("auth.register.registerButton")}
 					</Button>
 				</form>
 				<Button
@@ -159,6 +161,6 @@ export default function SignUpPage() {
 					</Link>
 				</div>
 			</Form>
-		</div>
+		</PageWrapper>
 	);
 }

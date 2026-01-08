@@ -1,6 +1,7 @@
 import type { Table } from "@tanstack/react-table";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -32,22 +33,28 @@ export function DataTableBulkActions<TData>({
 	entityName,
 	children,
 }: DataTableBulkActionsProps<TData>): React.ReactNode | null {
+	const { t, i18n } = useTranslation();
 	const selectedRows = table.getFilteredSelectedRowModel().rows;
 	const selectedCount = selectedRows.length;
 	const toolbarRef = useRef<HTMLDivElement>(null);
-	const [announcement, setAnnouncement] = useState("");
+	const [announcement, setAnnouncement] = useState<string>("");
 
 	// Announce selection changes to screen readers
 	useEffect(() => {
 		if (selectedCount > 0) {
-			const message = `${selectedCount} ${entityName}${selectedCount > 1 ? "s" : ""} selected. Bulk actions toolbar is available.`;
+			const message = `${selectedCount} ${entityName}${
+				selectedCount > 1 ? "s" : ""
+			} ${t("common.dataTable.selected")}. ${t(
+				"common.dataTable.bulkActionsAvailable",
+			)}.`;
+
 			setAnnouncement(message);
 
 			// Clear announcement after a delay
 			const timer = setTimeout(() => setAnnouncement(""), 3000);
 			return () => clearTimeout(timer);
 		}
-	}, [selectedCount, entityName]);
+	}, [selectedCount, entityName, i18n.language]);
 
 	const handleClearSelection = () => {
 		table.resetRowSelection();
@@ -128,7 +135,13 @@ export function DataTableBulkActions<TData>({
 			<div
 				ref={toolbarRef}
 				role="toolbar"
-				aria-label={`Bulk actions for ${selectedCount} selected ${entityName}${selectedCount > 1 ? "s" : ""}`}
+				aria-label={t("common.dataTable.bulkActionsFor", {
+					count: selectedCount,
+					entity: entityName,
+					defaultValue: `Bulk actions for ${selectedCount} selected ${entityName}${
+						selectedCount > 1 ? "s" : ""
+					}`,
+				})}
 				aria-describedby="bulk-actions-description"
 				tabIndex={-1}
 				onKeyDown={handleKeyDown}
@@ -153,15 +166,15 @@ export function DataTableBulkActions<TData>({
 								size="icon"
 								onClick={handleClearSelection}
 								className="size-6 rounded-full"
-								aria-label="Clear selection"
-								title="Clear selection (Escape)"
+								aria-label={t("common.dataTable.clearSelection")}
+								title={`${t("common.dataTable.clearSelection")} (Escape)`}
 							>
 								<X />
-								<span className="sr-only">Clear selection</span>
+								<span className="sr-only">{t("common.dataTable.clearSelection")}</span>
 							</Button>
 						</TooltipTrigger>
 						<TooltipContent>
-							<p>Clear selection (Escape)</p>
+							<p>{t("common.dataTable.clearSelection")} (Escape)</p>
 						</TooltipContent>
 					</Tooltip>
 
@@ -174,7 +187,10 @@ export function DataTableBulkActions<TData>({
 						<Badge
 							variant="default"
 							className="min-w-8 rounded-lg"
-							aria-label={`${selectedCount} selected`}
+							aria-label={t("common.dataTable.selectedWithCount", {
+								count: selectedCount,
+								defaultValue: `${selectedCount} selected`,
+							})}
 						>
 							{selectedCount}
 						</Badge>{" "}
@@ -182,7 +198,7 @@ export function DataTableBulkActions<TData>({
 							{entityName}
 							{selectedCount > 1 ? "s" : ""}
 						</span>{" "}
-						selected
+						{t("common.dataTable.selected")}
 					</div>
 
 					<Separator className="h-5" orientation="vertical" aria-hidden="true" />

@@ -1,4 +1,14 @@
 import {
+	AlertCircleIcon,
+	HomeIcon,
+	Link as LinkIcon,
+	MoveRight,
+	Pill,
+} from "lucide-react";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useParams } from "react-router-dom";
+import {
 	Alert,
 	AlertDescription,
 	AlertTitle,
@@ -12,15 +22,12 @@ import {
 import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
 import DragCard from "@/components/common/drug-card";
 import PageWrapper from "@/components/common/page-wrapper";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Badge } from "@/components/ui/badge";
 import { initialPaginationParams } from "@/constants/pagination";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import { formatDateLocal } from "@/utils/date-format";
-import { AlertCircleIcon, HomeIcon, MoveRight } from "lucide-react";
-import { useEffect } from "react";
-import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
 import DrugInstructionAccordion from "./_components/drug-instruction-accordion";
 
 const { useFetchDrugInfo, useFetchDrugsList, useGetNewDrugs } = new DrugsAPI();
@@ -73,24 +80,24 @@ function ProductDrugDetailPage() {
 								"flex flex-col items-center gap-2 md:flex-row justify-between"
 							}
 						>
-							<div className="h-5 w-64 bg-gray-200 rounded-md py-4" />
-							<div className="h-3 w-48 bg-gray-200 rounded-md py-3" />
+							<div className="h-5 w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
+							<div className="h-3 w-48 bg-gray-200 dark:bg-gray-600 rounded-md py-3" />
 						</div>
 					</div>
 					<div className="grid grid-cols-12 gap-6 items-center">
-						<div className="col-span-12 md:col-span-3 h-80 bg-gray-200 rounded-lg" />
+						<div className="col-span-12 md:col-span-3 h-80 bg-gray-200 dark:bg-gray-600 rounded-lg" />
 						<div className="col-span-12 md:col-span-9 space-y-4">
-							<div className="h-5 w-96 md:w-64 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-56 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-72 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-56 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-60 bg-gray-200 rounded-md py-2" />
-							<div className="h-5 w-96 md:w-64 bg-gray-200 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-72 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-60 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+							<div className="h-5 w-96 md:w-64 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
 						</div>
 					</div>
 				</div>
 				<div className="w-full px-10">
-					<div className="h-5 w-56 bg-gray-200 rounded-md py-4" />
+					<div className="h-5 w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
 					<AutoInfiniteCarousel dataLength={6}>
 						{Array.from({ length: 10 })?.map((_, idx) => (
 							<CarouselItem
@@ -98,10 +105,10 @@ function ProductDrugDetailPage() {
 								className="pl-10 basis-full sm:basis-1/2 lg:basis-1/6"
 							>
 								<Card className="h-[13rem] col-span-1 flex flex-col p-4 items-center space-y-4">
-									<div className="w-20 h-20 bg-gray-200 rounded-md py-4" />
+									<div className="w-20 h-20 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
 									<div className="space-y-2">
-										<div className="w-48 h-2 bg-gray-200 rounded-md py-2" />
-										<div className="w-48 h-2 bg-gray-200 rounded-md py-2" />
+										<div className="w-48 h-2 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
+										<div className="w-48 h-2 bg-gray-200 dark:bg-gray-600 rounded-md py-2" />
 									</div>
 								</Card>
 							</CarouselItem>
@@ -223,13 +230,29 @@ function ProductDrugDetailPage() {
 								</b>
 								<span className="text-sm">---</span>
 							</li>
+							<li>
+								<Link
+									className="inline-flex items-center gap-x-1 group"
+									to={drugInfo?.data?.address as string}
+									target="_blank"
+								>
+									{/* <Badge variant={"secondary"} className="!px-2 space-x-2">
+									</Badge> */}
+									<b className="font-semibold text-nowrap text-sm font-montserrat">
+										{t("layout.footer.address")}
+									</b>
+									<LinkIcon className="opacity-0 size-4 group-hover:opacity-100" />
+								</Link>
+							</li>
 						</ul>
 					</div>
 				</div>
 				<div className="inline-block w-full mt-8">
 					<Alert className="border-none bg-amber-600/10 text-amber-600 justify-start dark:bg-amber-400/10 dark:text-amber-400">
 						<AlertCircleIcon className="size-10 text-orange-300" />
-						<AlertTitle className="w-full font-semibold">{t("landing-parts.pages.drugs.alerts.warning.title")}</AlertTitle>
+						<AlertTitle className="w-full font-semibold">
+							{t("landing-parts.pages.drugs.alerts.warning.title")}
+						</AlertTitle>
 						<AlertDescription className="w-full text-amber-600">
 							{t("landing-parts.pages.drugs.alerts.warning.message")}
 						</AlertDescription>
@@ -243,42 +266,66 @@ function ProductDrugDetailPage() {
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
 					{t("landing-parts.pages.drugs.sameDrugs")}
 				</h1>
-				<AutoInfiniteCarousel dataLength={drugs?.data?.object.length || 0}>
-					{drugs?.data?.object?.slice(0, 20)?.map((drug) => (
-						<CarouselItem
-							key={drug.id}
-							className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
-						>
-							<DragCard
-								data={drug}
+				{drugs?.data?.object?.length === 0 ? (
+					<EmptyPlaceholder className="h-[300px]">
+						<EmptyPlaceholder.Icon icon={<Pill className="size-6" />} />
+						<EmptyPlaceholder.Title>
+							{t("landing-parts.pages.drugs.no-similar-drugs")}
+						</EmptyPlaceholder.Title>
+						<EmptyPlaceholder.Description>
+							{t("landing-parts.pages.drugs.no-similar-drugs-description")}
+						</EmptyPlaceholder.Description>
+					</EmptyPlaceholder>
+				) : (
+					<AutoInfiniteCarousel dataLength={drugs?.data?.object.length || 0}>
+						{drugs?.data?.object?.slice(0, 20)?.map((drug) => (
+							<CarouselItem
 								key={drug.id}
-								variant="col"
-								category={category as string}
-							/>
-						</CarouselItem>
-					))}
-				</AutoInfiniteCarousel>
+								className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
+							>
+								<DragCard
+									data={drug}
+									key={drug.id}
+									variant="col"
+									category={category as string}
+								/>
+							</CarouselItem>
+						))}
+					</AutoInfiniteCarousel>
+				)}
 			</div>
 
 			<div className="w-full px-4 md:px-6 lg:px-8 xl:px-10">
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
 					{t("landing-parts.pages.drugs.newDrugs")}
 				</h1>
-				<AutoInfiniteCarousel dataLength={newDrugs?.data.length || 0}>
-					{newDrugs?.data?.map((drug) => (
-						<CarouselItem
-							key={drug.id}
-							className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
-						>
-							<DragCard
-								data={drug}
+				{!newDrugs?.data || newDrugs?.data.length === 0 ? (
+					<EmptyPlaceholder className="h-[300px]">
+						<EmptyPlaceholder.Icon icon={<Pill className="size-6" />} />
+						<EmptyPlaceholder.Title>
+							{t("landing-parts.pages.drugs.no-new-drugs")}
+						</EmptyPlaceholder.Title>
+						<EmptyPlaceholder.Description>
+							{t("landing-parts.pages.drugs.no-new-drugs-description")}
+						</EmptyPlaceholder.Description>
+					</EmptyPlaceholder>
+				) : (
+					<AutoInfiniteCarousel dataLength={newDrugs?.data.length || 0}>
+						{newDrugs?.data?.map((drug) => (
+							<CarouselItem
 								key={drug.id}
-								variant="col"
-								category={category as string}
-							/>
-						</CarouselItem>
-					))}
-				</AutoInfiniteCarousel>
+								className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
+							>
+								<DragCard
+									data={drug}
+									key={drug.id}
+									variant="col"
+									category={category as string}
+								/>
+							</CarouselItem>
+						))}
+					</AutoInfiniteCarousel>
+				)}
 			</div>
 		</PageWrapper>
 	);

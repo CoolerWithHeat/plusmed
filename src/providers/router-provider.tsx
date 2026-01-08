@@ -1,171 +1,54 @@
-import AuthLayout from "@/components/layout/auth";
-import DashboardLayout from "@/components/layout/main-dashboard";
-import MainLandingLayout from "@/components/layout/main-landing";
-import ComponentsView from "@/pages/components/view";
-import DoctorsPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/doctors-offer";
-import PatientPublicOffer from "@/pages/main-landing/pages/(tems-of-use)/patient-public-offer";
-import PrivacyPolicy from "@/pages/main-landing/pages/(tems-of-use)/privacy-policy";
-import CompanyRegistration from "@/pages/main-landing/pages/company-registration";
+import ScrollToTop from "@/components/scroll-to-top";
+import NotFoundError from "@/pages/errors/not-found-error";
+import { ErrorBoundaryLayout } from "@/providers/error-boundary-layout";
 import { SuspenseLayout } from "@/providers/suspense-layout";
-import { PrivateRoute } from "@/routes/private-route";
-import { lazy } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import { ErrorBoundaryLayout } from "./error-boundary-layout";
+import { applicationRoutes } from "@/routes/routes";
+import { useAuthStore } from "@/stores/auth-store";
+import { renderRoutes } from "@/utils/auth/route-renderer";
+import { checkingRoutesByRoute } from "@/utils/checking-route-by-role";
+import { useEffect, useMemo } from "react";
+import { Route, Routes } from "react-router-dom";
+import type { UserRole } from "../config/configure-route";
+import { ClientFetcherEnum } from "../enums/client-fetcher-type";
+import { AuthCheck } from "../services/auth/check";
 
-const MainLanding = lazy(() => import("@/pages/main-landing"));
-
-const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
-const DrugsDetails = lazy(() => import("@/pages/main-landing/pages/drugs/drug-details"));
-const ProductDrugDetailPage = lazy(() => import("@/pages/main-landing/pages/drugs/product-drug-detail"));
-
-const PharmaciesPage = lazy(
-	() => import("@/pages/main-landing/pages/pharmacies"),
-);
-const PharmacyPage = lazy(
-	() => import("@/pages/main-landing/pages/pharmacies/pharmacy-details"),
-);
-const Specialists = lazy(
-	() => import("@/pages/main-landing/pages/specialists"),
-);
-const SymptomDetails = lazy(
-	() => import("@/pages/main-landing/pages/symptoms/pages/symptoms-detels"),
-);
-
-const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));
-
-const Treatments = lazy(() => import("@/pages/main-landing/pages/treatments"));
-
-const SpecialistsAccountPage = lazy(
-	() => import("@/pages/main-landing/pages/specialist-profile"),
-);
-const Clinics = lazy(() => import("@/pages/main-landing/pages/clinics"));
-const ClinicsDetails = lazy(
-	() => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"),
-);
-
-// Auth
-const LoginPage = lazy(() => import("@/pages/auth/login"));
-const LoginSMS = lazy(() => import("@/pages/auth/verfy-otp"));
-const SignUpPage = lazy(() => import("@/pages/auth/register"));
-const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
-const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
-
-// Dashboard
-const GeneralDashboardStats = lazy(() => import("@/pages/dashboard/general"));
-const ScheduleAppointmentPage = lazy(
-	() => import("@/pages/dashboard/schedule-appointment"),
-);
-const MessagesPage = lazy(() => import("@/pages/dashboard/messages"));
-const CreditsCardsPage = lazy(() => import("@/pages/dashboard/credit-cards"));
-const Documents = lazy(() => import("@/pages/dashboard/documents"));
-const PrescriptionsPage = lazy(() => import("@/pages/dashboard/prescriptions"));
-const PaymentHistoryPage = lazy(
-	() => import("@/pages/dashboard/payment-history"),
-);
-const SettingsPage = lazy(() => import("@/pages/dashboard/settings"));
-const MakeAppointmentPage = lazy(
-	() => import("@/pages/dashboard/make-appointment"),
-);
-const RecordsPage = lazy(() => import("@/pages/dashboard/records"));
-const VisitsPage = lazy(() => import("@/pages/dashboard/visits"));
-
-// Errors
-const NotFound = lazy(() => import("@/pages/errors/not-found-error"));
-const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
-const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
-
-const ContactsPage = lazy(() => import("@/pages/main-landing/pages/contacts"));
-const News = lazy(() => import("@/pages/main-landing/pages/news"));
-const NewsDetails = lazy(
-	() => import("@/pages/main-landing/pages/news/news-details"),
-);
+const { useCheck } = new AuthCheck();
 
 export function RouterProvider() {
-	return (
-		<Router>
-			<Routes>
-				<Route element={<ErrorBoundaryLayout />}>
-					<Route element={<SuspenseLayout />}>
-						<Route path="/components-view" element={<ComponentsView />} />
+  const {
+    auth: { accessToken, user },
+  } = useAuthStore();
 
-						{/* Error Pages */}
-						<Route path="/error/401" element={<Unauthorized />} />
-						<Route path="/error/maintenance" element={<Maintenance />} />
+  const { mutateAsync: checkDeviceStatus } = useCheck();
 
-						{/* Main Landing Layout */}
-						<Route element={<MainLandingLayout />}>
-							<Route path="/" element={<MainLanding />} />
-							<Route path="/contacts" element={<ContactsPage />} />
-							<Route path="/pharmacies" element={<PharmaciesPage />} />
-							<Route path="/pharmacies/:id" element={<PharmacyPage />} />
-							<Route path="/specialists" element={<Specialists />} />
-							<Route path="/symptoms" element={<Symptoms />} />
-							<Route path="/symptoms/:id" element={<SymptomDetails />} />
-							<Route path="/clinics" element={<Clinics />} />
-							<Route path="/clinics/:id" element={<ClinicsDetails />} />
-							<Route path="/treatments" element={<Treatments />} />
+  useEffect(() => {
+    if (accessToken) {
+      checkDeviceStatus({
+        platform: ClientFetcherEnum.web,
+        userAgent: window.navigator.userAgent,
+      });
+    }
+  }, [user, accessToken]);
 
-							<Route path="/medicines" element={<Drugs />} />
-							<Route path="/medicines/:slug" element={<DrugsDetails />} />
-							<Route path="/medicine/:category/:drugId" element={<ProductDrugDetailPage />} />
+  const filteredRoutes = useMemo(() => {
+    const accessByRole = checkingRoutesByRoute(
+      applicationRoutes,
+      user?.role as UserRole,
+    );
+    return renderRoutes(accessByRole);
+  }, [user, applicationRoutes]);
 
-							<Route path="/news" element={<News />} />
-							<Route path="/news/:id" element={<NewsDetails />} />
-							<Route path="/company-registration" element={<CompanyRegistration />} />
-
-							<Route path="/specialists/:id" element={<SpecialistsAccountPage />} />
-
-							<Route
-								path="/terms-of-use/docstors-public-offer"
-								element={<DoctorsPublicOffer />}
-							/>
-							<Route
-								path="/terms-of-use/patient-public-offer"
-								element={<PatientPublicOffer />}
-							/>
-							<Route path="/terms-of-use/privacy-policy" element={<PrivacyPolicy />} />
-						</Route>
-
-						{/* Auth layout */}
-						<Route element={<AuthLayout />}>
-							<Route path="/auth/login" element={<LoginPage />} />
-							<Route path="/auth/login-sms" element={<LoginSMS />} />
-							<Route path="/auth/sign-up" element={<SignUpPage />} />
-							<Route path="/auth/verify-sms" element={<VerfyOtp />} />
-							<Route path="/auth/by-doctor" element={<ByDoctor />} />
-						</Route>
-
-						<Route element={<PrivateRoute allowedRoles={[]} />}>
-							<Route element={<DashboardLayout />}>
-								<Route path="/dashboard/general" element={<GeneralDashboardStats />} />
-								<Route
-									path="/dashboard/schedule-appointment"
-									element={<ScheduleAppointmentPage />}
-								/>
-								<Route path="/dashboard/messages" element={<MessagesPage />} />
-								<Route path="/dashboard/credit-cards" element={<CreditsCardsPage />} />
-								<Route path="/dashboard/documents" element={<Documents />} />
-								<Route
-									path="/dashboard/prescriptions"
-									element={<PrescriptionsPage />}
-								/>
-								<Route
-									path="/dashboard/payment-history"
-									element={<PaymentHistoryPage />}
-								/>
-								<Route path="/dashboard/settings" element={<SettingsPage />} />
-								<Route
-									path="/dashboard/appointment"
-									element={<MakeAppointmentPage />}
-								/>
-								<Route path="/dashboard/records" element={<RecordsPage />} />
-								<Route path="/dashboard/visits" element={<VisitsPage />} />
-							</Route>
-						</Route>
-						<Route path="*" element={<NotFound />} />
-					</Route>
-				</Route>
-			</Routes>
-		</Router>
-	);
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<ErrorBoundaryLayout />}>
+          <Route element={<SuspenseLayout />}>
+            {filteredRoutes}
+            <Route path="*" element={<NotFoundError />} />
+          </Route>
+        </Route>
+      </Routes>
+    </>
+  );
 }

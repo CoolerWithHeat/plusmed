@@ -1,3 +1,4 @@
+// src/components/ui/date-picker/date-picker.tsx
 import { cva, type VariantProps } from "class-variance-authority";
 import { forwardRef, useMemo } from "react";
 import type { Matcher } from "react-day-picker";
@@ -50,7 +51,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 		popoverPlacement = "bottom",
 		disabled = false,
 		inputClassName,
-		placeholderText = t("Sanani belgilang"),
+		placeholderText = t("dashboard.linkedDevices.account.name.placeholderText"),
 		calendarDisabled,
 		inputId,
 		removeFromQuery,
@@ -74,7 +75,11 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 	return (
 		<div ref={ref}>
 			<Popover modal>
-				<PopoverTrigger type="button" className={cn("w-full min-w-52", className)}>
+				<PopoverTrigger
+					type="button"
+					className={cn("w-full min-w-52", className)}
+					asChild
+				>
 					<Button
 						className={cn(
 							"flex h-10 w-full min-w-52 items-center justify-between text-left font-normal shadow-sm gap-2",
@@ -110,7 +115,7 @@ const DatePicker = forwardRef<HTMLDivElement, Props>((props, ref) => {
 							disabled={disabled || !selected}
 							size="sm"
 						>
-							{t("Tozalash")}
+							{t("common.clear")}
 						</Button>
 					</div>
 				</PopoverContent>

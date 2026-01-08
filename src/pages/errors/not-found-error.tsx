@@ -1,24 +1,29 @@
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Button } from "@/components/ui/button";
 
 export default function NotFoundError() {
 	const navigate = useNavigate();
+	const { t } = useTranslation();
+
 	return (
-		<div className="h-svh">
+		<PageWrapper className="h-svh">
 			<div className="m-auto flex h-full w-full flex-col items-center justify-center gap-2">
 				<h1 className="text-[7rem] leading-tight font-bold">404</h1>
-				<span className="font-medium">Oops! Page Not Found!</span>
+				<span className="font-medium">{t("errors.notFound.title")}</span>
 				<p className="text-muted-foreground text-center">
-					It seems like the page you're looking for <br />
-					does not exist or might have been removed.
+					{t("errors.notFound.description")}
 				</p>
 				<div className="mt-6 flex gap-4">
 					<Button variant="outline" onClick={() => navigate(-1)}>
-						Go Back
+						{t("errors.notFound.goBack")}
 					</Button>
-					<Button onClick={() => navigate("/")}>Back to Home</Button>
+					<Button onClick={() => navigate("/")}>
+						{t("errors.notFound.backToHome")}
+					</Button>
 				</div>
 			</div>
-		</div>
+		</PageWrapper>
 	);
 }

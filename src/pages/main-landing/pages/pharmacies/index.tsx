@@ -8,6 +8,7 @@ import {
 	BreadcrumbLink,
 	BreadcrumbList,
 } from "@/components";
+import PageWrapper from "@/components/common/page-wrapper";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
@@ -42,7 +43,6 @@ export default function Pharmacies() {
 		};
 
 		fetchData();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [searchQuery, queryParams.regionSlug, page, take]);
 
 	// Handle error state
@@ -51,28 +51,28 @@ export default function Pharmacies() {
 	}
 
 	return (
-			<div className="container mx-auto space-y-4 py-8">
-				<div className="">
-					<Breadcrumb>
-						<BreadcrumbList>
-							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
-							</BreadcrumbItem>
-							<MoveRight size={12} />
-							<BreadcrumbItem className="text-sm text-foreground">
-								<BreadcrumbLink href="/pharmacies">
-									{t("navigationLinks.pharmacies")}
-								</BreadcrumbLink>
-							</BreadcrumbItem>
-						</BreadcrumbList>
-					</Breadcrumb>
-				</div>
-				<h2 className="text-foreground text-xl font-semibold font-montserrat ">
-					{t("landing-parts.pharmacies.title")}
-				</h2>
-				<PharmaciesRefiner onSearch={setSearchQuery} />
-				<PharmacyList pharmacies={data?.object || []} isLoading={isPending} />
-				<RatePagination total={data?.totalPages || 0} />
+		<PageWrapper className="container mx-auto space-y-4  mb-20">
+			<div className="">
+				<Breadcrumb>
+					<BreadcrumbList>
+						<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbLink href="/">{t("navigationLinks.home")}</BreadcrumbLink>
+						</BreadcrumbItem>
+						<MoveRight size={12} />
+						<BreadcrumbItem className="text-sm text-foreground">
+							<BreadcrumbLink href="/pharmacies">
+								{t("navigationLinks.pharmacies")}
+							</BreadcrumbLink>
+						</BreadcrumbItem>
+					</BreadcrumbList>
+				</Breadcrumb>
 			</div>
+			<h2 className="text-foreground text-xl font-semibold font-montserrat ">
+				{t("landing-parts.pharmacies.title")}
+			</h2>
+			<PharmaciesRefiner onSearch={setSearchQuery} />
+			<PharmacyList pharmacies={data?.object || []} isLoading={isPending} />
+			<RatePagination total={data?.totalPages || 0} />
+		</PageWrapper>
 	);
 }

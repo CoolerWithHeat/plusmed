@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import MenuIcon from "@/components/icons/menu";
 import {
 	NavigationMenu,
@@ -15,19 +15,35 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import { buttonVariants } from "@/lib/helpers/button-variants";
+import { cn } from "@/lib/utils";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
+import { useAuthStore } from "@/stores/auth-store";
 import { Logo } from "../../common/logo";
 import { Button } from "../../ui/button";
 import { LanguageSelector } from "../language-selector";
+import { UserMenu } from "../main-dashboard/user-menu";
+
+const { getUserInfo } = new TempRegisteredUserStorage();
 
 interface RouteProps {
 	href: string;
 	label: string;
+	idx?: string;
 }
 
 export const Navbar = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
-	const [activeIndex, setActiveIndex] = useState<{ activetedIdx: number; pointerActivatedIdx: number | null }>({ activetedIdx: 0, pointerActivatedIdx: null });
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
+	const user = getUserInfo();
+	const location = useLocation();
+	const isLoggedIn = isAuthenticated && user;
+	const [activeIndex, setActiveIndex] = useState<{
+		activetedIdx: string;
+		pointerActivatedIdx: string | null;
+	}>({ activetedIdx: "", pointerActivatedIdx: null });
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 
 	const routeList: RouteProps[] = [
@@ -66,7 +82,39 @@ export const Navbar = () => {
 		setIsOpen(false);
 		navigate("/auth/login");
 	}
-	
+
+	// Helper function to check if route is active
+	const isRouteActive = (routeHref: string) => {
+		if (routeHref === "/") {
+			return location.pathname === "/";
+		}
+		return location.pathname.startsWith(routeHref);
+	};
+
+	// Helper function to find active route
+	const findActiveRoute = () => {
+		if (location.pathname === "/") return "/";
+
+		// Find the first route that matches the beginning of the path
+		const activeRoute = routeList.find(
+			(route) => route.href !== "/" && location.pathname.startsWith(route.href),
+		);
+
+		return activeRoute?.href || "";
+	};
+
+	useEffect(() => {
+		const activeHref = findActiveRoute();
+		setActiveIndex((prev) => {
+			if (prev.activetedIdx === activeHref) return prev;
+
+			return {
+				activetedIdx: activeHref,
+				pointerActivatedIdx: null,
+			};
+		});
+	}, [location.pathname]);
+
 	return (
 		<header className="w-full bg-background dark:border-b-slate-700 dark:bg-background">
 			<NavigationMenu className="mx-auto">
@@ -81,7 +129,7 @@ export const Navbar = () => {
 						<LanguageSelector className="justify-end" />
 						<Sheet open={isOpen} onOpenChange={setIsOpen}>
 							<SheetTrigger className="px-2">
-								<MenuIcon />
+								<MenuIcon className="fill-foreground stroke-foreground" />
 							</SheetTrigger>
 							<SheetContent side={"left"} className="w-11/12 lg:w-3/12">
 								<SheetHeader>
@@ -95,73 +143,117 @@ export const Navbar = () => {
 											key={i}
 											className={`text-xl font-sans font-medium ${buttonVariants({
 												variant: "ghost",
-											})}`}
+											})} ${isRouteActive(href) ? "text-primary" : ""}`}
 											onClick={() => setIsOpen(false)}
 										>
 											{label}
 										</Link>
 									))}
 									<div className="flex flex-col gap-4 w-full px-4 mt-6">
-										<Button
-											variant="ghost"
-											className="font-semibold w-max-content mx-auto font-sans text-lg"
-											onClick={handleSignUp}
-										>
-											{t("actions.sign-up")}
-										</Button>
-										<Button
-											className="w-max-content mx-auto font-sans text-lg"
-											onClick={handleSignIn}
-										>
-											{t("actions.login")}
-										</Button>
+										{isLoggedIn ? (
+											<div className="flex justify-center">
+												<UserMenu />
+											</div>
+										) : (
+											<>
+												<Button
+													variant="ghost"
+													className="font-semibold w-max-content mx-auto font-sans text-lg"
+													onClick={handleSignUp}
+												>
+													{t("actions.sign-up")}
+												</Button>
+												<Button
+													className="w-max-content mx-auto font-sans text-lg"
+													onClick={handleSignIn}
+												>
+													{t("actions.login")}
+												</Button>
+											</>
+										)}
 									</div>
 								</nav>
 							</SheetContent>
 						</Sheet>
 					</span>
 
-					<nav
-						className="hidden xl:flex gap-2"
-						onPointerLeave={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: null}))}
-					>
-						{routeList.map((route: RouteProps, idx) => (
-							<motion.div key={route.label} className="relative">
-								<Link
-									to={route.href}
-									onPointerEnter={() => setActiveIndex(prev => ({...prev, pointerActivatedIdx: idx }))}
-									onClick={() => setActiveIndex(prev => ({...prev, activetedIdx: idx}))}
-									className="relative px-4 py-3 text-sm text-foreground font-semibold"
+					<nav className="hidden xl:flex gap-2">
+						{routeList.map((route: RouteProps) => {
+							const isActive = isRouteActive(route.href);
+
+							return (
+								<motion.div
+									key={route.label}
+									className="relative"
+									onPointerEnter={() =>
+										setActiveIndex((prev) => ({
+											...prev,
+											pointerActivatedIdx: route.href,
+										}))
+									}
+									onPointerLeave={() =>
+										setActiveIndex((prev) => ({
+											...prev,
+											pointerActivatedIdx: null,
+										}))
+									}
 								>
-									<span className="relative z-20">{route.label}</span>
-								</Link>
-								{(activeIndex.activetedIdx === idx || activeIndex.pointerActivatedIdx === idx) && (
-									<motion.div
-										layoutId="active"
-										className="absolute inset-[-4px] rounded-md bg-[hsl(0,0%,93%)]"
-										style={{ zIndex: 10 }}
-										transition={{
-											type: "spring",
-											stiffness: 153,
-											damping: 28,
-										}}
-									/>
-								)}
-							</motion.div>
-						))}
+									<Link
+										to={route.href}
+										onClick={() =>
+											setActiveIndex((prev) => ({
+												...prev,
+												activetedIdx: route.href,
+											}))
+										}
+										className={cn(
+											"relative px-4 py-1 text-sm font-semibold block dark:text-white ",
+											isActive && "text-foreground hover:text-foreground",
+											activeIndex.pointerActivatedIdx && "text-black ",
+										)}
+									>
+										<span className="relative z-20 inline-block">{route.label}</span>
+
+										{(isActive || activeIndex.pointerActivatedIdx === route.href) && (
+											<motion.div
+												layoutId="active"
+												className={cn(
+													"absolute inset-[-4px] rounded-md text-white",
+													isActive ? "bg-[hsl(0,0%,93%)]" : "bg-[hsl(0,0%,93%)]",
+													"dark:bg-[hsl(0,0%,14%)]",
+												)}
+												style={{ zIndex: 10 }}
+												transition={{
+													type: "spring",
+													stiffness: 153,
+													damping: 28,
+												}}
+											/>
+										)}
+									</Link>
+								</motion.div>
+							);
+						})}
 					</nav>
-					<div className="hidden xl:flex gap-2">
+
+					<div className="hidden xl:flex gap-2 items-center">
 						<LanguageSelector className="justify-end" />
-						<Button
-							variant="ghost"
-							className="font-semibold"
-							onClick={() => navigate("/auth/sign-up")}
-						>
-							{t("actions.sign-up")}
-						</Button>
-						<Button onClick={() => navigate("/auth/login")}>
-							{t("actions.login")}
-						</Button>
+						{isLoggedIn ? (
+							<UserMenu />
+						) : (
+							<>
+								<Button
+									variant="ghost"
+									className="font-semibold"
+									onClick={() => navigate("/auth/sign-up")}
+								>
+									{t("actions.sign-up")}
+								</Button>
+								<Button onClick={() => navigate("/auth/login")}>
+									{t("actions.login")}
+								</Button>
+							</>
+						)}
 					</div>
 				</NavigationMenuList>
 			</NavigationMenu>

@@ -1,9 +1,9 @@
 import { PhoneIcon, Share2Icon } from "lucide-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { AuthModal } from "@/components/auth-require/auth-dialog";
 import CalendarIcon from "@/components/icons/calendar";
 import MessageIcon from "@/components/icons/message";
-import { AuthModal } from "@/components/auth-require/auth-dialog";
 import { Button } from "@/components/ui/button";
 import { useClipboard } from "@/hooks/use-copy";
 import { useAuthStore } from "@/stores/auth-store";
@@ -25,7 +25,9 @@ export default function UserProfileActions({
 	const location = useLocation();
 	const navigate = useNavigate();
 	const { openAppointmentDialog } = useDialogStore();
-	const { auth: { isAuthenticated } } = useAuthStore();
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
 
 	const handleShare = () => {
@@ -63,17 +65,17 @@ export default function UserProfileActions({
 
 	return (
 		<>
-			<div className="grid grid-cols-4 mt-10">
+			<div className="grid grid-cols-5 gap-x-1 mt-10 ">
 				<Button
 					size="icon-xl"
-					className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
+					className="col-span-1 bg-primary hover:bg-specialist-primary-hover rounded-xl"
 					onClick={handleShare}
 				>
 					<Share2Icon />
 				</Button>
 				<Button
 					size="icon-xl"
-					className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
+					className="col-span-1 bg-primary hover:bg-specialist-primary-hover rounded-xl"
 					onClick={handleMessage}
 				>
 					<MessageIcon />
@@ -82,7 +84,7 @@ export default function UserProfileActions({
 					<CallDialog>
 						<Button
 							size="icon-xl"
-							className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
+							className="col-span-1 bg-primary hover:bg-specialist-primary-hover rounded-xl"
 						>
 							<PhoneIcon className="fill-white" size={18} />
 						</Button>
@@ -90,7 +92,7 @@ export default function UserProfileActions({
 				) : (
 					<Button
 						size="icon-xl"
-						className="bg-primary hover:bg-specialist-primary-hover rounded-xl"
+						className="col-span-1 bg-primary hover:bg-specialist-primary-hover rounded-xl"
 						onClick={handleCall}
 					>
 						<PhoneIcon className="fill-white" size={18} />
@@ -98,7 +100,7 @@ export default function UserProfileActions({
 				)}
 				<Button
 					size="icon-xl"
-					className="bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
+					className="col-span-1 bg-specialist-primary-light hover:bg-specialist-primary-light-hover text-primary rounded-xl"
 					onClick={handleBookAppointment}
 				>
 					<CalendarIcon className="fill-primary" />

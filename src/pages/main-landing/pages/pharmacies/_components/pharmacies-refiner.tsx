@@ -44,7 +44,10 @@ export default function PharmaciesRefiner({
 	return (
 		<div className="flex flex-col md:flex-row justify-between w-full">
 			<form onSubmit={handleSearchSubmit} className="w-fit max-w-full">
-				<InputGroup variant="filled">
+				<InputGroup
+					className=" !bg-[#000D240D] border-none flex items-center justify-center"
+					variant="filled"
+				>
 					<InputGroupInput
 						variant="filled"
 						placeholder={

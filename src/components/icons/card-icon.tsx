@@ -1,13 +1,13 @@
 import type { SVGProps } from "react";
 
 interface CardIcon extends SVGProps<SVGSVGElement> {
-	width?: number;
-	height?: number;
+	width?: number | string;
+	height?: number | string;
 }
 
 const CardIcon = ({
-	width = 358,
-	height = 184,
+	width = "100%",
+	height = "100%",
 	className,
 	...props
 }: CardIcon) => {
@@ -19,6 +19,7 @@ const CardIcon = ({
 			viewBox="0 0 358 184"
 			fill="none"
 			xmlns="http://www.w3.org/2000/svg"
+			preserveAspectRatio="none"
 			{...props}
 		>
 			<g clipPath="url(#clip0_631_12814)">

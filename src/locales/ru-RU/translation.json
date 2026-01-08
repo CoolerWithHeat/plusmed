@@ -1,7 +1,128 @@
 ﻿{
+	"signOutDialog": {
+		"title": "Выход",
+		"description": "Вы уверены, что хотите выйти? Вам нужно будет снова войти, чтобы получить доступ к своему аккаунту."
+	},
+	"call": {
+		"startCall": "Входящий звонок",
+		"video-call": "Видеозвонок",
+		"incoming-call": "Входящий звонок",
+		"connected": "Подключено",
+		"decline": "Отклонить",
+		"accept": "Принять",
+		"close": "Закрыть",
+		"unknownDoctor": "Неизвестный врач",
+		"generalPractitioner": "Терапевт",
+		"readyToStartVideoCall": "Готовы начать видеозвонок",
+		"endCall": "Завершить звонок",
+		"dragHeaderToMove": "Перетащите заголовок, чтобы переместить это окно",
+		"clickXButtonToCancelCall": "Нажмите  кнопку, чтобы отменить вызов"
+	},
+	"time-slot-management": {
+		"title": "Управление слотами времени",
+		"doctor": "Врач",
+		"selected-date": "Выбранная дата",
+		"click-to-select": "Нажмите на слоты, чтобы выбрать или отменить выбор",
+		"selected": "выбрано",
+		"save": "Сохранить",
+		"delete": "Удалить",
+		"reactivate": "Восстановить",
+		"select-date": "Пожалуйста, выберите дату",
+		"select-at-least-one-slot": "Пожалуйста, выберите хотя бы один слот",
+		"select-disabled-slots": "Пожалуйста, выберите отключенные слоты",
+		"no-slots-to-delete": "Нет существующих слотов для удаления",
+		"save-success": "Слоты времени успешно сохранены",
+		"save-error": "Не удалось сохранить слоты времени",
+		"delete-success": "Слоты времени успешно удалены",
+		"delete-error": "Не удалось удалить слоты времени",
+		"slots-reactivated": "Слоты времени успешно восстановлены",
+		"already-booked": "Уже забронировано",
+		"available-legend": "Доступные слоты",
+		"disabled-legend": "Отключенные слоты",
+		"selected-legend": "Выбранные слоты",
+		"quick-select-options": "Варианты быстрого выбора",
+		"select-all": "Выбрать все",
+		"all": "Все",
+		"morning": "Утро",
+		"am": "Утро",
+		"afternoon": "День",
+		"pm": "День",
+		"evening": "Вечер",
+		"eve": "Вечер",
+		"clear": "Очистить",
+		"copy-previous-day": "Скопировать предыдущий день",
+		"available-slots": "Доступные слоты",
+		"click-to-remove": "Нажмите, чтобы удалить этот слот",
+		"click-to-add": "Нажмите, чтобы добавить этот слот",
+		"legend": {
+			"active": "Активный",
+			"adding": "Добавление",
+			"removing": "Удаление",
+			"inactive": "Неактивный"
+		},
+		"total-slots": "Всего слотов",
+		"available": "Доступно",
+		"pending-changes": "Ожидающие изменения",
+		"remove-slots": "Удалить слоты",
+		"add-slots": "Добавить слоты",
+		"confirmation": {
+			"title": "Подтверждение записи",
+			"payment-info": "Информация об оплате",
+			"sms-notification": "SMS-уведомление"
+		}
+	},
+	"share": {
+		"title": "Поделиться приложением",
+		"description": "Поделитесь приложением с друзьями и коллегами",
+		"tabs": {
+			"qr": "QR Код",
+			"link": "Ссылка"
+		},
+		"warning": {
+			"title": "Важное замечание",
+			"deprecated": "Служба динамических ссылок",
+			"deprecatedDescription": "Динамические ссылки Firebase устарел. Рассмотрите альтернативные решения для будущей разработки."
+		},
+		"qr": {
+			"title": "Отсканируйте QR код",
+			"description": "Отсканируйте этот код, чтобы открыть приложение"
+		},
+		"link": {
+			"title": "Ссылка для общего доступа",
+			"description": "Скопируйте и поделитесь этой ссылкой"
+		},
+		"platforms": {
+			"title": "Поделиться в",
+			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
+			"facebook": "Facebook",
+			"twitter": "Twitter"
+		},
+		"stats": {
+			"connectedUsers": "Подключенные пользователи",
+			"appUsers": "Активные пользователи"
+		},
+		"button": "Поделиться",
+		"close": "Закрыть",
+		"app": "Поделиться приложением",
+		"copy": "Копировать",
+		"copied": {
+			"title": "Скопировано!",
+			"description": "Ссылка скопирована в буфер"
+		},
+		"download": "Скачать QR",
+		"retry": "Повторить",
+		"generating": "Генерация ссылки...",
+		"error": {
+			"title": "Ошибка",
+			"noUrl": "Доступная для общего доступа ссылка отсутствует",
+			"generationFailed": "Не удалось создать ссылку для общего доступа",
+			"copyFailed": "Не удалось скопировать в буфер"
+		}
+	},
 	"navigationLinks": {
 		"home": "Главная",
-		"doctors": "Врачи",
+		"doctors": "Мои врачи",
 		"pharmacies": "Аптеки",
 		"clinics": "Клиники",
 		"medicines": "Лекарства",
@@ -16,23 +137,265 @@
 		"payment-history": "История платежей",
 		"prescriptions": "Мои рецепты",
 		"settings": "Настройки",
-		"users": "Пользователи"
+		"users": "Пользователи",
+		"feedbacks": "Мои отзывы",
+		"my-patients": "Мои пациенты",
+		"time-slot-management": "Управление слотами времени"
+	},
+	"breadcrumbs": {
+		"home": "Главная",
+		"symptoms": "Симптомы",
+		"treatments": "Лечения"
+	},
+	"chatAssistant": {
+		"title": "Ассистент Plusmed",
+		"greeting": "Здравствуйте! Чем я могу вам помочь сегодня?",
+		"userQuestion": "У меня есть вопрос о библиотеке компонентов.",
+		"aiResponse": "Конечно! Я буду рад помочь. Что бы вы хотели узнать?",
+		"autoResponse": "Это автоматический ответ на ваше сообщение.",
+		"placeholder": "Введите ваше сообщение...",
+		"send": "Отправить",
+		"connecting": "Подключение...",
+		"loginRequired": "Пожалуйста, войдите в систему, чтобы общаться с ассистентом."
+	},
+	"imageCropper": {
+		"error": "Что-то пошло не так!",
+		"avatarAlt": "Аватар пользователя",
+		"avatarFallback": "CN",
+		"imageAlt": "Обрезка изображения",
+		"loading": "Загрузка...",
+		"cancel": "Отменить",
+		"crop": "Обрезать"
+	},
+	"pdfViewer": {
+		"tools": "Инструменты",
+		"zoomOut": "Уменьшить",
+		"zoomIn": "Увеличить",
+		"download": "Скачать",
+		"fullscreen": "Полноэкранный режим",
+		"previousPage": "Предыдущая страница",
+		"nextPage": "Следующая страница",
+		"addCommentPlaceholder": "Добавить комментарий",
+		"cancel": "Отменить",
+		"save": "Сохранить",
+		"addNote": "Добавить заметку",
+		"askAi": "Спросить ИИ-ассистента",
+		"chatWithAi": "Чат с ИИ"
+	},
+	"notesSidebar": {
+		"title": "Заметки",
+		"refreshNotes": "Обновить заметки",
+		"closeSidebar": "Закрыть боковую панель",
+		"searchPlaceholder": "Поиск заметок...",
+		"noNotesFound": "Заметки, соответствующие вашему запросу, не найдены",
+		"clearSearch": "Очистить поиск",
+		"noNotesYet": "Заметок пока нет",
+		"addNoteInstruction": "Выберите текст, чтобы добавить заметку",
+		"page": "Страница",
+		"deleteNote": "Удалить заметку"
+	},
+	"emptyContent": {
+		"noDataFound": "Данные не найдены",
+		"noDataAdded": "Вы еще не добавили никаких данных"
+	},
+	"carousel": {
+		"previousSlide": "Предыдущий слайд",
+		"nextSlide": "Следующий слайд"
+	},
+	"credenza": {
+		"dialogContent": "Содержимое диалога",
+		"screenReaderDescription": "Это скрытое описание для программ чтения с экрана."
+	},
+	"dialog": {
+		"close": "Закрыть"
+	},
+	"clipboard": {
+		"textCopied": "Текст скопирован в буфер обмена!",
+		"copyFailed": "Не удалось скопировать текст. Пожалуйста, попробуйте снова."
+	},
+	"switchView": {
+		"default": "По умолчанию",
+		"withLabel": "С меткой",
+		"disabled": "Отключено",
+		"colors": "Цвета",
+		"sizes": "Размеры",
+		"controlled": "Управляемый",
+		"enableFeature": "Включить функцию"
+	},
+	"numberInput": {
+		"title": "Числовой ввод",
+		"withMinMax": "С минимум = 10 и максимум = 100",
+		"enterNumber": "Введите число",
+		"withSuffixPrefix": "С суффиксом и префиксом",
+		"amount": "Сумма",
+		"withDecimals": "С десятичными знаками (decimalScale = 2)",
+		"enterDecimalNumber": "Введите десятичное число",
+		"withStepper": "С шагом = 5",
+		"stepBy5": "Шаг 5",
+		"withFormatting": "С форматированием для разделителя тысяч",
+		"formatting": "Форматирование"
+	},
+	"inputView": {
+		"default": "По умолчанию",
+		"disabled": "Отключено",
+		"withLabel": "С меткой",
+		"withButton": "С кнопкой",
+		"withAdornments": "С украшениями",
+		"withHelperText": "С подсказкой",
+		"withErrorMessage": "С сообщением об ошибке",
+		"withForm": "С формой",
+		"fileInput": "Выбор файла",
+		"withBackground": "С фоном",
+		"rows": "Строки",
+		"controlled": "Управляемый",
+		"email": "Электронная почта",
+		"emailPlaceholder": "Электронная почта",
+		"password": "Пароль",
+		"passwordPlaceholder": "Пароль",
+		"subscribe": "Подписаться",
+		"logIn": "Войти",
+		"emailAddress": "Адрес электронной почты",
+		"neverShareEmail": "Мы никогда не будем делиться вашей электронной почтой с кем-либо еще.",
+		"invalidEmail": "Этот адрес электронной почты недействителен.",
+		"enterYourEmail": "Введите ваш адрес электронной почты",
+		"submit": "Отправить",
+		"profilePicture": "Фото профиля",
+		"message": "Сообщение",
+		"typeYourMessageHere": "Введите ваше сообщение здесь.",
+		"messageCopiedToSupport": "Ваше сообщение будет отправлено команде поддержки."
+	},
+	"maskInput": {
+		"phoneNumber": "Номер телефона",
+		"enterPhoneNumber": "Введите ваш номер телефона",
+		"enterPhoneWithAreaCode": "Введите ваш номер телефона с кодом города",
+		"birthDate": "Дата рождения",
+		"enterBirthDate": "Введите вашу дату рождения",
+		"currency": "Валюта",
+		"currencyPlaceholder": "$0.00",
+		"enterCurrency": "Введите сумму",
+		"currencyGerman": "Валюта (Немецкая)",
+		"euroPlaceholder": "0,00 €",
+		"creditCard": "Кредитная карта",
+		"enterCreditCard": "Введите номер вашей кредитной карты",
+		"percentage": "Процент",
+		"percentagePlaceholder": "0.00%",
+		"enterPercentage": "Введите процент",
+		"ratingView": "Просмотр рейтинга",
+		"default": "По умолчанию"
+	},
+	"tasks": {
+		"updateStatus": "Обновить статус",
+		"updatePriority": "Обновить приоритет",
+		"exportTasks": "Экспортировать задачи",
+		"deleteSelectedTasks": "Удалить выбранные задачи",
+		"updatingStatus": "Обновление статуса...",
+		"updatingPriority": "Обновление приоритета...",
+		"exportingTasks": "Экспорт задач...",
+		"statusUpdated": "Статус обновлён на \"{status}\" для {count} задачи",
+		"statusUpdatedPlural": "Статус обновлён на \"{status}\" для {count} задач",
+		"priorityUpdated": "Приоритет обновлён на \"{priority}\" для {count} задачи",
+		"priorityUpdatedPlural": "Приоритет обновлён на \"{priority}\" для {count} задач",
+		"exported": "Экспортирована {count} задача в CSV",
+		"exportedPlural": "Экспортировано {count} задач в CSV",
+		"error": "Ошибка",
+		"openMenu": "Открыть меню",
+		"edit": "Редактировать",
+		"makeACopy": "Создать копию",
+		"favorite": "В избранное",
+		"labels": "Метки",
+		"delete": "Удалить",
+		"filterByTitleOrId": "Фильтр по названию или ID...",
+		"status": "Статус",
+		"priority": "Приоритет",
+		"noResults": "Нет результатов.",
+		"confirmWord": "УДАЛИТЬ",
+		"typeToConfirm": "Пожалуйста, введите \"{word}\", чтобы подтвердить.",
+		"deletingTasks": "Удаление задач...",
+		"deletedTask": "Удалена {count} задача",
+		"deletedTasks": "Удалено {count} задач",
+		"deleteTasksTitle": "Удалить {count} задачу",
+		"deleteTasksPlural": "Удалить {count} задач",
+		"deleteConfirmMessage": "Вы уверены, что хотите удалить выбранные задачи?",
+		"actionCannotBeUndone": "Это действие нельзя отменить.",
+		"confirmByTyping": "Подтвердите, введя \"{word}\":",
+		"typeToConfirmPlaceholder": "Введите \"{word}\", чтобы подтвердить.",
+		"warning": "Внимание!",
+		"operationCannotBeRolledBack": "Пожалуйста, будьте осторожны, эту операцию невозможно отменить."
+	},
+	"fileUpload": {
+		"charterRequired": "Устав (Обязательно)",
+		"dragAndDropReplace": "Перетащите или нажмите, чтобы заменить",
+		"uploadFile": "Загрузить ",
+		"aFile": "файл",
+		"files": "файлы",
+		"dragAndDrop": "Перетащите или нажмите для загрузки",
+		"accepts": "Принимает",
+		"between": "между",
+		"and": "и",
+		"atLeast": "минимум",
+		"lessThan": "меньше чем",
+		"more": "ещё"
 	},
 	"actions": {
 		"login": "Войти",
 		"sign-up": "Регистрация"
 	},
 	"common": {
+		"clear": "Очистить",
+		"no-results": "Результаты не найдены",
+		"actions": "Действия",
 		"loading": "Загрузка...",
+		"unknown-doctor": "Неизвестный врач",
+		"patient-not-found": "Пациент не найден",
 		"cancel": "Отменить",
+		"delete": "Удалить",
 		"back": "Назад",
 		"continue": "Продолжить",
-		"confirm": "Подтвердить",		"signOut": "Выйти",		"search": {
+		"confirm": "Подтвердить",
+		"close": "Закрыть",
+		"signOut": "Выйти",
+		"user": "Пользователь",
+		"leader": "Лидер",
+		"age": "",
+		"copied": "Скопировано в буфер обмена",
+		"processing": "Обработка...",
+		"yes": "Да",
+		"no": "Нет",
+		"openMenu": "Открыть меню",
+		"navigationMenu": "Меню навигации",
+		"navigationDescription": "Вы можете перемещаться здесь, нажимая на ссылки",
+		"more": "Ещё",
+		"no-additional-notes": "Дополнительная заметка, если есть",
+		"please-select-another-date": "Пожалуйста, выберите другую дату",
+		"dataTable": {
+			"selected": "выбрано",
+			"clearSelection": "Очистить выбор",
+			"bulkActionsAvailable": "Панель массовых действий доступна",
+			"asc": "По возрастанию",
+			"desc": "По убыванию",
+			"hide": "Скрыть",
+			"noResults": "Результаты не найдены.",
+			"clearFilters": "Очистить фильтры",
+			"page": "Страница",
+			"of": "из",
+			"rowsPerPage": "Строк на странице",
+			"goToFirstPage": "Перейти на первую страницу",
+			"goToPreviousPage": "Перейти на предыдущую страницу",
+			"goToPage": "Перейти на страницу",
+			"goToNextPage": "Перейти на следующую страницу",
+			"goToLastPage": "Перейти на последнюю страницу",
+			"filter": "Фильтр...",
+			"reset": "Сбросить",
+			"view": "Вид",
+			"toggleColumns": "Переключить колонки"
+		},
+		"search": {
 			"clearSearch": "Очистить поиск",
 			"clinicPlaceholder": "Искать клинику"
 		},
 		"empty-clinics": {
-			"title": "Клиника не найдона"
+			"title": "Клиника не найдона",
+			"description": "Клиники не найдены"
 		},
 		"months": {
 			"jan": "Янв",
@@ -75,14 +438,21 @@
 			"apply": "Применить",
 			"noYetExprience": "Нет опыта"
 		},
-		"year": "год"
+		"year": "год",
+		"emptyStates": {
+			"news": {
+				"title": "Новостей нет",
+				"description": "В настоящее время нет новостей для отображения. Пожалуйста, проверьте позже."
+			}
+		},
+		"ok": "Хорошо"
 	},
 	"layout": {
 		"footer": {
 			"technical-support": "Техническая поддержка",
 			"mail": "Почта",
 			"address": "Адрес",
-			"address-description": "Узбекистан, Ташкент, Яшнободский район, Сарбон улица 1А, ориентир: Мехмонхона ГАРНЕТ",
+			"address-description": "Узбекистан, Ташкент, Яшнабадский район, Чигиль 32А",
 			"working-hours": "Рабочие часы",
 			"weekdays": "Понедельник-Пятница",
 			"navigation-1-subtitle": "Навигация",
@@ -138,7 +508,8 @@
 			"headache": "Головная боль",
 			"lung": "Болезни лёгких",
 			"tooth": "Зубная боль",
-			"hormonal": "Гормональные заболевания"
+			"hormonal": "Гормональные заболевания",
+			"sugary-diabetes": "Сахарный диабет"
 		},
 		"specialists": {
 			"title": "ВЫБЕРИТЕ СПЕЦИАЛИСТА",
@@ -205,6 +576,7 @@
 			"specialization": "Специализация:",
 			"experience": "Опыт:",
 			"consultation-language": "Язык консультации",
+			"no-languages": "Языки не указаны",
 			"consultation-price": "Стоимость консультации",
 			"select-specialty": "Что вас беспокоит?",
 			"selected-specialty": "Выбранная специализация",
@@ -264,7 +636,50 @@
 				"show-less": "Показать меньше"
 			},
 			"related-specialists": {
-				"title": "Самые опытные специалисты по урологическим заболеваниям"
+				"title": "Самые опытные специалисты",
+				"prefix": "Самые опытные",
+				"suffix": "специалисты"
+			}
+		},
+		"faq": {
+			"title": "Часто задаваемые вопросы",
+			"aboutPlusMed": {
+				"question": "PlusMed – это клиника?",
+				"answer": "Нет, это онлайн-платформа, которая предоставляет медицинские услуги и консультации врачей дистанционно через чат или видеосвязь."
+			},
+			"onlineConsultation": {
+				"question": "Что такое онлайн-консультация врача?",
+				"description": "Онлайн-консультация врача – это новая услуга, которую можно скачать на телефон через Play Market или AppStore.",
+				"details": "Используя приложение PlusMed, вы можете получить онлайн-видеоконсультации с врачами из клиник Узбекистана и зарубежных стран, не выходя из дома!",
+				"doctorProcess": "Если вы плохо себя чувствуете, врач спросит о вашей болезни и даст конкретные рекомендации: какие анализы сдать, к какому специалисту обратиться, что подготовить перед визитом к врачу.",
+				"documents": "Если у вас есть результаты предыдущих обследований или другие медицинские документы, врач их просмотрит и окажет помощь."
+			},
+			"howToGetConsultation": {
+				"question": "Как получить онлайн-консультацию врача?",
+				"methods": {
+					"instant": {
+						"title": "Способ 1: Врач, доступный немедленно",
+						"steps": "Выберите нужного врача из тех, кто сейчас онлайн → нажмите на иконку в его профиле → нажмите кнопку 'Позвонить' → начнется видеозвонок."
+					},
+					"appointment": {
+						"title": "Способ 2: Запись на прием",
+						"steps": "Зайдите в профиль нужного врача → выберите удобный день/время → кратко опишите вашу проблему → нажмите 'Отправить'. Если врач подтвердит, вы получите SMS и видеозвонок состоится в назначенное время."
+					}
+				}
+			},
+			"doctorsInfo": {
+				"question": "Какие врачи участвуют и предоставляют консультации в программе?",
+				"answer": "PlusMed работает с опытными врачами из клиник Узбекистана и зарубежных стран. Все врачи прошли этапы отбора и завершили курсы обучения по дистанционным консультациям."
+			},
+			"pricing": {
+				"question": "Сколько стоит онлайн-консультация через PlusMed и как производится оплата?",
+				"minutePrice": "В профиле каждого врача указана цена за минуту консультации.",
+				"paymentMethod": "Вы пополняете свою дисконтную карту PlusMed через PayMe, Click или Paynet и платите в зависимости от продолжительности разговора с врачом.",
+				"importantNote": "Если вы совершаете платеж не через дисконтную карту PlusMed, а через личную карту — система автоматически спишет плату за 10 минут."
+			},
+			"availability": {
+				"question": "В каких регионах работает платформа?",
+				"answer": "Вы можете обратиться из любого уголка мира, если у вас есть подключение к интернету и возможность оплаты."
 			}
 		},
 		"expert-card": {
@@ -273,15 +688,15 @@
 			"chat": "Чат",
 			"call": "Позвонить"
 		},
-		"faq": {
-			"aboutXMed": {
+		"faq-details": {
+			"aboutPlusMed": {
 				"question": "PlusMed — это клиники?",
 				"answer": "Нет, это онлайн-платформа для дистанционного оказания медицинских услуг и консультаций врачей через чат или видеосвязь."
 			},
 			"onlineConsultation": {
 				"question": "Что такое онлайн-медицинская консультация?",
 				"description": "Онлайн-медицинская консультация — это новый сервис, который можно загрузить на телефон через Play Market или AppStore.",
-				"details": "Используя приложение Xmed, вы можете получить онлайн-видеоконсультации врачей клиник Узбекистана и зарубежных стран, не выходя из дома!",
+				"details": "Используя приложение PlusMed, вы можете получить онлайн-видеоконсультации врачей клиник Узбекистана и зарубежных стран, не выходя из дома!",
 				"doctorProcess": "Если вы плохо себя чувствуете, врач расспросит о болезни и даст конкретные рекомендации: какие анализы сдать, к какому специалисту обратиться, что подготовить перед визитом к врачу.",
 				"documents": "Если у вас есть результаты предыдущих обследований или другие медицинские документы, врач их просмотрит и окажет помощь."
 			},
@@ -305,8 +720,8 @@
 			"pricing": {
 				"question": "Сколько стоит онлайн-консультация через PlusMed и как осуществляется оплата?",
 				"minutePrice": "В профиле каждого врача указана стоимость 1 минуты консультации.",
-				"paymentMethod": "Вы пополняете онлайн-дисконтную карту Xmed через PayMe, Click или Paynet и оплачиваете в зависимости от продолжительности беседы с врачом.",
-				"importantNote": "Если вы оплачиваете не через дисконтную карту Xmed, а через личную карту — система автоматически спишет с вас оплату за 10 минут."
+				"paymentMethod": "Вы пополняете онлайн-дисконтную карту PlusMed через PayMe, Click или Paynet и оплачиваете в зависимости от продолжительности беседы с врачом.",
+				"importantNote": "Если вы оплачиваете не через дисконтную карту PlusMed, а через личную карту — система автоматически спишет с вас оплату за 10 минут."
 			},
 			"availability": {
 				"question": "В каких регионах работает платформа?",
@@ -660,29 +1075,28 @@
 			}
 		},
 		"medicine": {
-			"last-updated": "Изменена",
+			"last-updated": "Последнее обновление",
 			"category": "Категория",
 			"country": "Cтрана",
 			"activeIngredient": "Активное вещество",
-			"manufacturer": "Компания",
+			"manufacturer": "Производитель",
 			"code_atx": "Код ATX",
-			"package": "Количество в упаковке",
-
+			"package": "Количество упаковки",
 			"sort": {
-				"title": "Cортировка лекарств",
-				"selectLabel": "Выбори",
-				"label1": "Алфабит",
-				"label2": "Популярный"
+				"title": "Сортировка лекарств",
+				"selectLabel": "Выбрать",
+				"label1": "Алфавит",
+				"label2": "Популярные"
 			},
 			"producerCountry": {
 				"country-selector": "Выберите страну лекарства",
 				"selectCountry": "Выберите страну, где произведено лекарство",
-				"countries": "Cтраны"
+				"countries": "Страны"
 			},
 			"producerCompany": {
-				"company-selector": "Выберите производящую организацию",
-				"selector-company": "Выберите организацию, которая производит данное лекарство",
-				"companies": "Компания"
+				"company-selector": "Выберите производящую компанию",
+				"selector-company": "Выберите компанию, которая производит данное лекарство",
+				"companies": "Компании"
 			}
 		},
 		"pages": {
@@ -696,11 +1110,16 @@
 				"label1": "Для чего ?",
 				"label2": "От чего ?",
 				"label3": "Как работает ?",
+				"whatFor": "Для чего?",
+				"fromWhat": "От чего?",
+				"howWorks": "Как работает?",
 				"newDrugs": "Новые препараты",
 				"sort-SelectLabel": "Отфильтровано по",
 				"refiner": {
 					"description": "Панель фильтрации специалистов",
-					"selectCountry": "Выберите страну производителя"
+					"selectCountry": "Выберите страну производителя",
+					"filterTitle": "Общественное мнение",
+					"filterDesc": "Включите эту функцию, чтобы просмотреть общественное мнение"
 				},
 				"sameDrugs": "Похожие препараты",
 				"instruction": "Инструкция",
@@ -709,36 +1128,554 @@
 						"title": "Предупреждение",
 						"message": "Лекарственные средства, информация о которых представлена на сайте, могут иметь противопоказания к их использованию. Перед использованием необходимо ознакомиться с инструкцией по применению или получить консультацию у специалистов"
 					}
-				}
+				},
+				"no-drugs": "Препараты не найдены",
+				"no-drugs-description": "К сожалению, препараты не найдены",
+				"no-similar-drugs": "Похожие препараты не найдены",
+				"no-similar-drugs-description": "К сожалению, похожие препараты не найдены",
+				"no-new-drugs": "Новые препараты не найдены",
+				"no-new-drugs-description": "К сожалению, новые препараты не найдены"
 			}
 		},
 		"treatments": {
 			"open-button": "Показать все",
 			"close-button": "Закрыть"
 		},
+		"treatment": {
+			"specialties-title": "Специальности врачей",
+			"doctors": "Врачи",
+			"no-doctors": "Врачи не найдены",
+			"loading": "Загрузка..."
+		},
 		"symptom": {
 			"open-button": "Показать все",
 			"close-button": "Закрыть",
 			"error": "Ошибка при загрузке симптомов",
 			"notSimtoms": "Нет симптомов для этой буквы",
-			"loading-alphabet": "Загрузка алфавита..."
+			"loading-alphabet": "Загрузка алфавита...",
+			"doctors": "Врачи по специальности",
+			"no-doctors": "Врачи не найдены",
+			"symptom-on-letter": "Симптомы на букву",
+			"no-symptoms-found": "Симптомы не найдены для этой буквы",
+			"specialties-title": "Специальности врачей",
+			"loading": "Загрузка..."
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Запись на прием",
+		"region": "Регион",
+		"select-region": "Выберите регион",
 		"general": {
 			"hello": "Здравствуйте",
 			"height": "Рост",
 			"weight": "Вес",
 			"heart": "Пульс",
-			"blood-pressure": "Артериальное давление",
+			"blood-pressure": "Давление",
 			"balans": "Баланс",
 			"recharge": "Пополнить счёт",
 			"quick": "Быстрый переход",
-			"doctors": "Мои врачи"
+			"doctors": "Мои врачи",
+			"leader_doctors": "Ведущие врачи",
+			"bmi": {
+				"underweight": "Недостаточный вес",
+				"normal": "Нормальный",
+				"overweight": "Избыточный вес",
+				"obese": "Ожирение"
+			}
 		},
-		"schedule-appointment": "Запись на прием",
-		"region": "Регион",
-		"select-region": "Выберите регион"
+		"make-appointment": {
+			"new-requests": "Новые заявки",
+			"upcoming": "Предстоящие",
+			"rejected": "Отклонённые",
+			"cancelled": "Отменённые",
+			"past": "Прошедшие",
+			"all": "Все",
+			"search": "Искать приемы",
+			"no-appointments": "Нет приемов",
+			"no-appointments-description": "Нет приемов для вашего поиска",
+			"unknownDoctor": "Неизвестный врач",
+			"unknown": "Неизвестный",
+			"reason": "Причина",
+			"reschedule": "Перенести"
+		},
+		"linkedDevices": {
+			"all": {
+				"titleAccount": "Аккаунт",
+				"titleAppearance": "Внешний вид",
+				"titleNotifications": "Уведомления",
+				"titleDisplay": "Отображение",
+				"titleDevices": "Устройства"
+			},
+			"devices": {
+				"title": "Зарегистрированные устройства пользователя",
+				"description": "Просмотр всех зарегистрированных устройств и их данных",
+				"empty": "Зарегистрированные устройства не найдены",
+				"deleteTitle": "Удалить устройство",
+				"deleteBody": "Вы уверены, что хотите удалить это устройство?",
+				"deleteAction": "Удалить",
+				"cancelAction": "Отмена",
+				"deleteSuccess": "Устройство успешно удалено",
+				"deleteAria": "Удалить устройство"
+			},
+			"displayForm": {
+				"sidebar": "Боковая панель",
+				"description": "Выберите элементы, которые хотите отображать на боковой панели.",
+				"errorRequired": "Вы должны выбрать хотя бы один элемент.",
+				"items": {
+					"recents": "Недавние",
+					"home": "Главная",
+					"applications": "Приложения",
+					"desktop": "Рабочий стол",
+					"downloads": "Загрузки",
+					"documents": "Документы"
+				},
+				"updateButton": "Обновить отображение",
+				"display": "Отображение",
+				"desc": "Включайте или выключайте элементы, чтобы контролировать, что отображается в приложении."
+			},
+			"notifications": {
+				"title": "Уведомлять меня о...",
+				"settings": "Настройки",
+				"account": "Управляйте настройками аккаунта и параметрами электронной почты.",
+				"notifications": "Уведомления",
+				"notificationsDesc": "Настройте способ получения уведомлений.",
+				"types": {
+					"all": "Всех новых сообщениях",
+					"mentions": "Личных сообщениях и упоминаниях",
+					"none": "Ничего"
+				},
+				"errors": {
+					"typeRequired": "Пожалуйста, выберите тип уведомлений."
+				},
+				"emailSection": {
+					"title": "Email-уведомления",
+					"labelCommunication": "Служебные письма",
+					"descCommunication": "Активность аккаунта",
+					"labelMarketing": "Маркетинговые письма",
+					"descMarketing": "Новости и обновления",
+					"labelSocial": "Социальные письма",
+					"descSocial": "Социальная активность",
+					"labelSecurity": "Письма безопасности",
+					"descSecurity": "Оповещения безопасности"
+				},
+				"mobile": {
+					"label": "Использовать другие настройки для мобильных устройств",
+					"description": "Вы можете управлять мобильными уведомлениями в разделе",
+					"link": "мобильные настройки",
+					"descriptionEnd": "."
+				},
+				"submit": "Обновить уведомления"
+			},
+			"appearance": {
+				"title": "Внешний вид",
+				"desc": "Настройте внешний вид приложения. Автоматическое переключение между дневной и ночной темами.",
+				"font": {
+					"label": "Шрифт",
+					"description": "Выберите шрифт, который будет использоваться в панели управления."
+				},
+				"theme": {
+					"label": "Тема",
+					"description": "Выберите тему для панели управления.",
+					"light": "Светлая",
+					"dark": "Тёмная",
+					"system": "Системная"
+				},
+				"submit": "Обновить настройки"
+			},
+			"account": {
+				"title": "Аккаунт",
+				"desc": "Обновите настройки аккаунта. Установите предпочитаемый язык и часовой пояс.",
+				"name": {
+					"label": "Имя",
+					"placeholder": "Ваше имя",
+					"description": "Это имя будет отображаться в вашем профиле и в письмах.",
+					"required": "Пожалуйста, введите имя.",
+					"min2": "Имя должно содержать не менее 2 символов.",
+					"max30": "Имя не должно быть длиннее 30 символов.",
+					"placeholderText": "Установите дату"
+				},
+				"dob": {
+					"label": "Дата рождения",
+					"description": "Ваша дата рождения используется для расчёта возраста.",
+					"required": "Пожалуйста, выберите дату рождения."
+				},
+				"submit": "Обновить аккаунт",
+				"healthForm": {
+					"title": "Информация о здоровье",
+					"heightLabel": "Рост",
+					"heightPlaceholder": "186 см",
+					"weightLabel": "Вес",
+					"weightPlaceholder": "102 кг",
+					"heartRateLabel": "Пульс",
+					"heartRatePlaceholder": "120 уд/мин",
+					"bloodPressureLabel": "Артериальное давление",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Сохранить"
+				}
+			},
+			"messages": {
+				"conversations": "Диалоги"
+			}
+		},
+		"paymentHistory": {
+			"patient": "Пациент",
+			"amount": "Сумма",
+			"event": "Событие",
+			"paymentMode": "Способ оплаты",
+			"cardNumber": "Номер карты",
+			"date": "Дата",
+			"status": "Статус",
+			"transactionType": "Тип транзакции",
+			"description": "Описание",
+			"totalBalance": "Общий баланс",
+			"withdrawableBalance": "Доступный баланс",
+			"currency": "сум",
+			"empty_title": "Платежи не найдены",
+			"empty_description": "У вас пока нет истории платежей",
+			"selectType": "Выберите тип",
+			"selectStatus": "Выберите статус",
+			"allTypes": "Все типы",
+			"allStatuses": "Все статусы",
+			"deposit": "Пополнение",
+			"payment": "Платеж",
+			"events": {
+				"REFUND": "Возврат",
+				"PAYMENT": "Платеж",
+				"WITHDRAWAL": "Вывод",
+				"DEPOSIT": "Пополнение"
+			},
+			"statuses": {
+				"COMPLETE": "Завершено",
+				"PENDING": "В ожидании",
+				"FAILED": "Неудачно",
+				"CANCELLED": "Отменено"
+			},
+			"dateRange": "Период времени",
+			"selectDateRange": "Выберите период",
+			"allTime": "Всё время",
+			"today": "Сегодня",
+			"yesterday": "Вчера",
+			"last7days": "Последние 7 дней",
+			"last30days": "Последние 30 дней",
+			"last3months": "Последние 3 месяца",
+			"last6months": "Последние 6 месяцев",
+			"lastYear": "Последний год",
+			"withdrawal": {
+				"buttonText": "Вывести средства",
+				"title": "Запрос на вывод средств",
+				"description": "Введите сумму для вывода",
+				"amountLabel": "Сумма",
+				"amountPlaceholder": "Введите сумму",
+				"minimumInfo": "Минимальная сумма: {minimum} сум",
+				"minimumError": "Минимальная сумма вывода {minimum} сум",
+				"insufficientFunds": "Недостаточно средств для вывода",
+				"submitButton": "Отправить запрос",
+				"processing": "Обработка...",
+				"statusTitle": "Статус запроса",
+				"successMessage": "Запрос на вывод средств успешно отправлен",
+				"errorMessage": "Произошла ошибка. Пожалуйста, попробуйте снова"
+			}
+		},
+		"myPatients": {
+			"patient": "Пациент",
+			"age": "Возраст",
+			"phone": "Телефон",
+			"appointmentType": "Тип приема",
+			"date": "Дата",
+			"time": "Время",
+			"calls": "Звонки",
+			"fee": "Стоимость",
+			"status": "Статус",
+			"currency": "сум",
+			"totalPatients": "Всего: {{count}} пациентов",
+			"empty_title": "Пациенты не найдены",
+			"empty_description": "У вас пока нет пациентов",
+			"types": {
+				"DIRECT_CALL": "Прямой звонок",
+				"VIDEO_CALL": "Видеозвонок",
+				"CHAT": "Чат",
+				"IN_PERSON": "Личный прием"
+			},
+			"statuses": {
+				"COMPLETED": "Завершен",
+				"END_CALL": "Завершен",
+				"PENDING": "Ожидание",
+				"WAITING": "В ожидании",
+				"REJECTED": "Отклонен",
+				"CANCELLED": "Отменен",
+				"IN_PROGRESS": "В процессе"
+			},
+			"documents": "Документы",
+			"noDocuments": "Документы отсутствуют",
+			"prescriptions": "Рецепты",
+			"noPrescriptions": "Рецепты отсутствуют"
+		},
+		"prescriptions": {
+			"morning": "Утро",
+			"afternoon": "День",
+			"save_error": "Ошибка при сохранении рецепта",
+			"saved_success": "Рецепт успешно сохранен",
+			"evening": "Вечер",
+			"night": "Ночь",
+			"add-time": "Добавить время",
+			"double-click-to-edit": "Дважды щелкните для редактирования",
+			"day": "день",
+			"days": "дней",
+			"week": "неделя",
+			"weeks": "недель",
+			"month": "месяц",
+			"months": "месяцев",
+			"year": "год",
+			"years": "лет",
+			"medication": "Лекарства",
+			"new-prescription": "Новый рецепт",
+			"create-prescription": "Создать рецепт",
+			"consultation-date": "Дата консультации",
+			"select-date": "Выберите дату",
+			"diagnosis": "Диагноз",
+			"diagnosis-placeholder": "Инструкции для пациентов (например, принимать после еды)...",
+			"drug-name": "Название лекарства",
+			"drug-name-placeholder": "например, парацетамол",
+			"dosage": "Дозировка",
+			"dosage-placeholder": "например, 500 мг",
+			"mg": "мг",
+			"ml": "мл",
+			"frequency": "Частота приёма (например, 2 раза в день)",
+			"frequency-placeholder": "Введите частоту приёма",
+			"1x": "1 раз",
+			"2x": "2 раза",
+			"3x": "3 раза",
+			"4x": "4 раза",
+			"5x": "5 раз",
+			"intake-time": "Время приёма",
+			"select-time": "Выберите время",
+			"select-start-date": "Выберите дату начала",
+			"start-date-placeholder": "DD.MM.YYYY",
+			"duration": "Длительность",
+			"duration-placeholder": "Введите длительность",
+			"add-new": "Добавить",
+			"additional-note": "Дополнительная заметка",
+			"create": "Создать",
+			"title": "Мои рецепты",
+			"new": "Новый рецепт",
+			"noPrescriptions": "Рецептов пока нет",
+			"noPrescriptionsDescription": "У вас пока нет рецептов",
+			"doctor": "Доктор Клаус Хайсс",
+			"diagnosisTitle": "Диагноз",
+			"diagnosisDesc": "Летаю летаю летаю",
+			"medicine": "Парацетамол",
+			"dosageLabel": "Дозировка",
+			"startDateLabel": "Дата начала",
+			"durationLabel": "Длительность",
+			"durationValue": "недели",
+			"quantity": "Количество",
+			"refills": "Повторы",
+			"regime": "Режим",
+			"prescriptionsForm": {
+				"newButton": "+ Новый рецепт",
+				"title": "Добавить лекарства",
+				"doctorNameLabel": "Имя врача",
+				"doctorNamePlaceholder": "Педро Дуарте",
+				"diagnosisLabel": "Основной диагноз",
+				"diagnosisPlaceholder": "например: Полная потеря зрения",
+				"medicineLabel": "Лекарства",
+				"medicinePlaceholder": "например: Парацетамол",
+				"dosageLabel": "Дозировка",
+				"dosagePlaceholder": "Введите число",
+				"timeLabel": "Время приёма",
+				"startDateLabel": "Дата начала приёма лекарств",
+				"cancelButton": "Отмена",
+				"saveButton": "Сохранить изменения"
+			},
+			"errors": {
+				"consultation-date-required": "Дата консультации обязательна",
+				"diagnosis-required": "Диагноз обязателен",
+				"drug-name-required": "Название препарата обязательно",
+				"dosage-required": "Дозировка обязательна",
+				"unit-required": "Единица измерения обязательна",
+				"frequency-required": "Частота приема обязательна",
+				"start-date-required": "Дата начала обязательна",
+				"duration-required": "Длительность обязательна",
+				"duration-type-required": "Тип длительности обязателен",
+				"intake-time-required": "Добавьте хотя бы одно время приема",
+				"invalid-time-format": "Неверный формат времени",
+				"med": {
+					"name": "Введите название препарата",
+					"dosage": "Укажите дозировку",
+					"time": "Выберите время",
+					"date": "Выберите дату"
+				},
+				"pres": {
+					"name": "Введите своё имя",
+					"diagnosis": "Напишите диагноз"
+				}
+			}
+		},
+		"feedbacks": {
+			"patient_name": "Имя пациента",
+			"doctor_name": "Имя врача",
+			"rating": "Рейтинг",
+			"feedback_text": "Отзыв",
+			"created_date": "Дата создания",
+			"empty_title": "Комментарии не найдены.",
+			"empty_description": "У вас пока нет комментариев.",
+			"public_feedbacks": "Публичные отзывы"
+		},
+		"myDoctors": {
+			"no-doctors": "Врачи не найдены",
+			"no-doctors-description": "У вас пока нет врачей или не найдено врачей, соответствующих критериям поиска"
+		},
+		"myDocuments": {
+			"documentName": "Название документа",
+			"enter_document_name": "Введите название документа",
+			"addDocument": "Добавить документ",
+			"onlyDocumentAcceptFilesCanUpload": "Принимаются только изображения и PDF файлы",
+			"title": "Мои документы",
+			"add": "Добавить",
+			"reset": "Сбросить",
+			"document": "Документ",
+			"documentName_column": "Название документа",
+			"documentAddedSuccess": "Документ успешно добавлен.",
+			"documentAddedError": "Ошибка загрузки документа. Пожалуйста, попробуйте снова!",
+			"fileAccepted": "Файл успешно принят.",
+			"fileError": "Ошибка при принятии файла.",
+			"documentDeletedSuccess": "Документ успешно удалён.",
+			"doctorNotFound": "Врач не найден",
+			"confirmRemoveTitle": "Подтвердите удаление документа",
+			"confirmRemoveBody": "Вы уверены, что хотите удалить этот документ?"
+		},
+		"messages": {
+			"conversations": "Переписки",
+			"searchPlaceholder": "Поиск сообщений...",
+			"noConversations": "Пока нет переписок",
+			"typeMessage": "Введите сообщение...",
+			"send": "Отправить",
+			"no_conversations": "Переписок пока нет",
+			"all": "Все",
+			"unread": "Непрочитанные"
+		},
+		"visits": {
+			"title": "Визиты",
+			"noVisits": "Визитов пока нет",
+			"noVisitsDescription": "У вас пока нет истории посещений"
+		}
+	},
+	"creditCards": {
+		"manageCards": "Управляйте своими платежными картами",
+		"topUp": "Пополнить",
+		"onlineConsultation": "Онлайн консультация",
+		"cardNumberCopied": "Номер карты скопирован!",
+		"addNewCard": "Добавить новую карту",
+		"pendingVerification": "Ожидает подтверждения",
+		"edit": "Редактировать",
+		"delete": "Удалить",
+		"editCard": "Редактировать карту",
+		"deleteCardTitle": "Удалить карту",
+		"deleteCardDescription": "Вы уверены, что хотите удалить карту {{cardName}}? Это действие нельзя отменить.",
+		"cardNotActivated": "Ваша карта не активирована",
+		"pleaseActivateCard": "Пожалуйста, активируйте её",
+		"enterCode": "Введите код",
+		"insuranceCard": "Страховая карта APEX",
+		"cardName": "Название карты",
+		"cardNamePlaceholder": "Введите название карты",
+		"cardNumber": "Номер карты",
+		"cardNumberPlaceholder": "7634 8364 ____ ____",
+		"expiryDate": "Срок действия",
+		"expiryDatePlaceholder": "10/2_",
+		"mfo": "М Ф О",
+		"mfoPlaceholder": "Введите МФО",
+		"transitAccount": "Транзитный счет",
+		"transitAccountPlaceholder": "Введите номер транзитного счета",
+		"save": "Сохранить",
+		"insuranceNumber": "Номер страховки",
+		"insuranceNumberPlaceholder": "Введите номер страховки",
+		"verifyCard": "Подтвердите вашу карту",
+		"otpSentTo": "SMS код отправлен на {{phone}}",
+		"smsCode": "SMS код",
+		"enterSmsCode": "Введите SMS код",
+		"verify": "Подтвердить",
+		"resendCode": "Отправить повторно",
+		"errors": {
+			"insuranceNumberRequired": "Номер страховки обязателен",
+			"cardNameRequired": "Название карты обязательно",
+			"cardNumberInvalid": "Неверный номер карты",
+			"expiryDateInvalid": "Неверный срок действия",
+			"mfoRequired": "МФО обязателен",
+			"transitAccountRequired": "Транзитный счет обязателен",
+			"addCardFailed": "Не удалось добавить карту",
+			"verificationFailed": "Ошибка подтверждения",
+			"resendFailed": "Не удалось отправить код повторно",
+			"editCardFailed": "Не удалось отредактировать карту",
+			"removeCardFailed": "Не удалось удалить карту"
+		},
+		"success": {
+			"insuranceCardAdded": "Страховая карта успешно добавлена",
+			"cardAdded": "Карта успешно добавлена",
+			"cardVerified": "Карта успешно подтверждена",
+			"codeSent": "Код подтверждения отправлен",
+			"cardUpdated": "Карта успешно обновлена",
+			"cardRemoved": "Карта успешно удалена"
+		}
+	},
+	"payment": {
+		"redirecting": "Перенаправление на платежную систему...",
+		"verifying": "Проверка платежа...",
+		"minimumAmountInfo": "Минимальная сумма: {{amount}} UZS",
+		"transactionId": "ID транзакции",
+		"amount": "Сумма",
+		"provider": "Провайдер",
+		"viewHistory": "Просмотр истории платежей",
+		"tryAgain": "Попробовать снова",
+		"backToDashboard": "Вернуться на главную",
+		"cancelTitle": "Отмена платежа",
+		"cancelDescription": "Вы уверены, что хотите отменить этот платеж? Это действие нельзя отменить.",
+		"cancelSuccess": "Платеж успешно отменен",
+		"cancelFailed": "Не удалось отменить платеж",
+		"cancel": "Отменить",
+		"errors": {
+			"noRedirectUrl": "Не удалось перенаправить на платежную систему",
+			"failed": "Платеж не удался. Попробуйте еще раз.",
+			"minimumAmount": "Минимальная сумма {{amount}} UZS",
+			"selectPaymentMethod": "Пожалуйста, выберите способ оплаты"
+		},
+		"status": {
+			"success": "Платеж успешен",
+			"failed": "Платеж не удался",
+			"pending": "Платеж обрабатывается",
+			"cancelled": "Платеж отменен",
+			"processing": "Обработка платежа...",
+			"successDescription": "Ваш платеж успешно обработан. Ваш баланс скоро обновится.",
+			"failedDescription": "Ваш платеж не был обработан. Попробуйте еще раз или свяжитесь с поддержкой.",
+			"pendingDescription": "Ваш платеж обрабатывается. Это может занять несколько минут.",
+			"cancelledDescription": "Ваш платеж был отменен. Списание не произведено.",
+			"processingDescription": "Пожалуйста, подождите, пока мы проверяем ваш платеж..."
+		},
+		"providers": {
+			"title": "Платежные провайдеры",
+			"limits": "Лимиты",
+			"active": "Активен",
+			"inactive": "Неактивен"
+		},
+		"coupon": {
+			"title": "Применить купон",
+			"description": "Введите код купона, чтобы пополнить баланс",
+			"serialNumber": "Серийный номер купона",
+			"apply": "Применить купон",
+			"success": "Купон успешно применен!",
+			"errors": {
+				"required": "Код купона обязателен",
+				"invalidFormat": "Неверный формат купона",
+				"failed": "Неверный купон или уже использован"
+			}
+		},
+		"transfer": {
+			"cardInfo": "Доверительные карты Xmed для иностранцев",
+			"cardOwner": "Владелец карты",
+			"manualInfo": "Пожалуйста, переведите сумму вручную, используя реквизиты карт выше"
+		},
+		"success": {
+			"initiated": "Платеж успешно инициирован"
+		}
 	},
 	"auth": {
 		"modal": {
@@ -754,8 +1691,15 @@
 			"inputPlaceholder": "Введите пароль",
 			"createAccaunt": "Создать аккаунт",
 			"or": "или",
+			"selectRole": "Выберите роль",
+			"role": "Роль",
 			"loginWithGoogle": "Войти через Google",
-			"loginWithApple": "Войти через Apple"
+			"loginWithApple": "Войти через Apple",
+			"invalidPhoneNumber": "Неверный номер телефона",
+			"userNotRegistered": "Пользователь не зарегистрирован",
+			"doctorNotRegistered": "Врач не зарегистрирован",
+			"deviceNotVerified": "Устройство не проверено",
+			"failedToLogin": "Не удалось войти"
 		},
 		"register": {
 			"title": "Регистрация",
@@ -768,7 +1712,13 @@
 			"or": "или",
 			"loginWithGoogle": "Зарегистрироваться через Google",
 			"loginWithApple": "Зарегистрироваться через Apple",
-			"registerAcDoctor": "Зарегистрироваться как врач"
+			"registerAcDoctor": "Зарегистрироваться как врач",
+			"registerButton": "Зарегистрироваться",
+			"invalidPhoneNumber": "Неверный номер телефона",
+			"userAlreadyHasAccount": "У пользователя уже есть аккаунт",
+			"tooManySendRequests": "Слишком много запросов на отправку",
+			"deviceNotVerified": "Устройство не проверено",
+			"registerError": "Ошибка регистрации!"
 		},
 		"register_by_doctor": {
 			"fullname": "Полное имя",
@@ -781,7 +1731,15 @@
 			"password": "Пароль",
 			"password_reset": "Подтвердите пароль",
 			"select_an_expert_options": "Выберите",
-			"fee": "Плата за регистрацию у врача"
+			"fee": "Плата за регистрацию у врача",
+			"fullname_required": "Введите полное имя",
+			"phone_required": "Введите номер телефона",
+			"specialization_required": "Выберите специализацию",
+			"password_required": "Введите пароль",
+			"confirm_password_required": "Введите пароль ещё раз",
+			"date": "Выберите дату рождения",
+			"specialization_max": "Максимум 5 специализаций",
+			"passwords_do_not_match": "Пароли не совпадают"
 		},
 		"verfy_otp": {
 			"title": "Подтверждение кода",
@@ -789,72 +1747,18 @@
 				"Код подтверждения",
 				" был отправлен на ваш номер. Пожалуйста, введите код ниже."
 			],
+			"placeholder": "Введите код",
 			"expatriateTime": "Время действия: ",
-			"verify_button": "Подтвердить"
+			"verify_button": "Подтвердить",
+			"resend_code": "Отправить код повторно",
+			"code_resent": "Код повторно отправлен",
+			"resend_failed": "Не удалось отправить код",
+			"require_otp": "Требуется код подтверждения",
+			"otp_min_length": "Код подтверждения должен содержать минимум 4 символа"
 		},
 		"validators": {
-			"requiredPhone": "Номер телефона не введён"
-		}
-	},
-	"company-registration": {
-		"title": "Регистрация компании",
-		"companyType": {
-			"label": "Тип компании",
-			"placeholder": "Выберите тип компании",
-			"clinics": "Клиники",
-			"pharmacies": "Аптеки"
-		},
-		"companyName": {
-			"label": "Название компании"
-		},
-		"heading": {
-			"label": "Заголовок / Слоган"
-		},
-		"website": {
-			"label": "Адрес сайта",
-			"placeholder": "example.com"
-		},
-		"officeAddress": {
-			"label": "Адрес офиса"
-		},
-		"businessHours": {
-			"title": "Часы работы",
-			"from": "С",
-			"to": "До",
-			"error": "Время открытия должно быть раньше времени закрытия"
-		},
-		"phoneNumber": {
-			"label": "Номер телефона"
-		},
-		"email": {
-			"label": "Введите электронную почту",
-			"description": "Электронная почта будет использоваться для уведомлений и связи"
-		},
-		"legalInfo": {
-			"title": "Юридическая информация",
-			"inn": "ИНН (Идентификационный номер налогоплательщика)",
-			"ogrn": "ОГРН (Основной государственный регистрационный номер)",
-			"legalName": "Юридическое название"
-		},
-		"description": {
-			"label": "Описание",
-			"placeholder": "Укажите краткое описание вашей компании, продуктов и услуг"
-		},
-		"button": {
-			"UploadCer": "Загрузить сертификат",
-			"UploadLogo": "Загрузить лого"
-		},
-		"terms": {
-			"agreeStart": "Я согласен на ",
-			"agreeFinish": "обработку персональных данных"
-		},
-		"actions": {
-			"submit": "Создать профиль компании",
-			"submitting": "Создание..."
-		},
-		"messages": {
-			"success": "Профиль компании успешно создан!",
-			"error": "Не удалось создать профиль компании. Пожалуйста, попробуйте снова"
+			"requiredPhone": "Номер телефона не введён",
+			"requiredOtpCode": "Требуется код подтверждения"
 		}
 	},
 	"contacts-page": {
@@ -889,6 +1793,154 @@
 				"mfo-inn": "МФО: 00876 ИНН: 308561903",
 				"oked": "ОКЭД: 86900"
 			}
+		}
+	},
+	"errors": {
+		"browser-check-support":{
+			"browser_not_support_media": "",
+			"browser_not_support_getUserMedia": "Ваш браузер не поддерживает доступ к камере и микрофону. Пожалуйста, используйте современный браузер.",
+			"no_audio_or_video_input_devices": "Не найдены устройства ввода аудио или видео. Пожалуйста, подключите устройство и попробуйте снова.",
+			"no_camera_or_microphone": "Не найдены камера или микрофон. Пожалуйста, подключите устройство и попробуйте снова.",
+			"permission_denied": "Доступ к камере или микрофону был отклонен. Пожалуйста, разрешите доступ и попробуйте снова.",
+			"camera_or_microphone_in_use": "Камера или микрофон уже используется другим приложением.",
+			"cannot_satisfy_video_constraints": "Не удалось удовлетворить указанные ограничения видео. Пожалуйста, измените настройки камеры и попробуйте снова.",
+			"failed_to_load_chatbot_messages": "Не удалось загрузить сообщения чат-бота.",
+			"cannot_send_message": "Не удалось отправить сообщение.",
+			"failed_to_send_message": "Ошибка отправки сообщения:",
+			"failed_to_parse_chatbot_message": "Не удалось обработать сообщение чат-бота:",
+			"failed_to_subscribe_to_chatbot_messages": "Не удалось подписаться на сообщения чат-бота:"
+		},
+		"notFound": {
+			"title": "Страница не найдена",
+			"description": "Запрашиваемая страница не существует или была перемещена.",
+			"goBack": "Назад",
+			"backToHome": "На главную"
+		},
+		"something_went_wrong": "Что-то пошло не так",
+		"unauthorized": {
+			"title": "Неавторизован",
+			"description": "У вас нет доступа к этой странице. Пожалуйста, войдите в систему.",
+			"goBack": "Назад",
+			"backToHome": "На главную"
+		},
+		"maintenance": {
+			"title": "Техническое обслуживание",
+			"description": "Сайт временно недоступен из-за технического обслуживания. Пожалуйста, зайдите позже.",
+			"learnMore": "Узнать больше",
+			"goBack": "Назад",
+			"backToHome": "На главную"
+		},
+		"general":{
+			"title": "Ошибка",
+			"description": "Произошла ошибка при загрузке страницы. Пожалуйста, попробуйте еще раз позже.",
+			"goBack": "Назад",
+			"backToHome": "На главную"
+		},
+		"forbidden": {
+			"title": "Доступ запрещен",
+			"description": "У вас нет доступа к этой странице.",
+			"goBack": "Назад",
+			"backToHome": "На главную"
+		},
+		"coming_soon": {
+			"title": "Скоро будет",
+			"description": "Эта функция скоро будет доступна.",
+			"stay-tuned": "Следите за новостями",
+			"goBack": "Назад"
+		}
+	},
+	"general-roles": {
+		"admin": "Администратор",
+		"doctor": "Доктор",
+		"patient": "Пациент",
+		"guest": "Гость",
+		"main_doctor": "Главный доктор",
+		"main_nurse": "Главный медсестра",
+		"merchant_manager": "Менеджер по продажам",
+		"accountant": "Бухгалтер",
+		"monitoring": "Мониторинг",
+		"security": "Безопасность"
+	},
+	"company-registration": {
+		"title": "Регистрация компании",
+		"companyType": {
+			"label": "Тип компании",
+			"placeholder": "Выберите тип компании",
+			"clinics": "Клиники",
+			"pharmacies": "Аптеки"
+		},
+		"companyName": {
+			"label": "Компания",
+			"placeholder": "Напишите название компании"
+		},
+		"heading": {
+			"label": "Заголовок / Слоган",
+			"placeholder": "Напишите Заголовок / Слоган"
+		},
+		"website": {
+			"label": "Адрес сайта",
+			"placeholder": "example.com"
+		},
+		"officeAddress": {
+			"label": "Адрес офиса",
+			"placeholder": "Напишите aдрес офиса"
+		},
+		"businessHours": {
+			"title": "Часы работы",
+			"from": "С",
+			"to": "До",
+			"error": "Время открытия должно быть раньше времени закрытия"
+		},
+		"phoneNumber": {
+			"label": "Номер телефона"
+		},
+		"email": {
+			"label": "Введите электронную почту",
+			"description": "Электронная почта будет использоваться для уведомлений и связи"
+		},
+		"legalInfo": {
+			"title": "Юридическая информация",
+			"inn": "ИНН (Идентификационный номер налогоплательщика)",
+			"ogrn": "ОГРН (Основной государственный регистрационный номер)",
+			"legalName": "Юридическое название",
+			"placeholderLegalName": "e.g., ООО \"Название компании\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
+		},
+		"description": {
+			"label": "Описание",
+			"placeholder": "Укажите краткое описание вашей компании, продуктов и услуг"
+		},
+		"button": {
+			"UploadCer": "Загрузить сертификат",
+			"UploadLogo": "Загрузить лого"
+		},
+		"terms": {
+			"agreeStart": "Я согласен на ",
+			"agreeFinish": "обработку персональных данных"
+		},
+		"actions": {
+			"submit": "Создать профиль компании",
+			"submitting": "Создание..."
+		},
+		"messages": {
+			"success": "Профиль компании успешно создан!",
+			"error": "Не удалось создать профиль компании. Пожалуйста, попробуйте снова"
+		},
+		"error": {
+			"companyTypeRequired": "Тип компании обязателен",
+			"companyNameMin": "Название компании должно содержать минимум 2 символа",
+			"headingOptional": "Заголовок",
+			"websiteInvalid": "Пожалуйста, введите корректный URL",
+			"officeAddressMin": "Адрес офиса должен содержать минимум 5 символов",
+			"phoneInvalid": "Неверный номер телефона",
+			"emailInvalid": "Пожалуйста, введите корректный email адрес",
+			"innMin": "ИНН должен содержать минимум 10 цифр",
+			"innMax": "ИНН не должен превышать 12 цифр",
+			"ogrnMin": "ОГРН должен содержать минимум 13 цифр",
+			"legalNameMin": "Юридическое название должно содержать минимум 2 символа",
+			"descriptionMin": "Описание должно содержать минимум 20 символов",
+			"acceptTermsRequired": "Вы должны принять условия и правила"
 		}
 	}
 }

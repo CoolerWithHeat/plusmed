@@ -1,53 +1,88 @@
+import { MenuSquareIcon } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { SymptomsService } from "@/services/symptoms";
-import { MenuSquareIcon } from "lucide-react"; 
-import { useTranslation } from "react-i18next";
+import { AlphabetListSkeleton } from "./symptoms-skeleton";
 
 interface Letter {
-  label: string;
-  slug: string;
+	label: string;
+	slug: string;
+}
+
+interface AlphabetListProps {
+	selectedSymbol: string;
+	setSelectedSymbol: (value: string) => void;
+	showAll?: boolean;
+	setShowAll?: () => void;
 }
 
 const AlphabetList = ({
-  selectedSymbol,
-  setSelectedSymbol,
-}: {
-  selectedSymbol: string;
-  setSelectedSymbol: (value: string) => void;
-  showAll?: boolean;
-  setShowAll?: () => void; 
-}) => {
+	selectedSymbol,
+	setSelectedSymbol,
+}: AlphabetListProps) => {
+	const location = useLocation();
 
-     const { t } = useTranslation();
+	const { data: alphabet, isLoading } =
+		new SymptomsService().useFetchAlphabetList();
 
-  const { data: alphabet, isLoading } = new SymptomsService().useFetchAlphabetList();
+	const isMainSymptomsPage = location.pathname === "/symptoms";
 
-  if (isLoading) return <p>{t("landing-parts.symptom.loading-alphabet")}</p>;
+	if (isLoading) return <AlphabetListSkeleton />;
 
-  return (
-    <div className="flex flex-col ">
-   <div className="w-full bg-[#f2f6fb] rounded-xl overflow-x-auto scrollbar-hide px-2 ">
-       <ul className="flex gap-6 p-4 font-semibold text-lg text-[#43799b] w-max whitespace-nowrap xl:w-full xl:justify-center">
-        {alphabet?.map((letterObj: Letter) => (  
-          <button
-            key={letterObj.slug}
-            type="button"
-            onClick={() => setSelectedSymbol(letterObj.label)}
-            className={selectedSymbol === letterObj.label ? "text-primary" : "hover:text-primary"}
-          >
-            {letterObj.label}
-          </button>
-        ))}
-         <button
-            type="button"
-            onClick={() => setSelectedSymbol("all")}
-            className={selectedSymbol === "all" ? "text-primary" : "hover:text-primary"}
-          >
-            <MenuSquareIcon />
-          </button>
-      </ul>
-   </div>
-    </div>
-  );
+	return (
+		<div className="flex flex-col ">
+			<div className="w-full bg-[#f2f6fb] dark:bg-gray-800 rounded-xl overflow-x-auto scrollbar-hide px-2 ">
+				<ul className="flex gap-6 p-4 font-semibold text-lg text-[#43799b] dark:text-gray-300 w-max whitespace-nowrap xl:w-full xl:justify-center">
+					{alphabet?.map((letterObj: Letter) => {
+						const isActive = selectedSymbol === letterObj.label;
+
+						if (isMainSymptomsPage) {
+							return (
+								<button
+									key={letterObj.slug}
+									type="button"
+									onClick={() => setSelectedSymbol(letterObj.label)}
+									className={isActive ? "text-primary" : "hover:text-primary"}
+								>
+									{letterObj.label}
+								</button>
+							);
+						}
+
+						return (
+							<Link
+								key={letterObj.slug}
+								to={`/symptoms/letter/${letterObj.label.toLowerCase()}`}
+								className={isActive ? "text-primary" : "hover:text-primary"}
+							>
+								{letterObj.label}
+							</Link>
+						);
+					})}
+
+					{isMainSymptomsPage ? (
+						<button
+							type="button"
+							onClick={() => setSelectedSymbol("all")}
+							className={
+								selectedSymbol === "all" ? "text-primary" : "hover:text-primary"
+							}
+							aria-label="Show all symptoms"
+						>
+							<MenuSquareIcon />
+						</button>
+					) : (
+						<Link
+							to="/symptoms"
+							className="hover:text-primary"
+							aria-label="Show all symptoms"
+						>
+							<MenuSquareIcon />
+						</Link>
+					)}
+				</ul>
+			</div>
+		</div>
+	);
 };
 
 export default AlphabetList;

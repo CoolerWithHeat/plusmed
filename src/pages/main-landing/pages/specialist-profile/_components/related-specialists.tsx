@@ -2,11 +2,11 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { AuthModal } from "@/components/auth-require/auth-dialog";
+import CallSpecialties from "@/components/common/call-specialities";
 import {
 	ExpertCard,
 	ExpertCardSkeleton,
 } from "@/components/common/experts-card";
-import { useAuthStore } from "@/stores/auth-store";
 import {
 	Carousel,
 	CarouselContent,
@@ -14,30 +14,50 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 
 interface RelatedSpecialistsProps {
 	title?: string;
 	specialists: Doctor[];
 	isLoading?: boolean;
+	specialtyName?: string;
 }
 
 export function RelatedSpecialists({
 	title,
 	specialists,
 	isLoading = false,
+	specialtyName,
 }: RelatedSpecialistsProps) {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const { auth: { isAuthenticated } } = useAuthStore();
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
+	const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+	const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
+		useState<boolean>(false);
+
+	// Build dynamic title using the specialty name
+	const dynamicTitle = specialtyName
+		? `${t(
+				"landing-parts.doctor-profile.related-specialists.prefix",
+			)} ${specialtyName.toLowerCase()} ${t(
+				"landing-parts.doctor-profile.related-specialists.suffix",
+			)}`
+		: t("landing-parts.doctor-profile.related-specialists.title");
 
 	const handleChat = (id: number) => {
 		if (!isAuthenticated) {
 			setShowAuthModal(true);
 			return;
 		}
-		console.log("Chat:", id);
+		navigate({
+			pathname: "/dashboard/messages",
+			search: `?doctorId=${id}`,
+		});
 	};
 
 	const handleCall = (id: number) => {
@@ -45,12 +65,16 @@ export function RelatedSpecialists({
 			setShowAuthModal(true);
 			return;
 		}
-		console.log("Call:", id);
+		const doctor = specialists.find((d) => d.id === id);
+		if (doctor) {
+			setSelectedDoctor(doctor);
+			setIsCallSpecialtiesOpen(true);
+		}
 	};
 
 	return (
-		<div className="bg-muted/30 py-8">
-			<div className="px-10">
+		<div className="bg-background py-8">
+			<div className="">
 				<Carousel
 					opts={{
 						align: "start",
@@ -60,7 +84,7 @@ export function RelatedSpecialists({
 				>
 					<div className="flex items-center justify-between mb-6">
 						<h2 className="text-lg font-semibold text-foreground">
-							{title || t("landing-parts.doctor-profile.related-specialists.title")}
+							{title || dynamicTitle}
 						</h2>
 						<div className="flex gap-2">
 							<CarouselPrevious
@@ -86,7 +110,7 @@ export function RelatedSpecialists({
 										<ExpertCardSkeleton className="border border-border/50 bg-background" />
 									</CarouselItem>
 								))
-							: specialists.map((specialist) => (
+							: specialists?.map((specialist) => (
 									<CarouselItem
 										key={specialist.id}
 										className="pl-4 basis-full sm:basis-1/2 lg:basis-1/4"
@@ -105,6 +129,13 @@ export function RelatedSpecialists({
 					</CarouselContent>
 				</Carousel>
 				<AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
+				<CallSpecialties
+					dialogValues={{
+						open: isCallSpecialtiesOpen,
+						setOpen: setIsCallSpecialtiesOpen,
+					}}
+					specialties={selectedDoctor as Doctor}
+				/>
 			</div>
 		</div>
 	);

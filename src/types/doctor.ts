@@ -37,6 +37,13 @@ export interface Doctor {
 	platform: "ANDROID" | "IOS" | string;
 	lastUpdatedDate: string;
 	clientOs: string; // Could be parsed as number if always numeric version
+	mobileNumber?: string;
+	sharedUserCount: number;
+	sharedUserTransactionCount: number;
+	balance: number;
+	dob: string;
+	email: string;
+	patientId?: number;
 }
 
 // For better type safety with known values:
@@ -77,13 +84,14 @@ export interface StrictDoctor {
 }
 
 export interface GetDoctorsResponse {
-	doctorList: Array<Doctor>;
-	maxPrice: number;
-	minPrice: number;
-	reviewCount: number;
-	size: number;
-	sizeByAboutSelf: number;
-	totalElements: number;
-	totalPages: number;
-	doctorListByAboutSelf: Array<string>;
+	doctorList?: Array<Doctor>;
+	maxPrice?: number;
+	minPrice?: number;
+	reviewCount?: number;
+	size?: number;
+	sizeByAboutSelf?: number;
+	totalElements?: number;
+	totalPages?: number;
+	doctorListByAboutSelf?: Array<string>;
+	page?: number | string;
 }

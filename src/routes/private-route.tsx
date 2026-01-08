@@ -1,22 +1,40 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { getAuthToken } from "../utils/token-service";
+import { ComingSoon } from "@/components/comming-soon";
+import type { UserRole } from "@/config/configure-route";
+import Maintenance from "@/pages/errors/maintenance-error";
+import { useAuthStore } from "@/stores/auth-store";
 
-interface Props {
-	readonly allowedRoles: ReadonlyArray<string>;
+interface PrivateRouteProps {
+	allowedRoles?: UserRole[];
+	isComingSoon?: boolean;
+	isMaintenance?: boolean;
+	children?: React.ReactNode;
+	requiresAuth?: boolean;
 }
 
-export function PrivateRoute(props: Props) {
-	const { allowedRoles } = props;
-	const token = getAuthToken();
-	const user = token ? JSON.parse(localStorage.getItem("user") || "{}") : {};
-	const isAllowedRole =
-		allowedRoles.length === 0 || allowedRoles.includes(user.role);
-
-	if (!token) return <Navigate to="/" replace />;
-
-	if (!user || !isAllowedRole) {
-		return <Navigate to="*" replace />;
+export function PrivateRoute({
+	isComingSoon = false,
+	isMaintenance = false,
+	requiresAuth = true,
+	children,
+}: PrivateRouteProps) {
+	const {
+		auth: { isAuthenticated },
+	} = useAuthStore();
+	// Handle maintenance mode
+	if (isMaintenance) {
+		return <Maintenance />;
 	}
 
-	return <Outlet />;
+	// Handle coming soon pages
+	if (isComingSoon) {
+		return <ComingSoon />;
+	}
+
+	// Handle authentication
+	if (requiresAuth && !isAuthenticated) {
+		return <Navigate to="/auth/login" replace />;
+	}
+
+	return children ? children : <Outlet />;
 }

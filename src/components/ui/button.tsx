@@ -10,6 +10,7 @@ interface ButtonProps
 		VariantProps<typeof buttonVariants> {
 	asChild?: boolean;
 	isLoading?: boolean;
+	isComingSoon?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -20,6 +21,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			size,
 			asChild = false,
 			isLoading = false,
+			isComingSoon = false,
+			children,
+			onClick,
+			disabled,
 			...props
 		}: ButtonProps,
 		ref,
@@ -27,15 +32,32 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		const Comp = asChild ? Slot : "button";
 		const { t } = useTranslation();
 
+		const isDisabled = isLoading || disabled || isComingSoon;
+
+		const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+			if (isComingSoon || isLoading || disabled) {
+				e.preventDefault();
+				e.stopPropagation();
+				return;
+			}
+			onClick?.(e);
+		};
+
 		return (
 			<Comp
 				data-slot="button"
-				className={cn(buttonVariants({ variant, size }), className)}
+				data-coming-soon={isComingSoon}
+				className={cn(
+					buttonVariants({ variant, size }),
+					isComingSoon && "opacity-80",
+					className,
+				)}
 				ref={ref}
+				onClick={handleClick}
+				disabled={isDisabled}
 				{...props}
-				disabled={isLoading || props.disabled}
 			>
-				{isLoading ? <span>{t("common.loading")}</span> : props.children}
+				{isLoading ? <span>{t("common.loading")}</span> : children}
 			</Comp>
 		);
 	},

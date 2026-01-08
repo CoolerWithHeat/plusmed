@@ -968,7 +968,6 @@ function MaskInput(props: MaskInputProps) {
 	);
 
 	const onInputValidate = React.useCallback(
-		// eslint-disable-next-line react-hooks/preserve-manual-memoization
 		(unmaskedValue: string) => {
 			if (onValidate && maskPattern?.validate) {
 				const isValid = maskPattern.validate(unmaskedValue, validationOpts);
@@ -1483,17 +1482,17 @@ function MaskInput(props: MaskInputProps) {
 }
 
 export {
-	MaskInput,
-	//
-	MASK_PATTERNS,
+	applyCurrencyMask,
 	//
 	applyMask,
-	applyCurrencyMask,
 	applyPercentageMask,
-	getUnmaskedValue,
-	toUnmaskedIndex,
 	fromUnmaskedIndex,
+	getUnmaskedValue,
+	//
+	MASK_PATTERNS,
+	MaskInput,
+	toUnmaskedIndex,
+	type MaskInputProps,
 	//
 	type MaskPattern,
-	type MaskInputProps,
 };

@@ -19,14 +19,15 @@ export interface Drug {
 	price?: number;
 	imageUrl?: string;
 	instructions?: {
-		title: string,
-		body: string | null
+		title: string;
+		body: string | null;
 	}[];
 	dosage?: string;
 	sideEffects?: string;
 	contraindications?: string;
 	lastUpdatedDate?: string;
 	atxCode?: string;
+	address?: string;
 }
 
 export interface DrugListParams {
@@ -43,6 +44,6 @@ export interface DrugInfoParams {
 	slug: string;
 }
 
-export type ProducerCountry = string[]
+export type ProducerCountry = string[];
 
-export type ProducerCompany = string[]
+export type ProducerCompany = string[];

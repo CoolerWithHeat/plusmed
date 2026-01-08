@@ -1,4 +1,5 @@
 import { MoveLeft } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Button, Tabs, TabsContent, TabsList, TabsTrigger } from "@/components";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
@@ -8,6 +9,7 @@ import FormPart from "./_components/form-elements-view";
 import UiPart from "./_components/ui-part";
 
 export default function ComponentsView() {
+	const { t } = useTranslation();
 	const { addQueryParams, queryParams } = useQueryParamUtils();
 
 	const current = queryParams.current || "ui-part";
@@ -29,10 +31,12 @@ export default function ComponentsView() {
 					<MoveLeft size={16} />
 				</Button>
 				<TabsList>
-					<TabsTrigger value="ui-part">Ui Part</TabsTrigger>
-					<TabsTrigger value="form-part">Form Part</TabsTrigger>
-					<TabsTrigger value="external-sources">External Sources</TabsTrigger>
-					<TabsTrigger value="blocks">Blocks</TabsTrigger>
+					<TabsTrigger value="ui-part">{t("componentsView.uiPart")}</TabsTrigger>
+					<TabsTrigger value="form-part">{t("componentsView.formPart")}</TabsTrigger>
+					<TabsTrigger value="external-sources">
+						{t("componentsView.externalSources")}
+					</TabsTrigger>
+					<TabsTrigger value="blocks">{t("componentsView.blocks")}</TabsTrigger>
 				</TabsList>
 			</div>
 

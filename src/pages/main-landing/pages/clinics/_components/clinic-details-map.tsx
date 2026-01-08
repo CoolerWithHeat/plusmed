@@ -26,11 +26,13 @@ export default function ClinicDetailsMap({
 	const coordinates = getCoordination() as number[];
 
 	return (
-		<CommonMap
-			width="100%"
-			height="270px"
-			center={coordinates}
-			placeMark={coordinates}
-		/>
+		<div className="rounded-lg overflow-hidden">
+			<CommonMap
+				width="100%"
+				height="290px"
+				center={coordinates}
+				placeMark={coordinates}
+			/>
+		</div>
 	);
 }

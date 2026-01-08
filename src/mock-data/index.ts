@@ -113,68 +113,6 @@ export const timeSlots = [
 	"21:30 PM",
 ];
 
-export const doctorAboutInfo = {
-	about: {
-		title: "Shifokor haqida",
-		subtitle:
-			"Психолог. Психотерапевт. Аккредитованный гештальт терапевт МГИ. Член Ассоциации психологов Узбекистана.Опыт работы 27 лет.",
-		description: `Врачи лечат симптом ( болезнь), а на моих консультациях, Вы узнаете причины: Как и Зачем появилась " болезнь " в вашем теле и способы их трансформации. Не бывает отдельно болезней тела и болезней души. Болезнь и страдание ,последствия неправильного мышления и восприятия, которые вызывают эмоции и реакции тела ( болезнь).Поэтому, если врач не нашёл никакого диагноза и говорит что вы" здоровы", но Вы чувствуете боль, обращайтесь ко мне:`,
-		services: [
-			"# панические атаки, тревожные состояния, страхи, бессоница, депрессия",
-			"# расстройство пищевого поведения, СРК.",
-			"# проблемы в семье ( с супругом(ой), детьми, родителями, коллегами и т.д",
-			"# заниженная самооценка, проблемы с самореализацией, потеря смысла жизни .",
-		],
-		callToAction: "Жду Вашего звонка!",
-	},
-	education: {
-		title: "Ta'lim",
-		items: ["ТашГПУ. МГИ. И международные школ"],
-	},
-	workHistory: {
-		title: "Ish tarixi",
-		items: ['Клиника "Здоровье всем "'],
-	},
-};
-
-export const consultationPlans = [
-	{
-		id: "minute",
-		label: "Daqida",
-		sublabel: "Har daqiqasi",
-		price: 5000,
-		currency: "so'm",
-	},
-	{
-		id: "1day",
-		label: "1 kunlik",
-		sublabel: "24 soat",
-		price: 105000,
-		currency: "so'm",
-	},
-	{
-		id: "3day",
-		label: "3 kunlik",
-		sublabel: "Har daqiqasi",
-		price: 210000,
-		currency: "so'm",
-	},
-	{
-		id: "15day",
-		label: "15 kunlik",
-		sublabel: "Har daqiqasi",
-		price: 700000,
-		currency: "so'm",
-	},
-	{
-		id: "1month",
-		label: "1 oylik",
-		sublabel: "30 kun",
-		price: 1500000,
-		currency: "so'm",
-	},
-];
-
 export const userCards = [
 	{
 		id: "1",
@@ -185,4 +123,3 @@ export const userCards = [
 		type: "plusmed",
 	},
 ];
-

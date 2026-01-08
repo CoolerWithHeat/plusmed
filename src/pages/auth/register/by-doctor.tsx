@@ -19,8 +19,9 @@ import {
 import { NumberInput } from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { AuthLoginStatusCodeEnum } from "@/enums/auth";
+import { StatusCodeEnum } from "@/enums/status-code";
 import { RegistrationAPI } from "@/services/auth/registration";
+import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { formatDateLocal } from "@/utils/date-format";
 import {
 	type RegisterByDoctorFormData,
@@ -28,6 +29,7 @@ import {
 } from "./schema";
 
 const { useRegistration } = new RegistrationAPI();
+const { save } = new TempRegisteredUserStorage();
 
 const ByDoctor = () => {
 	const navigate = useNavigate();
@@ -65,17 +67,23 @@ const ByDoctor = () => {
 			},
 			{
 				onSuccess: (response) => {
-					if (response.statusName === AuthLoginStatusCodeEnum.successfully_added) {
+					if (
+						response.statusName ===
+						StatusCodeEnum.doctor_speciality_cant_be_more_than_5
+					) {
+						toast.error(response.message);
+						return;
+					}
+
+					if (response.statusName === StatusCodeEnum.successfully_added) {
 						toast.success(response.data.message);
-						navigate(`/auth/verfy-sms`);
-						localStorage.setItem(
-							"tempRegistredUser",
-							JSON.stringify({
-								mobilePhoneNumber: response?.data.mobileNumber,
-							}),
-						);
+						navigate(`/auth/verify-sms`);
+						save({
+							mobilePhoneNumber: String(response.data.mobileNumber),
+							isPatient: true,
+						});
 					} else if (
-						response.statusName === AuthLoginStatusCodeEnum.user_already_registered
+						response.statusName === StatusCodeEnum.user_already_registered
 					) {
 						toast.info(response.message);
 						navigate("/auth.login");
@@ -170,7 +178,7 @@ const ByDoctor = () => {
 						control={form.control}
 						name="gender"
 						render={({ field }) => (
-							<FormItem className="w-full !bg-white">
+							<FormItem className="w-full !bg-background">
 								<FormLabel className="font-semibold text-sm font-sans">
 									{t("auth.register_by_doctor.gender")}
 								</FormLabel>
@@ -236,7 +244,7 @@ const ByDoctor = () => {
 							<FormItem className="w-full">
 								<FormLabel className="font-semibold text-sm font-sans">
 									{t("auth.register_by_doctor.fee")}
-								</FormLabel> 
+								</FormLabel>
 								<FormControl>
 									<NumberInput
 										id="formatting"
@@ -245,6 +253,7 @@ const ByDoctor = () => {
 										thousandSeparator={","}
 										variant="default"
 										value={field.value}
+										suffix="sum"
 										onValueChange={(value) => field.onChange(value)}
 										onBlur={field.onBlur}
 									/>
@@ -256,7 +265,7 @@ const ByDoctor = () => {
 				</div>
 
 				{/* Password and Confirm Password */}
-				<div className="w-full flex flex-col items-end xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
+				<div className="w-full flex flex-col items-start xl:gap-x-2 xl:flex-row space-y-2 xl:space-y-0">
 					<FormField
 						control={form.control}
 						name="password"
@@ -300,10 +309,9 @@ const ByDoctor = () => {
 				<Button
 					type="submit"
 					size={"xl"}
-					className="w-full rounded-xl text-base font-semibold !mt-6"
-					disabled={
-						!form.formState.isValid || form.formState.isSubmitting || isPending
-					}
+					className="w-full rounded-xl text-base font-semibold"
+					disabled={!form.formState.isValid}
+					isLoading={isPending}
 				>
 					{t("auth.register.createAccaunt")}
 				</Button>
@@ -312,7 +320,7 @@ const ByDoctor = () => {
 					onClick={() => navigate("/auth/login")}
 					variant={"outline"}
 					size={"xl"}
-					className="rounded-xl text-foreground text-base font-medium !mb-5 xl:mb-0"
+					className="rounded-xl text-foreground text-base font-medium !mb-2 xl:mb-0"
 				>
 					{t("auth.register.loginButton")}
 				</Button>

@@ -1,15 +1,29 @@
-import { Outlet } from "react-router-dom";
+import { useRef } from "react";
+import LoadingBar, { type LoadingBarRef } from "react-top-loading-bar";
+import GetDoctorCalls from "@/components/common/call-specialities/get-calls";
 import ScrollToTop from "../scroll-to-top";
 import Footer from "./footer";
 import { Navbar } from "./navbar";
 
-export default function MainLandingLayout() {
+interface MainLandingLayoutProps {
+	children: React.ReactNode;
+}
+
+export default function MainLandingLayout({
+	children,
+}: MainLandingLayoutProps) {
+	const ref = useRef<LoadingBarRef>(null);
+
 	return (
-		<div className="overflow-hidden">
-			<Navbar />
-			<Outlet />
-			<Footer />
-			<ScrollToTop />
-		</div>
+		<>
+			<LoadingBar color="#f11946" ref={ref} shadow={false} />
+			<div className="relative min-h-screen overflow-hidden">
+				<Navbar />
+				{children}
+				<GetDoctorCalls />
+				<Footer />
+				<ScrollToTop />
+			</div>
+		</>
 	);
 }

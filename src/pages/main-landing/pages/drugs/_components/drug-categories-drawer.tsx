@@ -1,9 +1,9 @@
+import { Tags } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from "..";
 import DrugCategories from "./drug-categories";
-import { Tags } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components";
 
 export function DrugCategoriesDrawer({
 	sections,

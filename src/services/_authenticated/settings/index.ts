@@ -1,0 +1,92 @@
+import { useMutation } from "@tanstack/react-query";
+import type { StatusCodeEnum } from "@/enums/status-code";
+import { apiConfig } from "@/services/axios";
+import type {
+	IVitals,
+	UpdateUserChangeParams,
+} from "@/types/_authenticated/settings";
+import type { UserInfo } from "@/types/auth-user";
+
+export interface IUpdateAccount {
+	status: number;
+	message: string;
+	data: UserInfo;
+	statusName: StatusCodeEnum;
+}
+
+export interface ICommonChangeLanguage {
+	language: string;
+}
+
+export class SettingsService {
+	public static async UploadProfile(file: File) {
+		const formData = new FormData();
+		formData.append("imageFile", file);
+
+		const response = await apiConfig.post("/common/uploadPhoto", formData, {
+			headers: {
+				"Content-Type": "multipart/form-data",
+			},
+		});
+
+		return response.data;
+	}
+
+	public useUploadProfile() {
+		return useMutation({
+			mutationKey: ["upload-profile"],
+			mutationFn: (file: File) => SettingsService.UploadProfile(file),
+		});
+	}
+
+	public static async updateAccount(
+		data: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+	) {
+		const response = await apiConfig.put("/doctor", data);
+		return response.data;
+	}
+
+	public useUpdateDoctorProfile() {
+		return useMutation({
+			mutationKey: ["doctor-profile"],
+			mutationFn: (
+				params: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+			) => SettingsService.updateAccount(params),
+		});
+	}
+
+	public static async changeLanguage({ language }: ICommonChangeLanguage) {
+		const response = await apiConfig.post(
+			`/common/changeLanguage?language=${language}`,
+			{},
+		);
+		return response.data;
+	}
+
+	public useChangeLanguage() {
+		return useMutation({
+			mutationKey: ["change-language"],
+			mutationFn: (params: ICommonChangeLanguage) =>
+				SettingsService.changeLanguage(params),
+		});
+	}
+
+	public static async updatePatientInfo(
+		data?: Partial<UpdateUserChangeParams & { vitals?: IVitals }>,
+	) {
+		const response = await apiConfig.post(
+			"/patient/getOrUpdatePatientInformation",
+			data,
+		);
+		return response.data;
+	}
+
+	public useUpdatePatientInfo() {
+		return useMutation({
+			mutationKey: ["patient-info"],
+			mutationFn: (
+				params: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+			) => SettingsService.updatePatientInfo(params),
+		});
+	}
+}

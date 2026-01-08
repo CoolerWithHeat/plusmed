@@ -65,8 +65,40 @@ export function sleep(ms: number = 1000) {
 }
 
 export function formatNumberWithSpace(
-	num: number,
-): string | undefined | number {
-	if (!num) return 0;
-	return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+	num: number | string,
+	formatType: "regular" | "card" = "regular",
+): string {
+	if (!num) return "";
+
+	const numStr = num.toString().replace(/\s/g, "");
+
+	if (formatType === "card") {
+		// Format as card number: XXXX XXXX XXXX XXXX (groups of 4)
+		return numStr.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+	} else {
+		// Original format: regular number with thousands separators
+		return numStr.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+	}
+}
+
+/**
+ * Replaces all occurrences of "Xmed" with "PlusMed" in a string.
+ * This function handles case-insensitive replacement while preserving the case pattern.
+ * @param text - The input text that may contain "Xmed"
+ * @returns The text with all "Xmed" occurrences replaced with "PlusMed"
+ */
+export function sanitizeBrandName(text: string | null | undefined): string {
+	if (!text) return "";
+	// Replace all variations: Xmed, xmed, XMED -> PlusMed
+	return text
+		.replace(/XMED/g, "PLUSMED")
+		.replace(/Xmed/g, "PlusMed")
+		.replace(/xmed/g, "plusmed");
+}
+
+export function cannotSetBeforeToday(date: Date): boolean {
+	const today = new Date();
+	today.setHours(0, 0, 0, 0);
+	if (date?.getTime() < today.getTime()) return false;
+	return true;
 }

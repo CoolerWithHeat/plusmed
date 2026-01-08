@@ -1,7 +1,7 @@
 /**
  * Maps specialty codes to their corresponding icon paths.
  * This function uses the specialty code (not the localized name) to determine the correct icon.
- * 
+ *
  * @param specialtyCode - The code of the specialty (e.g., "gynecologist", "cardiologist")
  * @returns The path to the icon for the specialty
  */
@@ -43,7 +43,11 @@ export const getIconForSpecialtyCode = (specialtyCode: string): string => {
 	}
 
 	// Pulmonologist / Lungs
-	if (code.includes("pulmonolog") || code.includes("lung") || code.includes("asthma")) {
+	if (
+		code.includes("pulmonolog") ||
+		code.includes("lung") ||
+		code.includes("asthma")
+	) {
 		return "/icons/diseases/lung-diseases.svg";
 	}
 
@@ -78,7 +82,11 @@ export const getIconForSpecialtyCode = (specialtyCode: string): string => {
 	}
 
 	// Traumatologist / Orthopedist
-	if (code.includes("traumatolog") || code.includes("orthoped") || code.includes("trauma")) {
+	if (
+		code.includes("traumatolog") ||
+		code.includes("orthoped") ||
+		code.includes("trauma")
+	) {
 		return "/icons/diseases/traume.svg";
 	}
 

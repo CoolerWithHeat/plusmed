@@ -12,10 +12,11 @@ import ChatIcon from "@/components/icons/chat";
 
 export default function Footer() {
 	const { t } = useTranslation();
+
 	return (
-		<footer className=" bg-[hsl(350,79%,45%)] text-white">
-			<div className="container py-10 md:py-12 lg:py-16 mx-auto space-y-6 sm:space-y-4">
-				<div className="border-t border-red-500 hidden sm:block"></div>
+		<footer className=" bg-[hsl(350,79%,45%)] text-white dark:bg-[hsl(350,77%,21%)]">
+			<div className="container pt-10 md:pt-8 lg:pt-10 mx-auto space-y-6 sm:space-y-4">
+				<div className="border-t border-red-500 hidden sm:block" />
 				<div className="pb-2">
 					<LogoSecondary />
 				</div>
@@ -24,10 +25,10 @@ export default function Footer() {
 						<div className="mb-4">
 							<p className="text-sm font-semibold mb-1">{t("layout.footer.mail")}:</p>
 							<a
-								href="mailto:info@medplus.uz"
+								href="mailto:info@plusmed.uz"
 								className="text-sm md:text-sm lg:text-base hover:underline break-all"
 							>
-								info@medplus.uz
+								info@plusmed.uz
 							</a>
 						</div>
 
@@ -145,7 +146,7 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
-									to="/symptoms" 
+									to="/symptoms"
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.symptoms")}
@@ -185,7 +186,7 @@ export default function Footer() {
 							</li>
 							<li>
 								<Link
-									to="/terms-of-use/docstors-public-offer"
+									to="/terms-of-use/doctors-public-offer"
 									className="text-sm sm:text-sm md:text-sm lg:text-base hover:underline transition-colors"
 								>
 									{t("layout.footer.doctors-public-offer")}
@@ -202,13 +203,13 @@ export default function Footer() {
 						</ul>
 
 						<div className="pt-2 sm:pt-2 md:pt-3 lg:pt-2">
-							<div className="space-y-3 md:space-y-2 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start">
+							<div className="space-y-4 md:space-y-2 lg:space-y-3 flex flex-col items-center sm:items-start md:items-start w-full">
 								<Link
 									to={"https://apps.apple.com/uz/app/plusmed/id6753886166"}
 									target="_blank"
 									rel="noopener noreferrer"
 									type="button"
-									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
+									className="w-full h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
 									<AppStore fill="white" />
 									<span className="text-sm sm:text-sm md:text-sm lg:text-base font-semibold">
@@ -221,7 +222,7 @@ export default function Footer() {
 									target="_blank"
 									rel="noopener noreferrer"
 									type="button"
-									className="w-full sm:w-300 md:w-full lg:w-72 h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
+									className="w-full h-12 md:h-11 lg:h-12 border border-white rounded-xl px-4 py-2 flex items-center justify-center gap-2 hover:bg-red-500 transition-all duration-200"
 								>
 									<PlayMarket fill="white" />
 									<span className="text-sm sm:text-sm md:text-sm lg:text-base font-semibold">
@@ -233,7 +234,7 @@ export default function Footer() {
 										to={`mailto:info@plusmed.uz`}
 										target="_blank"
 										rel="nofollow noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition bg-white/90 "
 										aria-label="Email"
 									>
 										<ChatIcon />
@@ -242,7 +243,7 @@ export default function Footer() {
 										to="https://t.me/plusmed_uz"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition bg-white/90"
 										aria-label="Chat"
 									>
 										<TelegramIcon />
@@ -251,7 +252,7 @@ export default function Footer() {
 										to="https://www.facebook.com/xmedonline/?ref=pages_you_manage"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition bg-white/90"
 										aria-label="Facebook"
 									>
 										<Facebook />
@@ -260,7 +261,7 @@ export default function Footer() {
 										to="https://www.instagram.com/plusmed.uz?igsh=cHg1bjR6azY2ZGt4&utm_source=qr"
 										target="_blank"
 										rel="noopener noreferrer"
-										className="flex items-center justify-center bg-white w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition"
+										className="flex items-center justify-center w-10 h-10 text-red-600 rounded-full hover:bg-red-100 transition bg-white/90"
 										aria-label="Instagram"
 									>
 										<Instagram />
@@ -280,12 +281,10 @@ export default function Footer() {
 				<div className="pt-4 md:pt-5 lg:pt-6">
 					<div className="border-t border-red-500 mt-4 md:mt-5 lg:mt-6"></div>
 				</div>
-				<div>
-					<p className="text-center text-xs md:text-xs lg:text-sm text-red-100">
-						© 2025 MCHJ «Tenzosoft». {t("layout.footer.copyright")}
-					</p>
-				</div>
 			</div>
+			<p className="text-center text-xs md:text-xs lg:text-sm text-red-100 py-4">
+				© 2025 MCHJ «UNITX». {t("layout.footer.copyright")}
+			</p>
 		</footer>
 	);
 }

@@ -2,7 +2,7 @@ import type * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./ui/button";
 
-interface EmptyPlaceholderProps extends React.HTMLAttributes<HTMLDivElement> {}
+type EmptyPlaceholderProps = React.HTMLAttributes<HTMLDivElement>;
 
 export function EmptyPlaceholder({
 	className,
@@ -39,15 +39,17 @@ EmptyPlaceholder.Icon = function EmptyPlaceHolderIcon({
 	return (
 		<div
 			{...props}
-			className="flex h-16 w-16 items-center justify-center rounded-full border z-20"
+			className={cn(
+				"flex h-16 w-16 items-center justify-center rounded-full border z-20",
+				className,
+			)}
 		>
 			{icon}
 		</div>
 	);
 };
 
-interface EmptyPlacholderTitleProps
-	extends React.HTMLAttributes<HTMLHeadingElement> {}
+type EmptyPlacholderTitleProps = React.HTMLAttributes<HTMLHeadingElement>;
 
 EmptyPlaceholder.Title = function EmptyPlaceholderTitle({
 	className,
@@ -61,8 +63,8 @@ EmptyPlaceholder.Title = function EmptyPlaceholderTitle({
 	);
 };
 
-interface EmptyPlacholderDescriptionProps
-	extends React.HTMLAttributes<HTMLParagraphElement> {}
+type EmptyPlacholderDescriptionProps =
+	React.HTMLAttributes<HTMLParagraphElement>;
 
 EmptyPlaceholder.Description = function EmptyPlaceholderDescription({
 	className,
@@ -79,8 +81,7 @@ EmptyPlaceholder.Description = function EmptyPlaceholderDescription({
 	);
 };
 
-interface EmptyPlaceholderBtnProps
-	extends React.HTMLAttributes<HTMLButtonElement> {}
+type EmptyPlaceholderBtnProps = React.HTMLAttributes<HTMLButtonElement>;
 
 EmptyPlaceholder.Btn = function EmptyPlaceholderBtn({
 	children,

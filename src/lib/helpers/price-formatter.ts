@@ -4,7 +4,10 @@
  * @param minuteText - Translated text for "minute" from i18n
  * @returns Formatted price string (e.g., "1 minut / 5,000 UZS")
  */
-export function formatConsultationPrice(fee: number, minuteText: string): string {
+export function formatConsultationPrice(
+	fee: number,
+	minuteText: string,
+): string {
 	return `1 ${minuteText} / ${fee.toLocaleString()} UZS`;
 }
 
@@ -18,7 +21,7 @@ export function formatConsultationPrice(fee: number, minuteText: string): string
 export function formatConsultationPriceRange(
 	minPrice: number,
 	maxPrice: number,
-	minuteText: string
+	minuteText: string,
 ): string {
 	// If prices are the same, show single price
 	if (minPrice === maxPrice) {

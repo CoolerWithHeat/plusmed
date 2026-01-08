@@ -1,6 +1,7 @@
 import { Clock, Info, Mail, MapPin, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import CommonMap from "@/components/common/maps/common-map";
+import PageWrapper from "@/components/common/page-wrapper";
 import { Card } from "@/components/ui/card";
 import { mapConfig } from "@/config/map-config";
 
@@ -8,8 +9,8 @@ export default function Contacsts() {
 	const { t } = useTranslation();
 
 	return (
-		<div className="min-h-screen bg-gray-50">
-			<div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+		<PageWrapper className="bg-background py-10 mb-20">
+			<div className="container mx-auto">
 				<nav className="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
 					<a href="/" className="hover:text-foreground transition-colors">
 						{t("contacts-page.breadcrumb.home")}
@@ -113,7 +114,7 @@ export default function Contacsts() {
 						</div>
 					</div>
 
-					<Card className="h-400 overflow-hidden p-0">
+					<Card className="w-full overflow-hidden p-0">
 						<CommonMap
 							width="100%"
 							height="100%"
@@ -123,6 +124,6 @@ export default function Contacsts() {
 					</Card>
 				</div>
 			</div>
-		</div>
+		</PageWrapper>
 	);
 }

@@ -12,6 +12,7 @@ export default {
 		"./components/**/*.{js,ts,jsx,tsx}",
 		"./app/**/*.{js,ts,jsx,tsx}",
 	],
+	darkMode: "class",
 	theme: {
 		extend: {
 			container: {
@@ -41,7 +42,8 @@ export default {
 				"specialist-text-muted": "hsl(var(--specialist-text-muted))",
 				"specialist-primary-hover": "hsl(var(--specialist-primary-hover))",
 				"specialist-primary-light": "hsl(var(--specialist-primary-light))",
-				"specialist-primary-light-hover": "hsl(var(--specialist-primary-light-hover))",
+				"specialist-primary-light-hover":
+					"hsl(var(--specialist-primary-light-hover))",
 				"specialist-gray-background": "hsl(var(--specialist-gray-background))",
 				"specialist-pink": "hsl(var(--specialist-pink))",
 				"specialist-pink-light": "hsl(var(--specialist-pink-light))",
@@ -75,7 +77,7 @@ export default {
 					DEFAULT: "hsl(var(--card))",
 					foreground: "hsl(var(--card-foreground))",
 				},
-				"danger": "hsl(var(--danger))",
+				danger: "hsl(var(--danger))",
 				"danger-dark": "hsl(var(--danger-dark))",
 				"neutral-subtitle": "hsl(var(--neutral-subtitle))",
 				"text-secondary": "hsl(var(--text-secondary))",

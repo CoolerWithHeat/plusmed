@@ -7,17 +7,20 @@ export type BaseNavItem = {
 	disabled?: boolean;
 	children?: BaseNavItem[];
 	id: string;
-	url: string;
+	path: string;
+	roles?: string[];
 };
 
 type NavLink = BaseNavItem & {
-	url: LinkProps["to"] | (string & {});
+	path: LinkProps["to"] | (string & {});
 	items?: never;
+	roles?: string[];
 };
 
 type NavCollapsible = BaseNavItem & {
-	items: (BaseNavItem & { url: LinkProps["to"] | (string & {}) })[];
-	url?: never;
+	items: (BaseNavItem & { path: LinkProps["to"] | (string & {}) })[];
+	path?: never;
+	roles?: string[];
 };
 
 type NavItem = NavCollapsible | NavLink;
@@ -25,8 +28,9 @@ type NavItem = NavCollapsible | NavLink;
 type NavGroup = {
 	title: string;
 	items: NavItem[];
-	url?: string;
+	path?: string;
 	id: string;
+	isComingSoon?: boolean;
 };
 
 type SidebarData = {

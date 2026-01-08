@@ -53,6 +53,7 @@ import {
 	Zap,
 } from "lucide-react";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
 import { toast } from "sonner";
@@ -246,6 +247,7 @@ function useCopyToClipboard() {
 
 // --------------------------------------- ALL COMPONENTS--------------------------------------- //
 const UiPart = ({ className, ...props }: SliderProps) => {
+	const { t } = useTranslation();
 	const duration = 145;
 	const [playbackTime, setPlaybackTime] = React.useState([78]);
 	const [theme, setTheme] = useState("dark");
@@ -271,21 +273,20 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 
 	const items = [
 		{
-			title: "Is it accessible?",
-			content: "Yes. It adheres to the WAI-ARIA design pattern.",
+			title: t("uiPart.accordion.isAccessible"),
+			content: t("uiPart.accordion.accessibleYes"),
 			icon: Zap,
 			disabled: true,
 		},
 		{
-			title: "Is it styled?",
-			content:
-				"Yes. It comes with default styles that match the other components.",
+			title: t("uiPart.accordion.isStyled"),
+			content: t("uiPart.accordion.styledYes"),
 			icon: Zap,
 			disabled: false,
 		},
 		{
-			title: "Is it animated?",
-			content: "Yes. It is animated by default, but you can disable animations.",
+			title: t("uiPart.accordion.isAnimated"),
+			content: t("uiPart.accordion.animatedYes"),
 			icon: Zap,
 			disabled: false,
 		},
@@ -293,7 +294,6 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 
 	return (
 		<div className="w-full h-1000 pb-100">
-			<h1 className="text-2xl font-bold text-center">All UI Components</h1>
 			<div className="w-full h-full px-10 py-14 flex flex-col gap-10">
 				<h2 className="text-xl font-bold text-center">Accordion</h2>
 				{/* GLOBAL GRID */}
@@ -2085,28 +2085,28 @@ const UiPart = ({ className, ...props }: SliderProps) => {
 					<Showcase title="Toast">
 						<div className="flex flex-col gap-3">
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast("My first toast")}
 							>
 								Default toast
 							</Button>
 
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast.warning("My first toast")}
 							>
 								Warning toast
 							</Button>
 
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast.error("My first toast")}
 							>
 								Error toast
 							</Button>
 
 							<Button
-								className="bg-white text-black border"
+								className="bg-background text-black border"
 								onClick={() => toast.info("My first toast")}
 							>
 								Info toast

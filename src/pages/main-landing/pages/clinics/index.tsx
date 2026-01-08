@@ -8,7 +8,12 @@ import {
 	BreadcrumbList,
 } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
-import { Input } from "@/components/ui/input";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupInput,
+} from "@/components/ui/input-group";
+// import { Input } from "@/components/ui/input";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
@@ -69,7 +74,7 @@ export default function Clinics() {
 
 	return (
 		<PageWrapper>
-			<div className="container mx-auto py-8 space-y-4">
+			<div className="container mx-auto  space-y-4 mb-20">
 				<Breadcrumb>
 					<BreadcrumbList>
 						<BreadcrumbItem className="text-sm text-foreground">
@@ -86,16 +91,36 @@ export default function Clinics() {
 					{t("landing-parts.clinics.title")}
 				</h2>
 
-				<form onSubmit={handleSearchSubmit} className="relative w-[324px]">
-					<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+				{/* <form onSubmit={handleSearchSubmit} className="relative  ">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
-					<Input
-						placeholder={t("common.search.clinicPlaceholder") || "Klinika qidirish"}
-						value={searchQuery}
-						onChange={handleSearchChange}
-						onKeyDown={handleKeyDown}
-						className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
-					/>
+          <Input
+            placeholder={
+             
+            }
+            value={searchQuery}
+            onChange={handleSearchChange}
+            onKeyDown={handleKeyDown}
+            className="pl-10 h-11 rounded-xl bg-muted border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+          />
+        </form>
+		 */}
+				<form onSubmit={handleSearchSubmit} className="w-fit max-w-full">
+					<InputGroup
+						className=" !bg-[#000D240D] border-none flex items-center justify-center"
+						variant="filled"
+					>
+						<InputGroupInput
+							variant="filled"
+							placeholder={t("common.search.clinicPlaceholder") || "Klinika qidirish"}
+							value={searchQuery}
+							onChange={handleSearchChange}
+							onKeyDown={handleKeyDown}
+						/>
+						<InputGroupAddon onClick={handleSearchSubmit}>
+							<Search className="cursor-pointer" />
+						</InputGroupAddon>
+					</InputGroup>
 				</form>
 
 				<ClinicsInfo isLoading={isPending} />

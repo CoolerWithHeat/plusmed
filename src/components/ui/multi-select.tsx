@@ -46,30 +46,33 @@ export interface AnimationConfig {
  * Variants for the multi-select component to handle different styles.
  * Uses class-variance-authority (cva) to define different styles based on "variant" prop.
  */
-const multiSelectVariants = cva("m-0.5 transition-all duration-300 ease-in-out", {
-	variants: {
-		variant: {
-			default: "border-foreground/10 text-foreground bg-card hover:bg-card/80",
-			secondary:
-				"border-foreground/10 bg-secondary text-secondary-foreground hover:bg-secondary/80",
-			destructive:
-				"border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
-			inverted: "inverted",
+const multiSelectVariants = cva(
+	"m-0.5 transition-all duration-300 ease-in-out",
+	{
+		variants: {
+			variant: {
+				default: "border-foreground/10 text-foreground bg-card hover:bg-card/80",
+				secondary:
+					"border-foreground/10 bg-secondary text-secondary-foreground hover:bg-secondary/80",
+				destructive:
+					"border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
+				inverted: "inverted",
+			},
+			badgeAnimation: {
+				bounce: "",
+				pulse: "hover:animate-pulse",
+				wiggle: "hover:animate-wiggle",
+				fade: "hover:opacity-80",
+				slide: "hover:translate-x-1",
+				none: "",
+			},
 		},
-		badgeAnimation: {
-			bounce: "",
-			pulse: "hover:animate-pulse",
-			wiggle: "hover:animate-wiggle",
-			fade: "hover:opacity-80",
-			slide: "hover:translate-x-1",
-			none: "",
+		defaultVariants: {
+			variant: "default",
+			badgeAnimation: "bounce",
 		},
 	},
-	defaultVariants: {
-		variant: "default",
-		badgeAnimation: "bounce",
-	},
-});
+);
 
 /**
  * Option interface for MultiSelect component
@@ -109,7 +112,7 @@ interface MultiSelectGroup {
  */
 interface MultiSelectProps
 	extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "animationConfig">,
-		VariantProps<typeof multiSelectVariants> {
+	VariantProps<typeof multiSelectVariants> {
 	/**
 	 * An array of option objects or groups to be displayed in the multi-select component.
 	 */
@@ -217,27 +220,27 @@ interface MultiSelectProps
 	 * Can be boolean true for default responsive behavior or an object for custom configuration.
 	 */
 	responsive?:
-		| boolean
-		| {
-				/** Configuration for mobile devices (< 640px) */
-				mobile?: {
-					maxCount?: number;
-					hideIcons?: boolean;
-					compactMode?: boolean;
-				};
-				/** Configuration for tablet devices (640px - 1024px) */
-				tablet?: {
-					maxCount?: number;
-					hideIcons?: boolean;
-					compactMode?: boolean;
-				};
-				/** Configuration for desktop devices (> 1024px) */
-				desktop?: {
-					maxCount?: number;
-					hideIcons?: boolean;
-					compactMode?: boolean;
-				};
-		  };
+	| boolean
+	| {
+		/** Configuration for mobile devices (< 640px) */
+		mobile?: {
+			maxCount?: number;
+			hideIcons?: boolean;
+			compactMode?: boolean;
+		};
+		/** Configuration for tablet devices (640px - 1024px) */
+		tablet?: {
+			maxCount?: number;
+			hideIcons?: boolean;
+			compactMode?: boolean;
+		};
+		/** Configuration for desktop devices (> 1024px) */
+		desktop?: {
+			maxCount?: number;
+			hideIcons?: boolean;
+			compactMode?: boolean;
+		};
+	};
 
 	/**
 	 * Minimum width for the component.
@@ -556,11 +559,10 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 					`MultiSelect: Duplicate option values ${action}: ${duplicates.join(
 						", ",
 					)}. ` +
-						`${
-							deduplicateOptions
-								? "Duplicates have been removed automatically."
-								: "This may cause unexpected behavior. Consider setting 'deduplicateOptions={true}' or ensure all option values are unique."
-						}`,
+					`${deduplicateOptions
+						? "Duplicates have been removed automatically."
+						: "This may cause unexpected behavior. Consider setting 'deduplicateOptions={true}' or ensure all option values are unique."
+					}`,
 				);
 			}
 			return deduplicateOptions ? uniqueOptions : allOptions;
@@ -742,8 +744,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 					).length;
 
 					announce(
-						`${filteredCount} option${
-							filteredCount === 1 ? "" : "s"
+						`${filteredCount} option${filteredCount === 1 ? "" : "s"
 						} found for "${searchValue}"`,
 					);
 				}
@@ -774,12 +775,11 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 					<div id={selectedCountId} className="sr-only" aria-live="polite">
 						{selectedValues.length === 0
 							? "No options selected"
-							: `${selectedValues.length} option${
-									selectedValues.length === 1 ? "" : "s"
-								} selected: ${selectedValues
-									.map((value) => getOptionByValue(value)?.label)
-									.filter(Boolean)
-									.join(", ")}`}
+							: `${selectedValues.length} option${selectedValues.length === 1 ? "" : "s"
+							} selected: ${selectedValues
+								.map((value) => getOptionByValue(value)?.label)
+								.filter(Boolean)
+								.join(", ")}`}
 					</div>
 
 					<PopoverTrigger disabled={isLoading} asChild>
@@ -794,9 +794,8 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 							aria-haspopup="listbox"
 							aria-controls={isPopoverOpen ? listboxId : undefined}
 							aria-describedby={`${triggerDescriptionId} ${selectedCountId}`}
-							aria-label={`Multi-select: ${selectedValues.length} of ${
-								getAllOptions().length
-							} options selected. ${placeholder}`}
+							aria-label={`Multi-select: ${selectedValues.length} of ${getAllOptions().length
+								} options selected. ${placeholder}`}
 							className={cn(
 								"flex p-1 rounded-md border min-h-10 h-auto items-center justify-between bg-inherit hover:bg-inherit [&_svg]:pointer-events-auto",
 								autoSize ? "w-auto" : "w-full",
@@ -810,7 +809,9 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 								maxWidth: `min(${widthConstraints.maxWidth}, 100%)`,
 							}}
 						>
-							{selectedValues.length > 0 ? (
+							{isLoading ? (
+								"Loading..."
+							) : selectedValues.length > 0 ? (
 								<div className="flex justify-between items-center w-full">
 									<div
 										className={cn(
@@ -823,8 +824,8 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 										style={
 											singleLine
 												? {
-														paddingBottom: "4px",
-													}
+													paddingBottom: "4px",
+												}
 												: {}
 										}
 									>
@@ -895,7 +896,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 																}
 															}}
 															aria-label={`Remove ${option.label} from selection`}
-															className="ml-2 h-4 w-4 cursor-pointer hover:bg-white/20 rounded-sm p-0.5 -m-0.5 focus:outline-none focus:ring-1 focus:ring-white/50"
+															className="ml-2 h-4 w-4 cursor-pointer hover:bg-background/20 rounded-sm p-0.5 -m-0.5 focus:outline-none focus:ring-1 focus:ring-white/50"
 														>
 															<XCircle
 																className={cn(
@@ -1045,7 +1046,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 												)}
 												aria-hidden="true"
 											>
-												<CheckIcon color="white"  className="h-4 w-4" />
+												<CheckIcon color="white" className="h-4 w-4" />
 											</div>
 											<span>
 												(Select All
@@ -1069,9 +1070,8 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 														role="option"
 														aria-selected={isSelected}
 														aria-disabled={option.disabled}
-														aria-label={`${option.label}${
-															isSelected ? ", selected" : ", not selected"
-														}${option.disabled ? ", disabled" : ""}`}
+														aria-label={`${option.label}${isSelected ? ", selected" : ", not selected"
+															}${option.disabled ? ", disabled" : ""}`}
 														className={cn(
 															"cursor-pointer",
 															option.disabled && "opacity-50 cursor-not-allowed",
@@ -1112,9 +1112,8 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 													role="option"
 													aria-selected={isSelected}
 													aria-disabled={option.disabled}
-													aria-label={`${option.label}${
-														isSelected ? ", selected" : ", not selected"
-													}${option.disabled ? ", disabled" : ""}`}
+													aria-label={`${option.label}${isSelected ? ", selected" : ", not selected"
+														}${option.disabled ? ", disabled" : ""}`}
 													className={cn(
 														"cursor-pointer",
 														option.disabled && "opacity-50 cursor-not-allowed",
@@ -1130,7 +1129,7 @@ export const MultiSelect = React.forwardRef<MultiSelectRef, MultiSelectProps>(
 														)}
 														aria-hidden="true"
 													>
-														<CheckIcon className="h-4 w-4"  color="white"/>
+														<CheckIcon className="h-4 w-4" color="white" />
 													</div>
 													{option.icon && (
 														<option.icon

@@ -1,10 +1,10 @@
-	import { create } from "zustand";
+import { create } from "zustand";
 
 interface DialogStoreState {
 	// Dialog open states
 	isAppointmentDialogOpen: boolean;
 	isBookingDialogOpen: boolean;
-	
+
 	// Dialog data
 	appointmentDialogDate: Date | null;
 	appointmentDialogTimeSlot: string | null;
@@ -14,15 +14,14 @@ interface DialogStoreState {
 	closeAppointmentDialog: () => void;
 	setAppointmentDialogOpen: (open: boolean) => void;
 	setAppointmentDialogDate: (date: Date | null) => void;
-	setAppointmentDialogTimeSlot: (timeSlot: string | null) => void;	
-	
+	setAppointmentDialogTimeSlot: (timeSlot: string | null) => void;
+
 	openBookingDialog: () => void;
 	closeBookingDialog: () => void;
 	setBookingDialogOpen: (open: boolean) => void;
 }
 
 export const useDialogStore = create<DialogStoreState>()((set) => ({
-
 	isAppointmentDialogOpen: false,
 	isBookingDialogOpen: false,
 	appointmentDialogDate: null,
@@ -41,19 +40,20 @@ export const useDialogStore = create<DialogStoreState>()((set) => ({
 			isAppointmentDialogOpen: false,
 		}),
 
-	setAppointmentDialogOpen: (open) =>
-		set({ isAppointmentDialogOpen: open }),
+	setAppointmentDialogOpen: (open) => set({ isAppointmentDialogOpen: open }),
 
 	setAppointmentDialogDate: (date) =>
 		set((state) => {
-			const dateChanged = 
-				!state.appointmentDialogDate || 
+			const dateChanged =
+				!state.appointmentDialogDate ||
 				!date ||
 				date.toDateString() !== state.appointmentDialogDate.toDateString();
-			
+
 			return {
 				appointmentDialogDate: date,
-				appointmentDialogTimeSlot: dateChanged ? null : state.appointmentDialogTimeSlot,
+				appointmentDialogTimeSlot: dateChanged
+					? null
+					: state.appointmentDialogTimeSlot,
 			};
 		}),
 
@@ -70,6 +70,5 @@ export const useDialogStore = create<DialogStoreState>()((set) => ({
 			isBookingDialogOpen: false,
 		}),
 
-	setBookingDialogOpen: (open) =>
-		set({ isBookingDialogOpen: open }),
+	setBookingDialogOpen: (open) => set({ isBookingDialogOpen: open }),
 }));

@@ -1,6 +1,7 @@
 import type { Table } from "@tanstack/react-table";
 import { ArrowUpDown, CircleArrowUp, Download, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { DataTableBulkActions as BulkActionsToolbar } from "@/components/data-table";
 import { Button } from "@/components/ui/button";
@@ -27,18 +28,23 @@ type DataTableBulkActionsProps<TData> = {
 export function DataTableBulkActions<TData>({
 	table,
 }: DataTableBulkActionsProps<TData>) {
+	const { t } = useTranslation();
 	const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 	const selectedRows = table.getFilteredSelectedRowModel().rows;
 
 	const handleBulkStatusChange = (status: string) => {
 		const selectedTasks = selectedRows.map((row) => row.original as Task);
 		toast.promise(sleep(2000), {
-			loading: "Updating status...",
+			loading: t("tasks.updatingStatus"),
 			success: () => {
 				table.resetRowSelection();
-				return `Status updated to "${status}" for ${selectedTasks.length} task${selectedTasks.length > 1 ? "s" : ""}.`;
+				const key =
+					selectedTasks.length > 1
+						? "tasks.statusUpdatedPlural"
+						: "tasks.statusUpdated";
+				return t(key, { status, count: selectedTasks.length });
 			},
-			error: "Error",
+			error: t("tasks.error"),
 		});
 		table.resetRowSelection();
 	};
@@ -46,12 +52,16 @@ export function DataTableBulkActions<TData>({
 	const handleBulkPriorityChange = (priority: string) => {
 		const selectedTasks = selectedRows.map((row) => row.original as Task);
 		toast.promise(sleep(2000), {
-			loading: "Updating priority...",
+			loading: t("tasks.updatingPriority"),
 			success: () => {
 				table.resetRowSelection();
-				return `Priority updated to "${priority}" for ${selectedTasks.length} task${selectedTasks.length > 1 ? "s" : ""}.`;
+				const key =
+					selectedTasks.length > 1
+						? "tasks.priorityUpdatedPlural"
+						: "tasks.priorityUpdated";
+				return t(key, { priority, count: selectedTasks.length });
 			},
-			error: "Error",
+			error: t("tasks.error"),
 		});
 		table.resetRowSelection();
 	};
@@ -59,12 +69,14 @@ export function DataTableBulkActions<TData>({
 	const handleBulkExport = () => {
 		const selectedTasks = selectedRows.map((row) => row.original as Task);
 		toast.promise(sleep(2000), {
-			loading: "Exporting tasks...",
+			loading: t("tasks.exportingTasks"),
 			success: () => {
 				table.resetRowSelection();
-				return `Exported ${selectedTasks.length} task${selectedTasks.length > 1 ? "s" : ""} to CSV.`;
+				const key =
+					selectedTasks.length > 1 ? "tasks.exportedPlural" : "tasks.exported";
+				return t(key, { count: selectedTasks.length });
 			},
-			error: "Error",
+			error: t("tasks.error"),
 		});
 		table.resetRowSelection();
 	};
@@ -80,16 +92,16 @@ export function DataTableBulkActions<TData>({
 									variant="outline"
 									size="icon"
 									className="size-8"
-									aria-label="Update status"
-									title="Update status"
+									aria-label={t("tasks.updateStatus")}
+									title={t("tasks.updateStatus")}
 								>
 									<CircleArrowUp />
-									<span className="sr-only">Update status</span>
+									<span className="sr-only">{t("tasks.updateStatus")}</span>
 								</Button>
 							</DropdownMenuTrigger>
 						</TooltipTrigger>
 						<TooltipContent>
-							<p>Update status</p>
+							<p>{t("tasks.updateStatus")}</p>
 						</TooltipContent>
 					</Tooltip>
 					<DropdownMenuContent sideOffset={14}>
@@ -102,7 +114,7 @@ export function DataTableBulkActions<TData>({
 								{status.icon && (
 									<status.icon className="text-muted-foreground size-4" />
 								)}
-								{status.label}
+								{t(`tasks.statuses.${status.value}`)}
 							</DropdownMenuItem>
 						))}
 					</DropdownMenuContent>
@@ -116,16 +128,16 @@ export function DataTableBulkActions<TData>({
 									variant="outline"
 									size="icon"
 									className="size-8"
-									aria-label="Update priority"
-									title="Update priority"
+									aria-label={t("tasks.updatePriority")}
+									title={t("tasks.updatePriority")}
 								>
 									<ArrowUpDown />
-									<span className="sr-only">Update priority</span>
+									<span className="sr-only">{t("tasks.updatePriority")}</span>
 								</Button>
 							</DropdownMenuTrigger>
 						</TooltipTrigger>
 						<TooltipContent>
-							<p>Update priority</p>
+							<p>{t("tasks.updatePriority")}</p>
 						</TooltipContent>
 					</Tooltip>
 					<DropdownMenuContent sideOffset={14}>
@@ -138,7 +150,7 @@ export function DataTableBulkActions<TData>({
 								{priority.icon && (
 									<priority.icon className="text-muted-foreground size-4" />
 								)}
-								{priority.label}
+								{t(`tasks.priorities.${priority.value}`)}
 							</DropdownMenuItem>
 						))}
 					</DropdownMenuContent>
@@ -151,15 +163,15 @@ export function DataTableBulkActions<TData>({
 							size="icon"
 							onClick={() => handleBulkExport()}
 							className="size-8"
-							aria-label="Export tasks"
-							title="Export tasks"
+							aria-label={t("tasks.exportTasks")}
+							title={t("tasks.exportTasks")}
 						>
 							<Download />
-							<span className="sr-only">Export tasks</span>
+							<span className="sr-only">{t("tasks.exportTasks")}</span>
 						</Button>
 					</TooltipTrigger>
 					<TooltipContent>
-						<p>Export tasks</p>
+						<p>{t("tasks.exportTasks")}</p>
 					</TooltipContent>
 				</Tooltip>
 
@@ -170,15 +182,15 @@ export function DataTableBulkActions<TData>({
 							size="icon"
 							onClick={() => setShowDeleteConfirm(true)}
 							className="size-8"
-							aria-label="Delete selected tasks"
-							title="Delete selected tasks"
+							aria-label={t("tasks.deleteSelectedTasks")}
+							title={t("tasks.deleteSelectedTasks")}
 						>
 							<Trash2 />
-							<span className="sr-only">Delete selected tasks</span>
+							<span className="sr-only">{t("tasks.deleteSelectedTasks")}</span>
 						</Button>
 					</TooltipTrigger>
 					<TooltipContent>
-						<p>Delete selected tasks</p>
+						<p>{t("tasks.deleteSelectedTasks")}</p>
 					</TooltipContent>
 				</Tooltip>
 			</BulkActionsToolbar>

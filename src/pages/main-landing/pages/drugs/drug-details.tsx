@@ -1,3 +1,8 @@
+import { AxiosError } from "axios";
+import { HomeIcon, MoveRight, Pill, Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useParams } from "react-router-dom";
 import {
 	Breadcrumb,
 	BreadcrumbItem,
@@ -6,30 +11,26 @@ import {
 	Card,
 	CarouselItem,
 } from "@/components";
+import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
+import DragCard from "@/components/common/drug-card";
 import PageWrapper from "@/components/common/page-wrapper";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import {
 	InputGroup,
 	InputGroupAddon,
 	InputGroupInput,
 } from "@/components/ui/input-group";
-import { HomeIcon, MoveRight, Search } from "lucide-react";
-import { useTranslation } from "react-i18next";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { useEffect, useMemo, useState } from "react";
-import { DrugsAPI } from "@/services/drugs";
-import { AxiosError } from "axios";
-import { useParams } from "react-router-dom";
-import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from ".";
 import { RatePagination } from "@/components/ui/rate-pagination";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
-import DragCard from "@/components/common/drug-card";
-import DrugCategories from "./_components/drug-categories";
-import { RefinerDrawer } from "./_components/refiner";
-import { AutoInfiniteCarousel } from "@/components/common/auto-infinite-carousel";
 import { useDebouncedValue } from "@/hooks/use-debounced.value";
+import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
+import { DrugsAPI } from "@/services/drugs";
+import type { DrugCategoriesData, DrugCategoryItem, DrugCategoryKey } from ".";
+import DrugCategories from "./_components/drug-categories";
 import { DrugCategoriesDrawer } from "./_components/drug-categories-drawer";
+import { RefinerDrawer } from "./_components/refiner";
 
 const { useFetchDrugsList, useGetDrugCategories } = new DrugsAPI();
 
@@ -113,7 +114,7 @@ export default function DrugDetails() {
 	if (isPending) {
 		return (
 			<PageWrapper className="min-h-screen bg-background space-y-4">
-				<div className="container mx-auto space-y-4 py-8">
+				<div className="container mx-auto space-y-4 ">
 					<div className="flex flex-col gap-4">
 						<Breadcrumb>
 							<BreadcrumbList className="flex-nowrap">
@@ -128,7 +129,7 @@ export default function DrugDetails() {
 								</BreadcrumbItem>
 							</BreadcrumbList>
 						</Breadcrumb>
-						<div className="h-5 w-56 bg-gray-200 rounded-md py-4" />
+						<div className="h-5 w-56 bg-gray-200 dark:bg-gray-600 rounded-md py-4" />
 					</div>
 					<form className="flex items-center justify-between w-full">
 						<InputGroup
@@ -157,7 +158,7 @@ export default function DrugDetails() {
 						<Card className="col-span-12 md:col-span-7 lg:col-span-5 rounded-full overflow-x-auto flex flex-row px-5 py-3 lg:hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
 							{Array.from({ length: 9 }).map((_, idx) => (
 								<div
-									className="h-3 w-[120px] bg-gray-200 rounded-sm py-2 sm:py-2 px-10"
+									className="h-3 w-[120px] bg-gray-200 dark:bg-gray-600 rounded-sm py-2 sm:py-2 px-10"
 									key={idx}
 								/>
 							))}
@@ -171,15 +172,15 @@ export default function DrugDetails() {
 									>
 										<div
 											className={cn(
-												"col-span-2 h-25 w-25 bg-gray-200 rounded-md p-12",
+												"col-span-2 h-25 w-25 bg-gray-200 dark:bg-gray-600 rounded-md p-12",
 												"sm:col-span-1 md:col-span-2",
 											)}
 										/>
 										<div className="col-span-5 space-y-2 ml-2">
-											<div className="h-4 w-56 sm:w-48 bg-gray-200 rounded-sm py-3 mb-3 sm:mb-2" />
-											<div className="h-3 w-56 sm:w-48 bg-gray-200 rounded-sm py-1 sm:py-2" />
-											<div className="h-3 w-56 sm:w-48 bg-gray-200 rounded-sm py-1 sm:py-2" />
-											<div className="h-3 w-56 sm:w-48 bg-gray-200 rounded-sm py-1 sm:py-2" />
+											<div className="h-4 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-3 mb-3 sm:mb-2" />
+											<div className="h-3 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-1 sm:py-2" />
+											<div className="h-3 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-1 sm:py-2" />
+											<div className="h-3 w-56 sm:w-48 bg-gray-200 dark:bg-gray-600 rounded-sm py-1 sm:py-2" />
 										</div>
 									</Card>
 								))}
@@ -187,9 +188,12 @@ export default function DrugDetails() {
 						</div>
 						<div className="hidden lg:block md:col-span-2 border  h-[97.5vh] overflow-y-auto rounded-lg mb-10">
 							<div className="sticky top-0 px-4 space-y-4">
-								<div className="h-5 w-25 bg-gray-200 rounded-md py-4 mt-5" />
+								<div className="h-5 w-25 bg-gray-200 dark:bg-gray-600 rounded-md py-4 mt-5" />
 								{Array.from({ length: 25 }).map((_, idx) => (
-									<div className="h-3 w-25 bg-gray-200 rounded-md py-2" key={idx} />
+									<div
+										className="h-3 w-25 bg-gray-200 dark:bg-gray-600 rounded-md py-2"
+										key={idx}
+									/>
 								))}
 							</div>
 						</div>
@@ -249,24 +253,41 @@ export default function DrugDetails() {
 						</InputGroupAddon>
 					</InputGroup>
 					<div className="flex justify-end items-center gap-3 flex-shrink-0">
-						<DrugCategoriesDrawer categories={drugData as DrugCategoriesData} sections={sections}/>
+						<DrugCategoriesDrawer
+							categories={drugData as DrugCategoriesData}
+							sections={sections}
+						/>
 						<RefinerDrawer isLoading={false} />
 					</div>
 				</form>
 
 				<div className="grid grid-cols-7 items-start gap-4">
 					<div className="col-span-12 md:col-span-7 lg:col-span-5">
-						<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-							{data?.data?.object?.map((drug) => (
-								<DragCard
-									data={drug}
-									key={drug.id}
-									variant="row"
-									category={slug as string}
-								/>
-							))}
-						</div>
-						<RatePagination total={data?.data?.object?.length} />
+						{data?.data?.object?.length === 0 ? (
+							<EmptyPlaceholder>
+								<EmptyPlaceholder.Icon icon={<Pill className="size-6" />} />
+								<EmptyPlaceholder.Title>
+									{t("landing-parts.pages.drugs.no-drugs")}
+								</EmptyPlaceholder.Title>
+								<EmptyPlaceholder.Description>
+									{t("landing-parts.pages.drugs.no-drugs-description")}
+								</EmptyPlaceholder.Description>
+							</EmptyPlaceholder>
+						) : (
+							<>
+								<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+									{data?.data?.object?.map((drug) => (
+										<DragCard
+											data={drug}
+											key={drug.id}
+											variant="row"
+											category={slug as string}
+										/>
+									))}
+								</div>
+								<RatePagination total={data?.data?.object?.length} />
+							</>
+						)}
 					</div>
 					<div className="hidden lg:block md:col-span-2 border h-[97.5vh] overflow-y-auto overflow-x-hidden rounded-lg">
 						<div className="px-4">
@@ -290,21 +311,36 @@ export default function DrugDetails() {
 				<h1 className={"text-foreground text-xl font-semibold font-montserrat "}>
 					{t("landing-parts.pages.drugs.newDrugs")}
 				</h1>
-				<AutoInfiniteCarousel dataLength={data?.data?.object?.length || 0}>
-					{data?.data?.object?.slice(0, 20)?.map((drug) => (
-						<CarouselItem
-							key={drug.id}
-							className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
-						>
-							<DragCard
-								data={drug}
+				{!data?.data?.object || data?.data?.object?.length === 0 ? (
+					<EmptyPlaceholder className="h-[300px]">
+						<EmptyPlaceholder.Icon icon={<Pill className="size-6" />} />
+						<EmptyPlaceholder.Title>
+							{t("landing-parts.pages.drugs.no-new-drugs")}
+						</EmptyPlaceholder.Title>
+						<EmptyPlaceholder.Description>
+							{t("landing-parts.pages.drugs.no-new-drugs-description")}
+						</EmptyPlaceholder.Description>
+					</EmptyPlaceholder>
+				) : (
+					<AutoInfiniteCarousel
+						dataLength={data?.data?.object?.length || 0}
+						className={{ content: "py-8" }}
+					>
+						{data?.data?.object?.slice(0, 20)?.map((drug) => (
+							<CarouselItem
 								key={drug.id}
-								variant="col"
-								category={slug as string}
-							/>
-						</CarouselItem>
-					))}
-				</AutoInfiniteCarousel>
+								className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6 space-x-0"
+							>
+								<DragCard
+									data={drug}
+									key={drug.id}
+									variant="col"
+									category={slug as string}
+								/>
+							</CarouselItem>
+						))}
+					</AutoInfiniteCarousel>
+				)}
 			</div>
 		</PageWrapper>
 	);

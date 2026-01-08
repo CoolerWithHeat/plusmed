@@ -29,6 +29,7 @@ import {
 	SelectValue,
 } from "@/components";
 import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Label } from "@/components/ui/label";
@@ -44,54 +45,16 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import type { ISpecialistsSchema } from "./scheme";
 import { specialistsSchema } from "./scheme";
 import { SelectProfession } from "./select-profesion";
-import { Badge } from "@/components/ui/badge";
-
-// Helper function to count active filters
-function countActiveFilters(queryParams: Record<string, string>): number {
-	let count = 0;
-
-	// Count profession filter
-	if (queryParams.profession) count++;
-
-	// Count experience filter (exclude default value "0")
-	if (queryParams.experience && queryParams.experience !== "0") count++;
-
-	// Count price filters
-	if (queryParams.priceFrom) count++;
-	if (queryParams.priceTo) count++;
-
-	// Count consultation type (exclude default "offline")
-	if (queryParams.consultation && queryParams.consultation !== "offline")
-		count++;
-
-	// Count rating filter (exclude 0)
-	if (queryParams.rating && Number(queryParams.rating) > 0) count++;
-
-	// Count sort (exclude default "1")
-	if (queryParams.sort && queryParams.sort !== "1") count++;
-
-	// Count date filter (exclude today)
-	if (queryParams.date) {
-		const today = new Date().toISOString().split("T")[0];
-		const selectedDate = new Date(queryParams.date).toISOString().split("T")[0];
-		if (selectedDate !== today) count++;
-	}
-
-	return count;
-}
 
 interface RefinerDrawerProps {
 	isLoading: boolean;
 }
 
 export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
-	const { queryParams, addQueryParams, clearQueryParams } = useQueryParamUtils();
+	const { queryParams, addQueryParams } = useQueryParamUtils();
 	const { t } = useTranslation();
 
 	const [activeQuery, setActiveQuery] = useState(0);
-
-	// Calculate active filter count
-	const activeFilterCount = countActiveFilters(queryParams);
 
 	// State to control sheet open/close
 	const [open, setOpen] = useState(false);
@@ -103,7 +66,7 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			experience: queryParams.experience || "",
 			priceFrom: queryParams.priceFrom || "",
 			priceTo: queryParams.priceTo || "",
-			consultation: queryParams.consultation || "offline",
+			consultation: queryParams.consultation || "",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
 			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
 			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
@@ -116,13 +79,19 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			experience: queryParams.experience || "",
 			priceFrom: queryParams.priceFrom || "",
 			priceTo: queryParams.priceTo || "",
-			consultation: queryParams.consultation || "offline",
+			consultation: queryParams.consultation || "",
 			rating: queryParams.rating ? Number(queryParams.rating) : 0,
 			date: queryParams?.date ? new Date(queryParams?.date) : new Date(),
 			sort: (queryParams?.sort as ISpecialistsSchema["sort"]) || "1",
 		});
 
-		setActiveQuery(Object.keys(queryParams).length);
+		// Count active filters (excluding sort and date which have defaults)
+		const activeFilters = Object.entries(queryParams).filter(([key, value]) => {
+			if (key === "sort" || key === "page" || key === "take") return false;
+			if (key === "date") return false; // Date always has a value
+			return value && value !== "";
+		}).length;
+		setActiveQuery(activeFilters);
 	}, [queryParams, form]);
 
 	const EXPERIENCE_OPTIONS = [
@@ -134,22 +103,47 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 		{ label: `15 + ${t("common.year")}`, value: "15" },
 	] as const;
 
+	// Watch all form values to determine if filters are applied
+	const watchedValues = form.watch();
+
+	// Check if any filter has a non-default value (excluding sort which is not a filter)
+	const isFilterEmpty =
+		!watchedValues.profession &&
+		!watchedValues.experience &&
+		!watchedValues.priceFrom &&
+		!watchedValues.priceTo &&
+		!watchedValues.consultation &&
+		(!watchedValues.rating || watchedValues.rating === 0);
+
 	function onApply(values: ISpecialistsSchema): void {
 		const filteredValues = Object.entries(values).reduce(
 			(acc, [key, value]) => {
-				// Include the value if it's not empty and not a default value
-				if (value !== "" && value !== 0 && value !== "0") {
+				// Skip empty values, zeros (except for rating which can be 0), and default sort
+				if (key === "rating") {
+					// Only include rating if > 0
+					if (value && value !== 0) {
+						acc[key] = String(value);
+					}
+				} else if (key === "sort") {
+					// Always include sort
+					acc[key] = String(value || "1");
+				} else if (key === "date") {
+					// Always include date as ISO string
 					if (value instanceof Date) {
 						acc[key] = value.toISOString();
-					} else {
-						acc[key] = value;
 					}
+				} else if (value && value !== "" && value !== 0 && value !== "0") {
+					// Include non-empty values
+					acc[key] = value instanceof Date ? value.toISOString() : String(value);
 				}
 
 				return acc;
 			},
 			{} as Record<string, string | number>,
 		);
+
+		// Reset to page 1 when filters change
+		filteredValues.page = "1";
 
 		addQueryParams(filteredValues);
 		setOpen(false); // Close the sheet after applying
@@ -162,14 +156,33 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 			experience: "",
 			priceFrom: "",
 			priceTo: "",
-			consultation: "offline",
+			consultation: "",
 			rating: 0,
 			date: new Date(),
 			sort: "1",
 		};
 
 		form.reset(defaultValues);
-		clearQueryParams();
+
+		// Clear filter params but preserve search query (name)
+		const preservedParams: Record<string, string | undefined> = {
+			profession: undefined,
+			experience: undefined,
+			priceFrom: undefined,
+			priceTo: undefined,
+			consultation: undefined,
+			rating: undefined,
+			date: undefined,
+			sort: "1",
+			page: "1",
+		};
+
+		// Preserve name if it exists
+		if (queryParams.name) {
+			preservedParams.name = queryParams.name;
+		}
+
+		addQueryParams(preservedParams);
 		setOpen(false); // Close the sheet after clearing
 	}
 
@@ -378,7 +391,14 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									<FormItem>
 										<FormControl>
 											<RadioGroup
-												onValueChange={field.onChange}
+												onValueChange={(value) => {
+													// Allow deselecting by clicking the same radio button
+													if (field.value === value) {
+														field.onChange("");
+													} else {
+														field.onChange(value);
+													}
+												}}
 												value={field.value}
 												id="radio"
 											>
@@ -422,14 +442,16 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 									onClick={onClear}
 									variant="outline"
 									size="xl"
-									className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary"
+									disabled={isFilterEmpty}
+									className="w-full text-primary font-semibold !bg-[hsla(350,89%,48%,0.1)] hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed"
 								>
 									{t("common.filter.clearAll")}
 								</Button>
 								<Button
 									size="xl"
 									onClick={form.handleSubmit(onApply)}
-									className="w-full text-white bg-primary font-semibold"
+									disabled={isFilterEmpty}
+									className="w-full text-white bg-primary font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
 								>
 									{t("common.filter.apply")}
 								</Button>

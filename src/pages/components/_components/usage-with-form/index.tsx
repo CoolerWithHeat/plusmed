@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
 	Button,
 	Form,
@@ -11,6 +12,7 @@ import {
 } from "@/components";
 
 export const UsageWithForm = () => {
+	const { t } = useTranslation();
 	const form = useForm({
 		defaultValues: {
 			rating: 0,
@@ -40,7 +42,7 @@ export const UsageWithForm = () => {
 					)}
 				/>
 				<Button type="submit" className="w-52 h-10 rounded-md mt-2 leading-6">
-					Fikr bildirish
+					{t("navigationLinks.submit-feedback")}
 				</Button>
 			</form>
 		</Form>

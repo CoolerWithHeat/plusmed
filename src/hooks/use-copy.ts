@@ -9,15 +9,16 @@ export function useClipboard() {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (isCopied) {
-			setTimeout(() => {
-				setIsCopied(false);
-			}, MAIN_COPY_HOOK_DURATION);
-		}
+		if (!isCopied) return;
+		const interval = setTimeout(() => {
+			setIsCopied(false);
+		}, MAIN_COPY_HOOK_DURATION);
+
+		return () => clearInterval(interval);
 	}, [isCopied]);
 
 	const copyToClipboard = useCallback(
-		async (text: string, message = "Text copied to clipboard!") => {
+		async (text: string, message = "clipboard.textCopied") => {
 			if (navigator.clipboard && window.isSecureContext) {
 				try {
 					await navigator.clipboard.writeText(text);
@@ -25,7 +26,7 @@ export function useClipboard() {
 					toast.success(t(message));
 				} catch (err) {
 					console.error("Clipboard write error:", err);
-					toast.error(t("Failed to copy text. Please try again."));
+					toast.error(t("clipboard.copyFailed"));
 					setIsCopied(false);
 				}
 			} else {
@@ -46,7 +47,7 @@ export function useClipboard() {
 					}
 				} catch (err) {
 					console.error("Fallback copy error:", err);
-					toast.error("Failed to copy text. Please try again.");
+					toast.error(t("clipboard.copyFailed"));
 					setIsCopied(false);
 				} finally {
 					document.body.removeChild(textArea);

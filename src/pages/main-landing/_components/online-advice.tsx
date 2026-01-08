@@ -40,18 +40,9 @@ const OnlineAdvice = () => {
 			</H3>
 			<div className="container mx-auto">
 				<div className="flex flex-col-reverse lg:flex-row items-center">
-					<div
-						className="
-  flex flex-col justify-center 
-  items-start
-  w-full lg:w-2/5 xl:w-2/3
-  text-left
-  min-h-[420px] lg:min-h-500
-  px-4 lg:px-8
-"
-					>
+					<div className="flex flex-col justify-center items-start w-full lg:w-2/5 xl:w-2/3 text-left min-h-[420px] lg:min-h-500 px-4 lg:px-8">
 						<h1 className="text-lg sm:text-xl font-bold mb-3 md:mb-4">{title}</h1>
-						<p className="mb-6 md:mb-8 text-sm sm:text-base text-gray-600 leading-relaxed xl:w-400 w-full">
+						<p className="mb-6 md:mb-8 text-sm sm:text-base text-muted-foreground leading-relaxed xl:w-400 w-full">
 							{description}
 						</p>
 
@@ -90,7 +81,7 @@ const OnlineAdvice = () => {
 								alt="phone"
 								draggable={false}
 							/>
-							<div className="absolute inset-x-0 bottom-0 h-48 sm:h-56 bg-gradient-to-t from-white via-white/90 to-transparent z-20" />
+							<div className="absolute inset-x-0 bottom-0 h-48 sm:h-56 bg-gradient-to-t from-background via-background/50 to-transparent z-20" />
 						</div>
 					</div>
 				</div>

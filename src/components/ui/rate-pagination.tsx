@@ -1,6 +1,7 @@
 import { ChevronsLeft, ChevronsRight, MoreHorizontal } from "lucide-react";
 import type React from "react";
 import { useCallback } from "react";
+import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { cn } from "../../lib/utils";
 import { Button } from "./button";
@@ -16,9 +17,10 @@ interface RatePaginationProps {
 	readonly total: number | undefined;
 	readonly dataPerPage?: string[];
 	readonly isRowsAdjustable?: boolean;
+	readonly defaultPageSize?: string;
 }
 
-const DEFAULT_DATA_PER_PAGE = ["10", "20", "30"];
+const DEFAULT_DATA_PER_PAGE = ["8", "16", "24"];
 
 export const RatePagination: React.FC<RatePaginationProps> = ({
 	total = 10,
@@ -64,14 +66,14 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 							className={cn(
 								"h-9 w-9 rounded-full font-medium transition-all",
 								isCurrentPage
-									? "bg-primary text-primary-foreground hover:bg-primary/90"
+									? "bg-primary text-primary-foreground !hover:bg-primary/90"
 									: "bg-background text-foreground",
 							)}
 							variant={isCurrentPage ? "default" : "outline"}
 							size="icon"
 							onClick={() => goToPage(page)}
 						>
-							{page + 1} {/* Foydalanuvchiga 1-based ko'rsatamiz */}
+							{page + 1}
 						</Button>
 					</li>
 				);
@@ -90,18 +92,20 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 
 	if (total <= 10) return null;
 
+	console.log(take, initialPaginationParams.pageSize, "--- pagination ");
+
 	return (
 		<div className="flex flex-col items-center justify-between gap-4 sm:flex-row py-2">
 			{isRowsAdjustable && (
 				<div className="flex items-center gap-2">
 					<div className="w-24">
 						<Select
-							value={`${take}`}
-							defaultValue="20"
+							value={take || initialPaginationParams.pageSize}
+							defaultValue={initialPaginationParams.pageSize}
 							onValueChange={(value) => setRowsPerPage(value)}
 						>
 							<SelectTrigger className="h-10 rounded-md">
-								<SelectValue defaultValue={take} />
+								<SelectValue defaultValue={initialPaginationParams.pageSize || take} />
 							</SelectTrigger>
 							<SelectContent>
 								{rowsPerPageOptions?.map((option) => (

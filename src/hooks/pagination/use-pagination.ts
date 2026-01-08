@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { initialPaginationParams } from "@/constants/pagination";
 
 const usePagination = () => {
 	const navigate = useNavigate();
@@ -30,8 +31,8 @@ const usePagination = () => {
 		[searchParams, navigate],
 	);
 
-	const page = queryParams.page || "1";
-	const take = queryParams.take || "20";
+	const page = queryParams.page || initialPaginationParams.page;
+	const take = queryParams.take || initialPaginationParams.pageSize;
 
 	const setPage = useCallback(
 		(value: string) => addQueryParams({ page: value }),
@@ -40,7 +41,7 @@ const usePagination = () => {
 
 	const setRowsPerPage = useCallback(
 		(value: string) => {
-			addQueryParams({ take: value, page: "1" });
+			addQueryParams({ take: value, page: initialPaginationParams.page });
 		},
 		[addQueryParams],
 	);

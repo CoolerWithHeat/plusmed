@@ -1,10 +1,132 @@
 {
+	"signOutDialog": {
+		"title": "Chiqish",
+		"description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
+	},
+	"call": {
+		"startCall": "Kiruvchi qo'ng'iroq",
+		"connected": "Ulanildi",
+		"video-call": "Video qo'ng'iroq",
+		"incoming-call": "Kiruvchi qo'ng'iroq",
+		"accept": "Qabul qilish",
+		"decline": "Rad etish",
+		"close": "Yopish",
+		"unknownDoctor": "Noma'lum shifokor",
+		"generalPractitioner": "Umumiy amaliyot shifokori",
+		"readyToStartVideoCall": "Video qo'ng'iroqni boshlashga tayyor",
+		"endCall": "Qo'ng'iroqni yakunlash",
+		"dragHeaderToMove": "Ushbu oynani ko'chirish uchun sarlavhani sudrab olib boring",
+		"clickXButtonToCancelCall": "Qo'ng'iroqni bekor qilish uchun qizil tugmani bosing"
+	},
+	"time-slot-management": {
+		"title": "Slotlarni boshqarish",
+		"doctor": "Shifokor",
+		"selected-date": "Tanlangan sana",
+		"click-to-select": "Tanlash yoki bekor qilish uchun vaqt slotlariga bosing",
+		"selected": "tanlandi",
+		"save": "Saqlash",
+		"delete": "O'chirish",
+		"reactivate": "Qayta faollashtirish",
+		"select-date": "Iltimos, sanani tanlang",
+		"select-at-least-one-slot": "Iltimos, kamida bitta vaqt slotini tanlang",
+		"select-disabled-slots": "Iltimos, o'chirilgan slotlarni tanlang",
+		"no-slots-to-delete": "O'chirish uchun mavjud slotlar yo'q",
+		"save-success": "Vaqt slotlari muvaffaqiyatli saqlandi",
+		"save-error": "Vaqt slotlarini saqlashda xatolik",
+		"delete-success": "Vaqt slotlari muvaffaqiyatli o'chirildi",
+		"delete-error": "Vaqt slotlarini o'chirishda xatolik",
+		"slots-reactivated": "Vaqt slotlari muvaffaqiyatli qayta faollashtirildi",
+		"already-booked": "slot band qilingan",
+		"available-legend": "Mavjud slotlar",
+		"disabled-legend": "O'chirilgan slotlar",
+		"selected-legend": "Tanlangan slotlar",
+		"quick-select-options": "Tezkor tanlash variantlari",
+		"select-all": "Barchasini tanlash",
+		"all": "Hammasi",
+		"morning": "Ertalab",
+		"am": "Ertalab",
+		"afternoon": "Tushdan keyin",
+		"pm": "Tushdan keyin",
+		"evening": "Kechqurun",
+		"eve": "Kechqurun",
+		"clear": "Tozalash",
+		"copy-previous-day": "Oldingi kunni nusxalash",
+		"available-slots": "Mavjud slotlar",
+		"click-to-remove": "Ushbu slotni olib tashlash uchun bosing",
+		"click-to-add": "Ushbu slotni qo'shish uchun bosing",
+		"legend": {
+			"active": "Faol",
+			"adding": "Qo'shilmoqda",
+			"removing": "Olib tashlanmoqda",
+			"inactive": "Nofaol"
+		},
+		"total-slots": "Jami slotlar",
+		"available": "Mavjud",
+		"pending-changes": "Kutilayotgan o'zgarishlar",
+		"remove-slots": "Slotlarni olib tashlash",
+		"add-slots": "Slotlar qo'shish",
+		"confirmation": {
+			"title": "Maslahat olish bo'yicha so'rovingiz shifokor",
+			"payment-info": "Sizning kartangizdan 10 daqiqa tibbiy maslahat uchun 70,000 UZS miqdorda pul yechib olinadi",
+			"sms-notification": "So'rovingiz natijasini sizga SMS orqali ma`lum qilamiz"
+		}
+	},
+	"share": {
+		"title": "Ilovani ulashish",
+		"description": "Ilovani do'stlaringiz va hamkasblaringiz bilan ulashing",
+		"tabs": {
+			"qr": "QR Kod",
+			"link": "Havola"
+		},
+		"warning": {
+			"title": "Muhim eslatma",
+			"deprecated": "Dinamik Havola Xizmati",
+			"deprecatedDescription": "Firebase Dinamik Havolalar xizmati eskirmoqda. Kelajakdagidagi ishlar uchun boshqa yechimlarni ko'rib chiqing."
+		},
+		"qr": {
+			"title": "QR Kodni skanerlang",
+			"description": "Ilovani ochish uchun ushbu kodni skanerlang"
+		},
+		"link": {
+			"title": "Ulashish uchun havola",
+			"description": "Ushbu havolani nusxalab ulashing"
+		},
+		"platforms": {
+			"title": "Ulashish",
+			"whatsapp": "WhatsApp",
+			"telegram": "Telegram",
+			"facebook": "Facebook",
+			"twitter": "Twitter"
+		},
+		"stats": {
+			"connectedUsers": "Ulangan foydalanuvchilar",
+			"appUsers": "Faol foydalanuvchilar"
+		},
+		"button": "Ulashish",
+		"close": "Yopish",
+		"app": "Ilovani ulashish",
+		"copy": "Nusxalash",
+		"copied": {
+			"title": "Nusxalandi!",
+			"description": "Havola buferga nusxalandi"
+		},
+		"download": "QR kodni yuklash",
+		"retry": "Qayta urinish",
+		"generating": "Havola yaratilmoqda...",
+		"error": {
+			"title": "Xatolik",
+			"noUrl": "Ulash uchun havola mavjud emas",
+			"generationFailed": "Ulash havolasini yaratib bo'lmadi",
+			"copyFailed": "Buferga nusxalab bo'lmadi"
+		}
+	},
 	"navigationLinks": {
 		"home": "Bosh sahifa",
-		"doctors": "Shifokorlar",
+		"doctors": "Mening shifokorlar",
 		"pharmacies": "Dorixonalar",
 		"clinics": "Klinikalar",
 		"medicines": "Dorilar",
+		"symptoms": "Symptomlar",
 		"news": "Yangiliklar",
 		"users": "Foydalanuvchilar",
 		"general-page": "Bosh sahifa",
@@ -15,19 +137,271 @@
 		"documents": "Mening hujjatlarim",
 		"payment-history": "To'lovlar tarixi",
 		"prescriptions": "Mening retseptlarim",
-		"settings": "Sozlamalar"
+		"settings": "Sozlamalar",
+		"feedbacks": "Mening fikrlarim",
+		"my-patients": "Mening bemorlarim",
+		"time-slot-management": "Slotlarni boshqarish"
+	},
+	"breadcrumbs": {
+		"home": "Bosh sahifa",
+		"symptoms": "Alomatlar",
+		"treatments": "Muolajalar"
+	},
+	"chatAssistant": {
+		"title": "Plusmed yordamchisi",
+		"greeting": "Salom! Bugun sizga qanday yordam bera olaman?",
+		"userQuestion": "Komponent kutubxonasi haqida savolim bor.",
+		"aiResponse": "Albatta! Men sizga yordam berishdan xursandman. Nima haqida bilmoqchisiz?",
+		"autoResponse": "Bu sizning xabaringizga avtomatik javob.",
+		"placeholder": "Xabaringizni kiriting...",
+		"send": "Yuborish",
+		"connecting": "Ulanmoqda...",
+		"loginRequired": "Iltimos, chat yordamchisidan foydalanish uchun tizimga kiring."
+	},
+	"imageCropper": {
+		"error": "Nimadir noto'g'ri ketdi!",
+		"avatarAlt": "Foydalanuvchi avatari",
+		"avatarFallback": "CN",
+		"imageAlt": "Rasmni kesish",
+		"loading": "Yuklanmoqda...",
+		"cancel": "Bekor qilish",
+		"crop": "Kesish"
+	},
+	"pdfViewer": {
+		"tools": "Asboblar",
+		"zoomOut": "Kichraytirish",
+		"zoomIn": "Kattalashtirish",
+		"download": "Yuklab olish",
+		"fullscreen": "To'liq ekran",
+		"previousPage": "Oldingi sahifa",
+		"nextPage": "Keyingi sahifa",
+		"addCommentPlaceholder": "Izoh qo'shish",
+		"cancel": "Bekor qilish",
+		"save": "Saqlash",
+		"addNote": "Eslatma qo'shish",
+		"askAi": "Ai yordamchidan so'rash",
+		"chatWithAi": "AI bilan suhbatlash"
+	},
+	"notesSidebar": {
+		"title": "Eslatmalar",
+		"refreshNotes": "Eslatmalarni yangilash",
+		"closeSidebar": "Yon panelni yopish",
+		"searchPlaceholder": "Eslatmalarni qidirish...",
+		"noNotesFound": "Qidiruvingizga mos eslatma topilmadi",
+		"clearSearch": "Qidiruvni tozalash",
+		"noNotesYet": "Eslatmalar mavjud emas",
+		"addNoteInstruction": "Matnni belgilab eslatma qo'shingiz mumkun",
+		"page": "Sahifa",
+		"deleteNote": "Eslatmani o'chirish"
+	},
+	"emptyContent": {
+		"noDataFound": "Maʼlumotlar roʻyxati topilmadi",
+		"noDataAdded": "Siz hali hech qanday malumot qo'shmagansiz"
+	},
+	"carousel": {
+		"previousSlide": "Oldingi slayd",
+		"nextSlide": "Keyingi slayd"
+	},
+	"credenza": {
+		"dialogContent": "Muloqot oynasi tarkibi",
+		"screenReaderDescription": "Bu ekran o'qish dasturlari uchun yashirin tavsif."
+	},
+	"dialog": {
+		"close": "Yopish"
+	},
+	"clipboard": {
+		"textCopied": "Matn buferga nusxalandi!",
+		"copyFailed": "Matnni nusxalab bo'lmadi. Iltimos, qaytadan urinib ko'ring."
+	},
+	"switchView": {
+		"default": "Standart",
+		"withLabel": "Yorliq bilan",
+		"disabled": "O'chirilgan",
+		"colors": "Ranglar",
+		"sizes": "O'lchamlar",
+		"controlled": "Boshqariladigan",
+		"enableFeature": "Funksiyani yoqish"
+	},
+	"numberInput": {
+		"title": "Raqam kiritish",
+		"withMinMax": "Minimum = 10 va maksimum = 100 bilan",
+		"enterNumber": "Raqam kiriting",
+		"withSuffixPrefix": "Suffiks va prefiks bilan",
+		"amount": "Miqdor",
+		"withDecimals": "O'nli raqamlar bilan (decimalScale = 2)",
+		"enterDecimalNumber": "O'nli raqam kiriting",
+		"withStepper": "Qadam = 5 bilan",
+		"stepBy5": "5 qadam",
+		"withFormatting": "Minglik ajratuvchi formatlash bilan",
+		"formatting": "Formatlash"
+	},
+	"inputView": {
+		"default": "Standart",
+		"disabled": "O'chirilgan",
+		"withLabel": "Yorliq bilan",
+		"withButton": "Tugma bilan",
+		"withAdornments": "Bezaklar bilan",
+		"withHelperText": "Yordam matni bilan",
+		"withErrorMessage": "Xato xabari bilan",
+		"withForm": "Forma bilan",
+		"fileInput": "Fayl tanlash",
+		"withBackground": "Fon bilan",
+		"rows": "Qatorlar",
+		"controlled": "Boshqariladigan",
+		"email": "Elektron pochta",
+		"emailPlaceholder": "Elektron pochta",
+		"password": "Parol",
+		"passwordPlaceholder": "Parol",
+		"subscribe": "Obuna bo'lish",
+		"logIn": "Kirish",
+		"emailAddress": "Elektron pochta manzili",
+		"neverShareEmail": "Biz sizning elektron pochtangizni hech qachon hech kim bilan bo'lishmizmaymiz.",
+		"invalidEmail": "Bu elektron pochta manzili noto'g'ri.",
+		"enterYourEmail": "Elektron pochtangizni kiriting",
+		"submit": "Yuborish",
+		"profilePicture": "Profil rasmi",
+		"message": "Xabar",
+		"typeYourMessageHere": "Xabaringizni bu yerga yozing.",
+		"messageCopiedToSupport": "Xabaringiz qo'llab-quvvatlash guruhiga yuboriladi."
+	},
+	"maskInput": {
+		"phoneNumber": "Telefon raqami",
+		"enterPhoneNumber": "Telefon raqamingizni kiriting",
+		"enterPhoneWithAreaCode": "Telefon raqamingizni kod bilan kiriting",
+		"birthDate": "Tug'ilgan sana",
+		"enterBirthDate": "Tug'ilgan sanangizni kiriting",
+		"currency": "Valyuta",
+		"currencyPlaceholder": "$0.00",
+		"enterCurrency": "Valyutani kiriting",
+		"currencyGerman": "Valyuta (Nemis)",
+		"euroPlaceholder": "0,00 €",
+		"creditCard": "Kredit karta",
+		"enterCreditCard": "Kredit karta raqamingizni kiriting",
+		"percentage": "Foiz",
+		"percentagePlaceholder": "0.00%",
+		"enterPercentage": "Foizni kiriting",
+		"ratingView": "Reyting ko'rinishi",
+		"default": "Standart"
+	},
+	"general-roles": {
+		"admin": "Admin",
+		"doctor": "Shifokor",
+		"patient": "Bemor",
+		"guest": "Mehmon",
+		"main_doctor": "Asosiy shifokor",
+		"main_nurse": "Asosiy hamshira",
+		"merchant_manager": "Sotuvchi manager",
+		"accountant": "Buxgalter",
+		"monitoring": "Monitoring",
+		"security": "Qo'riqchi"
+	},
+	"tasks": {
+		"updateStatus": "Holatni yangilash",
+		"updatePriority": "Muhimlikni yangilash",
+		"exportTasks": "Vazifalarni eksport qilish",
+		"deleteSelectedTasks": "Tanlangan vazifalarni o'chirish",
+		"updatingStatus": "Holat yangilanmoqda...",
+		"updatingPriority": "Muhimlik yangilanmoqda...",
+		"exportingTasks": "Vazifalar eksport qilinmoqda...",
+		"statusUpdated": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
+		"statusUpdatedPlural": "Holat \"{status}\" ga yangilandi, {count} ta vazifa uchun",
+		"priorityUpdated": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
+		"priorityUpdatedPlural": "Muhimlik \"{priority}\" ga yangilandi, {count} ta vazifa uchun",
+		"exported": "{count} ta vazifa CSV formatida eksport qilindi",
+		"exportedPlural": "{count} ta vazifa CSV formatida eksport qilindi",
+		"error": "Xatolik",
+		"openMenu": "Menyuni ochish",
+		"edit": "Tahrirlash",
+		"makeACopy": "Nusxa yaratish",
+		"favorite": "Sevimliga qo'shish",
+		"labels": "Teglar",
+		"delete": "O'chirish",
+		"filterByTitleOrId": "Sarlavha yoki ID bo'yicha filtrlash...",
+		"status": "Holat",
+		"priority": "Muhimlik",
+		"noResults": "Natija topilmadi.",
+		"confirmWord": "O'CHIRISH",
+		"typeToConfirm": "Tasdiqlash uchun \"{word}\" deb yozing.",
+		"deletingTasks": "Vazifalar o'chirilmoqda...",
+		"deletedTask": "{count} ta vazifa o'chirildi",
+		"deletedTasks": "{count} ta vazifa o'chirildi",
+		"deleteTasksTitle": "{count} ta vazifani o'chirish",
+		"deleteTasksPlural": "{count} ta vazifani o'chirish",
+		"deleteConfirmMessage": "Tanlangan vazifalarni o'chirishni xohlaysizmi?",
+		"actionCannotBeUndone": "Bu amalni bekor qilib bo'lmaydi.",
+		"confirmByTyping": "\"{word}\" deb yozib tasdiqlang:",
+		"typeToConfirmPlaceholder": "Tasdiqlash uchun \"{word}\" deb yozing.",
+		"warning": "Ogohlantirish!",
+		"operationCannotBeRolledBack": "Ehtiyot bo'ling, bu operatsiyani qaytarib bo'lmaydi."
+	},
+	"fileUpload": {
+		"charterRequired": "Ustav (Majburiy)",
+		"dragAndDropReplace": "Sudrab tashlang yoki almashtirish uchun bosing",
+		"uploadFile": "Yuklash ",
+		"aFile": "fayl",
+		"files": "fayllar",
+		"dragAndDrop": "Sudrab tashlang yoki yuklash uchun bosing",
+		"accepts": "Qabul qiladi",
+		"between": "orasida",
+		"and": "va",
+		"atLeast": "kamida",
+		"lessThan": "dan kam",
+		"more": "yana"
 	},
 	"actions": {
 		"login": "Kirish",
 		"sign-up": "Roʻyxatdan oʻtish"
 	},
 	"common": {
+		"clear": "Tozalash",
+		"no-results": "Natija topilmadi",
 		"loading": "Yuklanmoqda...",
+		"unknown-doctor": "Noma'lum shifokor",
+		"patient-not-found": "Bemor topilmadi",
 		"cancel": "Bekor qilish",
+		"delete": "O'chirish",
 		"back": "Orqaga",
 		"continue": "Davom etish",
 		"confirm": "Tasdiqlash",
-		"yil": "yil",
+		"close": "Yopish",
+		"ok": "Ok",
+		"signOut": "Chiqish",
+		"user": "Foydalanuvchi",
+		"leader": "Lider",
+		"actions": "Amallar",
+		"age": "yosh",
+		"copied": "Buferga nusxalandi",
+		"processing": "Qayta ishlanmoqda...",
+		"yes": "Ha",
+		"no": "Yo'q",
+		"openMenu": "Menyuni ochish",
+		"navigationMenu": "Navigatsiya menyusi",
+		"navigationDescription": "Siz havolalar ustiga bosish orqali bu erda harakat qilishingiz mumkin",
+		"more": "Ko'proq",
+		"no-additional-notes": "Qo'shimcha izoh, agar mavjud bo'lsa",
+		"please-select-another-date": "Iltimos, boshqa sanani tanlang",
+		"dataTable": {
+			"selected": "tanlangan",
+			"clearSelection": "Tanlovni tozalash",
+			"bulkActionsAvailable": "Ommaviy amallar paneli mavjud",
+			"asc": "O'sish tartibida",
+			"desc": "Kamayish tartibida",
+			"hide": "Yashirish",
+			"noResults": "Natijalar topilmadi.",
+			"clearFilters": "Filtrlarni tozalash",
+			"page": "Sahifa",
+			"of": "dan",
+			"rowsPerPage": "Sahifadagi qatorlar",
+			"goToFirstPage": "Birinchi sahifaga o'tish",
+			"goToPreviousPage": "Oldingi sahifaga o'tish",
+			"goToPage": "Sahifaga o'tish",
+			"goToNextPage": "Keyingi sahifaga o'tish",
+			"goToLastPage": "Oxirgi sahifaga o'tish",
+			"filter": "Filtr...",
+			"reset": "Qayta tiklash",
+			"view": "Ko'rinish",
+			"toggleColumns": "Ustunlarni almashtirish"
+		},
 		"months": {
 			"jan": "Yan",
 			"feb": "Fev",
@@ -51,7 +425,10 @@
 			"fri": "Jum",
 			"sat": "Shan"
 		},
-		"search": {},
+		"search": {
+			"clinicPlaceholder": "Qidirish...",
+			"clearSearch": "Qidiruvni tozalash"
+		},
 		"filter": {
 			"filterDrawerTitle": "Filtrlar",
 			"specialistsRefiner": "Mutaxassislar filtrini sozlash",
@@ -69,9 +446,19 @@
 			"clearAll": "Barchasini tozalash",
 			"clearSelection": "Tanlashni bekor qilish",
 			"apply": "Qo'llash",
-      "noYetExprience": "Hech qanday tajriba yo'q"
+			"noYetExprience": "Hech qanday tajriba yo'q"
 		},
-    "year": "yil"
+		"empty-clinics": {
+			"title": "Klinikalar topilmadi",
+			"description": "Sizning qidiruvingizga mos keladigan klinikalar hozircha mavjud emas. Iltimos, keyinroq qayta urinib ko'ring."
+		},
+		"year": "yil",
+		"emptyStates": {
+			"news": {
+				"title": "Yangiliklar yo'q",
+				"description": "Hozirda ko'rsatish uchun yangiliklar mavjud emas. Iltimos, keyinroq tekshiring."
+			}
+		}
 	},
 	"layout": {
 		"footer": {
@@ -121,14 +508,15 @@
 			"sugary-diabetes": "Qandli diabet"
 		},
 		"faq": {
-			"aboutXMed": {
+			"title": "Tez-tez so'raladigan savollar",
+			"aboutPlusMed": {
 				"question": "PlusMed bu klinikami?",
 				"answer": "Yo‘q, bu internet orqali – chat yoki videomuloqot orqali tibbiy xizmatlar va shifokorlar maslahatlarini masofadan yetkazib berish uchun platforma."
 			},
 			"onlineConsultation": {
 				"question": "Onlayn tibbiy konsultatsiya nima?",
 				"description": "Onlayn tibbiy konsultatsiya - bu Play Market yoki AppStore orqali telefoningizga yuklab olinadigan yangi xizmat.",
-				"details": "Xmed ilovasidan foydalanib, uyingizdan chiqmasdan turib, O'zbekiston va xorijiy mamlakatlardagi klinika shifokorlarining onlayn videokonsultatsiyasini olishingiz mumkin!",
+				"details": "PlusMed ilovasidan foydalanib, uyingizdan chiqmasdan turib, O'zbekiston va xorijiy mamlakatlardagi klinika shifokorlarining onlayn videokonsultatsiyasini olishingiz mumkin!",
 				"doctorProcess": "Agar o'zingizni yomon his qilsangiz, shifokor kasallik haqida so'raydi va aniq tavsiyalar beradi: qanday analizlar topshirish, qaysi mutaxassis bilan bog'lanish, shifokorga tashrif buyurishdan oldin nimalarga tayyorlash kerak.",
 				"documents": "Agar qo'lingizda oldingi tekshiruv natijalari yoki boshqa tibbiy hujjatlar bo'lsa, shifokor ko‘rib chiqib yordam beradi."
 			},
@@ -152,8 +540,8 @@
 			"pricing": {
 				"question": "PlusMed orqali onlayn konsultatsiya narxi qancha va to‘lov qanday amalga oshiriladi?",
 				"minutePrice": "Har bir shifokor profilida konsultatsiyaning 1 daqiqa narxi ko‘rsatilgan.",
-				"paymentMethod": "Xmed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to‘ldirib, shifokor bilan suhbat davomiyligiga qarab to‘lov qilasiz.",
-				"importantNote": "Agar to‘lovni Xmed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to‘lov oladi."
+				"paymentMethod": "PlusMed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to‘ldirib, shifokor bilan suhbat davomiyligiga qarab to‘lov qilasiz.",
+				"importantNote": "Agar to‘lovni PlusMed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to‘lov oladi."
 			},
 			"availability": {
 				"question": "Platforma qaysi hududlarda ishlaydi?",
@@ -586,6 +974,7 @@
 			"specialization": "Yo'nalishi:",
 			"experience": "Tajriba:",
 			"consultation-language": "Qabul tili",
+			"no-languages": "Tillar ko'rsatilmagan",
 			"consultation-price": "Konsultatsiya narxi",
 			"appointment-times": "Qabul vaqtlari",
 			"updated": "Yangilangan:",
@@ -596,6 +985,10 @@
 			"filter-by-ratings": "Baholar bo'yicha filterlash",
 			"rate-doctor": "Shifokorga baho bering",
 			"submit-feedback": "Fikr bildirish",
+			"write-review": "Sharh yozish",
+			"write-review-placeholder": "Shifokor haqida tajribangizni baham ko'ring...",
+			"rating-submitted": "Sizning bahongiz muvaffaqiyatli yuborildi!",
+			"rating-error": "Xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
 			"rating-filter": {
 				"excellent": "A'lo",
 				"good": "Yaxshi",
@@ -609,7 +1002,8 @@
 				"average-call-cost": "Shifokor bilan video qo'ng'iroqning o'rtacha narxi: 70,000 UZS",
 				"total-balance": "Umumiy balans",
 				"add-new-card": "Yangi karta qo'shish",
-				"call-button": "Chaqiruv"
+				"call-button": "Chaqiruv",
+				"today": "Bugun"
 			},
 			"minute": "minut",
 			"book-appointment": "Ko'rikka yozilish",
@@ -624,18 +1018,30 @@
 			"select-payment-method": "To'lov usulini tanlang",
 			"enter-amount": "Summani kiriting",
 			"insufficient-balance": "Karta balansi yetarli emas",
+			"no-card-selected": "Iltimos, to'lov kartasini tanlang",
+			"no-tariff-selected": "Iltimos, konsultatsiya rejasini tanlang",
+			"booking-success": "Ko'rikka muvaffaqiyatli yozildingiz!",
+			"booking-error": "Ko'rikka yozilishda xatolik yuz berdi. Qayta urinib ko'ring.",
 			"about-doctor": {
 				"title": "Shifokor haqida",
 				"education": "Ta'lim",
 				"work-history": "Ish tarixi"
 			},
 			"reviews": {
+				"title": "Sharhlar",
+				"no-reviews": "Hali sharhlar yo'q",
 				"show-more": "Ko'proq ko'rsatish",
 				"show-less": "Kamroq ko'rsatish"
 			},
 			"related-specialists": {
-				"title": "Eng tajribali urologik hastaliklar shifokorlari"
-			}
+				"title": "Eng tajribali mutaxassislar",
+				"prefix": "Eng tajribali",
+				"suffix": "shifokorlari"
+			},
+			"selected-specialty": "Tanlangan mutaxassislik",
+			"available-times": "Mavjud vaqtlar",
+			"selected-time": "Tanlangan vaqt",
+			"confirm-appointment": "Uchrashuvni tasdiqlash"
 		},
 		"expert-card": {
 			"direction": "Yo'nalish:",
@@ -644,13 +1050,13 @@
 			"call": "Qo'ng'iroq"
 		},
 		"medicine": {
-			"last-updated": "O'zgartirildi",
+			"last-updated": "Oxirgi yangilanish",
 			"category": "Kategoriya",
 			"country": "Davlat",
 			"activeIngredient": "Faol moddasi",
-			"manufacturer": "Kompaniya",
+			"manufacturer": "Ishlab chiqaruvchi",
 			"code_atx": "ATX kodi",
-			"package": "Qadoqdagi miqdor",
+			"package": "Qadoq miqdori",
 			"sort": {
 				"title": "Dorilarni saralash",
 				"selectLabel": "Tanlang",
@@ -679,15 +1085,26 @@
 				"label1": "Nima uchun ?",
 				"label2": "Nimadan ?",
 				"label3": "Qanday ishlaydi ?",
+				"whatFor": "Nima uchun?",
+				"fromWhat": "Nimadan?",
+				"howWorks": "Qanday ishlaydi?",
 				"newDrugs": "Yangi dorilar",
 				"sort-SelectLabel": "Filtrlash natijasi bo‘yicha",
 				"refiner": {
 					"description": "Mutaxassislarni filtrlash paneli",
-					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang"
+					"selectCountry": "Ishlab chiqaruvchi davlatini tanlang",
+					"filterTitle": "Ommaviy fikrlar",
+					"filterDesc": "Bu amalni ommaviy fikrlarni ko'rish uchun belgilang"
 				},
-        "sameDrugs": "O'xshash dorilar",
-        "instruction": "Qo'llanma",
-        "alerts": {
+				"sameDrugs": "O'xshash dorilar",
+				"no-drugs": "Dorilar topilmadi",
+				"no-drugs-description": "Ushbu toifada hozircha dorilar mavjud emas yoki qidiruv mezonlariga mos keladigan dorilar topilmadi",
+				"no-similar-drugs": "O'xshash dorilar topilmadi",
+				"no-similar-drugs-description": "Ushbu toifada o'xshash dorilar mavjud emas",
+				"no-new-drugs": "Yangi dorilar topilmadi",
+				"no-new-drugs-description": "Hozircha yangi dorilar qo'shilmagan",
+				"instruction": "Qo'llanma",
+				"alerts": {
 					"warning": {
 						"title": "Ogohlantirish",
 						"message": "Saytda keltirilgan dori vositalari foydalanish uchun qarshi ko‘rsatmalarga ega bo‘lishi mumkin. Ishlatishdan oldin qo‘llanma bilan tanishing yoki mutaxassisdan maslahat oling."
@@ -699,15 +1116,30 @@
 			"open-button": "Barchasi",
 			"close-button": "Yopish"
 		},
+		"treatment": {
+			"specialties-title": "Shifokor mutaxassisliklari",
+			"doctors": "Shifokorlar",
+			"no-doctors": "Shifokorlar topilmadi",
+			"loading": "Yuklanmoqda..."
+		},
 		"symptom": {
 			"open-button": "Barchasi",
 			"close-button": "Yopish",
 			"error": "Yuklashda xatolik belgilari",
 			"notSimtoms": "Ushbu xarif uchun hech qanday alomatlar yo'q.",
-			"loading-alphabet": "Alifbo yuklanmoqda..."
+			"loading-alphabet": "Alifbo yuklanmoqda...",
+			"doctors": "Mutaxassislar bo'yicha shifokorlar",
+			"no-doctors": "Shifokorlar topilmadi",
+			"symptom-on-letter": "Harfidagi alomatlar",
+			"no-symptoms-found": "Ushbu harf uchun alomatlar topilmadi",
+			"specialties-title": "Shifokor mutaxassisliklari",
+			"loading": "Yuklanmoqda..."
 		}
 	},
 	"dashboard": {
+		"schedule-appointment": "Qabulga yozilish",
+		"region": "Hudud",
+		"select-region": "Hududni tanlang",
 		"general": {
 			"hello": "Salom",
 			"height": "Bo‘y",
@@ -717,10 +1149,515 @@
 			"balans": "Balans",
 			"recharge": "Hisobni to‘ldirish",
 			"quick": "Tezkor o‘tish",
-			"doctors": "Mening shifokorlarim"
+			"doctors": "Mening shifokorlarim",
+			"leader_doctors": "Yetakchi shifokorlar",
+			"bmi": {
+				"underweight": "Ortiqcha yengil",
+				"normal": "Normal",
+				"overweight": "Ortiqcha vazn",
+				"obese": "Semizlik"
+			}
 		},
-		"schedule-appointment": "Qabulga yozilish",
-		"region": "Hudud"
+		"make-appointment": {
+			"new-requests": "Yangi so'rovlar",
+			"upcoming": "Kelgusi",
+			"rejected": "Rad etilgan",
+			"cancelled": "Bekor qilingan",
+			"past": "O'tgan",
+			"all": "Barcha",
+			"search": "Qabulni qidirish",
+			"no-appointments": "Qabullar topilmadi",
+			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi",
+			"unknownDoctor": "Noma'lum shifokor",
+			"unknown": "Noma'lum",
+			"reason": "Sabab",
+			"reschedule": "Qayta rejalashtirish"
+		},
+		"linkedDevices": {
+			"all": {
+				"titleAccount": "Hisob",
+				"titleAppearance": "Tashqi ko‘rinish",
+				"titleNotifications": "Bildirishnomalar",
+				"titleDisplay": "Ko‘rinish",
+				"titleDevices": "Qurilmalar"
+			},
+			"devices": {
+				"title": "Foydalanuvchining ro‘yxatdan o‘tgan qurilmalari",
+				"description": "Barcha ro‘yxatdan o‘tgan qurilmalar va ularning ma’lumotlarini ko‘rish",
+				"empty": "Ro‘yxatdan o‘tgan qurilmalar topilmadi",
+				"deleteTitle": "Qurilmani o‘chirish",
+				"deleteBody": "Ushbu qurilmani o‘chirmoqchi ekaningizga ishonchingiz komilmi?",
+				"deleteAction": "O‘chirish",
+				"cancelAction": "Bekor qilish",
+				"deleteSuccess": "Qurilma muvaffaqiyatli o‘chirildi",
+				"deleteAria": "Qurilmani o‘chirish"
+			},
+			"displayForm": {
+				"sidebar": "Yon panel",
+				"description": "Yon panelda ko‘rsatmoqchi bo‘lgan elementlarni tanlang.",
+				"errorRequired": "Kamida bitta elementni tanlashingiz kerak.",
+				"items": {
+					"recents": "So‘nggi",
+					"home": "Bosh sahifa",
+					"applications": "Ilovalar",
+					"desktop": "Ish stoli",
+					"downloads": "Yuklamalar",
+					"documents": "Hujjatlar"
+				},
+				"updateButton": "Ko‘rsatishni yangilash",
+				"display": "Ko‘rsatish",
+				"desc": "Ilovada nima ko‘rsatilishini boshqarish uchun elementlarni yoqing yoki o‘chiring."
+			},
+			"notifications": {
+				"title": "Quyidagilar haqida xabardor qiling...",
+				"settings": "Sozlamalar",
+				"account": "Hisob sozlamalarini boshqaring va elektron pochta parametrlarini sozlang.",
+				"notifications": "Bildirishnomalar",
+				"notificationsDesc": "Bildirishnomalarni qanday qabul qilishni sozlang.",
+				"types": {
+					"all": "Barcha yangi xabarlar",
+					"mentions": "Shaxsiy xabarlar va eslatmalar",
+					"none": "Hech narsa"
+				},
+				"errors": {
+					"typeRequired": "Iltimos, bildirishnoma turini tanlang."
+				},
+				"emailSection": {
+					"title": "Email bildirishnomalari",
+					"labelCommunication": "Aloqa xatlari",
+					"descCommunication": "Hisob faolligi",
+					"labelMarketing": "Marketing xatlari",
+					"descMarketing": "Yangiliklar va yangilanishlar",
+					"labelSocial": "Ijtimoiy xatlar",
+					"descSocial": "Ijtimoiy faollik",
+					"labelSecurity": "Xavfsizlik xatlari",
+					"descSecurity": "Xavfsizlik ogohlantirishlari"
+				},
+				"mobile": {
+					"label": "Mobil qurilmalar uchun alohida sozlamalardan foydalanish",
+					"description": "Mobil bildirishnomalarni",
+					"link": "mobil sozlamalar",
+					"descriptionEnd": "bo‘limida boshqarishingiz mumkin."
+				},
+				"submit": "Bildirishnomalarni yangilash"
+			},
+			"appearance": {
+				"title": "Tashqi ko‘rinish",
+				"desc": "Ilova tashqi ko‘rinishini sozlang. Kunduzgi va tungi mavzular o‘rtasida avtomatik almashish.",
+				"font": {
+					"label": "Shrift",
+					"description": "Boshqaruv panelida foydalaniladigan shriftni tanlang."
+				},
+				"theme": {
+					"label": "Mavzu",
+					"description": "Boshqaruv paneli uchun mavzuni tanlang.",
+					"light": "Yorug‘",
+					"dark": "Qorong‘i"
+				},
+				"submit": "Sozlamalarni yangilash"
+			},
+			"account": {
+				"title": "Hisob",
+				"desc": "Hisob sozlamalaringizni yangilang. Tanlangan til va vaqt zonangizni o'rnating.",
+				"name": {
+					"label": "Ism",
+					"placeholder": "Ismingiz",
+					"description": "Bu ism profilingizda va elektron pochta xabarlarida ko‘rsatiladi.",
+					"required": "Iltimos, ismingizni kiriting.",
+					"min2": "Ism kamida 2 ta belgidan iborat bo‘lishi kerak.",
+					"max30": "Ism 30 tadan uzun bo‘lmasligi kerak.",
+					"placeholderText": "Sanani belgilang"
+				},
+				"dob": {
+					"label": "Tug‘ilgan sana",
+					"description": "Tug‘ilgan sanangiz yoshni hisoblash uchun ishlatiladi.",
+					"required": "Iltimos, tug‘ilgan sanani tanlang."
+				},
+				"submit": "Hisobni yangilash",
+				"healthForm": {
+					"title": "Salomatlik ma'lumotlari",
+					"heightLabel": "Bo‘yi",
+					"heightPlaceholder": "186 sm",
+					"weightLabel": "Vazn",
+					"weightPlaceholder": "102 kg",
+					"heartRateLabel": "Yurak urishi",
+					"heartRatePlaceholder": "120 zarb/min",
+					"bloodPressureLabel": "Qon bosimi",
+					"bloodPressurePlaceholder": "56",
+					"saveButton": "Saqlash"
+				}
+			},
+			"gender": {
+				"man": "Erkak",
+				"women": "Ayol"
+			},
+			"messages": {
+				"conversations": "Suhbatlar"
+			}
+		},
+		"feedbacks": {
+			"patient_name": "Mijoz ismi",
+			"doctor_name": "Shifokor ismi",
+			"rating": "Rating",
+			"feedback_text": "Sharh",
+			"created_date": "Yaratilgan sana",
+			"empty_description": "Sizda heli hech qanday sharhlar mavjud emas",
+			"empty_title": "Sharhlar topilmadi",
+			"public_feedbacks": "Ommaviy fikrlar"
+		},
+		"paymentHistory": {
+			"patient": "Bemor",
+			"amount": "Miqdor",
+			"event": "Hodisa",
+			"paymentMode": "To'lov usuli",
+			"cardNumber": "Karta raqami",
+			"date": "Sana",
+			"status": "Holat",
+			"transactionType": "Tranzaksiya turi",
+			"description": "Tavsif",
+			"totalBalance": "Umumiy balans",
+			"withdrawableBalance": "Yechib olish mumkin bo'lgan balans",
+			"currency": "so'm",
+			"empty_title": "To'lovlar topilmadi",
+			"empty_description": "Sizda hozircha hech qanday to'lov tarixi mavjud emas",
+			"selectType": "Turni tanlang",
+			"selectStatus": "Holatni tanlang",
+			"allTypes": "Barcha turlar",
+			"allStatuses": "Barcha holatlar",
+			"deposit": "To'ldirish",
+			"withdrawalType": "Yechib olish",
+			"payment": "To'lov",
+			"success": "Muvaffaqiyatli",
+			"pending": "Kutilmoqda",
+			"failed": "Muvaffaqiyatsiz",
+			"events": {
+				"REFUND": "Qaytarish",
+				"PAYMENT": "To'lov",
+				"WITHDRAWAL": "Yechib olish",
+				"DEPOSIT": "To'ldirish"
+			},
+			"statuses": {
+				"COMPLETE": "Bajarildi",
+				"PENDING": "Kutilmoqda",
+				"FAILED": "Muvaffaqiyatsiz",
+				"CANCELLED": "Bekor qilindi"
+			},
+			"dateRange": "Vaqt oralig'i",
+			"selectDateRange": "Vaqt oralig'ini tanlang",
+			"allTime": "Barcha vaqt",
+			"today": "Bugun",
+			"yesterday": "Kecha",
+			"last7days": "Oxirgi 7 kun",
+			"last30days": "Oxirgi 30 kun",
+			"last3months": "Oxirgi 3 oy",
+			"last6months": "Oxirgi 6 oy",
+			"lastYear": "Oxirgi 1 yil",
+			"withdrawal": {
+				"buttonText": "Pul yechib olish",
+				"title": "Pul yechib olish so'rovi",
+				"description": "Yechib olish uchun summani kiriting",
+				"amountLabel": "Summa",
+				"amountPlaceholder": "Summani kiriting",
+				"minimumInfo": "Minimal summa: 200 000 so'm",
+				"minimumError": "Minimal summa 200 000 so'm bo'lishi kerak",
+				"insufficientFunds": "Yechib olish uchun mablag' yetarli emas",
+				"submitButton": "So'rov yuborish",
+				"processing": "Qayta ishlanmoqda...",
+				"statusTitle": "So'rov holati",
+				"successMessage": "Pul yechib olish so'rovi muvaffaqiyatli yuborildi",
+				"errorMessage": "Xatolik yuz berdi. Iltimos qaytadan urinib ko'ring"
+			}
+		},
+		"myPatients": {
+			"patient": "Bemor",
+			"age": "Yosh",
+			"phone": "Telefon",
+			"appointmentType": "Qabul turi",
+			"documents": "Hujjatlar",
+			"noDocuments": "Hujjatlar topilmadi",
+			"prescriptions": "Retseptlar",
+			"noPrescriptions": "Retseptlar topilmadi",
+			"date": "Sana",
+			"time": "Vaqt",
+			"calls": "Qo'ng'iroqlar",
+			"fee": "Narx",
+			"status": "Holat",
+			"currency": "so'm",
+			"totalPatients": "Jami: {{count}} bemor",
+			"empty_title": "Bemorlar topilmadi",
+			"empty_description": "Sizda hali bemorlar yo'q",
+			"types": {
+				"DIRECT_CALL": "To'g'ridan-to'g'ri qo'ng'iroq",
+				"VIDEO_CALL": "Video qo'ng'iroq",
+				"CHAT": "Chat",
+				"IN_PERSON": "Shaxsan qabul"
+			},
+			"statuses": {
+				"COMPLETED": "Tugallangan",
+				"END_CALL": "Tugallangan",
+				"PENDING": "Kutilmoqda",
+				"WAITING": "Kutish",
+				"REJECTED": "Rad etilgan",
+				"CANCELLED": "Bekor qilingan",
+				"IN_PROGRESS": "Jarayonda"
+			}
+		},
+		"myDoctors": {
+			"no-doctors": "Shifokorlar topilmadi",
+			"no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi"
+		},
+		"myDocuments": {
+			"documentName": "Hujjat nomi",
+			"enter_document_name": "Hujjat nomini kiriting",
+			"addDocument": "Hujjat qo'shish",
+			"onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
+			"title": "Mening hujjatlarim",
+			"add": "Qo'shish",
+			"reset": "Tozalash",
+			"document": "Hujjat",
+			"documentName_column": "Hujjat nomi",
+			"documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
+			"documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+			"fileAccepted": "Fayl muvaffaqiyatli olindi.",
+			"fileError": "Fayl olishda xatolik yuz berdi.",
+			"documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
+			"doctorNotFound": "Shifokor topilmadi",
+			"confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
+			"confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
+		},
+		"messages": {
+			"conversations": "Suhbatlar",
+			"searchPlaceholder": "Xabarlarni qidirish...",
+			"noConversations": "Hali suhbatlar yo'q",
+			"typeMessage": "Xabar yozing...",
+			"all": "Barchasi",
+			"unread": "O'qilmaganlar",
+			"send": "Yuborish",
+			"no_conversations": "Suhbatlar mavjud emas"
+		},
+		"visits": {
+			"title": "Tashriflar",
+			"noVisits": "Hali tashriflar yo'q",
+			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
+		},
+		"prescriptions": {
+			"morning": "Ertalab",
+			"save_error": "Retseptni saqlashda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+			"save_success": "Retsept muvaffaqiyatli saqlandi!",
+			"afternoon": "Kunduz",
+			"evening": "Kechqurun",
+			"night": "Kechasi",
+			"add-time": "Vaqt qo'shish",
+			"double-click-to-edit": "Tahrirlash uchun ikki marta bosing",
+			"day": "kun",
+			"days": "kun",
+			"week": "hafta",
+			"weeks": "hafta",
+			"month": "oy",
+			"months": "oy",
+			"year": "yil",
+			"years": "yil",
+			"medication": "Dori-darmonlar",
+			"new-prescription": "Yangi retsept",
+			"create-prescription": "Retsept yaratish",
+			"consultation-date": "Konsultatsiya sanasi",
+			"select-date": "Sana tanlang",
+			"diagnosis": "Tashxis",
+			"diagnosis-placeholder": "Bemorlar uchun ko'rsatmalar (masalan, ovqatdan keyin qabul qiling)...",
+			"drug-name": "Dori nomi",
+			"drug-name-placeholder": "masalan: Paratsetamol",
+			"dosage": "Dozasi",
+			"dosage-placeholder": "masalan: 500mg",
+			"mg": "mg",
+			"ml": "ml",
+			"intake-time": "Qabul vaqti",
+			"select-time": "Vaqtni tanlang",
+			"select-start-date": "Boshlanish sanasini tanlang",
+			"start-date-placeholder": "DD.MM.YYYY",
+			"duration": "Davomiyligi",
+			"duration-placeholder": "Davomiylikni kiriting",
+			"frequency": "Qabul qilish chastotasi (masalan, kuniga 2 marta)",
+			"frequency-placeholder": "Chastotani tanlang",
+			"1x": "1 marta",
+			"2x": "2 marta",
+			"3x": "3 marta",
+			"4x": "4 marta",
+			"5x": "5 marta",
+			"add-new": "Qo'shish",
+			"additional-note": "Qo'shimcha izoh",
+			"create": "Yaratish",
+			"title": "Mening retseptlarim",
+			"new": "Yangi retsept",
+			"noPrescriptions": "Hali retseptlar yo'q",
+			"noPrescriptionsDescription": "Sizda hali retseptlar mavjud emas",
+			"doctor": "Doktor Klaus Xayss",
+			"diagnosisTitle": "Tashxis",
+			"diagnosisDesc": "Qabulga yozuv muvaffaqiyatli bekor qilindi",
+			"medicine": "Paratsetamol",
+			"dosageLabel": "Dozasi",
+			"startDateLabel": "Boshlanish sanasi",
+			"durationLabel": "Davomiyligi",
+			"durationValue": "hafta",
+			"quantity": "Miqdori",
+			"refills": "Takrorlanishlar",
+			"regime": "Rejim",
+			"prescriptionsForm": {
+				"newButton": "+ Yangi retsept",
+				"title": "Retsept qo‘shish",
+				"doctorNameLabel": "Shifokor ismi",
+				"doctorNamePlaceholder": "Pedro Duarte",
+				"diagnosisLabel": "Asosiy tashxis",
+				"diagnosisPlaceholder": "masalan: To‘liq ko‘rish qobiliyatini yo‘qotish",
+				"medicineLabel": "Dori vositalari",
+				"medicinePlaceholder": "masalan: Paratsetamol",
+				"dosageLabel": "Dozasi",
+				"dosagePlaceholder": "Son kiriting",
+				"timeLabel": "Qabul qilish vaqti",
+				"startDateLabel": "Sana",
+				"cancelButton": "Bekor qilish",
+				"saveButton": "O‘zgarishlarni saqlash"
+			},
+			"errors": {
+				"consultation-date-required": "Konsultatsiya sanasi majburiy",
+				"diagnosis-required": "Tashxis majburiy",
+				"drug-name-required": "Dori nomi majburiy",
+				"dosage-required": "Dozasi majburiy",
+				"unit-required": "O'lchov birligi majburiy",
+				"frequency-required": "Qabul qilish chastotasi majburiy",
+				"start-date-required": "Boshlanish sanasi majburiy",
+				"duration-required": "Davomiyligi majburiy",
+				"duration-type-required": "Davomiylik turi majburiy",
+				"intake-time-required": "Kamida bitta qabul qilish vaqtini qo'shing",
+				"invalid-time-format": "Noto'g'ri vaqt formati",
+				"med": {
+					"name": "Dori nomini kiriting",
+					"dosage": "Dozani kiriting",
+					"time": "Vaqtni tanlang",
+					"date": "Sanani tanlang"
+				},
+				"pres": {
+					"name": "Ismingizni kiriting",
+					"diagnosis": "Diagnostikani kiriting"
+				}
+			}
+		}
+	},
+	"creditCards": {
+		"manageCards": "To'lov kartalaringizni boshqaring",
+		"topUp": "To'ldirish",
+		"onlineConsultation": "Onlayn konsultatsiya",
+		"cardNumberCopied": "Karta raqami nusxalandi!",
+		"addNewCard": "Yangi karta qo'shish",
+		"pendingVerification": "Tasdiqlanish kutilmoqda",
+		"edit": "Tahrirlash",
+		"delete": "O'chirish",
+		"editCard": "Kartani tahrirlash",
+		"deleteCardTitle": "Kartani o'chirish",
+		"deleteCardDescription": "{{cardName}} kartasini o'chirishga ishonchingiz komilmi? Bu amalni qaytarib bo'lmaydi.",
+		"cardNotActivated": "Sizning kartangiz faollashtirilmagan",
+		"pleaseActivateCard": "Iltimos uni faollashtiring",
+		"enterCode": "Kodni kiriting",
+		"insuranceCard": "APEX sug'urta kartasi",
+		"cardName": "Karta nomi",
+		"cardNamePlaceholder": "Karta nomini kiriting",
+		"cardNumber": "Karta raqami",
+		"cardNumberPlaceholder": "7634 8364 ____ ____",
+		"expiryDate": "Yaroqlilik muddati",
+		"expiryDatePlaceholder": "10/2_",
+		"mfo": "M F O",
+		"mfoPlaceholder": "MFO ni kiriting",
+		"transitAccount": "Tranzit hisob raqami",
+		"transitAccountPlaceholder": "Tranzit hisob raqamini kiriting",
+		"save": "Saqlash",
+		"insuranceNumber": "Sug'urta raqami",
+		"insuranceNumberPlaceholder": "Sug'urta raqamini kiriting",
+		"verifyCard": "Kartangizni tasdiqlang",
+		"otpSentTo": "SMS kod {{phone}} raqamiga yuborildi",
+		"smsCode": "SMS kod",
+		"enterSmsCode": "SMS kodni kiriting",
+		"verify": "Tasdiqlash",
+		"resendCode": "Qayta yuborish",
+		"errors": {
+			"insuranceNumberRequired": "Sug'urta raqami kiritilishi shart",
+			"cardNameRequired": "Karta nomi kiritilishi shart",
+			"cardNumberInvalid": "Karta raqami noto'g'ri",
+			"expiryDateInvalid": "Yaroqlilik muddati noto'g'ri",
+			"mfoRequired": "MFO kiritilishi shart",
+			"transitAccountRequired": "Tranzit hisob raqami kiritilishi shart",
+			"addCardFailed": "Karta qo'shishda xatolik yuz berdi",
+			"verificationFailed": "Tasdiqlashda xatolik yuz berdi",
+			"resendFailed": "Kodni qayta yuborishda xatolik yuz berdi",
+			"editCardFailed": "Kartani tahrirlashda xatolik yuz berdi",
+			"removeCardFailed": "Kartani o'chirishda xatolik yuz berdi"
+		},
+		"success": {
+			"insuranceCardAdded": "Sug'urta kartasi muvaffaqiyatli qo'shildi",
+			"cardAdded": "Karta muvaffaqiyatli qo'shildi",
+			"cardVerified": "Karta muvaffaqiyatli tasdiqlandi",
+			"codeSent": "Tasdiqlash kodi yuborildi",
+			"cardUpdated": "Karta muvaffaqiyatli yangilandi",
+			"cardRemoved": "Karta muvaffaqiyatli o'chirildi"
+		}
+	},
+	"payment": {
+		"redirecting": "To'lov tizimiga yo'naltirilmoqda...",
+		"verifying": "To'lov tekshirilmoqda...",
+		"minimumAmountInfo": "Minimal summa: {{amount}} UZS",
+		"transactionId": "Tranzaksiya ID",
+		"amount": "Summa",
+		"provider": "Provayder",
+		"viewHistory": "To'lovlar tarixini ko'rish",
+		"tryAgain": "Qayta urinish",
+		"backToDashboard": "Bosh sahifaga qaytish",
+		"cancelTitle": "To'lovni bekor qilish",
+		"cancelDescription": "Haqiqatan ham bu to'lovni bekor qilmoqchimisiz? Bu amalni qaytarib bo'lmaydi.",
+		"cancelSuccess": "To'lov muvaffaqiyatli bekor qilindi",
+		"cancelFailed": "To'lovni bekor qilib bo'lmadi",
+		"cancel": "Bekor qilish",
+		"errors": {
+			"noRedirectUrl": "To'lov tizimiga yo'naltirish imkoni yo'q",
+			"failed": "To'lov amalga oshmadi. Qayta urinib ko'ring.",
+			"minimumAmount": "Minimal summa {{amount}} UZS",
+			"selectPaymentMethod": "Iltimos, to'lov usulini tanlang"
+		},
+		"status": {
+			"success": "To'lov muvaffaqiyatli",
+			"failed": "To'lov amalga oshmadi",
+			"pending": "To'lov kutilmoqda",
+			"cancelled": "To'lov bekor qilindi",
+			"processing": "To'lov qayta ishlanmoqda...",
+			"successDescription": "Sizning to'lovingiz muvaffaqiyatli amalga oshirildi. Balansingiz tez orada yangilanadi.",
+			"failedDescription": "Sizning to'lovingiz amalga oshmadi. Qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+			"pendingDescription": "Sizning to'lovingiz qayta ishlanmoqda. Bu bir necha daqiqa vaqt olishi mumkin.",
+			"cancelledDescription": "Sizning to'lovingiz bekor qilindi. Hech qanday yechim amalga oshirilmadi.",
+			"processingDescription": "Iltimos, to'lovingiz tekshirilayotganda kuting..."
+		},
+		"providers": {
+			"title": "To'lov provayderlari",
+			"limits": "Limitlar",
+			"active": "Faol",
+			"inactive": "Faol emas"
+		},
+		"coupon": {
+			"title": "Kupon qo'llash",
+			"description": "Balansingizni to'ldirish uchun kupon kodingizni kiriting",
+			"serialNumber": "Kupon seriya raqami",
+			"apply": "Kuponni qo'llash",
+			"success": "Kupon muvaffaqiyatli qo'llanildi!",
+			"errors": {
+				"required": "Kupon kodi kiritilishi shart",
+				"invalidFormat": "Kupon formati noto'g'ri",
+				"failed": "Kupon yaroqsiz yoki allaqachon ishlatilgan"
+			}
+		},
+		"transfer": {
+			"cardInfo": "Cheteldagilar uchun Xmed ishonch karta raqamlari",
+			"cardOwner": "Karta egasi",
+			"manualInfo": "Iltimos, yuqoridagi karta rekvizitlaridan foydalanib summani o'zingiz o'tkazing"
+		},
+		"success": {
+			"initiated": "To'lov muvaffaqiyatli boshlandi"
+		}
 	},
 	"company-registration": {
 		"title": "Kompaniyani ro‘yxatdan o‘tkazish",
@@ -731,17 +1668,20 @@
 			"pharmacies": "Dorixonalar"
 		},
 		"companyName": {
-			"label": "Kompaniya nomi"
+			"label": "Kompaniya ",
+			"placeholder": "Kompaniya nomi"
 		},
 		"heading": {
-			"label": "Sarlavha / Shior"
+			"label": "Sarlavha / Shior",
+			"placeholder": "Sarlavha / Shior yozing"
 		},
 		"website": {
 			"label": "Veb-sayt manzili",
 			"placeholder": "example.com"
 		},
 		"officeAddress": {
-			"label": "Ofis manzili"
+			"label": "Ofis manzili",
+			"placeholder": "Ofis manzilini yozing "
 		},
 		"businessHours": {
 			"title": "Ish vaqti",
@@ -760,7 +1700,10 @@
 			"title": "Yuridik ma’lumotlar",
 			"inn": "INN (Soliq identifikatsiya raqami)",
 			"ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
-			"legalName": "Yuridik nomi"
+			"legalName": "Yuridik nomi",
+			"placeholderLegalName": "e.g., ООО \"Companya nomi\"",
+			"placeholderINN": "NNNNXXXXXXXXCC",
+			"placeholderOGRN": "1147847423899"
 		},
 		"button": {
 			"UploadCer": "Sertifikatlarni yuklash",
@@ -781,6 +1724,21 @@
 		"messages": {
 			"success": "Kompaniya profili muvaffaqiyatli yaratildi!",
 			"error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
+		},
+		"error": {
+			"companyTypeRequired": "Kompaniya turi majburiy",
+			"companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo‘lishi kerak",
+			"headingOptional": "Sarlavha",
+			"websiteInvalid": "Iltimos, to‘g‘ri URL kiriting",
+			"officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo‘lishi kerak",
+			"phoneInvalid": "Telefon raqam noto‘g‘ri",
+			"emailInvalid": "Iltimos, to‘g‘ri email manzil kiriting",
+			"innMin": "INN kamida 10 ta raqamdan iborat bo‘lishi kerak",
+			"innMax": "INN 12 ta raqamdan oshmasligi kerak",
+			"ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo‘lishi kerak",
+			"legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo‘lishi kerak",
+			"descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo‘lishi kerak",
+			"acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
 		}
 	},
 	"auth": {
@@ -790,19 +1748,26 @@
 		},
 		"login": {
 			"title": "Kirish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Kirish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
+			"role": "Rol",
+			"selectRole": "Rolni tanlang",
 			"inputPlaceholder": "Parolni kiriting",
 			"loginButton": "Kirish",
 			"createAccaunt": "Akkaunt yaratish",
 			"or": "yoki",
 			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
-			"loginWithApple": "Apple bilan ro'yxatdan o'tish"
+			"loginWithApple": "Apple bilan ro'yxatdan o'tish",
+			"invalidPhoneNumber": "Noto'g'ri telefon raqam",
+			"userNotRegistered": "Foydalanuvchi ro'yxatdan o'tmagan",
+			"doctorNotRegistered": "Shifokor ro'yxatdan o'tmagan",
+			"deviceNotVerified": "Qurilma tasdiqlanmagan",
+			"failedToLogin": "Kirishda xatolik yuz berdi"
 		},
 		"register": {
 			"title": "Ro'yxatdan o'tish",
-			"text": "Tadiqlash uchun telefon raqamingiz va parolni kiriting",
+			"text": "Ro'yhatdan o'tish uchun telefon raqamingiz va parolni kiriting",
 			"inputPhone": "Telefon raqam",
 			"inputPassword": "Parol yarating",
 			"inputPlaceholder": "Parolni kiriting",
@@ -811,7 +1776,13 @@
 			"or": "yoki",
 			"loginWithGoogle": "Google bilan ro'yxatdan o'tish",
 			"loginWithApple": "Apple bilan ro'yxatdan o'tish",
-      "registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish"
+			"registerAcDoctor": "Doktor sifatida ro'yxatdan o'tish",
+			"registerButton": "Ro'yxatdan o'tish",
+			"invalidPhoneNumber": "Noto'g'ri telefon raqam",
+			"userAlreadyHasAccount": "Foydalanuvchi allaqachon akkauntga ega",
+			"tooManySendRequests": "Juda ko'p yuborish so'rovlari",
+			"deviceNotVerified": "Qurilma tasdiqlanmagan",
+			"registerError": "Ro'yxatdan o'tishda xatolik!"
 		},
 		"register_by_doctor": {
 			"fullname": "To'liq ism sharif",
@@ -824,16 +1795,120 @@
 			"password": "Parol",
 			"password_reset": "Parolni tasdiqlang",
 			"select_an_expert_options": "Tanlang",
-			"fee": "Shifokorning ro'yxatdan o'tish to'lovi"
+			"fee": "Shifokorning ro'yxatdan o'tish to'lovi",
+			"fullname_required": "To‘liq ismni kiriting",
+			"phone_required": "Telefon raqamini kiriting",
+			"specialization_required": "Ixtisoslikni tanlang",
+			"password_required": "Parolni kiriting",
+			"confirm_password_required": "Parolni qayta kiriting",
+			"date": "Tug‘ilgan sanani tanlang",
+			"specialization_max": "Maksimal 5 ta ixtisoslik",
+			"passwords_do_not_match": "Parollar mos emas"
 		},
 		"verfy_otp": {
 			"title": "Kodni tasdiqlash",
-			"text":["Tasdiqlash kodi", " raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."],
+			"text": [
+				"Tasdiqlash kodi",
+				" raqamingizga yuborildi. Iltimos ushbu kodni quyiga kiriting."
+			],
+			"placeholder": "Kodni kiriting",
 			"expatriateTime": "Amal qilish vaqti: ",
-			"verify_button": "Tasdiqlash"
+			"verify_button": "Tasdiqlash",
+			"resend_code": "Kodni qayta yuborish",
+			"code_resent": "Kod qayta yuborildi",
+			"resend_failed": "Kodni qayta yuborish muvaffaqiyatsiz bo'ldi",
+			"require_otp": "Tasdiqlash kodi talab qilinadi",
+			"otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
 		},
-    "validators": {
-			"requiredPhone": "Telefon raqam kiritilmagan."
+		"validators": {
+			"requiredPhone": "Telefon raqam kiritilmagan.",
+			"requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
+		}
+	},
+	"contacts-page": {
+		"breadcrumb": {
+			"home": "Bosh sahifa",
+			"contacts": "Aloqa"
+		},
+		"title": "Aloqa",
+		"support-center": {
+			"title": "Aloqa markazi",
+			"description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
+		},
+		"info": {
+			"address": {
+				"title": "Manzil",
+				"value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+			},
+			"phone": {
+				"title": "Telefon raqam"
+			},
+			"email": {
+				"title": "Elektron pochta"
+			},
+			"working-hours": {
+				"title": "Ish vaqti",
+				"value": "Dushanba-Juma, 09:00-18:00"
+			},
+			"company": {
+				"title": "\"TeleDoctor\" MChJ haqida ma'lumot",
+				"account": "Hisob raqam: 20208 000 0 05400719 001",
+				"bank": "Bank: \"Milliy bank\" Olmazor filiali",
+				"mfo-inn": "MFO: 00876 INN: 308561903",
+				"oked": "OKED: 86900"
+			}
+		}
+	},
+	"errors": {
+		"browser-check-support":{
+			"browser_not_support_media": "Browser bu media usullarini qo‘llab-quvvatlamaydi.",
+			"browser_not_support_getUserMedia": "Browser getUserMedia API ni qo‘llab-quvvatlamaydi.",
+			"no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
+			"no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
+			"permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
+			"camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
+			"cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
+			"failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
+			"cannot_send_message": "Xabarni yubib bo'lmadi.",
+			"failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
+			"failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
+			"failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
+		},
+		"notFound": {
+			"title": "Sahifa topilmadi",
+			"description": "Siz qidirayotgan sahifa mavjud emas.",
+			"goBack": "Orqaga",
+			"backToHome": "Bosh sahifaga"
+		},
+		"something_went_wrong": "Nimadir noto'g'ri ketdi",
+		"unauthorized": {
+			"title": "Ruxsat berilmagan",
+			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+			"goBack": "Orqaga",
+			"backToHome": "Bosh sahifaga"
+		},
+		"maintenance": {
+			"title": "Texnik xizmat ko'rsatish rejimida",
+			"description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
+			"learnMore": "Batafsil ma'lumot olish"
+		},
+		"general":{
+			"title": "Xatolik yuz berdi",
+			"description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+			"goBack": "Orqaga",
+			"backToHome": "Bosh sahifaga"
+		},
+		"forbidden": {
+			"title": "Ta'qiqlangan",
+			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+			"goBack": "Orqaga",
+			"backToHome": "Bosh sahifaga"
+		},
+		"coming_soon": {
+			"title": "Tez orada",
+			"description": "Bu xususiyat tez orada mavjud bo'ladi.",
+			"stay-tuned": "Yangiliklardan xabardor bo'ling",
+			"goBack": "Orqaga"
 		}
 	}
 }
