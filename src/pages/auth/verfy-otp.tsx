@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Input } from "@/components";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { Button } from "@/components/ui/button";
 import {
@@ -97,15 +97,22 @@ const VerfyOtp = () => {
 						control={form.control}
 						name="otp"
 						render={({ field }) => (
-							<FormItem className="flex flex-col items-center">
+							<FormItem className="flex flex-col items-center mb-5">
 								<FormControl className="mb-5">
-									<Input
-										type="text"
-										placeholder={t("auth.verfy_otp.placeholder")}
-										className="w-full text-start tracking-widest"
-										{...field}
-										disabled={isExpired}
-									/>
+									<InputOTP
+										maxLength={6}
+										value={field.value}
+										onChange={field.onChange}
+									>
+										<InputOTPGroup className="space-x-1">
+											<InputOTPSlot index={0} className="rounded-md border-l" />
+											<InputOTPSlot index={1} className="rounded-md border-l" />
+											<InputOTPSlot index={2} className="rounded-md border-l" />
+											<InputOTPSlot index={3} className="rounded-md border-l" />
+											<InputOTPSlot index={4} className="rounded-md border-l" />
+											<InputOTPSlot index={5} className="rounded-md border-l" />
+										</InputOTPGroup>
+									</InputOTP>
 								</FormControl>
 
 								<FormMessage className="text-sm font-medium" />
