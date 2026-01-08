@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { CalendarClock, CalendarX } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
@@ -11,17 +11,30 @@ import { DoctorsAPI } from "@/services/doctors";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import LeaderDoctorsSection from "./_components/leader-doctors-section";
+import { AuthCheck } from "@/services/auth/check";
 
 const { useFetchLeaders } = new DoctorsAPI();
 const availabilityService = new DoctorAvailabilityService();
+const { useGetDoctorProfile } = new AuthCheck()
 
 export const DoctorGeneral = () => {
 	const {
-		auth: { user },
+		auth: { user, setUser },
 	} = useAuthStore();
 
 	const { t } = useTranslation();
 	const navigate = useNavigate();
+
+	const { data: doctorInfo } = useGetDoctorProfile(true)
+
+	useEffect(() => {
+		if (doctorInfo) {
+			setUser({
+				...user,
+				id: doctorInfo.data.id,
+			});
+		}
+	}, [doctorInfo]);
 
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 

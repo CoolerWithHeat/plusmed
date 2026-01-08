@@ -23,10 +23,10 @@ export default function GeneralDashboardStats() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
+  const { data: specialties, isLoading } = useGetAllSpecialities();
   const { user, setUser } = useAuthStore().auth;
   const { mutateAsync, data } = useRegistrationPatient();
 
-  const { data: specialties, isLoading } = useGetAllSpecialities();
 
   useEffect(() => {
     if (data) {
@@ -44,8 +44,6 @@ export default function GeneralDashboardStats() {
       mobileNumber: user?.mobileNumber as string,
     });
   }, []);
-
-  console.log(data);
 
   return (
     <PageWrapper className="space-y-6 dark:bg-background dark:p-3 rounded-lg">
@@ -126,8 +124,8 @@ export default function GeneralDashboardStats() {
           }}
         />
       </div>
-      {user?.role === "patient" && <PatientGeneral />}
       {user?.role === "doctor" && <DoctorGeneral />}
+      {user?.role === "patient" && <PatientGeneral />}
     </PageWrapper>
   );
 }
