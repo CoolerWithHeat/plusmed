@@ -17,7 +17,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
 
-  // 🔑 sync theme when route changes
   useEffect(() => {
     if (!isDashboard) {
       setThemeState("light");
