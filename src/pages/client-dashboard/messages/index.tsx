@@ -160,7 +160,7 @@ export default function MessagesPage() {
               </TabsList>
             </Tabs>
 
-            {Array.from({ length: 6 }).map((_, i) => (
+            {Array.from({ length: 10 }).map((_, i) => (
               <ConversationSkeleton key={i} />
             ))}
           </div>

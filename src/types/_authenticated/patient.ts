@@ -24,6 +24,11 @@ export interface IPatient {
 	doctorGender: string;
 	callState: number;
 	offline: boolean;
+	speciality?: string[];
+	doctorEducationLevels?: Array<{
+		value: string;
+		label: string;
+	}>;
 }
 
 export interface IPatientsResponse {

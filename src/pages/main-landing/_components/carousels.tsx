@@ -29,7 +29,7 @@ export default function Carousels({
     return (
       <div className="relative">
         <div className="flex gap-2 md:gap-4 overflow-hidden">
-          {[...Array(9)].map((_, idx) => (
+          {[...Array(10)].map((_, idx) => (
             <div
               key={idx}
               className="w-[120px] h-[120px] rounded-3xl bg-gray-200 animate-pulse"

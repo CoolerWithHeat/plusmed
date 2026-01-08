@@ -5,37 +5,37 @@ import ComponentsView from "@/pages/components/view";
 const MainLanding = lazy(() => import("@/pages/main-landing"));
 const Drugs = lazy(() => import("@/pages/main-landing/pages/drugs"));
 const DrugsDetails = lazy(
-  () => import("@/pages/main-landing/pages/drugs/drug-details"),
+  () => import("@/pages/main-landing/pages/drugs/drug-details")
 );
 const ProductDrugDetailPage = lazy(
-  () => import("@/pages/main-landing/pages/drugs/product-drug-detail"),
+  () => import("@/pages/main-landing/pages/drugs/product-drug-detail")
 );
 const PharmaciesPage = lazy(
-  () => import("@/pages/main-landing/pages/pharmacies"),
+  () => import("@/pages/main-landing/pages/pharmacies")
 );
 const PharmacyPage = lazy(
-  () => import("@/pages/main-landing/pages/pharmacies/pharmacy-details"),
+  () => import("@/pages/main-landing/pages/pharmacies/pharmacy-details")
 );
 const Specialists = lazy(
-  () => import("@/pages/main-landing/pages/specialists"),
+  () => import("@/pages/main-landing/pages/specialists")
 );
 const SymptomDetails = lazy(
-  () => import("@/pages/main-landing/pages/symptoms/pages/symptoms-details"),
+  () => import("@/pages/main-landing/pages/symptoms/pages/symptoms-details")
 );
 const SymptomsByLetter = lazy(
-  () => import("@/pages/main-landing/pages/symptoms/pages/symptoms-by-letter"),
+  () => import("@/pages/main-landing/pages/symptoms/pages/symptoms-by-letter")
 );
 const SymptomsPaginated = lazy(
-  () => import("@/pages/main-landing/pages/symptoms/pages/symptoms-paginated"),
+  () => import("@/pages/main-landing/pages/symptoms/pages/symptoms-paginated")
 );
 const Symptoms = lazy(() => import("@/pages/main-landing/pages/symptoms"));
 const Treatments = lazy(() => import("@/pages/main-landing/pages/treatments"));
 const SpecialistsAccountPage = lazy(
-  () => import("@/pages/main-landing/pages/specialist-profile"),
+  () => import("@/pages/main-landing/pages/specialist-profile")
 );
 const Clinics = lazy(() => import("@/pages/main-landing/pages/clinics"));
 const ClinicsDetails = lazy(
-  () => import("@/pages/main-landing/pages/clinics/_pages/clinics-details"),
+  () => import("@/pages/main-landing/pages/clinics/_pages/clinics-details")
 );
 const LoginPage = lazy(() => import("@/pages/auth/login"));
 const SignUpPage = lazy(() => import("@/pages/auth/register"));
@@ -43,85 +43,88 @@ const AdminLoginPage = lazy(() => import("@/pages/auth/login/admin-login"));
 const VerfyOtp = lazy(() => import("@/pages/auth/verfy-otp"));
 const ByDoctor = lazy(() => import("@/pages/auth/register/by-doctor"));
 const GeneralDashboardStats = lazy(
-  () => import("@/pages/client-dashboard/general"),
+  () => import("@/pages/client-dashboard/general")
 );
 const DoctorsPage = lazy(() => import("@/pages/client-dashboard/doctors"));
 const DoctorInformationPage = lazy(
-  () => import("@/pages/client-dashboard/doctor-info"),
+  () => import("@/pages/client-dashboard/doctor-info")
 );
 const MessagesPage = lazy(() => import("@/pages/client-dashboard/messages"));
 const CreditsCardsPage = lazy(
-  () => import("@/pages/client-dashboard/credit-cards"),
+  () => import("@/pages/client-dashboard/credit-cards")
 );
 const Documents = lazy(() => import("@/pages/client-dashboard/documents"));
 const PrescriptionsPage = lazy(
-  () => import("@/pages/client-dashboard/prescriptions"),
+  () => import("@/pages/client-dashboard/prescriptions")
 );
 const PaymentHistoryPage = lazy(
-  () => import("@/pages/client-dashboard/payment-history"),
+  () => import("@/pages/client-dashboard/payment-history")
 );
 const PaymentCallbackPage = lazy(
-  () => import("@/pages/client-dashboard/payment-callback"),
+  () => import("@/pages/client-dashboard/payment-callback")
 );
 const TimeSlotManagementPage = lazy(
-  () => import("@/pages/client-dashboard/time-slot-management"),
+  () => import("@/pages/client-dashboard/time-slot-management")
 );
 const SettingsPage = lazy(() => import("@/pages/client-dashboard/settings"));
 const MakeAppointmentPage = lazy(
-  () => import("@/pages/client-dashboard/make-appointment"),
+  () => import("@/pages/client-dashboard/make-appointment")
+);
+const AppointmentsPage = lazy(
+  () => import("@/pages/client-dashboard/appointments")
 );
 const TreatmentDetails = lazy(
-  () => import("@/pages/main-landing/pages/treatments/pages/treatment-details"),
+  () => import("@/pages/main-landing/pages/treatments/pages/treatment-details")
 );
 const PatientsPage = lazy(() => import("@/pages/client-dashboard/patients"));
 const PatientInfoPage = lazy(
-  () => import("@/pages/client-dashboard/patient-info"),
+  () => import("@/pages/client-dashboard/patient-info")
 );
 const FeedbacksPage = lazy(() => import("@/pages/client-dashboard/feedbacks"));
 const SettingsAccountPage = lazy(
-  () => import("@/pages/client-dashboard/settings/account"),
+  () => import("@/pages/client-dashboard/settings/account")
 );
 const SettingsAppearancePage = lazy(
-  () => import("@/pages/client-dashboard/settings/appearance"),
+  () => import("@/pages/client-dashboard/settings/appearance")
 );
 const SettingsNotificationsPage = lazy(
-  () => import("@/pages/client-dashboard/settings/notifications"),
+  () => import("@/pages/client-dashboard/settings/notifications")
 );
 
 const Consultation = lazy(
-  () => import("@/pages/client-dashboard/consultation"),
+  () => import("@/pages/client-dashboard/consultation")
 );
 
 const SettingsDisplayPage = lazy(
-  () => import("@/pages/client-dashboard/settings/display"),
+  () => import("@/pages/client-dashboard/settings/display")
 );
 const SettingsDevicesPage = lazy(
-  () => import("@/pages/client-dashboard/settings/devices"),
+  () => import("@/pages/client-dashboard/settings/devices")
 );
 const Unauthorized = lazy(() => import("@/pages/errors/unauthorized-error"));
 const Maintenance = lazy(() => import("@/pages/errors/maintenance-error"));
 const ContactsPage = lazy(() => import("@/pages/main-landing/pages/contacts"));
 const News = lazy(() => import("@/pages/main-landing/pages/news"));
 const NewsDetails = lazy(
-  () => import("@/pages/main-landing/pages/news/news-details"),
+  () => import("@/pages/main-landing/pages/news/news-details")
 );
 const DoctorsPublicOffer = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer"),
+  () => import("@/pages/main-landing/pages/(tems-of-use)/doctors-offer")
 );
 const PatientPublicOffer = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer"),
+  () => import("@/pages/main-landing/pages/(tems-of-use)/patient-public-offer")
 );
 const PrivacyPolicy = lazy(
-  () => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy"),
+  () => import("@/pages/main-landing/pages/(tems-of-use)/privacy-policy")
 );
 const CompanyRegistration = lazy(
-  () => import("@/pages/main-landing/pages/company-registration"),
+  () => import("@/pages/main-landing/pages/company-registration")
 );
 
 const AdminGeneral = lazy(() => import("@/pages/admin-dashboard/general"));
 const Coupons = lazy(() => import("@/pages/admin-dashboard/coupons"));
 const ThanksPayment = lazy(
-  () => import("@/pages/admin-dashboard/thanks-payment"),
+  () => import("@/pages/admin-dashboard/thanks-payment")
 );
 
 export const applicationRoutes: RouteConfig[] = [
@@ -362,6 +365,13 @@ export const applicationRoutes: RouteConfig[] = [
     path: "/dashboard/doctors",
     element: <DoctorsPage />,
     roles: ["admin", "patient", "doctor"],
+    requiresAuth: true,
+    layout: "dashboard",
+  },
+  {
+    path: "/dashboard/appointments",
+    element: <AppointmentsPage />,
+    roles: ["admin", "patient"],
     requiresAuth: true,
     layout: "dashboard",
   },
