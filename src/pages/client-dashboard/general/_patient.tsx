@@ -7,15 +7,40 @@ import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import DoctorCarousel from "./_components/leader-doctors-section";
-import PatientsSection from "./_components/patients-sections";
+import { AuthCheck } from "@/services/auth/check";
+import { useAuthStore } from "@/stores/auth-store";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
 	new DoctorsAPI();
 const { useGetPatientAppointment } = new AppointmentApi();
+const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
+	// from in don't touch ---------------------------------------
+	const { auth: { user, setUser } } = useAuthStore();
 	const { t } = useTranslation();
 	const navigate = useNavigate();
+
+	const { mutateAsync, data: patientInfo } = useRegistrationPatient();
+
+	useEffect(() => {
+		if (patientInfo) {
+			setUser({
+				...user,
+				id: patientInfo?.id,
+			});
+		}
+	}, [patientInfo]);
+
+	useEffect(() => {
+		if (!user) return;
+		mutateAsync({
+			fullName: user?.fullName as string,
+			mobileNumber: user?.mobileNumber as string,
+		});
+	}, []);
+
+	// to here ---------------------------------------------
 
 	const {
 		data: favoriteDoctors,
@@ -23,8 +48,7 @@ export const PatientGeneral = () => {
 		isFetched: isFavoritesFetched,
 	} = useFetchFavouriteDoctors();
 
-	const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
-		useFetchLeaders(10, 1, true);
+	const { data: leaderDoctorsData, isLoading: isLoadingLeaders } = useFetchLeaders(10, 1, true);
 
 	const hasFavoriteDoctors =
 		isFavoritesFetched &&
@@ -51,10 +75,10 @@ export const PatientGeneral = () => {
 		onSelectDate,
 	} = useTimeSlotAvailability({ doctorId: `${5559}` });
 
-	const { data, mutateAsync } = useGetPatientAppointment();
+	const { data: _patientAppointments, mutateAsync: patientAppointmentsMutation } = useGetPatientAppointment();
 
 	useEffect(() => {
-		mutateAsync({ page: "1", size: "10" });
+		patientAppointmentsMutation({ page: "1", size: "10" });
 	}, []);
 
 	return (
@@ -71,17 +95,6 @@ export const PatientGeneral = () => {
 					setSelectedTimeSlot={setSelectedTimeSlot}
 				/>
 			</div>
-			{data?.totalSize ? (
-				<div className="space-y-4">
-					<h2 className="text-xl font-semibold font-montserrat">
-						{t("navigationLinks.my-patients")}
-					</h2>
-					<PatientsSection
-						data={data.appointmentResponses}
-						isLoading={isLoadingLeaders}
-					/>
-				</div>
-			) : null}
 
 			{myDoctors?.data?.length > 0 && (
 				<div className="space-y-4">

@@ -12,7 +12,7 @@ export const checkingRoutesByRoute = (
 			}
 
 			const children = route.children
-				? checkingRoutesByRoute(route.children)
+				? checkingRoutesByRoute(route.children, role)
 				: undefined;
 
 			return {

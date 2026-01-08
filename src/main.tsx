@@ -3,13 +3,16 @@ import { scan } from "react-scan";
 import GlobalProvider from "./providers/global-provider.tsx";
 import { RouterProvider } from "./providers/router-provider.tsx";
 import "./styles/globals.css";
+import { BrowserRouter as Router } from "react-router-dom";
 
 scan({
-	enabled: true,
+  enabled: true,
 });
 
 createRoot(document.getElementById("root")!).render(
-	<GlobalProvider>
-		<RouterProvider />
-	</GlobalProvider>,
+  <Router>
+    <GlobalProvider>
+      <RouterProvider />
+    </GlobalProvider>
+  </Router>,
 );

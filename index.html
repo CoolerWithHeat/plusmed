@@ -1,26 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
     />
     <meta name="theme-color" content="#32374d" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="format-detection" content="telephone=no" />
 
-    <title>Онлайн врачи в Ташкенте | PlusMed</title>
+    <title>Онлайн врачи в Ташкенте — Консультации специалистов | PlusMed</title>
     <meta
       name="description"
-      content="✍️ Онлайн консультации опытных врачей Узбекистана. 📋 Запись к специалистам, видеосвязь, клиники и аптеки — PlusMed."
+      content="✅ Онлайн консультации с врачами Узбекистана. Запись к специалистам, видеосвязь с докторами, поиск клиник и аптек — PlusMed"
     />
     <meta
       name="keywords"
-      content="PlusMed, онлайн врач, медицинская консультация, телемедицина, врачи Узбекистана, онлайн клиника, видеоконсультация"
+      content="PlusMed, онлайн врач, врачи Узбекистана, телемедицина, консультация врача онлайн, запись к врачу, видеоконсультация, медицинская помощь онлайн"
     />
 
-    <link rel="canonical" href="https://plusmed.uz" />
-
+    <!-- Canonical va hreflang -->
+    <link rel="canonical" href="https://plusmed.uz/ru" />
     <link rel="alternate" hreflang="ru" href="https://www.plusmed.uz/ru" />
     <link rel="alternate" hreflang="uz" href="https://www.plusmed.uz/uz" />
     <link rel="alternate" hreflang="en" href="https://www.plusmed.uz/en" />
@@ -30,80 +31,245 @@
       href="https://www.plusmed.uz/ru"
     />
 
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PlusMed" />
-    <meta property="og:url" content="https://plusmed.uz" />
-    <meta property="og:title" content="Онлайн врачи в Ташкенте | PlusMed ⭐" />
+    <meta property="og:url" content="https://plusmed.uz/ru" />
+    <meta
+      property="og:title"
+      content="Онлайн врачи в Ташкенте — Консультации специалистов | PlusMed"
+    />
     <meta
       property="og:description"
-      content="Онлайн консультации врачей Узбекистана: видеосвязь, запись, клиники и аптеки — PlusMed."
+      content="Онлайн консультации с врачами Узбекистана. Запись к специалистам, видеосвязь с докторами — PlusMed"
     />
-    <meta property="og:image" content="https://plusmed.uz/plusmed-og.png" />
+    <meta
+      property="og:image"
+      content="https://plusmed.uz/images/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ru_UZ" />
 
+    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Онлайн врачи в Ташкенте | PlusMed ⭐" />
+    <meta
+      name="twitter:title"
+      content="Онлайн врачи в Ташкенте — Консультации специалистов | PlusMed"
+    />
     <meta
       name="twitter:description"
-      content="Онлайн консультации врачей Узбекистана — PlusMed"
+      content="Онлайн консультации с врачами Узбекистана — PlusMed"
     />
-    <meta name="twitter:image" content="https://plusmed.uz/plusmed-og.png" />
+    <meta
+      name="twitter:image"
+      content="https://plusmed.uz/images/twitter-card.jpg"
+    />
+    <meta name="twitter:site" content="@plusmed_uz" />
 
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/icon.png" />
+    <!-- Apple touch icons -->
+    <link rel="stylesheet" type="favicon" href="/favicon.ico" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#32374d" />
+    <meta name="msapplication-TileColor" content="#32374d" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "MedicalBusiness",
         "name": "PlusMed",
         "url": "https://plusmed.uz",
-        "logo": "https://plusmed.uz/logo.png",
-        "image": "https://plusmed.uz/plusmed-og.png",
-        "description": "Онлайн платформа медицинских консультаций врачей Узбекистана",
-        "telephone": "+99899 895 03 03",
+        "logo": "https://plusmed.uz/logo/logo.svg",
+        "image": "https://plusmed.uz/images/schema-image.jpg",
+        "description": "Онлайн платформа для медицинских консультаций с врачами Узбекистана. Видеоконсультации, запись к специалистам, поиск клиник и аптек.",
+        "telephone": "+998998950303",
+        "email": "info@plusmed.uz",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Ташкент, Узбекистан"
+          "addressCountry": "UZ",
+          "addressRegion": "Ташкент",
+          "addressLocality": "Ташкент",
+          "streetAddress": "улица Амира Темура, 108"
         },
+        "openingHours": "Mo-Su 08:00-22:00",
+        "priceRange": "₽",
         "sameAs": [
           "https://www.instagram.com/plusmed.uz",
-          "https://t.me/PlusMedBot"
+          "https://t.me/PlusMedBot",
+          "https://www.facebook.com/plusmed.uz",
+          "https://www.youtube.com/@plusmed"
+        ],
+        "medicalSpecialty": [
+          "Cardiology",
+          "Dermatology",
+          "Endocrinology",
+          "Gastroenterology",
+          "Gynecology",
+          "Neurology",
+          "Pediatrics",
+          "Therapy"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Услуги врачей",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Видеоконсультация врача"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Расшифровка анализов"
+              }
+            }
+          ]
+        }
+      }
+    </script>
+
+    <!-- Additional Schema for FAQ -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как записаться на консультацию к врачу?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Для записи на консультацию зарегистрируйтесь на платформе PlusMed, выберите специалиста и удобное время для видеовстречи."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какие специалисты доступны на платформе?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "На платформе доступны врачи более 20 специальностей: терапевты, педиатры, кардиологи, неврологи, гинекологи и другие специалисты."
+            }
+          }
         ]
       }
     </script>
 
-    <!-- ================= GOOGLE ANALYTICS ================= -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-X5P3G5XCSB"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "G-X5P3G5XCSB");
-    </script>
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/src/main.tsx" as="script" />
+    <link rel="preload" href="/js/analytics.js" as="script" />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+      as="style"
+    />
+
+    <!-- DNS prefetch for external domains -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
+    <link rel="dns-prefetch" href="https://appleid.cdn-apple.com" />
+
+    <!-- PWA Theme Color for different devices -->
+    <meta
+      name="theme-color"
+      content="#32374d"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1a1d2c"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <!-- iOS specific meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="PlusMed" />
+
+    <!-- Android specific meta tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="PlusMed" />
+
+    <!-- Preconnect to important origins -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Option 1: Relax CSP to allow inline scripts (not recommended for production) -->
+    <!--
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://unpkg.com https://appleid.cdn-apple.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+    -->
+
+    <!-- Option 2: Use nonce for inline scripts (recommended) -->
+    <!--
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'nonce-{RANDOM_NONCE}' https://www.googletagmanager.com https://unpkg.com https://appleid.cdn-apple.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+    -->
+
+    <!-- Option 3: Remove CSP meta tag and set it on server side (best practice) -->
+    <!-- Or set CSP through server headers -->
   </head>
   <body>
     <div id="root"></div>
     <div id="qr-code-svg"></div>
+
+    <!-- Main application script -->
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      var global = window;
-    </script>
+
+    <!-- External scripts -->
     <script src="https://unpkg.com/react-scan/dist/install-hook.global.js"></script>
     <script src="https://unpkg.com/react-scan/dist/auto.global.js"></script>
     <script src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+
+    <!-- Analytics and tracking scripts -->
+    <script src="/js/analytics.js"></script>
+
+    <!-- No-JS fallback -->
+    <noscript>
+      <div
+        style="
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          background: #ff6b6b;
+          color: white;
+          padding: 15px;
+          text-align: center;
+          z-index: 9999;
+        "
+      >
+        <strong>JavaScript отключен!</strong> Для работы с PlusMed необходимо
+        включить JavaScript в настройках браузера.
+      </div>
+    </noscript>
+
+    <!-- Yandex.Metrika noscript -->
+    <noscript>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/98765432"
+          style="position: absolute; left: -9999px"
+          alt=""
+        />
+      </div>
+    </noscript>
   </body>
 </html>

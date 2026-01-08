@@ -9,120 +9,122 @@ import IncomeCall from "../income-call";
 import { useCallStartStore } from "./call-store";
 
 export default function GetDoctorCalls() {
-	const { client } = useStompSocket();
-	const navigate = useNavigate();
-	const {
-		auth: { user },
-	} = useAuthStore();
-	const subscriptionsRef = useRef<{ doctor: string; patient: string } | null>(
-		null,
-	);
+  const { client } = useStompSocket();
+  const navigate = useNavigate();
+  const {
+    auth: { user },
+  } = useAuthStore();
+  const subscriptionsRef = useRef<{ doctor: string; patient: string } | null>(
+    null,
+  );
 
-	const { startCall, endCall, setIsCalling } = useCallStartStore();
+  const { startCall, endCall, setIsCalling } = useCallStartStore();
 
-	const handleClose = useCallback(() => {
-		setIsCalling(false);
-	}, [setIsCalling]);
+  const handleClose = useCallback(() => {
+    setIsCalling(false);
+  }, [setIsCalling]);
 
-	const handleDoctorMessage = useCallback(
-		(response: StartCallResponse) => {
-			startCall(response);
+  const handleDoctorMessage = useCallback(
+    (response: StartCallResponse) => {
+      startCall(response);
 
-			switch (response.action) {
-				case CallTypes.startCall:
-					if (response.incomingCall) {
-						setIsCalling(true);
-					}
-					break;
-				case CallTypes.missedCall:
-					handleClose();
-					break;
-				case CallTypes.acceptedCall:
-					if (response.encounterUrl) {
-						setEncounterUrl(response.encounterUrl);
-						navigate("/doctor/consultation");
-					}
-					break;
-			}
-		},
-		[startCall, setIsCalling, handleClose, navigate],
-	);
+      switch (response.action) {
+        case CallTypes.startCall:
+          if (response.incomingCall) {
+            setIsCalling(true);
+          }
+          break;
+        case CallTypes.missedCall:
+          handleClose();
+          break;
+        case CallTypes.acceptedCall:
+          if (response.encounterUrl) {
+            setEncounterUrl(response.encounterUrl);
+            navigate("/doctor/consultation");
+          }
+          break;
+      }
+    },
+    [startCall, setIsCalling, handleClose, navigate],
+  );
 
-	const handlePatientMessage = useCallback(
-		(response: StartCallResponse) => {
-			startCall(response);
+  const handlePatientMessage = useCallback(
+    (response: StartCallResponse) => {
+      startCall(response);
 
-			switch (response.action) {
-				case CallTypes.startCall:
-					if (response.incomingCall) {
-						setIsCalling(true);
-					}
-					break;
-				case CallTypes.declineCall:
-					endCall();
-					setIsCalling(false);
-					break;
-				case CallTypes.acceptedCall:
-					if (response.encounterUrl) {
-						setEncounterUrl(response.encounterUrl);
-						navigate("/doctor/consultation");
-					}
-					break;
-				case CallTypes.missedCall:
-					handleClose();
-					break;
-			}
-		},
-		[startCall, endCall, setIsCalling, handleClose, navigate],
-	);
+      switch (response.action) {
+        case CallTypes.startCall:
+          if (response.incomingCall) {
+            setIsCalling(true);
+          }
 
-	useEffect(() => {
-		if (!client?.connected || !user?.id) return;
+          break;
+        case CallTypes.declineCall:
+          endCall();
+          setIsCalling(false);
+          break;
+        case CallTypes.acceptedCall:
+          if (response.encounterUrl) {
+            setEncounterUrl(response.encounterUrl);
+            navigate("/doctor/consultation");
+          }
+          break;
+        case CallTypes.missedCall:
+          handleClose();
+          break;
+      }
+    },
+    [startCall, endCall, setIsCalling, handleClose, navigate],
+  );
 
-		// Unsubscribe from previous subscriptions if they exist
-		if (subscriptionsRef.current) {
-			const { doctor, patient } = subscriptionsRef.current;
-			client.unsubscribe(doctor);
-			client.unsubscribe(patient);
-		}
+  useEffect(() => {
+    if (!client?.connected || !user?.id) return;
 
-		const doctorTopic = `/topic/doctor-${user.id}`;
-		const patientTopic = `/topic/patient-${user.id}`;
+    // Unsubscribe from previous subscriptions if they exist
+    if (subscriptionsRef.current) {
+      const { doctor, patient } = subscriptionsRef.current;
+      client.unsubscribe(doctor);
+      client.unsubscribe(patient);
+    }
 
-		const doctorSubscription = client.subscribe(doctorTopic, (message) => {
-			try {
-				const response = JSON.parse(message.body) as StartCallResponse;
-				handleDoctorMessage(response);
-			} catch (error) {
-				console.error("Error parsing doctor message:", error);
-			}
-		});
+    const doctorTopic = `/topic/doctor-${user.id}`;
+    const patientTopic = `/topic/patient-${user.id}`;
 
-		const patientSubscription = client.subscribe(patientTopic, (message) => {
-			try {
-				const response = JSON.parse(message.body) as StartCallResponse;
-				handlePatientMessage(response);
-			} catch (error) {
-				console.error("Error parsing patient message:", error);
-			}
-		});
+    const doctorSubscription = client.subscribe(doctorTopic, (message) => {
+      try {
+        const response = JSON.parse(message.body) as StartCallResponse;
 
-		// Store subscription IDs for cleanup
-		subscriptionsRef.current = {
-			doctor: doctorSubscription.id,
-			patient: patientSubscription.id,
-		};
+        handleDoctorMessage(response);
+      } catch (error) {
+        console.error("Error parsing doctor message:", error);
+      }
+    });
 
-		// Cleanup function
-		return () => {
-			if (client?.connected && subscriptionsRef.current) {
-				const { doctor, patient } = subscriptionsRef.current;
-				client.unsubscribe(doctor);
-				client.unsubscribe(patient);
-				subscriptionsRef.current = null;
-			}
-		};
-	}, [client, user?.id, handleDoctorMessage, handlePatientMessage]);
+    const patientSubscription = client.subscribe(patientTopic, (message) => {
+      try {
+        const response = JSON.parse(message.body) as StartCallResponse;
+        handlePatientMessage(response);
+      } catch (error) {
+        console.error("Error parsing patient message:", error);
+      }
+    });
 
-	return <IncomeCall />;
+    // Store subscription IDs for cleanup
+    subscriptionsRef.current = {
+      doctor: doctorSubscription.id,
+      patient: patientSubscription.id,
+    };
+
+    // Cleanup function
+    return () => {
+      if (client?.connected && subscriptionsRef.current) {
+        const { doctor, patient } = subscriptionsRef.current;
+        client.unsubscribe(doctor);
+        client.unsubscribe(patient);
+        subscriptionsRef.current = null;
+      }
+    };
+  }, [client, user?.id, handleDoctorMessage, handlePatientMessage]);
+
+  return <IncomeCall />;
 }

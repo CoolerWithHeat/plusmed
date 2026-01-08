@@ -57,4 +57,18 @@ export class VerifyOtpService {
 			mutationFn: (params: IVerifyOtpParams) => VerifyOtpService.resetOtp(params),
 		});
 	}
+
+	public static async GetConfirmCode(number: string) {
+		const response = await apiConfig.get("/common/getOtp2", {
+			params: { number },
+		});
+		return response.data;
+	}
+
+	public useGetConfirmCode() {
+		return useMutation({
+			mutationKey: ["get-confirm-code"],
+			mutationFn: (number: string) => VerifyOtpService.GetConfirmCode(number),
+		});
+	}
 }

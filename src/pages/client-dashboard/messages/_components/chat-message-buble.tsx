@@ -27,7 +27,6 @@ import { Textarea } from "@/components/ui/textarea"; // Assuming you have a Text
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { cn } from "@/lib/utils";
 import { useMessangerStore } from "@/stores/messanger-store";
-import { useMessengerStore } from "@/stores/messenger-store";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
 
@@ -93,7 +92,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
 			}
 		};
 
-		const { setStatus } = useMessengerStore();
+		const { setStatus } = useMessangerStore();
 
 		const handleReply = useCallback(() => {
 			setReplyMessage(message);

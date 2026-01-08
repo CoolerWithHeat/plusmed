@@ -10,10 +10,11 @@ import { MessagesService } from "@/services/_authenticated/messages";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { useStompSocket } from "../../../hooks/socket/use-general-socket";
+import { useAuthStore } from "../../../stores/auth-store";
+import { useMessangerStore } from "../../../stores/messanger-store";
 
 const { useGetChatList } = new MessagesService();
-
-/* -------------------- Skeleton -------------------- */
 
 function ConversationSkeleton() {
   return (
@@ -27,34 +28,34 @@ function ConversationSkeleton() {
   );
 }
 
-/* -------------------- PAGE -------------------- */
-
 export default function MessagesPage() {
   const { t } = useTranslation();
   const { addQueryParams } = useQueryParamUtils();
 
   const [searchParams] = useSearchParams();
+  const { client } = useStompSocket();
   const doctorIdFromUrl = searchParams.get("doctorId");
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const subscriptionRef = useRef<any>(null);
 
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
   >(doctorIdFromUrl);
   const [isOpenChatList, setOpenChatList] = useState(false);
 
-  /* -------------------- CHAT LIST QUERY -------------------- */
-
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useGetChatList({ size: 15 });
+
+  const {
+    auth: { user },
+  } = useAuthStore();
 
   const conversations = useMemo(() => {
     if (!data?.pages) return [];
     return data.pages.flatMap((page) => page.data.object);
   }, [data]);
-
-  /* -------------------- SELECTED CHAT -------------------- */
 
   const selectedChat = useMemo<ConversationItem | null>(() => {
     if (!activeConversationId) return null;
@@ -63,7 +64,7 @@ export default function MessagesPage() {
     );
   }, [activeConversationId, conversations]);
 
-  /* -------------------- URL → STATE -------------------- */
+  const { setMessages, setStatus } = useMessangerStore();
 
   useEffect(() => {
     if (!doctorIdFromUrl) return;
@@ -75,18 +76,14 @@ export default function MessagesPage() {
     }
   }, [doctorIdFromUrl, conversations]);
 
-  /* -------------------- SELECT CONVERSATION -------------------- */
-
   const onSelectConversation = useCallback(
     (conversation: ConversationItem) => {
       const id = String(conversation.id);
       setActiveConversationId(id);
       addQueryParams({ doctorId: id });
     },
-    [addQueryParams]
+    [addQueryParams],
   );
-
-  /* -------------------- INFINITE SCROLL -------------------- */
 
   useEffect(() => {
     if (!loadMoreRef.current || !containerRef.current || !hasNextPage) return;
@@ -100,7 +97,7 @@ export default function MessagesPage() {
       {
         root: containerRef.current,
         rootMargin: "120px",
-      }
+      },
     );
 
     observer.observe(loadMoreRef.current);
@@ -108,19 +105,51 @@ export default function MessagesPage() {
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-  /* -------------------- RENDER -------------------- */
+  console.log(selectedChat);
+
+  useEffect(() => {
+    if (!client?.connected || !user?.id || !selectedChat) return;
+
+    subscriptionRef.current?.unsubscribe();
+
+    const subscription = client.subscribe(
+      `/topic/message/list/${user.id}/${selectedChat.id}`,
+      (msg) => {
+        console.log("msg");
+
+        const payload = JSON.parse(msg.body);
+        setMessages(payload.object || []);
+      },
+    );
+
+    subscriptionRef.current = subscription;
+
+    // initial fetch
+    client.publish({
+      destination: "/message/list",
+      body: JSON.stringify({
+        toUserId: selectedChat.id,
+        page: 1,
+        size: 100,
+        type: selectedChat.type,
+      }),
+    });
+
+    return () => {
+      subscription.unsubscribe();
+      setStatus("GET");
+    };
+  }, [client, user?.id, selectedChat]);
 
   return (
     <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
-      {/* ---------------- CHAT LIST ---------------- */}
       <div
         ref={containerRef}
         className={cn(
           "w-full md:max-w-96 h-full overflow-y-auto transition-all",
-          isOpenChatList ? "max-w-full" : "max-w-0"
+          isOpenChatList ? "max-w-full" : "max-w-0",
         )}
       >
-        {/* INITIAL LOADING */}
         {isLoading && conversations.length === 0 && (
           <div className="space-y-2 p-4">
             <Tabs value="all">
@@ -137,7 +166,6 @@ export default function MessagesPage() {
           </div>
         )}
 
-        {/* CONVERSATIONS */}
         {conversations.length > 0 && (
           <div>
             <ConversationList
@@ -148,10 +176,8 @@ export default function MessagesPage() {
               setOpenChatList={() => setOpenChatList((p) => !p)}
             />
 
-            {/* LOAD MORE TRIGGER */}
             <div ref={loadMoreRef} />
 
-            {/* INFINITE LOADING */}
             {isFetchingNextPage && (
               <div className="p-2 space-y-2">
                 <ConversationSkeleton />
@@ -169,7 +195,6 @@ export default function MessagesPage() {
         )}
       </div>
 
-      {/* ---------------- CHAT AREA ---------------- */}
       <div className="flex-1 min-w-0 h-full">
         {selectedChat ? (
           <ChatArea

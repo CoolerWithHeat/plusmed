@@ -98,8 +98,8 @@ const Specialists = () => {
         queryParams.consultation === "online"
           ? true
           : queryParams.consultation === "offline"
-          ? false
-          : null,
+            ? false
+            : null,
       minFee: queryParams.priceFrom
         ? Number(queryParams.priceFrom.toString().replace(/,/g, ""))
         : 0,
@@ -115,7 +115,7 @@ const Specialists = () => {
       page: Number(page),
       speciality:
         queryParams.profession && queryParams.profession.trim() !== ""
-          ? [queryParams.profession]
+          ? [decodeURIComponent(queryParams.profession)]
           : [],
     }),
     [debouncedSearchQuery, queryParams, page, take, today]
@@ -123,7 +123,7 @@ const Specialists = () => {
 
   useEffect(() => {
     mutateAsync(fetchParams);
-  }, [fetchParams]);
+  }, [fetchParams, mutateAsync]);
 
   function onValueChange(value: string) {
     const params: Record<string, string | undefined> = {};
@@ -353,15 +353,15 @@ const Specialists = () => {
             <EmptyPlaceholder.Title>
               {searchQuery
                 ? t("landing-parts.specialists.no-doctors-search") ||
-                  "Hech qanday shifokor topilmadi"
+                "Hech qanday shifokor topilmadi"
                 : t("landing-parts.specialists.no-doctors")}
             </EmptyPlaceholder.Title>
             <EmptyPlaceholder.Description>
               {searchQuery
                 ? t(
-                    "landing-parts.specialists.no-doctors-search-description"
-                  ) ||
-                  `${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
+                  "landing-parts.specialists.no-doctors-search-description"
+                ) ||
+                `${searchQuery} uchun hech qanday natija topilmadi. Boshqa so'rov bilan urinib ko'ring.`
                 : t("landing-parts.specialists.no-doctors-description")}
             </EmptyPlaceholder.Description>
             {searchQuery && (

@@ -65,8 +65,6 @@ export default function LoginPage() {
 			}
 
 			if (checkPhoneNumberRes.isPatient) {
-				console.log(otpTimeToken);
-
 				const result = await patientLoginMutation(
 					{
 						mobileNumber: values.mobileNumber,

@@ -26,3 +26,7 @@ export enum MessageCallEnums {
 export enum ChatActionsEnum {
 	DELETED = "DELETED",
 }
+
+export enum ChatLimit {
+	limit = 3,
+}
