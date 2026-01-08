@@ -23,7 +23,7 @@ const Specialists = () => {
   }
 
   function onCardClick(card: ISpecialities) {
-    navigate(`/specialists?profession=${card?.code}`);
+    navigate(`/specialists?profession=${encodeURIComponent(card?.code)}`);
   }
 
   return (

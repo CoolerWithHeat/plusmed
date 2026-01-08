@@ -13,8 +13,6 @@ import { ConversationList } from "./_components/conversation-list";
 
 const { useGetChatList } = new MessagesService();
 
-/* -------------------- Skeleton -------------------- */
-
 function ConversationSkeleton() {
   return (
     <Card className="flex flex-row items-center gap-3 p-3">
@@ -26,7 +24,6 @@ function ConversationSkeleton() {
     </Card>
   );
 }
-
 
 export default function MessagesPage() {
   const { t } = useTranslation();
@@ -43,7 +40,6 @@ export default function MessagesPage() {
   >(doctorIdFromUrl);
   const [isOpenChatList, setOpenChatList] = useState(false);
 
-
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useGetChatList({ size: 15 });
 
@@ -52,14 +48,12 @@ export default function MessagesPage() {
     return data.pages.flatMap((page) => page.data.object);
   }, [data]);
 
-
   const selectedChat = useMemo<ConversationItem | null>(() => {
     if (!activeConversationId) return null;
     return (
       conversations.find((c) => String(c.id) === activeConversationId) || null
     );
   }, [activeConversationId, conversations]);
-
 
   useEffect(() => {
     if (!doctorIdFromUrl) return;
@@ -71,7 +65,6 @@ export default function MessagesPage() {
     }
   }, [doctorIdFromUrl, conversations]);
 
-
   const onSelectConversation = useCallback(
     (conversation: ConversationItem) => {
       const id = String(conversation.id);
@@ -80,7 +73,6 @@ export default function MessagesPage() {
     },
     [addQueryParams]
   );
-
 
   useEffect(() => {
     if (!loadMoreRef.current || !containerRef.current || !hasNextPage) return;
@@ -101,7 +93,6 @@ export default function MessagesPage() {
 
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
-
 
   return (
     <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
