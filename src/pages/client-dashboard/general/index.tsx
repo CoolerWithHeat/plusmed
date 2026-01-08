@@ -13,16 +13,39 @@ import GeneralStats from "./_components/general-stats";
 import UserDialogram from "./_components/user-diogram";
 import { DoctorGeneral } from "./_doctor";
 import { PatientGeneral } from "./_patient";
+import { AuthCheck } from "../../../services/auth/check";
+import { useEffect } from "react";
 
 const { useGetAllSpecialities } = new SpecialitiesAPI();
+const { useRegistrationPatient } = new AuthCheck();
 
 export default function GeneralDashboardStats() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const { user } = useAuthStore().auth;
+  const { user, setUser } = useAuthStore().auth;
+  const { mutateAsync, data } = useRegistrationPatient();
 
   const { data: specialties, isLoading } = useGetAllSpecialities();
+
+  useEffect(() => {
+    if (data) {
+      setUser({
+        ...user,
+        id: data?.id,
+      });
+    }
+  }, [data]);
+
+  useEffect(() => {
+    if (!user) return;
+    mutateAsync({
+      fullName: user?.fullName as string,
+      mobileNumber: user?.mobileNumber as string,
+    });
+  }, []);
+
+  console.log(data);
 
   return (
     <PageWrapper className="space-y-6 dark:bg-background dark:p-3 rounded-lg">
