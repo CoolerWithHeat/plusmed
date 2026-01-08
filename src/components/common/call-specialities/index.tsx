@@ -63,7 +63,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [currentCardSlide, setCurrentCardSlide] = useState(0);
   const [readyStatus, setReadyStatus] = useState(false);
-  const { client } = useStompSocket();
+  const { client, connected } = useStompSocket();
   const { isCalling } = useCallStartStore();
   const [card, setCard] = useState<CreditCard | null>(null);
   const {
@@ -81,7 +81,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
   );
 
   const handleDoctorAvailability = (response: DoctorAvailabilityResponse) => {
-    if (!response || !response.readyToCall) {
+    if (!response || !response.readyToCall || !client?.connected) {
       setReadyStatus(false);
       return;
     }
@@ -124,8 +124,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 
   const consultationPrice = specialties
     ? `1 ${t(
-        "landing-parts.doctor-profile.minute"
-      )} / ${specialties?.fee?.toLocaleString()} UZS`
+      "landing-parts.doctor-profile.minute"
+    )} / ${specialties?.fee?.toLocaleString()} UZS`
     : `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 
   const handleCallClick = () => {
@@ -151,6 +151,9 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
   };
 
   function onStartCall() {
+    if (!client?.connected) return;
+    console.log("connected");
+
     const content = JSON.stringify({
       action: CallTypes.startCall,
       patientId: Number.parseInt(`${user?.id}`),
@@ -159,6 +162,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
       instantWithdrawal: readyStatus,
       type: CallProviders.DOCTOR_TO_DOCTOR,
     });
+    console.log(content);
 
     client?.publish({
       destination: "/instantencounter",
@@ -188,7 +192,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 
   // Subscribe to WebSocket for call responses
   useEffect(() => {
-    if (!user || !user.role || !client?.connected) {
+    if (!user || !user.role || !connected || !client) {
       return;
     }
 
@@ -208,7 +212,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
     return () => {
       subscription?.unsubscribe();
     };
-  }, [client, client?.connected, user]);
+  }, [client, connected, user]);
 
   function onTopUp(e: MouseEvent<HTMLButtonElement>) {
     e.stopPropagation();
@@ -442,9 +446,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
                                         aria-label="Copy card number"
                                       >
                                         <Copy
-                                          className={`h-4 w-4 cursor-pointer ${
-                                            isCopied ? "text-white" : ""
-                                          }`}
+                                          className={`h-4 w-4 cursor-pointer ${isCopied ? "text-white" : ""
+                                            }`}
                                         />
                                       </button>
                                     )}

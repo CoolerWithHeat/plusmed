@@ -29,7 +29,10 @@ type CheckPhoneNumberParams = Partial<ILoginParams>;
 export class AuthService {
 	public static async patientLogin(data: ILoginParams): Promise<LoginResponse> {
 		const url = "/v2/auth/login";
-		const response = await apiConfig.post<LoginResponse>(url, data);
+		const response = await apiConfig.post<LoginResponse>(url, {
+			...data,
+			platform: "WEB",
+		});
 		return response.data;
 	}
 
@@ -60,7 +63,10 @@ export class AuthService {
 
 	public static async doctorLogin(params: ILoginParams) {
 		const url = "/v2/auth/loginDoctor";
-		const response = await apiConfig.post<LoginResponse>(url, params);
+		const response = await apiConfig.post<LoginResponse>(url, {
+			...params,
+			platform: "WEB",
+		});
 		return response.data;
 	}
 

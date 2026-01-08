@@ -96,7 +96,7 @@ export function TopUpDialog({
 		if (data.paymentMethod === paymentMethods.transfer) {
 			toast.info(
 				t("payment.transfer.manualInfo") ||
-					"Please transfer the amount manually using the card details above",
+				"Please transfer the amount manually using the card details above",
 			);
 			return;
 		}
