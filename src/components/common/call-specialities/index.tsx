@@ -76,8 +76,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 
   const doctorLanguages = LANGUAGES.filter((lang) =>
     specialties?.consultationLanguages?.some((docLang) =>
-      lang.value.toLowerCase().startsWith(docLang.toLowerCase())
-    )
+      lang.value.toLowerCase().startsWith(docLang.toLowerCase()),
+    ),
   );
 
   const handleDoctorAvailability = (response: DoctorAvailabilityResponse) => {
@@ -124,8 +124,8 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 
   const consultationPrice = specialties
     ? `1 ${t(
-      "landing-parts.doctor-profile.minute"
-    )} / ${specialties?.fee?.toLocaleString()} UZS`
+        "landing-parts.doctor-profile.minute",
+      )} / ${specialties?.fee?.toLocaleString()} UZS`
     : `1 ${t("landing-parts.doctor-profile.minute")} / 0 UZS`;
 
   const handleCallClick = () => {
@@ -142,17 +142,16 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
         onError: (err) => {
           if (err instanceof AxiosError) {
             toast.error(
-              err.response?.data.message || t("errors.something_went_wrong")
+              err.response?.data.message || t("errors.something_went_wrong"),
             );
           }
         },
-      }
+      },
     );
   };
 
   function onStartCall() {
     if (!client?.connected) return;
-    console.log("connected");
 
     const content = JSON.stringify({
       action: CallTypes.startCall,
@@ -160,9 +159,11 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
       doctorId: specialties.id as number,
       cardId: card?.id,
       instantWithdrawal: readyStatus,
-      type: CallProviders.DOCTOR_TO_DOCTOR,
+      type:
+        user?.role === "doctor"
+          ? CallProviders.DOCTOR_TO_DOCTOR
+          : CallProviders.PATIENT_TO_DOCTOR,
     });
-    console.log(content);
 
     client?.publish({
       destination: "/instantencounter",
@@ -355,16 +356,20 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
             <div className="px-5 py-3 text-center text-sm text-gray-600 dark:text-gray-400">
               {t(
                 "landing-parts.doctor-profile.doctor-busy",
-                "Right now doctor is consulting the patient, please call later"
+                "Right now doctor is consulting the patient, please call later",
               )}
             </div>
           )}
 
           <div className="p-4">
             {isLoading ? (
-              <div>
+              <Carousel
+                setApi={setCarouselApi}
+                className="w-full"
+                opts={{ align: "start" }}
+              >
                 <ChatCardCarouselSkeleton />
-              </div>
+              </Carousel>
             ) : (
               <Carousel
                 setApi={setCarouselApi}
@@ -380,7 +385,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
                           key={cardItem.id}
                           className={cn(
                             "relative group max-w-xl",
-                            !cardItem.verify && "cursor-pointer"
+                            !cardItem.verify && "cursor-pointer",
                           )}
                           onClick={(e) => {
                             // if card is not verified, open verify card dialog
@@ -412,7 +417,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
                                     type="button"
                                     onClick={(e) =>
                                       onTopUp(
-                                        e as MouseEvent<HTMLButtonElement>
+                                        e as MouseEvent<HTMLButtonElement>,
                                       )
                                     }
                                     className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
@@ -439,15 +444,16 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
                                           e.stopPropagation();
                                           copyToClipboard(
                                             cardItem.number.replace(/\s/g, ""),
-                                            t("creditCards.cardNumberCopied")
+                                            t("creditCards.cardNumberCopied"),
                                           );
                                         }}
                                         className="hover:opacity-70 transition-opacity active:scale-95"
                                         aria-label="Copy card number"
                                       >
                                         <Copy
-                                          className={`h-4 w-4 cursor-pointer ${isCopied ? "text-white" : ""
-                                            }`}
+                                          className={`h-4 w-4 cursor-pointer ${
+                                            isCopied ? "text-white" : ""
+                                          }`}
                                         />
                                       </button>
                                     )}
@@ -492,7 +498,7 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
                   "w-2.5 h-2.5 rounded-full transition-all",
                   currentCardSlide === index
                     ? "bg-primary w-5"
-                    : "bg-gray-300 dark:bg-gray-600"
+                    : "bg-gray-300 dark:bg-gray-600",
                 )}
               />
             ))}
@@ -534,7 +540,7 @@ function ChatCardCarouselSkeleton() {
         <div
           className={cn(
             "w-full aspect-[358/184] rounded-3xl overflow-hidden",
-            "bg-gray-200 dark:bg-gray-800"
+            "bg-gray-200 dark:bg-gray-800",
           )}
         />
 

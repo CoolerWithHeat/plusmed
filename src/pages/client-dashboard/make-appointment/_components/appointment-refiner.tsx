@@ -13,7 +13,9 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { AppointmentStatus } from "../_enums/appointment-status";
 
-const getStatusIcon = (status: string) => {
+export const getStatusIcon = (status?: AppointmentStatus) => {
+	if (!status) return null;
+
 	switch (status) {
 		case AppointmentStatus.PENDING:
 			return <Clock className="w-4 h-4" />;
@@ -24,15 +26,37 @@ const getStatusIcon = (status: string) => {
 		case AppointmentStatus.CANCELED:
 			return <Ban className="w-4 h-4" />;
 		case AppointmentStatus.COMPLETE:
+		case AppointmentStatus.COMPLETED:
+		case AppointmentStatus.END_CALL:
 			return <CheckCircle className="w-4 h-4" />;
 		default:
 			return null;
 	}
 };
 
+export const getStatusBadgeClass = (status?: AppointmentStatus) => {
+	switch (status) {
+		case AppointmentStatus.COMPLETE:
+		case AppointmentStatus.COMPLETED:
+		case AppointmentStatus.END_CALL:
+			return "bg-green-100 text-green-800";
+
+		case AppointmentStatus.CANCELED:
+		case AppointmentStatus.REJECTED:
+			return "bg-red-100 text-red-800";
+
+		case AppointmentStatus.PENDING:
+		case AppointmentStatus.APPROVED:
+			return "bg-yellow-100 text-yellow-800";
+
+		default:
+			return "bg-gray-100 text-gray-600";
+	}
+};
+
 export interface TabConfig {
 	label: string;
-	value: string;
+	value: AppointmentStatus;
 }
 
 const useTabConfigs = (t: TFunction): TabConfig[] => {
@@ -64,9 +88,9 @@ const useTabConfigs = (t: TFunction): TabConfig[] => {
 };
 
 interface AppointmentRefinerProps {
-	selectedTab?: string;
-	defaultTab?: string;
-	onTabChange?: (tabValue: string) => void;
+	selectedTab?: AppointmentStatus;
+	defaultTab?: AppointmentStatus;
+	onTabChange?: (tabValue: AppointmentStatus) => void;
 }
 
 const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({
@@ -78,12 +102,15 @@ const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({
 	const tabConfigs = useTabConfigs(t);
 	const isMobile = useIsMobile();
 
-	const [activeTab, setActiveTab] = useState<string>(
-		selectedTab || defaultTab || tabConfigs[0]?.value || "",
+	const [activeTab, setActiveTab] = useState<AppointmentStatus>(
+		selectedTab || defaultTab || tabConfigs[0]?.value,
 	);
 
 	const tabsContainerRef = useRef<HTMLDivElement>(null);
-	const tabButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+	const tabButtonRefs = useRef<
+		Partial<Record<AppointmentStatus, HTMLButtonElement | null>>
+	>({});
+
 	const [activeTabIndicatorStyle, setActiveTabIndicatorStyle] = useState({
 		width: 0,
 		left: 0,
@@ -122,7 +149,7 @@ const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({
 		}
 	}, [activeTab, tabConfigs, isMobile]);
 
-	const handleTabClick = (tabValue: string) => {
+	const handleTabClick = (tabValue: AppointmentStatus) => {
 		setActiveTab(tabValue);
 		onTabChange?.(tabValue);
 	};
@@ -130,7 +157,10 @@ const AppointmentRefiner: React.FC<AppointmentRefinerProps> = ({
 	if (isMobile) {
 		return (
 			<div className="space-y-4">
-				<Select value={activeTab} onValueChange={handleTabClick}>
+				<Select
+					value={activeTab}
+					onValueChange={(v) => handleTabClick(v as AppointmentStatus)}
+				>
 					<SelectTrigger className="w-full">
 						<SelectValue placeholder="Select appointment status" />
 					</SelectTrigger>

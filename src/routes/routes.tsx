@@ -441,7 +441,7 @@ export const applicationRoutes: RouteConfig[] = [
   {
     path: "/dashboard/appointment",
     element: <MakeAppointmentPage />,
-    roles: ["doctor", "admin"],
+    roles: ["patient", "doctor", "admin"],
     requiresAuth: true,
     layout: "dashboard",
   },

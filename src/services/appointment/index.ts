@@ -28,7 +28,6 @@ export class AppointmentApi {
 
 		return response?.data;
 	}
-
 	public useGetPatientAppointment() {
 		return useMutation({
 			mutationKey: ["patient-appointment"],

@@ -1,3 +1,4 @@
+// UserDialogram.tsx
 import { useTranslation } from "react-i18next";
 import AccessibilityIcon from "@/components/icons/accessibility";
 import BmiIcon from "@/components/icons/bmi";
@@ -68,15 +69,15 @@ export default function UserDialogram({
 	const iconTextColorClasses = isCompact ? "text-[#000D24]" : "text-primary";
 
 	return (
-		<div className="flex flex-row justify-between gap-6">
+		<div className="flex flex-wrap justify-center gap-3 md:gap-4 lg:gap-6">
 			{/* Height */}
-			<div className="flex flex-col items-center">
+			<div className="flex flex-col items-center min-w-[70px] md:min-w-[80px]">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
+					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<RuleIcon className={iconTextColorClasses} />
+					<RuleIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
 				</div>
-				<span className={`font-semibold text-base ${textColorClasses}`}>
+				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{formatValue(userInfo?.height, UserEnumMensurements.height)}
 				</span>
 				<p className={`text-xs ${labelColorClasses}`}>
@@ -85,13 +86,13 @@ export default function UserDialogram({
 			</div>
 
 			{/* Weight */}
-			<div className="flex flex-col items-center">
+			<div className="flex flex-col items-center min-w-[70px] md:min-w-[80px]">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
+					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<ScaleIcon className={iconTextColorClasses} />
+					<ScaleIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
 				</div>
-				<span className={`font-semibold text-base ${textColorClasses}`}>
+				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{formatValue(userInfo?.weight, UserEnumMensurements.weight)}
 				</span>
 				<p className={`text-xs ${labelColorClasses}`}>
@@ -100,30 +101,30 @@ export default function UserDialogram({
 			</div>
 
 			{/* BMI - only show when not compact */}
-			<div className="flex flex-col items-center">
+			<div className="flex flex-col items-center min-w-[70px] md:min-w-[80px]">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
+					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<BmiIcon className={iconTextColorClasses} />
+					<BmiIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
 				</div>
-				<span className={`font-semibold text-base ${textColorClasses}`}>
+				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{bmiValue || "-"}
 				</span>
 				{bmiCategory && (
-					<span className={`text-xs ${labelColorClasses}`}>
+					<span className={`text-xs ${labelColorClasses} text-center`}>
 						{t(`dashboard.general.bmi.${bmiCategory}`)}
 					</span>
 				)}
 			</div>
 
 			{/* Heart Rate */}
-			<div className="flex flex-col items-center">
+			<div className="flex flex-col items-center min-w-[70px] md:min-w-[80px]">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
+					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<CardiogramIcon className={iconTextColorClasses} />
+					<CardiogramIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
 				</div>
-				<span className={`font-semibold text-base ${textColorClasses}`}>
+				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{userInfo?.heartRate || "-"}
 				</span>
 				<p className={`text-xs ${labelColorClasses}`}>
@@ -132,13 +133,13 @@ export default function UserDialogram({
 			</div>
 
 			{/* Blood Pressure */}
-			<div className="flex flex-col items-center text-center">
+			<div className="flex flex-col items-center min-w-[70px] md:min-w-[80px]">
 				<div
-					className={`h-14 w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
+					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<AccessibilityIcon className={iconTextColorClasses} />
+					<AccessibilityIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
 				</div>
-				<span className={`font-semibold text-base ${textColorClasses}`}>
+				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{userInfo?.bloodPressure || "-"}
 				</span>
 				<p className={`text-xs ${labelColorClasses}`}>

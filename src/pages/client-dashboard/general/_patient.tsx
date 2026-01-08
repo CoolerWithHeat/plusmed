@@ -14,15 +14,44 @@ import type { IPatient } from "@/types/_authenticated/patient";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import DoctorCarousel from "./_components/leader-doctors-section";
 import { PatientAppointmentCard } from "./_components/patient-appointment-card";
+import { AuthCheck } from "@/services/auth/check";
+import { useAuthStore } from "@/stores/auth-store";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
   new DoctorsAPI();
 const { useGetPatientAppointment } = new AppointmentApi();
+const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
+  // from in don't touch ---------------------------------------
+  const {
+    auth: { user, setUser },
+  } = useAuthStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
+
+  const { mutateAsync: registerPatient, data: patientInfo } =
+    useRegistrationPatient();
+
+  useEffect(() => {
+    if (patientInfo) {
+      setUser({
+        ...user,
+        id: patientInfo?.id,
+      });
+    }
+  }, [patientInfo]);
+
+  useEffect(() => {
+    if (!user) return;
+    registerPatient({
+      fullName: user?.fullName as string,
+      mobileNumber: user?.mobileNumber as string,
+    });
+  }, []);
+
+  // to here ---------------------------------------------
 
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [appointments, setAppointments] = useState<IPatient[]>([]);

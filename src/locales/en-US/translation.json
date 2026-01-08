@@ -710,7 +710,7 @@
 						"title": "OFFER for medical professionals of Uzbekistan",
 						"purpose": "For processing personal data to conclude a cooperation agreement...",
 						"legalStatus": "This document is an offer made by the PLUSMED system...",
-						"companyInfo": "TeleDoctor LLC...",
+						"companyInfo": "UNITX LLC...",
 						"publicationInfo": "Familiarization is done by publishing on the website www.plusmed.uz",
 						"lawReference": "The agreement is developed according to the Law of the Republic of Uzbekistan 'On Personal Data'.",
 						"acceptanceDefinition": "Registration and provision of data is considered full and unconditional acceptance."
@@ -780,8 +780,8 @@
 				"introduction": {
 					"readCarefully": "Please carefully read the text of this offer. If you disagree with any provision, you are advised to refrain from using the services offered in the PlusMed system.",
 					"agreementTitle": "Agreement for paid use of PlusMed service to receive advisory medical services — PUBLIC OFFER",
-					"legalStatus": "This document is a public offer with appropriate legal force, regulating the rules for using the PlusMed service, represented by TeleDoctor LLC, addressed to an unlimited number of persons, regarding the intention to conclude an Agreement for the provision of advisory medical services through the PlusMed service under the conditions described below.",
-					"parties": "The parties to the Agreement are TeleDoctor LLC and an individual seeking consultation/direction/conclusion for health problem resolution, either in their own interests or in the interests of a third party (hereinafter 'Patient').",
+					"legalStatus": "This document is a public offer with appropriate legal force, regulating the rules for using the PlusMed service, represented by UNITX LLC, addressed to an unlimited number of persons, regarding the intention to conclude an Agreement for the provision of advisory medical services through the PlusMed service under the conditions described below.",
+					"parties": "The parties to the Agreement are UNITX LLC and an individual seeking consultation/direction/conclusion for health problem resolution, either in their own interests or in the interests of a third party (hereinafter 'Patient').",
 					"publication": "User familiarization with the offer is carried out by posting the current version on the Website at: www.plusmed.uz",
 					"acceptance": "Full and unconditional acceptance of the terms of this Offer is considered to be the User's actions: registration on the Website, marking consent to the terms of this offer including the company's privacy policy. In case of consultation with a specialist — prepayment for PlusMed Services.",
 					"conclusion": "The Agreement is considered concluded if the parties have reached agreement on all essential terms of the contract. The Agreement is concluded with each user in case of applying for PlusMed Services."
@@ -826,7 +826,7 @@
 				},
 				"pricing": {
 					"title": "5. Cost and Payment Procedure",
-					"cost": "The cost of services is indicated for each doctor in their profile. Payment is made cashless to the account of TeleDoctor LLC. The service is considered paid after funds are credited."
+					"cost": "The cost of services is indicated for each doctor in their profile. Payment is made cashless to the account of UNITX LLC. The service is considered paid after funds are credited."
 				},
 				"rightsAndDuties": {
 					"title": "6. Rights and Obligations of the Parties",
@@ -854,9 +854,9 @@
 			},
 			"privacyPolicy": {
 				"breadcrumb": "Privacy Policy",
-				"title": "PRIVACY POLICY OF TELEDOCTOR LLC",
+				"title": "PRIVACY POLICY OF UNITX LLC",
 				"intro": {
-					"paragraph1": "This Privacy Policy establishes the specifics of the procedure for collecting and processing data of individuals - users of the internet platform and mobile application \"PLUSMED\" (hereinafter - the Application) and the Website www.plusmed.uz (hereinafter - the Website) of TeleDoctor LLC (hereinafter - the Operator).",
+					"paragraph1": "This Privacy Policy establishes the specifics of the procedure for collecting and processing data of individuals - users of the internet platform and mobile application \"PLUSMED\" (hereinafter - the Application) and the Website www.plusmed.uz (hereinafter - the Website) of UNITX LLC (hereinafter - the Operator).",
 					"paragraph2": "This document (the \"Policy\") is an integral part of the Public Offer for the use of the Service/Website. This Policy applies exclusively to information that was obtained by the Operator as a result of users' use of the Service/Website.",
 					"paragraph3": "When using the Service/Website, the user fully accepts the terms of this Policy and expresses their voluntary consent to the processing of personal data as described below in this Policy. If the User disagrees with this Policy, the user has the right to refuse to use the Service/Website.",
 					"paragraph4": "The Operator of the Service/Website has the right to unilaterally make changes to this Policy, informing the user about this by publishing the specified changes in the Application or in the information messages (notifications) of the Application no later than 30 days."
@@ -1118,6 +1118,7 @@
 			"specialties-title": "Doctor Specialties",
 			"doctors": "Doctors",
 			"no-doctors": "No doctors found",
+			"no-doctors-description":"You don't have any doctors yet or no doctors match your search criteria",
 			"loading": "Loading..."
 		},
 		"symptom": {
@@ -1844,7 +1845,7 @@
 				"value": "Monday-Friday, 09:00-18:00"
 			},
 			"company": {
-				"title": "Information about \"TeleDoctor\" LLC",
+				"title": "Information about \"UNITX\" LLC",
 				"account": "Account: 20208 000 0 05400719 001",
 				"bank": "Bank: \"Milliy bank\" Olmazor branch",
 				"mfo-inn": "MFO: 00876 INN: 308561903",
@@ -1853,7 +1854,7 @@
 		}
 	},
 	"errors": {
-		"browser-check-support":{
+		"browser-check-support": {
 			"browser_not_support_media": "Your browser does not support media devices.",
 			"browser_not_support_getUserMedia": "Browser does not support getUserMedia API.",
 			"no_audio_or_video_input_devices": "No audio or video input devices found.",
@@ -1885,7 +1886,7 @@
 			"description": "The website is currently in maintenance mode. Please try again later.",
 			"learnMore": "Learn more"
 		},
-		"general":{
+		"general": {
 			"title": "Something went wrong",
 			"description": "Something went wrong. Please try again or contact support.",
 			"goBack": "Go back",
