@@ -30,7 +30,6 @@ export const SpecialistFilterPanel = ({
 
 	const { mutateAsync } = useFetchDoctorsByFilter();
 
-	// Memoize today to avoid recreating on every render
 	const today = useMemo(() => new Date(), []);
 
 	const selectedProfession = queryParams.profession || "";
