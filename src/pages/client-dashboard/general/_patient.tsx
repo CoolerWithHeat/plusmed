@@ -7,7 +7,6 @@ import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import DoctorCarousel from "./_components/leader-doctors-section";
-import PatientsSection from "./_components/patients-sections";
 import { SettingsService } from "@/services/_authenticated/settings";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
@@ -78,17 +77,6 @@ export const PatientGeneral = () => {
 					setSelectedTimeSlot={setSelectedTimeSlot}
 				/>
 			</div>
-			{data?.totalSize ? (
-				<div className="space-y-4">
-					<h2 className="text-xl font-semibold font-montserrat">
-						{t("navigationLinks.my-patients")}
-					</h2>
-					<PatientsSection
-						data={data.appointmentResponses}
-						isLoading={isLoadingLeaders}
-					/>
-				</div>
-			) : null}
 
 			{myDoctors?.data?.length > 0 && (
 				<div className="space-y-4">
