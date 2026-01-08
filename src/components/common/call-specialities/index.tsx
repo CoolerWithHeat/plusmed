@@ -363,9 +363,13 @@ export default function CallSpecialties({ specialties, dialogValues }: Props) {
 
           <div className="p-4">
             {isLoading ? (
-              <div>
+              <Carousel
+                setApi={setCarouselApi}
+                className="w-full"
+                opts={{ align: "start" }}
+              >
                 <ChatCardCarouselSkeleton />
-              </div>
+              </Carousel>
             ) : (
               <Carousel
                 setApi={setCarouselApi}

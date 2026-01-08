@@ -8,14 +8,21 @@ import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import DoctorCarousel from "./_components/leader-doctors-section";
 import PatientsSection from "./_components/patients-sections";
+import { SettingsService } from "@/services/_authenticated/settings";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
 	new DoctorsAPI();
 const { useGetPatientAppointment } = new AppointmentApi();
+const { useUpdatePatientInfo } = new SettingsService();
 
 export const PatientGeneral = () => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
+
+	const { data: patientInfo, mutateAsync: PatientInformationMutation } = useUpdatePatientInfo()
+	useEffect(() => {
+		PatientInformationMutation({})
+	}, [])
 
 	const {
 		data: favoriteDoctors,

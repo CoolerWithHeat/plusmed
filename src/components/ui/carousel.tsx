@@ -33,6 +33,7 @@ const CarouselContext = React.createContext<CarouselContextProps | null>(null);
 
 function useCarousel() {
 	const context = React.useContext(CarouselContext);
+	console.log(context);
 
 	if (!context) {
 		throw new Error("useCarousel must be used within a <Carousel />");

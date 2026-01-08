@@ -72,7 +72,7 @@ export class SettingsService {
 	}
 
 	public static async updatePatientInfo(
-		data: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
+		data?: Partial<UpdateUserChangeParams & { vitals?: IVitals }>,
 	) {
 		const response = await apiConfig.post(
 			"/patient/getOrUpdatePatientInformation",
