@@ -25,6 +25,8 @@ export default function GeneralStats() {
 	} = useAuthStore();
 	const isDoctor = user?.role === "doctor";
 
+	console.log(user);
+
 	const { data: doctorProfile } = useGetDoctorProfile(isDoctor);
 	const [doctorStatus, setDoctorStatus] = useState(user?.isOnline || false);
 
@@ -64,6 +66,7 @@ export default function GeneralStats() {
 		if (doctorProfile) {
 			setUser({
 				...user,
+				id: user?.id,
 				balance: doctorProfile?.data?.balance ?? 0,
 				isOnline: doctorProfile?.data?.isOnline ?? false,
 				sharedUserCount: doctorProfile?.data?.sharedUserCount ?? 0,
@@ -74,6 +77,7 @@ export default function GeneralStats() {
 
 			saveUserInfo({
 				...user,
+				id: user?.id,
 				mobileNumber: loginInfo?.mobileNumber,
 				balance: doctorProfile?.data?.balance ?? 0,
 				isOnline: doctorProfile?.data?.isOnline ?? false,
@@ -97,7 +101,7 @@ export default function GeneralStats() {
 				/>
 			</h2>
 
-			<p className="text-gray-300 font-montserrat">ID: {user?.id}</p>
+			{user?.id && <p className="text-gray-300 font-montserrat">ID: {user?.id}</p>}
 
 			{user?.mobileNumber && (
 				<Link to={`tel:${user?.mobileNumber}`} className="font-montserrat">
