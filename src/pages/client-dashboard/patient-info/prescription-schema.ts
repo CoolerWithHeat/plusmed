@@ -8,6 +8,12 @@ export enum DurationTypeEnum {
 	Year = "year",
 }
 
+export enum PeriodicityEnum {
+	EveryDay = "1",
+	EveryOtherDay = "2",
+	Every3Days = "3",
+}
+
 export function prescriptionSchema(t: TFunction) {
 	return z.object({
 		drugName: z
@@ -31,6 +37,7 @@ export function prescriptionSchema(t: TFunction) {
 		durationType: z.nativeEnum(DurationTypeEnum, {
 			message: t("dashboard.prescriptions.errors.duration-type-required"),
 		}),
+		periodicity: z.nativeEnum(PeriodicityEnum),
 		intakeTimes: z
 			.array(
 				z

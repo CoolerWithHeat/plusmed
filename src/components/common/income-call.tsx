@@ -1,4 +1,4 @@
-import { PhoneIcon, VideoIcon, X } from "lucide-react";
+import { PhoneIcon, VideoIcon} from "lucide-react";
 import { type MouseEvent, useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -192,96 +192,79 @@ export default function IncomeCall() {
   // Only render when isCalling is true
   if (!isCalling) return null;
 
-  return (
-    <div
-      ref={modalRef}
-      className="fixed z-50 bg-background border border-border shadow-2xl rounded-xl overflow-hidden w-[320px] will-change-transform"
-      style={{
-        top: 0,
-        left: 0,
-        pointerEvents: "auto",
-      }}
-      onMouseDown={handleMouseDown}
-    >
-      {/* Header - Draggable area */}
-      <div
-        data-draggable
-        className={cn(
-          "bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between select-none",
-          dragState.current.isDragging
-            ? "cursor-grabbing active:cursor-grabbing"
-            : "cursor-grab"
-        )}
-      >
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center">
-            <VideoIcon className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="font-medium">{t("Video Call")}</h3>
-            <p className="text-sm text-primary-foreground/80">
-              {t("Incoming Call")}
-            </p>
-          </div>
-        </div>
+	return (
+		<div
+			ref={modalRef}
+			className="fixed z-50 bg-background border border-border shadow-2xl rounded-xl overflow-hidden w-[320px] will-change-transform"
+			style={{
+				top: 0,
+				left: 0,
+				pointerEvents: "auto",
+			}}
+			onMouseDown={handleMouseDown}
+		>
+			{/* Header - Draggable area */}
+			<div
+				data-draggable
+				className={cn(
+					"bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between select-none",
+					dragState.current.isDragging
+						? "cursor-grabbing active:cursor-grabbing"
+						: "cursor-grab",
+				)}
+			>
+				<div className="flex items-center gap-3">
+					<div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center">
+						<VideoIcon className="h-5 w-5" />
+					</div>
+					<div>
+						<h3 className="font-medium">{t("call.video-call")}</h3>
+						<p className="text-sm text-primary-foreground/80">{t("call.incoming-call")}</p>
+					</div>
+				</div>
+			</div>
 
-        {/* Close Button */}
-        <Button
-          onClick={handleEndCall}
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 rounded-full hover:bg-primary-foreground/20 text-primary-foreground shrink-0 transition-colors"
-          aria-label={t("Close")}
-        >
-          <X className="h-5 w-5" />
-        </Button>
-      </div>
+			{/* Call Content */}
+			<div className="p-4 bg-muted/50">
+				<div className="text-center mb-6">
+					<h4 className="text-lg font-semibold">
+						{currentCall?.callerName || t("call.unknownDoctor")}
+					</h4>
+					<p className="text-sm text-muted-foreground mt-1">
+						{`${isValidPhoneNumber(currentCall?.mobileNumber as string) ? formatPhoneNumberIntl(currentCall?.mobileNumber as string) : currentCall?.mobileNumber}`}
+					</p>
+				</div>
 
-      {/* Call Content */}
-      <div className="p-4 bg-muted/50">
-        <div className="text-center mb-6">
-          <h4 className="text-lg font-semibold">
-            {currentCall?.callerName || "Doctor"}
-          </h4>
-          <p className="text-sm text-muted-foreground mt-1">
-            {`${
-              isValidPhoneNumber(currentCall?.mobileNumber as string)
-                ? formatPhoneNumberIntl(currentCall?.mobileNumber as string)
-                : currentCall?.mobileNumber
-            }`}
-          </p>
-        </div>
+				{/* Call Controls */}
+				<div className="flex flex-col gap-4">
+					{/* Main Call Button */}
+					<div className="flex justify-center gap-4">
+						<Button
+							onClick={handleEndCall}
+							className="h-14 w-14 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 transition-transform"
+							size="icon"
+						>
+							<PhoneIcon className="h-6 w-6 rotate-135" />
+							<span className="sr-only">{t("call.decline")}</span>
+						</Button>
 
-        {/* Call Controls */}
-        <div className="flex flex-col gap-4">
-          {/* Main Call Button */}
-          <div className="flex justify-center gap-4">
-            <Button
-              onClick={handleEndCall}
-              className="h-14 w-14 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 transition-transform"
-              size="icon"
-            >
-              <PhoneIcon className="h-6 w-6 rotate-180" />
-              <span className="sr-only">{t("Decline")}</span>
-            </Button>
+						<Button
+							onClick={handleAcceptCall}
+							className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
+							size="icon"
+						>
+							<PhoneIcon className="h-6 w-6" />
+							<span className="sr-only">{t("call.accept")}</span>
+						</Button>
+					</div>
+				</div>
 
-            <Button
-              onClick={handleAcceptCall}
-              className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
-              size="icon"
-            >
-              <PhoneIcon className="h-6 w-6" />
-              <span className="sr-only">{t("Accept")}</span>
-            </Button>
-          </div>
-        </div>
-
-        {/* Additional Info */}
-        <div className="mt-6 text-center text-xs text-muted-foreground">
-          <p>{t("Drag the header to move this window")}</p>
-          <p>{t("Click the buttons to accept or decline the call")}</p>
-        </div>
-      </div>
-    </div>
-  );
+				{/* Additional Info */}
+				<div className="mt-6 text-center text-xs text-muted-foreground">
+					<p>{t("call.dragHeaderToMove")}</p>
+					<p>{t("call.clickXButtonToCancelCall")}</p>
+				</div>
+			</div>
+		</div>
+	);
 }

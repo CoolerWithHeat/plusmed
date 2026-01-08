@@ -12,6 +12,8 @@ import CreatePrescriptionStepTwo from "./create-prescription-step-two";
 interface Props {
 	open: boolean;
 	onClose: () => void;
+	patientId: number;
+	appointmentId?: number | null;
 }
 
 type BaseData = {
@@ -19,7 +21,12 @@ type BaseData = {
 	diagnosis: string;
 };
 
-export default function CreatePrescriptionDialog({ open, onClose }: Props) {
+export default function CreatePrescriptionDialog({
+	open,
+	onClose,
+	patientId,
+	appointmentId,
+}: Props) {
 	const [step, setStep] = useState<1 | 2>(1);
 	const [baseData, setBaseData] = useState<BaseData | undefined>(undefined);
 
@@ -70,6 +77,8 @@ export default function CreatePrescriptionDialog({ open, onClose }: Props) {
 				{step === 2 && baseData && (
 					<CreatePrescriptionStepTwo
 						baseData={baseData}
+						patientId={patientId}
+						appointmentId={appointmentId}
 						onBack={handleBackFromStepTwo}
 						onClose={handleCancel}
 					/>

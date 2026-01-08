@@ -12,6 +12,7 @@ import { cn } from "../../lib/utils";
 import type { Doctor } from "../../types/doctor";
 import { Button } from "../ui/button";
 import { useCallStartStore } from "./call-specialities/call-store";
+import { useTranslation } from "react-i18next";
 
 interface Props {
   doctorInfo: Doctor;
@@ -22,9 +23,9 @@ interface Props {
 export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
   const modalRef = useRef<HTMLDivElement>(null);
   const [callStarted, setCallStarted] = useState(false);
-  const { setIsCalling, endCall, currentCall, isCalling } = useCallStartStore();
+  const { currentCall, isCalling } = useCallStartStore();
 
-  console.log(doctorInfo, "doctorInfo in call popup");
+  const {t} = useTranslation()
 
   const dragState = useRef({
     isDragging: false,
@@ -130,114 +131,107 @@ export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
       body: content,
     });
 
-    endCall();
-    setIsCalling(false);
+    onClose();
   };
 
-  useEffect(() => {
-    if (!isCalling) {
-      setCallStarted(false);
-    }
-  }, [isCalling]);
+	return (
+		<div
+			ref={modalRef}
+			className="fixed z-50 bg-background border border-border shadow-2xl rounded-xl overflow-hidden w-[320px] will-change-transform"
+			style={{
+				top: 0,
+				left: 0,
+				pointerEvents: "auto",
+			}}
+			onMouseDown={handleMouseDown}
+		>
+			{/* Header - Draggable area */}
+			<div
+				data-draggable
+				className={cn(
+					"bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between select-none",
+					dragState.current.isDragging
+						? "cursor-grabbing active:cursor-grabbing"
+						: "cursor-grab",
+				)}
+			>
+				<div className="flex items-center gap-3">
+					<div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center">
+						<VideoIcon className="h-5 w-5" />
+					</div>
+					<div>
+						<h3 className="font-medium">{t("call.startCall")}</h3>
+						<p className="text-sm text-primary-foreground/80">
+							{callStarted && t("call.connected")}
+						</p>
+					</div>
+				</div>
+				<Button
+					variant="ghost"
+					size="icon"
+					className="h-8 w-8 hover:bg-primary-foreground/20"
+					onClick={onClose}
+				>
+					<XIcon className="h-4 w-4" />
+					<span className="sr-only">{t("call.close")}</span>
+				</Button>
+			</div>
 
-  return (
-    <div
-      ref={modalRef}
-      className="fixed z-50 bg-background border border-border shadow-2xl rounded-xl overflow-hidden w-[320px] will-change-transform"
-      style={{
-        top: 0,
-        left: 0,
-        pointerEvents: "auto",
-      }}
-      onMouseDown={handleMouseDown}
-    >
-      {/* Header - Draggable area */}
-      <div
-        data-draggable
-        className={cn(
-          "bg-primary text-primary-foreground px-4 py-3 flex items-center justify-between select-none",
-          dragState.current.isDragging
-            ? "cursor-grabbing active:cursor-grabbing"
-            : "cursor-grab"
-        )}
-      >
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-primary-foreground/20 flex items-center justify-center">
-            <VideoIcon className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="font-medium">Video Call</h3>
-            <p className="text-sm text-primary-foreground/80">
-              {callStarted && "Connected"}
-            </p>
-          </div>
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8 hover:bg-primary-foreground/20"
-          onClick={onClose}
-        >
-          <XIcon className="h-4 w-4" />
-          <span className="sr-only">Close</span>
-        </Button>
-      </div>
+			{/* Call Content */}
+			<div className="p-4 bg-muted/50">
+				<div className="text-center mb-6">
+					<div className="w-20 h-20 rounded-full bg-primary/10 mx-auto mb-3 flex items-center justify-center">
+						<img
+							src={doctorImage}
+							alt={doctorInfo?.fullName}
+							className="w-20 h-25 rounded-xl object-cover flex-shrink-0 shadow-sm"
+						/>
+					</div>
+					<h4 className="text-lg font-semibold">
+						{doctorInfo.fullName || t("call.unknownDoctor")}
+					</h4>
+					<p className="text-sm text-muted-foreground mt-1">
+						{doctorInfo.speciality?.[0] || t("call.generalPractitioner")}
+					</p>
+					{!callStarted && (
+						<p className="text-sm text-muted-foreground mt-2">
+							{t("call.readyToStartVideoCall")}
+						</p>
+					)}
+				</div>
 
-      {/* Call Content */}
-      <div className="p-4 bg-muted/50">
-        <div className="text-center mb-6">
-          <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto mb-3 flex items-center justify-center">
-            <img
-              src={doctorImage}
-              alt={doctorInfo?.fullName}
-              className="w-20 h-25 rounded-xl object-cover flex-shrink-0 shadow-sm"
-            />
-          </div>
-          <h4 className="text-lg font-semibold">
-            {doctorInfo.fullName || "Doctor"}
-          </h4>
-          <p className="text-sm text-muted-foreground mt-1">
-            {doctorInfo.speciality?.[0] || "General Physician"}
-          </p>
-          {!callStarted && (
-            <p className="text-sm text-muted-foreground mt-2">
-              Ready to start video call
-            </p>
-          )}
-        </div>
+				{/* Call Controls */}
+				<div className="flex flex-col gap-4">
+					{/* Main Call Button */}
+					<div className="flex justify-center">
+						{!callStarted && !currentCall && !isCalling ? (
+							<Button
+								onClick={handleStartCall}
+								className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
+								size="icon"
+							>
+								<PhoneIcon className="h-6 w-6" />
+								<span className="sr-only">{t("call.startCall")}</span>
+							</Button>
+						) : (
+							<Button
+								onClick={handleEndCall}
+								className="h-14 w-14 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 transition-transform"
+								size="icon"
+							>
+								<PhoneIcon className="h-6 w-6 rotate-135" />
+								<span className="sr-only">{t("call.endCall")}</span>
+							</Button>
+						)}
+					</div>
+				</div>
 
-        {/* Call Controls */}
-        <div className="flex flex-col gap-4">
-          {/* Main Call Button */}
-          <div className="flex justify-center">
-            {!callStarted && !currentCall && !isCalling ? (
-              <Button
-                onClick={handleStartCall}
-                className="h-14 w-14 rounded-full bg-green-500 hover:bg-green-600 active:scale-95 transition-transform"
-                size="icon"
-              >
-                <PhoneIcon className="h-6 w-6" />
-                <span className="sr-only">Start Call</span>
-              </Button>
-            ) : (
-              <Button
-                onClick={handleEndCall}
-                className="h-14 w-14 rounded-full bg-red-500 hover:bg-red-600 active:scale-95 transition-transform"
-                size="icon"
-              >
-                <PhoneIcon className="h-6 w-6 rotate-135" />
-                <span className="sr-only">End Call</span>
-              </Button>
-            )}
-          </div>
-        </div>
-
-        {/* Additional Info */}
-        <div className="mt-6 text-center text-xs text-muted-foreground">
-          <p>Drag the header to move this window</p>
-          <p>Click the X button to cancel the call</p>
-        </div>
-      </div>
-    </div>
-  );
+				{/* Additional Info */}
+				<div className="mt-6 text-center text-xs text-muted-foreground">
+					<p>{t("call.dragHeaderToMove")}</p>
+					<p>{t("call.clickXButtonToCancelCall")}</p>
+				</div>
+			</div>
+		</div>
+	);
 }

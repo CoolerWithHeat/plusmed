@@ -1,10 +1,12 @@
 // src/pages/client-dashboard/patient-info/_components/create-prescription-step-two.tsx
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { format } from "date-fns";
 import { useEffect, useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
+import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Button, Form } from "@/components";
+import { toast } from "sonner";
+import { Button } from "@/components";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,9 +19,17 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { GroupTimePicker } from "@/components/ui/time-picker/time-picker";
 import { cn } from "@/lib/utils";
+import { PrescriptionsApi } from "@/services/prescriptions";
+import type {
+	CreatePrescriptionRequest,
+	DrugPrescription,
+	DrugTakeTime,
+	EditPrescriptionRequest,
+} from "@/types/_authenticated/prescriptions";
 import { formatDateLocal } from "@/utils/date-format";
 import {
 	DurationTypeEnum,
+	PeriodicityEnum,
 	type PrescriptionFormData,
 	prescriptionSchema,
 } from "../prescription-schema";
@@ -27,10 +37,14 @@ import { DrugSearchInput } from "./drug-search-input";
 
 export default function CreatePrescriptionStepTwo({
 	baseData,
+	patientId,
+	appointmentId,
 	onBack,
 	onClose,
 }: {
 	baseData: any;
+	patientId: number;
+	appointmentId?: number | null;
 	onBack: () => void;
 	onClose: () => void;
 }) {
@@ -49,6 +63,7 @@ export default function CreatePrescriptionStepTwo({
 			startDate: undefined,
 			duration: "",
 			durationType: DurationTypeEnum.Day,
+			periodicity: PeriodicityEnum.EveryDay,
 			intakeTimes: [],
 			additionalNote: "",
 		},
@@ -65,6 +80,14 @@ export default function CreatePrescriptionStepTwo({
 	const frequency = useWatch({ control, name: "frequency" });
 	const intakeTimes = useWatch({ control, name: "intakeTimes" });
 	const selectedDrug = useWatch({ control, name: "drugName" });
+
+	const { mutateAsync: createPrescription, isPending: isCreatingPrescription } =
+		new PrescriptionsApi().useCreatePrescription();
+
+	const { mutateAsync: editPrescription, isPending: isEditingPrescription } =
+		new PrescriptionsApi().useEditPrescription();
+
+	const isPending = isCreatingPrescription || isEditingPrescription;
 
 	// Auto-populate intake times based on frequency
 	useEffect(() => {
@@ -105,10 +128,89 @@ export default function CreatePrescriptionStepTwo({
 		onBack();
 	};
 
-	const onSubmit = (data: PrescriptionFormData) => {
-		console.log("Prescription data:", { ...baseData, ...data });
-		// Handle submission logic here
-		onClose();
+	/**
+	 * Transforms form data to DrugPrescription format for API
+	 */
+	const transformFormDataToDrugPrescription = (
+		data: PrescriptionFormData,
+	): DrugPrescription => {
+		// Calculate course duration based on duration type
+		let courseDurationInDays = 0;
+		const durationValue = Number.parseInt(data.duration, 10);
+
+		switch (data.durationType) {
+			case DurationTypeEnum.Day:
+				courseDurationInDays = durationValue;
+				break;
+			case DurationTypeEnum.Week:
+				courseDurationInDays = durationValue * 7;
+				break;
+			case DurationTypeEnum.Month:
+				courseDurationInDays = durationValue * 30;
+				break;
+			case DurationTypeEnum.Year:
+				courseDurationInDays = durationValue * 365;
+				break;
+		}
+
+		// Transform intake times to DrugTakeTime format
+		const take_times: DrugTakeTime[] = data.intakeTimes.map((time) => ({
+			take_time: time,
+			drug_dose: Number.parseFloat(data.dosage),
+			dose_unit: data.unit,
+		}));
+
+		// Format start date to ISO string
+		const start_date = format(data.startDate, "yyyy-MM-dd'T'HH:mm:ss");
+
+		return {
+			drug_name: data.drugName,
+			start_date,
+			take_times,
+			course_duration: courseDurationInDays,
+			number_of_take_times: data.intakeTimes.length,
+			take_periodicity: Number.parseInt(data.periodicity, 10),
+		};
+	};
+
+	const onSubmit = async (data: PrescriptionFormData) => {
+		try {
+			// Step 1: Create the prescription (plan)
+			const createRequest: CreatePrescriptionRequest = {
+				appointmentId: appointmentId || null,
+				patientId,
+				plan: baseData.diagnosis,
+			};
+			console.log(data);
+			
+			const createResponse = await createPrescription(createRequest);
+
+			// ApiResponse wraps the data in an 'object' property
+			const prescriptionData = (createResponse as any)?.object || createResponse?.data;
+
+			if (!prescriptionData?.id) {
+				throw new Error("Failed to create prescription");
+			}
+
+			const prescriptionId = prescriptionData.id;
+
+			// Step 2: Add drug prescriptions to the created prescription
+			const drugPrescription = transformFormDataToDrugPrescription(data);
+
+			const editRequest: EditPrescriptionRequest = {
+				appointmentId: appointmentId || null,
+				appointmentPrescriptionId: prescriptionId,
+				drugPrescriptions: drugPrescription,
+			};
+
+			await editPrescription(editRequest);
+
+			toast.success(t("dashboard.prescriptions.save_success") || "Prescription created successfully");
+			onClose();
+		} catch (error) {
+			console.error("Error creating prescription:", error);
+			toast.error(t("dashboard.prescriptions.save_error") || "Failed to create prescription");
+		}
 	};
 
 	const handleDrugSelect = (drugName: string) => {
@@ -116,7 +218,7 @@ export default function CreatePrescriptionStepTwo({
 	};
 
 	return (
-		<Form {...form}>
+		<FormProvider {...form}>
 			<form
 				onSubmit={handleSubmit(onSubmit)}
 				className="space-y-6 overflow-auto max-h-[80vh] pr-2 py-6"
@@ -148,15 +250,10 @@ export default function CreatePrescriptionStepTwo({
 						{t("dashboard.prescriptions.drug-name")}
 					</label>
 					<DrugSearchInput
-						control={control}
 						onDrugSelect={handleDrugSelect}
 						selectedDrug={selectedDrug}
-						isPending={false}
-						error={errors.drugName}
+						isPending={isPending}
 					/>
-					{errors.drugName && (
-						<p className="text-sm text-red-500">{errors.drugName.message}</p>
-					)}
 				</div>
 
 				{/* Dosage */}
@@ -177,6 +274,7 @@ export default function CreatePrescriptionStepTwo({
 										className="rounded-lg py-6"
 										type="number"
 										placeholder={t("dashboard.prescriptions.dosage-placeholder")}
+										disabled={isPending}
 									/>
 								)}
 							/>
@@ -188,7 +286,7 @@ export default function CreatePrescriptionStepTwo({
 							control={control}
 							name="unit"
 							render={({ field }) => (
-								<Select value={field.value} onValueChange={field.onChange}>
+								<Select value={field.value} onValueChange={field.onChange} disabled={isPending}>
 									<SelectTrigger className="w-36 rounded-lg py-6">
 										<SelectValue placeholder="mg" />
 									</SelectTrigger>
@@ -211,7 +309,7 @@ export default function CreatePrescriptionStepTwo({
 						control={control}
 						name="frequency"
 						render={({ field }) => (
-							<Select value={field.value} onValueChange={field.onChange}>
+							<Select value={field.value} onValueChange={field.onChange} disabled={isPending}>
 								<SelectTrigger className="w-full px-4 py-6 rounded-xl border border-gray-200 bg-white text-sm">
 									<SelectValue
 										placeholder={t("dashboard.prescriptions.frequency-placeholder")}
@@ -242,11 +340,12 @@ export default function CreatePrescriptionStepTwo({
 						name="startDate"
 						render={({ field }) => (
 							<DatePicker
-								className="w-full py-6 rounded-xl"
+								className="w-full rounded-xl"
 								selected={field.value}
 								onSelect={(date) => field.onChange(date || undefined)}
 								placeholderText={t("dashboard.prescriptions.start-date-placeholder")}
 								variant="secondary"
+								disabled={isPending}
 							/>
 						)}
 					/>
@@ -272,6 +371,7 @@ export default function CreatePrescriptionStepTwo({
 										min={1}
 										className="rounded-xl py-6"
 										placeholder={t("dashboard.prescriptions.duration-placeholder")}
+										disabled={isPending}
 									/>
 								)}
 							/>
@@ -283,7 +383,7 @@ export default function CreatePrescriptionStepTwo({
 							control={control}
 							name="durationType"
 							render={({ field }) => (
-								<Select value={field.value} onValueChange={field.onChange}>
+								<Select value={field.value} onValueChange={field.onChange} disabled={isPending}>
 									<SelectTrigger className="w-[140px] rounded-xl py-6">
 										<SelectValue placeholder={t("dashboard.prescriptions.day")} />
 									</SelectTrigger>
@@ -326,7 +426,7 @@ export default function CreatePrescriptionStepTwo({
 													setDate={(newTime) => {
 														field.onChange(newTime || "00:00");
 													}}
-												/>
+													/>
 											)}
 										/>
 									</div>
@@ -348,13 +448,6 @@ export default function CreatePrescriptionStepTwo({
 					)}
 				</div>
 
-				<Button
-					type="button"
-					className="w-full bg-red-600 hover:bg-red-700 rounded-xl py-6"
-				>
-					{t("dashboard.prescriptions.add-new")}
-				</Button>
-
 				{/* Additional Note */}
 				<div className="space-y-2">
 					<label className="text-sm font-medium">
@@ -368,6 +461,8 @@ export default function CreatePrescriptionStepTwo({
 								{...field}
 								className="rounded-xl min-h-[100px]"
 								placeholder={t("dashboard.prescriptions.diagnosis-placeholder")}
+								resize="none"
+								disabled={isPending}
 							/>
 						)}
 					/>
@@ -376,18 +471,22 @@ export default function CreatePrescriptionStepTwo({
 				<Button
 					type="submit"
 					className="w-full bg-red-600 hover:bg-red-700 rounded-xl py-6"
+					disabled={isPending}
 				>
-					{t("dashboard.prescriptions.create")}
+					{isPending
+						? t("common.processing")
+						: t("dashboard.prescriptions.create")}
 				</Button>
 
 				<button
 					type="button"
 					onClick={handleBackClick}
 					className="w-full text-center text-sm text-muted-foreground"
+					disabled={isPending}
 				>
 					{t("common.back")}
 				</button>
 			</form>
-		</Form>
+		</FormProvider>
 	);
 }

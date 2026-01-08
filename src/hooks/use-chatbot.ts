@@ -7,6 +7,7 @@ import {
 	WEB_ASSISTANT_ID,
 } from "@/services/_authenticated/chatbot";
 import { useAuthStore } from "@/stores/auth-store";
+import { useTranslation } from "react-i18next";
 
 interface UseChatbotReturn {
 	messages: ChatbotMessage[];
@@ -20,6 +21,7 @@ interface UseChatbotReturn {
 }
 
 export function useChatbot(): UseChatbotReturn {
+	const {t} = useTranslation("errors.browser-check-support");
 	const { client, connected, publish, subscribe } = useStompSocket();
 	const {
 		auth: { user },
@@ -72,7 +74,7 @@ export function useChatbot(): UseChatbotReturn {
 					setTotalPages(response.data.totalPages || 1);
 				}
 			} catch (err) {
-				console.error("Failed to load chatbot messages:", err);
+				console.error(t("failed_to_load_chatbot_messages"), err);
 				setError(err as Error);
 			} finally {
 				setIsLoading(false);
@@ -90,7 +92,7 @@ export function useChatbot(): UseChatbotReturn {
 	const sendMessage = useCallback(
 		(message: string) => {
 			if (!message.trim() || !userId || !connected || !client) {
-				console.warn("Cannot send message: not connected or missing data");
+				console.warn(t("cannot_send_message"));
 				return;
 			}
 
@@ -118,7 +120,7 @@ export function useChatbot(): UseChatbotReturn {
 
 				setMessages((prev) => [optimisticMessage, ...prev]);
 			} catch (err) {
-				console.error("Failed to send message:", err);
+				console.error(t("failed_to_send_message"), err);
 				setError(err as Error);
 			} finally {
 				setIsSending(false);
@@ -173,14 +175,14 @@ export function useChatbot(): UseChatbotReturn {
 							}
 						}
 					} catch (parseError) {
-						console.error("Failed to parse chatbot message:", parseError);
+						console.error(t("failed_to_parse_chatbot_message"), parseError);
 					}
 				},
 			);
 
 			subscriptionRef.current = subscription || null;
 		} catch (err) {
-			console.error("Failed to subscribe to chatbot messages:", err);
+			console.error(t("failed_to_subscribe_to_chatbot_messages"), err);
 			setError(err as Error);
 		}
 
