@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiConfig } from "@/services/axios";
 import type { UserInfo } from "@/types/auth-user";
 
@@ -55,6 +55,18 @@ export class VerifyOtpService {
 		return useMutation({
 			mutationKey: ["reset-otp"],
 			mutationFn: (params: IVerifyOtpParams) => VerifyOtpService.resetOtp(params),
+		});
+	}
+
+	public static async GetConfirmCode(params: { number: string }) {
+		const response = await apiConfig.get("/common/getOtp2", { params });
+		return response.data;
+	}
+
+	public useGetConfirmCode(params: { number: string }) {
+		return useQuery({
+			queryKey: ["get-confirm-code", params],
+			queryFn: () => VerifyOtpService.GetConfirmCode(params),
 		});
 	}
 }

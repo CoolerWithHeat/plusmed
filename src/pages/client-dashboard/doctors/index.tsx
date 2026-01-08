@@ -46,8 +46,8 @@ export default function DoctorsPage() {
         queryParams.consultation === "online"
           ? true
           : queryParams.consultation === "offline"
-          ? false
-          : null,
+            ? false
+            : null,
       minFee: 0,
       maxFee: null,
       experience: 0,

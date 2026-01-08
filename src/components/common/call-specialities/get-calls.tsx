@@ -27,9 +27,11 @@ export default function GetDoctorCalls() {
 	const handleDoctorMessage = useCallback(
 		(response: StartCallResponse) => {
 			startCall(response);
+			console.log(response);
 
 			switch (response.action) {
 				case CallTypes.startCall:
+					console.log(response.action);
 					if (response.incomingCall) {
 						setIsCalling(true);
 					}
@@ -51,12 +53,15 @@ export default function GetDoctorCalls() {
 	const handlePatientMessage = useCallback(
 		(response: StartCallResponse) => {
 			startCall(response);
+			console.log(response);
 
 			switch (response.action) {
 				case CallTypes.startCall:
+					console.log(response.action);
 					if (response.incomingCall) {
 						setIsCalling(true);
 					}
+
 					break;
 				case CallTypes.declineCall:
 					endCall();
@@ -77,6 +82,8 @@ export default function GetDoctorCalls() {
 	);
 
 	useEffect(() => {
+		console.log(client?.connected, user?.id);
+
 		if (!client?.connected || !user?.id) return;
 
 		// Unsubscribe from previous subscriptions if they exist
@@ -92,6 +99,8 @@ export default function GetDoctorCalls() {
 		const doctorSubscription = client.subscribe(doctorTopic, (message) => {
 			try {
 				const response = JSON.parse(message.body) as StartCallResponse;
+				console.log(response);
+
 				handleDoctorMessage(response);
 			} catch (error) {
 				console.error("Error parsing doctor message:", error);
