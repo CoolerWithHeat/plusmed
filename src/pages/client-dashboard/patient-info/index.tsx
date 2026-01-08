@@ -36,11 +36,12 @@ const PatientInfo = () => {
 	const { copyToClipboard } = useClipboard();
 	const { resolvedTheme } = useTheme();
 
+
 	const [prescriptionOpen, setPrescriptionOpen] = useState(false);
 
 	const { data: patient, isLoading } =
 		new PatientsService().useFetchPatientProfile(Number(patientId));
-
+	
 	const handleShare = () => {
 		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
 		copyToClipboard(fullUrl, "landing-parts.doctor-profile.link-copied");
@@ -117,9 +118,11 @@ const PatientInfo = () => {
 								<div className="space-y-2 flex flex-col justify-center">
 									<h2 className="text-2xl font-semibold">{patient.fullName}</h2>
 
+									<span>ID: {patient.id}</span>
 									<span>{birthDate}</span>
 									<span>{formatPhoneNumberIntl(mobileNumber)}</span>
 									{patient?.email && <span>{patient.email}</span>}
+
 									<div className="flex mb-8 gap-2 justify-start">
 										<Badge className="flex items-center gap-2 w-40 bg-vibe-pure-pink text-primary hover:bg-vibe-pure-pink px-6 py-2 rounded-lg border-0 [&>svg]:size-6">
 											{patient.gender === "1" ? <Mars size={20} /> : <Venus size={20} />}
@@ -177,7 +180,7 @@ const PatientInfo = () => {
 							{t("dashboard.myPatients.prescriptions")}
 						</h2>
 
-						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+						<div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
 							<NewPrescriptionCard
 								onClick={() => {
 									setPrescriptionOpen(true);

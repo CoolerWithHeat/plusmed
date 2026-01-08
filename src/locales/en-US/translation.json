@@ -1117,6 +1117,7 @@
 			"specialties-title": "Doctor Specialties",
 			"doctors": "Doctors",
 			"no-doctors": "No doctors found",
+			"no-doctors-description":"You don't have any doctors yet or no doctors match your search criteria",
 			"loading": "Loading..."
 		},
 		"symptom": {
