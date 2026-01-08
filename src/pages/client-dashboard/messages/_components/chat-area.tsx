@@ -14,6 +14,7 @@ import { groupMessagesByDate } from "../helper/group-messages-by-date";
 import { ChatActions } from "./chat-actions";
 import { ChatInput } from "./chat-input";
 import { MessageBubble } from "./chat-message-buble";
+import { useAuthStore } from "@/stores/auth-store";
 
 interface ChatAreaProps {
 	conversationItem: ConversationItem;
@@ -30,6 +31,8 @@ export function ChatArea({
 	const bottomRef = useRef<HTMLDivElement | null>(null);
 	const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
 
+	const { auth: { user } } = useAuthStore()
+
 	const confirm = useConfirm();
 	const { client, connected } = useStompSocket();
 
@@ -41,14 +44,37 @@ export function ChatArea({
 		clearReplyMessage,
 		updateMessage,
 		setReplyId,
+		status,
+		setMessages,
 	} = useMessangerStore();
 
-	const initials =
-		conversationItem.name
-			?.split(" ")
-			.map((n) => n[0])
-			.join("")
-			.slice(0, 2) || "??";
+	const subscriptionRef = useRef<any>(null);
+
+	useEffect(() => {
+		if (!client?.connected || !conversationItem?.id || !conversationItem) return;
+		// unsubscribe old 
+		subscriptionRef.current?.unsubscribe();
+		// subscribe new 
+		const subscription = client.subscribe(`/topic/message/list/${user?.id}/${conversationItem.id}`,
+			(msg) => {
+				const payload = JSON.parse(msg.body); setMessages(payload.object || []);
+			},
+		);
+		subscriptionRef.current = subscription;
+		// initial fetch 
+		client.publish({
+			destination: "/message/list", body: JSON.stringify({ toUserId: conversationItem.id, page: 1, size: 200, type: conversationItem.type, }),
+		});
+		return () => {
+			subscription.unsubscribe(); setStatus("GET");
+		};
+	}, [client, conversationItem, status, user]);
+
+	const initials = conversationItem.name
+		?.split(" ")
+		.map((n) => n[0])
+		.join("")
+		.slice(0, 2) || "??";
 
 	// Helper function to format time
 	const formatMessageTime = useCallback((dateString: string) => {
@@ -184,17 +210,18 @@ export function ChatArea({
 		});
 	};
 
-	const onScrollToExactlyMessage = ({ chatId }: { chatId: number }) => {
+	const onScrollToExactlyMessage = useCallback(({ chatId }: { chatId: number }) => {
 		const el = messageRef.current[chatId];
 
 		if (!el) return;
+		setReplyId(null);
 
 		el.scrollIntoView({
 			behavior: "smooth",
 			block: "start",
 		});
 		setReplyId(chatId);
-	};
+	}, [setReplyId])
 
 	return (
 		<div className="flex flex-col h-full bg-background">
