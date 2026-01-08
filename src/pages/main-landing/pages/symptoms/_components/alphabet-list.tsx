@@ -1,5 +1,4 @@
 import { MenuSquareIcon } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { SymptomsService } from "@/services/symptoms";
 import { AlphabetListSkeleton } from "./symptoms-skeleton";
@@ -20,7 +19,6 @@ const AlphabetList = ({
 	selectedSymbol,
 	setSelectedSymbol,
 }: AlphabetListProps) => {
-	const { t } = useTranslation();
 	const location = useLocation();
 
 	const { data: alphabet, isLoading } =

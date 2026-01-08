@@ -24,7 +24,7 @@ interface SidebarProps {
 const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 	const sideRef = useRef<HTMLDivElement | null>(null);
 	const sidebarStore = useSidebar();
-	const { isMobile, isTablet, isDesktop } = useDeviceWidth();
+	const { isMobile, isTablet } = useDeviceWidth();
 	const {
 		auth: { user },
 	} = useAuthStore();
@@ -75,7 +75,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 				},
 			)}
 		>
-			<div className="flex items-center justify-between px-3 py-3">
+			<div className="flex items-center justify-between px-6 py-6">
 				<Logo />
 				{(isMobile || isTablet) && (
 					<button
@@ -91,7 +91,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 					onClick={() => setShareUserInfo(true)}
 					variant="secondary"
 					size="icon"
-					className="hidden lg:inline-block"
+					className="hidden lg:inline-flex items-center justify-center"
 				>
 					<Share1Icon />
 				</Button>

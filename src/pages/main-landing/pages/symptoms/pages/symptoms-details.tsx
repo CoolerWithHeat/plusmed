@@ -49,8 +49,9 @@ export default function SymptomsDetails() {
 	const { data: symptomData, isLoading: loadingSymptom } =
 		symptomsService.useFetchSymptomInfo({ symptom: symptomSlug });
 
-	const { data: categories, isLoading: loadingCategories } =
-		symptomsService.useFetchCategoryBySymptom({ symptom: symptomSlug });
+	const { data: categories } = symptomsService.useFetchCategoryBySymptom({
+		symptom: symptomSlug,
+	});
 
 	const { mutateAsync: fetchDoctors } =
 		symptomsService.useFetchDoctorsByCategory();
@@ -118,8 +119,6 @@ export default function SymptomsDetails() {
 			setIsCallSpecialtiesOpen(true);
 		}
 	};
-
-	const isLoading = loadingSymptom || loadingCategories || isLoadingDoctors;
 
 	return (
 		<PageWrapper className="container mx-auto py-8 space-y-6 mb-20">
