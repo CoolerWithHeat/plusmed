@@ -16,6 +16,7 @@ const { useGetPatientAppointment } = new AppointmentApi();
 const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
+	// from in don't touch ---------------------------------------
 	const { auth: { user, setUser } } = useAuthStore();
 	const { t } = useTranslation();
 	const navigate = useNavigate();
@@ -38,6 +39,8 @@ export const PatientGeneral = () => {
 			mobileNumber: user?.mobileNumber as string,
 		});
 	}, []);
+
+	// to here ---------------------------------------------
 
 	const {
 		data: favoriteDoctors,
