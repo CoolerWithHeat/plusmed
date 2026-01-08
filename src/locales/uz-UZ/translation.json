@@ -4,7 +4,19 @@
 		"description": "Haqiqatan ham chiqmoqchimisiz? Hisobingizga kirish uchun qayta tizimga kirishingiz kerak bo'ladi."
 	},
 	"call": {
-		"startCall": "Kiruvchi qo'ng'iroq"
+		"startCall": "Kiruvchi qo'ng'iroq",
+		"connected": "Ulanildi",
+		"video-call": "Video qo'ng'iroq",
+		"incoming-call": "Kiruvchi qo'ng'iroq",
+		"accept": "Qabul qilish",
+		"decline": "Rad etish",
+		"close": "Yopish",
+		"unknownDoctor": "Noma'lum shifokor",
+		"generalPractitioner": "Umumiy amaliyot shifokori",
+		"readyToStartVideoCall": "Video qo'ng'iroqni boshlashga tayyor",
+		"endCall": "Qo'ng'iroqni yakunlash",
+		"dragHeaderToMove": "Ushbu oynani ko'chirish uchun sarlavhani sudrab olib boring",
+		"clickXButtonToCancelCall": "Qo'ng'iroqni bekor qilish uchun qizil tugmani bosing"
 	},
 	"time-slot-management": {
 		"title": "Slotlarni boshqarish",
@@ -25,6 +37,34 @@
 		"delete-error": "Vaqt slotlarini o'chirishda xatolik",
 		"slots-reactivated": "Vaqt slotlari muvaffaqiyatli qayta faollashtirildi",
 		"already-booked": "slot band qilingan",
+		"available-legend": "Mavjud slotlar",
+		"disabled-legend": "O'chirilgan slotlar",
+		"selected-legend": "Tanlangan slotlar",
+		"quick-select-options": "Tezkor tanlash variantlari",
+		"select-all": "Barchasini tanlash",
+		"all": "Hammasi",
+		"morning": "Ertalab",
+		"am": "Ertalab",
+		"afternoon": "Tushdan keyin",
+		"pm": "Tushdan keyin",
+		"evening": "Kechqurun",
+		"eve": "Kechqurun",
+		"clear": "Tozalash",
+		"copy-previous-day": "Oldingi kunni nusxalash",
+		"available-slots": "Mavjud slotlar",
+		"click-to-remove": "Ushbu slotni olib tashlash uchun bosing",
+		"click-to-add": "Ushbu slotni qo'shish uchun bosing",
+		"legend": {
+			"active": "Faol",
+			"adding": "Qo'shilmoqda",
+			"removing": "Olib tashlanmoqda",
+			"inactive": "Nofaol"
+		},
+		"total-slots": "Jami slotlar",
+		"available": "Mavjud",
+		"pending-changes": "Kutilayotgan o'zgarishlar",
+		"remove-slots": "Slotlarni olib tashlash",
+		"add-slots": "Slotlar qo'shish",
 		"confirmation": {
 			"title": "Maslahat olish bo'yicha so'rovingiz shifokor",
 			"payment-info": "Sizning kartangizdan 10 daqiqa tibbiy maslahat uchun 70,000 UZS miqdorda pul yechib olinadi",
@@ -114,7 +154,9 @@
 		"aiResponse": "Albatta! Men sizga yordam berishdan xursandman. Nima haqida bilmoqchisiz?",
 		"autoResponse": "Bu sizning xabaringizga avtomatik javob.",
 		"placeholder": "Xabaringizni kiriting...",
-		"send": "Yuborish"
+		"send": "Yuborish",
+		"connecting": "Ulanmoqda...",
+		"loginRequired": "Iltimos, chat yordamchisidan foydalanish uchun tizimga kiring."
 	},
 	"imageCropper": {
 		"error": "Nimadir noto'g'ri ketdi!",
@@ -1400,6 +1442,8 @@
 		},
 		"prescriptions": {
 			"morning": "Ertalab",
+			"save_error": "Retseptni saqlashda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+			"save_success": "Retsept muvaffaqiyatli saqlandi!",
 			"afternoon": "Kunduz",
 			"evening": "Kechqurun",
 			"night": "Kechasi",
@@ -1816,11 +1860,55 @@
 		}
 	},
 	"errors": {
+		"browser-check-support":{
+			"browser_not_support_media": "Browser bu media usullarini qo‘llab-quvvatlamaydi.",
+			"browser_not_support_getUserMedia": "Browser getUserMedia API ni qo‘llab-quvvatlamaydi.",
+			"no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
+			"no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
+			"permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
+			"camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
+			"cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
+			"failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
+			"cannot_send_message": "Xabarni yubib bo'lmadi.",
+			"failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
+			"failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
+			"failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
+		},
 		"notFound": {
 			"title": "Sahifa topilmadi",
 			"description": "Siz qidirayotgan sahifa mavjud emas.",
 			"goBack": "Orqaga",
 			"backToHome": "Bosh sahifaga"
+		},
+		"something_went_wrong": "Nimadir noto'g'ri ketdi",
+		"unauthorized": {
+			"title": "Ruxsat berilmagan",
+			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+			"goBack": "Orqaga",
+			"backToHome": "Bosh sahifaga"
+		},
+		"maintenance": {
+			"title": "Texnik xizmat ko'rsatish rejimida",
+			"description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
+			"learnMore": "Batafsil ma'lumot olish"
+		},
+		"general":{
+			"title": "Xatolik yuz berdi",
+			"description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+			"goBack": "Orqaga",
+			"backToHome": "Bosh sahifaga"
+		},
+		"forbidden": {
+			"title": "Ta'qiqlangan",
+			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+			"goBack": "Orqaga",
+			"backToHome": "Bosh sahifaga"
+		},
+		"coming_soon": {
+			"title": "Tez orada",
+			"description": "Bu xususiyat tez orada mavjud bo'ladi.",
+			"stay-tuned": "Yangiliklardan xabardor bo'ling",
+			"goBack": "Orqaga"
 		}
 	}
 }

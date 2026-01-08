@@ -1,9 +1,5 @@
 // src/pages/client-dashboard/patient-info/_components/drug-search-input.tsx
 
-import { Search, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { type Control, Controller, type FieldError } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import {
 	InputGroup,
 	InputGroupAddon,
@@ -13,24 +9,24 @@ import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import type { Drug } from "@/types/drugs";
+import { Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import type { PrescriptionFormData } from "../prescription-schema";
 
 const { useFetchDrugsList } = new DrugsAPI();
 
 interface DrugSearchInputProps {
-	control: Control<PrescriptionFormData>;
 	onDrugSelect: (drugName: string) => void;
 	selectedDrug: string;
 	isPending?: boolean;
-	error?: FieldError;
 }
 
 export function DrugSearchInput({
-	control,
 	onDrugSelect,
 	selectedDrug,
 	isPending = false,
-	error,
 }: DrugSearchInputProps) {
 	const { t } = useTranslation();
 	const [searchQuery, setSearchQuery] = useState<string>("");
@@ -39,6 +35,7 @@ export function DrugSearchInput({
 	const [isFetching, setIsFetching] = useState<boolean>(false);
 	const searchContainerRef = useRef<HTMLDivElement>(null);
 	const searchInputRef = useRef<HTMLInputElement>(null);
+	const {control, formState: {errors}} = useFormContext<PrescriptionFormData>();
 
 	// Store a ref to track if we should skip the next API call
 	const skipNextFetchRef = useRef<boolean>(false);
@@ -66,11 +63,18 @@ export function DrugSearchInput({
 				})
 				.catch(() => {
 					setDrugs([]);
-					setIsSearchOpen(false);
+					setIsSearchOpen(true); // Keep dropdown open to show "no results"
 				})
 				.finally(() => {
 					setIsFetching(false);
+					// Restore focus to input after fetch completes
+					setTimeout(() => {
+						if (document.activeElement !== searchInputRef.current) {
+							searchInputRef.current?.focus();
+						}
+					}, 0);
 				});
+
 		} else {
 			setDrugs([]);
 			setIsSearchOpen(false);
@@ -133,7 +137,7 @@ export function DrugSearchInput({
 	const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const value = e.target.value;
 		setSearchQuery(value);
-
+		
 		// If user starts typing after selection, clear the form value
 		if (selectedDrug && value !== selectedDrug) {
 			onDrugSelect("");
@@ -176,7 +180,7 @@ export function DrugSearchInput({
 						variant="filled"
 						className={cn(
 							"w-full bg-white py-6 rounded-xl",
-							error && "border-red-500 border-2",
+							errors?.drugName && "border-red-500 border-2",
 						)}
 						onClick={() => setIsSearchOpen(true)}
 					>
@@ -215,11 +219,20 @@ export function DrugSearchInput({
 
 				{/* Search Results Dropdown */}
 				{isSearchOpen && drugs.length > 0 && (
-					<div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto shadow-sm">
+					<div
+						className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto shadow-sm"
+						onMouseDown={(e) => {
+							// Only prevent default if not clicking on a drug item
+							if ((e.target as HTMLElement).closest('[data-drug-item]') === null) {
+								e.preventDefault();
+							}
+						}}
+					>
 						<div className="p-1">
 							{drugs.map((drug) => (
 								<div
 									key={drug.id}
+									data-drug-item
 									className={cn(
 										"flex items-center justify-between px-3 py-2.5 cursor-pointer rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors",
 										selectedDrug === drug.name && "bg-gray-100 dark:bg-gray-700",
@@ -227,12 +240,6 @@ export function DrugSearchInput({
 									onClick={() => handleDrugSelect(drug.name)}
 								>
 									<div className="flex items-center gap-2">
-										{/* <Check
-                                            className={cn(
-                                                "h-4 w-4 flex-shrink-0",
-                                                selectedDrug === drug.name ? "opacity-100" : "opacity-0"
-                                            )}
-                                        /> */}
 										<span className="text-sm truncate">{drug.name}</span>
 									</div>
 									{drug.description && (
@@ -248,7 +255,10 @@ export function DrugSearchInput({
 
 				{/* No results message */}
 				{isSearchOpen && searchQuery && drugs.length === 0 && !isFetching && (
-					<div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 shadow-sm">
+					<div
+						className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 shadow-sm"
+						onMouseDown={(e) => e.preventDefault()} // Prevent focus loss on click
+					>
 						<p className="text-sm text-gray-500 dark:text-gray-400 text-center">
 							{t("common.no-results")}
 						</p>
@@ -257,7 +267,10 @@ export function DrugSearchInput({
 
 				{/* Loading indicator in dropdown */}
 				{isSearchOpen && isFetching && (
-					<div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 shadow-sm">
+					<div
+						className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 shadow-sm"
+						onMouseDown={(e) => e.preventDefault()} // Prevent focus loss on click
+					>
 						<div className="flex items-center justify-center gap-2">
 							<div className="h-4 w-4 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin" />
 							<p className="text-sm text-gray-500 dark:text-gray-400">

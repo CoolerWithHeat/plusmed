@@ -1,19 +1,19 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
-import type { IPrescription } from "@/types/_authenticated/prescriptions";
+import type {
+	CreatePrescriptionRequest,
+	CreatePrescriptionResponse,
+	EditPrescriptionRequest,
+	EditPrescriptionResponse,
+	IPrescription,
+} from "@/types/_authenticated/prescriptions";
 import { apiConfig } from "../axios";
 
 export interface IPrescriptionParams {
-	page?: string;
-	offset?: string;
-	size?: string;
+	page?: number;
+	offset?: number;
+	size?: number;
 	name?: string;
-}
-
-export interface ICreatePrescrioptionParams {
-	appointmentId: number;
-	patientId: number;
-	plan: string;
 }
 
 export class PrescriptionsApi {
@@ -44,8 +44,6 @@ export class PrescriptionsApi {
 			params: { ...params },
 		});
 
-		console.log("Doctor Prescriptions Response:", response.data);
-
 		return response.data;
 	}
 
@@ -65,21 +63,56 @@ export class PrescriptionsApi {
 
 	public useGetSearchedDrugs() {
 		return useMutation({
-			mutationKey: ["search-drgus"],
+			mutationKey: ["search-drugs"],
 			mutationFn: (params: IPrescriptionParams) =>
 				PrescriptionsApi.getSearchedDrugs(params),
 		});
 	}
 
-	public static async createPrescription(params: IPrescriptionParams) {
-		const response = await apiConfig.post("/doctor/createPrescription", params);
+	/**
+	 * Creates a new prescription for a patient
+	 */
+	public static async createPrescription(
+		data: CreatePrescriptionRequest,
+	): Promise<ApiResponse<CreatePrescriptionResponse>> {
+		const response = await apiConfig.post("/doctor/createPrescription", data);
 		return response.data;
 	}
 
-	public useCreatePrescription(params: IPrescriptionParams) {
-		return useQuery({
-			queryKey: ["create-prescription-plan", params],
-			queryFn: () => PrescriptionsApi.createPrescription(params),
+	public useCreatePrescription() {
+		return useMutation<
+			ApiResponse<CreatePrescriptionResponse>,
+			Error,
+			CreatePrescriptionRequest
+		>({
+			mutationKey: ["create-prescription"],
+			mutationFn: (data: CreatePrescriptionRequest) =>
+				PrescriptionsApi.createPrescription(data),
+		});
+	}
+
+	/**
+	 * Edits an existing prescription by adding drug prescriptions
+	 */
+	public static async editPrescription(
+		data: EditPrescriptionRequest,
+	): Promise<ApiResponse<EditPrescriptionResponse>> {
+		const response = await apiConfig.post(
+			"/common/createDrugsPrescription2",
+			data,
+		);
+		return response.data;
+	}
+
+	public useEditPrescription() {
+		return useMutation<
+			ApiResponse<EditPrescriptionResponse>,
+			Error,
+			EditPrescriptionRequest
+		>({
+			mutationKey: ["edit-prescription"],
+			mutationFn: (data: EditPrescriptionRequest) =>
+				PrescriptionsApi.editPrescription(data),
 		});
 	}
 }

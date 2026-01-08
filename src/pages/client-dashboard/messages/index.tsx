@@ -27,7 +27,6 @@ function ConversationSkeleton() {
   );
 }
 
-/* -------------------- PAGE -------------------- */
 
 export default function MessagesPage() {
   const { t } = useTranslation();
@@ -44,7 +43,6 @@ export default function MessagesPage() {
   >(doctorIdFromUrl);
   const [isOpenChatList, setOpenChatList] = useState(false);
 
-  /* -------------------- CHAT LIST QUERY -------------------- */
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useGetChatList({ size: 15 });
@@ -54,7 +52,6 @@ export default function MessagesPage() {
     return data.pages.flatMap((page) => page.data.object);
   }, [data]);
 
-  /* -------------------- SELECTED CHAT -------------------- */
 
   const selectedChat = useMemo<ConversationItem | null>(() => {
     if (!activeConversationId) return null;
@@ -63,7 +60,6 @@ export default function MessagesPage() {
     );
   }, [activeConversationId, conversations]);
 
-  /* -------------------- URL → STATE -------------------- */
 
   useEffect(() => {
     if (!doctorIdFromUrl) return;
@@ -75,7 +71,6 @@ export default function MessagesPage() {
     }
   }, [doctorIdFromUrl, conversations]);
 
-  /* -------------------- SELECT CONVERSATION -------------------- */
 
   const onSelectConversation = useCallback(
     (conversation: ConversationItem) => {
@@ -86,7 +81,6 @@ export default function MessagesPage() {
     [addQueryParams]
   );
 
-  /* -------------------- INFINITE SCROLL -------------------- */
 
   useEffect(() => {
     if (!loadMoreRef.current || !containerRef.current || !hasNextPage) return;
@@ -108,11 +102,9 @@ export default function MessagesPage() {
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-  /* -------------------- RENDER -------------------- */
 
   return (
     <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
-      {/* ---------------- CHAT LIST ---------------- */}
       <div
         ref={containerRef}
         className={cn(
@@ -120,7 +112,6 @@ export default function MessagesPage() {
           isOpenChatList ? "max-w-full" : "max-w-0"
         )}
       >
-        {/* INITIAL LOADING */}
         {isLoading && conversations.length === 0 && (
           <div className="space-y-2 p-4">
             <Tabs value="all">
@@ -137,7 +128,6 @@ export default function MessagesPage() {
           </div>
         )}
 
-        {/* CONVERSATIONS */}
         {conversations.length > 0 && (
           <div>
             <ConversationList
@@ -148,10 +138,8 @@ export default function MessagesPage() {
               setOpenChatList={() => setOpenChatList((p) => !p)}
             />
 
-            {/* LOAD MORE TRIGGER */}
             <div ref={loadMoreRef} />
 
-            {/* INFINITE LOADING */}
             {isFetchingNextPage && (
               <div className="p-2 space-y-2">
                 <ConversationSkeleton />
@@ -169,7 +157,6 @@ export default function MessagesPage() {
         )}
       </div>
 
-      {/* ---------------- CHAT AREA ---------------- */}
       <div className="flex-1 min-w-0 h-full">
         {selectedChat ? (
           <ChatArea

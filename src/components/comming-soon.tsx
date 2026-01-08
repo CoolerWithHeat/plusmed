@@ -5,19 +5,19 @@ import { Button } from "./ui/button";
 
 export function ComingSoon() {
 	const navigate = useNavigate();
-	const { t } = useTranslation();
+	const { t } = useTranslation("errors.coming_soon");
 
 	return (
 		<div className="h-screen w-full flex items-center justify-center">
 			<div className="m-auto flex h-full w-full flex-col items-center justify-center gap-6">
 				<Telescope size={40} />
-				<h1 className="text-2xl leading-tight font-bold">Coming Soon!</h1>
+				<h1 className="text-2xl leading-tight font-bold">{t("title")}</h1>
 				<p className="text-muted-foreground text-center text-sm">
-					This page has not been created yet. <br />
-					Stay tuned though!
+					{t("description")} <br />
+					{t("stay-tuned")}
 				</p>
 				<Button variant="outline" onClick={() => navigate(-1)}>
-					{t("errors.notFound.goBack")}
+					{t("goBack")}
 				</Button>
 			</div>
 		</div>

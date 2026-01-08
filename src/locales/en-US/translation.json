@@ -5,7 +5,19 @@
 	},
 
 	"call": {
-		"startCall": "Incoming Call"
+		"startCall": "Start Call",
+		"video-call": "Video Call",
+		"incoming-call": "Incoming Call",
+		"connected": "Connected",
+		"close": "Close",
+		"decline": "Decline",
+		"accept": "Accept",
+		"unknownDoctor": "Unknown Doctor",
+		"generalPractitioner": "General Practitioner",
+		"readyToStartVideoCall": "Ready to start video call",
+		"endCall": "End Call",
+		"dragHeaderToMove": "Drag the header to move this window",
+		"clickXButtonToCancelCall": "Click red button to cancel the call"
 	},
 
 	"time-slot-management": {
@@ -56,8 +68,8 @@
 		"remove-slots": "Remove Slots",
 		"add-slots": "Add Slots",
 		"confirmation": {
-			"title": "Your consultation request with the doctor",
-			"payment-info": "70,000 UZS will be deducted from your card for 10 minutes of medical consultation",
+			"title": "Confirm Action",
+			"payment-info": "Information about payment will be sent to the patient via SMS",
 			"sms-notification": "We will inform you of the result of your request via SMS"
 		}
 	},
@@ -1429,6 +1441,8 @@
 			"refills": "Refills",
 			"regime": "Regime",
 			"new": "New Prescription",
+			"save_error": "Error saving prescription. Please try again.",
+			"save_success": "Prescription saved successfully.",
 			"prescriptionsForm": {
 				"newButton": "+ New prescription",
 				"title": "Add prescription",
@@ -1834,11 +1848,55 @@
 		}
 	},
 	"errors": {
+		"browser-check-support":{
+			"browser_not_support_media": "Your browser does not support media devices.",
+			"browser_not_support_getUserMedia": "Browser does not support getUserMedia API.",
+			"no_audio_or_video_input_devices": "No audio or video input devices found.",
+			"no_camera_or_microphone": "No camera or microphone found. Please connect a device and try again.",
+			"permission_denied": "Permission denied. Please allow camera and microphone access to use video calls.",
+			"camera_or_microphone_in_use": "Camera or microphone is already in use by another application.",
+			"cannot_satisfy_video_constraints": "Cannot satisfy the requested video constraints. Please adjust your camera settings and try again.",
+			"failed_to_load_chatbot_messages": "Failed to load chatbot messages.",
+			"cannot_send_message": "Cannot send message: not connected or missing data",
+			"failed_to_send_message": "Failed to send message:",
+			"failed_to_parse_chatbot_message": "Failed to parse chatbot message:",
+			"failed_to_subscribe_to_chatbot_messages": "Failed to subscribe to chatbot messages:"
+		},
 		"notFound": {
 			"title": "Page not found",
 			"description": "The page you are looking for does not exist.",
 			"goBack": "Go back",
 			"backToHome": "Back to home"
+		},
+		"something_went_wrong": "Something went wrong",
+		"unauthorized": {
+			"title": "Unauthorized Access",
+			"description": "You do not have permission to access this page.",
+			"goBack": "Go back",
+			"backToHome": "Back to home"
+		},
+		"maintenance": {
+			"title": "Maintenance Mode",
+			"description": "The website is currently in maintenance mode. Please try again later.",
+			"learnMore": "Learn more"
+		},
+		"general":{
+			"title": "Something went wrong",
+			"description": "Something went wrong. Please try again or contact support.",
+			"goBack": "Go back",
+			"backToHome": "Back to home"
+		},
+		"forbidden": {
+			"title": "Forbidden Access",
+			"description": "You do not have permission to access this page.",
+			"goBack": "Go back",
+			"backToHome": "Back to home"
+		},
+		"coming_soon": {
+			"title": "Coming Soon",
+			"description": "This feature will be available soon.",
+			"stay-tuned": "Stay tuned for updates",
+			"goBack": "Go back"
 		}
 	}
 }

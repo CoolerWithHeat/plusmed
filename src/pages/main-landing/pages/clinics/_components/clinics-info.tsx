@@ -71,7 +71,13 @@ export default function ClinicsInfo({ isLoading = false }: ClinicsInfoProps) {
 							<p className="text-sm text-muted-foreground">
 								{t("landing-parts.clinics-details.phone-number")}:
 							</p>
-							<p className="text-sm text-foreground truncate ">{clinic.phone}</p>
+
+							<a
+								href={`tel:${clinic.phone}`}
+								className="text-sm text-foreground truncate hover:underline"
+							>
+								{clinic.phone}
+							</a>
 						</div>
 					)}
 

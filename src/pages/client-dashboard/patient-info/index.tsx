@@ -215,6 +215,8 @@ const PatientInfo = () => {
 			<CreatePrescriptionDialog
 				open={prescriptionOpen}
 				onClose={() => setPrescriptionOpen(false)}
+				patientId={Number(patientId)}
+				appointmentId={null}
 			/>
 		</>
 	);
