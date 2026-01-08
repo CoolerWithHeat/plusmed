@@ -115,7 +115,7 @@ const Specialists = () => {
       page: Number(page),
       speciality:
         queryParams.profession && queryParams.profession.trim() !== ""
-          ? [queryParams.profession]
+          ? [decodeURIComponent(queryParams.profession)]
           : [],
     }),
     [debouncedSearchQuery, queryParams, page, take, today]
@@ -123,7 +123,7 @@ const Specialists = () => {
 
   useEffect(() => {
     mutateAsync(fetchParams);
-  }, [fetchParams]);
+  }, [fetchParams, mutateAsync]);
 
   function onValueChange(value: string) {
     const params: Record<string, string | undefined> = {};

@@ -4,6 +4,7 @@ import GetDoctorCalls from "@/components/common/call-specialities/get-calls";
 import ScrollToTop from "../scroll-to-top";
 import Footer from "./footer";
 import { Navbar } from "./navbar";
+import { useAuthStore } from "@/stores/auth-store";
 
 interface MainLandingLayoutProps {
   children: React.ReactNode;
@@ -13,6 +14,9 @@ export default function MainLandingLayout({
   children,
 }: MainLandingLayoutProps) {
   const ref = useRef<LoadingBarRef>(null);
+  const {
+    auth: { user },
+  } = useAuthStore();
 
   return (
     <>
@@ -20,7 +24,7 @@ export default function MainLandingLayout({
       <div className="overflow-hidden">
         <Navbar />
         {children}
-        <GetDoctorCalls />
+        {user?.role === "patient" && <GetDoctorCalls />}
         <Footer />
         <ScrollToTop />
       </div>
