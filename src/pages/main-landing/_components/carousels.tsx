@@ -67,7 +67,6 @@ export default function Carousels({
                   if (onClick && typeof onClick === "function") {
                     onClick(specialty.code);
                   } else {
-                    // Navigate to specialists page with profession filter
                     navigate(
                       `/specialists?profession=${encodeURIComponent(
                         specialty.code

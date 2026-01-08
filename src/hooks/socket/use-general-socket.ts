@@ -34,7 +34,7 @@ export function useStompSocket() {
 				Authorization: `Bearer ${token}`,
 			},
 
-			reconnectDelay: 500,
+			reconnectDelay: 3000,
 			heartbeatIncoming: 10000,
 			heartbeatOutgoing: 10000,
 

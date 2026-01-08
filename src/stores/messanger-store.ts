@@ -1,6 +1,11 @@
 import { create } from "zustand";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
 
+interface IMessagesOnToday {
+	isToday?: boolean;
+	content: MessageType[];
+	length?: number;
+}
 interface MessangerState {
 	status: "SEND" | "DELETE" | "GET" | "UPDATE" | "READ";
 	setStatus: (status: "SEND" | "DELETE" | "GET" | "UPDATE" | "READ") => void;
@@ -18,6 +23,12 @@ interface MessangerState {
 
 	replyId: number | null;
 	setReplyId: (chatId: number | null) => void;
+
+	messagesOnToday: IMessagesOnToday;
+	setTodayMessage: (groudMessages: {
+		date: string;
+		content: MessageType[];
+	}) => void;
 }
 
 export const useMessangerStore = create<MessangerState>((set) => ({
@@ -25,6 +36,11 @@ export const useMessangerStore = create<MessangerState>((set) => ({
 	messages: [],
 	replyMessage: null,
 	replyId: null,
+	messagesOnToday: {
+		isToday: false,
+		content: [],
+		length: 0,
+	},
 
 	setMessages: (messages) => set({ messages }),
 
@@ -53,4 +69,14 @@ export const useMessangerStore = create<MessangerState>((set) => ({
 	setStatus: (status) => set({ status }),
 
 	setReplyId: (chatId) => set({ replyId: chatId }),
+
+	setTodayMessage: (groupMessages) =>
+		set((state) => ({
+			messagesOnToday: {
+				...state.messagesOnToday,
+				isToday: groupMessages.date === "today",
+				content: groupMessages.content,
+				length: groupMessages.content.length,
+			},
+		})),
 }));

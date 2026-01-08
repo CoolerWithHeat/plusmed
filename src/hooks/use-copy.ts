@@ -9,11 +9,12 @@ export function useClipboard() {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (isCopied) {
-			setTimeout(() => {
-				setIsCopied(false);
-			}, MAIN_COPY_HOOK_DURATION);
-		}
+		if (!isCopied) return;
+		const interval = setTimeout(() => {
+			setIsCopied(false);
+		}, MAIN_COPY_HOOK_DURATION);
+
+		return () => clearInterval(interval);
 	}, [isCopied]);
 
 	const copyToClipboard = useCallback(
