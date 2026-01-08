@@ -34,8 +34,8 @@ import {
 	FormLabel,
 	FormMessage,
 } from "../ui/form";
-import { Input } from "../ui/input";
 import { PhoneInput } from "../ui/phone-input";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp";
 
 interface AuthModalProps {
 	open: boolean;
@@ -203,14 +203,20 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 									name="otp"
 									render={({ field }) => (
 										<FormItem className="flex flex-col items-center">
-											<FormControl className="mb-5">
-												<Input
-													type="text"
-													placeholder={t("auth.verfy_otp.placeholder")}
-													className="w-full text-start tracking-widest"
-													{...field}
-												/>
-											</FormControl>
+											<InputOTP
+												maxLength={6}
+												value={field.value}
+												onChange={field.onChange}
+											>
+												<InputOTPGroup className="space-x-1">
+													<InputOTPSlot index={0} className="rounded-md border-l" />
+													<InputOTPSlot index={1} className="rounded-md border-l" />
+													<InputOTPSlot index={2} className="rounded-md border-l" />
+													<InputOTPSlot index={3} className="rounded-md border-l" />
+													<InputOTPSlot index={4} className="rounded-md border-l" />
+													<InputOTPSlot index={5} className="rounded-md border-l" />
+												</InputOTPGroup>
+											</InputOTP>
 
 											<FormMessage className="text-sm font-medium" />
 										</FormItem>
