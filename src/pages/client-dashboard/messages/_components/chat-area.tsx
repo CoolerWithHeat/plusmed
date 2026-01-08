@@ -29,7 +29,7 @@ export function ChatArea({
 }: ChatAreaProps) {
 	const dateRef = useRef<Record<string, HTMLDivElement | null>>({});
 	const bottomRef = useRef<HTMLDivElement | null>(null);
-	const messageRef = useRef<Record<string, HTMLDivElement | null>>({})
+	const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
 
 	const { auth: { user } } = useAuthStore()
 
@@ -80,7 +80,10 @@ export function ChatArea({
 	const formatMessageTime = useCallback((dateString: string) => {
 		try {
 			const date = new Date(dateString);
-			return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+			return date.toLocaleTimeString([], {
+				hour: "2-digit",
+				minute: "2-digit",
+			});
 		} catch {
 			return dateString;
 		}
@@ -203,9 +206,9 @@ export function ChatArea({
 
 		el.scrollIntoView({
 			behavior: "smooth",
-			block: "start"
+			block: "start",
 		});
-	}
+	};
 
 	const onScrollToExactlyMessage = useCallback(({ chatId }: { chatId: number }) => {
 		const el = messageRef.current[chatId];
@@ -217,7 +220,6 @@ export function ChatArea({
 			behavior: "smooth",
 			block: "start",
 		});
-
 		setReplyId(chatId);
 	}, [setReplyId])
 
@@ -259,46 +261,47 @@ export function ChatArea({
 
 			<div className="flex-1 overflow-y-auto" ref={bottomRef}>
 				<div className="h-full py-5">
-					{
-						groupedMessages.map(message => (
-							<div
-								ref={(el) => { if (el) dateRef.current[message.date] = el }}
-								key={message?.date}
-								className="relative space-y-3 pb-5 flex flex-col items-center isolate"
-							>
-								<div
-									className="sticky top-2 z-10 inline-flex justify-center"
+					{groupedMessages.map((message) => (
+						<div
+							ref={(el) => {
+								if (el) dateRef.current[message.date] = el;
+							}}
+							key={message?.date}
+							className="relative space-y-3 pb-5 flex flex-col items-center isolate"
+						>
+							<div className="sticky top-2 z-10 inline-flex justify-center">
+								<button
+									type="button"
+									onClick={() => scrollToExactlyDate(message?.date)}
+									className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full cursor-pointer"
 								>
-									<button type="button" onClick={() => scrollToExactlyDate(message?.date)} className="px-3 py-1 text-xs text-muted-foreground bg-muted rounded-full cursor-pointer">
-										{message?.date}
-									</button>
-								</div>
-
-								<div className="w-full space-y-2">
-									{
-										message?.content.map(message => (
-											<MessageBubble
-												ref={(el) => {
-													if (el) messageRef.current[message.chatId] = el;
-												}}
-												key={message.chatId}
-												content={message.message}
-												time={formatMessageTime(message.createdDate)}
-												isRead={message.status === "READ"}
-												images={message.documentUrl ? [message.documentUrl] : []}
-												messageType={message.messageType}
-												onDelete={onDelete}
-												id={message.chatId}
-												fromUserId={message.fromUserId}
-												toUserId={message.toUserId}
-												message={message}
-												onScrollToExactlyMessage={onScrollToExactlyMessage}
-											/>
-										))
-									}
-								</div>
+									{message?.date}
+								</button>
 							</div>
-						))}
+
+							<div className="w-full space-y-2">
+								{message?.content.map((message) => (
+									<MessageBubble
+										ref={(el) => {
+											if (el) messageRef.current[message.chatId] = el;
+										}}
+										key={message.chatId}
+										content={message.message}
+										time={formatMessageTime(message.createdDate)}
+										isRead={message.status === "READ"}
+										images={message.documentUrl ? [message.documentUrl] : []}
+										messageType={message.messageType}
+										onDelete={onDelete}
+										id={message.chatId}
+										fromUserId={message.fromUserId}
+										toUserId={message.toUserId}
+										message={message}
+										onScrollToExactlyMessage={onScrollToExactlyMessage}
+									/>
+								))}
+							</div>
+						</div>
+					))}
 				</div>
 			</div>
 

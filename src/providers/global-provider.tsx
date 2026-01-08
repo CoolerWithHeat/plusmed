@@ -2,6 +2,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { ReactNode } from "react";
+import { HelmetProvider } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import { Toaster } from "@/components/ui/toaster/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -11,7 +12,7 @@ import { DirectionProvider } from "./direction-provider";
 import { FontProvider } from "./font-provider";
 import { ThemeProvider } from "./theme-provider";
 
-const queryClient = new QueryClient({
+export const queryClient = new QueryClient({
 	defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
 });
 
@@ -19,7 +20,7 @@ interface Props {
 	readonly children: ReactNode;
 }
 
-function GlobalProvider(props: Props) {
+export default function GlobalProvider(props: Props) {
 	const params = useParams();
 	const { children } = props;
 
@@ -33,34 +34,32 @@ function GlobalProvider(props: Props) {
 		});
 	}
 
-	if (!children) return null;
-
 	return (
 		<QueryClientProvider client={queryClient}>
-			<ConfirmProvider>
-				<ThemeProvider>
-					<FontProvider>
-						<DirectionProvider>
-							<Toaster richColors={true} closeButton theme="light" />
-							<ReactQueryDevtools
-								position="top"
-								theme="light"
-								buttonPosition="bottom-left"
-								client={queryClient}
-							/>
-							<TooltipProvider>
-								<GoogleOAuthProvider
-									clientId={`${import.meta.env.VITE_GOOGLE_CLIENT_ID}`}
-								>
-									{children}
-								</GoogleOAuthProvider>
-							</TooltipProvider>
-						</DirectionProvider>
-					</FontProvider>
-				</ThemeProvider>
-			</ConfirmProvider>
+			<HelmetProvider>
+				<ConfirmProvider>
+					<ThemeProvider>
+						<FontProvider>
+							<DirectionProvider>
+								<Toaster richColors={true} closeButton theme="light" />
+								<ReactQueryDevtools
+									position="top"
+									theme="light"
+									buttonPosition="bottom-left"
+									client={queryClient}
+								/>
+								<TooltipProvider>
+									<GoogleOAuthProvider
+										clientId={`${import.meta.env.VITE_GOOGLE_CLIENT_ID}`}
+									>
+										{children}
+									</GoogleOAuthProvider>
+								</TooltipProvider>
+							</DirectionProvider>
+						</FontProvider>
+					</ThemeProvider>
+				</ConfirmProvider>
+			</HelmetProvider>
 		</QueryClientProvider>
 	);
 }
-
-export { GlobalProvider, queryClient };

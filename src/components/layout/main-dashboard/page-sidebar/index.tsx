@@ -24,7 +24,7 @@ interface SidebarProps {
 const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 	const sideRef = useRef<HTMLDivElement | null>(null);
 	const sidebarStore = useSidebar();
-	const { isMobile, isTablet, isDesktop } = useDeviceWidth();
+	const { isMobile, isTablet } = useDeviceWidth();
 	const {
 		auth: { user },
 	} = useAuthStore();

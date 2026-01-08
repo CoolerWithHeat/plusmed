@@ -1,0 +1,142 @@
+{
+	"$schema": "https://json.schemastore.org/web-manifest-combined.json",
+	"name": "PlusMed - Онлайн врачи Узбекистана",
+	"short_name": "PlusMed",
+	"description": "Онлайн консультации с врачами Узбекистана. Видеоконсультации, запись к специалистам, поиск клиник и аптек",
+	"lang": "ru",
+	"dir": "ltr",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"display_override": ["standalone", "minimal-ui", "browser"],
+	"orientation": "portrait-primary",
+	"theme_color": "#32374d",
+	"background_color": "#ffffff",
+	"categories": ["health", "medical", "lifestyle", "utilities"],
+	"icons": [
+		{
+			"src": "/favicon.ico",
+			"type": "image/x-icon",
+			"purpose": "any maskable"
+		}
+	],
+	"screenshots": [
+		{
+			"src": "/screenshots/home-desktop.png",
+			"sizes": "1920x1080",
+			"type": "image/png",
+			"form_factor": "wide",
+			"label": "Главная страница PlusMed на десктопе"
+		},
+		{
+			"src": "/screenshots/consultation.png",
+			"sizes": "1920x1080",
+			"type": "image/png",
+			"form_factor": "narrow",
+			"label": "Консультация с врачом"
+		}
+	],
+	"shortcuts": [
+		{
+			"name": "Найти врача",
+			"short_name": "Врачи",
+			"description": "Найти и записаться к врачу",
+			"url": "/doctors",
+			"icons": [
+				{
+					"src": "/icons/shortcut-doctor.png",
+					"sizes": "96x96",
+					"type": "image/png"
+				}
+			]
+		},
+		{
+			"name": "Мои записи",
+			"short_name": "Записи",
+			"description": "Мои предстоящие консультации",
+			"url": "/appointments",
+			"icons": [
+				{
+					"src": "/icons/shortcut-calendar.png",
+					"sizes": "96x96",
+					"type": "image/png"
+				}
+			]
+		},
+		{
+			"name": "Экстренная помощь",
+			"short_name": "Скорая",
+			"description": "Экстренная медицинская помощь",
+			"url": "/emergency",
+			"icons": [
+				{
+					"src": "/icons/shortcut-emergency.png",
+					"sizes": "96x96",
+					"type": "image/png"
+				}
+			]
+		}
+	],
+	"handle_links": "preferred",
+	"edge_side_panel": {
+		"preferred_width": 400
+	},
+	"launch_handler": {
+		"client_mode": ["auto"]
+	},
+	"file_handlers": [
+		{
+			"action": "/handle-file",
+			"accept": {
+				"application/pdf": [".pdf"],
+				"image/*": [".jpg", ".jpeg", ".png", ".gif"]
+			},
+			"icons": [
+				{
+					"src": "/icons/file-handler.png",
+					"sizes": "96x96",
+					"type": "image/png"
+				}
+			]
+		}
+	],
+	"share_target": {
+		"action": "/share",
+		"method": "POST",
+		"enctype": "multipart/form-data",
+		"params": {
+			"title": "title",
+			"text": "text",
+			"url": "url",
+			"files": [
+				{
+					"name": "files",
+					"accept": ["image/*", "application/pdf"]
+				}
+			]
+		}
+	},
+	"capture_links": "new-client",
+	"related_applications": [
+		{
+			"platform": "play",
+			"url": "https://play.google.com/store/apps/details?id=uz.plusmed.app",
+			"id": "uz.plusmed.app"
+		},
+		{
+			"platform": "itunes",
+			"url": "https://apps.apple.com/uz/app/plusmed/id123456789"
+		}
+	],
+	"prefer_related_applications": false,
+	"iarc_rating_id": "e39b1f4c-2345-6789-abcd-ef0123456789",
+	"features": ["cross-origin-isolated", "web-share", "file-system-access"],
+	"permissions": ["camera", "microphone", "geolocation", "notifications"],
+	"id": "/?source=pwa",
+	"protocol_handlers": [
+		{
+			"protocol": "web+plusmed",
+			"url": "/open?url=%s"
+		}
+	]
+}
