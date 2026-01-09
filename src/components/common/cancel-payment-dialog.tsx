@@ -98,7 +98,7 @@ interface CancelPaymentButtonProps {
 		| "secondary"
 		| "ghost"
 		| "link";
-	size?: "default" | "sm" | "lg" | "icon";
+	size?: "sm" | "lg" | "icon";
 	className?: string;
 }
 

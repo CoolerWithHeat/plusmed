@@ -1,5 +1,3 @@
-import { Pill } from "lucide-react";
-import { useTranslation } from "react-i18next";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
@@ -9,6 +7,8 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { PrescriptionsApi } from "@/services/prescriptions";
 import { useAuthStore } from "@/stores/auth-store";
+import { Pill } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import AddMedicines from "./_components/add-medicines";
 import PrescriptionsAdd from "./_components/prescriptions-add";
 
@@ -90,7 +90,7 @@ export default function PrescriptionsPage() {
 										{t("dashboard.prescriptions.startDateLabel")}:
 									</p>
 									<p className="font-semibold">
-										{new Date(item.createdDate).toLocaleDateString()}
+										{new Date(item?.createdDate).toLocaleDateString()}
 									</p>
 								</div>
 							</div>

@@ -101,6 +101,15 @@ export function DrugSearchInput({
 		};
 	}, []);
 
+	useEffect(() => {
+		// When parent clears selectedDrug, also clear input UI
+		if (!selectedDrug) {
+			setSearchQuery("");
+			setDrugs([]);
+			setIsSearchOpen(false);
+		}
+	}, [selectedDrug]);
+
 	const handleDrugSelect = (drugName: string) => {
 		// Set the flag to skip the next fetch
 		skipNextFetchRef.current = true;
