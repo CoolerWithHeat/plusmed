@@ -2,6 +2,7 @@ import { AxiosError } from "axios";
 import { CalendarX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
@@ -11,6 +12,7 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { AppointmentDetailsModal } from "@/pages/client-dashboard/general/_components/appointment-details-modal";
 import { PatientAppointmentCard } from "@/pages/client-dashboard/general/_components/patient-appointment-card";
+import { UpdateAppointmentModal } from "@/pages/client-dashboard/general/_components/update-appointment-modal";
 import { AppointmentApi } from "@/services/appointment";
 import type { IPatient } from "@/types/_authenticated/patient";
 import { formatToYYYYMMDD } from "@/utils/date-format";
@@ -25,12 +27,18 @@ export default function AppointmentsPage() {
   const [selectedAppointment, setSelectedAppointment] =
     useState<IPatient | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [appointmentToUpdate, setAppointmentToUpdate] =
+    useState<IPatient | null>(null);
+  const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+
+  const { mutateAsync: cancelAppointment } =
+    new AppointmentApi().useCancelAppointment();
 
   const { queryParams } = useQueryParamUtils();
 
   const filters = useMemo(
     () => ({
-      pageSize: 18,
+      pageSize: 4,
       status: queryParams.status || "all",
       date: queryParams.date
         ? formatToYYYYMMDD(new Date(queryParams.date))
@@ -46,6 +54,7 @@ export default function AppointmentsPage() {
     isFetchingNextPage,
     isLoading,
     error,
+    refetch,
   } = useGetFilteredAppointmentsInfinite(filters);
 
   useEffect(() => {
@@ -79,6 +88,47 @@ export default function AppointmentsPage() {
     throw new Error("An error occurred while fetching appointments!");
   }
 
+  const handleDeleteAppointment = async (appointmentId: number) => {
+    if (
+      !window.confirm(
+        t(
+          "dashboard.appointments.delete_confirm",
+          "Are you sure you want to delete this appointment?",
+        ),
+      )
+    ) {
+      return;
+    }
+
+    try {
+      await cancelAppointment(appointmentId);
+      toast.success(
+        t(
+          "dashboard.appointments.delete_success",
+          "Appointment deleted successfully",
+        ),
+      );
+
+      // Refresh appointments
+      refetch();
+    } catch (error) {
+      console.error("Error deleting appointment:", error);
+      toast.error(
+        t("dashboard.appointments.delete_error", "Failed to delete appointment"),
+      );
+    }
+  };
+
+  const handleUpdateAppointment = (appointment: IPatient) => {
+    setAppointmentToUpdate(appointment);
+    setIsUpdateModalOpen(true);
+  };
+
+  const handleUpdateSuccess = () => {
+    // Refresh appointments
+    refetch();
+  };
+
   return (
     <PageWrapper className="relative space-y-4">
       <DynamicBreadcrumbs
@@ -100,11 +150,11 @@ export default function AppointmentsPage() {
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4"
+            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4"
           )}
         >
           {!isLoading && appointments.length === 0 ? (
-            <div className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4">
+            <div className="col-span-1 md:col-span-2">
               <EmptyPlaceholder>
                 <EmptyPlaceholder.Icon
                   icon={<CalendarX className="size-8" />}
@@ -132,14 +182,16 @@ export default function AppointmentsPage() {
                     setSelectedAppointment(appointment);
                     setIsModalOpen(true);
                   }}
+                  onDelete={handleDeleteAppointment}
+                  onUpdate={handleUpdateAppointment}
                 />
               </div>
             ))
           )}
           {isLoading && (
-            <div className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {[...Array(18)].map((_, idx) => (
+            <div className="col-span-1 md:col-span-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[...Array(4)].map((_, idx) => (
                   <div key={idx} className="space-y-3">
                     <Skeleton className="h-56 w-full rounded-xl" />
                   </div>
@@ -147,10 +199,7 @@ export default function AppointmentsPage() {
               </div>
             </div>
           )}
-          <div
-            ref={loadMoreRef}
-            className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 h-10"
-          />
+          <div ref={loadMoreRef} className="col-span-1 md:col-span-2 h-10" />
         </div>
       </div>
 
@@ -161,6 +210,16 @@ export default function AppointmentsPage() {
           setIsModalOpen(false);
           setSelectedAppointment(null);
         }}
+      />
+
+      <UpdateAppointmentModal
+        appointment={appointmentToUpdate}
+        open={isUpdateModalOpen}
+        onClose={() => {
+          setIsUpdateModalOpen(false);
+          setAppointmentToUpdate(null);
+        }}
+        onSuccess={handleUpdateSuccess}
       />
     </PageWrapper>
   );
