@@ -323,7 +323,7 @@ export default function ChangePasswordForm() {
               )}
             </div>
 
-            <div className="space-y-3 p-4 border rounded-lg bg-gray-50">
+            <div className="space-y-3 p-4 border rounded-lg bg-gray-50 dark:bg-gray-800">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="otp">
