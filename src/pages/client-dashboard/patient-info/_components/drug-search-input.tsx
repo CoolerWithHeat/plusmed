@@ -102,12 +102,9 @@ export function DrugSearchInput({
 	}, []);
 
 	useEffect(() => {
-		// When parent clears selectedDrug, also clear input UI
-		if (!selectedDrug) {
-			setSearchQuery("");
-			setDrugs([]);
-			setIsSearchOpen(false);
-		}
+		setSearchQuery(selectedDrug || "");
+		setIsSearchOpen(false);
+		setDrugs([]);
 	}, [selectedDrug]);
 
 	const handleDrugSelect = (drugName: string) => {

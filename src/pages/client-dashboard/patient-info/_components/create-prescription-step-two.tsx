@@ -27,7 +27,6 @@ import type {
 import { formatDateLocal, toIso } from "@/utils/date-format";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -35,6 +34,8 @@ import { toast } from "sonner";
 import z from "zod";
 import {
 	DurationTypeEnum,
+	frequencyHelpers,
+	normalizeUnit,
 	PeriodicityEnum,
 	prescriptionSchema,
 	type PrescriptionFormData,
@@ -87,7 +88,7 @@ export default function CreatePrescriptionStepTwo({
 		setValue,
 		formState: { errors },
 	} = form;
-	const queryClient  = useQueryClient()
+	const queryClient = useQueryClient();
 
 	const selectedDrug = useWatch({ control, name: "drugName" });
 	const [drugList, setDrugList] = useState<DrugPrescription[]>([]);
@@ -106,6 +107,7 @@ export default function CreatePrescriptionStepTwo({
 	const watched = useWatch({ control });
 	const frequency = watched?.frequency;
 	const intakeTimes = watched?.intakeTimes;
+	const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
 	// Check if all required fields are filled
 	const isAddDrugDisabled = useMemo(() => {
@@ -275,7 +277,7 @@ export default function CreatePrescriptionStepTwo({
 		}));
 
 		// Format start date to ISO string
-		const start_date = format(data.startDate, "yyyy-MM-dd'T'HH:mm:ss");
+		const start_date = toIso(data.startDate);
 
 		// Map frequency to number of take times
 		const frequencyToTakeTimesMap: Record<
@@ -302,7 +304,7 @@ export default function CreatePrescriptionStepTwo({
 		];
 	};
 
-	const onSubmit = async (_data: PrescriptionFormData) => {
+	const onSubmit = async () => {
 		try {
 			if (isEditMode && prescription) {
 				const payload = {
@@ -313,11 +315,10 @@ export default function CreatePrescriptionStepTwo({
 
 				await editPrescription(payload, {
 					onSuccess: () => {
-						queryClient?.invalidateQueries({queryKey: ['patient-profile']})
+						queryClient?.invalidateQueries({ queryKey: ["patient-profile"] });
 						toast.success(t("common.updated-successfully"));
-					}, 
+					},
 				});
-
 			} else {
 				// Step 1: Create the prescription (plan)
 				const createRequest: CreatePrescriptionRequest = {
@@ -403,11 +404,118 @@ export default function CreatePrescriptionStepTwo({
 		setValue("drugName", drugName);
 	};
 
+	const handleUpdateDrug = async () => {
+		if (editingIndex === null) return;
+
+		try {
+			console.log("Validating form for update...");
+			console.log("Current form values:", form.getValues());
+
+			const isValid = await form.trigger();
+
+			console.log("Validation result:", isValid);
+			console.log("Form errors:", form.formState.errors);
+
+			if (!isValid) {
+				toast.error(t("dashboard.prescriptions.form-validation-error"));
+				return;
+			}
+
+			const data = form.getValues();
+			console.log("Form data validated:", data);
+
+			// Double-check with Zod
+			prescriptionStepTwoSchema.parse(data);
+
+			const updatedDrug = transformFormDataToDrugPrescription(data)[0];
+
+			const isDuplicate = drugList.some(
+				(drug, idx) =>
+					drug.drug_name.toLowerCase() === updatedDrug.drug_name.toLowerCase() &&
+					idx !== editingIndex,
+			);
+
+			if (isDuplicate) {
+				toast.error(t("dashboard.prescriptions.added_duplicate"));
+				return;
+			}
+
+			setDrugList((prev) => {
+				const next = [...prev];
+				next[editingIndex] = updatedDrug;
+				return next;
+			});
+
+			setEditingIndex(null);
+
+			// Reset form with proper default values
+			reset({
+				drugName: "",
+				dosage: "",
+				unit: "mg",
+				frequency: "1x",
+				startDate: new Date(),
+				duration: "",
+				durationType: DurationTypeEnum.Day,
+				periodicity: PeriodicityEnum.EveryDay,
+				intakeTimes: [],
+				additionalNote: watched?.additionalNote || "",
+			});
+
+			toast.success(t("dashboard.prescriptions.updated_success"));
+		} catch (error) {
+			console.error("Update error details:", error);
+			if (error instanceof z.ZodError) {
+				console.error("Zod validation errors:", error.issues);
+				toast.error(
+					error.issues[0]?.message ||
+						t("dashboard.prescriptions.form-validation-error"),
+				);
+			} else {
+				console.error("Error updating drug:", error);
+				toast.error(t("dashboard.prescriptions.add-drug-error"));
+			}
+		}
+	};
+
+	const handleEditDrug = (drug: DrugPrescription, index: number) => {
+		console.log("Editing drug:", drug);
+		console.log("Form errors before reset:", form.formState.errors);
+
+		setEditingIndex(index);
+
+		const formData = {
+			drugName: drug.drug_name,
+			dosage: String(drug.take_times[0]?.drug_dose ?? ""),
+			unit: normalizeUnit(drug.take_times[0]?.dose_unit),
+			frequency: frequencyHelpers.fromNumber(drug.number_of_take_times),
+			startDate: new Date(drug.start_date),
+			duration: String(drug.course_duration),
+			intakeTimes: drug.take_times.map((t) => t.take_time),
+			additionalNote: watched?.additionalNote || "",
+			durationType: DurationTypeEnum.Day,
+			periodicity: PeriodicityEnum.EveryDay,
+		};
+
+		console.log("Form data to set:", formData);
+
+		reset(formData);
+
+		requestAnimationFrame(() => {
+			topRef.current?.scrollIntoView({ behavior: "smooth" });
+			// Check validation after reset
+			setTimeout(() => {
+				console.log("Form errors after reset:", form.formState.errors);
+				form.trigger(); // Trigger validation
+			}, 100);
+		});
+	};
+
 	const handleFormSubmit = () => {
 		if (drugList.length > 0) {
-			onSubmit(form.getValues());
+			onSubmit();
 		} else {
-			handleSubmit(onSubmit)();
+			handleSubmit(() => onSubmit());
 		}
 	};
 
@@ -453,8 +561,10 @@ export default function CreatePrescriptionStepTwo({
 							{drugList.map((drug, index) => (
 								<div
 									key={index}
+									onDoubleClick={() => handleEditDrug(drug, index)}
 									className={cn(
-										"flex items-center justify-between text-sm rounded-lg px-3 py-2 transition-colors duration-1000",
+										"flex items-center justify-between cursor-pointer text-sm rounded-lg px-3 py-2 transition-colors duration-1000",
+
 										index === highlightIndex
 											? "bg-emerald-50 ring-1 ring-emerald-100"
 											: "bg-gray-50",
@@ -716,10 +826,12 @@ export default function CreatePrescriptionStepTwo({
 					<Button
 						type="button"
 						className="w-full rounded-xl py-6 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-						onClick={handleAddDrug}
+						onClick={editingIndex !== null ? handleUpdateDrug : handleAddDrug}
 						disabled={isAddDrugDisabled}
 					>
-						+ {t("dashboard.prescriptions.add-drug")}
+						{editingIndex !== null
+							? t("dashboard.prescriptions.edit-drug")
+							: `+ ${t("dashboard.prescriptions.add-drug")}`}
 					</Button>
 
 					<div className="flex flex-col gap-2">

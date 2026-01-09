@@ -9,8 +9,8 @@ import type { IPrescription } from "@/types/_authenticated/patient";
 
 interface PrescriptionCardProps {
 	prescription: IPrescription;
-	onEdit: (prescription: IPrescription) => void;
-	onDelete: (id: number) => void;
+	onEdit?: (prescription: IPrescription) => void;
+	onDelete?: (id: number) => void;
 }
 
 export default function PrescriptionCard({
@@ -29,7 +29,7 @@ export default function PrescriptionCard({
 		<>
 			<div className="relative bg-gray-50 dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-xl p-4 space-y-3">
 				<div className="absolute top-3 right-3 flex flex-col gap-1 opacity-70 hover:opacity-100">
-					<Button size="icon" variant="ghost" onClick={() => onEdit(prescription)}>
+					<Button size="icon" variant="ghost" onClick={() => onEdit?.(prescription)}>
 						<Pencil className="w-4 h-4" />
 					</Button>
 
@@ -37,7 +37,7 @@ export default function PrescriptionCard({
 						size="icon"
 						variant="ghost"
 						className="text-red-500 hover:text-red-600"
-						onClick={() => onDelete(prescription.id)}
+						onClick={() => onDelete?.(prescription.id)}
 					>
 						<Trash2 className="w-4 h-4" />
 					</Button>

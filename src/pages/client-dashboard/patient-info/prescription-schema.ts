@@ -104,6 +104,12 @@ export const unitHelpers = {
 	},
 };
 
+export const normalizeUnit = (unit?: string): "mg" | "ml" | undefined => {
+  if (unit === "mg" || unit === "ml") return unit;
+  return undefined;
+};
+
+
 // Optional: Create a default values object for form initialization
 export const defaultPrescriptionValues: PrescriptionFormData = {
 	drugName: "",
