@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { IPrescription } from "@/types/_authenticated/patient";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
+import { capitalize } from "@/utils/capitalize-word";
 
 interface PrescriptionCardProps {
 	prescription: IPrescription;
@@ -24,7 +25,7 @@ export default function PrescriptionCard({
 
 			{/* Diagnosis */}
 			<div className="space-y-1">
-				<p className="text-sm font-semibold text-primary">{prescription.plan}</p>
+				<p className="text-sm font-semibold text-primary">{capitalize(prescription.plan)}</p>
 				<p className="text-xs text-gray-500 dark:text-gray-400">
 					{prescription.additional_notes || "-"}
 				</p>

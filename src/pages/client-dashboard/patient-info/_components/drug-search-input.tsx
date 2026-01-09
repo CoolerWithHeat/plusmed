@@ -35,7 +35,10 @@ export function DrugSearchInput({
 	const [isFetching, setIsFetching] = useState<boolean>(false);
 	const searchContainerRef = useRef<HTMLDivElement>(null);
 	const searchInputRef = useRef<HTMLInputElement>(null);
-	const {control, formState: {errors}} = useFormContext<PrescriptionFormData>();
+	const {
+		control,
+		formState: { errors },
+	} = useFormContext<PrescriptionFormData>();
 
 	// Store a ref to track if we should skip the next API call
 	const skipNextFetchRef = useRef<boolean>(false);
@@ -74,7 +77,6 @@ export function DrugSearchInput({
 						}
 					}, 0);
 				});
-
 		} else {
 			setDrugs([]);
 			setIsSearchOpen(false);
@@ -98,6 +100,15 @@ export function DrugSearchInput({
 			document.removeEventListener("mousedown", handleClickOutside);
 		};
 	}, []);
+
+	useEffect(() => {
+		// When parent clears selectedDrug, also clear input UI
+		if (!selectedDrug) {
+			setSearchQuery("");
+			setDrugs([]);
+			setIsSearchOpen(false);
+		}
+	}, [selectedDrug]);
 
 	const handleDrugSelect = (drugName: string) => {
 		// Set the flag to skip the next fetch
@@ -137,7 +148,7 @@ export function DrugSearchInput({
 	const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const value = e.target.value;
 		setSearchQuery(value);
-		
+
 		// If user starts typing after selection, clear the form value
 		if (selectedDrug && value !== selectedDrug) {
 			onDrugSelect("");
@@ -226,7 +237,7 @@ export function DrugSearchInput({
 						className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto shadow-sm"
 						onMouseDown={(e) => {
 							// Only prevent default if not clicking on a drug item
-							if ((e.target as HTMLElement).closest('[data-drug-item]') === null) {
+							if ((e.target as HTMLElement).closest("[data-drug-item]") === null) {
 								e.preventDefault();
 							}
 						}}

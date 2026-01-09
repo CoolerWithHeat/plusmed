@@ -1442,6 +1442,11 @@
 			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
 		},
 		"prescriptions": {
+			"added_duplicate":"Bu dori allaqachon qo'shilgan",
+			"added_success":"Dori muvaffaqiyatli qo'shildi!",
+			"add-drug":"Dori Qo'shish",
+			"added-drugs":"Qo'shilgan Dorilar",
+			"add-at-least-one-drug":"Kamida bitta dori qo'shing",
 			"no-medications":"dori-darmon qo'shilmagan",
 			"no-medications-desc":"Ushbu retseptga hech qanday dori qo'shilmagan",
 			"duration-help":"maksimal 30 kun",

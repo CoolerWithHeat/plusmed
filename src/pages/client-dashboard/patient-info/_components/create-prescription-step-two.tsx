@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -51,6 +51,7 @@ export default function CreatePrescriptionStepTwo({
 }) {
 	const { t } = useTranslation();
 	const [showTooltip, setShowTooltip] = useState(false);
+	const topRef = useRef<HTMLDivElement | null>(null);
 
 	// Update the schema to remove durationType and add validation for max 30 days
 	const prescriptionStepTwoSchema = prescriptionSchema(t);
@@ -82,6 +83,8 @@ export default function CreatePrescriptionStepTwo({
 	const frequency = useWatch({ control, name: "frequency" });
 	const intakeTimes = useWatch({ control, name: "intakeTimes" });
 	const selectedDrug = useWatch({ control, name: "drugName" });
+	const [drugList, setDrugList] = useState<DrugPrescription[]>([]);
+	const [highlightIndex, setHighlightIndex] = useState<number | null>(null);
 
 	const { mutateAsync: createPrescription, isPending: isCreatingPrescription } =
 		new PrescriptionsApi().useCreatePrescription();
@@ -128,6 +131,47 @@ export default function CreatePrescriptionStepTwo({
 	const handleBackClick = () => {
 		reset();
 		onBack();
+	};
+
+	const handleAddDrug = (data: PrescriptionFormData) => {
+		const newDrug = transformFormDataToDrugPrescription(data)[0];
+
+		const isDuplicate = drugList.some(
+			(drug) => drug.drug_name.toLowerCase() === newDrug.drug_name.toLowerCase(),
+		);
+
+		if (isDuplicate) {
+			toast.error(t("dashboard.prescriptions.added_duplicate"));
+			return;
+		}
+
+		setDrugList((prev) => {
+			const next = [...prev, newDrug];
+			setHighlightIndex(next.length - 1);
+			return next;
+		});
+
+		// Remove highlight after animation
+		setTimeout(() => {
+			setHighlightIndex(null);
+		}, 1300);
+
+		// Reset only drug-related fields
+		reset({
+			...form.getValues(),
+			drugName: "",
+			dosage: "",
+			frequency: "" as any,
+			intakeTimes: [],
+			duration: "",
+			additionalNote: "",
+		});
+		topRef.current?.scrollIntoView({
+			behavior: "smooth",
+			block: "start",
+		});
+
+		toast.success(t("dashboard.prescriptions.added_success"));
 	};
 
 	/**
@@ -197,7 +241,7 @@ export default function CreatePrescriptionStepTwo({
 			console.log("Prescription created with ID:", prescriptionId);
 
 			// Step 2: Add drug prescriptions to the created prescription
-			const drugPrescriptions = transformFormDataToDrugPrescription(data);
+			const drugPrescriptions = drugList;
 
 			console.log("Transformed drug prescription:", drugPrescriptions);
 			console.log(
@@ -260,7 +304,7 @@ export default function CreatePrescriptionStepTwo({
 		<FormProvider {...form}>
 			<form
 				onSubmit={handleSubmit(onSubmit)}
-				className="space-y-6 overflow-auto max-h-[80vh] pr-2 py-6"
+				className="overflow-auto max-h-[80vh] pr-2 space-y-2"
 			>
 				{/* Summary */}
 				<div className="rounded-[20px] border border-gray-200 dark:border-gray-700 p-6 text-sm space-y-3">
@@ -282,254 +326,314 @@ export default function CreatePrescriptionStepTwo({
 						<p className="font-medium">{baseData.diagnosis || "-"}</p>
 					</div>
 				</div>
+				<div ref={topRef} className="h-0 w-0 overflow-hidden" />
 
-				{/* Medication - Updated with DrugSearchInput component */}
-				<div className="space-y-2">
-					<h2 className="font-semibold mb-2">
-						{t("dashboard.prescriptions.medication")}
-					</h2>
-					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.drug-name")}
-					</label>
-					<DrugSearchInput
-						onDrugSelect={handleDrugSelect}
-						selectedDrug={selectedDrug}
-						isPending={isPending}
-					/>
-				</div>
+				<div className="space-y-6">
+					{/* Drug List */}
+					{drugList.length > 0 && (
+						<div className="rounded-[16px] border border-gray-200 p-4 space-y-2">
+							<h3 className="text-sm font-semibold">
+								{t("dashboard.prescriptions.added-drugs")}
+							</h3>
 
-				{/* Dosage */}
-				<div className="space-y-2">
-					<label
-						className={cn("text-sm font-medium", errors.dosage && "text-red-500")}
-					>
-						{t("dashboard.prescriptions.dosage")}
-					</label>
-					<div className="flex gap-2">
-						<div className="flex-1 space-y-2">
+							{drugList.map((drug, index) => (
+								<div
+									key={index}
+									className={cn(
+										"flex items-center justify-between text-sm rounded-lg px-3 py-2 transition-colors duration-1000",
+										index === highlightIndex
+											? "bg-emerald-50 ring-1 ring-emerald-100"
+											: "bg-gray-50",
+									)}
+								>
+									<div className="flex gap-3 items-center">
+										<span className="text-muted-foreground w-5">{index + 1}.</span>
+										<span className="font-medium truncate max-w-[260px]">
+											{drug.drug_name}
+										</span>
+									</div>
+
+									<button
+										type="button"
+										onClick={() =>
+											setDrugList((prev) => prev.filter((_, i) => i !== index))
+										}
+										className="text-red-500 hover:text-red-700"
+									>
+										✕
+									</button>
+								</div>
+							))}
+						</div>
+					)}
+
+					{/* Medication - Updated with DrugSearchInput component */}
+					<div className="space-y-2">
+						<h2 className="font-semibold mb-2">
+							{t("dashboard.prescriptions.medication")}
+						</h2>
+						<label className="text-sm font-medium">
+							{t("dashboard.prescriptions.drug-name")}
+						</label>
+						<DrugSearchInput
+							onDrugSelect={handleDrugSelect}
+							selectedDrug={selectedDrug}
+							isPending={isPending}
+						/>
+					</div>
+
+					{/* Dosage */}
+					<div className="space-y-2">
+						<label
+							className={cn("text-sm font-medium", errors.dosage && "text-red-500")}
+						>
+							{t("dashboard.prescriptions.dosage")}
+						</label>
+						<div className="flex gap-2">
+							<div className="flex-1 space-y-2">
+								<Controller
+									control={control}
+									name="dosage"
+									render={({ field }) => (
+										<Input
+											{...field}
+											className="rounded-lg py-6"
+											type="number"
+											step="0.1"
+											min="0.1"
+											placeholder={t("dashboard.prescriptions.dosage-placeholder")}
+											disabled={isPending}
+										/>
+									)}
+								/>
+								{errors.dosage && (
+									<p className="text-sm text-red-500">{errors.dosage.message}</p>
+								)}
+							</div>
 							<Controller
 								control={control}
-								name="dosage"
+								name="unit"
 								render={({ field }) => (
-									<Input
-										{...field}
-										className="rounded-lg py-6"
-										type="number"
-										step="0.1"
-										min="0.1"
-										placeholder={t("dashboard.prescriptions.dosage-placeholder")}
+									<Select
+										value={field.value}
+										onValueChange={field.onChange}
 										disabled={isPending}
-									/>
+									>
+										<SelectTrigger className="w-36 rounded-lg py-6">
+											<SelectValue placeholder="mg" />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectItem value="mg">{t("dashboard.prescriptions.mg")}</SelectItem>
+											<SelectItem value="ml">{t("dashboard.prescriptions.ml")}</SelectItem>
+										</SelectContent>
+									</Select>
 								)}
 							/>
-							{errors.dosage && (
-								<p className="text-sm text-red-500">{errors.dosage.message}</p>
-							)}
 						</div>
+					</div>
+
+					{/* Frequency */}
+					<div className="space-y-2">
+						<label className="text-sm font-medium">
+							{t("dashboard.prescriptions.frequency")}
+						</label>
 						<Controller
 							control={control}
-							name="unit"
+							name="frequency"
 							render={({ field }) => (
 								<Select
-									value={field.value}
+									value={field.value || ""}
 									onValueChange={field.onChange}
 									disabled={isPending}
 								>
-									<SelectTrigger className="w-36 rounded-lg py-6">
-										<SelectValue placeholder="mg" />
+									<SelectTrigger className="w-full px-4 py-6 rounded-xl border border-gray-200 bg-white text-sm">
+										<SelectValue
+											placeholder={t("dashboard.prescriptions.frequency-placeholder")}
+										/>
 									</SelectTrigger>
 									<SelectContent>
-										<SelectItem value="mg">{t("dashboard.prescriptions.mg")}</SelectItem>
-										<SelectItem value="ml">{t("dashboard.prescriptions.ml")}</SelectItem>
+										<SelectItem value="1x">{t("dashboard.prescriptions.1x")}</SelectItem>
+										<SelectItem value="2x">{t("dashboard.prescriptions.2x")}</SelectItem>
+										<SelectItem value="3x">{t("dashboard.prescriptions.3x")}</SelectItem>
+										<SelectItem value="4x">{t("dashboard.prescriptions.4x")}</SelectItem>
+										<SelectItem value="5x">{t("dashboard.prescriptions.5x")}</SelectItem>
 									</SelectContent>
 								</Select>
 							)}
 						/>
-					</div>
-				</div>
-
-				{/* Frequency */}
-				<div className="space-y-2">
-					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.frequency")}
-					</label>
-					<Controller
-						control={control}
-						name="frequency"
-						render={({ field }) => (
-							<Select
-								value={field.value || ""}
-								onValueChange={field.onChange}
-								disabled={isPending}
-							>
-								<SelectTrigger className="w-full px-4 py-6 rounded-xl border border-gray-200 bg-white text-sm">
-									<SelectValue
-										placeholder={t("dashboard.prescriptions.frequency-placeholder")}
-									/>
-								</SelectTrigger>
-								<SelectContent>
-									<SelectItem value="1x">{t("dashboard.prescriptions.1x")}</SelectItem>
-									<SelectItem value="2x">{t("dashboard.prescriptions.2x")}</SelectItem>
-									<SelectItem value="3x">{t("dashboard.prescriptions.3x")}</SelectItem>
-									<SelectItem value="4x">{t("dashboard.prescriptions.4x")}</SelectItem>
-									<SelectItem value="5x">{t("dashboard.prescriptions.5x")}</SelectItem>
-								</SelectContent>
-							</Select>
+						{errors.frequency && (
+							<p className="text-sm text-red-500">{errors.frequency.message}</p>
 						)}
-					/>
-					{errors.frequency && (
-						<p className="text-sm text-red-500">{errors.frequency.message}</p>
-					)}
-				</div>
+					</div>
 
-				{/* Intake Times */}
-				<div className="space-y-3">
-					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.intake-time")}
-					</label>
-					<div className="grid grid-cols-3 gap-3">
-						{intakeTimes?.map((_, index) => (
-							<div key={index} className="relative">
-								<div className="flex items-center gap-3">
-									<div className="w-full flex justify-center gap-2 py-3 rounded-xl border border-gray-200 bg-white">
-										<Controller
-											control={control}
-											name={`intakeTimes.${index}`}
-											render={({ field }) => (
-												<GroupTimePicker
-													date={field.value}
-													setDate={(newTime) => {
-														field.onChange(newTime || "00:00");
-													}}
-												/>
-											)}
-										/>
+					{/* Intake Times */}
+					<div className="space-y-3">
+						<label className="text-sm font-medium">
+							{t("dashboard.prescriptions.intake-time")}
+						</label>
+						<div className="grid grid-cols-3 gap-3">
+							{intakeTimes?.map((_, index) => (
+								<div key={index} className="relative">
+									<div className="flex items-center gap-3">
+										<div className="w-full flex justify-center gap-2 py-3 rounded-xl border border-gray-200 bg-white">
+											<Controller
+												control={control}
+												name={`intakeTimes.${index}`}
+												render={({ field }) => (
+													<GroupTimePicker
+														date={field.value}
+														setDate={(newTime) => {
+															field.onChange(newTime || "00:00");
+														}}
+													/>
+												)}
+											/>
+										</div>
 									</div>
+									{/* Tooltip - only show for first item and for 3 seconds */}
+									{index === 0 && showTooltip && (
+										<div className="absolute -top-12 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-200">
+											<div className="bg-slate-900 text-white text-xs px-3 py-2 rounded-lg shadow-lg whitespace-nowrap">
+												{t("dashboard.prescriptions.double-click-to-edit")}
+												<div className="absolute -bottom-1 left-6 w-2 h-2 bg-slate-900 transform rotate-45" />
+											</div>
+										</div>
+									)}
 								</div>
-								{/* Tooltip - only show for first item and for 3 seconds */}
-								{index === 0 && showTooltip && (
-									<div className="absolute -top-12 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-200">
-										<div className="bg-slate-900 text-white text-xs px-3 py-2 rounded-lg shadow-lg whitespace-nowrap">
-											{t("dashboard.prescriptions.double-click-to-edit")}
-											<div className="absolute -bottom-1 left-6 w-2 h-2 bg-slate-900 transform rotate-45" />
+							))}
+						</div>
+						{errors.intakeTimes && (
+							<p className="text-sm text-red-500">{errors.intakeTimes.message}</p>
+						)}
+					</div>
+
+					{/* Start Date */}
+					<div className="space-y-2">
+						<label className="text-sm font-medium">
+							{t("dashboard.prescriptions.select-start-date")}
+						</label>
+						<Controller
+							control={control}
+							name="startDate"
+							render={({ field }) => (
+								<DatePicker
+									className="w-full rounded-xl"
+									selected={field.value}
+									onSelect={(date) => field.onChange(date || undefined)}
+									placeholderText={t("dashboard.prescriptions.start-date-placeholder")}
+									variant="secondary"
+									disabled={isPending}
+								/>
+							)}
+						/>
+						{errors.startDate && (
+							<p className="text-sm text-red-500">{errors.startDate.message}</p>
+						)}
+					</div>
+
+					{/* Duration - Only days, max 30 days */}
+					<div className="space-y-2">
+						<label className="text-sm font-medium">
+							{t("dashboard.prescriptions.duration")} (
+							{t("dashboard.prescriptions.days")})
+						</label>
+						<div className="space-y-2">
+							<Controller
+								control={control}
+								name="duration"
+								render={({ field }) => (
+									<div className="relative">
+										<Input
+											{...field}
+											type="number"
+											min="0"
+											max="30"
+											className="rounded-xl py-6 pr-12"
+											placeholder={
+												t("dashboard.prescriptions.duration-placeholder") ||
+												"Number of days (0-30)"
+											}
+											disabled={isPending}
+											onChange={(e) => {
+												const value = e.target.value;
+												// Allow empty value or numbers 0-30
+												if (value === "" || (Number(value) >= 0 && Number(value) <= 30)) {
+													field.onChange(value);
+												}
+											}}
+										/>
+										<div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-muted-foreground">
+											{t("dashboard.prescriptions.days")}
 										</div>
 									</div>
 								)}
-							</div>
-						))}
-					</div>
-					{errors.intakeTimes && (
-						<p className="text-sm text-red-500">{errors.intakeTimes.message}</p>
-					)}
-				</div>
-
-				{/* Start Date */}
-				<div className="space-y-2">
-					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.select-start-date")}
-					</label>
-					<Controller
-						control={control}
-						name="startDate"
-						render={({ field }) => (
-							<DatePicker
-								className="w-full rounded-xl"
-								selected={field.value}
-								onSelect={(date) => field.onChange(date || undefined)}
-								placeholderText={t("dashboard.prescriptions.start-date-placeholder")}
-								variant="secondary"
-								disabled={isPending}
 							/>
-						)}
-					/>
-					{errors.startDate && (
-						<p className="text-sm text-red-500">{errors.startDate.message}</p>
-					)}
-				</div>
+							<div className="text-xs text-muted-foreground">
+								{`*${t("dashboard.prescriptions.duration-help")}` ||
+									"Enter 0 for no specific duration, max 30 days"}
+							</div>
+							{errors.duration && (
+								<p className="text-sm text-red-500">{errors.duration.message}</p>
+							)}
+						</div>
+					</div>
 
-				{/* Duration - Only days, max 30 days */}
-				<div className="space-y-2">
-					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.duration")} (
-						{t("dashboard.prescriptions.days")})
-					</label>
+					{/* Additional Note */}
 					<div className="space-y-2">
+						<label className="text-sm font-medium">
+							{t("dashboard.prescriptions.additional-note")}
+						</label>
 						<Controller
 							control={control}
-							name="duration"
+							name="additionalNote"
 							render={({ field }) => (
-								<div className="relative">
-									<Input
-										{...field}
-										type="number"
-										min="0"
-										max="30"
-										className="rounded-xl py-6 pr-12"
-										placeholder={
-											t("dashboard.prescriptions.duration-placeholder") ||
-											"Number of days (0-30)"
-										}
-										disabled={isPending}
-										onChange={(e) => {
-											const value = e.target.value;
-											// Allow empty value or numbers 0-30
-											if (value === "" || (Number(value) >= 0 && Number(value) <= 30)) {
-												field.onChange(value);
-											}
-										}}
-									/>
-									<div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-muted-foreground">
-										{t("dashboard.prescriptions.days")}
-									</div>
-								</div>
+								<Textarea
+									{...field}
+									className="rounded-xl min-h-[100px]"
+									placeholder={t("dashboard.prescriptions.diagnosis-placeholder")}
+									resize="none"
+									disabled={isPending}
+								/>
 							)}
 						/>
-						<div className="text-xs text-muted-foreground">
-							{`*${t("dashboard.prescriptions.duration-help")}` ||
-								"Enter 0 for no specific duration, max 30 days"}
-						</div>
-						{errors.duration && (
-							<p className="text-sm text-red-500">{errors.duration.message}</p>
+					</div>
+
+					<Button
+						type="button"
+						className="w-full rounded-xl py-6 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+						onClick={() => handleAddDrug(form.getValues())}
+						disabled={isPending}
+					>
+						+ {t("dashboard.prescriptions.add-drug")}
+					</Button>
+
+					<div className="flex flex-col gap-2">
+						<Button
+							type="submit"
+							className="w-full bg-red-600 hover:bg-red-700 rounded-xl py-6"
+							disabled={isPending || drugList.length === 0}
+						>
+							{isPending
+								? t("common.processing")
+								: t("dashboard.prescriptions.create-prescription")}
+						</Button>
+
+						{drugList.length === 0 && (
+							<p className="text-xs text-center text-muted-foreground">
+								{t("dashboard.prescriptions.add-at-least-one-drug")}
+							</p>
 						)}
 					</div>
+
+					<button
+						type="button"
+						onClick={handleBackClick}
+						className="w-full text-center text-sm text-muted-foreground"
+						disabled={isPending}
+					>
+						{t("common.back")}
+					</button>
 				</div>
-
-				{/* Additional Note */}
-				<div className="space-y-2">
-					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.additional-note")}
-					</label>
-					<Controller
-						control={control}
-						name="additionalNote"
-						render={({ field }) => (
-							<Textarea
-								{...field}
-								className="rounded-xl min-h-[100px]"
-								placeholder={t("dashboard.prescriptions.diagnosis-placeholder")}
-								resize="none"
-								disabled={isPending}
-							/>
-						)}
-					/>
-				</div>
-
-				<Button
-					type="submit"
-					className="w-full bg-red-600 hover:bg-red-700 rounded-xl py-6"
-					disabled={isPending}
-				>
-					{isPending ? t("common.processing") : t("dashboard.prescriptions.create")}
-				</Button>
-
-				<button
-					type="button"
-					onClick={handleBackClick}
-					className="w-full text-center text-sm text-muted-foreground"
-					disabled={isPending}
-				>
-					{t("common.back")}
-				</button>
 			</form>
 		</FormProvider>
 	);
