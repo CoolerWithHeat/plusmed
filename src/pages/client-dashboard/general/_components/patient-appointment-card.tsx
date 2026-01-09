@@ -13,7 +13,6 @@ interface PatientAppointmentCardProps {
 export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
   appointment,
   className = "",
-  onClick = () => {},
 }) => {
   const { t } = useTranslation();
 
@@ -22,7 +21,6 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
       className={`border border-gray-200 dark:border-gray-600 rounded-xl p-4 space-y-3 transition-all cursor-pointer ${className} ${
         appointment.status === "CANCELED" ? "opacity-80" : ""
       }`}
-      onClick={() => onClick()}
     >
       {/* Header - Doctor Info */}
       <div className="flex items-center gap-3 pb-3 border-b">

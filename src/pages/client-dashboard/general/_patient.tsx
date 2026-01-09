@@ -23,16 +23,12 @@ const { useGetPatientAppointment } = new AppointmentApi();
 const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
-  // from in don't touch ---------------------------------------
-  const {
-    auth: { user, setUser },
-  } = useAuthStore();
+  const { auth: { user, setUser } } = useAuthStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
 
-  const { mutateAsync: registerPatient, data: patientInfo } =
-    useRegistrationPatient();
+  const { mutateAsync: registerPatient, data: patientInfo } = useRegistrationPatient();
 
   useEffect(() => {
     if (patientInfo) {
@@ -51,14 +47,12 @@ export const PatientGeneral = () => {
     });
   }, []);
 
-  // to here ---------------------------------------------
 
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [appointments, setAppointments] = useState<IPatient[]>([]);
   const [totalAppointments, setTotalAppointments] = useState<number>(0);
   const [isLoadingAppointments, setIsLoadingAppointments] = useState(false);
 
-  // Page size for two-row layout (4 columns x 2 rows = 8 items per page)
   const pageSize = 8;
 
   const {
