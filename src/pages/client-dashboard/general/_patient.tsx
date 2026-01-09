@@ -22,7 +22,6 @@ export const PatientGeneral = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
-
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
   const pageSize = 8;
