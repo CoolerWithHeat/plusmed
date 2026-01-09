@@ -5,15 +5,11 @@ import {
   User,
   FileText,
   AlertCircle,
+  X,
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import type { IPatient } from "@/types/_authenticated/patient";
@@ -65,17 +61,16 @@ export const AppointmentDetailsModal: React.FC<
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="text-xl font-semibold">
-            {t(
-              "dashboard.make-appointment.appointmentDetails",
-              "Appointment Details"
-            )}
-          </DialogTitle>
-        </DialogHeader>
-
-        <div className="space-y-6">
+      <DialogContent
+        showCloseButton={false}
+        className="max-w-xl max-h-[90vh] overflow-y-auto p-0 gap-0"
+      >
+        <div className="flex justify-end px-4 pt-3 pb-0">
+          <DialogClose className="rounded-full p-2 mr-2 mb-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+            <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
+          </DialogClose>
+        </div>
+        <div className="space-y-6 px-6 pb-6">
           {/* Doctor Information */}
           <div className="flex items-start gap-4">
             <img
@@ -108,7 +103,11 @@ export const AppointmentDetailsModal: React.FC<
                 appointment.doctorEducationLevels.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-2">
                     {appointment.doctorEducationLevels.map((edu, idx) => (
-                      <Badge key={idx} variant="secondary" className="text-xs">
+                      <Badge
+                        key={idx}
+                        variant="secondary"
+                        className="text-xs bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-400"
+                      >
                         {edu.label}
                       </Badge>
                     ))}
