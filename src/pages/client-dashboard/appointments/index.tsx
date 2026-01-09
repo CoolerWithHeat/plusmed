@@ -2,7 +2,6 @@ import { AxiosError } from "axios";
 import { CalendarX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
@@ -20,7 +19,6 @@ import { AppointmentFilterPanel } from "./_components/filter-panel";
 const { useGetFilteredAppointmentsInfinite } = new AppointmentApi();
 
 export default function AppointmentsPage() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const location = window.location;
   const loadMoreRef = useRef<HTMLDivElement | null>(null);

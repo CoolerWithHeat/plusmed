@@ -302,7 +302,7 @@ export default function CreatePrescriptionStepTwo({
 		];
 	};
 
-	const onSubmit = async (data: PrescriptionFormData) => {
+	const onSubmit = async (_data: PrescriptionFormData) => {
 		try {
 			if (isEditMode && prescription) {
 				const payload = {

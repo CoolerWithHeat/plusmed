@@ -5,9 +5,9 @@ import type {
 	CreatePrescriptionResponse,
 	EditPrescriptionRequest,
 	EditPrescriptionResponse,
-	IPrescription,
 } from "@/types/_authenticated/prescriptions";
 import { apiConfig } from "../axios";
+import type { IPrescription } from "@/types/_authenticated/patient";
 
 export interface IPrescriptionParams {
 	page?: number;
