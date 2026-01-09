@@ -26,6 +26,7 @@ import { formatDateLocal } from "@/utils/date-format";
 import { NewPrescriptionCard } from "./_components/create-prescription";
 import CreatePrescriptionDialog from "./_components/create-prescription-dialog";
 import PrescriptionCard from "./_components/prescription-card";
+import type { IPrescription } from "@/types/_authenticated/patient";
 
 const PatientInfo = () => {
 	const { t } = useTranslation();
@@ -37,6 +38,8 @@ const PatientInfo = () => {
 	const { resolvedTheme } = useTheme();
 
 	const [prescriptionOpen, setPrescriptionOpen] = useState(false);
+	const [editingPrescription, setEditingPrescription] =
+		useState<IPrescription | null>(null);
 
 	const { data: patient, isLoading } =
 		new PatientsService().useFetchPatientProfile(Number(patientId));
@@ -46,13 +49,39 @@ const PatientInfo = () => {
 		copyToClipboard(fullUrl, "landing-parts.doctor-profile.link-copied");
 	};
 
+	const handleCreatePrescription = () => {
+		setEditingPrescription(null);
+		setPrescriptionOpen(true);
+	};
+
+	const handleEditPrescription = (prescription: IPrescription) => {
+		
+		setEditingPrescription(prescription);
+		setPrescriptionOpen(true);
+	};
+
+	const handleDeletePrescription = (id: number) => {
+		// call delete API here
+		console.log("delete prescription:", id);
+	};
+
 	const handleMessage = () => {
 		navigate(`/dashboard/messages?patientId=${patient?.id}`);
 	};
 
 	if (isLoading) return <div>{t("common.loading")}</div>;
 	if (!patient) return <div>{t("common.patient-not-found")}</div>;
+
 	const birthDate = formatDateLocal(patient.dob);
+
+	const getLatestPrescriptionDate = (p: IPrescription) =>
+		Math.max(
+			...p.patientDrugPrescriptions.map((d) => new Date(d.start_date).getTime()),
+		);
+
+	const sortedPrescriptionList = [...patient.prescriptionList].sort(
+		(a, b) => getLatestPrescriptionDate(b) - getLatestPrescriptionDate(a),
+	);
 
 	// Documents table columns
 	const documentsColumns: ExtendedColumnDef<IPatientDocument, string>[] = [
@@ -180,14 +209,15 @@ const PatientInfo = () => {
 						</h2>
 
 						<div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-							<NewPrescriptionCard
-								onClick={() => {
-									setPrescriptionOpen(true);
-								}}
-							/>
+							<NewPrescriptionCard onClick={handleCreatePrescription} />
 
-							{patient.prescriptionList?.map((prescription) => (
-								<PrescriptionCard key={prescription.id} prescription={prescription} />
+							{sortedPrescriptionList.map((prescription) => (
+								<PrescriptionCard
+									key={prescription.id}
+									prescription={prescription}
+									onEdit={handleEditPrescription}
+									onDelete={handleDeletePrescription}
+								/>
 							))}
 						</div>
 					</div>
@@ -216,9 +246,13 @@ const PatientInfo = () => {
 			</div>
 			<CreatePrescriptionDialog
 				open={prescriptionOpen}
-				onClose={() => setPrescriptionOpen(false)}
+				onClose={() => {
+					setPrescriptionOpen(false);
+					setEditingPrescription(null);
+				}}
 				patientId={Number(patientId)}
-				appointmentId={null}
+				appointmentId={editingPrescription?.appointmentId ?? null}
+				prescription={editingPrescription}
 			/>
 		</>
 	);
