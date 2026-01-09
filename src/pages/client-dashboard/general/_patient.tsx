@@ -1,7 +1,3 @@
-import { CalendarX } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { RatePagination } from "@/components/ui/rate-pagination";
@@ -9,47 +5,24 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
-import type { Doctor } from "@/types/doctor";
 import type { IPatient } from "@/types/_authenticated/patient";
+import type { Doctor } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
+import { CalendarX } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import DoctorCarousel from "./_components/leader-doctors-section";
 import { PatientAppointmentCard } from "./_components/patient-appointment-card";
-import { AuthCheck } from "@/services/auth/check";
-import { useAuthStore } from "@/stores/auth-store";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
   new DoctorsAPI();
 const { useGetPatientAppointment } = new AppointmentApi();
-const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
-  // from in don't touch ---------------------------------------
-  const {
-    auth: { user, setUser },
-  } = useAuthStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
-
-  const { mutateAsync: registerPatient, data: patientInfo } =
-    useRegistrationPatient();
-
-  useEffect(() => {
-    if (patientInfo) {
-      setUser({
-        ...user,
-        id: patientInfo?.id,
-      });
-    }
-  }, [patientInfo]);
-
-  useEffect(() => {
-    if (!user) return;
-    registerPatient({
-      fullName: user?.fullName as string,
-      mobileNumber: user?.mobileNumber as string,
-    });
-  }, []);
 
   // to here ---------------------------------------------
 
@@ -185,7 +158,7 @@ export const PatientGeneral = () => {
                       appointment={appointment}
                       onClick={() =>
                         navigate(
-                          `/dashboard/make-appointment/${appointment.appointmentId}`
+                          `/dashboard/make-appointment/${appointment.appointmentId}`,
                         )
                       }
                     />

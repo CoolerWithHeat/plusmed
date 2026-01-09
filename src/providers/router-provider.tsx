@@ -11,6 +11,8 @@ import { Route, Routes } from "react-router-dom";
 import type { UserRole } from "../config/configure-route";
 import { ClientFetcherEnum } from "../enums/client-fetcher-type";
 import { AuthCheck } from "../services/auth/check";
+import { useFetchUserInfo } from "../hooks/user-info/use-fetch-user-info";
+import { FullScreenLoader } from "../components/loader";
 
 const { useCheck } = new AuthCheck();
 
@@ -20,6 +22,7 @@ export function RouterProvider() {
   } = useAuthStore();
 
   const { mutateAsync: checkDeviceStatus } = useCheck();
+  const { isLoading } = useFetchUserInfo();
 
   useEffect(() => {
     if (accessToken) {
@@ -37,6 +40,10 @@ export function RouterProvider() {
     );
     return renderRoutes(accessByRole);
   }, [user, applicationRoutes]);
+
+  if (isLoading) {
+    return <FullScreenLoader />;
+  }
 
   return (
     <>

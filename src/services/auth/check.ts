@@ -35,18 +35,20 @@ export class AuthCheck {
 		return data;
 	}
 
-	public useGetDoctorProfile(isDoctor: boolean) {
+	public useGetDoctorProfile() {
 		return useQuery<ApiResponse<Doctor>>({
 			queryKey: ["doctor-profile"],
 			queryFn: () => AuthCheck.getDoctorProfile(),
-			enabled: isDoctor,
+			enabled: false,
+			staleTime: 1000 * 60 * 60,
+			gcTime: 1000 * 60 * 60,
 		});
 	}
 
 	public static async registerPatientInformation({
 		mobileNumber,
 		fullName,
-	}: RegisterPatientInformation): Promise<UserInfo> {
+	}: RegisterPatientInformation): Promise<ApiResponse<UserInfo>> {
 		const res = await apiConfig?.post(`/v2/auth/loginOrRegistration`, {
 			mobileNumber,
 			fullName,
