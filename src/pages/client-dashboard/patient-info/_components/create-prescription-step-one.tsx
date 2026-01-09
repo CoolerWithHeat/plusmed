@@ -135,6 +135,7 @@ export default function CreatePrescriptionStepOne({
 						<Textarea
 							className="w-full min-h-[100px]"
 							value={field.value}
+							resize="none"
 							onChange={field.onChange}
 							placeholder={t("dashboard.prescriptions.diagnosis-placeholder")}
 						/>

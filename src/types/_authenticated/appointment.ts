@@ -35,3 +35,12 @@ export enum AppointmentStatus {
 	COMPLETED = "COMPLETED",
 	END_CALL = "END_CALL",
 }
+
+// Update Appointment type to match IAppointment structure
+export type Appointment = {
+	appointmentId: number; // Changed from 'id' to 'appointmentId'
+	date: Date;
+	doctorName: string;
+	complaint?: string;
+	reason?: string;
+};

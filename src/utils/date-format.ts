@@ -50,3 +50,7 @@ export function formatDateDDMMYYYY(date: string | Date) {
 export function formatToYYYYMMDD(date: string | Date): string {
 	return format(new Date(date), "yyyy-MM-dd");
 }
+
+export const toIso = (d: Date | string) =>
+  typeof d === "string" ? new Date(d).toISOString() : d.toISOString();
+

@@ -142,7 +142,7 @@ export class PrescriptionsApi {
 			EditPrescriptionRequest
 		>({
 			mutationKey: ["edit-prescription"],
-			mutationFn: (data: EditPrescriptionRequest) =>
+			mutationFn: (data: EditPrescriptionRequest) =>				
 				PrescriptionsApi.editPrescription(data),
 		});
 	}
