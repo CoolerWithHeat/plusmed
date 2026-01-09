@@ -18,6 +18,7 @@ import { MessageBubble } from "./chat-message-buble";
 interface ChatAreaProps {
   conversationItem: ConversationItem;
   isOpenChatList: boolean;
+  isLoading: boolean;
   setOpenChatList: () => void;
 }
 

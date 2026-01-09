@@ -46,6 +46,7 @@ export class MessagesService {
 			queryFn: () => MessagesService.getAllMessages(params),
 			refetchInterval: 1000,
 			refetchIntervalInBackground: true,
+			enabled: !!params?.toUserId,
 		});
 	}
 

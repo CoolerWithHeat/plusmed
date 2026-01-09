@@ -8,13 +8,12 @@ import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import { useStompSocket } from "../../../hooks/socket/use-general-socket";
-import { useAuthStore } from "../../../stores/auth-store";
+import type { ChatVisibility } from "../../../enums/chat-enum";
 import { useMessangerStore } from "../../../stores/messanger-store";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
-const { useGetChatList } = new MessagesService();
+const { useGetChatList, useGetMessages } = new MessagesService();
 
 function ConversationSkeleton() {
   return (
@@ -33,12 +32,10 @@ export default function MessagesPage() {
   const { addQueryParams } = useQueryParamUtils();
 
   const [searchParams] = useSearchParams();
-  const { client } = useStompSocket();
   const doctorIdFromUrl = searchParams.get("doctorId");
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const subscriptionRef = useRef<any>(null);
 
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
@@ -47,10 +44,6 @@ export default function MessagesPage() {
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useGetChatList({ size: 15 });
-
-  const {
-    auth: { user },
-  } = useAuthStore();
 
   const conversations = useMemo(() => {
     if (!data?.pages) return [];
@@ -64,7 +57,13 @@ export default function MessagesPage() {
     );
   }, [activeConversationId, conversations]);
 
-  const { setMessages, setStatus } = useMessangerStore();
+  const { setMessages } = useMessangerStore();
+
+  const { data: messages, isLoading: isLoadingMessages } = useGetMessages({
+    type: selectedChat?.type as ChatVisibility,
+    toUserId: String(selectedChat?.id),
+    size: 15,
+  });
 
   useEffect(() => {
     if (!doctorIdFromUrl) return;
@@ -106,21 +105,9 @@ export default function MessagesPage() {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   useEffect(() => {
-    if (client?.connected) {
-      if (!selectedChat) return;
-
-      const subscription = client.subscribe(
-        `/topic/message/list/${user?.id || "5882"}/${selectedChat?.id}`,
-        (msg) => {
-          const payload = JSON.parse(msg.body);
-          setMessages(payload.object || []);
-        },
-      );
-
-      subscriptionRef.current = subscription;
-      console.log(subscriptionRef?.current);
-    }
-  }, [client, user?.id, selectedChat]);
+    if (!messages?.data) return;
+    setMessages(messages.data?.object);
+  }, [messages]);
 
   return (
     <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
@@ -182,6 +169,7 @@ export default function MessagesPage() {
             conversationItem={selectedChat}
             isOpenChatList={isOpenChatList}
             setOpenChatList={() => setOpenChatList((p) => !p)}
+            isLoading={isLoadingMessages}
           />
         ) : (
           <div className="flex h-full items-center justify-center text-muted-foreground">
