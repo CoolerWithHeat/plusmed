@@ -12,6 +12,7 @@ import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { PatientAppointmentCard } from "@/pages/client-dashboard/general/_components/patient-appointment-card";
+import { AppointmentDetailsModal } from "@/pages/client-dashboard/general/_components/appointment-details-modal";
 import { AppointmentApi } from "@/services/appointment";
 import type { IPatient } from "@/types/_authenticated/patient";
 import { formatToYYYYMMDD } from "@/utils/date-format";
@@ -25,6 +26,9 @@ export default function AppointmentsPage() {
   const location = window.location;
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [selectedAppointment, setSelectedAppointment] =
+    useState<IPatient | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
     searchQuery,
@@ -139,11 +143,10 @@ export default function AppointmentsPage() {
               <div key={appointment.appointmentId}>
                 <PatientAppointmentCard
                   appointment={appointment}
-                  onClick={() =>
-                    navigate(
-                      `/dashboard/make-appointment/${appointment.appointmentId}`
-                    )
-                  }
+                  onClick={() => {
+                    setSelectedAppointment(appointment);
+                    setIsModalOpen(true);
+                  }}
                 />
               </div>
             ))
@@ -165,6 +168,16 @@ export default function AppointmentsPage() {
           />
         </div>
       </div>
+
+      {/* Appointment Details Modal */}
+      <AppointmentDetailsModal
+        appointment={selectedAppointment}
+        open={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setSelectedAppointment(null);
+        }}
+      />
     </PageWrapper>
   );
 }

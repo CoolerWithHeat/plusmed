@@ -7,6 +7,7 @@ export interface IPatient {
 	patientImage: string;
 	age: string;
 	date: string;
+	createdDate: string;
 	timeSlot: string;
 	cancelledBy: string;
 	status: string;
@@ -19,6 +20,7 @@ export interface IPatient {
 	fee: number;
 	isCanceled: boolean;
 	cancelledReason: string;
+	reason: string;
 	encounterStatus: string;
 	doctorImage: string;
 	doctorGender: string;

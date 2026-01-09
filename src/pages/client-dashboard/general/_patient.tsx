@@ -23,12 +23,15 @@ const { useGetPatientAppointment } = new AppointmentApi();
 const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
-  const { auth: { user, setUser } } = useAuthStore();
+  const {
+    auth: { user, setUser },
+  } = useAuthStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
 
-  const { mutateAsync: registerPatient, data: patientInfo } = useRegistrationPatient();
+  const { mutateAsync: registerPatient, data: patientInfo } =
+    useRegistrationPatient();
 
   useEffect(() => {
     if (patientInfo) {
@@ -46,7 +49,6 @@ export const PatientGeneral = () => {
       mobileNumber: user?.mobileNumber as string,
     });
   }, []);
-
 
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [appointments, setAppointments] = useState<IPatient[]>([]);
@@ -124,7 +126,7 @@ export const PatientGeneral = () => {
         </h2>
         <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
           {/* Calendar on the left */}
-          <div className="flex justify-center lg:justify-start flex-shrink-0">
+          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
             <Calendar
               mode="single"
               selected={selectedDate}
@@ -177,11 +179,6 @@ export const PatientGeneral = () => {
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
                       appointment={appointment}
-                      onClick={() =>
-                        navigate(
-                          `/dashboard/make-appointment/${appointment.appointmentId}`
-                        )
-                      }
                     />
                   ))}
                 </div>
