@@ -1,9 +1,9 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "../../api-response";
 import type { ClientFetcherEnum } from "../../enums/client-fetcher-type";
+import type { UserInfo } from "../../types/auth-user";
 import type { Doctor } from "../../types/doctor";
 import { apiConfig } from "../axios";
-import type { UserInfo } from "../../types/auth-user";
 
 interface AuthCheckRequest {
 	platform: ClientFetcherEnum;

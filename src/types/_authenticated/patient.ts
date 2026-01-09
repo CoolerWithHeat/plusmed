@@ -62,7 +62,6 @@ export interface IPatientDrugPrescription {
 	take_times: ITakeTimes[];
 }
 
-
 export interface ITakeTimes {
 	dose_unit: string;
 	drug_dose: string | number;
@@ -76,7 +75,7 @@ export interface IPrescription {
 	appointmentId: number;
 	plan: string;
 	doctorName: string;
-	additional_notes?:string;
+	additional_notes?: string;
 	patientDrugPrescriptions: IPatientDrugPrescription[];
 }
 

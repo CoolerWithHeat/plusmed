@@ -34,8 +34,8 @@ import {
 	FormLabel,
 	FormMessage,
 } from "../ui/form";
-import { PhoneInput } from "../ui/phone-input";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp";
+import { PhoneInput } from "../ui/phone-input";
 
 interface AuthModalProps {
 	open: boolean;

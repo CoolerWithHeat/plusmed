@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import {
 	type ChatbotMessage,
@@ -7,7 +8,6 @@ import {
 	WEB_ASSISTANT_ID,
 } from "@/services/_authenticated/chatbot";
 import { useAuthStore } from "@/stores/auth-store";
-import { useTranslation } from "react-i18next";
 
 interface UseChatbotReturn {
 	messages: ChatbotMessage[];
@@ -21,7 +21,7 @@ interface UseChatbotReturn {
 }
 
 export function useChatbot(): UseChatbotReturn {
-	const {t} = useTranslation("errors.browser-check-support");
+	const { t } = useTranslation("errors.browser-check-support");
 	const { client, connected, publish, subscribe } = useStompSocket();
 	const {
 		auth: { user },

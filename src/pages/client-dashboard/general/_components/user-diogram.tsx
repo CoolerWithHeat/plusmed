@@ -75,7 +75,9 @@ export default function UserDialogram({
 				<div
 					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<RuleIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
+					<RuleIcon
+						className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`}
+					/>
 				</div>
 				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{formatValue(userInfo?.height, UserEnumMensurements.height)}
@@ -90,7 +92,9 @@ export default function UserDialogram({
 				<div
 					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<ScaleIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
+					<ScaleIcon
+						className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`}
+					/>
 				</div>
 				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{formatValue(userInfo?.weight, UserEnumMensurements.weight)}
@@ -105,7 +109,9 @@ export default function UserDialogram({
 				<div
 					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<BmiIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
+					<BmiIcon
+						className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`}
+					/>
 				</div>
 				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{bmiValue || "-"}
@@ -122,7 +128,9 @@ export default function UserDialogram({
 				<div
 					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<CardiogramIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
+					<CardiogramIcon
+						className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`}
+					/>
 				</div>
 				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{userInfo?.heartRate || "-"}
@@ -137,7 +145,9 @@ export default function UserDialogram({
 				<div
 					className={`h-10 w-10 md:h-12 md:w-12 lg:h-14 lg:w-14 ${iconBgClasses} ${iconShapeClasses} mb-1 flex items-center justify-center`}
 				>
-					<AccessibilityIcon className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`} />
+					<AccessibilityIcon
+						className={`${iconTextColorClasses} w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6`}
+					/>
 				</div>
 				<span className={`font-semibold text-sm md:text-base ${textColorClasses}`}>
 					{userInfo?.bloodPressure || "-"}

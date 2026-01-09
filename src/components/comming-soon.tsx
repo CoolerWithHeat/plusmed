@@ -11,7 +11,9 @@ export function ComingSoon() {
 		<div className="h-screen w-full flex items-center justify-center">
 			<div className="m-auto flex h-full w-full flex-col items-center justify-center gap-6">
 				<Telescope size={40} />
-				<h1 className="text-2xl leading-tight font-bold">{t("errors.coming_soon.title")}</h1>
+				<h1 className="text-2xl leading-tight font-bold">
+					{t("errors.coming_soon.title")}
+				</h1>
 				<p className="text-muted-foreground text-center text-sm">
 					{t("errors.coming_soon.description")} <br />
 					{t("errors.coming_soon.stay-tuned")}

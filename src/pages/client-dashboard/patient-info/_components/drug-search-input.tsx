@@ -1,5 +1,9 @@
 // src/pages/client-dashboard/patient-info/_components/drug-search-input.tsx
 
+import { Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
 	InputGroup,
 	InputGroupAddon,
@@ -9,10 +13,6 @@ import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import type { Drug } from "@/types/drugs";
-import { Search, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Controller, useFormContext } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import type { PrescriptionFormData } from "../prescription-schema";
 
 const { useFetchDrugsList } = new DrugsAPI();
@@ -35,7 +35,10 @@ export function DrugSearchInput({
 	const [isFetching, setIsFetching] = useState<boolean>(false);
 	const searchContainerRef = useRef<HTMLDivElement>(null);
 	const searchInputRef = useRef<HTMLInputElement>(null);
-	const {control, formState: {errors}} = useFormContext<PrescriptionFormData>();
+	const {
+		control,
+		formState: { errors },
+	} = useFormContext<PrescriptionFormData>();
 
 	// Store a ref to track if we should skip the next API call
 	const skipNextFetchRef = useRef<boolean>(false);
@@ -74,7 +77,6 @@ export function DrugSearchInput({
 						}
 					}, 0);
 				});
-
 		} else {
 			setDrugs([]);
 			setIsSearchOpen(false);
@@ -137,7 +139,7 @@ export function DrugSearchInput({
 	const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const value = e.target.value;
 		setSearchQuery(value);
-		
+
 		// If user starts typing after selection, clear the form value
 		if (selectedDrug && value !== selectedDrug) {
 			onDrugSelect("");
@@ -226,7 +228,7 @@ export function DrugSearchInput({
 						className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 max-h-60 overflow-y-auto shadow-sm"
 						onMouseDown={(e) => {
 							// Only prevent default if not clicking on a drug item
-							if ((e.target as HTMLElement).closest('[data-drug-item]') === null) {
+							if ((e.target as HTMLElement).closest("[data-drug-item]") === null) {
 								e.preventDefault();
 							}
 						}}

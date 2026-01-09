@@ -36,12 +36,11 @@ const PatientInfo = () => {
 	const { copyToClipboard } = useClipboard();
 	const { resolvedTheme } = useTheme();
 
-
 	const [prescriptionOpen, setPrescriptionOpen] = useState(false);
 
 	const { data: patient, isLoading } =
 		new PatientsService().useFetchPatientProfile(Number(patientId));
-	
+
 	const handleShare = () => {
 		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
 		copyToClipboard(fullUrl, "landing-parts.doctor-profile.link-copied");

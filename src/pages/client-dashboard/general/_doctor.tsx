@@ -7,15 +7,15 @@ import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { DoctorAvailabilityService } from "@/services/_authenticated/doctor/availability";
+import { AuthCheck } from "@/services/auth/check";
 import { DoctorsAPI } from "@/services/doctors";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import LeaderDoctorsSection from "./_components/leader-doctors-section";
-import { AuthCheck } from "@/services/auth/check";
 
 const { useFetchLeaders } = new DoctorsAPI();
 const availabilityService = new DoctorAvailabilityService();
-const { useGetDoctorProfile } = new AuthCheck()
+const { useGetDoctorProfile } = new AuthCheck();
 
 export const DoctorGeneral = () => {
 	const {
@@ -25,7 +25,7 @@ export const DoctorGeneral = () => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 
-	const { data: doctorInfo } = useGetDoctorProfile(true)
+	const { data: doctorInfo } = useGetDoctorProfile(true);
 
 	useEffect(() => {
 		if (doctorInfo) {

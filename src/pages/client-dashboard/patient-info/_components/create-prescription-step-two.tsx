@@ -33,8 +33,8 @@ import {
 	type PrescriptionFormData,
 	prescriptionSchema,
 } from "../prescription-schema";
-import { DrugSearchInput } from "./drug-search-input";
 import type { BaseData } from "./create-prescription-dialog";
+import { DrugSearchInput } from "./drug-search-input";
 
 export default function CreatePrescriptionStepTwo({
 	baseData,

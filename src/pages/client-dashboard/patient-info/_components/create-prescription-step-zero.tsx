@@ -1,17 +1,21 @@
 // create-prescription-step-zero.tsx
-import { useState, useEffect } from "react";
+
+import { AlertCircle, Calendar, FileText, User } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Calendar, User, FileText, AlertCircle } from "lucide-react";
+import { AppointmentsService } from "@/services/_authenticated/appointments";
 import {
 	AppointmentStatus,
 	type IAppointment,
 } from "@/types/_authenticated/appointment";
-import { AppointmentsService } from "@/services/_authenticated/appointments";
-import { appointmentStatusMap } from "../../make-appointment/_enums/appointment-status";
 import { formatDateLocal } from "@/utils/date-format";
-import { getStatusBadgeClass, getStatusIcon } from "../../make-appointment/_components/appointment-refiner";
+import {
+	getStatusBadgeClass,
+	getStatusIcon,
+} from "../../make-appointment/_components/appointment-refiner";
+import { appointmentStatusMap } from "../../make-appointment/_enums/appointment-status";
 
 interface Props {
 	patientId: number;
@@ -136,7 +140,6 @@ export default function CreatePrescriptionStepZero({
 			(a) => a.appointmentId === selectedAppointmentId,
 		);
 		if (selected) {
-            
 			onAppointmentSelected(selected);
 		}
 	};
@@ -262,7 +265,6 @@ export default function CreatePrescriptionStepZero({
 												)}
 											</div>
 											<div className="flex flex-col items-end gap-2">
-												
 												<span
 													className={`flex items-center gap-1 text-xs px-2 py-1 rounded-full whitespace-nowrap ${getStatusBadgeClass(
 														appointment.status,
