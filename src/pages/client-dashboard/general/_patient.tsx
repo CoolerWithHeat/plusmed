@@ -31,7 +31,6 @@ export const PatientGeneral = () => {
   const [totalAppointments, setTotalAppointments] = useState<number>(0);
   const [isLoadingAppointments, setIsLoadingAppointments] = useState(false);
 
-  // Page size for two-row layout (4 columns x 2 rows = 8 items per page)
   const pageSize = 8;
 
   const {
@@ -103,7 +102,7 @@ export const PatientGeneral = () => {
         </h2>
         <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
           {/* Calendar on the left */}
-          <div className="flex justify-center lg:justify-start flex-shrink-0">
+          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
             <Calendar
               mode="single"
               selected={selectedDate}
@@ -156,11 +155,14 @@ export const PatientGeneral = () => {
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
                       appointment={appointment}
+<<<<<<< HEAD
                       onClick={() =>
                         navigate(
                           `/dashboard/make-appointment/${appointment.appointmentId}`,
                         )
                       }
+=======
+>>>>>>> 2c37e304bdb46f00af07da614a7ede41a4d48d5f
                     />
                   ))}
                 </div>
