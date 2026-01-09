@@ -79,8 +79,9 @@ export function useFetchUserInfo() {
 			}
 		};
 
+
 		fetchPatientInfo();
-	}, [isPatient, user?.fullName, user?.mobileNumber, patientProfile]);
+	}, [isPatient, patientProfile, user]);
 
 	useEffect(() => {
 		if (patientProfile?.data?.id) {
@@ -90,6 +91,10 @@ export function useFetchUserInfo() {
 				const updatedUser = {
 					...user,
 					id: updatedId,
+					fullName: patientProfile.data.fullName,
+					gender: patientProfile.data.gender,
+					profileImageUrl: patientProfile.data.profileImageUrl,
+					mobileNumber: user?.mobileNumber || loginInfo?.mobileNumber,
 				};
 
 				setUser(updatedUser);
@@ -97,6 +102,9 @@ export function useFetchUserInfo() {
 				saveUserInfo({
 					...user,
 					id: updatedId,
+					fullName: patientProfile.data.fullName,
+					gender: patientProfile.data.gender,
+					profileImageUrl: patientProfile.data.profileImageUrl,
 					mobileNumber: user?.mobileNumber || loginInfo?.mobileNumber,
 				});
 			}

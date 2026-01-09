@@ -23,9 +23,6 @@ export const PatientGeneral = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
-
-  // to here ---------------------------------------------
-
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [appointments, setAppointments] = useState<IPatient[]>([]);
   const [totalAppointments, setTotalAppointments] = useState<number>(0);
