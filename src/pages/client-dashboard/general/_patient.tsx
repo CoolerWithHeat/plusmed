@@ -23,8 +23,6 @@ export const PatientGeneral = () => {
   const navigate = useNavigate();
   const { page } = usePagination();
 
-  // to here ---------------------------------------------
-
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
   const pageSize = 8;
@@ -142,11 +140,6 @@ export const PatientGeneral = () => {
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
                       appointment={appointment}
-                      onClick={() =>
-                        navigate(
-                          `/dashboard/make-appointment/${appointment.appointmentId}`
-                        )
-                      }
                     />
                   ))}
                 </div>
