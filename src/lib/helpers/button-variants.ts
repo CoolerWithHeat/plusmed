@@ -6,7 +6,7 @@ export const buttonVariants = cva(
 		variants: {
 			variant: {
 				default:
-					"bg-primary text-primary-foreground hover:bg-red-500 hover:opacity-80 ",
+					"bg-primary text-primary-foreground hover:bg-red-500 hover:opacity-80",
 				destructive:
 					"bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
 				outline:
@@ -18,8 +18,7 @@ export const buttonVariants = cva(
 				customizable: "",
 			},
 			size: {
-				default: "h-9 px-4 py-2",
-				sm: "h-8 rounded-md gap-1.5 px-3",
+				sm: "h-9 rounded-md gap-1.5 px-3 font-semibold",
 				lg: "h-10 rounded-md px-6",
 				icon: "size-9",
 				"icon-sm": "size-8",
@@ -31,7 +30,7 @@ export const buttonVariants = cva(
 		},
 		defaultVariants: {
 			variant: "default",
-			size: "default",
+			size: "sm",
 		},
 	},
 );
