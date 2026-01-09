@@ -57,7 +57,8 @@ export class AuthCheck {
 	public useRegistrationPatient() {
 		return useMutation({
 			mutationKey: ["register-patient"],
-			mutationFn: (params: RegisterPatientInformation) => AuthCheck.registerPatientInformation(params),
+			mutationFn: (params: RegisterPatientInformation) =>
+				AuthCheck.registerPatientInformation(params),
 		});
 	}
 }

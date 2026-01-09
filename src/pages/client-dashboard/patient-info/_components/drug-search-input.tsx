@@ -156,6 +156,9 @@ export function DrugSearchInput({
 	const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
 		if (e.key === "Escape") {
 			setIsSearchOpen(false);
+		} else if (e.key === "Enter") {
+			e.preventDefault();
+			handleSearchSubmit(e);
 		}
 	};
 
@@ -175,7 +178,7 @@ export function DrugSearchInput({
 	return (
 		<div className="space-y-2 relative" ref={searchContainerRef}>
 			<div className="relative">
-				<form onSubmit={handleSearchSubmit} className="w-full">
+				<div className="w-full">
 					<InputGroup
 						variant="filled"
 						className={cn(
@@ -215,7 +218,7 @@ export function DrugSearchInput({
 							)}
 						</InputGroupAddon>
 					</InputGroup>
-				</form>
+				</div>
 
 				{/* Search Results Dropdown */}
 				{isSearchOpen && drugs.length > 0 && (

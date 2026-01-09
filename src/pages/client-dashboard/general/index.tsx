@@ -20,9 +20,8 @@ export default function GeneralDashboardStats() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const { user } = useAuthStore().auth;
-
   const { data: specialties, isLoading } = useGetAllSpecialities();
+  const { user } = useAuthStore().auth;
 
   return (
     <PageWrapper className="space-y-6 dark:bg-background dark:p-3 rounded-lg">
@@ -103,8 +102,8 @@ export default function GeneralDashboardStats() {
           }}
         />
       </div>
-      {user?.role === "patient" && <PatientGeneral />}
       {user?.role === "doctor" && <DoctorGeneral />}
+      {user?.role === "patient" && <PatientGeneral />}
     </PageWrapper>
   );
 }

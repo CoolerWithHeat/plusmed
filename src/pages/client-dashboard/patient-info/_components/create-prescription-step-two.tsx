@@ -34,6 +34,7 @@ import {
 	prescriptionSchema,
 } from "../prescription-schema";
 import { DrugSearchInput } from "./drug-search-input";
+import type { BaseData } from "./create-prescription-dialog";
 
 export default function CreatePrescriptionStepTwo({
 	baseData,
@@ -42,7 +43,7 @@ export default function CreatePrescriptionStepTwo({
 	onBack,
 	onClose,
 }: {
-	baseData: any;
+	baseData: BaseData;
 	patientId: number;
 	appointmentId?: number | null;
 	onBack: () => void;
@@ -51,6 +52,7 @@ export default function CreatePrescriptionStepTwo({
 	const { t } = useTranslation();
 	const [showTooltip, setShowTooltip] = useState(false);
 
+	// Update the schema to remove durationType and add validation for max 30 days
 	const prescriptionStepTwoSchema = prescriptionSchema(t);
 
 	const form = useForm<PrescriptionFormData>({
@@ -59,10 +61,10 @@ export default function CreatePrescriptionStepTwo({
 			drugName: "",
 			dosage: "",
 			unit: "mg",
-			frequency: undefined,
-			startDate: undefined,
+			frequency: "" as any,
+			startDate: new Date(),
 			duration: "",
-			durationType: DurationTypeEnum.Day,
+			durationType: DurationTypeEnum.Day, // Still keep but not shown in UI
 			periodicity: PeriodicityEnum.EveryDay,
 			intakeTimes: [],
 			additionalNote: "",
@@ -133,44 +135,32 @@ export default function CreatePrescriptionStepTwo({
 	 */
 	const transformFormDataToDrugPrescription = (
 		data: PrescriptionFormData,
-	): DrugPrescription => {
-		// Calculate course duration based on duration type
-		let courseDurationInDays = 0;
-		const durationValue = Number.parseInt(data.duration, 10);
-
-		switch (data.durationType) {
-			case DurationTypeEnum.Day:
-				courseDurationInDays = durationValue;
-				break;
-			case DurationTypeEnum.Week:
-				courseDurationInDays = durationValue * 7;
-				break;
-			case DurationTypeEnum.Month:
-				courseDurationInDays = durationValue * 30;
-				break;
-			case DurationTypeEnum.Year:
-				courseDurationInDays = durationValue * 365;
-				break;
-		}
+	): DrugPrescription[] => {
+		// Get duration value, default to 0 if empty
+		const durationValue = Number.parseInt(data.duration, 10) || 0;
 
 		// Transform intake times to DrugTakeTime format
-		const take_times: DrugTakeTime[] = data.intakeTimes.map((time) => ({
+		const take_times: DrugTakeTime[] = (data.intakeTimes || []).map((time) => ({
 			take_time: time,
-			drug_dose: Number.parseFloat(data.dosage),
+			drug_dose: Number.parseFloat(data.dosage) || 0,
 			dose_unit: data.unit,
 		}));
 
 		// Format start date to ISO string
 		const start_date = format(data.startDate, "yyyy-MM-dd'T'HH:mm:ss");
 
-		return {
-			drug_name: data.drugName,
-			start_date,
-			take_times,
-			course_duration: courseDurationInDays,
-			number_of_take_times: data.intakeTimes.length,
-			take_periodicity: Number.parseInt(data.periodicity, 10),
-		};
+		// Return as an array with one drug prescription
+		// take_periodicity is always 1 (every day)
+		return [
+			{
+				drug_name: data.drugName,
+				start_date,
+				take_times,
+				course_duration: durationValue, // Only days, no conversion needed
+				number_of_take_times: (data.intakeTimes || []).length,
+				take_periodicity: 1, // Always 1 (every day)
+			},
+		];
 	};
 
 	const onSubmit = async (data: PrescriptionFormData) => {
@@ -181,35 +171,84 @@ export default function CreatePrescriptionStepTwo({
 				patientId,
 				plan: baseData.diagnosis,
 			};
-			console.log(data);
-			
+
+			console.log("Creating prescription with request:", createRequest);
+			console.log("Form data:", data);
+
 			const createResponse = await createPrescription(createRequest);
 
+			console.log("Create prescription response:", createResponse);
+
 			// ApiResponse wraps the data in an 'object' property
-			const prescriptionData = (createResponse as any)?.object || createResponse?.data;
+			const prescriptionData =
+				(createResponse as any)?.object || createResponse?.data;
+
+			console.log("Prescription data extracted:", prescriptionData);
 
 			if (!prescriptionData?.id) {
-				throw new Error("Failed to create prescription");
+				console.error(
+					"Failed to get prescription ID from response:",
+					createResponse,
+				);
+				throw new Error("Failed to create prescription - no ID returned");
 			}
 
 			const prescriptionId = prescriptionData.id;
+			console.log("Prescription created with ID:", prescriptionId);
 
 			// Step 2: Add drug prescriptions to the created prescription
-			const drugPrescription = transformFormDataToDrugPrescription(data);
+			const drugPrescriptions = transformFormDataToDrugPrescription(data);
+
+			console.log("Transformed drug prescription:", drugPrescriptions);
+			console.log(
+				"Drug prescription stringified:",
+				JSON.stringify(drugPrescriptions, null, 2),
+			);
 
 			const editRequest: EditPrescriptionRequest = {
 				appointmentId: appointmentId || null,
 				appointmentPrescriptionId: prescriptionId,
-				drugPrescriptions: drugPrescription,
+				drugPrescriptions: drugPrescriptions,
 			};
+
+			console.log("Adding drug prescription with request:", editRequest);
+			console.log(
+				"Edit request stringified:",
+				JSON.stringify(editRequest, null, 2),
+			);
 
 			await editPrescription(editRequest);
 
-			toast.success(t("dashboard.prescriptions.save_success") || "Prescription created successfully");
+			toast.success(
+				t("dashboard.prescriptions.save_success") ||
+					"Prescription created successfully",
+			);
 			onClose();
 		} catch (error) {
 			console.error("Error creating prescription:", error);
-			toast.error(t("dashboard.prescriptions.save_error") || "Failed to create prescription");
+
+			let errorMessage =
+				t("dashboard.prescriptions.save_error") || "Failed to create prescription";
+
+			if ((error as any)?.response?.data) {
+				const backendError = (error as any).response.data;
+				console.error("Backend error:", backendError);
+
+				if (backendError.message) {
+					errorMessage = `Error: ${backendError.message}`;
+				}
+
+				// Handle specific backend errors
+				if (
+					backendError.status === 5000 ||
+					backendError.statusName === "internal_error"
+				) {
+					errorMessage = "Server error. Please contact support or try again later.";
+					console.error("Backend internal error - check server logs for details");
+				}
+			}
+
+			toast.error(errorMessage);
 		}
 	};
 
@@ -246,6 +285,9 @@ export default function CreatePrescriptionStepTwo({
 
 				{/* Medication - Updated with DrugSearchInput component */}
 				<div className="space-y-2">
+					<h2 className="font-semibold mb-2">
+						{t("dashboard.prescriptions.medication")}
+					</h2>
 					<label className="text-sm font-medium">
 						{t("dashboard.prescriptions.drug-name")}
 					</label>
@@ -273,6 +315,8 @@ export default function CreatePrescriptionStepTwo({
 										{...field}
 										className="rounded-lg py-6"
 										type="number"
+										step="0.1"
+										min="0.1"
 										placeholder={t("dashboard.prescriptions.dosage-placeholder")}
 										disabled={isPending}
 									/>
@@ -286,7 +330,11 @@ export default function CreatePrescriptionStepTwo({
 							control={control}
 							name="unit"
 							render={({ field }) => (
-								<Select value={field.value} onValueChange={field.onChange} disabled={isPending}>
+								<Select
+									value={field.value}
+									onValueChange={field.onChange}
+									disabled={isPending}
+								>
 									<SelectTrigger className="w-36 rounded-lg py-6">
 										<SelectValue placeholder="mg" />
 									</SelectTrigger>
@@ -309,7 +357,11 @@ export default function CreatePrescriptionStepTwo({
 						control={control}
 						name="frequency"
 						render={({ field }) => (
-							<Select value={field.value} onValueChange={field.onChange} disabled={isPending}>
+							<Select
+								value={field.value || ""}
+								onValueChange={field.onChange}
+								disabled={isPending}
+							>
 								<SelectTrigger className="w-full px-4 py-6 rounded-xl border border-gray-200 bg-white text-sm">
 									<SelectValue
 										placeholder={t("dashboard.prescriptions.frequency-placeholder")}
@@ -327,6 +379,47 @@ export default function CreatePrescriptionStepTwo({
 					/>
 					{errors.frequency && (
 						<p className="text-sm text-red-500">{errors.frequency.message}</p>
+					)}
+				</div>
+
+				{/* Intake Times */}
+				<div className="space-y-3">
+					<label className="text-sm font-medium">
+						{t("dashboard.prescriptions.intake-time")}
+					</label>
+					<div className="grid grid-cols-3 gap-3">
+						{intakeTimes?.map((_, index) => (
+							<div key={index} className="relative">
+								<div className="flex items-center gap-3">
+									<div className="w-full flex justify-center gap-2 py-3 rounded-xl border border-gray-200 bg-white">
+										<Controller
+											control={control}
+											name={`intakeTimes.${index}`}
+											render={({ field }) => (
+												<GroupTimePicker
+													date={field.value}
+													setDate={(newTime) => {
+														field.onChange(newTime || "00:00");
+													}}
+												/>
+											)}
+										/>
+									</div>
+								</div>
+								{/* Tooltip - only show for first item and for 3 seconds */}
+								{index === 0 && showTooltip && (
+									<div className="absolute -top-12 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-200">
+										<div className="bg-slate-900 text-white text-xs px-3 py-2 rounded-lg shadow-lg whitespace-nowrap">
+											{t("dashboard.prescriptions.double-click-to-edit")}
+											<div className="absolute -bottom-1 left-6 w-2 h-2 bg-slate-900 transform rotate-45" />
+										</div>
+									</div>
+								)}
+							</div>
+						))}
+					</div>
+					{errors.intakeTimes && (
+						<p className="text-sm text-red-500">{errors.intakeTimes.message}</p>
 					)}
 				</div>
 
@@ -354,98 +447,51 @@ export default function CreatePrescriptionStepTwo({
 					)}
 				</div>
 
-				{/* Duration */}
+				{/* Duration - Only days, max 30 days */}
 				<div className="space-y-2">
 					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.duration")}
+						{t("dashboard.prescriptions.duration")} (
+						{t("dashboard.prescriptions.days")})
 					</label>
-					<div className="flex gap-2">
-						<div className="flex-1 space-y-2">
-							<Controller
-								control={control}
-								name="duration"
-								render={({ field }) => (
+					<div className="space-y-2">
+						<Controller
+							control={control}
+							name="duration"
+							render={({ field }) => (
+								<div className="relative">
 									<Input
 										{...field}
 										type="number"
-										min={1}
-										className="rounded-xl py-6"
-										placeholder={t("dashboard.prescriptions.duration-placeholder")}
+										min="0"
+										max="30"
+										className="rounded-xl py-6 pr-12"
+										placeholder={
+											t("dashboard.prescriptions.duration-placeholder") ||
+											"Number of days (0-30)"
+										}
 										disabled={isPending}
+										onChange={(e) => {
+											const value = e.target.value;
+											// Allow empty value or numbers 0-30
+											if (value === "" || (Number(value) >= 0 && Number(value) <= 30)) {
+												field.onChange(value);
+											}
+										}}
 									/>
-								)}
-							/>
-							{errors.duration && (
-								<p className="text-sm text-red-500">{errors.duration.message}</p>
-							)}
-						</div>
-						<Controller
-							control={control}
-							name="durationType"
-							render={({ field }) => (
-								<Select value={field.value} onValueChange={field.onChange} disabled={isPending}>
-									<SelectTrigger className="w-[140px] rounded-xl py-6">
-										<SelectValue placeholder={t("dashboard.prescriptions.day")} />
-									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value="day">
-											{t("dashboard.prescriptions.day")}
-										</SelectItem>
-										<SelectItem value="week">
-											{t("dashboard.prescriptions.week")}
-										</SelectItem>
-										<SelectItem value="month">
-											{t("dashboard.prescriptions.month")}
-										</SelectItem>
-										<SelectItem value="year">
-											{t("dashboard.prescriptions.year")}
-										</SelectItem>
-									</SelectContent>
-								</Select>
-							)}
-						/>
-					</div>
-				</div>
-
-				{/* Intake Times */}
-				<div className="space-y-3">
-					<label className="text-sm font-medium">
-						{t("dashboard.prescriptions.intake-time")}
-					</label>
-					<div className="space-y-3">
-						{intakeTimes?.map((_, index) => (
-							<div key={index} className="relative">
-								<div className="flex items-center gap-3">
-									<div className="flex-1 flex items-center gap-2 px-4 py-3 rounded-xl border border-gray-200 bg-white">
-										<Controller
-											control={control}
-											name={`intakeTimes.${index}`}
-											render={({ field }) => (
-												<GroupTimePicker
-													date={field.value}
-													setDate={(newTime) => {
-														field.onChange(newTime || "00:00");
-													}}
-													/>
-											)}
-										/>
+									<div className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-muted-foreground">
+										{t("dashboard.prescriptions.days")}
 									</div>
 								</div>
-								{/* Tooltip - only show for first item and for 3 seconds */}
-								{index === 0 && showTooltip && (
-									<div className="absolute -top-12 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-200">
-										<div className="bg-slate-900 text-white text-xs px-3 py-2 rounded-lg shadow-lg whitespace-nowrap">
-											{t("dashboard.prescriptions.double-click-to-edit")}
-											<div className="absolute -bottom-1 left-6 w-2 h-2 bg-slate-900 transform rotate-45" />
-										</div>
-									</div>
-								)}
-							</div>
-						))}
+							)}
+						/>
+						<div className="text-xs text-muted-foreground">
+							{`*${t("dashboard.prescriptions.duration-help")}` ||
+								"Enter 0 for no specific duration, max 30 days"}
+						</div>
+						{errors.duration && (
+							<p className="text-sm text-red-500">{errors.duration.message}</p>
+						)}
 					</div>
-					{errors.intakeTimes && (
-						<p className="text-sm text-red-500">{errors.intakeTimes.message}</p>
-					)}
 				</div>
 
 				{/* Additional Note */}
@@ -473,9 +519,7 @@ export default function CreatePrescriptionStepTwo({
 					className="w-full bg-red-600 hover:bg-red-700 rounded-xl py-6"
 					disabled={isPending}
 				>
-					{isPending
-						? t("common.processing")
-						: t("dashboard.prescriptions.create")}
+					{isPending ? t("common.processing") : t("dashboard.prescriptions.create")}
 				</Button>
 
 				<button
