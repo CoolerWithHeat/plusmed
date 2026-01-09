@@ -1,14 +1,14 @@
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import type { ChatForPayEnum } from "@/enums/chat-enum";
+import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
 import type { ApiResponse } from "../../../api-response";
 import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
-	toUserId: string;
-	type: "PUBLIC" | "PRIVATE" | "GROUP";
+	toUserId: number;
+	type: ChatVisibility;
 	page?: number;
 	size: number;
 }

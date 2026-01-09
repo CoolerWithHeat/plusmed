@@ -1772,6 +1772,7 @@
 		}
 	},
 	"auth": {
+		"success": "Muvaffaqiyatli",
 		"modal": {
 			"description": "Iltimos, onlayn konsultatsiya olish uchun tizimga kiring yoki ro'yxatdan o'ting",
 			"login": "Kirish"

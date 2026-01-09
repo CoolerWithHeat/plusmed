@@ -2,23 +2,23 @@ import { z } from "zod";
 
 export const healthFormSchema = z.object({
 	height: z
-		.string()
-		.regex(/^\d+\s*(sm|cm)?$/, "Invalid height format")
+		.number()
+		.min(1, "Required")
 		.optional(),
 
 	weight: z
-		.string()
-		.regex(/^\d+\s*(kg|lb)?$/, "Invalid weight format")
+		.number()
+		.min(1, "Required")
 		.optional(),
 
 	heartRate: z
-		.string()
-		.regex(/^\d+\s*(p\/m|bpm)?$/, "Invalid heart rate format")
+		.number()
+		.min(1, "Required")
 		.optional(),
 
 	bloodPressure: z
 		.string()
-		.regex(/^\d+\/\d+$/, "Invalid blood pressure format")
+		.min(1, "Required")
 		.optional(),
 });
 

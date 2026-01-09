@@ -13,6 +13,8 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
+import { SettingsService } from "../../../../../services/_authenticated/settings";
+import { useAuthStore } from "../../../../../stores/auth-store";
 
 const changePasswordSchema = z
   .object({
@@ -33,6 +35,8 @@ const changePasswordSchema = z
 
 type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
 
+const { useChangePassword } = new SettingsService();
+
 export default function ChangePasswordForm() {
   const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState({
@@ -44,6 +48,14 @@ export default function ChangePasswordForm() {
   const [otpExpiryTime, setOtpExpiryTime] = useState<number | null>(null);
   const [otpSent, setOtpSent] = useState(false);
   const otpIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const {
+    mutateAsync: changePasswordAsync,
+    isPending: isChangePasswordPending,
+  } = useChangePassword();
+
+  const {
+    auth: { user },
+  } = useAuthStore();
 
   const {
     register,
@@ -146,18 +158,26 @@ export default function ChangePasswordForm() {
     }
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await changePasswordAsync(
+        {
+          mobileNumber: user?.mobileNumber as string,
+          password: data.newPassword,
+          otp: data.otp,
+        },
+        {
+          onSuccess: () => {
+            toast.success(t("auth.changePassword.messages.passwordChanged"));
 
-      console.log("Password change data:", {
-        ...data,
-        otp: "******",
-      });
-
-      toast.success(t("auth.changePassword.messages.passwordChanged"));
-
-      reset();
-      setOtpSent(false);
-      setOtpExpiryTime(null);
+            reset();
+            setOtpSent(false);
+            setOtpExpiryTime(null);
+          },
+          onError: (err) => {
+            console.error(err);
+            toast.error(t("auth.changePassword.messages.failedToChange"));
+          },
+        },
+      );
     } catch (error) {
       toast.error(t("auth.changePassword.messages.failedToChange"));
     }
