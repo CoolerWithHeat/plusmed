@@ -23,7 +23,6 @@ const { useGetPatientAppointment } = new AppointmentApi();
 const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
-  // from in don't touch ---------------------------------------
   const {
     auth: { user, setUser },
   } = useAuthStore();
@@ -51,14 +50,11 @@ export const PatientGeneral = () => {
     });
   }, []);
 
-  // to here ---------------------------------------------
-
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [appointments, setAppointments] = useState<IPatient[]>([]);
   const [totalAppointments, setTotalAppointments] = useState<number>(0);
   const [isLoadingAppointments, setIsLoadingAppointments] = useState(false);
 
-  // Page size for two-row layout (4 columns x 2 rows = 8 items per page)
   const pageSize = 8;
 
   const {
@@ -130,7 +126,7 @@ export const PatientGeneral = () => {
         </h2>
         <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
           {/* Calendar on the left */}
-          <div className="flex justify-center lg:justify-start flex-shrink-0">
+          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
             <Calendar
               mode="single"
               selected={selectedDate}
@@ -183,11 +179,6 @@ export const PatientGeneral = () => {
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
                       appointment={appointment}
-                      onClick={() =>
-                        navigate(
-                          `/dashboard/make-appointment/${appointment.appointmentId}`
-                        )
-                      }
                     />
                   ))}
                 </div>
