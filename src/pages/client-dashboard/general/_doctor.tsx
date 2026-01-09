@@ -25,7 +25,7 @@ export const DoctorGeneral = () => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 
-	const { data: doctorInfo } = useGetDoctorProfile(true);
+	const { data: doctorInfo } = useGetDoctorProfile();
 
 	useEffect(() => {
 		if (doctorInfo) {

@@ -1,4 +1,3 @@
-// create-prescription-dialog.tsx
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -8,16 +7,18 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import type { IAppointment } from "@/types/_authenticated/appointment";
 import CreatePrescriptionStepOne from "./create-prescription-step-one";
 import CreatePrescriptionStepTwo from "./create-prescription-step-two";
 import CreatePrescriptionStepZero from "./create-prescription-step-zero";
+import type { Appointment, IAppointment } from "@/types/_authenticated/appointment";
+import type { IPrescription } from "@/types/_authenticated/patient";
 
 interface Props {
 	open: boolean;
 	onClose: () => void;
 	patientId: number;
 	appointmentId?: number | null;
+	prescription?: IPrescription | null;
 }
 
 export type BaseData = {
@@ -25,14 +26,7 @@ export type BaseData = {
 	diagnosis: string;
 };
 
-// Update Appointment type to match IAppointment structure
-type Appointment = {
-	appointmentId: number; // Changed from 'id' to 'appointmentId'
-	date: Date;
-	doctorName: string;
-	complaint?: string;
-	reason?: string;
-};
+
 
 // Helper function to convert IAppointment to our local Appointment type
 const convertIAppointmentToAppointment = (
@@ -66,7 +60,9 @@ export default function CreatePrescriptionDialog({
 	onClose,
 	patientId,
 	appointmentId: initialAppointmentId,
+	prescription,
 }: Props) {
+	const isEdit = Boolean(prescription);
 	const [step, setStep] = useState<0 | 1 | 2>(0);
 	const [baseData, setBaseData] = useState<BaseData | undefined>(undefined);
 	const [selectedAppointment, setSelectedAppointment] =
@@ -83,22 +79,30 @@ export default function CreatePrescriptionDialog({
 		}
 	}, [open]);
 
-	// If initial appointment ID is provided, skip step 0
+	// Initialize edit mode when prescription is provided
 	useEffect(() => {
-		if (open && initialAppointmentId) {
-			// Fetch appointment details based on initialAppointmentId
-			// For now, we'll create a mock appointment
-			// You should implement actual API call here
-			const mockAppointment: Appointment = {
-				appointmentId: initialAppointmentId,
-				date: new Date(),
-				doctorName: "Doctor",
-				reason: "Follow-up",
-			};
-			setSelectedAppointment(mockAppointment);
-			setStep(1);
+		if (open && prescription) {
+			// For edit mode, go directly to step 2 with existing data
+			setStep(2);
+			
+			// Set base data from prescription
+			setBaseData({
+				consultationDate: new Date(selectedAppointment?.date || Date.now()),
+				diagnosis: prescription.plan || "",
+			});
+			
+			// Set selected appointment if available
+			if (prescription.appointmentId) {
+				const mockAppointment: Appointment = {
+					appointmentId: prescription.appointmentId,
+					date: new Date(selectedAppointment?.date || Date.now()),
+					doctorName: prescription.doctorName || "Doctor",
+					reason: "Follow-up",
+				};
+				setSelectedAppointment(mockAppointment);
+			}
 		}
-	}, [open, initialAppointmentId]);
+	}, [open, prescription]);
 
 	const handleAppointmentSelected = (iAppointment: IAppointment) => {
 		const appointment = convertIAppointmentToAppointment(iAppointment);
@@ -117,7 +121,15 @@ export default function CreatePrescriptionDialog({
 	};
 
 	const handleBackFromStepTwo = () => {
-		setStep(1);
+		// If editing, go back to step 1 with existing data
+		if (isEdit && baseData && selectedAppointment) {
+			setStep(1);
+		} else {
+			// If creating new, go back to step 0
+			setStep(0);
+			setBaseData(undefined);
+			setSelectedAppointment(null);
+		}
 	};
 
 	const handleCancel = () => {
@@ -136,7 +148,9 @@ export default function CreatePrescriptionDialog({
 							? t("dashboard.prescriptions.choose-appointment") || "Choose appointment"
 							: step === 1
 								? t("dashboard.prescriptions.new-prescription")
-								: t("dashboard.prescriptions.create-prescription")}
+								: isEdit
+									? t("dashboard.prescriptions.edit-prescription") // Add translation for edit
+									: t("dashboard.prescriptions.create-prescription")}
 					</DialogTitle>
 					<DialogDescription className="sr-only">
 						{step === 0
@@ -145,8 +159,11 @@ export default function CreatePrescriptionDialog({
 							: step === 1
 								? t("dashboard.prescriptions.new-prescription-description") ||
 									"Create a new prescription for the patient"
-								: t("dashboard.prescriptions.add-medication-description") ||
-									"Add medication details to the prescription"}
+								: isEdit
+									? t("dashboard.prescriptions.edit-prescription-description") || // Add translation
+										"Edit existing prescription"
+									: t("dashboard.prescriptions.add-medication-description") ||
+										"Add medication details to the prescription"}
 					</DialogDescription>
 				</DialogHeader>
 
@@ -172,7 +189,8 @@ export default function CreatePrescriptionDialog({
 					<CreatePrescriptionStepTwo
 						baseData={baseData}
 						patientId={patientId}
-						appointmentId={selectedAppointment?.appointmentId || initialAppointmentId} // Updated to use appointmentId
+						appointmentId={selectedAppointment?.appointmentId || initialAppointmentId}
+						prescription={prescription} // Pass the prescription for edit mode
 						onBack={handleBackFromStepTwo}
 						onClose={handleCancel}
 					/>

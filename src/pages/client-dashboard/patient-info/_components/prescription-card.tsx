@@ -1,114 +1,132 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
+import { capitalize } from "@/utils/capitalize-word";
+import { Button } from "@/components";
+import PrescriptionDetailsDialog from "./prescription-details-dialog";
+import { Pencil, Trash2 } from "lucide-react";
 import type { IPrescription } from "@/types/_authenticated/patient";
 
 interface PrescriptionCardProps {
 	prescription: IPrescription;
+	onEdit: (prescription: IPrescription) => void;
+	onDelete: (id: number) => void;
 }
 
 export default function PrescriptionCard({
 	prescription,
+	onDelete,
+	onEdit,
 }: PrescriptionCardProps) {
 	const { t } = useTranslation();
+	const [open, setOpen] = useState(false);
 
-	// Check if there are any drug prescriptions
-	const hasDrugPrescriptions =
-		prescription.patientDrugPrescriptions &&
-		prescription.patientDrugPrescriptions.length > 0;
+	const drugs = prescription.patientDrugPrescriptions ?? [];
+	const firstDrug = drugs[0];
+	const hasMoreDrugs = drugs.length > 1;
 
 	return (
-		<div className="bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 space-y-3">
-			<h3 className="text-base font-semibold text-gray-900 dark:text-white">
-				{`Dr. ${prescription.doctorName || "-"}`}
-			</h3>
+		<>
+			<div className="relative bg-gray-50 dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-xl p-4 space-y-3">
+				<div className="absolute top-3 right-3 flex flex-col gap-1 opacity-70 hover:opacity-100">
+					<Button size="icon" variant="ghost" onClick={() => onEdit(prescription)}>
+						<Pencil className="w-4 h-4" />
+					</Button>
 
-			{/* Diagnosis */}
-			<div className="space-y-1">
-				<p className="text-sm font-semibold text-primary">{prescription.plan}</p>
-				<p className="text-xs text-gray-500 dark:text-gray-400">
-					{prescription.additional_notes || "-"}
-				</p>
-			</div>
+					<Button
+						size="icon"
+						variant="ghost"
+						className="text-red-500 hover:text-red-600"
+						onClick={() => onDelete(prescription.id)}
+					>
+						<Trash2 className="w-4 h-4" />
+					</Button>
+				</div>
 
-			{/* Medications - Show placeholder if no drugs */}
-			<div className="border-t-2 border-gray-300 dark:border-gray-700 pt-2">
-				{hasDrugPrescriptions ? (
-					<div className="space-y-2">
-						{prescription.patientDrugPrescriptions.map((drug, idx) => (
-							<div
-								key={idx}
-								className="space-y-2 pb-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0 last:pb-0"
-							>
-								{/* Drug Name */}
-								<p className="font-semibold text-gray-900 dark:text-white">
-									{drug.drug_name}
-								</p>
+				<div className="relative group max-w-[calc(100%-3rem)]">
+					<h3
+						className="text-base font-semibold text-gray-900 dark:text-white truncate "
+						title={
+							prescription.doctorName
+								? `Dr. ${prescription.doctorName}`
+								: "No doctor name"
+						}
+					>
+						{`Dr. ${prescription.doctorName || "-"}`}
+					</h3>
+					
+				</div>
 
-								{/* Drug Details */}
-								<div className="space-y-1 text-sm">
-									<div className="grid grid-cols-2 gap-x-4">
-										<div className="flex items-center">
-											<span className="text-gray-600 dark:text-gray-400">
-												{t("dashboard.prescriptions.duration")}:
-											</span>
-										</div>
-										<div className="flex items-center">
-											<span className="text-gray-900 dark:text-white font-semibold">
-												{drug.course_duration} {t("dashboard.prescriptions.days")}
-											</span>
-										</div>
+				{/* Diagnosis */}
+				<div className="space-y-1">
+					<p className="text-sm font-semibold text-primary">
+						{capitalize(prescription.plan)}
+					</p>
+					<p className="text-xs text-gray-500 dark:text-gray-400">
+						{prescription.additional_notes || "-"}
+					</p>
+				</div>
 
-										<div className="flex items-center">
-											<span className="text-gray-600 dark:text-gray-400">
-												{t("dashboard.prescriptions.date")}:
-											</span>
-										</div>
-										<div className="flex items-center">
-											<span className="text-gray-900 dark:text-white font-semibold">
-												{drug.start_date}
-											</span>
-										</div>
+				{/* Drug info */}
+				{firstDrug ? (
+					<div className="space-y-3 border-t-2 pt-3">
+						<p className="font-semibold">{firstDrug.drug_name}</p>
 
-										<div className="flex items-center">
-											<span className="text-gray-600 dark:text-gray-400">
-												{t("dashboard.prescriptions.times-per-day")}:
-											</span>
-										</div>
-										<div className="flex items-center">
-											<span className="text-gray-900 dark:text-white font-semibold">
-												{drug.number_of_take_times} {t("dashboard.prescriptions.times")}
-											</span>
-										</div>
-									</div>
-								</div>
+						<div className="grid grid-cols-2 text-sm gap-y-1">
+							<span>{t("dashboard.prescriptions.duration")}:</span>
+							<span className="font-semibold">
+								{firstDrug.course_duration} {t("dashboard.prescriptions.days")}
+							</span>
 
-								{/* Regime */}
-								<div className="space-y-1">
-									<p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-										{t("dashboard.prescriptions.regime")}
+							<span>{t("dashboard.prescriptions.date")}:</span>
+							<span className="font-semibold">{firstDrug.start_date}</span>
+
+							<span>{t("dashboard.prescriptions.times-per-day")}:</span>
+							<span className="font-semibold">{firstDrug.number_of_take_times}</span>
+						</div>
+
+						<div>
+							<p className="text-sm font-medium">
+								{t("dashboard.prescriptions.regime")}
+							</p>
+							<div className="text-sm font-semibold">
+								{firstDrug.take_times.map((t, i) => (
+									<p key={i}>
+										{t.take_time} — {t.drug_dose}
+										{t.dose_unit}
 									</p>
-
-									<div className="text-sm dark:text-gray-400 space-y-0.5 font-semibold">
-										{drug.take_times.map((time, timeIdx) => (
-											<p key={timeIdx}>
-												{time.take_time} — {time.drug_dose}
-												{time.dose_unit}
-											</p>
-										))}
-									</div>
-								</div>
+								))}
 							</div>
-						))}
+						</div>
 					</div>
 				) : (
-					<EmptyPlaceholder className="border-none bg-transparent p-4 h-auto min-h-[120px]">
-						<EmptyPlaceholder.Description className="text-gray-500 dark:text-gray-400">
-							{t("dashboard.prescriptions.no-medications-desc") ||
-								"No medications have been added to this prescription."}
+					<EmptyPlaceholder className="border-none bg-transparent p-4">
+						<EmptyPlaceholder.Description>
+							{t("dashboard.prescriptions.no-medications-desc")}
 						</EmptyPlaceholder.Description>
 					</EmptyPlaceholder>
 				)}
+
+				{/* Show more */}
+				{hasMoreDrugs && (
+					<div className="absolute bottom-0 left-0 w-full pt-8">
+						<div className="bg-gradient-to-t from-gray-50 dark:from-gray-800 to-transparent h-10" />
+						<Button
+							variant="ghost"
+							className="w-full bg-muted hover:bg-gray-300 rounded-none rounded-b-lg"
+							onClick={() => setOpen(true)}
+						>
+							{t("common.show-more")}
+						</Button>
+					</div>
+				)}
 			</div>
-		</div>
+
+			<PrescriptionDetailsDialog
+				open={open}
+				onClose={() => setOpen(false)}
+				prescription={prescription}
+			/>
+		</>
 	);
 }

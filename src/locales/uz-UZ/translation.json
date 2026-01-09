@@ -353,6 +353,7 @@
 		"sign-up": "Roʻyxatdan oʻtish"
 	},
 	"common": {
+		"save-changes": "O'zgarishlarni saqlash",
 		"show-more": "Ko'proq ko'rsatish",
 		"clear": "Tozalash",
 		"no-results": "Natija topilmadi",
@@ -1443,8 +1444,8 @@
 			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
 		},
 		"prescriptions": {
+			"updated-successfully":"Retsep muvaffaqiyatli yangilandi!",
 			"edit-prescription": "Retsepni o'zgartirish",
-			"save-changes": "",
 			"full-prescription": "Retsep tafsilotlari",
 			"added_duplicate": "Bu dori allaqachon qo'shilgan",
 			"added_success": "Dori muvaffaqiyatli qo'shildi!",
@@ -1772,6 +1773,7 @@
 		}
 	},
 	"auth": {
+		"success": "Muvaffaqiyatli",
 		"modal": {
 			"description": "Iltimos, onlayn konsultatsiya olish uchun tizimga kiring yoki ro'yxatdan o'ting",
 			"login": "Kirish"

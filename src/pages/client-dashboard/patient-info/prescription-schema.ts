@@ -14,6 +14,12 @@ export enum PeriodicityEnum {
 	Every3Days = "3",
 }
 
+// Define the Frequency type separately for type safety
+export type FrequencyType = "1x" | "2x" | "3x" | "4x" | "5x";
+
+// Define the Unit type separately for type safety
+export type UnitType = "mg" | "ml";
+
 export function prescriptionSchema(t: TFunction) {
 	return z.object({
 		drugName: z
@@ -33,7 +39,19 @@ export function prescriptionSchema(t: TFunction) {
 		}),
 		duration: z
 			.string()
-			.min(1, t("dashboard.prescriptions.errors.duration-required")),
+			.min(1, t("dashboard.prescriptions.errors.duration-required"))
+			.refine(
+				(value) => {
+					const num = Number.parseInt(value, 10);
+					return !isNaN(num) && num >= 0 && num <= 30;
+				},
+				{
+					message: t("dashboard.prescriptions.errors.duration-range", {
+						min: 0,
+						max: 30,
+					}),
+				},
+			),
 		durationType: z.nativeEnum(DurationTypeEnum, {
 			message: t("dashboard.prescriptions.errors.duration-type-required"),
 		}),
@@ -52,6 +70,50 @@ export function prescriptionSchema(t: TFunction) {
 	});
 }
 
+// Export the inferred type
 export type PrescriptionFormData = z.infer<
 	ReturnType<typeof prescriptionSchema>
 >;
+
+// Helper functions for type conversions
+export const frequencyHelpers = {
+	fromNumber: (num: number | undefined): FrequencyType => {
+		switch (num) {
+			case 1: return "1x";
+			case 2: return "2x";
+			case 3: return "3x";
+			case 4: return "4x";
+			case 5: return "5x";
+			default: return "1x";
+		}
+	},
+	toNumber: (freq: FrequencyType): number => {
+		switch (freq) {
+			case "1x": return 1;
+			case "2x": return 2;
+			case "3x": return 3;
+			case "4x": return 4;
+			case "5x": return 5;
+		}
+	},
+};
+
+export const unitHelpers = {
+	safeConvert: (unit: string | undefined): UnitType => {
+		return unit === "ml" ? "ml" : "mg";
+	},
+};
+
+// Optional: Create a default values object for form initialization
+export const defaultPrescriptionValues: PrescriptionFormData = {
+	drugName: "",
+	dosage: "",
+	unit: "mg",
+	frequency: "1x",
+	startDate: new Date(),
+	duration: "",
+	durationType: DurationTypeEnum.Day,
+	periodicity: PeriodicityEnum.EveryDay,
+	intakeTimes: [],
+	additionalNote: "",
+};

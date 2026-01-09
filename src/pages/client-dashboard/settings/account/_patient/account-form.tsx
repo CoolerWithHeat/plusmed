@@ -25,6 +25,7 @@ import { SettingsService } from "@/services/_authenticated/settings";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { formatDateLocal } from "@/utils/date-format";
 import ChangePasswordForm from "./change-password";
+import { useAuthStore } from "../../../../../stores/auth-store";
 
 const { useUpdatePatientInfo, useUploadProfile } = new SettingsService();
 const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
@@ -50,6 +51,9 @@ const accept = { "image/*": [] };
 
 export function PatientAccountForm() {
   const user = getUserInfo();
+  const {
+    auth: { user: authUser, setUser },
+  } = useAuthStore();
   const { t } = useTranslation();
 
   const [imageCropperOpen, setImageCropperOpen] = useState(false);
@@ -66,6 +70,8 @@ export function PatientAccountForm() {
       fullName: user?.fullName,
       mobileNumber: user?.mobileNumber,
       dob: user?.dob ? new Date(user.dob) : undefined,
+      profileImageUrl: user?.profileImageUrl,
+      gender: String(user?.gender) === "1" ? "male" : "female",
     },
   });
 
@@ -84,13 +90,11 @@ export function PatientAccountForm() {
 
   async function onSubmit(data: AccountFormValues) {
     try {
-      // 1️⃣ Rasm yuklash
       if (selectedFile) {
         const uploadRes = await uploadProfile(selectedFile);
         data.profileImageUrl = uploadRes.fileUrl || uploadRes.url;
       }
 
-      // 2️⃣ Formani yuborish
       await updateProfile(
         {
           fullName: data.fullName,
@@ -101,15 +105,27 @@ export function PatientAccountForm() {
         },
         {
           onSuccess: (res) => {
-            toast.success(res.message);
+            toast.success(t("auth.success"));
             delete res.message;
-            saveUserInfo({ ...res, role: user?.role });
+            saveUserInfo({
+              ...res.data,
+              ...authUser,
+              profileImageUrl: data.profileImageUrl,
+            });
+            setUser({
+              ...authUser,
+              ...res.data,
+              profileImageUrl: data.profileImageUrl,
+            });
           },
-          onError: (err: any) => toast.error(err.message),
+          onError: (err) => {
+            console.log(err);
+            toast.error(err.message || "Something went wrong!");
+          },
         },
       );
-    } catch (err: any) {
-      toast.error(err.message || "Something went wrong!");
+    } catch (err) {
+      console.log(err);
     }
   }
 
@@ -140,7 +156,7 @@ export function PatientAccountForm() {
                   <input {...getInputProps()} />
                   <AvatarImage
                     src={user?.profileImageUrl}
-                    alt="@shadcn"
+                    alt={user?.fullName?.slice(0, 2)}
                     className="rounded-full overflow-hidden"
                   />
                   <AvatarFallback>{user?.fullName?.slice(0, 2)}</AvatarFallback>
@@ -235,11 +251,13 @@ export function PatientAccountForm() {
           />
         </div>
 
-        {/* Submit button */}
-        <Button isLoading={isPending} disabled={isPending} type="submit">
-          {t("dashboard.linkedDevices.account.submit")}
-        </Button>
-        <ChangePasswordForm />
+        <div className="flex items-center gap-3">
+          {/* Submit button */}
+          <Button isLoading={isPending} disabled={isPending} type="submit">
+            {t("dashboard.linkedDevices.account.submit")}
+          </Button>
+          <ChangePasswordForm />
+        </div>
       </form>
     </Form>
   );
