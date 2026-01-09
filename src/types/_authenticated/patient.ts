@@ -77,6 +77,7 @@ export interface IPrescription {
 	doctorName: string;
 	additional_notes?: string;
 	patientDrugPrescriptions: IPatientDrugPrescription[];
+	createdDate: Date
 }
 
 export interface IPatientProfile {
