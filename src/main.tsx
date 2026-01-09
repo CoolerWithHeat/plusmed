@@ -6,13 +6,13 @@ import "./styles/globals.css";
 import { BrowserRouter as Router } from "react-router-dom";
 
 scan({
-  enabled: true,
+	enabled: true,
 });
 
 createRoot(document.getElementById("root")!).render(
-  <Router>
-    <GlobalProvider>
-      <RouterProvider />
-    </GlobalProvider>
-  </Router>,
+	<Router>
+		<GlobalProvider>
+			<RouterProvider />
+		</GlobalProvider>
+	</Router>,
 );

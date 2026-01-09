@@ -1,9 +1,9 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse } from "../../api-response";
 import type { ClientFetcherEnum } from "../../enums/client-fetcher-type";
+import type { UserInfo } from "../../types/auth-user";
 import type { Doctor } from "../../types/doctor";
 import { apiConfig } from "../axios";
-import type { UserInfo } from "../../types/auth-user";
 
 interface AuthCheckRequest {
 	platform: ClientFetcherEnum;
@@ -35,18 +35,20 @@ export class AuthCheck {
 		return data;
 	}
 
-	public useGetDoctorProfile(isDoctor: boolean) {
+	public useGetDoctorProfile() {
 		return useQuery<ApiResponse<Doctor>>({
 			queryKey: ["doctor-profile"],
 			queryFn: () => AuthCheck.getDoctorProfile(),
-			enabled: isDoctor,
+			enabled: false,
+			staleTime: 1000 * 60 * 60,
+			gcTime: 1000 * 60 * 60,
 		});
 	}
 
 	public static async registerPatientInformation({
 		mobileNumber,
 		fullName,
-	}: RegisterPatientInformation): Promise<UserInfo> {
+	}: RegisterPatientInformation): Promise<ApiResponse<UserInfo>> {
 		const res = await apiConfig?.post(`/v2/auth/loginOrRegistration`, {
 			mobileNumber,
 			fullName,

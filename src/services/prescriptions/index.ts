@@ -78,7 +78,12 @@ export class PrescriptionsApi {
 		console.log("=== createPrescription API Call ===");
 		console.log("Request data:", data);
 		console.log("Request data stringified:", JSON.stringify(data));
-		console.log("appointmentId:", data.appointmentId, "type:", typeof data.appointmentId);
+		console.log(
+			"appointmentId:",
+			data.appointmentId,
+			"type:",
+			typeof data.appointmentId,
+		);
 		console.log("patientId:", data.patientId, "type:", typeof data.patientId);
 		console.log("plan:", data.plan, "type:", typeof data.plan);
 

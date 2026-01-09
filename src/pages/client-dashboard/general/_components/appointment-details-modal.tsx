@@ -1,16 +1,16 @@
 import {
-  Star,
+  AlertCircle,
   Calendar,
   Clock,
-  User,
   FileText,
-  AlertCircle,
+  Star,
+  User,
   X,
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import type { IPatient } from "@/types/_authenticated/patient";
 import {

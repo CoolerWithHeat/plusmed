@@ -1,13 +1,7 @@
 /** @format */
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import {
-	DollarSign,
-	Star,
-	StarHalfIcon,
-	StarIcon,
-	UserStarIcon,
-} from "lucide-react";
+import { Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -225,25 +219,21 @@ export function RefinerDrawer({ isLoading }: RefinerDrawerProps) {
 												<SelectContent align="end">
 													<SelectItem value="1">
 														<div className="flex items-center gap-4">
-															<StarIcon size={16} />
 															<span>{t("common.filter.byRating")}</span>
 														</div>
 													</SelectItem>
 													<SelectItem value="2">
 														<div className="flex items-center gap-4">
-															<DollarSign size={16} />
 															<span>{t("common.filter.byPrice")}</span>
 														</div>
 													</SelectItem>
 													<SelectItem value="3">
 														<div className="flex items-center gap-4">
-															<UserStarIcon size={16} />
 															<span>{t("common.filter.byExperience")}</span>
 														</div>
 													</SelectItem>
 													<SelectItem value="4">
 														<div className="flex items-center gap-4">
-															<StarHalfIcon size={16} />
 															<span>{t("common.filter.byReview")}</span>
 														</div>
 													</SelectItem>

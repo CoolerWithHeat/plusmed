@@ -36,19 +36,17 @@ export class AppointmentApi {
 		});
 	}
 
-	public static async getFilteredAppointments(
-		params: IAppointmentFilterParams,
-	) {
+	public static async getFilteredAppointments(params: IAppointmentFilterParams) {
 		let url = "/patient/total-appointment-list";
-		
+
 		// If status is provided and not 'all', use the status-specific endpoint
 		if (params.status && params.status !== "all") {
 			url = `/patient/appointment-list/${params.status}`;
 		}
 
 		const response = await apiConfig.get(url, {
-			params: { 
-				page: params.page, 
+			params: {
+				page: params.page,
 				offset: params.pageSize,
 			},
 		});

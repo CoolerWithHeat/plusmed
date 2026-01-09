@@ -5,8 +5,12 @@ import { DurationTypeEnum } from "../prescription-schema";
 export const PrescriptionSchema = (t: TFunction) =>
 	z.object({
 		documentName: z
-			.string({ error: t("dashboard.prescriptions.errors.document-name-required") })
-			.min(1, { error: t("dashboard.prescriptions.errors.document-name-required") }),
+			.string({
+				error: t("dashboard.prescriptions.errors.document-name-required"),
+			})
+			.min(1, {
+				error: t("dashboard.prescriptions.errors.document-name-required"),
+			}),
 		file: z.custom<File>((value) => value instanceof File, {
 			error: t("File is required"),
 		}),

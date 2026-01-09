@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
-import type { IPrescription } from "@/types/_authenticated/patient";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
+import type { IPrescription } from "@/types/_authenticated/patient";
 
 interface PrescriptionCardProps {
 	prescription: IPrescription;
@@ -12,8 +12,8 @@ export default function PrescriptionCard({
 	const { t } = useTranslation();
 
 	// Check if there are any drug prescriptions
-	const hasDrugPrescriptions = 
-		prescription.patientDrugPrescriptions && 
+	const hasDrugPrescriptions =
+		prescription.patientDrugPrescriptions &&
 		prescription.patientDrugPrescriptions.length > 0;
 
 	return (
@@ -35,7 +35,10 @@ export default function PrescriptionCard({
 				{hasDrugPrescriptions ? (
 					<div className="space-y-2">
 						{prescription.patientDrugPrescriptions.map((drug, idx) => (
-							<div key={idx} className="space-y-2 pb-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0 last:pb-0">
+							<div
+								key={idx}
+								className="space-y-2 pb-3 border-b border-gray-200 dark:border-gray-700 last:border-b-0 last:pb-0"
+							>
 								{/* Drug Name */}
 								<p className="font-semibold text-gray-900 dark:text-white">
 									{drug.drug_name}
@@ -99,10 +102,9 @@ export default function PrescriptionCard({
 					</div>
 				) : (
 					<EmptyPlaceholder className="border-none bg-transparent p-4 h-auto min-h-[120px]">
-						
 						<EmptyPlaceholder.Description className="text-gray-500 dark:text-gray-400">
-							{t("dashboard.prescriptions.no-medications-desc") || 
-							 "No medications have been added to this prescription."}
+							{t("dashboard.prescriptions.no-medications-desc") ||
+								"No medications have been added to this prescription."}
 						</EmptyPlaceholder.Description>
 					</EmptyPlaceholder>
 				)}

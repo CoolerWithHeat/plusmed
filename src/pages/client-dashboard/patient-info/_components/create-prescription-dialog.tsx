@@ -8,10 +8,10 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import type { IAppointment } from "@/types/_authenticated/appointment";
 import CreatePrescriptionStepOne from "./create-prescription-step-one";
 import CreatePrescriptionStepTwo from "./create-prescription-step-two";
 import CreatePrescriptionStepZero from "./create-prescription-step-zero";
-import type { IAppointment } from "@/types/_authenticated/appointment";
 
 interface Props {
 	open: boolean;
@@ -35,17 +35,19 @@ type Appointment = {
 };
 
 // Helper function to convert IAppointment to our local Appointment type
-const convertIAppointmentToAppointment = (iAppointment: IAppointment): Appointment => {
+const convertIAppointmentToAppointment = (
+	iAppointment: IAppointment,
+): Appointment => {
 	// Parse date from backend format (YYYY-MM-DD)
 	const parseAppointmentDate = (dateString?: string): Date => {
 		if (!dateString) return new Date();
 
 		try {
 			// Backend sends YYYY-MM-DD format
-			const [year, month, day] = dateString.split('-').map(Number);
+			const [year, month, day] = dateString.split("-").map(Number);
 			return new Date(year, month - 1, day); // month is 0-indexed in JS Date
 		} catch (error) {
-			console.warn('Failed to parse appointment date:', dateString, error);
+			console.warn("Failed to parse appointment date:", dateString, error);
 			return new Date();
 		}
 	};
@@ -53,9 +55,9 @@ const convertIAppointmentToAppointment = (iAppointment: IAppointment): Appointme
 	return {
 		appointmentId: iAppointment.appointmentId || 0,
 		date: parseAppointmentDate(iAppointment.date),
-		doctorName: iAppointment.doctorName || '',
+		doctorName: iAppointment.doctorName || "",
 		complaint: iAppointment.complaint,
-		reason: iAppointment.appointmentType
+		reason: iAppointment.appointmentType,
 	};
 };
 
@@ -67,7 +69,8 @@ export default function CreatePrescriptionDialog({
 }: Props) {
 	const [step, setStep] = useState<0 | 1 | 2>(0);
 	const [baseData, setBaseData] = useState<BaseData | undefined>(undefined);
-	const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
+	const [selectedAppointment, setSelectedAppointment] =
+		useState<Appointment | null>(null);
 
 	const { t } = useTranslation();
 
@@ -90,7 +93,7 @@ export default function CreatePrescriptionDialog({
 				appointmentId: initialAppointmentId,
 				date: new Date(),
 				doctorName: "Doctor",
-				reason: "Follow-up"
+				reason: "Follow-up",
 			};
 			setSelectedAppointment(mockAppointment);
 			setStep(1);
@@ -132,18 +135,18 @@ export default function CreatePrescriptionDialog({
 						{step === 0
 							? t("dashboard.prescriptions.choose-appointment") || "Choose appointment"
 							: step === 1
-							? t("dashboard.prescriptions.new-prescription")
-							: t("dashboard.prescriptions.create-prescription")}
+								? t("dashboard.prescriptions.new-prescription")
+								: t("dashboard.prescriptions.create-prescription")}
 					</DialogTitle>
 					<DialogDescription className="sr-only">
 						{step === 0
 							? t("dashboard.prescriptions.choose-appointment-description") ||
-							  "Choose an appointment to create prescription for"
+								"Choose an appointment to create prescription for"
 							: step === 1
-							? t("dashboard.prescriptions.new-prescription-description") ||
-							  "Create a new prescription for the patient"
-							: t("dashboard.prescriptions.add-medication-description") ||
-							  "Add medication details to the prescription"}
+								? t("dashboard.prescriptions.new-prescription-description") ||
+									"Create a new prescription for the patient"
+								: t("dashboard.prescriptions.add-medication-description") ||
+									"Add medication details to the prescription"}
 					</DialogDescription>
 				</DialogHeader>
 

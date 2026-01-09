@@ -74,25 +74,36 @@ export default function CreatePrescriptionStepOne({
 			consultationDate: appointmentData?.date || new Date(),
 			diagnosis: appointmentData?.complaint || "",
 		};
-		
+
 		if (initialData) {
 			reset(initialData);
 		} else {
 			reset(defaultValues);
 		}
 	}, [initialData, appointmentData, reset]);
-	
+
 	return (
 		<form onSubmit={handleSubmit(onContinue)} className="space-y-5 py-6">
 			{/* Show appointment info if available */}
 			{appointmentData && (
 				<div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4">
-					<h3 className="font-medium mb-2">{t("dashboard.prescriptions.selected-appointment")}</h3>
+					<h3 className="font-medium mb-2">
+						{t("dashboard.prescriptions.selected-appointment")}
+					</h3>
 					<div className="text-sm text-muted-foreground space-y-1">
-						<div>{`${t("dashboard.prescriptions.date")}: `} {formatDateLocal(appointmentData.date)}</div>
-						<div>{`${t("dashboard.prescriptions.doctor")}: `} {appointmentData.doctorName || '-'}</div>
+						<div>
+							{`${t("dashboard.prescriptions.date")}: `}{" "}
+							{formatDateLocal(appointmentData.date)}
+						</div>
+						<div>
+							{`${t("dashboard.prescriptions.doctor")}: `}{" "}
+							{appointmentData.doctorName || "-"}
+						</div>
 						{appointmentData.complaint && (
-							<div>{`${t("dashboard.prescriptions.complaint")}:`} {appointmentData.complaint}</div>
+							<div>
+								{`${t("dashboard.prescriptions.complaint")}:`}{" "}
+								{appointmentData.complaint}
+							</div>
 						)}
 					</div>
 				</div>
