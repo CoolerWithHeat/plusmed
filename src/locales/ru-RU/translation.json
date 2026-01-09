@@ -122,7 +122,7 @@
 	},
 	"navigationLinks": {
 		"home": "Главная",
-		"doctors": "Мои врачи",
+		"doctors": "Врачи",
 		"pharmacies": "Аптеки",
 		"clinics": "Клиники",
 		"medicines": "Лекарства",
@@ -1758,6 +1758,57 @@
 			"resend_failed": "Не удалось отправить код",
 			"require_otp": "Требуется код подтверждения",
 			"otp_min_length": "Код подтверждения должен содержать минимум 4 символа"
+		},
+		"changePassword": {
+			"changePassword": "Изменить пароль",
+			"cancel": "Отмена",
+			"submit": "Отправить",
+			"saving": "Сохранение...",
+			"sending": "Отправка...",
+			"hide": "Скрыть",
+			"show": "Показать",
+			"resend": "Отправить снова",
+			"expired": "Истек",
+			"strong": "Сильный",
+			"good": "Хороший",
+			"fair": "Средний",
+			"weak": "Слабый",
+			"veryWeak": "Очень слабый",
+			"strength": "Надежность",
+			"matches": "совпадают",
+			"doesNotMatch": "не совпадают",
+			"newPassword": "Новый пароль",
+			"confirmPassword": "Подтвердите новый пароль",
+			"verificationOTP": "Проверочный OTP",
+			"generateOTP": "Получить OTP",
+			"otpSent": "OTP отправлен",
+			"otpInstructions": "6-значный OTP будет отправлен на вашу зарегистрированную электронную почту. Действителен в течение 2 минут.",
+			"expiresIn": "Истекает через",
+			"validation": {
+				"passwordRequired": "Пароль обязателен",
+				"passwordMinLength": "Пароль должен содержать не менее {{min}} символов",
+				"passwordUppercase": "Пароль должен содержать хотя бы одну заглавную букву",
+				"passwordLowercase": "Пароль должен содержать хотя бы одну строчную букву",
+				"passwordNumber": "Пароль должен содержать хотя бы одну цифру",
+				"passwordSpecialChar": "Пароль должен содержать хотя бы один специальный символ",
+				"confirmPasswordRequired": "Пожалуйста, подтвердите пароль",
+				"passwordsMatch": "Пароли должны совпадать",
+				"passwordsDontMatch": "Пароли не совпадают",
+				"otpRequired": "OTP обязателен",
+				"otpLength": "OTP должен содержать {{length}} цифр"
+			},
+			"messages": {
+				"passwordChanged": "Пароль успешно изменен!",
+				"otpGenerated": "Ваш OTP: {{otp}} (действителен 2 минуты)",
+				"otpExpired": "Срок действия OTP истек. Пожалуйста, сгенерируйте новый.",
+				"failedToChange": "Не удалось изменить пароль. Пожалуйста, попробуйте снова.",
+				"passwordsMatch": "Пароли совпадают",
+				"passwordsDoNotMatch": "Пароли не совпадают"
+			},
+			"dialog": {
+				"title": "Изменить пароль",
+				"description": "Обновите свой пароль. OTP будет отправлен на вашу зарегистрированную электронную почту."
+			}
 		},
 		"validators": {
 			"requiredPhone": "Номер телефона не введён",

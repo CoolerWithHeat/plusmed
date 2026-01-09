@@ -1737,174 +1737,229 @@
 		},
 		"validators": {
 			"requiredPhone": "Phone number not entered"
-		}
-	},
-	"company-registration": {
-		"title": "Company Registration",
-		"companyType": {
-			"label": "Select company type",
-			"placeholder": "Select company type",
-			"clinics": "Clinics",
-			"pharmacies": "Pharmacies"
 		},
-		"companyName": {
-			"label": "Company",
-			"placeholder": "Company Name"
-		},
-		"heading": {
-			"label": "Heading / Slogan",
-			"placeholder": "Write a headline / slogan"
-		},
-		"website": {
-			"label": "Website Address",
-			"placeholder": "example.com"
-		},
-		"officeAddress": {
-			"label": "Office Address",
-			"placeholder": "Write a office Address"
-		},
-		"businessHours": {
-			"title": "Business Hours",
-			"from": "From",
-			"to": "To",
-			"error": "Opening time must be before closing time"
-		},
-		"phoneNumber": {
-			"label": "Phone Number"
-		},
-		"email": {
-			"label": "Enter your email",
-			"description": "Email will be used for account notifications and communications"
-		},
-		"legalInfo": {
-			"title": "Legal Information",
-			"inn": "INN (Tax Identification Number)",
-			"ogrn": "OGRN (Primary State Registration Number)",
-			"legalName": "Legal Name",
-			"placeholderLegalName": "e.g., ООО \"Company Name\"",
-			"placeholderINN": "NNNNXXXXXXXXCC",
-			"placeholderOGRN": "1147847423899"
-		},
-		"button": {
-			"UploadCer": "Upload Certificates",
-			"UploadLogo": "Upload Logo"
-		},
-		"description": {
-			"label": "Description",
-			"placeholder": "Provide a brief description of your company, products, and services"
-		},
-		"terms": {
-			"agreeStart": "I agree to ",
-			"agreeFinish": "the processing of personal data"
-		},
-		"actions": {
-			"submit": "Create Company Profile",
-			"submitting": "Creating..."
-		},
-		"messages": {
-			"success": "Company profile created successfully!",
-			"error": "Failed to create company profile. Please try again"
-		},
-		"error": {
-			"companyTypeRequired": "Company type is required",
-			"companyNameMin": "Company name must be at least 2 characters",
-			"headingOptional": "Heading",
-			"websiteInvalid": "Please enter a valid URL",
-			"officeAddressMin": "Office address must be at least 5 characters",
-			"phoneInvalid": "Phone number is invalid",
-			"emailInvalid": "Please enter a valid email address",
-			"innMin": "INN must be at least 10 digits",
-			"innMax": "INN must not exceed 12 digits",
-			"ogrnMin": "OGRN must be at least 13 digits",
-			"legalNameMin": "Legal name must be at least 2 characters",
-			"descriptionMin": "Description must be at least 20 characters",
-			"acceptTermsRequired": "You must accept the terms and conditions"
-		}
-	},
-	"contacts-page": {
-		"breadcrumb": {
-			"home": "Home",
-			"contacts": "Contacts"
-		},
-		"title": "Contacts",
-		"support-center": {
-			"title": "Support Center",
-			"description": "Open daily from 9:00 AM to 6:00 PM. Helps with organizing and paying for online consultations on the website, and answers questions about medicines and services"
-		},
-		"info": {
-			"address": {
-				"title": "Address",
-				"value": "Uzbekistan, Tashkent city, Yashnobod district, Sarbon street 1A. Landmark: GARNET Hotel"
+		"changePassword": {
+			"changePassword": "Change Password",
+			"cancel": "Cancel",
+			"submit": "Submit",
+			"saving": "Saving...",
+			"sending": "Sending...",
+			"hide": "Hide",
+			"show": "Show",
+			"resend": "Resend",
+			"expired": "Expired",
+			"strong": "Strong",
+			"good": "Good",
+			"fair": "Fair",
+			"weak": "Weak",
+			"veryWeak": "Very Weak",
+			"strength": "Strength",
+			"matches": "matches",
+			"doesNotMatch": "does not match",
+
+			"newPassword": "New Password",
+			"confirmPassword": "Confirm New Password",
+			"verificationOTP": "Verification OTP",
+			"generateOTP": "Generate OTP",
+			"otpSent": "OTP Sent",
+			"otpInstructions": "A 6-digit OTP will be sent to your registered email. Valid for 2 minutes.",
+			"expiresIn": "Expires in",
+
+			"validation": {
+				"passwordRequired": "Password is required",
+				"passwordMinLength": "Password must be at least {{min}} characters",
+				"passwordUppercase": "Password must contain at least one uppercase letter",
+				"passwordLowercase": "Password must contain at least one lowercase letter",
+				"passwordNumber": "Password must contain at least one number",
+				"passwordSpecialChar": "Password must contain at least one special character",
+				"confirmPasswordRequired": "Please confirm your password",
+				"passwordsMatch": "Passwords must match",
+				"passwordsDontMatch": "Passwords don't match",
+				"otpRequired": "OTP is required",
+				"otpLength": "OTP must be {{length}} digits"
 			},
-			"phone": {
-				"title": "Phone Number"
+
+			"messages": {
+				"passwordChanged": "Password changed successfully!",
+				"otpGenerated": "Your OTP is {{otp}} (valid for 2 minutes)",
+				"otpExpired": "Your OTP has expired. Please generate a new one.",
+				"failedToChange": "Failed to change password. Please try again.",
+				"passwordsMatch": "Passwords match",
+				"passwordsDoNotMatch": "Passwords do not match"
+			},
+
+			"dialog": {
+				"title": "Change Password",
+				"description": "Update your password. An OTP will be sent to your registered email."
+			}
+		},
+		"company-registration": {
+			"title": "Company Registration",
+			"companyType": {
+				"label": "Select company type",
+				"placeholder": "Select company type",
+				"clinics": "Clinics",
+				"pharmacies": "Pharmacies"
+			},
+			"companyName": {
+				"label": "Company",
+				"placeholder": "Company Name"
+			},
+			"heading": {
+				"label": "Heading / Slogan",
+				"placeholder": "Write a headline / slogan"
+			},
+			"website": {
+				"label": "Website Address",
+				"placeholder": "example.com"
+			},
+			"officeAddress": {
+				"label": "Office Address",
+				"placeholder": "Write a office Address"
+			},
+			"businessHours": {
+				"title": "Business Hours",
+				"from": "From",
+				"to": "To",
+				"error": "Opening time must be before closing time"
+			},
+			"phoneNumber": {
+				"label": "Phone Number"
 			},
 			"email": {
-				"title": "Email"
+				"label": "Enter your email",
+				"description": "Email will be used for account notifications and communications"
 			},
-			"working-hours": {
-				"title": "Working Hours",
-				"value": "Monday-Friday, 09:00-18:00"
+			"legalInfo": {
+				"title": "Legal Information",
+				"inn": "INN (Tax Identification Number)",
+				"ogrn": "OGRN (Primary State Registration Number)",
+				"legalName": "Legal Name",
+				"placeholderLegalName": "e.g., ООО \"Company Name\"",
+				"placeholderINN": "NNNNXXXXXXXXCC",
+				"placeholderOGRN": "1147847423899"
 			},
-			"company": {
-				"title": "Information about \"UNITX\" LLC",
-				"account": "Account: 20208 000 0 05400719 001",
-				"bank": "Bank: \"Milliy bank\" Olmazor branch",
-				"mfo-inn": "MFO: 00876 INN: 308561903",
-				"oked": "OKED: 86900"
+			"button": {
+				"UploadCer": "Upload Certificates",
+				"UploadLogo": "Upload Logo"
+			},
+			"description": {
+				"label": "Description",
+				"placeholder": "Provide a brief description of your company, products, and services"
+			},
+			"terms": {
+				"agreeStart": "I agree to ",
+				"agreeFinish": "the processing of personal data"
+			},
+			"actions": {
+				"submit": "Create Company Profile",
+				"submitting": "Creating..."
+			},
+			"messages": {
+				"success": "Company profile created successfully!",
+				"error": "Failed to create company profile. Please try again"
+			},
+			"error": {
+				"companyTypeRequired": "Company type is required",
+				"companyNameMin": "Company name must be at least 2 characters",
+				"headingOptional": "Heading",
+				"websiteInvalid": "Please enter a valid URL",
+				"officeAddressMin": "Office address must be at least 5 characters",
+				"phoneInvalid": "Phone number is invalid",
+				"emailInvalid": "Please enter a valid email address",
+				"innMin": "INN must be at least 10 digits",
+				"innMax": "INN must not exceed 12 digits",
+				"ogrnMin": "OGRN must be at least 13 digits",
+				"legalNameMin": "Legal name must be at least 2 characters",
+				"descriptionMin": "Description must be at least 20 characters",
+				"acceptTermsRequired": "You must accept the terms and conditions"
 			}
-		}
-	},
-	"errors": {
-		"browser-check-support": {
-			"browser_not_support_media": "Your browser does not support media devices.",
-			"browser_not_support_getUserMedia": "Browser does not support getUserMedia API.",
-			"no_audio_or_video_input_devices": "No audio or video input devices found.",
-			"no_camera_or_microphone": "No camera or microphone found. Please connect a device and try again.",
-			"permission_denied": "Permission denied. Please allow camera and microphone access to use video calls.",
-			"camera_or_microphone_in_use": "Camera or microphone is already in use by another application.",
-			"cannot_satisfy_video_constraints": "Cannot satisfy the requested video constraints. Please adjust your camera settings and try again.",
-			"failed_to_load_chatbot_messages": "Failed to load chatbot messages.",
-			"cannot_send_message": "Cannot send message: not connected or missing data",
-			"failed_to_send_message": "Failed to send message:",
-			"failed_to_parse_chatbot_message": "Failed to parse chatbot message:",
-			"failed_to_subscribe_to_chatbot_messages": "Failed to subscribe to chatbot messages:"
 		},
-		"notFound": {
-			"title": "Page not found",
-			"description": "The page you are looking for does not exist.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
+		"contacts-page": {
+			"breadcrumb": {
+				"home": "Home",
+				"contacts": "Contacts"
+			},
+			"title": "Contacts",
+			"support-center": {
+				"title": "Support Center",
+				"description": "Open daily from 9:00 AM to 6:00 PM. Helps with organizing and paying for online consultations on the website, and answers questions about medicines and services"
+			},
+			"info": {
+				"address": {
+					"title": "Address",
+					"value": "Uzbekistan, Tashkent city, Yashnobod district, Sarbon street 1A. Landmark: GARNET Hotel"
+				},
+				"phone": {
+					"title": "Phone Number"
+				},
+				"email": {
+					"title": "Email"
+				},
+				"working-hours": {
+					"title": "Working Hours",
+					"value": "Monday-Friday, 09:00-18:00"
+				},
+				"company": {
+					"title": "Information about \"UNITX\" LLC",
+					"account": "Account: 20208 000 0 05400719 001",
+					"bank": "Bank: \"Milliy bank\" Olmazor branch",
+					"mfo-inn": "MFO: 00876 INN: 308561903",
+					"oked": "OKED: 86900"
+				}
+			}
 		},
-		"something_went_wrong": "Something went wrong",
-		"unauthorized": {
-			"title": "Unauthorized Access",
-			"description": "You do not have permission to access this page.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
-		},
-		"maintenance": {
-			"title": "Maintenance Mode",
-			"description": "The website is currently in maintenance mode. Please try again later.",
-			"learnMore": "Learn more"
-		},
-		"general": {
-			"title": "Something went wrong",
-			"description": "Something went wrong. Please try again or contact support.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
-		},
-		"forbidden": {
-			"title": "Forbidden Access",
-			"description": "You do not have permission to access this page.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
-		},
-		"coming_soon": {
-			"title": "Coming Soon",
-			"description": "This feature will be available soon.",
-			"stay-tuned": "Stay tuned for updates",
-			"goBack": "Go back"
+		"errors": {
+			"browser-check-support": {
+				"browser_not_support_media": "Your browser does not support media devices.",
+				"browser_not_support_getUserMedia": "Browser does not support getUserMedia API.",
+				"no_audio_or_video_input_devices": "No audio or video input devices found.",
+				"no_camera_or_microphone": "No camera or microphone found. Please connect a device and try again.",
+				"permission_denied": "Permission denied. Please allow camera and microphone access to use video calls.",
+				"camera_or_microphone_in_use": "Camera or microphone is already in use by another application.",
+				"cannot_satisfy_video_constraints": "Cannot satisfy the requested video constraints. Please adjust your camera settings and try again.",
+				"failed_to_load_chatbot_messages": "Failed to load chatbot messages.",
+				"cannot_send_message": "Cannot send message: not connected or missing data",
+				"failed_to_send_message": "Failed to send message:",
+				"failed_to_parse_chatbot_message": "Failed to parse chatbot message:",
+				"failed_to_subscribe_to_chatbot_messages": "Failed to subscribe to chatbot messages:"
+			},
+			"notFound": {
+				"title": "Page not found",
+				"description": "The page you are looking for does not exist.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"something_went_wrong": "Something went wrong",
+			"unauthorized": {
+				"title": "Unauthorized Access",
+				"description": "You do not have permission to access this page.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"maintenance": {
+				"title": "Maintenance Mode",
+				"description": "The website is currently in maintenance mode. Please try again later.",
+				"learnMore": "Learn more"
+			},
+			"general": {
+				"title": "Something went wrong",
+				"description": "Something went wrong. Please try again or contact support.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"forbidden": {
+				"title": "Forbidden Access",
+				"description": "You do not have permission to access this page.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"coming_soon": {
+				"title": "Coming Soon",
+				"description": "This feature will be available soon.",
+				"stay-tuned": "Stay tuned for updates",
+				"goBack": "Go back"
+			}
 		}
 	}
 }
