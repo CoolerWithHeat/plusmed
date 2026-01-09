@@ -1,18 +1,18 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
 import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/_authenticated/messages";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import { ChatArea } from "./_components/chat-area";
-import { ConversationList } from "./_components/conversation-list";
 import { useStompSocket } from "../../../hooks/socket/use-general-socket";
 import { useAuthStore } from "../../../stores/auth-store";
 import { useMessangerStore } from "../../../stores/messanger-store";
+import { ChatArea } from "./_components/chat-area";
+import { ConversationList } from "./_components/conversation-list";
 
 const { useGetChatList } = new MessagesService();
 
@@ -105,40 +105,21 @@ export default function MessagesPage() {
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
-  console.log(selectedChat);
-
   useEffect(() => {
-    if (!client?.connected || !user?.id || !selectedChat) return;
+    if (client?.connected) {
+      if (!selectedChat) return;
 
-    subscriptionRef.current?.unsubscribe();
+      const subscription = client.subscribe(
+        `/topic/message/list/${user?.id || "5882"}/${selectedChat?.id}`,
+        (msg) => {
+          const payload = JSON.parse(msg.body);
+          setMessages(payload.object || []);
+        },
+      );
 
-    const subscription = client.subscribe(
-      `/topic/message/list/${user.id}/${selectedChat.id}`,
-      (msg) => {
-        console.log("msg");
-
-        const payload = JSON.parse(msg.body);
-        setMessages(payload.object || []);
-      },
-    );
-
-    subscriptionRef.current = subscription;
-
-    // initial fetch
-    client.publish({
-      destination: "/message/list",
-      body: JSON.stringify({
-        toUserId: selectedChat.id,
-        page: 1,
-        size: 100,
-        type: selectedChat.type,
-      }),
-    });
-
-    return () => {
-      subscription.unsubscribe();
-      setStatus("GET");
-    };
+      subscriptionRef.current = subscription;
+      console.log(subscriptionRef?.current);
+    }
   }, [client, user?.id, selectedChat]);
 
   return (
