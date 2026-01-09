@@ -1,3 +1,4 @@
+import { AxiosError } from "axios";
 import { toast } from "sonner";
 import type {
 	IVerifyOtpParams,
@@ -5,7 +6,6 @@ import type {
 	VerifiedOtpResponse,
 } from "@/services/auth/otp";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { AxiosError } from "axios";
 import { StatusCodeEnum } from "../../enums/status-code";
 
 interface VerifyOtpDeps {
@@ -71,7 +71,9 @@ export async function handleVerifyOtpSubmitUtil(
 		toast.error("OTP verification failed");
 
 		if (error instanceof AxiosError) {
-			if (error?.response?.data?.statusName === StatusCodeEnum.code_has_been_expired) {
+			if (
+				error?.response?.data?.statusName === StatusCodeEnum.code_has_been_expired
+			) {
 				toast.error(error?.response?.data?.message || "Code has been expired!");
 			}
 		}

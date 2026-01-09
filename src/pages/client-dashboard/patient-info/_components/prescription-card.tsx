@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { IPrescription } from "@/types/_authenticated/patient";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { capitalize } from "@/utils/capitalize-word";
 import { Button } from "@/components";
 import PrescriptionDetailsDialog from "./prescription-details-dialog";
 import { Pencil, Trash2 } from "lucide-react";
+import type { IPrescription } from "@/types/_authenticated/patient";
 
 interface PrescriptionCardProps {
 	prescription: IPrescription;

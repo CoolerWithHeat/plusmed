@@ -24,7 +24,9 @@ const { useFetchAppointments } = new AppointmentsService();
 export default function MakeAppointmentPage() {
 	const { t } = useTranslation();
 	const { page, take } = usePagination();
-	const [status, setStatus] = useState<string>(AppointmentStatus.PENDING);
+	const [status, setStatus] = useState<AppointmentStatus>(
+		AppointmentStatus.PENDING,
+	);
 	const location = useLocation();
 
 	const [searchQuery, setSearchQuery] = useState<string>("");

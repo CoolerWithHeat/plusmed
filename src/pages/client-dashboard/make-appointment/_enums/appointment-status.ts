@@ -8,7 +8,6 @@ export enum AppointmentStatus {
 	END_CALL = "END_CALL",
 }
 
-
 export const appointmentStatusMap: Record<AppointmentStatus, string> = {
 	[AppointmentStatus.PENDING]: "dashboard.prescriptions.pending",
 	[AppointmentStatus.REJECTED]: "dashboard.prescriptions.rejected",

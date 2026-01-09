@@ -18,6 +18,16 @@ export interface ICommonChangeLanguage {
 	language: string;
 }
 
+export interface IChangePasswordParams {
+	password: string;
+	otp: string;
+	mobileNumber: string;
+}
+
+export interface IForgetPasswordParams {
+	mobileNumber: string;
+}
+
 export class SettingsService {
 	public static async UploadProfile(file: File) {
 		const formData = new FormData();
@@ -87,6 +97,32 @@ export class SettingsService {
 			mutationFn: (
 				params: Partial<UpdateUserChangeParams & { vitals: IVitals }>,
 			) => SettingsService.updatePatientInfo(params),
+		});
+	}
+
+	public static async changePassword(paras: IChangePasswordParams) {
+		const response = await apiConfig.post("/common/changePassword", paras);
+		return response.data;
+	}
+
+	public useChangePassword() {
+		return useMutation({
+			mutationKey: ["change-password"],
+			mutationFn: (params: IChangePasswordParams) =>
+				SettingsService.changePassword(params),
+		});
+	}
+
+	public static async forgetPassword(params: IForgetPasswordParams) {
+		const response = await apiConfig.post("/common/forgetPassword", params);
+		return response.data;
+	}
+
+	public useForgetPassword() {
+		return useMutation({
+			mutationKey: ["forget-password"],
+			mutationFn: (params: IForgetPasswordParams) =>
+				SettingsService.forgetPassword(params),
 		});
 	}
 }

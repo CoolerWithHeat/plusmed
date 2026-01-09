@@ -1,5 +1,9 @@
 // src/pages/client-dashboard/patient-info/_components/drug-search-input.tsx
 
+import { Search, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Controller, useFormContext } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
 	InputGroup,
 	InputGroupAddon,
@@ -9,10 +13,6 @@ import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { cn } from "@/lib/utils";
 import { DrugsAPI } from "@/services/drugs";
 import type { Drug } from "@/types/drugs";
-import { Search, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { Controller, useFormContext } from "react-hook-form";
-import { useTranslation } from "react-i18next";
 import type { PrescriptionFormData } from "../prescription-schema";
 
 const { useFetchDrugsList } = new DrugsAPI();

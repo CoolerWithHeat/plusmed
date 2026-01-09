@@ -7,6 +7,7 @@ export interface IPatient {
 	patientImage: string;
 	age: string;
 	date: string;
+	createdDate: string;
 	timeSlot: string;
 	cancelledBy: string;
 	status: string;
@@ -19,6 +20,7 @@ export interface IPatient {
 	fee: number;
 	isCanceled: boolean;
 	cancelledReason: string;
+	reason: string;
 	encounterStatus: string;
 	doctorImage: string;
 	doctorGender: string;
@@ -60,7 +62,6 @@ export interface IPatientDrugPrescription {
 	take_times: ITakeTimes[];
 }
 
-
 export interface ITakeTimes {
 	dose_unit: string;
 	drug_dose: string | number;
@@ -74,7 +75,7 @@ export interface IPrescription {
 	appointmentId: number;
 	plan: string;
 	doctorName: string;
-	additional_notes?:string;
+	additional_notes?: string;
 	patientDrugPrescriptions: IPatientDrugPrescription[];
 }
 

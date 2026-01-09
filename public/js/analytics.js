@@ -49,7 +49,7 @@ ym(98765432, "init", {
   t.src = "https://www.clarity.ms/tag/" + i;
   y = l.getElementsByTagName(r)[0];
   y.parentNode.insertBefore(t, y);
-})(window, document, "clarity", "script", "your-project-id");
+})(window, document, "clarity", "script", "uy93h5hwtx");
 
 // Global variable
 var global = window;

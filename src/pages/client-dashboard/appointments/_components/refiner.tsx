@@ -19,7 +19,7 @@ import {
 import { RefinerIcon } from "@/components/icons/actions/refiner-icon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { DatePicker } from "@/components/ui/date-picker/date-picker";
+import { Calendar } from "@/components/ui/calendar";
 import {
   Sheet,
   SheetContent,
@@ -97,7 +97,6 @@ export function AppointmentRefinerDrawer({
 
   const watchedValues = form.watch();
 
-  // Check if any filter has a non-default value
   const isFilterEmpty =
     (!watchedValues.status || watchedValues.status === "all") &&
     !watchedValues.date;
@@ -105,7 +104,6 @@ export function AppointmentRefinerDrawer({
   function onApply(values: IAppointmentSchema): void {
     const filteredValues = Object.entries(values).reduce(
       (acc, [key, value]) => {
-        // Include the value if it's not empty and not "all"
         if (value && value !== "all") {
           if (value instanceof Date) {
             acc[key] = value.toISOString();
@@ -123,7 +121,6 @@ export function AppointmentRefinerDrawer({
   }
 
   function onClear() {
-    // Clear all filters by resetting to defaults
     const defaultValues: IAppointmentSchema = {
       status: "all",
       date: undefined,
@@ -150,12 +147,12 @@ export function AppointmentRefinerDrawer({
           ) : null}
         </Button>
       </SheetTrigger>
-      <SheetContent className="sm:w-500 p-0">
+      <SheetContent className="sm:max-w-md p-0">
         <SheetHeader className="px-4 py-4">
           <SheetTitle>{t("common.filter.filterDrawerTitle")}</SheetTitle>
         </SheetHeader>
         <Form {...form}>
-          <div className="grid flex-1 auto-rows-min gap-4 px-2 md:px-3 lg:px-5">
+          <div className="grid flex-1 auto-rows-min gap-4 px-4">
             <div className="grid gap-4">
               {/* Status Filter */}
               <FormField
@@ -204,14 +201,11 @@ export function AppointmentRefinerDrawer({
                     <FormLabel className="font-semibold font-sans">
                       {t("dashboard.appointments.date", "Date")}
                     </FormLabel>
-                    <DatePicker
-                      variant="secondary"
+                    <Calendar
+                      mode="single"
                       selected={field.value}
                       onSelect={(selected) => field.onChange(selected)}
-                      placeholderText={t(
-                        "dashboard.appointments.select_date",
-                        "Select date"
-                      )}
+                      className="rounded-xl border border-gray-200 dark:border-gray-600 w-full"
                     />
                     <FormMessage />
                   </FormItem>

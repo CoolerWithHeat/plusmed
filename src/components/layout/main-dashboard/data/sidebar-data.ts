@@ -35,7 +35,7 @@ export const sidebarData = (t: TFunction): BaseNavItem[] => {
 			path: "/dashboard/appointment",
 			icon: CalendarIcon,
 			id: "appointment",
-			roles: [ "doctor", "admin"],
+			roles: ["doctor", "admin"],
 		},
 		{
 			title: t("navigationLinks.messages"),

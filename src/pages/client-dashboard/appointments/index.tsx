@@ -8,9 +8,9 @@ import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { H2 } from "@/components/typography";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useDebouncedValue } from "@/hooks/use-debounced.value";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
+import { AppointmentDetailsModal } from "@/pages/client-dashboard/general/_components/appointment-details-modal";
 import { PatientAppointmentCard } from "@/pages/client-dashboard/general/_components/patient-appointment-card";
 import { AppointmentApi } from "@/services/appointment";
 import type { IPatient } from "@/types/_authenticated/patient";
@@ -24,13 +24,9 @@ export default function AppointmentsPage() {
   const { t } = useTranslation();
   const location = window.location;
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const [searchQuery, setSearchQuery] = useState<string>("");
-
-  const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
-    searchQuery,
-    500,
-    { leading: false }
-  );
+  const [selectedAppointment, setSelectedAppointment] =
+    useState<IPatient | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const { queryParams } = useQueryParamUtils();
 
@@ -41,9 +37,8 @@ export default function AppointmentsPage() {
       date: queryParams.date
         ? formatToYYYYMMDD(new Date(queryParams.date))
         : undefined,
-      searchQuery: debouncedSearchQuery,
     }),
-    [debouncedSearchQuery, queryParams]
+    [queryParams]
   );
 
   const {
@@ -100,12 +95,7 @@ export default function AppointmentsPage() {
         <H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
           {t("navigationLinks.appointments", "Appointments")}
         </H2>
-        <AppointmentFilterPanel
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
-          debouncedSearchQuery={debouncedSearchQuery}
-          cancelDebouncedSearch={cancelDebouncedSearch}
-        />
+        <AppointmentFilterPanel />
 
         <div
           id="page__main__"
@@ -139,11 +129,10 @@ export default function AppointmentsPage() {
               <div key={appointment.appointmentId}>
                 <PatientAppointmentCard
                   appointment={appointment}
-                  onClick={() =>
-                    navigate(
-                      `/dashboard/make-appointment/${appointment.appointmentId}`
-                    )
-                  }
+                  onClick={() => {
+                    setSelectedAppointment(appointment);
+                    setIsModalOpen(true);
+                  }}
                 />
               </div>
             ))
@@ -165,6 +154,15 @@ export default function AppointmentsPage() {
           />
         </div>
       </div>
+
+      <AppointmentDetailsModal
+        appointment={selectedAppointment}
+        open={isModalOpen}
+        onClose={() => {
+          setIsModalOpen(false);
+          setSelectedAppointment(null);
+        }}
+      />
     </PageWrapper>
   );
 }

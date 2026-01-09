@@ -8,7 +8,7 @@ export const useCheckBrowserSupport = () => {
 	);
 	const [isChecking, setIsChecking] = useState(false);
 	const [error, setError] = useState<string | null>(null);
-	const {t} = useTranslation("errors.browser-check-support");
+	const { t } = useTranslation("errors.browser-check-support");
 	const checkBrowserSupport = useCallback(async (): Promise<boolean> => {
 		setIsChecking(true);
 		setError(null);
@@ -73,14 +73,12 @@ export const useCheckBrowserSupport = () => {
 				error.name === "NotFoundError" ||
 				error.name === "DevicesNotFoundError"
 			) {
-				errorMsg =
-					t("no_camera_or_microphone_found");
+				errorMsg = t("no_camera_or_microphone_found");
 			} else if (
 				error.name === "NotAllowedError" ||
 				error.name === "PermissionDeniedError"
 			) {
-				errorMsg =
-					t("permission_denied");
+				errorMsg = t("permission_denied");
 			} else if (
 				error.name === "NotReadableError" ||
 				error.name === "TrackStartError"

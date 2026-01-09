@@ -2,7 +2,7 @@ export interface IAppointment {
 	appointmentId?: number;
 	doctorId?: number;
 	doctorName?: string;
-	complaint:string;
+	complaint: string;
 	patientId?: number;
 	patientName?: string;
 	patientImage?: string;

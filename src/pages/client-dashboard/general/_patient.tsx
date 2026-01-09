@@ -9,56 +9,26 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
-import type { Doctor } from "@/types/doctor";
 import type { IPatient } from "@/types/_authenticated/patient";
+import type { Doctor } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import DoctorCarousel from "./_components/leader-doctors-section";
 import { PatientAppointmentCard } from "./_components/patient-appointment-card";
-import { AuthCheck } from "@/services/auth/check";
-import { useAuthStore } from "@/stores/auth-store";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
   new DoctorsAPI();
 const { useGetPatientAppointment } = new AppointmentApi();
-const { useRegistrationPatient } = new AuthCheck();
 
 export const PatientGeneral = () => {
-  // from in don't touch ---------------------------------------
-  const {
-    auth: { user, setUser },
-  } = useAuthStore();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
-
-  const { mutateAsync: registerPatient, data: patientInfo } =
-    useRegistrationPatient();
-
-  useEffect(() => {
-    if (patientInfo) {
-      setUser({
-        ...user,
-        id: patientInfo?.id,
-      });
-    }
-  }, [patientInfo]);
-
-  useEffect(() => {
-    if (!user) return;
-    registerPatient({
-      fullName: user?.fullName as string,
-      mobileNumber: user?.mobileNumber as string,
-    });
-  }, []);
-
-  // to here ---------------------------------------------
 
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [appointments, setAppointments] = useState<IPatient[]>([]);
   const [totalAppointments, setTotalAppointments] = useState<number>(0);
   const [isLoadingAppointments, setIsLoadingAppointments] = useState(false);
 
-  // Page size for two-row layout (4 columns x 2 rows = 8 items per page)
   const pageSize = 8;
 
   const {
@@ -130,7 +100,7 @@ export const PatientGeneral = () => {
         </h2>
         <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
           {/* Calendar on the left */}
-          <div className="flex justify-center lg:justify-start flex-shrink-0">
+          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
             <Calendar
               mode="single"
               selected={selectedDate}
@@ -183,11 +153,6 @@ export const PatientGeneral = () => {
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
                       appointment={appointment}
-                      onClick={() =>
-                        navigate(
-                          `/dashboard/make-appointment/${appointment.appointmentId}`
-                        )
-                      }
                     />
                   ))}
                 </div>
