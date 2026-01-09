@@ -9,7 +9,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
-import type { IPatient } from "@/types/_authenticated/patient";
 import type { Doctor } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import DoctorCarousel from "./_components/leader-doctors-section";
@@ -24,9 +23,6 @@ export const PatientGeneral = () => {
   const navigate = useNavigate();
   const { page } = usePagination();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-  const [appointments, setAppointments] = useState<IPatient[]>([]);
-  const [totalAppointments, setTotalAppointments] = useState<number>(0);
-  const [isLoadingAppointments, setIsLoadingAppointments] = useState(false);
 
   const pageSize = 8;
 
@@ -71,25 +67,16 @@ export const PatientGeneral = () => {
     });
   }, [selectedDate, page, pageSize, mutateAsync]);
 
-  const appointmentsForSelectedDate = useMemo(() => {
+  const appointments = useMemo(() => {
     if (!data?.appointmentResponses) return [];
     return data.appointmentResponses;
   }, [data]);
 
-  const paginatedAppointments = useMemo(() => {
-    const currentPage = Number(page) || 1;
-    const startIndex = (currentPage - 1) * pageSize;
-    const endIndex = startIndex + pageSize;
-    return appointmentsForSelectedDate.slice(startIndex, endIndex);
-  }, [appointmentsForSelectedDate, page, pageSize]);
-
   const totalCount = data?.totalSize || 0;
+  const totalPages = data?.totalPages || 1;
 
-  useEffect(() => {
-    setIsLoadingAppointments(isLoadingData);
-    setAppointments(paginatedAppointments);
-    setTotalAppointments(totalCount);
-  }, [isLoadingData, paginatedAppointments, totalCount]);
+  // Only show loading skeleton on initial load, not on page changes
+  const showLoadingSkeleton = !data && isLoadingData;
 
   return (
     <>
@@ -137,7 +124,7 @@ export const PatientGeneral = () => {
               </Button>
             </div>
 
-            {isLoadingAppointments ? (
+            {showLoadingSkeleton ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {[...Array(pageSize)].map((_, idx) => (
                   <div key={idx} className="space-y-3">
@@ -147,22 +134,15 @@ export const PatientGeneral = () => {
               </div>
             ) : appointments.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-                  {appointments.map((appointment) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-4">
+                  {appointments.map((appointment: any) => (
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
                       appointment={appointment}
-                      onClick={() =>
-                        navigate(
-                          `/dashboard/make-appointment/${appointment.appointmentId}`,
-                        )
-                      }
                     />
                   ))}
                 </div>
-                {totalAppointments > pageSize && (
-                  <RatePagination total={totalAppointments} />
-                )}
+                {totalPages > 1 && <RatePagination total={totalCount} />}
               </>
             ) : (
               <div className="flex flex-col items-center justify-center py-12 text-center">
