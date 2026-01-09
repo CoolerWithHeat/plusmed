@@ -1850,6 +1850,57 @@
 			"require_otp": "Tasdiqlash kodi talab qilinadi",
 			"otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
 		},
+		"changePassword": {
+			"changePassword": "Parolni o'zgartirish",
+			"cancel": "Bekor qilish",
+			"submit": "Yuborish",
+			"saving": "Saqlanmoqda...",
+			"sending": "Yuborilmoqda...",
+			"hide": "Yashirish",
+			"show": "Ko'rsatish",
+			"resend": "Qayta yuborish",
+			"expired": "Muddati tugagan",
+			"strong": "Kuchli",
+			"good": "Yaxshi",
+			"fair": "O'rtacha",
+			"weak": "Zaif",
+			"veryWeak": "Juda zaif",
+			"strength": "Kuchlilik",
+			"matches": "mos keladi",
+			"doesNotMatch": "mos kelmaydi",
+			"newPassword": "Yangi parol",
+			"confirmPassword": "Yangi parolni tasdiqlash",
+			"verificationOTP": "Tasdiqlash OTPsi",
+			"generateOTP": "OTP olish",
+			"otpSent": "OTP yuborildi",
+			"otpInstructions": "6 raqamli OTP sizning ro'yxatdan o'tgan emailingizga yuboriladi. 2 daqiqa amal qiladi.",
+			"expiresIn": "Muddati tugashi",
+			"validation": {
+				"passwordRequired": "Parol talab qilinadi",
+				"passwordMinLength": "Parol kamida {{min}} belgidan iborat bo'lishi kerak",
+				"passwordUppercase": "Parol kamida bitta katta harfni o'z ichiga olishi kerak",
+				"passwordLowercase": "Parol kamida bitta kichik harfni o'z ichiga olishi kerak",
+				"passwordNumber": "Parol kamida bitta raqamni o'z ichiga olishi kerak",
+				"passwordSpecialChar": "Parol kamida bitta maxsus belgini o'z ichiga olishi kerak",
+				"confirmPasswordRequired": "Iltimos, parolni tasdiqlang",
+				"passwordsMatch": "Parollar mos kelishi kerak",
+				"passwordsDontMatch": "Parollar mos kelmaydi",
+				"otpRequired": "OTP talab qilinadi",
+				"otpLength": "OTP {{length}} raqamdan iborat bo'lishi kerak"
+			},
+			"messages": {
+				"passwordChanged": "Parol muvaffaqiyatli o'zgartirildi!",
+				"otpGenerated": "Sizning OTPingiz: {{otp}} (2 daqiqa amal qiladi)",
+				"otpExpired": "OTP muddati tugadi. Iltimos, yangisini oling.",
+				"failedToChange": "Parolni o'zgartirish muvaffaqiyatsiz. Iltimos, qayta urinib ko'ring.",
+				"passwordsMatch": "Parollar mos keladi",
+				"passwordsDoNotMatch": "Parollar mos kelmaydi"
+			},
+			"dialog": {
+				"title": "Parolni o'zgartirish",
+				"description": "Parolingizni yangilang. OTP sizning ro'yxatdan o'tgan emailingizga yuboriladi."
+			}
+		},
 		"validators": {
 			"requiredPhone": "Telefon raqam kiritilmagan.",
 			"requiredOtpCode": "Tasdiqlash kodi talab qilinadi"

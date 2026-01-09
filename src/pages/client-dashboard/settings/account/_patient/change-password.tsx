@@ -12,30 +12,29 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
+import { useTranslation } from "react-i18next";
 
 const changePasswordSchema = z
   .object({
     newPassword: z
       .string()
-      .min(8, "Password must be at least 8 characters")
-      .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
-      .regex(/[a-z]/, "Password must contain at least one lowercase letter")
-      .regex(/[0-9]/, "Password must contain at least one number")
-      .regex(
-        /[^A-Za-z0-9]/,
-        "Password must contain at least one special character",
-      ),
-    confirmPassword: z.string().min(1, "Please confirm your password"),
-    otp: z.string().length(6, "OTP must be 6 digits"),
+      .min(8, "passwordMinLength")
+      .regex(/[A-Z]/, "passwordUppercase")
+      .regex(/[a-z]/, "passwordLowercase")
+      .regex(/[0-9]/, "passwordNumber")
+      .regex(/[^A-Za-z0-9]/, "passwordSpecialChar"),
+    confirmPassword: z.string().min(1, "confirmPasswordRequired"),
+    otp: z.string().length(6, "otpLength"),
   })
   .refine((data) => data.newPassword === data.confirmPassword, {
-    message: "Passwords don't match",
+    message: "passwordsDontMatch",
     path: ["confirmPassword"],
   });
 
 type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
 
 export default function ChangePasswordForm() {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState({
     current: false,
     new: false,
@@ -62,6 +61,35 @@ export default function ChangePasswordForm() {
     },
   });
 
+  // Custom error message translator
+  const getErrorMessage = (errorCode: string) => {
+    if (errorCode === "passwordMinLength") {
+      return t("auth.changePassword.validation.passwordMinLength", { min: 8 });
+    }
+    if (errorCode === "passwordUppercase") {
+      return t("auth.changePassword.validation.passwordUppercase");
+    }
+    if (errorCode === "passwordLowercase") {
+      return t("auth.changePassword.validation.passwordLowercase");
+    }
+    if (errorCode === "passwordNumber") {
+      return t("auth.changePassword.validation.passwordNumber");
+    }
+    if (errorCode === "passwordSpecialChar") {
+      return t("auth.changePassword.validation.passwordSpecialChar");
+    }
+    if (errorCode === "confirmPasswordRequired") {
+      return t("auth.changePassword.validation.confirmPasswordRequired");
+    }
+    if (errorCode === "passwordsDontMatch") {
+      return t("auth.changePassword.validation.passwordsDontMatch");
+    }
+    if (errorCode === "otpLength") {
+      return t("auth.changePassword.validation.otpLength", { length: 6 });
+    }
+    return errorCode;
+  };
+
   const generateOTP = () => {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     setIsGeneratingOTP(true);
@@ -74,7 +102,7 @@ export default function ChangePasswordForm() {
       const expiryTime = Date.now() + 2 * 60 * 1000;
       setOtpExpiryTime(expiryTime);
 
-      toast(`Your OTP is ${otp} (valid for 2 minutes)`);
+      toast(t("auth.changePassword.messages.otpGenerated", { otp }));
     }, 1000);
   };
 
@@ -88,7 +116,7 @@ export default function ChangePasswordForm() {
           setOtpExpiryTime(null);
           setOtpSent(false);
           setValue("otp", "");
-          toast("Your OTP has expired. Please generate a new one.");
+          toast(t("auth.changePassword.messages.otpExpired"));
         }
       }, 1000);
     }
@@ -98,7 +126,7 @@ export default function ChangePasswordForm() {
         clearInterval(otpIntervalRef.current);
       }
     };
-  }, [otpExpiryTime, setValue]);
+  }, [otpExpiryTime, setValue, t]);
 
   const formatTimeLeft = () => {
     if (!otpExpiryTime) return "00:00";
@@ -112,36 +140,32 @@ export default function ChangePasswordForm() {
   };
 
   const onSubmit = async (data: ChangePasswordFormData) => {
-    // Check if OTP is expired
     if (otpExpiryTime && Date.now() > otpExpiryTime) {
-      toast("Your OTP has expired. Please generate a new one.");
+      toast(t("auth.changePassword.messages.otpExpired"));
       return;
     }
 
-    // Simulate API call
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
 
-      // In real implementation, call your API here
       console.log("Password change data:", {
         ...data,
-        otp: "******", // Don't log actual OTP in production
+        otp: "******",
       });
 
-      toast.success("Password changed successfully!");
+      toast.success(t("auth.changePassword.messages.passwordChanged"));
 
       reset();
       setOtpSent(false);
       setOtpExpiryTime(null);
     } catch (error) {
-      toast.error("Failed to change password. Please try again.");
+      toast.error(t("auth.changePassword.messages.failedToChange"));
     }
   };
 
   const newPassword = watch("newPassword");
   const confirmPassword = watch("confirmPassword");
 
-  // Password strength indicator
   const getPasswordStrength = (password: string) => {
     if (!password) return { score: 0, label: "", color: "" };
 
@@ -152,37 +176,54 @@ export default function ChangePasswordForm() {
     if (/[0-9]/.test(password)) score++;
     if (/[^A-Za-z0-9]/.test(password)) score++;
 
-    const strength = [
-      { label: "Very Weak", color: "bg-red-500" },
-      { label: "Weak", color: "bg-orange-500" },
-      { label: "Fair", color: "bg-yellow-500" },
-      { label: "Good", color: "bg-blue-500" },
-      { label: "Strong", color: "bg-green-500" },
-    ][score] || { label: "Very Weak", color: "bg-red-500" };
+    const strengthLabels = [
+      t("auth.changePassword.veryWeak"),
+      t("auth.changePassword.weak"),
+      t("auth.changePassword.fair"),
+      t("auth.changePassword.good"),
+      t("auth.changePassword.strong"),
+    ];
 
-    return { score, ...strength };
+    const strengthColors = [
+      "bg-red-500",
+      "bg-orange-500",
+      "bg-yellow-500",
+      "bg-blue-500",
+      "bg-green-500",
+    ];
+
+    return {
+      score,
+      label: strengthLabels[score] || t("auth.changePassword.veryWeak"),
+      color: strengthColors[score] || "bg-red-500",
+    };
   };
 
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Change Password</Button>
+        <Button type="button" variant="outline">
+          {t("auth.changePassword.changePassword")}
+        </Button>
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-[425px]">
         <div className="space-y-6">
           <div className="space-y-2">
-            <h2 className="text-xl font-bold">Change Password</h2>
+            <h2 className="text-xl font-bold">
+              {t("auth.changePassword.dialog.title")}
+            </h2>
             <p className="text-sm text-gray-500">
-              Update your password. An OTP will be sent to your registered
-              email.
+              {t("auth.changePassword.dialog.description")}
             </p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {/* New Password */}
             <div className="space-y-2">
-              <Label htmlFor="newPassword">New Password</Label>
+              <Label htmlFor="newPassword">
+                {t("auth.changePassword.newPassword")}
+              </Label>
               <div className="relative">
                 <Input
                   id="newPassword"
@@ -199,7 +240,9 @@ export default function ChangePasswordForm() {
                     setShowPassword((prev) => ({ ...prev, new: !prev.new }))
                   }
                 >
-                  {showPassword.new ? "Hide" : "Show"}
+                  {showPassword.new
+                    ? t("auth.changePassword.hide")
+                    : t("auth.changePassword.show")}
                 </Button>
               </div>
 
@@ -215,21 +258,24 @@ export default function ChangePasswordForm() {
                     />
                   </div>
                   <p className="text-xs text-gray-500">
-                    Strength: {getPasswordStrength(newPassword).label}
+                    {t("auth.changePassword.strength")}:{" "}
+                    {getPasswordStrength(newPassword).label}
                   </p>
                 </div>
               )}
 
               {errors.newPassword && (
                 <p className="text-sm text-red-500">
-                  {errors.newPassword.message}
+                  {getErrorMessage(errors.newPassword.message!)}
                 </p>
               )}
             </div>
 
             {/* Confirm Password */}
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm New Password</Label>
+              <Label htmlFor="confirmPassword">
+                {t("auth.changePassword.confirmPassword")}
+              </Label>
               <div className="relative">
                 <Input
                   id="confirmPassword"
@@ -249,7 +295,9 @@ export default function ChangePasswordForm() {
                     }))
                   }
                 >
-                  {showPassword.confirm ? "Hide" : "Show"}
+                  {showPassword.confirm
+                    ? t("auth.changePassword.hide")
+                    : t("auth.changePassword.show")}
                 </Button>
               </div>
 
@@ -262,15 +310,15 @@ export default function ChangePasswordForm() {
                     className={`text-xs ${newPassword === confirmPassword ? "text-green-600" : "text-red-600"}`}
                   >
                     {newPassword === confirmPassword
-                      ? "Passwords match"
-                      : "Passwords do not match"}
+                      ? t("auth.changePassword.messages.passwordsMatch")
+                      : t("auth.changePassword.messages.passwordsDoNotMatch")}
                   </span>
                 </div>
               )}
 
               {errors.confirmPassword && (
                 <p className="text-sm text-red-500">
-                  {errors.confirmPassword.message}
+                  {getErrorMessage(errors.confirmPassword.message!)}
                 </p>
               )}
             </div>
@@ -278,10 +326,12 @@ export default function ChangePasswordForm() {
             <div className="space-y-3 p-4 border rounded-lg bg-gray-50">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="otp">Verification OTP</Label>
+                  <Label htmlFor="otp">
+                    {t("auth.changePassword.verificationOTP")}
+                  </Label>
                   {otpSent && otpExpiryTime && (
                     <span className="text-sm font-medium text-red-600">
-                      Expires in: {formatTimeLeft()}
+                      {t("auth.changePassword.expiresIn")}: {formatTimeLeft()}
                     </span>
                   )}
                 </div>
@@ -293,7 +343,9 @@ export default function ChangePasswordForm() {
                     inputMode="numeric"
                     pattern="[0-9]*"
                     maxLength={6}
-                    placeholder="Enter 6-digit OTP"
+                    placeholder={t("auth.changePassword.validation.otpLength", {
+                      length: 6,
+                    })}
                     {...register("otp")}
                     className={errors.otp ? "border-red-500" : ""}
                     disabled={!otpSent}
@@ -312,23 +364,24 @@ export default function ChangePasswordForm() {
                     {isGeneratingOTP ? (
                       <>
                         <span className="animate-spin mr-2">⟳</span>
-                        Sending...
+                        {t("auth.changePassword.sending")}
                       </>
                     ) : otpSent ? (
-                      "Resend OTP"
+                      t("auth.changePassword.resend")
                     ) : (
-                      "Get OTP"
+                      t("auth.changePassword.generateOTP")
                     )}
                   </Button>
                 </div>
 
                 {errors.otp && (
-                  <p className="text-sm text-red-500">{errors.otp.message}</p>
+                  <p className="text-sm text-red-500">
+                    {getErrorMessage(errors.otp.message!)}
+                  </p>
                 )}
 
                 <p className="text-xs text-gray-500">
-                  A 6-digit OTP will be sent to your registered email. Valid for
-                  2 minutes.
+                  {t("auth.changePassword.otpInstructions")}
                 </p>
               </div>
             </div>
@@ -337,7 +390,7 @@ export default function ChangePasswordForm() {
             <div className="flex space-x-2 pt-2">
               <DialogClose asChild>
                 <Button type="button" variant="outline" className="flex-1">
-                  Cancel
+                  {t("auth.changePassword.cancel")}
                 </Button>
               </DialogClose>
               <Button
@@ -352,10 +405,10 @@ export default function ChangePasswordForm() {
                 {isSubmitting ? (
                   <>
                     <span className="animate-spin mr-2">⟳</span>
-                    Changing...
+                    {t("auth.changePassword.saving")}
                   </>
                 ) : (
-                  "Change Password"
+                  t("auth.changePassword.changePassword")
                 )}
               </Button>
             </div>
