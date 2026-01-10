@@ -184,8 +184,6 @@ export default function AppointmentsPage() {
                     setSelectedAppointment(appointment);
                     setIsModalOpen(true);
                   }}
-                  onDelete={handleDeleteAppointment}
-                  onUpdate={handleUpdateAppointment}
                 />
               </div>
             ))
