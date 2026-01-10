@@ -30,7 +30,7 @@ export default function AppointmentsPage() {
 
   const filters = useMemo(
     () => ({
-      pageSize: 18,
+      pageSize: 4,
       status: queryParams.status || "all",
       date: queryParams.date
         ? formatToYYYYMMDD(new Date(queryParams.date))
@@ -90,20 +90,21 @@ export default function AppointmentsPage() {
         ]}
       />
       <div className="space-y-4 bg-background rounded-lg p-4 mb-20">
-        <H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
-          {t("navigationLinks.appointments", "Appointments")}
-        </H2>
-        <AppointmentFilterPanel />
-
+        <div className="flex justify-between">
+          <H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+            {t("navigationLinks.appointments", "Appointments")}
+          </H2>
+          <AppointmentFilterPanel />
+        </div>
         <div
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4"
+            "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4"
           )}
         >
           {!isLoading && appointments.length === 0 ? (
-            <div className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4">
+            <div className="col-span-1 md:col-span-2 lg:col-span-3">
               <EmptyPlaceholder>
                 <EmptyPlaceholder.Icon
                   icon={<CalendarX className="size-8" />}
@@ -136,9 +137,9 @@ export default function AppointmentsPage() {
             ))
           )}
           {isLoading && (
-            <div className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {[...Array(18)].map((_, idx) => (
+            <div className="col-span-1 md:col-span-2 lg:col-span-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(4)].map((_, idx) => (
                   <div key={idx} className="space-y-3">
                     <Skeleton className="h-56 w-full rounded-xl" />
                   </div>
@@ -148,7 +149,7 @@ export default function AppointmentsPage() {
           )}
           <div
             ref={loadMoreRef}
-            className="col-span-1 sm:col-span-2 lg:col-span-3 xl:col-span-4 h-10"
+            className="col-span-1 md:col-span-2 lg:col-span-3 h-10"
           />
         </div>
       </div>

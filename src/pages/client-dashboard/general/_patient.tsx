@@ -24,7 +24,7 @@ export const PatientGeneral = () => {
   const { page } = usePagination();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
-  const pageSize = 8;
+  const pageSize = 4;
 
   const {
     data: favoriteDoctors,
@@ -125,7 +125,7 @@ export const PatientGeneral = () => {
             </div>
 
             {showLoadingSkeleton ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[...Array(pageSize)].map((_, idx) => (
                   <div key={idx} className="space-y-3">
                     <Skeleton className="h-56 w-full rounded-xl" />
@@ -134,7 +134,7 @@ export const PatientGeneral = () => {
               </div>
             ) : appointments.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
                   {appointments.map((appointment: any) => (
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
