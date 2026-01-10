@@ -1,5 +1,3 @@
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import PageWrapper from "@/components/common/page-wrapper";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +6,8 @@ import Carousels from "@/pages/main-landing/_components/carousels";
 import { SpecialitiesAPI } from "@/services/specialities";
 import { useAuthStore } from "@/stores/auth-store";
 import type { ISpecialities } from "@/types/specialities";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { formatPrice } from "../../../lib/helpers/price-formatter";
 import GeneralStats from "./_components/general-stats";
 import UserDialogram from "./_components/user-diogram";
@@ -23,7 +23,6 @@ export default function GeneralDashboardStats() {
   const { data: specialties, isLoading } = useGetAllSpecialities();
   const { user } = useAuthStore().auth;
 
-  console.log("user", user?.profileImageUrl);
 
   return (
     <PageWrapper className="space-y-6 dark:bg-background dark:p-3 rounded-lg">

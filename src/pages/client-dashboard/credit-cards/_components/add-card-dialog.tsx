@@ -54,19 +54,19 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [otpCode, setOtpCode] = useState("");
 
-  const form = useForm<CardFormData>({
-    resolver: zodResolver(createCardFormSchema(t)),
-    defaultValues: {
-      cardName: "",
-      cardNumber: "",
-      expiryDate: "",
-      mfo: "",
-      transitAccount: "",
-      isInsurance: false,
-      insuranceNumber: "",
-    },
-    mode: "onChange",
-  });
+	const form = useForm<CardFormData>({
+		resolver: zodResolver(createCardFormSchema(t)),
+		defaultValues: {
+			cardName: "",
+			cardNumber: "",
+			expiryDate: "",
+			mfo: "",
+			transitAccount: "",
+			isInsurance: false,
+			insuranceNumber: "",
+		},
+		mode: "onChange",
+	});
 
   const {
     register,

@@ -43,7 +43,7 @@ export function prescriptionSchema(t: TFunction) {
 			.refine(
 				(value) => {
 					const num = Number.parseInt(value, 10);
-					return !isNaN(num) && num >= 0 && num <= 30;
+					return !Number.isNaN(num) && num >= 0 && num <= 30;
 				},
 				{
 					message: t("dashboard.prescriptions.errors.duration-range", {
@@ -103,6 +103,12 @@ export const unitHelpers = {
 		return unit === "ml" ? "ml" : "mg";
 	},
 };
+
+export const normalizeUnit = (unit?: string): "mg" | "ml" | undefined => {
+  if (unit === "mg" || unit === "ml") return unit;
+  return undefined;
+};
+
 
 // Optional: Create a default values object for form initialization
 export const defaultPrescriptionValues: PrescriptionFormData = {

@@ -283,6 +283,18 @@
 		"ratingView": "Просмотр рейтинга",
 		"default": "По умолчанию"
 	},
+	"general-roles": {
+		"admin": "Администратор",
+		"doctor": "Доктор",
+		"patient": "Пациент",
+		"guest": "Гость",
+		"main_doctor": "Главный доктор",
+		"main_nurse": "Главный медсестра",
+		"merchant_manager": "Менеджер по продажам",
+		"accountant": "Бухгалтер",
+		"monitoring": "Мониторинг",
+		"security": "Безопасность"
+	},
 	"tasks": {
 		"updateStatus": "Обновить статус",
 		"updatePriority": "Обновить приоритет",
@@ -341,9 +353,20 @@
 		"sign-up": "Регистрация"
 	},
 	"common": {
+		"total": "Всего:",
+		"noResultsFound": "Результаты не найдены",
+		"tryAdjustingFilters": "Попробуйте изменить фильтры",
+		"selectDate": "Выберите дату",
+		"from": "От",
+		"to": "До",
+		"all": "Все",
+		"filters": "Фильтры",
+		"edit": "Редактировать",
+		"save-changes": "Сохранить изменения",
+		"show-more": "Показать больше",
 		"clear": "Очистить",
 		"no-results": "Результаты не найдены",
-		"actions": "Действия",
+		"currency": "сум",
 		"loading": "Загрузка...",
 		"unknown-doctor": "Неизвестный врач",
 		"patient-not-found": "Пациент не найден",
@@ -353,9 +376,11 @@
 		"continue": "Продолжить",
 		"confirm": "Подтвердить",
 		"close": "Закрыть",
+		"ok": "Хорошо",
 		"signOut": "Выйти",
 		"user": "Пользователь",
 		"leader": "Лидер",
+		"actions": "Действия",
 		"age": "",
 		"copied": "Скопировано в буфер обмена",
 		"processing": "Обработка...",
@@ -389,14 +414,6 @@
 			"view": "Вид",
 			"toggleColumns": "Переключить колонки"
 		},
-		"search": {
-			"clearSearch": "Очистить поиск",
-			"clinicPlaceholder": "Искать клинику"
-		},
-		"empty-clinics": {
-			"title": "Клиника не найдона",
-			"description": "Клиники не найдены"
-		},
 		"months": {
 			"jan": "Янв",
 			"feb": "Фев",
@@ -420,6 +437,10 @@
 			"fri": "Пт",
 			"sat": "Сб"
 		},
+		"search": {
+			"clinicPlaceholder": "Поиск...",
+			"clearSearch": "Очистить поиск"
+		},
 		"filter": {
 			"filterDrawerTitle": "Фильтры",
 			"specialistsRefiner": "Настройка фильтра специалистов",
@@ -427,6 +448,7 @@
 			"byPrice": "По цене",
 			"byExperience": "По опыту",
 			"selectExperience": "Выберите опыт",
+			"SelectExperience": "Выберите опыт",
 			"byReview": "По отзывам",
 			"consultationPrice": "Цена консультации (1 мин / UZS)",
 			"consultationType": "Тип консультации",
@@ -438,14 +460,17 @@
 			"apply": "Применить",
 			"noYetExprience": "Нет опыта"
 		},
+		"empty-clinics": {
+			"title": "Клиника не найдена",
+			"description": "В настоящее время нет клиник, соответствующих вашему поиску. Пожалуйста, попробуйте позже."
+		},
 		"year": "год",
 		"emptyStates": {
 			"news": {
 				"title": "Новостей нет",
 				"description": "В настоящее время нет новостей для отображения. Пожалуйста, проверьте позже."
 			}
-		},
-		"ok": "Хорошо"
+		}
 	},
 	"layout": {
 		"footer": {
@@ -477,10 +502,25 @@
 		}
 	},
 	"landing-parts": {
+		"clinics": {
+			"title": "Все клиники"
+		},
 		"hero": {
 			"title": "Современная медицина у вас в руках",
 			"description": "Возможность напрямую связаться со специалистами через видеозвонок по интернету. Общайтесь лицом к лицу, как на обычном приёме.",
 			"cta": "Записаться на приём к врачу"
+		},
+		"specialists-carousel": {
+			"title": "Что вас беспокоит?",
+			"diabetes": "Сахарный диабет",
+			"heart": "Проблемы с сердцем",
+			"skin": "Болезни кожи",
+			"gynecological": "Гинекологические проблемы",
+			"headache": "Головная боль",
+			"lung": "Болезни лёгких",
+			"tooth": "Зубная боль",
+			"hormonal": "Гормональные заболевания",
+			"sugary-diabetes": "Сахарный диабет"
 		},
 		"onlineAdvice": {
 			"title": "Способы использования онлайн-консультаций",
@@ -498,18 +538,6 @@
 		},
 		"online-consulution": {
 			"ways-to-use-online-consultation": "Способы использования сервиса онлайн-консультаций"
-		},
-		"specialists-carousel": {
-			"title": "Что вас беспокоит?",
-			"diabetes": "Сахарный диабет",
-			"heart": "Проблемы с сердцем",
-			"skin": "Болезни кожи",
-			"gynecological": "Гинекологические проблемы",
-			"headache": "Головная боль",
-			"lung": "Болезни лёгких",
-			"tooth": "Зубная боль",
-			"hormonal": "Гормональные заболевания",
-			"sugary-diabetes": "Сахарный диабет"
 		},
 		"specialists": {
 			"title": "ВЫБЕРИТЕ СПЕЦИАЛИСТА",
@@ -554,8 +582,7 @@
 			"description": "Описание",
 			"landmark": "Ориентир",
 			"work-hours": "Часы работы",
-			"phone-number": "Номер телефона",
-			"edit-information": "пом"
+			"phone-number": "Номер телефона"
 		},
 		"clinics-details": {
 			"name": "Названия",
@@ -564,13 +591,19 @@
 			"description": "Описание",
 			"landmark": "Ориентир",
 			"work-hours": "Часы работы",
-			"phone-number": "Номер телефона",
-			"edit-information": "пом"
+			"phone-number": "Номер телефона"
 		},
-		"clinics": {
-			"title": "Все клиники"
+		"expert-card": {
+			"direction": "Специализация:",
+			"experience": "Опыт:",
+			"chat": "Чат",
+			"call": "Позвонить"
 		},
 		"doctor-profile": {
+			"no-card-selected": "Пожалуйста, выберите платежную карту",
+			"no-tariff-selected": "Пожалуйста, выберите план консультации",
+			"booking-success": "Запись на приём успешно оформлена!",
+			"booking-error": "Ошибка при записи на приём. Пожалуйста, попробуйте еще раз.",
 			"male": "Мужчина",
 			"female": "Женщина",
 			"specialization": "Специализация:",
@@ -681,12 +714,6 @@
 				"question": "В каких регионах работает платформа?",
 				"answer": "Вы можете обратиться из любого уголка мира, если у вас есть подключение к интернету и возможность оплаты."
 			}
-		},
-		"expert-card": {
-			"direction": "Специализация:",
-			"experience": "Опыт:",
-			"chat": "Чат",
-			"call": "Позвонить"
 		},
 		"faq-details": {
 			"aboutPlusMed": {
@@ -1177,6 +1204,10 @@
 			"quick": "Быстрый переход",
 			"doctors": "Мои врачи",
 			"leader_doctors": "Ведущие врачи",
+			"available_doctors": "Доступные врачи",
+			"no_doctors_available": "Нет доступных врачей",
+			"try_different_date": "Попробуйте выбрать другую дату",
+			"from": "От",
 			"bmi": {
 				"underweight": "Недостаточный вес",
 				"normal": "Нормальный",
@@ -1316,7 +1347,21 @@
 			},
 			"messages": {
 				"conversations": "Диалоги"
+			},
+			"gender": {
+				"man": "Мужчина",
+				"women": "Женщина"
 			}
+		},
+		"feedbacks": {
+			"patient_name": "Имя пациента",
+			"doctor_name": "Имя врача",
+			"rating": "Рейтинг",
+			"feedback_text": "Отзыв",
+			"created_date": "Дата создания",
+			"empty_title": "Комментарии не найдены.",
+			"empty_description": "У вас пока нет комментариев.",
+			"public_feedbacks": "Публичные отзывы"
 		},
 		"paymentHistory": {
 			"patient": "Пациент",
@@ -1338,7 +1383,11 @@
 			"allTypes": "Все типы",
 			"allStatuses": "Все статусы",
 			"deposit": "Пополнение",
+			"withdrawalType": "Вывод",
 			"payment": "Платеж",
+			"success": "Успешный",
+			"pending": "Платеж обрабатывается",
+			"failed": "Платеж не удался",
 			"events": {
 				"REFUND": "Возврат",
 				"PAYMENT": "Платеж",
@@ -1378,10 +1427,15 @@
 			}
 		},
 		"myPatients": {
+			"patientName": "Имя пациента",
 			"patient": "Пациент",
 			"age": "Возраст",
 			"phone": "Телефон",
 			"appointmentType": "Тип приема",
+			"documents": "Документы",
+			"noDocuments": "Документы отсутствуют",
+			"prescriptions": "Рецепты",
+			"noPrescriptions": "Рецепты отсутствуют",
 			"date": "Дата",
 			"time": "Время",
 			"calls": "Звонки",
@@ -1407,17 +1461,41 @@
 				"IN_PROGRESS": "В процессе",
 				"EXPIRED": "Истек",
 				"MISSED": "Пропущен"
-			},
-			"documents": "Документы",
-			"noDocuments": "Документы отсутствуют",
-			"prescriptions": "Рецепты",
-			"noPrescriptions": "Рецепты отсутствуют"
+			}
 		},
 		"prescriptions": {
+			"edit-drug": "Редактировать",
+			"search": "Поиск...",
+			"updated-success": "Рецепт успешно обновлен!",
+			"edit-prescription": "Изменить рецепт",
+			"full-prescription": "Детали рецепта",
+			"added_duplicate": "Это лекарство уже добавлено",
+			"added_success": "Лекарство успешно добавлено!",
+			"add-drug": "Добавить лекарство",
+			"added-drugs": "Добавленные лекарства",
+			"add-at-least-one-drug": "Добавьте хотя бы одно лекарство",
+			"no-medications": "лекарства не добавлены",
+			"no-medications-desc": "В этот рецепт не добавлено лекарств",
+			"duration-help": "максимум 30 дней",
+			"times-per-day": "Частота в день",
+			"date": "Дата",
+			"times": "раз",
+			"complaint": "жалоба",
+			"selected-appointment": "Выбранная встреча",
+			"appointments": "Встречи",
+			"rejected": "Отклонено",
+			"cancelled": "Отменено",
+			"completed": "Завершено",
+			"pending": "Ожидание",
+			"unknown": "Неизвестно",
+			"approved": "Подтверждено",
+			"select-appointment-message": "Выберите встречу для создания рецепта:",
+			"no-appointments": "Приемы не найдены",
+			"no-appointments-description": "Приемы для этого статуса не найдены",
+			"type": "Тип:",
+			"choose-appointment": "Выбрать встречу",
 			"morning": "Утро",
 			"afternoon": "День",
-			"save_error": "Ошибка при сохранении рецепта",
-			"saved_success": "Рецепт успешно сохранен",
 			"evening": "Вечер",
 			"night": "Ночь",
 			"add-time": "Добавить время",
@@ -1438,91 +1516,83 @@
 			"diagnosis": "Диагноз",
 			"diagnosis-placeholder": "Инструкции для пациентов (например, принимать после еды)...",
 			"drug-name": "Название лекарства",
-			"drug-name-placeholder": "например, парацетамол",
+			"drug-name-placeholder": "например, Парацетамол",
 			"dosage": "Дозировка",
 			"dosage-placeholder": "например, 500 мг",
 			"mg": "мг",
 			"ml": "мл",
-			"frequency": "Частота приёма (например, 2 раза в день)",
-			"frequency-placeholder": "Введите частоту приёма",
+			"frequency": "Выберите частоту (раз в день)",
+			"frequency-placeholder": "Выберите частоту",
 			"1x": "1 раз",
 			"2x": "2 раза",
 			"3x": "3 раза",
 			"4x": "4 раза",
 			"5x": "5 раз",
-			"intake-time": "Время приёма",
+			"intake-time": "Время приема",
 			"select-time": "Выберите время",
 			"select-start-date": "Выберите дату начала",
-			"start-date-placeholder": "DD.MM.YYYY",
-			"duration": "Длительность",
-			"duration-placeholder": "Введите длительность",
+			"start-date-placeholder": "ДД.ММ.ГГГГ",
+			"duration": "Продолжительность",
+			"duration-placeholder": "Выберите продолжительность",
 			"add-new": "Добавить",
 			"additional-note": "Дополнительная заметка",
 			"create": "Создать",
 			"title": "Мои рецепты",
-			"new": "Новый рецепт",
-			"noPrescriptions": "Рецептов пока нет",
+			"noPrescriptions": "Рецепты не найдены",
 			"noPrescriptionsDescription": "У вас пока нет рецептов",
-			"doctor": "Доктор Клаус Хайсс",
+			"doctor": "Доктор Клаус Хейсс",
 			"diagnosisTitle": "Диагноз",
-			"diagnosisDesc": "Летаю летаю летаю",
+			"diagnosisDesc": "Вы успешно отменили запись",
 			"medicine": "Парацетамол",
 			"dosageLabel": "Дозировка",
 			"startDateLabel": "Дата начала",
-			"durationLabel": "Длительность",
-			"durationValue": "недели",
+			"durationLabel": "Продолжительность",
+			"durationValue": "недель",
 			"quantity": "Количество",
-			"refills": "Повторы",
+			"refills": "Повторные выписки",
 			"regime": "Режим",
+			"new": "Новый рецепт",
+			"save_error": "Ошибка сохранения рецепта. Пожалуйста, попробуйте еще раз.",
+			"save_success": "Рецепт успешно сохранен.",
 			"prescriptionsForm": {
 				"newButton": "+ Новый рецепт",
-				"title": "Добавить лекарства",
+				"title": "Добавить рецепт",
 				"doctorNameLabel": "Имя врача",
 				"doctorNamePlaceholder": "Педро Дуарте",
 				"diagnosisLabel": "Основной диагноз",
-				"diagnosisPlaceholder": "например: Полная потеря зрения",
+				"diagnosisPlaceholder": "например, Полная потеря зрения",
 				"medicineLabel": "Лекарства",
-				"medicinePlaceholder": "например: Парацетамол",
+				"medicinePlaceholder": "например, Парацетамол",
 				"dosageLabel": "Дозировка",
 				"dosagePlaceholder": "Введите число",
-				"timeLabel": "Время приёма",
-				"startDateLabel": "Дата начала приёма лекарств",
-				"cancelButton": "Отмена",
+				"timeLabel": "Время приема",
+				"startDateLabel": "Дата начала приема лекарств",
+				"cancelButton": "Отменить",
 				"saveButton": "Сохранить изменения"
 			},
 			"errors": {
 				"consultation-date-required": "Дата консультации обязательна",
 				"diagnosis-required": "Диагноз обязателен",
-				"drug-name-required": "Название препарата обязательно",
+				"drug-name-required": "Название лекарства обязательно",
 				"dosage-required": "Дозировка обязательна",
 				"unit-required": "Единица измерения обязательна",
-				"frequency-required": "Частота приема обязательна",
+				"frequency-required": "Частота обязательна",
 				"start-date-required": "Дата начала обязательна",
-				"duration-required": "Длительность обязательна",
-				"duration-type-required": "Тип длительности обязателен",
+				"duration-required": "Продолжительность обязательна",
+				"duration-type-required": "Тип продолжительности обязателен",
 				"intake-time-required": "Добавьте хотя бы одно время приема",
 				"invalid-time-format": "Неверный формат времени",
 				"med": {
-					"name": "Введите название препарата",
-					"dosage": "Укажите дозировку",
+					"name": "Введите название лекарства",
+					"dosage": "Введите дозировку",
 					"time": "Выберите время",
 					"date": "Выберите дату"
 				},
 				"pres": {
-					"name": "Введите своё имя",
-					"diagnosis": "Напишите диагноз"
+					"name": "Введите ваше имя",
+					"diagnosis": "Введите диагноз"
 				}
 			}
-		},
-		"feedbacks": {
-			"patient_name": "Имя пациента",
-			"doctor_name": "Имя врача",
-			"rating": "Рейтинг",
-			"feedback_text": "Отзыв",
-			"created_date": "Дата создания",
-			"empty_title": "Комментарии не найдены.",
-			"empty_description": "У вас пока нет комментариев.",
-			"public_feedbacks": "Публичные отзывы"
 		},
 		"myDoctors": {
 			"no-doctors": "Врачи не найдены",
@@ -1602,6 +1672,7 @@
 			"insuranceNumberRequired": "Номер страховки обязателен",
 			"cardNameRequired": "Название карты обязательно",
 			"cardNumberInvalid": "Неверный номер карты",
+			"cardNumberRequired":"Требуется номер карты",
 			"expiryDateInvalid": "Неверный срок действия",
 			"mfoRequired": "МФО обязателен",
 			"transitAccountRequired": "Транзитный счет обязателен",
@@ -1814,188 +1885,174 @@
 		"validators": {
 			"requiredPhone": "Номер телефона не введён",
 			"requiredOtpCode": "Требуется код подтверждения"
-		}
-	},
-	"contacts-page": {
-		"breadcrumb": {
-			"home": "Главная страница",
-			"contacts": "Контакты"
 		},
-		"title": "Контакты",
-		"support-center": {
-			"title": "Центр связи",
-			"description": "Открыто ежедневно с 9:00 до 18:00. Помогает организовать и оплатить онлайн-консультации на сайте, отвечает на вопросы о лекарствах и услугах"
-		},
-		"info": {
-			"address": {
-				"title": "Адрес",
-				"value": "Узбекистан, город Ташкент, Яшнабадский район, улица Сарбон 1А. Ориентир: Гостиница GARNET"
+		"company-registration": {
+			"title": "Регистрация компании",
+			"companyType": {
+				"label": "Тип компании",
+				"placeholder": "Выберите тип компании",
+				"clinics": "Клиники",
+				"pharmacies": "Аптеки"
 			},
-			"phone": {
-				"title": "Номер телефона"
+			"companyName": {
+				"label": "Компания",
+				"placeholder": "Напишите название компании"
+			},
+			"heading": {
+				"label": "Заголовок / Слоган",
+				"placeholder": "Напишите Заголовок / Слоган"
+			},
+			"website": {
+				"label": "Адрес сайта",
+				"placeholder": "example.com"
+			},
+			"officeAddress": {
+				"label": "Адрес офиса",
+				"placeholder": "Напишите aдрес офиса"
+			},
+			"businessHours": {
+				"title": "Часы работы",
+				"from": "С",
+				"to": "До",
+				"error": "Время открытия должно быть раньше времени закрытия"
+			},
+			"phoneNumber": {
+				"label": "Номер телефона"
 			},
 			"email": {
-				"title": "Электронная почта"
+				"label": "Введите электронную почту",
+				"description": "Электронная почта будет использоваться для уведомлений и связи"
 			},
-			"working-hours": {
-				"title": "Рабочее время",
-				"value": "понедельник-пятница, 09:00-18:00"
+			"legalInfo": {
+				"title": "Юридическая информация",
+				"inn": "ИНН (Идентификационный номер налогоплательщика)",
+				"ogrn": "ОГРН (Основной государственный регистрационный номер)",
+				"legalName": "Юридическое название",
+				"placeholderLegalName": "e.g., ООО \"Название компании\"",
+				"placeholderINN": "NNNNXXXXXXXXCC",
+				"placeholderOGRN": "1147847423899"
 			},
-			"company": {
-				"title": "Информация о ООО \"UNITX\"",
-				"account": "Р/С: 20208 000 0 05400719 001",
-				"bank": "Банк: \"Milliy bank\" филиал Олмазор",
-				"mfo-inn": "МФО: 00876 ИНН: 308561903",
-				"oked": "ОКЭД: 86900"
+			"button": {
+				"UploadCer": "Загрузить сертификат",
+				"UploadLogo": "Загрузить лого"
+			},
+			"description": {
+				"label": "Описание",
+				"placeholder": "Укажите краткое описание вашей компании, продуктов и услуг"
+			},
+			"terms": {
+				"agreeStart": "Я согласен на ",
+				"agreeFinish": "обработку персональных данных"
+			},
+			"actions": {
+				"submit": "Создать профиль компании",
+				"submitting": "Создание..."
+			},
+			"messages": {
+				"success": "Профиль компании успешно создан!",
+				"error": "Не удалось создать профиль компании. Пожалуйста, попробуйте снова"
+			},
+			"error": {
+				"companyTypeRequired": "Тип компании обязателен",
+				"companyNameMin": "Название компании должно содержать минимум 2 символа",
+				"headingOptional": "Заголовок",
+				"websiteInvalid": "Пожалуйста, введите корректный URL",
+				"officeAddressMin": "Адрес офиса должен содержать минимум 5 символов",
+				"phoneInvalid": "Неверный номер телефона",
+				"emailInvalid": "Пожалуйста, введите корректный email адрес",
+				"innMin": "ИНН должен содержать минимум 10 цифр",
+				"innMax": "ИНН не должен превышать 12 цифр",
+				"ogrnMin": "ОГРН должен содержать минимум 13 цифр",
+				"legalNameMin": "Юридическое название должно содержать минимум 2 символа",
+				"descriptionMin": "Описание должно содержать минимум 20 символов",
+				"acceptTermsRequired": "Вы должны принять условия и правила"
 			}
-		}
-	},
-	"errors": {
-		"browser-check-support": {
-			"browser_not_support_media": "",
-			"browser_not_support_getUserMedia": "Ваш браузер не поддерживает доступ к камере и микрофону. Пожалуйста, используйте современный браузер.",
-			"no_audio_or_video_input_devices": "Не найдены устройства ввода аудио или видео. Пожалуйста, подключите устройство и попробуйте снова.",
-			"no_camera_or_microphone": "Не найдены камера или микрофон. Пожалуйста, подключите устройство и попробуйте снова.",
-			"permission_denied": "Доступ к камере или микрофону был отклонен. Пожалуйста, разрешите доступ и попробуйте снова.",
-			"camera_or_microphone_in_use": "Камера или микрофон уже используется другим приложением.",
-			"cannot_satisfy_video_constraints": "Не удалось удовлетворить указанные ограничения видео. Пожалуйста, измените настройки камеры и попробуйте снова.",
-			"failed_to_load_chatbot_messages": "Не удалось загрузить сообщения чат-бота.",
-			"cannot_send_message": "Не удалось отправить сообщение.",
-			"failed_to_send_message": "Ошибка отправки сообщения:",
-			"failed_to_parse_chatbot_message": "Не удалось обработать сообщение чат-бота:",
-			"failed_to_subscribe_to_chatbot_messages": "Не удалось подписаться на сообщения чат-бота:"
 		},
-		"notFound": {
-			"title": "Страница не найдена",
-			"description": "Запрашиваемая страница не существует или была перемещена.",
-			"goBack": "Назад",
-			"backToHome": "На главную"
+		"contacts-page": {
+			"breadcrumb": {
+				"home": "Главная страница",
+				"contacts": "Контакты"
+			},
+			"title": "Контакты",
+			"support-center": {
+				"title": "Центр связи",
+				"description": "Открыто ежедневно с 9:00 до 18:00. Помогает организовать и оплатить онлайн-консультации на сайте, отвечает на вопросы о лекарствах и услугах"
+			},
+			"info": {
+				"address": {
+					"title": "Адрес",
+					"value": "Узбекистан, город Ташкент, Яшнабадский район, улица Сарбон 1А. Ориентир: Гостиница GARNET"
+				},
+				"phone": {
+					"title": "Номер телефона"
+				},
+				"email": {
+					"title": "Электронная почта"
+				},
+				"working-hours": {
+					"title": "Рабочее время",
+					"value": "понедельник-пятница, 09:00-18:00"
+				},
+				"company": {
+					"title": "Информация о ООО \"UNITX\"",
+					"account": "Р/С: 20208 000 0 05400719 001",
+					"bank": "Банк: \"Milliy bank\" филиал Олмазор",
+					"mfo-inn": "МФО: 00876 ИНН: 308561903",
+					"oked": "ОКЭД: 86900"
+				}
+			}
 		},
-		"something_went_wrong": "Что-то пошло не так",
-		"unauthorized": {
-			"title": "Неавторизован",
-			"description": "У вас нет доступа к этой странице. Пожалуйста, войдите в систему.",
-			"goBack": "Назад",
-			"backToHome": "На главную"
-		},
-		"maintenance": {
-			"title": "Техническое обслуживание",
-			"description": "Сайт временно недоступен из-за технического обслуживания. Пожалуйста, зайдите позже.",
-			"learnMore": "Узнать больше",
-			"goBack": "Назад",
-			"backToHome": "На главную"
-		},
-		"general": {
-			"title": "Ошибка",
-			"description": "Произошла ошибка при загрузке страницы. Пожалуйста, попробуйте еще раз позже.",
-			"goBack": "Назад",
-			"backToHome": "На главную"
-		},
-		"forbidden": {
-			"title": "Доступ запрещен",
-			"description": "У вас нет доступа к этой странице.",
-			"goBack": "Назад",
-			"backToHome": "На главную"
-		},
-		"coming_soon": {
-			"title": "Скоро будет",
-			"description": "Эта функция скоро будет доступна.",
-			"stay-tuned": "Следите за новостями",
-			"goBack": "Назад"
-		}
-	},
-	"general-roles": {
-		"admin": "Администратор",
-		"doctor": "Доктор",
-		"patient": "Пациент",
-		"guest": "Гость",
-		"main_doctor": "Главный доктор",
-		"main_nurse": "Главный медсестра",
-		"merchant_manager": "Менеджер по продажам",
-		"accountant": "Бухгалтер",
-		"monitoring": "Мониторинг",
-		"security": "Безопасность"
-	},
-	"company-registration": {
-		"title": "Регистрация компании",
-		"companyType": {
-			"label": "Тип компании",
-			"placeholder": "Выберите тип компании",
-			"clinics": "Клиники",
-			"pharmacies": "Аптеки"
-		},
-		"companyName": {
-			"label": "Компания",
-			"placeholder": "Напишите название компании"
-		},
-		"heading": {
-			"label": "Заголовок / Слоган",
-			"placeholder": "Напишите Заголовок / Слоган"
-		},
-		"website": {
-			"label": "Адрес сайта",
-			"placeholder": "example.com"
-		},
-		"officeAddress": {
-			"label": "Адрес офиса",
-			"placeholder": "Напишите aдрес офиса"
-		},
-		"businessHours": {
-			"title": "Часы работы",
-			"from": "С",
-			"to": "До",
-			"error": "Время открытия должно быть раньше времени закрытия"
-		},
-		"phoneNumber": {
-			"label": "Номер телефона"
-		},
-		"email": {
-			"label": "Введите электронную почту",
-			"description": "Электронная почта будет использоваться для уведомлений и связи"
-		},
-		"legalInfo": {
-			"title": "Юридическая информация",
-			"inn": "ИНН (Идентификационный номер налогоплательщика)",
-			"ogrn": "ОГРН (Основной государственный регистрационный номер)",
-			"legalName": "Юридическое название",
-			"placeholderLegalName": "e.g., ООО \"Название компании\"",
-			"placeholderINN": "NNNNXXXXXXXXCC",
-			"placeholderOGRN": "1147847423899"
-		},
-		"description": {
-			"label": "Описание",
-			"placeholder": "Укажите краткое описание вашей компании, продуктов и услуг"
-		},
-		"button": {
-			"UploadCer": "Загрузить сертификат",
-			"UploadLogo": "Загрузить лого"
-		},
-		"terms": {
-			"agreeStart": "Я согласен на ",
-			"agreeFinish": "обработку персональных данных"
-		},
-		"actions": {
-			"submit": "Создать профиль компании",
-			"submitting": "Создание..."
-		},
-		"messages": {
-			"success": "Профиль компании успешно создан!",
-			"error": "Не удалось создать профиль компании. Пожалуйста, попробуйте снова"
-		},
-		"error": {
-			"companyTypeRequired": "Тип компании обязателен",
-			"companyNameMin": "Название компании должно содержать минимум 2 символа",
-			"headingOptional": "Заголовок",
-			"websiteInvalid": "Пожалуйста, введите корректный URL",
-			"officeAddressMin": "Адрес офиса должен содержать минимум 5 символов",
-			"phoneInvalid": "Неверный номер телефона",
-			"emailInvalid": "Пожалуйста, введите корректный email адрес",
-			"innMin": "ИНН должен содержать минимум 10 цифр",
-			"innMax": "ИНН не должен превышать 12 цифр",
-			"ogrnMin": "ОГРН должен содержать минимум 13 цифр",
-			"legalNameMin": "Юридическое название должно содержать минимум 2 символа",
-			"descriptionMin": "Описание должно содержать минимум 20 символов",
-			"acceptTermsRequired": "Вы должны принять условия и правила"
+		"errors": {
+			"browser-check-support": {
+				"browser_not_support_media": "Ваш браузер не поддерживает медиа-устройства.",
+				"browser_not_support_getUserMedia": "Браузер не поддерживает getUserMedia API.",
+				"no_audio_or_video_input_devices": "Не найдены устройства ввода аудио или видео.",
+				"no_camera_or_microphone": "Не найдены камера или микрофон. Пожалуйста, подключите устройство и попробуйте снова.",
+				"permission_denied": "Доступ запрещён. Пожалуйста, разрешите доступ к камере и микрофону для использования видеозвонков.",
+				"camera_or_microphone_in_use": "Камера или микрофон уже используется другим приложением.",
+				"cannot_satisfy_video_constraints": "Не удалось выполнить запрошенные ограничения видео. Пожалуйста, измените настройки камеры и попробуйте снова.",
+				"failed_to_load_chatbot_messages": "Не удалось загрузить сообщения чат-бота.",
+				"cannot_send_message": "Не удаётся отправить сообщение: не подключено или отсутствуют данные",
+				"failed_to_send_message": "Не удалось отправить сообщение:",
+				"failed_to_parse_chatbot_message": "Не удалось обработать сообщение чат-бота:",
+				"failed_to_subscribe_to_chatbot_messages": "Не удалось подписаться на сообщения чат-бота:"
+			},
+			"notFound": {
+				"title": "Страница не найдена",
+				"description": "Страница, которую вы ищете, не существует.",
+				"goBack": "Назад",
+				"backToHome": "На главную"
+			},
+			"something_went_wrong": "Что-то пошло не так",
+			"unauthorized": {
+				"title": "Неавторизованный доступ",
+				"description": "У вас нет разрешения на доступ к этой странице.",
+				"goBack": "Назад",
+				"backToHome": "На главную"
+			},
+			"maintenance": {
+				"title": "Режим обслуживания",
+				"description": "Веб-сайт находится в режиме технического обслуживания. Пожалуйста, попробуйте позже.",
+				"learnMore": "Узнать больше"
+			},
+			"general": {
+				"title": "Что-то пошло не так",
+				"description": "Что-то пошло не так. Пожалуйста, попробуйте снова или свяжитесь со службой поддержки.",
+				"goBack": "Назад",
+				"backToHome": "На главную"
+			},
+			"forbidden": {
+				"title": "Доступ запрещён",
+				"description": "У вас нет разрешения на доступ к этой странице.",
+				"goBack": "Назад",
+				"backToHome": "На главную"
+			},
+			"coming_soon": {
+				"title": "Скоро будет",
+				"description": "Эта функция скоро будет доступна.",
+				"stay-tuned": "Следите за обновлениями",
+				"goBack": "Назад"
+			}
 		}
 	}
 }

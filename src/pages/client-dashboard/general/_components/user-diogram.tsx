@@ -5,7 +5,7 @@ import BmiIcon from "@/components/icons/bmi";
 import CardiogramIcon from "@/components/icons/cardiogram";
 import RuleIcon from "@/components/icons/rule-icon";
 import ScaleIcon from "@/components/icons/scale";
-import { UserEnumMensurements } from "@/enums/user-info-meansurements";
+import { UserEnumMensurements } from "@/enums/drug-meansurements";
 
 interface UserInfo {
 	height: string; // cm

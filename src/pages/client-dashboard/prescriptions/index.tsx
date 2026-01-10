@@ -3,101 +3,314 @@ import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { FullScreenLoader } from "@/components/loader";
 import { H4 } from "@/components/typography";
+import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker/date-picker";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { PrescriptionsApi } from "@/services/prescriptions";
 import { useAuthStore } from "@/stores/auth-store";
-import { Pill } from "lucide-react";
+import type { IPrescription } from "@/types/_authenticated/patient";
+import { Filter, Pill, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import AddMedicines from "./_components/add-medicines";
-import PrescriptionsAdd from "./_components/prescriptions-add";
+import PrescriptionCard from "../patient-info/_components/prescription-card";
+import { RatePagination } from "@/components/ui/rate-pagination";
 
 const { useGetPatientPrescriptions, useGetDoctorPrescriptions } =
-	new PrescriptionsApi();
+  new PrescriptionsApi();
 
 export default function PrescriptionsPage() {
-	const { t } = useTranslation();
+  const { t } = useTranslation();
 
-	const { page, take } = usePagination();
-	const {
-		auth: { user },
-	} = useAuthStore();
+  const { page, take, setPage } = usePagination();
+  const {
+    auth: { user },
+  } = useAuthStore();
 
-	const params = {
-		page: Number(page || initialPaginationParams.page),
-		size: Number(take || initialPaginationParams.pageSize),
-	};
+  // Filter states
+  const [showFilters, setShowFilters] = useState(false);
+  const [planFilter, setPlanFilter] = useState("");
+  const [patientNameFilter, setPatientNameFilter] = useState("all");
+  const [fromDate, setFromDate] = useState<Date | undefined>(undefined);
+  const [toDate, setToDate] = useState<Date | undefined>(undefined);
 
-	const patientQuery = useGetPatientPrescriptions(params);
-	const doctorQuery = useGetDoctorPrescriptions(params);
+  const params = {
+    page: Number(page || initialPaginationParams.page),
+    offset: Number(take || initialPaginationParams.pageSize),
+  };
 
-	const isPatient = user?.role === "patient";
+  const patientQuery = useGetPatientPrescriptions(params);
+  const doctorQuery = useGetDoctorPrescriptions(params);
 
-	const { data, isLoading } = isPatient ? patientQuery : doctorQuery;
+  const isPatient = user?.role === "patient";
 
-	const prescriptions = data?.data ?? [];
+  const { data, isLoading } = isPatient ? patientQuery : doctorQuery;
+  
+  const currentPage = Math.max(1, Number(page) || 1);
 
-	if (isLoading) {
-		return <FullScreenLoader />;
-	}
+  const allPrescriptions = data?.data ?? [];
+  const totalItems = data?.totalSize || 0;
 
-	return (
-		<PageWrapper className="space-y-4 py-1">
-			<DynamicBreadcrumbs
-				items={[
-					{
-						link: location.pathname,
-						title: t("dashboard.prescriptions.title"),
-					},
-				]}
-			/>
+  // Extract unique patient names for doctor view
+  const uniquePatientNames = useMemo(() => {
+    if (isPatient) return [];
+    const names = new Set<string>();
+    allPrescriptions.forEach((prescription) => {
+      if (prescription.patientName) {
+        names.add(prescription.patientName);
+      }
+    });
+    return Array.from(names).sort();
+  }, [allPrescriptions, isPatient]);
 
-			<div className="bg-background p-4 rounded-lg space-y-4">
-				<div className="flex justify-between">
-					<H4>{t("dashboard.prescriptions.title")}</H4>
-					<PrescriptionsAdd />
-				</div>
+  // Check if there are active filters
+  const hasActiveFilters = useMemo(() => {
+    return Boolean(
+      planFilter || patientNameFilter !== "all" || fromDate || toDate,
+    );
+  }, [planFilter, patientNameFilter, fromDate, toDate]);
 
-				{prescriptions.length === 0 ? (
-					<EmptyPlaceholder>
-						<EmptyPlaceholder.Icon icon={<Pill />} />
-						<EmptyPlaceholder.Title>
-							{t("dashboard.prescriptions.noPrescriptions")}
-						</EmptyPlaceholder.Title>
+  // Apply filters to the current page's prescriptions
+  const filteredPrescriptions = useMemo(() => {
+    return allPrescriptions.filter((prescription: IPrescription) => {
+      // Filter by plan/diagnosis
+      if (
+        planFilter &&
+        !prescription.plan?.toLowerCase().includes(planFilter.toLowerCase())
+      ) {
+        return false;
+      }
 
-						<EmptyPlaceholder.Description>
-							{t("dashboard.prescriptions.noPrescriptionsDescription")}
-						</EmptyPlaceholder.Description>
-					</EmptyPlaceholder>
-				) : (
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
-						{prescriptions.map((item) => (
-							<div key={item.id} className="border rounded-lg p-3 space-y-3">
-								<div className="flex justify-between items-center">
-									<h3 className="text-lg font-semibold">{item.doctorName}</h3>
-									<AddMedicines />
-								</div>
+      // Filter by patient name (doctor only)
+      if (
+        !isPatient &&
+        patientNameFilter !== "all" &&
+        prescription.patientName !== patientNameFilter
+      ) {
+        return false;
+      }
 
-								<div className="space-y-1 flex flex-col">
-									<h2 className="text-primary text-base font-semibold">
-										{t("dashboard.prescriptions.diagnosisTitle")}
-									</h2>
-									<p className="text-sm text-gray-400">{item.plan}</p>
-								</div>
+      // Filter by date range
+      const createdDate = new Date(prescription.createdDate);
+      if (fromDate && createdDate < fromDate) {
+        return false;
+      }
+      if (toDate) {
+        const endOfDay = new Date(toDate);
+        endOfDay.setHours(23, 59, 59, 999);
+        if (createdDate > endOfDay) {
+          return false;
+        }
+      }
 
-								<div className="flex gap-2">
-									<p className="text-gray-400">
-										{t("dashboard.prescriptions.startDateLabel")}:
-									</p>
-									<p className="font-semibold">
-										{new Date(item?.createdDate).toLocaleDateString()}
-									</p>
-								</div>
-							</div>
-						))}
-					</div>
-				)}
-			</div>
-		</PageWrapper>
-	);
+      return true;
+    });
+  }, [
+    allPrescriptions,
+    planFilter,
+    patientNameFilter,
+    fromDate,
+    toDate,
+    isPatient,
+  ]);
+
+  // Calculate total for pagination
+  const paginationTotal = hasActiveFilters 
+    ? filteredPrescriptions.length 
+    : totalItems;
+
+  const clearFilters = () => {
+    setPlanFilter("");
+    setPatientNameFilter("all");
+    setFromDate(undefined);
+    setToDate(undefined);
+  };
+
+  // Reset to page 1 when filters change
+  useEffect(() => {
+    if (hasActiveFilters && currentPage !== 1) {
+      setPage("1");
+    }
+  }, [
+    planFilter,
+    patientNameFilter,
+    fromDate,
+    toDate,
+    currentPage,
+    setPage,
+    hasActiveFilters,
+  ]);
+
+  if (isLoading) {
+    return <FullScreenLoader />;
+  }
+  
+  return (
+    <PageWrapper className="space-y-4 py-1">
+      <DynamicBreadcrumbs
+        items={[
+          {
+            link: location.pathname,
+            title: t("dashboard.prescriptions.title"),
+          },
+        ]}
+      />
+
+      <div className="bg-background p-4 rounded-lg space-y-4">
+        <div className="flex justify-between items-center">
+          <H4>{t("dashboard.prescriptions.title")}</H4>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowFilters(!showFilters)}
+              className="flex items-center gap-2"
+            >
+              <Filter className="w-4 h-4" />
+              {t("common.filters")}
+              {hasActiveFilters && (
+                <span className="ml-1 px-1.5 py-0.5 text-xs bg-primary text-white rounded-full">
+                  {
+                    [planFilter, patientNameFilter !== "all", fromDate, toDate].filter(
+                      Boolean,
+                    ).length
+                  }
+                </span>
+              )}
+            </Button>
+          </div>
+        </div>
+
+        {/* Filters Panel */}
+        {showFilters && (
+          <div className="p-4 border rounded-lg space-y-4 bg-muted/30">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Plan/Diagnosis Filter */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium">
+                  {t("dashboard.prescriptions.diagnosisTitle")}
+                </label>
+                <Input
+                  placeholder={t("dashboard.prescriptions.search")}
+                  value={planFilter}
+                  onChange={(e) => setPlanFilter(e.target.value)}
+                  className="w-full"
+                />
+              </div>
+
+              {/* Patient Name Filter (Doctor only) */}
+              {!isPatient && (
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">
+                    {t("dashboard.myPatients.patientName")}
+                  </label>
+                  <Select value={patientNameFilter} onValueChange={setPatientNameFilter}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder={t("common.all")} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">{t("common.all")}</SelectItem>
+                      {uniquePatientNames.map((name) => (
+                        <SelectItem key={name} value={name}>
+                          {name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+
+              {/* From Date Filter */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t("common.from")}</label>
+                <DatePicker
+                  selected={fromDate}
+                  onSelect={setFromDate}
+                  placeholderText={t("common.selectDate")}
+                  className="w-full"
+                />
+              </div>
+
+              {/* To Date Filter */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium">{t("common.to")}</label>
+                <DatePicker
+                  selected={toDate}
+                  onSelect={setToDate}
+                  placeholderText={t("common.selectDate")}
+                  className="w-full"
+                  calendarDisabled={fromDate ? { before: fromDate } : undefined}
+                />
+              </div>
+            </div>
+
+            {/* Clear Filters Button */}
+            {hasActiveFilters && (
+              <div className="flex justify-end">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={clearFilters}
+                  className="flex items-center gap-2"
+                >
+                  <X className="w-4 h-4" />
+                  {t("common.clear")}
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Results */}
+        {filteredPrescriptions.length === 0 ? (
+          <EmptyPlaceholder>
+            <EmptyPlaceholder.Icon icon={<Pill />} />
+            <EmptyPlaceholder.Title>
+              {hasActiveFilters
+                ? t("common.noResultsFound")
+                : t("dashboard.prescriptions.noPrescriptions")}
+            </EmptyPlaceholder.Title>
+
+            <EmptyPlaceholder.Description>
+              {hasActiveFilters
+                ? t("common.tryAdjustingFilters")
+                : t("dashboard.prescriptions.noPrescriptionsDescription")}
+            </EmptyPlaceholder.Description>
+          </EmptyPlaceholder>
+        ) : (
+          <>
+            <div className="text-sm text-muted-foreground">
+              {hasActiveFilters ? (
+                <div>
+                  {t("common.total")} {filteredPrescriptions.length}
+                </div>
+              ) : (
+                <div>
+                  {t("common.total")} {totalItems}
+                </div>
+              )}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+              {filteredPrescriptions.map((prescription) => (
+                <PrescriptionCard
+                  key={prescription.id}
+                  prescription={prescription}
+                  patientName={prescription.patientName}
+                />
+              ))}
+            </div>
+            {paginationTotal > 0 && <RatePagination total={paginationTotal} />}
+          </>
+        )}
+      </div>
+    </PageWrapper>
+  );
 }
