@@ -1,11 +1,9 @@
-import { formatDistance } from "date-fns";
+import { Card } from "@/components";
+import type { IAppointment } from "@/types/_authenticated/appointment";
 import { Phone, Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
-import { Card } from "@/components";
-import { useLocale } from "@/hooks/use-locale";
-import type { IAppointment } from "@/types/_authenticated/appointment";
 
 interface AppointmentCardProps {
 	appointment: IAppointment;
@@ -21,8 +19,6 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 	onClick = () => {},
 }) => {
 	const { t } = useTranslation();
-	const { currentLocale } = useLocale();
-	console.log(appointment);
 
 	return (
 		<Card
@@ -76,10 +72,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
 						<div className="space-y-1">
 							<div className="text-xs font-semibold text-gray-600 pl-5 dark:text-gray-400">
 								{appointment.date && !Number.isNaN(new Date(appointment.date).getTime())
-									? formatDistance(new Date(appointment.date), new Date(), {
-											addSuffix: true,
-											locale: currentLocale,
-										})
+									? appointment?.date
 									: "-"}
 							</div>
 						</div>

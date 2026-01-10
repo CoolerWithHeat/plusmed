@@ -58,7 +58,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 		resolver: zodResolver(createCardFormSchema(t)),
 		defaultValues: {
 			cardName: "",
-			cardNumber: undefined,
+			cardNumber: "",
 			expiryDate: "",
 			mfo: "",
 			transitAccount: "",

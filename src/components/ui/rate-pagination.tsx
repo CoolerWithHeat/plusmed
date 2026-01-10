@@ -92,7 +92,6 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 
 	if (total <= 10) return null;
 
-	console.log(take, initialPaginationParams.pageSize, "--- pagination ");
 
 	return (
 		<div className="flex flex-col items-center justify-between gap-4 sm:flex-row py-2">

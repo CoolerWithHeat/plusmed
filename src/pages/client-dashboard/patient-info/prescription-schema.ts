@@ -43,7 +43,7 @@ export function prescriptionSchema(t: TFunction) {
 			.refine(
 				(value) => {
 					const num = Number.parseInt(value, 10);
-					return !isNaN(num) && num >= 0 && num <= 30;
+					return !Number.isNaN(num) && num >= 0 && num <= 30;
 				},
 				{
 					message: t("dashboard.prescriptions.errors.duration-range", {

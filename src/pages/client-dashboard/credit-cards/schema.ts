@@ -8,7 +8,10 @@ export const createCardFormSchema = (t: TFunction) =>
 				.string()
 				.min(1, t("creditCards.errors.cardNameRequired"))
 				.max(20),
-			cardNumber: z.string().length(16, t("creditCards.errors.cardNumberInvalid")),
+			cardNumber: z
+				.string()
+				.nonempty(t("creditCards.errors.cardNumberRequired"))
+				.length(16, t("creditCards.errors.cardNumberInvalid")),
 			expiryDate: z.string().length(5, t("creditCards.errors.expiryDateInvalid")),
 			mfo: z.string().min(1, t("creditCards.errors.mfoRequired")),
 			transitAccount: z.string().optional(),

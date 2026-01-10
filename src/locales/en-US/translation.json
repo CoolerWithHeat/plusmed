@@ -3,7 +3,6 @@
 		"title": "Sign out",
 		"description": "Are you sure you want to sign out? You will need to sign in again to access your account."
 	},
-
 	"call": {
 		"startCall": "Start Call",
 		"video-call": "Video Call",
@@ -19,7 +18,6 @@
 		"dragHeaderToMove": "Drag the header to move this window",
 		"clickXButtonToCancelCall": "Click red button to cancel the call"
 	},
-
 	"time-slot-management": {
 		"title": "Manage Time Slots",
 		"doctor": "Doctor",
@@ -73,7 +71,6 @@
 			"sms-notification": "We will inform you of the result of your request via SMS"
 		}
 	},
-
 	"share": {
 		"title": "Share App",
 		"description": "Share this app with your friends and colleagues",
@@ -123,7 +120,6 @@
 			"copyFailed": "Failed to copy to clipboard"
 		}
 	},
-
 	"navigationLinks": {
 		"home": "Home",
 		"doctors": "Doctors",
@@ -150,126 +146,6 @@
 		"home": "Home",
 		"symptoms": "Symptoms",
 		"treatments": "Treatments"
-	},
-
-	"general-roles": {
-		"admin": "Admin",
-		"doctor": "Doctor",
-		"patient": "Patient",
-		"guest": "Guest",
-		"main_doctor": "Main Doctor",
-		"main_nurse": "Main Nurse",
-		"merchant_manager": "Merchant Manager",
-		"accountant": "Accountant",
-		"monitoring": "Monitoring",
-		"security": "Security"
-	},
-
-	"common": {
-		"clear": "Clear",
-		"no-results": "No results found",
-		"currency": "UZS",
-		"actions": "Actions",
-		"loading": "Loading...",
-		"patient-not-found": "Patient not found",
-		"cancel": "Cancel",
-		"delete": "Delete",
-		"back": "Back",
-		"unknown-doctor": "Unknown Doctor",
-		"continue": "Continue",
-		"confirm": "Confirm",
-		"close": "Close",
-		"ok": "Ok",
-		"age": "age",
-		"signOut": "Sign out",
-		"user": "User",
-		"copied": "Copied to clipboard",
-		"processing": "Processing...",
-		"yes": "Yes",
-		"no": "No",
-		"openMenu": "Open menu",
-		"navigationMenu": "Navigation menu",
-		"navigationDescription": "You can navigate here by clicking on the links",
-		"more": "More",
-		"no-additional-notes": "Additional note if any",
-		"dataTable": {
-			"selected": "selected",
-			"clearSelection": "Clear selection",
-			"bulkActionsAvailable": "Bulk actions toolbar is available",
-			"asc": "Asc",
-			"desc": "Desc",
-			"hide": "Hide",
-			"noResults": "No results found.",
-			"clearFilters": "Clear filters",
-			"page": "Page",
-			"of": "of",
-			"rowsPerPage": "Rows per page",
-			"goToFirstPage": "Go to first page",
-			"goToPreviousPage": "Go to previous page",
-			"goToPage": "Go to page",
-			"goToNextPage": "Go to next page",
-			"goToLastPage": "Go to last page",
-			"filter": "Filter...",
-			"reset": "Reset",
-			"view": "View",
-			"toggleColumns": "Toggle columns"
-		},
-		"search": {
-			"clearSearch": "Clear Search",
-			"clinicPlaceholder": "Search..."
-		},
-		"months": {
-			"jan": "Jan",
-			"feb": "Feb",
-			"mar": "Mar",
-			"apr": "Apr",
-			"may": "May",
-			"jun": "Jun",
-			"jul": "Jul",
-			"aug": "Aug",
-			"sep": "Sep",
-			"oct": "Oct",
-			"nov": "Nov",
-			"dec": "Dec"
-		},
-		"days": {
-			"sun": "Sun",
-			"mon": "Mon",
-			"tue": "Tue",
-			"wed": "Wed",
-			"thu": "Thu",
-			"fri": "Fri",
-			"sat": "Sat"
-		},
-		"filter": {
-			"filterDrawerTitle": "Filters",
-			"specialistsRefiner": "Specialists refiner drawer",
-			"byRating": "By rating",
-			"byPrice": "By price",
-			"byExperience": "Experience",
-			"selectExperience": "Select experience",
-			"byReview": "By review",
-			"consultationPrice": "Consultation Price (1 min / UZS)",
-			"consultationType": "Consultation type",
-			"offline": "Offline",
-			"online": "Online",
-			"doctorRating": "Doctor rating",
-			"clearAll": "Clear all",
-			"clearSelection": "Clear selection",
-			"apply": "Apply",
-			"noYetExprience": "No yet experience"
-		},
-		"year": "year",
-		"empty-clinics": {
-			"title": "No clinics found",
-			"description": "There are currently no clinics matching your search. Please try again later."
-		},
-		"emptyStates": {
-			"news": {
-				"title": "No news available",
-				"description": "There are currently no news articles to display. Please check back later."
-			}
-		}
 	},
 	"chatAssistant": {
 		"title": "Plusmed assistant",
@@ -407,6 +283,18 @@
 		"ratingView": "Raiting View",
 		"default": "Default"
 	},
+	"general-roles": {
+		"admin": "Admin",
+		"doctor": "Doctor",
+		"patient": "Patient",
+		"guest": "Guest",
+		"main_doctor": "Main Doctor",
+		"main_nurse": "Main Nurse",
+		"merchant_manager": "Merchant Manager",
+		"accountant": "Accountant",
+		"monitoring": "Monitoring",
+		"security": "Security"
+	},
 	"tasks": {
 		"updateStatus": "Update status",
 		"updatePriority": "Update priority",
@@ -464,6 +352,126 @@
 		"login": "Log In",
 		"sign-up": "Sign up"
 	},
+	"common": {
+		"total": "Total:",
+		"noResultsFound": "No results found",
+		"tryAdjustingFilters": "Try adjusting filters",
+		"selectDate": "Select date",
+		"from": "From",
+		"to": "To",
+		"all": "All",
+		"filters": "Filters",
+		"edit": "Edit",
+		"save-changes": "Save changes",
+		"show-more": "Show more",
+		"clear": "Clear",
+		"no-results": "No results found",
+		"currency": "UZS",
+		"loading": "Loading...",
+		"unknown-doctor": "Unknown doctor",
+		"patient-not-found": "Patient not found",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"back": "Back",
+		"continue": "Continue",
+		"confirm": "Confirm",
+		"close": "Close",
+		"ok": "OK",
+		"signOut": "Sign out",
+		"user": "User",
+		"leader": "Leader",
+		"actions": "Actions",
+		"age": "age",
+		"copied": "Copied to clipboard",
+		"processing": "Processing...",
+		"yes": "Yes",
+		"no": "No",
+		"openMenu": "Open menu",
+		"navigationMenu": "Navigation menu",
+		"navigationDescription": "You can navigate here by clicking on the links",
+		"more": "More",
+		"no-additional-notes": "Additional note if any",
+		"please-select-another-date": "Please select another date",
+		"dataTable": {
+			"selected": "selected",
+			"clearSelection": "Clear selection",
+			"bulkActionsAvailable": "Bulk actions toolbar is available",
+			"asc": "Ascending",
+			"desc": "Descending",
+			"hide": "Hide",
+			"noResults": "No results found.",
+			"clearFilters": "Clear filters",
+			"page": "Page",
+			"of": "of",
+			"rowsPerPage": "Rows per page",
+			"goToFirstPage": "Go to first page",
+			"goToPreviousPage": "Go to previous page",
+			"goToPage": "Go to page",
+			"goToNextPage": "Go to next page",
+			"goToLastPage": "Go to last page",
+			"filter": "Filter...",
+			"reset": "Reset",
+			"view": "View",
+			"toggleColumns": "Toggle columns"
+		},
+		"months": {
+			"jan": "Jan",
+			"feb": "Feb",
+			"mar": "Mar",
+			"apr": "Apr",
+			"may": "May",
+			"jun": "Jun",
+			"jul": "Jul",
+			"aug": "Aug",
+			"sep": "Sep",
+			"oct": "Oct",
+			"nov": "Nov",
+			"dec": "Dec"
+		},
+		"days": {
+			"sun": "Sun",
+			"mon": "Mon",
+			"tue": "Tue",
+			"wed": "Wed",
+			"thu": "Thu",
+			"fri": "Fri",
+			"sat": "Sat"
+		},
+		"search": {
+			"clinicPlaceholder": "Search...",
+			"clearSearch": "Clear search"
+		},
+		"filter": {
+			"filterDrawerTitle": "Filters",
+			"specialistsRefiner": "Specialists filter",
+			"byRating": "By rating",
+			"byPrice": "By price",
+			"byExperience": "Experience",
+			"selectExperience": "Select experience",
+			"SelectExperience": "Select experience",
+			"byReview": "By review",
+			"consultationPrice": "Consultation price (1 minute / UZS)",
+			"consultationType": "Consultation type",
+			"offline": "Offline",
+			"online": "Online",
+			"doctorRating": "Doctor rating",
+			"clearAll": "Clear all",
+			"clearSelection": "Clear selection",
+			"apply": "Apply",
+			"noYetExprience": "No experience yet"
+		},
+		"empty-clinics": {
+			"title": "No clinics found",
+			"description": "There are currently no clinics matching your search. Please try again later."
+		},
+		"year": "year",
+		"emptyStates": {
+			"news": {
+				"title": "No news available",
+				"description": "There are currently no news articles to display. Please check back later."
+			}
+		}
+	},
 	"layout": {
 		"footer": {
 			"technical-support": "Technical Support",
@@ -494,6 +502,9 @@
 		}
 	},
 	"landing-parts": {
+		"clinics": {
+			"title": "All Clinics"
+		},
 		"hero": {
 			"title": "Modern Medicine in Your Hands",
 			"description": "Connect directly with specialists via online video calls. Communicate face to face just like a traditional appointment.",
@@ -589,6 +600,10 @@
 			"phone-number": "Phone Number"
 		},
 		"doctor-profile": {
+			"no-card-selected": "Please select a payment card",
+			"no-tariff-selected": "Please select a consultation plan",
+			"booking-success": "Successfully booked an appointment!",
+			"booking-error": "Error booking appointment. Please try again.",
 			"male": "Male",
 			"female": "Female",
 			"specialization": "Specialization:",
@@ -1260,9 +1275,6 @@
 				},
 				"submit": "Update preferences"
 			},
-			"messages": {
-				"conversations": "Conversations"
-			},
 			"account": {
 				"title": "Account",
 				"desc": "Update your account settings. Set your preferred language and timezone.",
@@ -1293,7 +1305,24 @@
 					"bloodPressurePlaceholder": "56",
 					"saveButton": "Save"
 				}
+			},
+			"messages": {
+				"conversations": "Conversations"
+			},
+			"gender": {
+				"man": "Male",
+				"women": "Woman"
 			}
+		},
+		"feedbacks": {
+			"patient_name": "Patient Name",
+			"doctor_name": "Doctor Name",
+			"rating": "Rating",
+			"feedback_text": "Feedback",
+			"created_date": "Created Date",
+			"empty_title": "No comments found.",
+			"empty_description": "You don't have any comments yet.",
+			"public_feedbacks": "Public Feedbacks"
 		},
 		"paymentHistory": {
 			"patient": "Patient",
@@ -1315,7 +1344,11 @@
 			"allTypes": "All types",
 			"allStatuses": "All statuses",
 			"deposit": "Deposit",
+			"withdrawalType": "Withdrawal",
 			"payment": "Payment",
+			"success": "Successful",
+			"pending": "Pending",
+			"failed": "Failed",
 			"events": {
 				"REFUND": "Refund",
 				"PAYMENT": "Payment",
@@ -1355,6 +1388,7 @@
 			}
 		},
 		"myPatients": {
+			"patientName":"Patient Name",
 			"patient": "Patient",
 			"age": "Age",
 			"phone": "Phone",
@@ -1391,6 +1425,36 @@
 			}
 		},
 		"prescriptions": {
+			"edit-drug": "Tahrirlash",
+			"search": "Qidirish...",
+			"updated-success": "Retsep muvaffaqiyatli yangilandi!",
+			"edit-prescription": "Retsepni o'zgartirish",
+			"full-prescription": "Retsep tafsilotlari",
+			"added_duplicate": "Bu dori allaqachon qo'shilgan",
+			"added_success": "Dori muvaffaqiyatli qo'shildi!",
+			"add-drug": "Dori Qo'shish",
+			"added-drugs": "Qo'shilgan Dorilar",
+			"add-at-least-one-drug": "Kamida bitta dori qo'shing",
+			"no-medications": "dori-darmon qo'shilmagan",
+			"no-medications-desc": "Ushbu retseptga hech qanday dori qo'shilmagan",
+			"duration-help": "maksimal 30 kun",
+			"times-per-day": "Kunlik Chastota",
+			"date": "Sana",
+			"times": "marta",
+			"complaint": "shikoyat",
+			"selected-appointment": "Tanlangan Uchrashuv",
+			"appointments": "Uchrashuvlar",
+			"rejected": "Rad etilgan",
+			"cancelled": "Bekor qilingan",
+			"completed": "Tugallangan",
+			"pending": "Kutilmoqda",
+			"unknown": "Noma'lum",
+			"approved": "Tasdiqlangan",
+			"select-appointment-message": "Retsept yaratish uchun uchrashuvni tanlang:",
+			"no-appointments": "Qabullar topilmadi",
+			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi",
+			"type": "Turi:",
+			"choose-appointment": "Uchrashuvni Tanlang",
 			"morning": "Morning",
 			"afternoon": "Afternoon",
 			"evening": "Evening",
@@ -1491,16 +1555,6 @@
 				}
 			}
 		},
-		"feedbacks": {
-			"patient_name": "Patient Name",
-			"doctor_name": "Doctor Name",
-			"rating": "Rating",
-			"feedback_text": "Feedback",
-			"created_date": "Created Date",
-			"empty_title": "No comments found.",
-			"empty_description": "You don't have any comments yet.",
-			"public_feedbacks": "Public Feedbacks"
-		},
 		"myDoctors": {
 			"no-doctors": "No doctors found",
 			"no-doctors-description": "You don't have any doctors yet or no doctors match your search criteria"
@@ -1511,6 +1565,7 @@
 			"addDocument": "Add Document",
 			"onlyDocumentAcceptFilesCanUpload": "Only images and PDF files accepted",
 			"title": "My Documents",
+			"add":"Add",
 			"reset": "Reset",
 			"document": "Document",
 			"documentName_column": "Document Name",
@@ -1578,6 +1633,7 @@
 			"insuranceNumberRequired": "Insurance number is required",
 			"cardNameRequired": "Card name is required",
 			"cardNumberInvalid": "Invalid card number",
+			"cardNumberRequired":"Card number is required",
 			"expiryDateInvalid": "Invalid expiry date",
 			"mfoRequired": "MFO is required",
 			"transitAccountRequired": "Transit account is required",
@@ -1736,9 +1792,6 @@
 			"require_otp": "Verification code is required",
 			"otp_min_length": "Verification code must be at least 4 characters"
 		},
-		"validators": {
-			"requiredPhone": "Phone number not entered"
-		},
 		"changePassword": {
 			"changePassword": "Change Password",
 			"cancel": "Cancel",
@@ -1757,7 +1810,6 @@
 			"strength": "Strength",
 			"matches": "matches",
 			"doesNotMatch": "does not match",
-
 			"newPassword": "New Password",
 			"confirmPassword": "Confirm New Password",
 			"verificationOTP": "Verification OTP",
@@ -1765,7 +1817,6 @@
 			"otpSent": "OTP Sent",
 			"otpInstructions": "A 6-digit OTP will be sent to your registered email. Valid for 2 minutes.",
 			"expiresIn": "Expires in",
-
 			"validation": {
 				"passwordRequired": "Password is required",
 				"passwordMinLength": "Password must be at least {{min}} characters",
@@ -1779,7 +1830,6 @@
 				"otpRequired": "OTP is required",
 				"otpLength": "OTP must be {{length}} digits"
 			},
-
 			"messages": {
 				"passwordChanged": "Password changed successfully!",
 				"otpGenerated": "Your OTP is {{otp}} (valid for 2 minutes)",
@@ -1788,11 +1838,14 @@
 				"passwordsMatch": "Passwords match",
 				"passwordsDoNotMatch": "Passwords do not match"
 			},
-
 			"dialog": {
 				"title": "Change Password",
 				"description": "Update your password. An OTP will be sent to your registered email."
 			}
+		},
+		"validators": {
+			"requiredPhone": "Phone number not entered",
+			"requiredOtpCode":"Verification code is required"
 		},
 		"company-registration": {
 			"title": "Company Registration",

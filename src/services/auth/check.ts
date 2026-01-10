@@ -35,13 +35,13 @@ export class AuthCheck {
 		return data;
 	}
 
-	public useGetDoctorProfile() {
+	public useGetDoctorProfile(isDoctor: boolean) {
 		return useQuery<ApiResponse<Doctor>>({
 			queryKey: ["doctor-profile"],
 			queryFn: () => AuthCheck.getDoctorProfile(),
-			enabled: false,
 			staleTime: 1000 * 60 * 60,
 			gcTime: 1000 * 60 * 60,
+			enabled: isDoctor
 		});
 	}
 

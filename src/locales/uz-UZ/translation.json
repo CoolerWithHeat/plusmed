@@ -353,10 +353,20 @@
 		"sign-up": "Roʻyxatdan oʻtish"
 	},
 	"common": {
+		"total":"Jami:",
+		"noResultsFound":"Natija topilmadi",
+		"tryAdjustingFilters":"Boshqa filter bilan urinib ko‘ring",
+		"selectDate":"Sanani tanlang",
+		"from":"Dan",
+		"to":"Gacha",
+		"all":"Barchasi",
+		"filters":"Filterlar",
+		"edit":"Tahrirlash",
 		"save-changes": "O'zgarishlarni saqlash",
 		"show-more": "Ko'proq ko'rsatish",
 		"clear": "Tozalash",
 		"no-results": "Natija topilmadi",
+		"currency": "UZS",
 		"loading": "Yuklanmoqda...",
 		"unknown-doctor": "Noma'lum shifokor",
 		"patient-not-found": "Bemor topilmadi",
@@ -1139,6 +1149,7 @@
 			"loading": "Yuklanmoqda..."
 		}
 	},
+
 	"dashboard": {
 		"schedule-appointment": "Qabulga yozilish",
 		"region": "Hudud",
@@ -1151,9 +1162,13 @@
 			"blood-pressure": "Qon bosimi",
 			"balans": "Balans",
 			"recharge": "Hisobni to‘ldirish",
-			"quick": "Tezkor o‘tish",
+			"quick": "Tezkor o'tish",
 			"doctors": "Mening shifokorlarim",
 			"leader_doctors": "Yetakchi shifokorlar",
+			"available_doctors": "Mavjud shifokorlar",
+			"no_doctors_available": "Mavjud shifokorlar yo'q",
+			"try_different_date": "Iltimos, boshqa sanani tanlashga harakat qiling",
+			"from": "Dan",
 			"bmi": {
 				"underweight": "Ortiqcha yengil",
 				"normal": "Normal",
@@ -1254,8 +1269,9 @@
 				"theme": {
 					"label": "Mavzu",
 					"description": "Boshqaruv paneli uchun mavzuni tanlang.",
-					"light": "Yorug‘",
-					"dark": "Qorong‘i"
+					"light": "Yorug'",
+					"dark": "Qorong'i",
+					"system": "Tizim"
 				},
 				"submit": "Sozlamalarni yangilash"
 			},
@@ -1372,6 +1388,7 @@
 			}
 		},
 		"myPatients": {
+			"patientName":"Bemor ismi",
 			"patient": "Bemor",
 			"age": "Yosh",
 			"phone": "Telefon",
@@ -1402,49 +1419,15 @@
 				"WAITING": "Kutish",
 				"REJECTED": "Rad etilgan",
 				"CANCELLED": "Bekor qilingan",
-				"IN_PROGRESS": "Jarayonda"
+				"IN_PROGRESS": "Jarayonda",
+				"EXPIRED": "Muddati o'tgan",
+				"MISSED": "O'tkazib yuborilgan"
 			}
 		},
-		"myDoctors": {
-			"no-doctors": "Shifokorlar topilmadi",
-			"no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi"
-		},
-		"myDocuments": {
-			"documentName": "Hujjat nomi",
-			"enter_document_name": "Hujjat nomini kiriting",
-			"addDocument": "Hujjat qo'shish",
-			"onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
-			"title": "Mening hujjatlarim",
-			"add": "Qo'shish",
-			"reset": "Tozalash",
-			"document": "Hujjat",
-			"documentName_column": "Hujjat nomi",
-			"documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
-			"documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
-			"fileAccepted": "Fayl muvaffaqiyatli olindi.",
-			"fileError": "Fayl olishda xatolik yuz berdi.",
-			"documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
-			"doctorNotFound": "Shifokor topilmadi",
-			"confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
-			"confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
-		},
-		"messages": {
-			"conversations": "Suhbatlar",
-			"searchPlaceholder": "Xabarlarni qidirish...",
-			"noConversations": "Hali suhbatlar yo'q",
-			"typeMessage": "Xabar yozing...",
-			"all": "Barchasi",
-			"unread": "O'qilmaganlar",
-			"send": "Yuborish",
-			"no_conversations": "Suhbatlar mavjud emas"
-		},
-		"visits": {
-			"title": "Tashriflar",
-			"noVisits": "Hali tashriflar yo'q",
-			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
-		},
 		"prescriptions": {
-			"updated-successfully":"Retsep muvaffaqiyatli yangilandi!",
+			"edit-drug":"Tahrirlash",
+			"search":"Qidirish...",
+			"updated-success":"Retsep muvaffaqiyatli yangilandi!",
 			"edit-prescription": "Retsepni o'zgartirish",
 			"full-prescription": "Retsep tafsilotlari",
 			"added_duplicate": "Bu dori allaqachon qo'shilgan",
@@ -1571,6 +1554,44 @@
 					"diagnosis": "Diagnostikani kiriting"
 				}
 			}
+		},
+		"myDoctors": {
+			"no-doctors": "Shifokorlar topilmadi",
+			"no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi"
+		},
+		"myDocuments": {
+			"documentName": "Hujjat nomi",
+			"enter_document_name": "Hujjat nomini kiriting",
+			"addDocument": "Hujjat qo'shish",
+			"onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
+			"title": "Mening hujjatlarim",
+			"add": "Qo'shish",
+			"reset": "Tozalash",
+			"document": "Hujjat",
+			"documentName_column": "Hujjat nomi",
+			"documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
+			"documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+			"fileAccepted": "Fayl muvaffaqiyatli olindi.",
+			"fileError": "Fayl olishda xatolik yuz berdi.",
+			"documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
+			"doctorNotFound": "Shifokor topilmadi",
+			"confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
+			"confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
+		},
+		"messages": {
+			"conversations": "Suhbatlar",
+			"searchPlaceholder": "Xabarlarni qidirish...",
+			"noConversations": "Hali suhbatlar yo'q",
+			"typeMessage": "Xabar yozing...",
+			"all": "Barchasi",
+			"unread": "O'qilmaganlar",
+			"send": "Yuborish",
+			"no_conversations": "Suhbatlar mavjud emas"
+		},
+		"visits": {
+			"title": "Tashriflar",
+			"noVisits": "Hali tashriflar yo'q",
+			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
 		}
 	},
 	"creditCards": {
@@ -1611,6 +1632,7 @@
 		"errors": {
 			"insuranceNumberRequired": "Sug'urta raqami kiritilishi shart",
 			"cardNameRequired": "Karta nomi kiritilishi shart",
+			"cardNumberRequired": "Karta raqami kiritilishi shart",
 			"cardNumberInvalid": "Karta raqami noto'g'ri",
 			"expiryDateInvalid": "Yaroqlilik muddati noto'g'ri",
 			"mfoRequired": "MFO kiritilishi shart",
@@ -1688,88 +1710,6 @@
 		},
 		"success": {
 			"initiated": "To'lov muvaffaqiyatli boshlandi"
-		}
-	},
-	"company-registration": {
-		"title": "Kompaniyani ro‘yxatdan o‘tkazish",
-		"companyType": {
-			"label": "Kompaniya turini tanlang",
-			"placeholder": "Kompaniya turini tanlang",
-			"clinics": "Klinikalar",
-			"pharmacies": "Dorixonalar"
-		},
-		"companyName": {
-			"label": "Kompaniya ",
-			"placeholder": "Kompaniya nomi"
-		},
-		"heading": {
-			"label": "Sarlavha / Shior",
-			"placeholder": "Sarlavha / Shior yozing"
-		},
-		"website": {
-			"label": "Veb-sayt manzili",
-			"placeholder": "example.com"
-		},
-		"officeAddress": {
-			"label": "Ofis manzili",
-			"placeholder": "Ofis manzilini yozing "
-		},
-		"businessHours": {
-			"title": "Ish vaqti",
-			"from": "Dan",
-			"to": "Gacha",
-			"error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
-		},
-		"phoneNumber": {
-			"label": "Telefon raqami"
-		},
-		"email": {
-			"label": "Elektron pochtani kiriting",
-			"description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
-		},
-		"legalInfo": {
-			"title": "Yuridik ma’lumotlar",
-			"inn": "INN (Soliq identifikatsiya raqami)",
-			"ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
-			"legalName": "Yuridik nomi",
-			"placeholderLegalName": "e.g., ООО \"Companya nomi\"",
-			"placeholderINN": "NNNNXXXXXXXXCC",
-			"placeholderOGRN": "1147847423899"
-		},
-		"button": {
-			"UploadCer": "Sertifikatlarni yuklash",
-			"UploadLogo": "Logotip yuklash"
-		},
-		"description": {
-			"label": "Tavsif",
-			"placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
-		},
-		"terms": {
-			"agreeStart": "Shaxsiy ma’lumotlarni ",
-			"agreeFinish": "qayta ishlatishga roziman"
-		},
-		"actions": {
-			"submit": "Kompaniya profilini yaratish",
-			"submitting": "Yaratilmoqda..."
-		},
-		"messages": {
-			"success": "Kompaniya profili muvaffaqiyatli yaratildi!",
-			"error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
-		},
-		"error": {
-			"companyTypeRequired": "Kompaniya turi majburiy",
-			"companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo‘lishi kerak",
-			"headingOptional": "Sarlavha",
-			"websiteInvalid": "Iltimos, to‘g‘ri URL kiriting",
-			"officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo‘lishi kerak",
-			"phoneInvalid": "Telefon raqam noto‘g‘ri",
-			"emailInvalid": "Iltimos, to‘g‘ri email manzil kiriting",
-			"innMin": "INN kamida 10 ta raqamdan iborat bo‘lishi kerak",
-			"innMax": "INN 12 ta raqamdan oshmasligi kerak",
-			"ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo‘lishi kerak",
-			"legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo‘lishi kerak",
-			"descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo‘lishi kerak",
-			"acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
 		}
 	},
 	"auth": {
@@ -1906,92 +1846,174 @@
 		"validators": {
 			"requiredPhone": "Telefon raqam kiritilmagan.",
 			"requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
-		}
-	},
-	"contacts-page": {
-		"breadcrumb": {
-			"home": "Bosh sahifa",
-			"contacts": "Aloqa"
 		},
-		"title": "Aloqa",
-		"support-center": {
-			"title": "Aloqa markazi",
-			"description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
-		},
-		"info": {
-			"address": {
-				"title": "Manzil",
-				"value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+		"company-registration": {
+			"title": "Kompaniyani ro'yxatdan o'tkazish",
+			"companyType": {
+				"label": "Kompaniya turini tanlang",
+				"placeholder": "Kompaniya turini tanlang",
+				"clinics": "Klinikalar",
+				"pharmacies": "Dorixonalar"
 			},
-			"phone": {
-				"title": "Telefon raqam"
+			"companyName": {
+				"label": "Kompaniya",
+				"placeholder": "Kompaniya nomi"
+			},
+			"heading": {
+				"label": "Sarlavha / Shior",
+				"placeholder": "Sarlavha / Shior yozing"
+			},
+			"website": {
+				"label": "Veb-sayt manzili",
+				"placeholder": "example.com"
+			},
+			"officeAddress": {
+				"label": "Ofis manzili",
+				"placeholder": "Ofis manzilini yozing"
+			},
+			"businessHours": {
+				"title": "Ish vaqti",
+				"from": "Dan",
+				"to": "Gacha",
+				"error": "Ochilish vaqti yopilish vaqtidan oldin bo'lishi kerak"
+			},
+			"phoneNumber": {
+				"label": "Telefon raqami"
 			},
 			"email": {
-				"title": "Elektron pochta"
+				"label": "Elektron pochtani kiriting",
+				"description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
 			},
-			"working-hours": {
-				"title": "Ish vaqti",
-				"value": "Dushanba-Juma, 09:00-18:00"
+			"legalInfo": {
+				"title": "Yuridik ma'lumotlar",
+				"inn": "INN (Soliq identifikatsiya raqami)",
+				"ogrn": "OGRN (Davlat ro'yxatidan o'tish raqami)",
+				"legalName": "Yuridik nomi",
+				"placeholderLegalName": "e.g., ООО \"Kompaniya nomi\"",
+				"placeholderINN": "NNNNXXXXXXXXCC",
+				"placeholderOGRN": "1147847423899"
 			},
-			"company": {
-				"title": "\"UNITX\" MChJ haqida ma'lumot",
-				"account": "Hisob raqam: 20208 000 0 05400719 001",
-				"bank": "Bank: \"Milliy bank\" Olmazor filiali",
-				"mfo-inn": "MFO: 00876 INN: 308561903",
-				"oked": "OKED: 86900"
+			"button": {
+				"UploadCer": "Sertifikatlarni yuklash",
+				"UploadLogo": "Logotip yuklash"
+			},
+			"description": {
+				"label": "Tavsif",
+				"placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma'lumot bering"
+			},
+			"terms": {
+				"agreeStart": "Shaxsiy ma'lumotlarni ",
+				"agreeFinish": "qayta ishlatishga roziman"
+			},
+			"actions": {
+				"submit": "Kompaniya profilini yaratish",
+				"submitting": "Yaratilmoqda..."
+			},
+			"messages": {
+				"success": "Kompaniya profili muvaffaqiyatli yaratildi!",
+				"error": "Kompaniya profilini yaratib bo'lmadi. Iltimos, qayta urinib ko'ring"
+			},
+			"error": {
+				"companyTypeRequired": "Kompaniya turi majburiy",
+				"companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo'lishi kerak",
+				"headingOptional": "Sarlavha",
+				"websiteInvalid": "Iltimos, to'g'ri URL kiriting",
+				"officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo'lishi kerak",
+				"phoneInvalid": "Telefon raqam noto'g'ri",
+				"emailInvalid": "Iltimos, to'g'ri email manzil kiriting",
+				"innMin": "INN kamida 10 ta raqamdan iborat bo'lishi kerak",
+				"innMax": "INN 12 ta raqamdan oshmasligi kerak",
+				"ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo'lishi kerak",
+				"legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo'lishi kerak",
+				"descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo'lishi kerak",
+				"acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
 			}
-		}
-	},
-	"errors": {
-		"browser-check-support": {
-			"browser_not_support_media": "Browser bu media usullarini qo‘llab-quvvatlamaydi.",
-			"browser_not_support_getUserMedia": "Browser getUserMedia API ni qo‘llab-quvvatlamaydi.",
-			"no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
-			"no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
-			"permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
-			"camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
-			"cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
-			"failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
-			"cannot_send_message": "Xabarni yubib bo'lmadi.",
-			"failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
-			"failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
-			"failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
 		},
-		"notFound": {
-			"title": "Sahifa topilmadi",
-			"description": "Siz qidirayotgan sahifa mavjud emas.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
+		"contacts-page": {
+			"breadcrumb": {
+				"home": "Bosh sahifa",
+				"contacts": "Aloqa"
+			},
+			"title": "Aloqa",
+			"support-center": {
+				"title": "Aloqa markazi",
+				"description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
+			},
+			"info": {
+				"address": {
+					"title": "Manzil",
+					"value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+				},
+				"phone": {
+					"title": "Telefon raqam"
+				},
+				"email": {
+					"title": "Elektron pochta"
+				},
+				"working-hours": {
+					"title": "Ish vaqti",
+					"value": "Dushanba-Juma, 09:00-18:00"
+				},
+				"company": {
+					"title": "\"UNITX\" MChJ haqida ma'lumot",
+					"account": "Hisob raqam: 20208 000 0 05400719 001",
+					"bank": "Bank: \"Milliy bank\" Olmazor filiali",
+					"mfo-inn": "MFO: 00876 INN: 308561903",
+					"oked": "OKED: 86900"
+				}
+			}
 		},
-		"something_went_wrong": "Nimadir noto'g'ri ketdi",
-		"unauthorized": {
-			"title": "Ruxsat berilmagan",
-			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
-		},
-		"maintenance": {
-			"title": "Texnik xizmat ko'rsatish rejimida",
-			"description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
-			"learnMore": "Batafsil ma'lumot olish"
-		},
-		"general": {
-			"title": "Xatolik yuz berdi",
-			"description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
-		},
-		"forbidden": {
-			"title": "Ta'qiqlangan",
-			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
-		},
-		"coming_soon": {
-			"title": "Tez orada",
-			"description": "Bu xususiyat tez orada mavjud bo'ladi.",
-			"stay-tuned": "Yangiliklardan xabardor bo'ling",
-			"goBack": "Orqaga"
+		"errors": {
+			"browser-check-support": {
+				"browser_not_support_media": "Browser bu media usullarini qo'llab-quvvatlamaydi.",
+				"browser_not_support_getUserMedia": "Browser getUserMedia API ni qo'llab-quvvatlamaydi.",
+				"no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
+				"no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
+				"permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
+				"camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
+				"cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
+				"failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
+				"cannot_send_message": "Xabarni yubib bo'lmadi.",
+				"failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
+				"failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
+				"failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
+			},
+			"notFound": {
+				"title": "Sahifa topilmadi",
+				"description": "Siz qidirayotgan sahifa mavjud emas.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"something_went_wrong": "Nimadir noto'g'ri ketdi",
+			"unauthorized": {
+				"title": "Ruxsat berilmagan",
+				"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"maintenance": {
+				"title": "Texnik xizmat ko'rsatish rejimida",
+				"description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
+				"learnMore": "Batafsil ma'lumot olish"
+			},
+			"general": {
+				"title": "Xatolik yuz berdi",
+				"description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"forbidden": {
+				"title": "Ta'qiqlangan",
+				"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"coming_soon": {
+				"title": "Tez orada",
+				"description": "Bu xususiyat tez orada mavjud bo'ladi.",
+				"stay-tuned": "Yangiliklardan xabardor bo'ling",
+				"goBack": "Orqaga"
+			}
 		}
 	}
 }

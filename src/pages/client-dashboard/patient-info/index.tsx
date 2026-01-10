@@ -22,7 +22,7 @@ import UserDialogram from "@/pages/client-dashboard/general/_components/user-dio
 import { useTheme } from "@/providers/theme-provider";
 import { PatientsService } from "@/services/_authenticated/patients";
 import type { IPatientDocument } from "@/services/documents";
-import { formatDateLocal } from "@/utils/date-format";
+import { formatDateLocal, parseDDMMYYYY } from "@/utils/date-format";
 import { NewPrescriptionCard } from "./_components/create-prescription";
 import CreatePrescriptionDialog from "./_components/create-prescription-dialog";
 import PrescriptionCard from "./_components/prescription-card";
@@ -74,10 +74,19 @@ const PatientInfo = () => {
 
 	const birthDate = formatDateLocal(patient.dob);
 
-	const getLatestPrescriptionDate = (p: IPrescription) =>
-		Math.max(
-			...p.patientDrugPrescriptions.map((d) => new Date(d.start_date).getTime()),
-		);
+	const getLatestPrescriptionDate = (p: IPrescription) => {
+		const dates = p.patientDrugPrescriptions.map((d) => {
+			// Try parsing as DD.MM.YYYY format first
+			const parsedDate = parseDDMMYYYY(d.start_date);
+			if (parsedDate) {
+				return parsedDate.getTime();
+			}
+			// Fallback to direct Date parsing for ISO format
+			const fallbackDate = new Date(d.start_date);
+			return Number.isNaN(fallbackDate.getTime()) ? 0 : fallbackDate.getTime();
+		});
+		return Math.max(...dates);
+	};
 
 	const sortedPrescriptionList = [...patient.prescriptionList].sort(
 		(a, b) => getLatestPrescriptionDate(b) - getLatestPrescriptionDate(a),

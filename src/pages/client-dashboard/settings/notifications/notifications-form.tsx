@@ -16,23 +16,29 @@ import {
 } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
+import type { TFunction } from "i18next";
 
-const notificationsFormSchema = z.object({
-	type: z.enum(["all", "mentions", "none"], {
-		error: (iss) =>
-			iss.input === undefined ? "Please select a notification type." : undefined,
-	}),
-	mobile: z.boolean().default(false).optional(),
-	communication_emails: z.boolean().default(false).optional(),
-	social_emails: z.boolean().default(false).optional(),
-	marketing_emails: z.boolean().default(false).optional(),
-	security_emails: z.boolean(),
-});
+const notificationsFormSchema = (t: TFunction) =>
+	z.object({
+		type: z.enum(["all", "mentions", "none"], {
+			error: (iss) =>
+				iss.input === undefined
+					? t("dashboard.linkedDevices.notifications.errors.typeRequired")
+					: undefined,
+		}),
+		mobile: z.boolean().default(false).optional(),
+		communication_emails: z.boolean().default(false).optional(),
+		social_emails: z.boolean().default(false).optional(),
+		marketing_emails: z.boolean().default(false).optional(),
+		security_emails: z.boolean(),
+	});
 
-type NotificationsFormValues = z.infer<typeof notificationsFormSchema>;
+type NotificationsSchema = ReturnType<typeof notificationsFormSchema>;
+type NotificationsFormValues = z.infer<NotificationsSchema>;
 
 // This can come from your database or API.
 const defaultValues: Partial<NotificationsFormValues> = {
+	type: "all",
 	communication_emails: false,
 	marketing_emails: false,
 	social_emails: true,
@@ -43,7 +49,7 @@ export function NotificationsForm() {
 	const { t } = useTranslation();
 
 	const form = useForm<NotificationsFormValues>({
-		resolver: zodResolver(notificationsFormSchema),
+		resolver: zodResolver(notificationsFormSchema(t)),
 		defaultValues,
 	});
 

@@ -1,8 +1,8 @@
+import { Card } from "@/components";
+import type { IPatient } from "@/types/_authenticated/patient";
 import { Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Card } from "@/components";
-import type { IPatient } from "@/types/_authenticated/patient";
 
 interface PatientAppointmentCardProps {
 	appointment: IPatient;
