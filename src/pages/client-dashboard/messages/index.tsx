@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { useStompSocket, type SocketSubscription } from "@/hooks/socket/use-general-socket";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { ChatVisibility } from "../../../enums/chat-enum";
@@ -47,7 +47,7 @@ export default function MessagesPage() {
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const chatListSubscriptionRef = useRef<{ unsubscribe: () => void } | null>(
+  const chatListSubscriptionRef = useRef<SocketSubscription | null>(
     null
   );
 
