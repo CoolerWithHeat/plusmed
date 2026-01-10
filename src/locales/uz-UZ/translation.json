@@ -353,15 +353,15 @@
 		"sign-up": "Roʻyxatdan oʻtish"
 	},
 	"common": {
-		"total":"Jami:",
-		"noResultsFound":"Natija topilmadi",
-		"tryAdjustingFilters":"Boshqa filter bilan urinib ko‘ring",
-		"selectDate":"Sanani tanlang",
-		"from":"Dan",
-		"to":"Gacha",
-		"all":"Barchasi",
-		"filters":"Filterlar",
-		"edit":"Tahrirlash",
+		"total": "Jami:",
+		"noResultsFound": "Natija topilmadi",
+		"tryAdjustingFilters": "Boshqa filter bilan urinib ko‘ring",
+		"selectDate": "Sanani tanlang",
+		"from": "Dan",
+		"to": "Gacha",
+		"all": "Barchasi",
+		"filters": "Filterlar",
+		"edit": "Tahrirlash",
 		"save-changes": "O'zgarishlarni saqlash",
 		"show-more": "Ko'proq ko'rsatish",
 		"clear": "Tozalash",
@@ -558,6 +558,46 @@
 			"availability": {
 				"question": "Platforma qaysi hududlarda ishlaydi?",
 				"answer": "Dunyoning istalgan burchagidan murojaat qilishingiz mumkin, buning uchun internetga ulanish va to‘lov imkoniyati bo‘lishi kifoya."
+			}
+		},
+		"faq-details": {
+			"aboutPlusMed": {
+				"question": "PlusMed bu klinikami?",
+				"answer": "Yo'q, bu internet orqali – chat yoki videomuloqot orqali tibbiy xizmatlar va shifokorlar maslahatlarini masofadan yetkazib berish uchun platforma."
+			},
+			"onlineConsultation": {
+				"question": "Onlayn tibbiy konsultatsiya nima?",
+				"description": "Onlayn tibbiy konsultatsiya - bu Play Market yoki AppStore orqali telefoningizga yuklab olinadigan yangi xizmat.",
+				"details": "PlusMed ilovasidan foydalanib, uyingizdan chiqmasdan turib, O'zbekiston va xorijiy mamlakatlardagi klinika shifokorlarining onlayn videokonsultatsiyasini olishingiz mumkin!",
+				"doctorProcess": "Agar o'zingizni yomon his qilsangiz, shifokor kasallik haqida so'raydi va aniq tavsiyalar beradi: qanday analizlar topshirish, qaysi mutaxassis bilan bog'lanish, shifokorga tashrif buyurishdan oldin nimalarga tayyorlash kerak.",
+				"documents": "Agar qo'lingizda oldingi tekshiruv natijalari yoki boshqa tibbiy hujjatlar bo'lsa, shifokor ko'rib chiqib yordam beradi."
+			},
+			"howToGetConsultation": {
+				"question": "Shifokordan qanday qilib onlayn konsultatsiya olish mumkin?",
+				"methods": {
+					"instant": {
+						"title": "1-usul: Darhol onlayn bo'lgan shifokor",
+						"steps": "Onlayn turgan shifokorlardan keraklisini tanlaysiz → profilidagi ikonkani bosasiz → 'Chaqiruv' tugmasini bosasiz → videoqo'ng'iroq boshlanadi."
+					},
+					"appointment": {
+						"title": "2-usul: Vaqt belgilash orqali",
+						"steps": "Kerakli shifokor profiliga kirasiz → qulay kun/vaqtni tanlaysiz → qisqacha muammoingizni yozasiz → 'Yuborish' tugmasini bosasiz. Shifokor tasdiqlasa, sizga SMS keladi va belgilangan vaqtda videoqo'ng'iroq bo'ladi."
+					}
+				}
+			},
+			"doctorsInfo": {
+				"question": "Dasturda qanday shifokorlar qatnashadi va maslahat beradi?",
+				"answer": "PlusMed O'zbekiston va chet davlatlaridagi klinikalarning tajribali shifokorlari bilan ishlaydi. Barcha shifokorlar saralash bosqichlari va masofaviy konsultatsiya bo'yicha o'quv kursidan o'tgan."
+			},
+			"pricing": {
+				"question": "PlusMed orqali onlayn konsultatsiya narxi qancha va to'lov qanday amalga oshiriladi?",
+				"minutePrice": "Har bir shifokor profilida konsultatsiyaning 1 daqiqa narxi ko'rsatilgan.",
+				"paymentMethod": "PlusMed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to'ldirib, shifokor bilan suhbat davomiyligiga qarab to'lov qilasiz.",
+				"importantNote": "Agar to'lovni PlusMed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to'lov oladi."
+			},
+			"availability": {
+				"question": "Platforma qaysi hududlarda ishlaydi?",
+				"answer": "Dunyoning istalgan burchagidan murojaat qilishingiz mumkin, buning uchun internetga ulanish va to'lov imkoniyati bo'lishi kifoya."
 			}
 		},
 		"terms-of-use": {
@@ -1149,7 +1189,6 @@
 			"loading": "Yuklanmoqda..."
 		}
 	},
-
 	"dashboard": {
 		"schedule-appointment": "Qabulga yozilish",
 		"region": "Hudud",
@@ -1388,7 +1427,7 @@
 			}
 		},
 		"myPatients": {
-			"patientName":"Bemor ismi",
+			"patientName": "Bemor ismi",
 			"patient": "Bemor",
 			"age": "Yosh",
 			"phone": "Telefon",
@@ -1425,9 +1464,9 @@
 			}
 		},
 		"prescriptions": {
-			"edit-drug":"Tahrirlash",
-			"search":"Qidirish...",
-			"updated-success":"Retsep muvaffaqiyatli yangilandi!",
+			"edit-drug": "Tahrirlash",
+			"search": "Qidirish...",
+			"updated-success": "Retsep muvaffaqiyatli yangilandi!",
 			"edit-prescription": "Retsepni o'zgartirish",
 			"full-prescription": "Retsep tafsilotlari",
 			"added_duplicate": "Bu dori allaqachon qo'shilgan",
