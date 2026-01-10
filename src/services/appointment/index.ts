@@ -78,4 +78,17 @@ export class AppointmentApi {
 			initialPageParam: 1,
 		});
 	}
+
+	static async cancelAppointment(appointmentId: number) {
+		const response = await apiConfig.post(`/patient/appointment/cancel/${appointmentId}`);
+		return response?.data;
+	}
+
+	public useCancelAppointment() {
+		return useMutation({
+			mutationKey: ["cancel-appointment"],
+			mutationFn: (appointmentId: number) =>
+				AppointmentApi.cancelAppointment(appointmentId),
+		});
+	}
 }

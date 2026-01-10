@@ -1,8 +1,3 @@
-import { AxiosError } from "axios";
-import { CalendarX } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import PageWrapper from "@/components/common/page-wrapper";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
@@ -12,10 +7,14 @@ import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { AppointmentDetailsModal } from "@/pages/client-dashboard/general/_components/appointment-details-modal";
 import { PatientAppointmentCard } from "@/pages/client-dashboard/general/_components/patient-appointment-card";
-import { UpdateAppointmentModal } from "@/pages/client-dashboard/general/_components/update-appointment-modal";
 import { AppointmentApi } from "@/services/appointment";
 import type { IPatient } from "@/types/_authenticated/patient";
 import { formatToYYYYMMDD } from "@/utils/date-format";
+import { AxiosError } from "axios";
+import { CalendarX } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { AppointmentFilterPanel } from "./_components/filter-panel";
 
 const { useGetFilteredAppointmentsInfinite } = new AppointmentApi();
@@ -44,7 +43,7 @@ export default function AppointmentsPage() {
         ? formatToYYYYMMDD(new Date(queryParams.date))
         : undefined,
     }),
-    [queryParams]
+    [queryParams],
   );
 
   const {
@@ -71,7 +70,7 @@ export default function AppointmentsPage() {
         root: null,
         rootMargin: "250px",
         threshold: 0,
-      }
+      },
     );
 
     observer.observe(loadMoreRef.current);
@@ -114,7 +113,10 @@ export default function AppointmentsPage() {
     } catch (error) {
       console.error("Error deleting appointment:", error);
       toast.error(
-        t("dashboard.appointments.delete_error", "Failed to delete appointment"),
+        t(
+          "dashboard.appointments.delete_error",
+          "Failed to delete appointment",
+        ),
       );
     }
   };
@@ -150,7 +152,7 @@ export default function AppointmentsPage() {
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4"
+            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4",
           )}
         >
           {!isLoading && appointments.length === 0 ? (
@@ -162,13 +164,13 @@ export default function AppointmentsPage() {
                 <EmptyPlaceholder.Title>
                   {t(
                     "dashboard.appointments.no_appointments",
-                    "No appointments found"
+                    "No appointments found",
                   )}
                 </EmptyPlaceholder.Title>
                 <EmptyPlaceholder.Description>
                   {t(
                     "dashboard.appointments.no_appointments_description",
-                    "Try adjusting your filters or search query"
+                    "Try adjusting your filters or search query",
                   )}
                 </EmptyPlaceholder.Description>
               </EmptyPlaceholder>
@@ -212,7 +214,8 @@ export default function AppointmentsPage() {
         }}
       />
 
-      <UpdateAppointmentModal
+      {/* TODO: appointment dialog */}
+      {/* <UpdateAppointmentModal
         appointment={appointmentToUpdate}
         open={isUpdateModalOpen}
         onClose={() => {
@@ -220,7 +223,7 @@ export default function AppointmentsPage() {
           setAppointmentToUpdate(null);
         }}
         onSuccess={handleUpdateSuccess}
-      />
+      /> */}
     </PageWrapper>
   );
 }
