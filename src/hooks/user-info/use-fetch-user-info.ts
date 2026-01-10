@@ -12,14 +12,8 @@ export function useFetchUserInfo() {
 	} = useAuthStore();
 	const loginInfo = getUserInfo();
 
-	const isDoctor = user?.role === "doctor";
 	const isPatient = user?.role === "patient";
 
-	const {
-		data: doctorProfile,
-		isLoading: doctorLoading,
-		refetch: refetchDoctorProfile,
-	} = useGetDoctorProfile();
 
 	const {
 		data: patientProfile,
@@ -27,43 +21,7 @@ export function useFetchUserInfo() {
 		mutateAsync: fetchPatientProfile,
 	} = useRegistrationPatient();
 
-	const isLoading = doctorLoading || patientLoading;
-
-	useEffect(() => {
-		const fetchDoctorInfo = async () => {
-			if (isDoctor && !doctorProfile) {
-				try {
-					const { data } = await refetchDoctorProfile();
-
-					const updatedUser = {
-						...user,
-						id: user?.id,
-						balance: data?.data?.balance ?? 0,
-						isOnline: data?.data?.isOnline ?? false,
-						sharedUserCount: data?.data?.sharedUserCount ?? 0,
-						sharedUserTransactionCount: data?.data?.sharedUserTransactionCount ?? 0,
-						fullName: data?.data?.fullName,
-					};
-
-					setUser(updatedUser);
-
-					saveUserInfo({
-						id: user?.id,
-						mobileNumber: loginInfo?.mobileNumber,
-						balance: data?.data?.balance ?? 0,
-						isOnline: data?.data?.isOnline ?? false,
-						sharedUserCount: data?.data?.sharedUserCount ?? 0,
-						sharedUserTransactionCount: data?.data?.sharedUserTransactionCount ?? 0,
-						fullName: data?.data?.fullName,
-					});
-				} catch (error) {
-					console.error("Doctor profile fetch error:", error);
-				}
-			}
-		};
-
-		fetchDoctorInfo();
-	}, [isDoctor, doctorProfile]);
+	const isLoading = patientLoading;
 
 	useEffect(() => {
 		const fetchPatientInfo = async () => {
@@ -106,41 +64,16 @@ export function useFetchUserInfo() {
 					gender: patientProfile.data.gender,
 					profileImageUrl: patientProfile.data.profileImageUrl,
 					mobileNumber: user?.mobileNumber || loginInfo?.mobileNumber,
+					role: user?.role, 
+					speciality: user?.speciality
 				});
 			}
 		}
-	}, [patientProfile]);
+	}, [patientProfile, isPatient]);
 
-	useEffect(() => {
-		if (isDoctor && doctorProfile?.data) {
-			const updatedUser = {
-				...user,
-				id: user?.id,
-				balance: doctorProfile.data?.balance ?? 0,
-				isOnline: doctorProfile.data?.isOnline ?? false,
-				sharedUserCount: doctorProfile.data?.sharedUserCount ?? 0,
-				sharedUserTransactionCount:
-					doctorProfile.data?.sharedUserTransactionCount ?? 0,
-				fullName: doctorProfile.data?.fullName,
-			};
-
-			setUser(updatedUser);
-
-			saveUserInfo({
-				id: user?.id,
-				mobileNumber: loginInfo?.mobileNumber,
-				balance: doctorProfile.data?.balance ?? 0,
-				isOnline: doctorProfile.data?.isOnline ?? false,
-				sharedUserCount: doctorProfile.data?.sharedUserCount ?? 0,
-				sharedUserTransactionCount:
-					doctorProfile.data?.sharedUserTransactionCount ?? 0,
-				fullName: doctorProfile.data?.fullName,
-			});
-		}
-	}, [isDoctor, doctorProfile]);
+	
 	return {
 		isLoading,
-		doctorProfile: isDoctor ? doctorProfile : null,
 		patientProfile: isPatient ? patientProfile : null,
 	};
 }

@@ -39,6 +39,8 @@ export interface DrugPrescription {
 	number_of_take_times: number;
 	/** Periodicity of intake: 1 for every day, otherwise interval in days */
 	take_periodicity: number;
+	/** Mark drug as deleted (for edit operations) */
+	deleted?: boolean | null;
 }
 
 /**

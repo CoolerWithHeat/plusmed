@@ -1,12 +1,10 @@
-import { formatDistance } from "date-fns";
+import { Card } from "@/components";
+import type { IAppointment } from "@/types/_authenticated/appointment";
 import { Phone, Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { formatPhoneNumberIntl } from "react-phone-number-input";
-import { Card } from "@/components";
-import { useLocale } from "@/hooks/use-locale";
-import type { IAppointment } from "@/types/_authenticated/appointment";
-import { DoctorAppointmentActions } from "@/pages/client-dashboard/general/_components/doctor-appointment-actions";
+import { DoctorAppointmentActions } from "../../general/_components/doctor-appointment-actions";
 
 interface AppointmentCardProps {
   appointment: IAppointment;
@@ -23,9 +21,7 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
   onClick = () => {},
   showActions = true,
 }) => {
-  const { t } = useTranslation();
-  const { currentLocale } = useLocale();
-  console.log(appointment);
+	const { t } = useTranslation();
 
   return (
     <Card
@@ -76,24 +72,20 @@ export const AppointmentCard: React.FC<AppointmentCardProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1">
-              <div className="text-xs font-semibold text-gray-600 pl-5 dark:text-gray-400">
-                {appointment.date &&
-                !Number.isNaN(new Date(appointment.date).getTime())
-                  ? formatDistance(new Date(appointment.date), new Date(), {
-                      addSuffix: true,
-                      locale: currentLocale,
-                    })
-                  : "-"}
-              </div>
-            </div>
-            <div className="space-y-1">
-              <div className="text-sm text-gray-600 pl-5 dark:text-gray-400">
-                {appointment.timeSlot || "-"}
-              </div>
-            </div>
-          </div>
+					<div className="grid grid-cols-2 gap-3">
+						<div className="space-y-1">
+							<div className="text-xs font-semibold text-gray-600 pl-5 dark:text-gray-400">
+								{appointment.date && !Number.isNaN(new Date(appointment.date).getTime())
+									? appointment?.date
+									: "-"}
+							</div>
+						</div>
+						<div className="space-y-1">
+							<div className="text-sm text-gray-600 pl-5 dark:text-gray-400">
+								{appointment.timeSlot || "-"}
+							</div>
+						</div>
+					</div>
 
           {/* Cancellation Info */}
           {appointment.isCanceled && appointment.cancelledBy && (

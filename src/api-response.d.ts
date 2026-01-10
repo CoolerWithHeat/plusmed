@@ -1,3 +1,5 @@
+import type { IPrescription } from "./types/_authenticated/patient";
+
 export interface ApiResponse<T> {
 	data: T;
 	success: boolean;
@@ -6,6 +8,11 @@ export interface ApiResponse<T> {
 	statusName?: string;
 	totalPages?: number;
 	totalElements?: number;
+}
+
+export interface MyPrescription<T>{
+	totalSize: number;
+	data: IPrescription[];
 }
 
 export interface PaginatedResponse<T> {

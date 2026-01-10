@@ -1,6 +1,7 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { IPrescription } from "@/types/_authenticated/patient";
 import { useTranslation } from "react-i18next";
+import { X } from "lucide-react";
 
 interface Props {
   open: boolean;
@@ -17,18 +18,31 @@ export default function PrescriptionDetailsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[80vh] overflow-auto">
-        <DialogHeader>
-          <DialogTitle>
-            {t("dashboard.prescriptions.full-prescription")}
-          </DialogTitle>
-        </DialogHeader>
+      <DialogContent className="max-w-2xl max-h-[80vh] flex flex-col p-0 rounded-sm">
+        {/* Fixed header with custom styling */}
+        <div className="sticky top-0 z-10 bg-white border-b px-6 py-4">
+          <div className="flex items-center justify-between">
+            <DialogHeader className="p-0">
+              <DialogTitle className="text-xl">
+                {t("dashboard.prescriptions.full-prescription")}
+              </DialogTitle>
+            </DialogHeader>
+            <button
+              type="button"
+              onClick={onClose}
+              className="opacity-70 transition-opacity hover:opacity-100"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
 
-        <div className="space-y-4">
+        {/* Scrollable content */}
+        <div className="flex-1 overflow-auto px-6 py-4 space-y-4">
           {prescription.patientDrugPrescriptions.map((drug, idx) => (
             <div
               key={idx}
-              className="border rounded-lg p-4 space-y-2"
+              className="border p-4 space-y-2"
             >
               <p className="font-semibold text-lg">{drug.drug_name}</p>
 

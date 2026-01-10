@@ -24,10 +24,14 @@ import type {
 	DrugTakeTime,
 	EditPrescriptionRequest,
 } from "@/types/_authenticated/prescriptions";
-import { formatDateLocal, toIso } from "@/utils/date-format";
+import {
+	formatDateLocal,
+	isValidDate,
+	parseDDMMYYYY,
+	toIsoWithoutMs,
+} from "@/utils/date-format";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
-import { format } from "date-fns";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -35,12 +39,15 @@ import { toast } from "sonner";
 import z from "zod";
 import {
 	DurationTypeEnum,
+	frequencyHelpers,
+	normalizeUnit,
 	PeriodicityEnum,
 	prescriptionSchema,
 	type PrescriptionFormData,
 } from "../prescription-schema";
 import type { BaseData } from "./create-prescription-dialog";
 import { DrugSearchInput } from "./drug-search-input";
+import { Pencil, Trash2 } from "lucide-react";
 
 export default function CreatePrescriptionStepTwo({
 	baseData,
@@ -87,10 +94,11 @@ export default function CreatePrescriptionStepTwo({
 		setValue,
 		formState: { errors },
 	} = form;
-	const queryClient  = useQueryClient()
+	const queryClient = useQueryClient();
 
 	const selectedDrug = useWatch({ control, name: "drugName" });
 	const [drugList, setDrugList] = useState<DrugPrescription[]>([]);
+	
 	const [highlightIndex, setHighlightIndex] = useState<number | null>(null);
 
 	const { mutateAsync: createPrescription, isPending: isCreatingPrescription } =
@@ -106,6 +114,7 @@ export default function CreatePrescriptionStepTwo({
 	const watched = useWatch({ control });
 	const frequency = watched?.frequency;
 	const intakeTimes = watched?.intakeTimes;
+	const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
 	// Check if all required fields are filled
 	const isAddDrugDisabled = useMemo(() => {
@@ -160,9 +169,10 @@ export default function CreatePrescriptionStepTwo({
 	useEffect(() => {
 		if (!prescription) return;
 
-		setDrugList(
-			mapPatientDrugPrescriptions(prescription.patientDrugPrescriptions ?? []),
+		const mappedDrugs = mapPatientDrugPrescriptions(
+			prescription.patientDrugPrescriptions ?? [],
 		);
+		setDrugList(mappedDrugs);
 	}, [prescription]);
 
 	const handleBackClick = () => {
@@ -173,18 +183,28 @@ export default function CreatePrescriptionStepTwo({
 	const mapPatientDrugPrescriptions = (
 		list: IPatientDrugPrescription[],
 	): DrugPrescription[] => {
-		return list.map((drug) => ({
-			drug_name: drug.drug_name,
-			course_duration: drug.course_duration,
-			start_date: toIso(drug.start_date),
-			take_periodicity: drug.take_periodicity,
-			number_of_take_times: drug.number_of_take_times,
-			take_times: drug.take_times.map((t) => ({
-				dose_unit: t.dose_unit,
-				take_time: t.take_time,
-				drug_dose: Number(t.drug_dose),
-			})),
-		}));
+		return list.map((drug) => {
+			// Parse the start_date from DD.MM.YYYY format and convert to ISO
+			let start_date = drug.start_date;
+			const parsedDate = parseDDMMYYYY(drug.start_date);
+			if (parsedDate) {
+				// Convert to ISO format without milliseconds: "2026-01-10T09:43:24"
+				start_date = toIsoWithoutMs(parsedDate);
+			}
+
+			return {
+				drug_name: drug.drug_name,
+				start_date,
+				course_duration: drug.course_duration,
+				number_of_take_times: drug.number_of_take_times,
+				take_periodicity: drug.take_periodicity,
+				take_times: drug.take_times.map((t) => ({
+					take_time: t.take_time,
+					drug_dose: Number(t.drug_dose),
+					dose_unit: t.dose_unit,
+				})),
+			};
+		});
 	};
 
 	const handleAddDrug = async () => {
@@ -260,6 +280,7 @@ export default function CreatePrescriptionStepTwo({
 	};
 	/**
 	 * Transforms form data to DrugPrescription format for API
+	 * IMPORTANT: Field order must match exactly what backend expects
 	 */
 	const transformFormDataToDrugPrescription = (
 		data: PrescriptionFormData,
@@ -267,15 +288,9 @@ export default function CreatePrescriptionStepTwo({
 		// Get duration value, default to 0 if empty
 		const durationValue = Number.parseInt(data.duration, 10) || 0;
 
-		// Transform intake times to DrugTakeTime format
-		const take_times: DrugTakeTime[] = (data.intakeTimes || []).map((time) => ({
-			take_time: time,
-			drug_dose: Number.parseFloat(data.dosage) || 0,
-			dose_unit: data.unit,
-		}));
-
-		// Format start date to ISO string
-		const start_date = format(data.startDate, "yyyy-MM-dd'T'HH:mm:ss");
+		// Format start date to ISO format without milliseconds and timezone
+		// Backend expects format like: "2026-01-10T09:43:24"
+		const start_date = toIsoWithoutMs(data.startDate);
 
 		// Map frequency to number of take times
 		const frequencyToTakeTimesMap: Record<
@@ -289,33 +304,51 @@ export default function CreatePrescriptionStepTwo({
 			"5x": 5,
 		};
 
+		// Transform intake times to DrugTakeTime format
+		// IMPORTANT: Field order must match backend expectations: take_time, drug_dose, dose_unit
+		const take_times: DrugTakeTime[] = (data.intakeTimes || []).map((time) => ({
+			take_time: time,
+			drug_dose: Number.parseFloat(data.dosage) || 0,
+			dose_unit: data.unit,
+		}));
+
 		// Return as an array with one drug prescription
+		// IMPORTANT: Field order must match backend expectations
+		// Order: drug_name, start_date, course_duration, number_of_take_times, take_periodicity, take_times
 		return [
 			{
 				drug_name: data.drugName,
 				start_date,
-				take_times,
 				course_duration: durationValue,
 				number_of_take_times: frequencyToTakeTimesMap[data.frequency],
 				take_periodicity: 1,
+				take_times,
 			},
 		];
 	};
 
-	const onSubmit = async (_data: PrescriptionFormData) => {
+	const onSubmit = async () => {
 		try {
+			// If we're in the middle of editing a drug, update it first
+			if (editingIndex !== null) {
+				await handleUpdateDrug();
+				// Don't proceed with prescription save yet - let user press Save Changes again
+				return;
+			}
+
 			if (isEditMode && prescription) {
-				const payload = {
-					appointmentId: appointmentId || null,
+
+				const payload: EditPrescriptionRequest = {
 					appointmentPrescriptionId: prescription.id,
 					drugPrescriptions: drugList,
 				};
 
 				await editPrescription(payload, {
 					onSuccess: () => {
-						queryClient?.invalidateQueries({queryKey: ['patient-profile']})
+						queryClient?.invalidateQueries({ queryKey: ["patient-profile"] });
 						toast.success(t("common.updated-successfully"));
-					}, 
+						onClose();
+					},
 				});
 
 			} else {
@@ -349,8 +382,8 @@ export default function CreatePrescriptionStepTwo({
 				const prescriptionId = prescriptionData.id;
 
 				// Step 2: Add drug prescriptions to the created prescription
+				// Match the working API format - only send required fields
 				const editRequest: EditPrescriptionRequest = {
-					appointmentId: appointmentId || null,
 					appointmentPrescriptionId: prescriptionId,
 					drugPrescriptions: drugList,
 				};
@@ -361,8 +394,8 @@ export default function CreatePrescriptionStepTwo({
 					t("dashboard.prescriptions.save_success") ||
 						"Prescription created successfully",
 				);
+				onClose();
 			}
-			onClose();
 		} catch (error: unknown) {
 			console.error("Error creating prescription:", error);
 
@@ -403,11 +436,129 @@ export default function CreatePrescriptionStepTwo({
 		setValue("drugName", drugName);
 	};
 
+	const handleUpdateDrug = async () => {
+		if (editingIndex === null) return;
+
+		try {
+
+			const isValid = await form.trigger();
+
+			if (!isValid) {
+				toast.error(t("dashboard.prescriptions.form-validation-error"));
+				return;
+			}
+
+			const data = form.getValues();
+
+			// Double-check with Zod
+			prescriptionStepTwoSchema.parse(data);
+
+			const updatedDrug = transformFormDataToDrugPrescription(data)[0];
+
+			const isDuplicate = drugList.some(
+				(drug, idx) =>
+					drug.drug_name.toLowerCase() === updatedDrug.drug_name.toLowerCase() &&
+					idx !== editingIndex,
+			);
+
+			if (isDuplicate) {
+				toast.error(t("dashboard.prescriptions.added_duplicate"));
+				return;
+			}
+
+			setDrugList((prev) => {
+				const next = [...prev];
+				next[editingIndex] = updatedDrug;
+				return next;
+			});
+
+			setEditingIndex(null);
+
+			// Reset form with proper default values
+			reset({
+				drugName: "",
+				dosage: "",
+				unit: "mg",
+				frequency: "1x",
+				startDate: new Date(),
+				duration: "",
+				durationType: DurationTypeEnum.Day,
+				periodicity: PeriodicityEnum.EveryDay,
+				intakeTimes: [],
+				additionalNote: watched?.additionalNote || "",
+			});
+
+			toast.success(t("dashboard.prescriptions.updated_success"));
+		} catch (error) {
+			console.error("Update error details:", error);
+			if (error instanceof z.ZodError) {
+				console.error("Zod validation errors:", error.issues);
+				toast.error(
+					error.issues[0]?.message ||
+						t("dashboard.prescriptions.form-validation-error"),
+				);
+			} else {
+				console.error("Error updating drug:", error);
+				toast.error(t("dashboard.prescriptions.add-drug-error"));
+			}
+		}
+	};
+
+	const handleEditDrug = (drug: DrugPrescription, index: number) => {
+		console.log("Editing drug:", drug);
+
+		setEditingIndex(index);
+
+		// Parse the start_date which comes in DD.MM.YYYY format from backend
+		let parsedStartDate: Date = new Date();
+
+		if (drug.start_date) {
+			// Try parsing as DD.MM.YYYY format first
+			const parsedDate = parseDDMMYYYY(drug.start_date);
+
+			if (parsedDate && isValidDate(parsedDate)) {
+				parsedStartDate = parsedDate;
+			} else {
+				// Fallback: try ISO format
+				const isoDate = new Date(drug.start_date);
+				if (isValidDate(isoDate)) {
+					parsedStartDate = isoDate;
+				}
+			}
+		}
+
+		const formData = {
+			drugName: drug.drug_name,
+			dosage: String(drug.take_times[0]?.drug_dose ?? ""),
+			unit: normalizeUnit(drug.take_times[0]?.dose_unit),
+			frequency: frequencyHelpers.fromNumber(drug.number_of_take_times),
+			startDate: parsedStartDate,
+			duration: String(drug.course_duration),
+			intakeTimes: drug.take_times.map((t) => t.take_time),
+			additionalNote: watched?.additionalNote || "",
+			durationType: DurationTypeEnum.Day,
+			periodicity: PeriodicityEnum.EveryDay,
+		};
+
+		console.log("Form data to set:", formData);
+
+		reset(formData);
+
+		requestAnimationFrame(() => {
+			topRef.current?.scrollIntoView({ behavior: "smooth" });
+			// Check validation after reset
+			setTimeout(() => {
+				console.log("Form errors after reset:", form.formState.errors);
+				form.trigger();
+			}, 100);
+		});
+	};
+
 	const handleFormSubmit = () => {
 		if (drugList.length > 0) {
-			onSubmit(form.getValues());
+			onSubmit();
 		} else {
-			handleSubmit(onSubmit)();
+			handleSubmit(() => onSubmit());
 		}
 	};
 
@@ -455,27 +606,39 @@ export default function CreatePrescriptionStepTwo({
 									key={index}
 									className={cn(
 										"flex items-center justify-between text-sm rounded-lg px-3 py-2 transition-colors duration-1000",
+
 										index === highlightIndex
 											? "bg-emerald-50 ring-1 ring-emerald-100"
 											: "bg-gray-50",
 									)}
 								>
-									<div className="flex gap-3 items-center">
-										<span className="text-muted-foreground w-5">{index + 1}.</span>
-										<span className="font-medium truncate max-w-[260px]">
-											{drug.drug_name}
+									<div className="flex gap-3 items-center flex-1 min-w-0">
+										<span className="text-muted-foreground w-5 shrink-0">
+											{index + 1}.
 										</span>
+										<span className="font-medium truncate">{drug.drug_name}</span>
 									</div>
 
-									<button
-										type="button"
-										onClick={() =>
-											setDrugList((prev) => prev.filter((_, i) => i !== index))
-										}
-										className="text-red-500 hover:text-red-700"
-									>
-										✕
-									</button>
+									<div className="flex gap-1 items-center shrink-0">
+										<button
+											type="button"
+											onClick={() => handleEditDrug(drug, index)}
+											className="p-1.5 text-blue-500 hover:text-blue-700 hover:bg-blue-50 rounded transition-colors"
+											title={t("common.edit")}
+										>
+											<Pencil className="w-3 h-3" />
+										</button>
+										<button
+											type="button"
+											onClick={() =>
+												setDrugList((prev) => prev.filter((_, i) => i !== index))
+											}
+											className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded transition-colors"
+											title={t("common.delete")}
+										>
+											<Trash2 className="w-3 h-3" />
+										</button>
+									</div>
 								</div>
 							))}
 						</div>
@@ -488,6 +651,7 @@ export default function CreatePrescriptionStepTwo({
 						</h2>
 						<label className="text-sm font-medium">
 							{t("dashboard.prescriptions.drug-name")}
+							<span className="text-red-500 ml-1">*</span>
 						</label>
 						<DrugSearchInput
 							onDrugSelect={handleDrugSelect}
@@ -502,6 +666,7 @@ export default function CreatePrescriptionStepTwo({
 							className={cn("text-sm font-medium", errors.dosage && "text-red-500")}
 						>
 							{t("dashboard.prescriptions.dosage")}
+							<span className="text-red-500 ml-1">*</span>
 						</label>
 						<div className="flex gap-2">
 							<div className="flex-1 space-y-2">
@@ -550,6 +715,7 @@ export default function CreatePrescriptionStepTwo({
 					<div className="space-y-2">
 						<label className="text-sm font-medium">
 							{t("dashboard.prescriptions.frequency")}
+							<span className="text-red-500 ml-1">*</span>
 						</label>
 						<Controller
 							control={control}
@@ -584,6 +750,7 @@ export default function CreatePrescriptionStepTwo({
 					<div className="space-y-3">
 						<label className="text-sm font-medium">
 							{t("dashboard.prescriptions.intake-time")}
+							<span className="text-red-500 ml-1">*</span>
 						</label>
 						<div className="grid grid-cols-3 gap-3">
 							{intakeTimes?.map((_, index) => (
@@ -625,6 +792,7 @@ export default function CreatePrescriptionStepTwo({
 					<div className="space-y-2">
 						<label className="text-sm font-medium">
 							{t("dashboard.prescriptions.select-start-date")}
+							<span className="text-red-500 ml-1">*</span>
 						</label>
 						<Controller
 							control={control}
@@ -651,6 +819,7 @@ export default function CreatePrescriptionStepTwo({
 						<label className="text-sm font-medium">
 							{t("dashboard.prescriptions.duration")} (
 							{t("dashboard.prescriptions.days")})
+							<span className="text-red-500 ml-1">*</span>
 						</label>
 						<div className="space-y-2">
 							<Controller
@@ -716,10 +885,12 @@ export default function CreatePrescriptionStepTwo({
 					<Button
 						type="button"
 						className="w-full rounded-xl py-6 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
-						onClick={handleAddDrug}
+						onClick={editingIndex !== null ? handleUpdateDrug : handleAddDrug}
 						disabled={isAddDrugDisabled}
 					>
-						+ {t("dashboard.prescriptions.add-drug")}
+						{editingIndex !== null
+							? t("dashboard.prescriptions.edit-drug")
+							: `+ ${t("dashboard.prescriptions.add-drug")}`}
 					</Button>
 
 					<div className="flex flex-col gap-2">
