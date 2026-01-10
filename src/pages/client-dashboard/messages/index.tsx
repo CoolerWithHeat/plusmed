@@ -123,11 +123,9 @@ export default function MessagesPage() {
     setMessages(messages.data?.object);
   }, [messages, setMessages]);
 
-  // Subscribe to real-time conversation list updates
   useEffect(() => {
     if (!connected || !user?.id) return;
 
-    // Unsubscribe from previous subscription
     if (chatListSubscriptionRef.current) {
       chatListSubscriptionRef.current.unsubscribe();
       chatListSubscriptionRef.current = null;
@@ -140,7 +138,6 @@ export default function MessagesPage() {
           try {
             const response = JSON.parse(message.body);
 
-            // Invalidate and refetch the chat list
             if (response?.object || response?.data) {
               queryClient.invalidateQueries({ queryKey: ["get-chat-list"] });
             }
