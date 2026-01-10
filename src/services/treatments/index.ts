@@ -4,10 +4,17 @@ import type {
 	TreatmentLink,
 	TreatmentSlugInfo,
 	TreatmentsList,
+	TreatmentDetailsResponse,
 } from "@/types/treatments";
 import { apiConfig } from "../axios";
 
-export type { Alphabet, TreatmentsList, TreatmentSlugInfo, TreatmentLink };
+export type {
+	Alphabet,
+	TreatmentsList,
+	TreatmentSlugInfo,
+	TreatmentLink,
+	TreatmentDetailsResponse,
+};
 
 
 const getLanguageHeaders = () => {
@@ -20,21 +27,6 @@ interface TreatmentParams {
 	treatment?: string;
 	category?: string;
 	slug?: string;
-}
-
-export interface TreatmentDoctorsParams {
-	slugList: Array<string>;
-	page: number;
-	pageSize: number;
-	name: string;
-}
-
-export interface Treatment {
-	title: string;
-	label: string; 
-	slug: string;
-	metaTitle: string;
-	metaDesc: string;
 }
 
 export class TreatmentsService {
@@ -51,7 +43,7 @@ export class TreatmentsService {
 		return useQuery<Array<Alphabet>>({
 			queryKey: ["treatment-alphabet-list", language],
 			queryFn: () => TreatmentsService.getTreatmentsAlphabetList(),
-			staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+			staleTime: 5 * 60 * 1000, 
 		});
 	}
 
@@ -75,7 +67,7 @@ export class TreatmentsService {
 
 	public static async fetchTreatmentsByAlphabet(
 		params: TreatmentParams,
-	): Promise<Array<Treatment>> {
+	): Promise<Array<TreatmentLink>> {
 		const response = await apiConfig.get("/treatment/getAlphabet", {
 			params: { alphabet: params.alphabet },
 			headers: getLanguageHeaders(),
@@ -85,7 +77,7 @@ export class TreatmentsService {
 
 	public useFetchTreatmentsByAlphabet(params: TreatmentParams) {
 		const language = localStorage.getItem("language") || "uz-UZ";
-		return useQuery<Array<Treatment>>({
+		return useQuery<Array<TreatmentLink>>({
 			queryKey: ["treatment-by-alphabet", params.alphabet, language],
 			queryFn: () => TreatmentsService.fetchTreatmentsByAlphabet(params),
 			enabled: !!params.alphabet,
@@ -107,7 +99,7 @@ export class TreatmentsService {
 		return useQuery({
 			queryKey: ["treatment-slug-list", language],
 			queryFn: () => TreatmentsService.fetchTreatmentSlugList(),
-			staleTime: 10 * 60 * 1000, // Cache longer as this data rarely changes
+			staleTime: 10 * 60 * 1000, 
 		});
 	}
 
@@ -150,28 +142,56 @@ export class TreatmentsService {
 		});
 	}
 
-	public static async fetchDoctorsByTreatments(params: TreatmentDoctorsParams) {
-		const payload = {
-			page: params.page,
-			pageSize: params.pageSize,
-			slugList: params.slugList,
-			name: params.name ?? "",
-		};
-
-		const response = await apiConfig.post("/symptom/getDoctorList", payload, {
+	/**
+	 * Fetch complete treatment details including doctors, symptoms, and category info
+	 * Similar to the pageProps pattern with treatmentAlphabetList, treatmentSymptoms, category, and treatmentDoctors
+	 */
+	public static async fetchTreatmentDetails(params: {
+		category: string;
+		page?: number;
+		pageSize?: number;
+	}): Promise<TreatmentDetailsResponse> {
+		const response = await apiConfig.get("/treatment/getTreatmentDetails", {
+			params: {
+				category: params.category,
+				page: params.page || 1,
+				pageSize: params.pageSize || 10,
+			},
 			headers: getLanguageHeaders(),
 		});
-
-		return response.data?.data ?? response.data;
+		return response.data;
 	}
 
-	public useFetchDoctorsByTreatments(params: TreatmentDoctorsParams) {
+	public useFetchTreatmentDetails(params: {
+		category: string;
+		page?: number;
+		pageSize?: number;
+	}) {
 		const language = localStorage.getItem("language") || "uz-UZ";
-		return useQuery({
-			queryKey: ["doctors-by-treatment", params.slugList, params.page, language],
-			queryFn: () => TreatmentsService.fetchDoctorsByTreatments(params),
-			enabled: params.slugList.length > 0, // clean & deterministic
+		return useQuery<TreatmentDetailsResponse>({
+			queryKey: [
+				"treatment-details",
+				params.category,
+				params.page,
+				params.pageSize,
+				language,
+			],
+			queryFn: () => TreatmentsService.fetchTreatmentDetails(params),
+			enabled: !!params.category,
 			staleTime: 5 * 60 * 1000,
 		});
 	}
 }
+
+
+export const getDoctorsByTreatments = async (lang = 'ru', data) => {
+  const headers = {
+    language: lang,
+  };
+
+
+return apiConfig.get('/treatment/getDoctorList', {
+  params: data,
+  headers: headers,
+}).then(response => response.data);
+};

@@ -1,5 +1,3 @@
-// src/pages/main-landing/pages/treatments/pages/treatment-details.tsx
-
 import { ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,13 +18,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { RatePagination } from "@/components/ui/rate-pagination";
-import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { TreatmentsService } from "@/services/treatments";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import AlphabetList from "../_components/alphabet-list";
 import SpecialtyLinks from "../_components/specialty-links";
+import { useQueryClient } from "@tanstack/react-query";
 
 const treatmentsService = new TreatmentsService();
 
@@ -41,6 +39,7 @@ export default function TreatmentDetails() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [totalElements, setTotalElements] = useState(0);
   const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
+  const queryClient = useQueryClient();
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
     useState<boolean>(false);
@@ -61,27 +60,8 @@ export default function TreatmentDetails() {
       if (categories && categories.length > 0) {
         setIsLoadingDoctors(true);
         try {
-          const slugList = categories.map(
-            (cat: { slug: string; label: string }) => cat.slug
-          );
-
-          const response = await TreatmentsService.fetchDoctorsByTreatments({
-            slugList,
-            page: Number(page) || +initialPaginationParams.page,
-            pageSize: Number(take) || +initialPaginationParams.pageSize,
-            name: "",
-          });
-
-          if (response) {
-            const doctorsList = response.doctorList || [];
-            const total = response?.totalElements || doctorsList.length;
-
-            setDoctors(doctorsList);
-            setTotalElements(total);
-          } else {
-            setDoctors([]);
-            setTotalElements(0);
-          }
+          setDoctors([]);
+          setTotalElements(0);
         } catch (error) {
           setDoctors([]);
           setTotalElements(0);
