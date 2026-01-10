@@ -23,7 +23,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Slider } from "@/components/ui/slider";
-import { Textarea } from "@/components/ui/textarea"; // Assuming you have a Textarea component
+import { Textarea } from "@/components/ui/textarea";
 import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { cn } from "@/lib/utils";
 import { useMessangerStore } from "@/stores/messanger-store";
@@ -74,7 +74,6 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
     const [isEditing, setIsEditing] = useState(false);
     const [editedContent, setEditedContent] = useState(content || "");
     const [isSaving, setIsSaving] = useState(false);
-    const [isDeleting, setIsDeleting] = useState(false);
 
     const { setReplyMessage, replyId, setReplyId } = useMessangerStore();
 
@@ -100,13 +99,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
     }, []);
 
     const handleDelete = (chatId: number, toUserId: number) => {
-      // Start delete animation
-      setIsDeleting(true);
-      
-      // Wait for animation to complete before actual deletion
-      setTimeout(() => {
-        onDelete?.(chatId, toUserId);
-      }, 300); // Match animation duration
+      onDelete?.(chatId, toUserId);
     };
 
     const handleEdit = (message: MessageType) => {
@@ -198,12 +191,6 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                   >
                     {time}
                   </span>
-                  {/* {isSent &&
-									(isRead ? (
-										<CheckCheck className="h-3 w-3 text-primary-foreground" />
-									) : (
-										<Check className="h-3 w-3 text-primary-foreground" />
-									))} */}
                 </div>
               )}
             </p>
@@ -338,8 +325,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
           "group flex flex-col max-w-full md:max-w-[100%] animate-fade-in relative p-1",
           isSent ? "items-end ml-auto" : "items-start mr-auto",
           replyId === message.chatId ? "bg-red-500/15" : "null",
-          "transition-all duration-300",
-          isDeleting && "animate-out fade-out-0 slide-out-to-right-10 opacity-0 scale-95 h-0 overflow-hidden"
+          "transition-all duration-150 delay-150"
         )}
         onMouseEnter={() => !isEditing && setShowActions(true)}
         onMouseLeave={() => !isEditing && setShowActions(false)}

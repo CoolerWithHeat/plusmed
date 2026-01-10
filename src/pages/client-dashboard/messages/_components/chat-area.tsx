@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { useStompSocket, type SocketSubscription } from "@/hooks/socket/use-general-socket";
 import { useMessangerStore } from "@/stores/messanger-store";
 import { useAuthStore } from "@/stores/auth-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
@@ -30,8 +30,9 @@ export function ChatArea({
   const dateRef = useRef<Record<string, HTMLDivElement | null>>({});
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
-  const subscriptionRef = useRef<{ unsubscribe: () => void } | null>(null);
+  const subscriptionRef = useRef<SocketSubscription | null>(null);
   const hasMarkedAsReadRef = useRef<Set<number>>(new Set());
+  const messagesRef = useRef<MessageType[]>([]);
 
   const confirm = useConfirm();
   const { client, connected, subscribe } = useStompSocket();
@@ -148,8 +149,13 @@ export function ChatArea({
     onReadLastMessage(messagesData);
   };
 
-  const onReadLastMessage = (list: MessageType[]) => {
-    if (!connected) return;
+  // Keep messagesRef in sync with messagesData
+  useEffect(() => {
+    messagesRef.current = messagesData;
+  }, [messagesData]);
+
+  const onReadLastMessage = useCallback((list: MessageType[]) => {
+    if (!client?.connected) return;
     const lastMessage = list[list.length - 1];
     if (!lastMessage) return;
     if (lastMessage?.fromUserId === conversationItem?.id) return;
@@ -165,7 +171,7 @@ export function ChatArea({
     client?.publish({ destination: `/addOrReadMessage`, body: messageContent });
     updateMessage(readMessage);
     setStatus("READ");
-  };
+  }, [client, conversationItem?.id, updateMessage, setStatus]);
 
   useEffect(() => {
     if (!connected || !conversationItem?.id || !client) return;
@@ -219,6 +225,7 @@ export function ChatArea({
   useEffect(() => {
     if (!connected || !conversationItem?.id || !user?.id) return;
 
+    // Cleanup previous subscription
     if (subscriptionRef.current) {
       subscriptionRef.current.unsubscribe();
       subscriptionRef.current = null;
@@ -233,8 +240,9 @@ export function ChatArea({
 
             if (response?.object && Array.isArray(response.object)) {
               const newMessages = response.object as MessageType[];
+              // Use ref to get current messages without adding to dependencies
               const currentMessageIds = new Set(
-                messagesData.map((msg) => msg.chatId)
+                messagesRef.current.map((msg) => msg.chatId)
               );
               const newMessageIds = new Set(
                 newMessages.map((msg) => msg.chatId)
@@ -264,7 +272,7 @@ export function ChatArea({
         }
       );
 
-      subscriptionRef.current = subscription || null;
+      subscriptionRef.current = subscription;
     } catch (error) {
       console.error("Error subscribing to messages:", error);
     }
@@ -275,16 +283,7 @@ export function ChatArea({
         subscriptionRef.current = null;
       }
     };
-  }, [
-    connected,
-    conversationItem?.id,
-    user?.id,
-    subscribe,
-    setMessages,
-    removeMessage,
-    messagesData,
-    onReadLastMessage,
-  ]);
+  }, [connected, conversationItem?.id, user?.id, subscribe, setMessages, removeMessage, onReadLastMessage]);
 
   useEffect(() => {
     if (!bottomRef.current) return;
