@@ -43,11 +43,11 @@ class ErrorBoundaryLayout extends Component<Props, State> {
 					)}
 				>
 					<h1 className="text-2xl font-bold text-destructive">
-						{t("Nimadir noto‘g‘ri ketdi")}
+						{t("auth.errors.something_went_wrong")}
 					</h1>
 					<p className="mt-2 text-gray-600">{this.state.error?.message}</p>
 					<Button type="button" onClick={this.resetErrorBoundary}>
-						{t("Qayta urinish")}
+						{t("share.retry")}
 					</Button>
 				</div>
 			);

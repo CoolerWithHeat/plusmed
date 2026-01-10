@@ -54,12 +54,14 @@ export interface IPatientVitals {
 }
 
 export interface IPatientDrugPrescription {
+	id?: number;
 	drug_name: string;
 	course_duration: number;
 	start_date: string;
 	take_periodicity: number;
 	number_of_take_times: number;
 	take_times: ITakeTimes[];
+	deleted?: boolean | null;
 }
 
 export interface ITakeTimes {
@@ -75,9 +77,10 @@ export interface IPrescription {
 	appointmentId: number;
 	plan: string;
 	doctorName: string;
+	patientName?: string;
 	additional_notes?: string;
 	patientDrugPrescriptions: IPatientDrugPrescription[];
-	createdDate: Date
+	createdDate: Date | string;
 }
 
 export interface IPatientProfile {

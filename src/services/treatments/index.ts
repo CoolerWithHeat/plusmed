@@ -1,15 +1,26 @@
-// src/services/treatments/index.ts
 import { useQuery } from "@tanstack/react-query";
 import type {
 	Alphabet,
 	TreatmentLink,
 	TreatmentSlugInfo,
 	TreatmentsList,
+	TreatmentDetailsResponse,
 } from "@/types/treatments";
 import { apiConfig } from "../axios";
 
-// Re-export types for convenience
-export type { Alphabet, TreatmentsList, TreatmentSlugInfo, TreatmentLink };
+export type {
+	Alphabet,
+	TreatmentsList,
+	TreatmentSlugInfo,
+	TreatmentLink,
+	TreatmentDetailsResponse,
+};
+
+
+const getLanguageHeaders = () => {
+	const language = localStorage.getItem("language") || "uz-UZ";
+	return { language };
+};
 
 interface TreatmentParams {
 	alphabet?: string;
@@ -18,146 +29,169 @@ interface TreatmentParams {
 	slug?: string;
 }
 
-export interface TreatmentDoctorsParams {
-	slugList: Array<string>;
-	page: number;
-	pageSize: number;
-	name: string;
-}
-
-export interface Treatment {
-	title: string;
-	label: string; // Translated field from backend
-	slug: string;
-	metaTitle: string;
-	metaDesc: string;
-}
-
 export class TreatmentsService {
-	// 1. GET TREATMENT ALPHABET LIST API
-	// Purpose: Retrieve the list of all alphabet letters used to organize treatments
+	
 	public static async getTreatmentsAlphabetList(): Promise<Array<Alphabet>> {
-		const response = await apiConfig.get("/treatment/getTreatmentAlphabet");
+		const response = await apiConfig.get("/treatment/getTreatmentAlphabet", {
+			headers: getLanguageHeaders(),
+		});
 		return response?.data;
 	}
 
 	public useFetchTreatmentsAlphabetList() {
+		const language = localStorage.getItem("language") || "uz-UZ";
 		return useQuery<Array<Alphabet>>({
-			queryKey: ["treatment-alphabet-list"],
+			queryKey: ["treatment-alphabet-list", language],
 			queryFn: () => TreatmentsService.getTreatmentsAlphabetList(),
-			staleTime: 5 * 60 * 1000, // Cache for 5 minutes
+			staleTime: 5 * 60 * 1000, 
 		});
 	}
 
-	// 2. GET TREATMENTS LIST API
-	// Purpose: Retrieve complete list of all treatments grouped by alphabet letters
+	
 	public static async fetchTreatmentsList(): Promise<Array<TreatmentsList>> {
-		const response = await apiConfig.get("/treatment/list");
+		const response = await apiConfig.get("/treatment/list", {
+			headers: getLanguageHeaders(),
+		});
 		return response.data;
 	}
 
 	public useFetchTreatmentsList() {
+		const language = localStorage.getItem("language") || "uz-UZ";
 		return useQuery<Array<TreatmentsList>>({
-			queryKey: ["treatment-lists"],
+			queryKey: ["treatment-lists", language],
 			queryFn: () => TreatmentsService.fetchTreatmentsList(),
 			staleTime: 5 * 60 * 1000, // Cache for 5 minutes
 		});
 	}
 
-	// 3. GET TREATMENTS BY ALPHABET API
-	// Purpose: Get all treatments that start with a specific alphabet letter
+
 	public static async fetchTreatmentsByAlphabet(
 		params: TreatmentParams,
-	): Promise<Array<Treatment>> {
+	): Promise<Array<TreatmentLink>> {
 		const response = await apiConfig.get("/treatment/getAlphabet", {
 			params: { alphabet: params.alphabet },
+			headers: getLanguageHeaders(),
 		});
 		return response.data;
 	}
 
 	public useFetchTreatmentsByAlphabet(params: TreatmentParams) {
-		return useQuery<Array<Treatment>>({
-			queryKey: ["treatment-by-alphabet", params.alphabet],
+		const language = localStorage.getItem("language") || "uz-UZ";
+		return useQuery<Array<TreatmentLink>>({
+			queryKey: ["treatment-by-alphabet", params.alphabet, language],
 			queryFn: () => TreatmentsService.fetchTreatmentsByAlphabet(params),
 			enabled: !!params.alphabet,
 			staleTime: 5 * 60 * 1000,
 		});
 	}
 
-	// 4. GET TREATMENT SLUG LIST API
-	// Purpose: Retrieve list of all treatment slugs with page count information for Static Site Generation
+	
 	public static async fetchTreatmentSlugList(): Promise<TreatmentSlugInfo[]> {
 		const response = await apiConfig.get<TreatmentSlugInfo[]>(
 			"/treatment/getTreatmentSlugList",
+			{ headers: getLanguageHeaders() },
 		);
 		return response?.data;
 	}
 
 	public useFetchTreatmentSlugList() {
+		const language = localStorage.getItem("language") || "uz-UZ";
 		return useQuery({
-			queryKey: ["treatment-slug-list"],
+			queryKey: ["treatment-slug-list", language],
 			queryFn: () => TreatmentsService.fetchTreatmentSlugList(),
-			staleTime: 10 * 60 * 1000, // Cache longer as this data rarely changes
+			staleTime: 10 * 60 * 1000, 
 		});
 	}
 
-	// 5. GET TREATMENT INFO API
-	// Purpose: Retrieve detailed information about a specific treatment
+	
 	public static async fetchTreatmentInfo(params: TreatmentParams) {
 		const response = await apiConfig.get("/treatment/getTreatment", {
 			params: { treatment: params.treatment },
+			headers: getLanguageHeaders(),
 		});
 		return response.data;
 	}
 
 	public useFetchTreatmentInfo(params: TreatmentParams) {
+		const language = localStorage.getItem("language") || "uz-UZ";
 		return useQuery({
-			queryKey: ["treatment-info", params.treatment],
+			queryKey: ["treatment-info", params.treatment, language],
 			queryFn: () => TreatmentsService.fetchTreatmentInfo(params),
 			enabled: !!params.treatment,
 			staleTime: 5 * 60 * 1000,
 		});
 	}
 
-	// 6. GET SYMPTOMS BY TREATMENT API
-	// Purpose: Retrieve symptoms/categories that are related to a specific treatment
+	
 	public static async fetchSymptomByThreatment(params: TreatmentParams) {
 		const response = await apiConfig.get("/treatment/get", {
 			params: { treatment: params.category },
+			headers: getLanguageHeaders(),
 		});
 
 		return response.data;
 	}
 
 	public useFetchSymptomByThreatment(params: TreatmentParams) {
+		const language = localStorage.getItem("language") || "uz-UZ";
 		return useQuery({
-			queryKey: ["symptoms-by-treatment", params.category],
+			queryKey: ["symptoms-by-treatment", params.category, language],
 			queryFn: () => TreatmentsService.fetchSymptomByThreatment(params),
 			enabled: !!params.category,
 			staleTime: 5 * 60 * 1000,
 		});
 	}
 
-	public static async fetchDoctorsByTreatments(params: TreatmentDoctorsParams) {
-		const payload = {
-			page: params.page,
-			pageSize: params.pageSize,
-			slugList: params.slugList,
-			name: params.name ?? "",
-		};
-
-		// Try POST instead of GET (backend might support both)
-		const response = await apiConfig.post("/treatment/getDoctorList", payload);
-
-		return response.data?.data ?? response.data;
+	/**
+	 * Fetch complete treatment details including doctors, symptoms, and category info
+	 * Similar to the pageProps pattern with treatmentAlphabetList, treatmentSymptoms, category, and treatmentDoctors
+	 */
+	public static async fetchTreatmentDetails(params: {
+		category: string;
+		page?: number;
+		pageSize?: number;
+	}): Promise<TreatmentDetailsResponse> {
+		const response = await apiConfig.get("/treatment/getTreatmentDetails", {
+			params: {
+				category: params.category,
+				page: params.page || 1,
+				pageSize: params.pageSize || 10,
+			},
+			headers: getLanguageHeaders(),
+		});
+		return response.data;
 	}
 
-	public useFetchDoctorsByTreatments(params: TreatmentDoctorsParams) {
-		return useQuery({
-			queryKey: ["doctors-by-treatment", params.slugList, params.page],
-			queryFn: () => TreatmentsService.fetchDoctorsByTreatments(params),
-			enabled: params.slugList.length > 0, // clean & deterministic
+	public useFetchTreatmentDetails(params: {
+		category: string;
+		page?: number;
+		pageSize?: number;
+	}) {
+		const language = localStorage.getItem("language") || "uz-UZ";
+		return useQuery<TreatmentDetailsResponse>({
+			queryKey: [
+				"treatment-details",
+				params.category,
+				params.page,
+				params.pageSize,
+				language,
+			],
+			queryFn: () => TreatmentsService.fetchTreatmentDetails(params),
+			enabled: !!params.category,
 			staleTime: 5 * 60 * 1000,
 		});
 	}
 }
+
+
+export const getDoctorsByTreatments = async (lang = 'ru', data) => {
+  const headers = {
+    language: lang,
+  };
+
+
+return apiConfig.get('/treatment/getDoctorList', {
+  params: data,
+  headers: headers,
+}).then(response => response.data);
+};

@@ -2,10 +2,6 @@ import { format } from "date-fns";
 import { MinusIcon, Users } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-	formatPhoneNumberIntl,
-	isValidPhoneNumber,
-} from "react-phone-number-input";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
@@ -49,7 +45,7 @@ export default function PatientsPage() {
 		() => data?.appointmentResponses || [],
 		[data],
 	);
-
+	
 	const navigation = useNavigate();
 
 	const total = allPatients.length;
@@ -130,32 +126,12 @@ export default function PatientsPage() {
 			cellId: "2",
 		},
 		{
-			accessorKey: "mobileNumber",
-			header: ({ column }) => (
-				<DataTableColumnHeader
-					title={t("dashboard.myPatients.phone")}
-					column={column}
-				/>
-			),
-			cell: ({ row }) =>
-				row.original.mobileNumber ? (
-					<span className="font-mono text-sm">
-						{isValidPhoneNumber(row.original.mobileNumber)
-							? formatPhoneNumberIntl(row.original.mobileNumber)
-							: row.original.mobileNumber}
-					</span>
-				) : (
-					<MinusIcon className="size-4 text-muted-foreground" />
-				),
-			cellId: "3",
-		},
-		{
 			accessorKey: "callCount",
 			header: t("dashboard.myPatients.calls"),
 			cell: ({ row }) => (
 				<span className="text-center">{row.original.callCount || 0}</span>
 			),
-			cellId: "4",
+			cellId: "3",
 		},
 	];
 
@@ -183,9 +159,7 @@ export default function PatientsPage() {
 						columns={columns}
 						data={patients}
 						onRowClick={(row) =>
-							navigation(`/dashboard/my-patients/${row.patientId}`, {
-								state: { mobileNumber: row.mobileNumber },
-							})
+							navigation(`/dashboard/my-patients/${row.patientId}`)
 						}
 						isLoading={isPending}
 						empty={{

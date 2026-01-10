@@ -69,7 +69,7 @@ export default function CreatePrescriptionDialog({
 		useState<Appointment | null>(null);
 
 	const { t } = useTranslation();
-
+	
 	// Reset state when dialog is closed
 	useEffect(() => {
 		if (!open) {

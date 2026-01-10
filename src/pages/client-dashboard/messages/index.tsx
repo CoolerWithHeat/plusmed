@@ -6,6 +6,8 @@ import { MessagesService } from "@/services/_authenticated/messages";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { ChatVisibility } from "../../../enums/chat-enum";
@@ -35,14 +37,19 @@ export default function MessagesPage() {
   const { t } = useTranslation();
   const { addQueryParams } = useQueryParamUtils();
   const loggedUser = getLoggedInUser();
+  const queryClient = useQueryClient();
   const {
     auth: { user },
   } = useAuthStore();
   const [searchParams] = useSearchParams();
   const doctorIdFromUrl = searchParams.get("doctorId");
+  const { connected, subscribe } = useStompSocket();
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const chatListSubscriptionRef = useRef<{ unsubscribe: () => void } | null>(
+    null
+  );
 
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
@@ -88,7 +95,7 @@ export default function MessagesPage() {
       setActiveConversationId(id);
       addQueryParams({ doctorId: id });
     },
-    [addQueryParams],
+    [addQueryParams]
   );
 
   useEffect(() => {
@@ -103,7 +110,7 @@ export default function MessagesPage() {
       {
         root: containerRef.current,
         rootMargin: "120px",
-      },
+      }
     );
 
     observer.observe(loadMoreRef.current);
@@ -114,7 +121,47 @@ export default function MessagesPage() {
   useEffect(() => {
     if (!messages?.data) return;
     setMessages(messages.data?.object);
-  }, [messages]);
+  }, [messages, setMessages]);
+
+  // Subscribe to real-time conversation list updates
+  useEffect(() => {
+    if (!connected || !user?.id) return;
+
+    // Unsubscribe from previous subscription
+    if (chatListSubscriptionRef.current) {
+      chatListSubscriptionRef.current.unsubscribe();
+      chatListSubscriptionRef.current = null;
+    }
+
+    try {
+      const subscription = subscribe(
+        `/topic/chat/list/${user.id}`,
+        (message) => {
+          try {
+            const response = JSON.parse(message.body);
+
+            // Invalidate and refetch the chat list
+            if (response?.object || response?.data) {
+              queryClient.invalidateQueries({ queryKey: ["get-chat-list"] });
+            }
+          } catch (error) {
+            console.error("Error parsing chat list update:", error);
+          }
+        }
+      );
+
+      chatListSubscriptionRef.current = subscription || null;
+    } catch (error) {
+      console.error("Error subscribing to chat list:", error);
+    }
+
+    return () => {
+      if (chatListSubscriptionRef.current) {
+        chatListSubscriptionRef.current.unsubscribe();
+        chatListSubscriptionRef.current = null;
+      }
+    };
+  }, [connected, user?.id, subscribe, queryClient]);
 
   return (
     <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
@@ -122,7 +169,7 @@ export default function MessagesPage() {
         ref={containerRef}
         className={cn(
           "w-full md:max-w-96 h-full overflow-y-auto transition-all",
-          isOpenChatList ? "max-w-full" : "max-w-0",
+          isOpenChatList ? "max-w-full" : "max-w-0"
         )}
       >
         {isLoading && conversations.length === 0 && (

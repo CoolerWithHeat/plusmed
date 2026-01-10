@@ -79,9 +79,36 @@ export class AppointmentApi {
 		});
 	}
 
-	static async cancelAppointment(appointmentId: number) {
-		const response = await apiConfig.post(`/patient/appointment/cancel/${appointmentId}`);
-		return response?.data;
+	public static async cancelAppointment(appointmentId: number) {
+		const response = await apiConfig.delete(
+			`/patient/appointment/${appointmentId}`,
+		);
+		return response.data;
+	}
+
+	public static async leaveFeedback(params: {
+		appointmentId: number;
+		rating: number;
+		comment?: string;
+	}) {
+		const response = await apiConfig.post(
+			"/patient/leaveAppointmentFeedback",
+			params,
+		);
+		return response.data;
+	}
+
+	public static async rescheduleAppointment(params: {
+		appointmentId: number;
+		doctorId: number;
+		appointmentDateTime: string;
+		reason?: string;
+		cardId?: string;
+		tariffId?: number;
+		appointmentMinute?: number;
+	}) {
+		const response = await apiConfig.put("/patient/appointment", params);
+		return response.data;
 	}
 
 	public useCancelAppointment() {
@@ -89,6 +116,32 @@ export class AppointmentApi {
 			mutationKey: ["cancel-appointment"],
 			mutationFn: (appointmentId: number) =>
 				AppointmentApi.cancelAppointment(appointmentId),
+		});
+	}
+	public useLeaveFeedback() {
+		return useMutation({
+			mutationKey: ["leave-feedback"],
+			mutationFn: (params: {
+				appointmentId: number;
+				rating: number;
+				comment?: string;
+			}) => AppointmentApi.leaveFeedback(params),
+		});
+	}
+
+	// Hook for reschedule appointment
+	public useRescheduleAppointment() {
+		return useMutation({
+			mutationKey: ["reschedule-appointment"],
+			mutationFn: (params: {
+				appointmentId: number;
+				doctorId: number;
+				appointmentDateTime: string;
+				reason?: string;
+				cardId?: string;
+				tariffId?: number;
+				appointmentMinute?: number;
+			}) => AppointmentApi.rescheduleAppointment(params),
 		});
 	}
 }

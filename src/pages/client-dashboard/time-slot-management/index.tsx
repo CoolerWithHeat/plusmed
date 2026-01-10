@@ -1,4 +1,4 @@
-/** biome-ignore-all lint/suspicious/useIterableCallbackReturn: <explanation> */
+/** biome-ignore-all lint/suspicious/useIterableCallbackReturn: <explanation>*/
 
 import { addDays, format } from "date-fns";
 import { useEffect, useState } from "react";

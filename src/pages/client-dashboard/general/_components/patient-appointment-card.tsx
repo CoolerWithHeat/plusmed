@@ -1,21 +1,22 @@
+import { Card } from "@/components";
+import type { IPatient } from "@/types/_authenticated/patient";
 import { Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Card } from "@/components";
-import type { IPatient } from "@/types/_authenticated/patient";
+import { AppointmentActions } from "./appointment-actions";
 
 interface PatientAppointmentCardProps {
   appointment: IPatient;
   onClick?: () => void;
   className?: string;
-  onDelete?: (appointmentId: number) => Promise<void>;
-  onUpdate?: (appointment: IPatient) => void;
+  showActions?: boolean;
 }
 
 export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
   appointment,
   className = "",
   onClick,
+  showActions = true,
 }) => {
   const { t } = useTranslation();
 
@@ -137,6 +138,12 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
             </div>
           </div>
         )}
+
+        {/* Action Buttons */}
+        <AppointmentActions
+          appointment={appointment}
+          showActions={showActions}
+        />
       </div>
     </Card>
   );

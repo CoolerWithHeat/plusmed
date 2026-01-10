@@ -88,16 +88,8 @@ export default function CreatePrescriptionStepZero({
 					}),
 				);
 
-				// Filter for completed appointments only
-				const completedAppointments = convertedAppointments.filter(
-					(appointment: IAppointment) =>
-						appointment.status === "COMPLETE" ||
-						appointment.status === "END_CALL" ||
-						appointment.status === "COMPLETED",
-				);
-
 				// Sort by date (most recent first)
-				const sortedAppointments = completedAppointments.sort(
+				const sortedAppointments = convertedAppointments.sort(
 					(a: IAppointment, b: IAppointment) => {
 						if (!a.date || !b.date) return 0;
 						const dateA = parseDate(a.date);
