@@ -16,6 +16,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { AppointmentFilterPanel } from "./_components/filter-panel";
+import UpdateAppointmentModal from "./_components/update-appointment";
 
 const { useGetFilteredAppointmentsInfinite } = new AppointmentApi();
 
@@ -87,7 +88,7 @@ export default function AppointmentsPage() {
     throw new Error("An error occurred while fetching appointments!");
   }
 
-  const handleDeleteAppointment = async (appointmentId: number) => {
+  const handleCancelAppointment = async (appointmentId: number) => {
     if (
       !window.confirm(
         t(
@@ -121,13 +122,12 @@ export default function AppointmentsPage() {
     }
   };
 
-  const handleUpdateAppointment = (appointment: IPatient) => {
+  const rescheduleAppointment = (appointment: IPatient) => {
     setAppointmentToUpdate(appointment);
     setIsUpdateModalOpen(true);
   };
 
   const handleUpdateSuccess = () => {
-    // Refresh appointments
     refetch();
   };
 
@@ -180,10 +180,10 @@ export default function AppointmentsPage() {
               <div key={appointment.appointmentId}>
                 <PatientAppointmentCard
                   appointment={appointment}
-                  onClick={() => {
-                    setSelectedAppointment(appointment);
-                    setIsModalOpen(true);
-                  }}
+                  onReschedule={() => rescheduleAppointment(appointment)}
+                  onCancel={() =>
+                    handleCancelAppointment(appointment.appointmentId)
+                  }
                 />
               </div>
             ))
@@ -212,8 +212,7 @@ export default function AppointmentsPage() {
         }}
       />
 
-      {/* TODO: appointment dialog */}
-      {/* <UpdateAppointmentModal
+      <UpdateAppointmentModal
         appointment={appointmentToUpdate}
         open={isUpdateModalOpen}
         onClose={() => {
@@ -221,7 +220,7 @@ export default function AppointmentsPage() {
           setAppointmentToUpdate(null);
         }}
         onSuccess={handleUpdateSuccess}
-      /> */}
+      />
     </PageWrapper>
   );
 }
