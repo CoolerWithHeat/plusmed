@@ -1194,7 +1194,7 @@
 		"region": "Регион",
 		"select-region": "Выберите регион",
 		"general": {
-			"view_all": "",
+			"view_all": "Просмотреть все записи на прием",
 			"appointments": "Встречи",
 			"no_appointments": "Нет встреч",
 			"no_appointments_for_date": "На выбранную дату встречи нет",
@@ -1469,6 +1469,11 @@
 			}
 		},
 		"prescriptions": {
+			"in_progress": "В процессе",
+			"missed": "Пропущено",
+			"expired": "Просрочено",
+			"upcoming": "Предстоящее",
+			"waiting": "Ожидание",
 			"edit-drug": "Редактировать",
 			"search": "Поиск...",
 			"updated-success": "Рецепт успешно обновлен!",
@@ -1626,7 +1631,7 @@
 			"conversations": "Переписки",
 			"searchPlaceholder": "Поиск сообщений...",
 			"noConversations": "Пока нет переписок",
-			"selectConversation":"Выберите разговор",
+			"selectConversation": "Выберите разговор",
 			"typeMessage": "Введите сообщение...",
 			"send": "Отправить",
 			"no_conversations": "Переписок пока нет",
