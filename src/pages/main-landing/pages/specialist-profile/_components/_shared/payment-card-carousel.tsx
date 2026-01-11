@@ -46,6 +46,7 @@ interface PaymentCardCarouselProps {
 	onSlideChange?: (index: number) => void;
 	cards?: ICard[];
 	className?: string;
+	totalCost?: number;
 }
 
 export function PaymentCardCarousel({
@@ -56,6 +57,7 @@ export function PaymentCardCarousel({
 	onSlideChange,
 	cards = [],
 	className,
+	totalCost,
 }: PaymentCardCarouselProps) {
 	const navigate = useNavigate();
 
@@ -69,7 +71,7 @@ export function PaymentCardCarousel({
 				<CarouselContent className="-ml-2">
 					{cards.map((card) => (
 						<CarouselItem key={card.id} className="pl-2">
-							<PaymentCard card={card} onTopUp={onTopUp} />
+							<PaymentCard card={card} onTopUp={onTopUp} totalCost={totalCost} />
 						</CarouselItem>
 					))}
 					<CarouselItem className="pl-2">
@@ -103,13 +105,20 @@ export function PaymentCardCarousel({
 interface PaymentCardProps {
 	card: ICard;
 	onTopUp?: () => void;
+	totalCost?: number;
 }
 
-export function PaymentCard({ card, onTopUp }: PaymentCardProps) {
+export function PaymentCard({ card, onTopUp, totalCost }: PaymentCardProps) {
 	const { t } = useTranslation();
 	const { copyToClipboard, isCopied } = useClipboard();
 
 	const imageURL = getCardsImagePath(card?.image as string);
+
+	// Check if balance is insufficient
+	const hasInsufficientFunds =
+		totalCost !== undefined &&
+		card.balance !== undefined &&
+		(card.balance === 0 || card.balance < totalCost);
 
 	return (
 		<div
@@ -122,11 +131,26 @@ export function PaymentCard({ card, onTopUp }: PaymentCardProps) {
 				}
 			}}
 		>
+			{/* Insufficient Funds Warning */}
+			{hasInsufficientFunds && (
+				<div className="absolute z-10 w-full bottom-16 mb-3 bg-red-600 text-white px-4 py-4 text-sm font-semibold text-center">
+					{t("creditCards.insufficientFunds")}
+				</div>
+			)}
+
 			<div className="transition-transform duration-300 relative">
+				{/* Muted overlay when insufficient funds */}
+				{hasInsufficientFunds && (
+					<div className="absolute inset-0 bg-muted/70 dark:bg-muted/80 rounded-3xl z-[5]" />
+				)}
+
 				<img
 					src={imageURL}
 					alt={card.name}
-					className="w-full h-auto rounded-3xl object-cover aspect-[358/184]"
+					className={cn(
+						"w-full h-auto rounded-3xl object-cover aspect-[358/184]",
+						hasInsufficientFunds && "opacity-50 grayscale"
+					)}
 				/>
 
 				{card.cardTypeImage && (

@@ -23,7 +23,7 @@ export interface ConfirmationStepProps {
 	cards?: UserCard[];
 	onContinue?: () => void;
 	onCancel?: () => void;
-	isBooking?: boolean;
+	isBooking?: boolean;	
 }
 
 export function ConfirmationStep({
@@ -46,7 +46,7 @@ export function ConfirmationStep({
 	const selectedTariff = consultationPlans?.find(
 		(plan) => String(plan.id) === selectedPlan,
 	);
-
+	
 	const consultationDuration = selectedTariff?.duration || selectedDuration || 0;
 	const totalCost =
 		selectedTariff?.price && selectedTariff.price > 0
@@ -54,6 +54,14 @@ export function ConfirmationStep({
 			: doctorFee && doctorFee * consultationDuration;
 
 	const { data: cardList } = useGetCardsList();
+
+	// Check if the currently selected card has insufficient funds
+	const cards = (cardList?.data as ICard[]) || [];
+	const selectedCard = cards[currentCardSlide || 0];
+	const hasInsufficientFunds =
+		totalCost !== undefined &&
+		selectedCard?.balance !== undefined &&
+		(selectedCard.balance === 0 || selectedCard.balance < totalCost);
 
 	return (
 		<div className="px-5 pb-4">
@@ -79,7 +87,8 @@ export function ConfirmationStep({
 				setCarouselApi={setCardsCarouselApi}
 				currentSlide={currentCardSlide}
 				onSlideChange={setCurrentCardSlide}
-				cards={cardList?.data as ICard[]}
+				cards={cards}
+				totalCost={totalCost}
 			/>
 
 			{/* Top Up Dialog */}
@@ -103,7 +112,7 @@ export function ConfirmationStep({
 				<Button
 					type="button"
 					onClick={onContinue}
-					disabled={isBooking}
+					disabled={isBooking || hasInsufficientFunds}
 					className="!bg-primary hover:!bg-[#c40f2d] dark:hover:!bg-primary/90 rounded-xl h-12 px-6 text-white font-montserrat font-semibold text-base disabled:opacity-50 disabled:cursor-not-allowed"
 				>
 					{isBooking

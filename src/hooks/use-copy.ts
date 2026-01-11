@@ -22,7 +22,7 @@ export function useClipboard() {
 			if (navigator.clipboard && window.isSecureContext) {
 				try {
 					await navigator.clipboard.writeText(text);
-					setIsCopied(true);
+					setIsCopied(true);					
 					toast.success(t(message));
 				} catch (err) {
 					console.error("Clipboard write error:", err);
