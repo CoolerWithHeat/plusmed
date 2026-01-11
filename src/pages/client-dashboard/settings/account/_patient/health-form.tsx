@@ -17,8 +17,8 @@ import { Input } from "@/components/ui/input";
 import { SettingsService } from "@/services/_authenticated/settings";
 import { AuthService } from "@/services/auth/log-in";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { type HealthFormValues, healthFormSchema } from "../health-schema";
 import { NumberInput } from "../../../../../components/ui/number-input";
+import {  healthFormSchema, type HealthFormValues } from "../health-schema";
 
 const { useUpdatePatientInfo } = new SettingsService();
 const { setLoggedInUser } = new AuthService();
@@ -34,7 +34,7 @@ export function PatientHealthForm() {
   const { mutateAsync } = useUpdatePatientInfo();
 
   const form = useForm<HealthFormValues>({
-    resolver: zodResolver(healthFormSchema),
+    resolver: zodResolver(healthFormSchema(t)),
     defaultValues: {
       height: user?.vitals?.height ? Number(user?.vitals?.height) : undefined,
       weight: user?.vitals?.weight ? Number(user?.vitals?.weight) : undefined,
