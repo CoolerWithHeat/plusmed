@@ -22,11 +22,11 @@ import UserDialogram from "@/pages/client-dashboard/general/_components/user-dio
 import { useTheme } from "@/providers/theme-provider";
 import { PatientsService } from "@/services/_authenticated/patients";
 import type { IPatientDocument } from "@/services/documents";
+import type { IPrescription } from "@/types/_authenticated/patient";
 import { formatDateLocal, parseDDMMYYYY } from "@/utils/date-format";
 import { NewPrescriptionCard } from "./_components/create-prescription";
 import CreatePrescriptionDialog from "./_components/create-prescription-dialog";
 import PrescriptionCard from "./_components/prescription-card";
-import type { IPrescription } from "@/types/_authenticated/patient";
 
 const PatientInfo = () => {
 	const { t } = useTranslation();
@@ -55,7 +55,6 @@ const PatientInfo = () => {
 	};
 
 	const handleEditPrescription = (prescription: IPrescription) => {
-		
 		setEditingPrescription(prescription);
 		setPrescriptionOpen(true);
 	};

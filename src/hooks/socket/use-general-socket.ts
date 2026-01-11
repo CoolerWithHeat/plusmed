@@ -1,7 +1,12 @@
-import { getAuthToken } from "@/utils/token-service";
-import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
+import {
+	Client,
+	type IFrame,
+	type IMessage,
+	type StompSubscription,
+} from "@stomp/stompjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
+import { getAuthToken } from "@/utils/token-service";
 
 type PendingPublish = {
 	destination: string;
@@ -22,7 +27,8 @@ export type SocketSubscription = {
 };
 
 let subscriptionIdCounter = 0;
-const generateSubscriptionId = () => `sub-${++subscriptionIdCounter}-${Date.now()}`;
+const generateSubscriptionId = () =>
+	`sub-${++subscriptionIdCounter}-${Date.now()}`;
 
 export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);
@@ -36,8 +42,6 @@ export function useStompSocket() {
 
 	useEffect(() => {
 		if (!token) return;
-
-
 
 		const client = new Client({
 			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
@@ -55,7 +59,11 @@ export function useStompSocket() {
 				setConnected(true);
 
 				savedSubscriptions.current.forEach((sub) => {
-					const stompSub = client.subscribe(sub.destination, sub.callback, sub.headers);
+					const stompSub = client.subscribe(
+						sub.destination,
+						sub.callback,
+						sub.headers,
+					);
 					activeSubscriptions.current.set(sub.id, stompSub);
 				});
 
@@ -95,61 +103,69 @@ export function useStompSocket() {
 		};
 	}, [token]);
 
-	const publish = useCallback((
-		destination: string,
-		body: unknown,
-		headers?: Record<string, string>,
-	) => {
-		const payload = typeof body === "string" ? body : JSON.stringify(body);
+	const publish = useCallback(
+		(destination: string, body: unknown, headers?: Record<string, string>) => {
+			const payload = typeof body === "string" ? body : JSON.stringify(body);
 
-		if (!clientRef.current?.connected) {
-			pendingPublishes.current.push({
+			if (!clientRef.current?.connected) {
+				pendingPublishes.current.push({
+					destination,
+					body: payload,
+					headers,
+				});
+				return;
+			}
+
+			clientRef.current.publish({
 				destination,
 				body: payload,
 				headers,
 			});
-			return;
-		}
+		},
+		[],
+	);
 
-		clientRef.current.publish({
-			destination,
-			body: payload,
-			headers,
-		});
-	}, []);
+	const subscribe = useCallback(
+		(
+			destination: string,
+			callback: (msg: IMessage) => void,
+			headers?: Record<string, string>,
+		): SocketSubscription => {
+			const id = generateSubscriptionId();
 
-	const subscribe = useCallback((
-		destination: string,
-		callback: (msg: IMessage) => void,
-		headers?: Record<string, string>,
-	): SocketSubscription => {
-		const id = generateSubscriptionId();
+			// 💾 SAVE FOR RECONNECT
+			savedSubscriptions.current.push({ id, destination, callback, headers });
 
-		// 💾 SAVE FOR RECONNECT
-		savedSubscriptions.current.push({ id, destination, callback, headers });
-
-		// Subscribe if connected
-		if (clientRef.current?.connected) {
-			const stompSub = clientRef.current.subscribe(destination, callback, headers);
-			activeSubscriptions.current.set(id, stompSub);
-		}
-
-		// Return subscription object with proper cleanup
-		return {
-			id,
-			unsubscribe: () => {
-				// Remove from saved subscriptions to prevent re-subscription on reconnect
-				savedSubscriptions.current = savedSubscriptions.current.filter(s => s.id !== id);
-
-				// Unsubscribe from active STOMP subscription if exists
-				const activeSub = activeSubscriptions.current.get(id);
-				if (activeSub) {
-					activeSub.unsubscribe();
-					activeSubscriptions.current.delete(id);
-				}
+			// Subscribe if connected
+			if (clientRef.current?.connected) {
+				const stompSub = clientRef.current.subscribe(
+					destination,
+					callback,
+					headers,
+				);
+				activeSubscriptions.current.set(id, stompSub);
 			}
-		};
-	}, []);
+
+			// Return subscription object with proper cleanup
+			return {
+				id,
+				unsubscribe: () => {
+					// Remove from saved subscriptions to prevent re-subscription on reconnect
+					savedSubscriptions.current = savedSubscriptions.current.filter(
+						(s) => s.id !== id,
+					);
+
+					// Unsubscribe from active STOMP subscription if exists
+					const activeSub = activeSubscriptions.current.get(id);
+					if (activeSub) {
+						activeSub.unsubscribe();
+						activeSubscriptions.current.delete(id);
+					}
+				},
+			};
+		},
+		[],
+	);
 
 	return {
 		client: clientRef.current,
@@ -188,22 +204,22 @@ export function useSocket(): UseSocketReturn {
 				}
 			},
 			onConnect: () => {
-				console.log('Connected to WebSocket');
+				console.log("Connected to WebSocket");
 				setSocket(stompClient);
 				setIsConnected(true);
 			},
 			onDisconnect: () => {
-				console.log('Disconnected from WebSocket');
+				console.log("Disconnected from WebSocket");
 				setIsConnected(false);
 				setSocket(null);
 			},
-			onStompError: (frame: IMessage) => {
-				console.error('STOMP error:', frame.headers['message'], frame.body);
+			onStompError: (frame: IFrame) => {
+				console.error("STOMP error:", frame.headers.message, frame.body);
 				setIsConnected(false);
 				setSocket(null);
 			},
 			onWebSocketError: (event: Event) => {
-				console.error('WebSocket error:', event);
+				console.error("WebSocket error:", event);
 				setIsConnected(false);
 				setSocket(null);
 			},

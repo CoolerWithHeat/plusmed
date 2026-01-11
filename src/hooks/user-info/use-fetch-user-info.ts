@@ -14,7 +14,6 @@ export function useFetchUserInfo() {
 
 	const isPatient = user?.role === "patient";
 
-
 	const {
 		data: patientProfile,
 		isPending: patientLoading,
@@ -36,7 +35,6 @@ export function useFetchUserInfo() {
 				}
 			}
 		};
-
 
 		fetchPatientInfo();
 	}, [isPatient, patientProfile, user]);
@@ -65,12 +63,11 @@ export function useFetchUserInfo() {
 					profileImageUrl: patientProfile.data.profileImageUrl,
 					mobileNumber: user?.mobileNumber || loginInfo?.mobileNumber,
 					role: user?.role,
-					speciality: user?.speciality
+					speciality: user?.speciality,
 				});
 			}
 		}
 	}, [patientProfile, isPatient]);
-
 
 	return {
 		isLoading,

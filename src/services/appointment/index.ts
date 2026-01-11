@@ -16,7 +16,11 @@ export interface IAppointmentFilterParams {
 }
 
 export class AppointmentApi {
-	public static async getPatientsAppointment(params: IAppointmentParams) {
+	// TODO: Add response type information
+
+	public static async getPatientsAppointment(
+		params: IAppointmentParams,
+	): Promise<any> {
 		let url = "/patient/total-appointment-list";
 		if (params.status) {
 			url = `/patient/appointment-list/${params.status}`;

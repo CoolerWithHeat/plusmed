@@ -92,7 +92,6 @@ export const RatePagination: React.FC<RatePaginationProps> = ({
 
 	if (total <= 10) return null;
 
-
 	return (
 		<div className="flex flex-col items-center justify-between gap-4 sm:flex-row py-2">
 			{isRowsAdjustable && (

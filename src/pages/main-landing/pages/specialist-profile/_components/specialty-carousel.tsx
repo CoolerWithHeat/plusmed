@@ -31,7 +31,6 @@ export function SpecialtyCarousel({
 	onSelectSpecialty,
 	setCarouselApi,
 }: SpecialtyCarouselProps) {
-	
 	if (isLoading) {
 		return (
 			<div className="flex gap-2 overflow-hidden">

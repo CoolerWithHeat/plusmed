@@ -8,7 +8,7 @@ export const hasCachedChat = async (id: number) => {
 export const setChatMessages = async (chat: any) => {
 	const messengerDb = new MessengerDBService();
 	const isChatExists = await hasCachedChat(chat.id);
-	let cachedList = isChatExists ? isChatExists.messages : [];
+	const cachedList = isChatExists ? isChatExists.messages : [];
 
 	const messages = [...cachedList, ...chat.object];
 	const sortedMessages = messages

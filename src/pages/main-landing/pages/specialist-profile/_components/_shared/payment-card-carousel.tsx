@@ -149,7 +149,7 @@ export function PaymentCard({ card, onTopUp, totalCost }: PaymentCardProps) {
 					alt={card.name}
 					className={cn(
 						"w-full h-auto rounded-3xl object-cover aspect-[358/184]",
-						hasInsufficientFunds && "opacity-50 grayscale"
+						hasInsufficientFunds && "opacity-50 grayscale",
 					)}
 				/>
 
