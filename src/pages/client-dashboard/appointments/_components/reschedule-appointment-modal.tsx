@@ -1,5 +1,6 @@
 import { Button } from "@/components";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import {
   Carousel,
   CarouselContent,
@@ -107,9 +108,9 @@ export default function RescheduleAppointmentModal({
   const availableDates = generateAvailableDates(selectedDate);
 
   return (
-    <Dialog open={open} onOpenChange={onClose}>
+    <Dialog open={open} onOpenChange={onClose} modal>
       <DialogContent
-        className="max-w-[400px] min-h-[600px] max-h-[85vh] p-0 gap-0 flex flex-col"
+        className="max-w-[400px] min-h-[600px] max-h-[80vh] p-0 gap-0 flex flex-col overflow-hidden"
         showCloseButton={false}
       >
         {/* Header with Close Button */}
@@ -249,23 +250,12 @@ export default function RescheduleAppointmentModal({
                 })}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center py-16 px-6 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border-2 border-dashed border-gray-300 dark:border-gray-600 min-h-[280px]">
-                <div className="bg-white dark:bg-gray-700/50 rounded-full p-5 mb-5 shadow-sm">
-                  <CalendarX className="w-16 h-16 text-gray-400 dark:text-gray-500" />
-                </div>
-                <p className="text-lg font-semibold text-gray-800 dark:text-gray-200 text-center mb-2 font-montserrat">
-                  {t(
-                    "landing-parts.doctor-profile.no-available-times-title",
-                    "Bu sana uchun mavjud vaqt yo'q."
-                  )}
-                </p>
-                <p className="text-sm text-muted-foreground text-center max-w-[280px] leading-relaxed">
-                  {t(
-                    "landing-parts.doctor-profile.no-available-times-description",
-                    "Iltimos, boshqa sanani tanlang"
-                  )}
-                </p>
-              </div>
+              <EmptyPlaceholder className="h-[300px]">
+                <EmptyPlaceholder.Icon icon={<CalendarX size={22} />} />
+                <EmptyPlaceholder.Title className="text-md">
+                  {t("landing-parts.doctor-profile.no-available-times")}
+                </EmptyPlaceholder.Title>
+              </EmptyPlaceholder>
             )}
           </div>
         </div>
