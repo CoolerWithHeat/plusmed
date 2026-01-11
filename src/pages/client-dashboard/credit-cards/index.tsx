@@ -1,22 +1,22 @@
 import { Pencil2Icon } from "@radix-ui/react-icons";
-import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
+import { Loader2, Plus, Trash2 } from "lucide-react";
 import { type MouseEvent, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
+
 import PageWrapper from "@/components/common/page-wrapper";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { useClipboard } from "@/hooks/use-copy";
 import { cn } from "@/lib/utils";
 import { type CreditCard, CreditCardsAPI } from "@/services/credit-cards";
 import { H2 } from "../../../components/typography";
@@ -31,7 +31,7 @@ export function getCardsImagePath(url: string): string {
 
 export default function CreditsCardsPage() {
   const { t } = useTranslation();
-  const { copyToClipboard, isCopied } = useClipboard();
+
   const [isAddCardDialogOpen, setIsAddCardDialogOpen] = useState(false);
   const [isEditCardDialogOpen, setIsEditCardDialogOpen] = useState(false);
   const [isVerifyCardDialogOpen, setIsVerifyCardDialogOpen] = useState(false);
@@ -43,7 +43,7 @@ export default function CreditsCardsPage() {
   const { data: cardsResponse, isLoading } = creditCardsApi.useGetCardsList();
   const cards = cardsResponse?.data || [];
   const removeCardMutation = creditCardsApi.useRemoveCard();
-  
+
   const handleEditCard = (card: CreditCard) => {
     setSelectedCard(card);
     setIsEditCardDialogOpen(true);
@@ -72,14 +72,18 @@ export default function CreditsCardsPage() {
     }
   };
 
-  function onTopUp(e: MouseEvent<HTMLButtonElement, MouseEvent>) {
-    e.stopPropagation();
+  function onTopUp(
+    e: MouseEvent<HTMLButtonElement>,
+    card: CreditCard,
+  ) {
     e.preventDefault();
+    e.stopPropagation();
+    setSelectedCard(card);
     setIsTopUpDialogOpen(true);
   }
 
   return (
-    <PageWrapper className="space-y-6 ">
+    <PageWrapper className="space-y-6">
       <DynamicBreadcrumbs
         items={[
           {
@@ -88,9 +92,10 @@ export default function CreditsCardsPage() {
           },
         ]}
       />
+
       <div className="bg-background rounded-lg p-4 space-y-6">
-        <div className="space-y-2">
-          <H2 className="border-none font-montserrat lg:text-xl md:text-lg text-base py-0">
+        <div>
+          <H2 className="border-none text-xl font-montserrat">
             {t("navigationLinks.credits-cards")}
           </H2>
           <p className="text-muted-foreground">
@@ -99,205 +104,109 @@ export default function CreditsCardsPage() {
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center items-center py-12">
+          <div className="flex justify-center py-12">
             <Loader2 className="w-8 h-8 animate-spin text-primary" />
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
             {cards.map((card) => {
               const imageURL = getCardsImagePath(card.image);
+
               return (
                 <div
                   key={card.id}
                   className={cn(
-                    "relative group max-w-xl",
-                    !card.verify && "cursor-pointer"
+                    "relative group",
+                    !card.verify && "cursor-pointer",
                   )}
-                  onClick={(e) => {
-                    // if card is not verified, open verify card dialog
-                    if (!card.verify) {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleVerifyCard(card);
-                    }
+                  onClick={() => {
+                    if (!card.verify) handleVerifyCard(card);
                   }}
                 >
-                  <div className="transition-transform duration-300 relative">
+                  <div className="relative">
                     <img
                       src={imageURL}
                       alt={card.name}
-                      className="w-full h-auto rounded-3xl object-cover aspect-[358/200]"
+                      className="w-full rounded-3xl aspect-[358/200] object-cover"
                     />
 
-                    {card.cardTypeImage && (
-                      <img
-                        src={card.cardTypeImage}
-                        alt={`${card.cardType} icon`}
-                        className="absolute top-4 right-4 w-12 h-12 object-contain"
-                      />
-                    )}
-
-                    <div className="absolute inset-0 p-4 flex flex-col justify-between text-white gap-2">
-                      <div className="flex justify-between items-start">
-                        <div className="text-white">
+                    <div className="absolute inset-0 p-4 flex flex-col justify-between text-white">
+                      <div className="flex justify-between">
+                        <div>
                           <button
-                            type="button"
-                            onClick={(e) =>
-                              onTopUp(
-                                e as unknown as MouseEvent<
-                                  HTMLButtonElement,
-                                  MouseEvent
-                                >
-                              )
-                            }
-                            className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm transition-colors"
+						  	type="button"
+                            onClick={(e) => onTopUp(e, card)}
+                            className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm"
                           >
                             {t("creditCards.topUp")}
                           </button>
-                          <div className="text-md opacity-90 mt-2">
-                            {card.name}
-                          </div>
+
+                          <div className="mt-2">{card.name}</div>
                         </div>
 
-                        {/* Action Icons */}
-                        <div className="flex items-center gap-2">
+                        <div className="flex gap-2">
                           <button
-                            type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleEditCard(card);
                             }}
-                            className="hover:bg-gray-500/20 p-2 bg-gray-500/20 rounded-lg transition-colors"
-                            aria-label={t("creditCards.edit")}
+							type="button"
+                            className="p-2 bg-gray-500/20 rounded-lg"
                           >
                             <Pencil2Icon className="w-6 h-6" />
                           </button>
+
                           <button
-                            type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               handleDeleteCard(card);
                             }}
-                            className="hover:bg-red-100 p-2 bg-red-400 rounded-lg transition-colors"
-                            aria-label={t("creditCards.delete")}
+							type="button"
+                            className="p-2 bg-red-500 rounded-lg"
                           >
-                            <Trash2 className="h-5 w-5 text-white" />
+                            <Trash2 className="w-5 h-5 text-white" />
                           </button>
                         </div>
                       </div>
 
-                      {/* Balance Section */}
-                      {card.balance !== undefined && card.balance !== null && (
-                        <div className="flex items-end gap-4 -mt-2">
-                          <div className="text-md opacity-70 mb-0.5">
-                            {t("creditCards.balance", "Balance")}
-                          </div>
-                          <div className="text-3xl font-semibold">
-                            {card.balance.toLocaleString()}{" "}
-                            <span className="text-lg">
-                              {t("creditCards.currency", "uzs")}
-                            </span>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Bottom Section */}
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <div className="flex flex-col gap-1">
-                            <div className="flex items-center gap-2">
-                              <span className="text-md font-mono tracking-wider">
-                                {card?.number}
-                              </span>
-                              {card.number && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    copyToClipboard(
-                                      card.number.replace(/\s/g, ""),
-                                      t("creditCards.cardNumberCopied")
-                                    );
-                                  }}
-                                  className="hover:opacity-70 transition-opacity active:scale-95"
-                                  aria-label="Copy card number"
-                                >
-                                  <Copy
-                                    className={`h-4 w-4 cursor-pointer ${
-                                      isCopied ? "text-white" : ""
-                                    }`}
-                                  />
-                                </button>
-                              )}
-                            </div>
-                            {card.mfo && (
-                              <span className="text-base opacity-80">
-                                {card.mfo}
-                              </span>
-                            )}
-                          </div>
-                          <span className="text-xs">
-                            {card.expireDate || ""}
+                      {card.balance !== null && (
+                        <div className="text-3xl font-semibold">
+                          {card.balance.toLocaleString()}{" "}
+                          <span className="text-lg">
+                            {t("creditCards.currency")}
                           </span>
                         </div>
-                        {!card.verify && (
-                          <div className="text-xs bg-yellow-500/20 text-yellow-300 px-3 py-1.5 rounded-md font-medium">
-                            {t("creditCards.pendingVerification")}
-                          </div>
-                        )}
-                      </div>
+                      )}
                     </div>
                   </div>
                 </div>
               );
             })}
 
-            {/* Add New Card */}
+            {/* Add new card */}
             <button
-              type="button"
+				type="button"
               onClick={() => setIsAddCardDialogOpen(true)}
-              className="group relative aspect-[358/220] rounded-3xl border-2 border-dashed border-gray-300 hover:border-primary transition-colors duration-300 flex flex-col items-center justify-center gap-4 bg-gray-50/50 hover:bg-gray-100/50"
+              className="aspect-[358/200] rounded-3xl border-2 border-dashed border-gray-300 hover:border-primary flex flex-col items-center justify-center gap-4"
             >
-              <div className="w-12 h-12 rounded-full bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
-                <Plus />
-              </div>
-              <span className="text-xl font-medium text-muted-foreground group-hover:text-foreground transition-colors">
-                {t("creditCards.addNewCard")}
-              </span>
+              <Plus className="w-10 h-10" />
+              <span>{t("creditCards.addNewCard")}</span>
             </button>
           </div>
         )}
 
-        <AddCardDialog
-          open={isAddCardDialogOpen}
-          onOpenChange={setIsAddCardDialogOpen}
-        />
-
-        <EditCardDialog
-          open={isEditCardDialogOpen}
-          onOpenChange={setIsEditCardDialogOpen}
-          card={selectedCard}
-        />
-
-        <VerifyCardDialog
-          open={isVerifyCardDialogOpen}
-          onOpenChange={setIsVerifyCardDialogOpen}
-          card={selectedCard}
-        />
+        <AddCardDialog open={isAddCardDialogOpen} onOpenChange={setIsAddCardDialogOpen} />
+        <EditCardDialog open={isEditCardDialogOpen} onOpenChange={setIsEditCardDialogOpen} card={selectedCard} />
+        <VerifyCardDialog open={isVerifyCardDialogOpen} onOpenChange={setIsVerifyCardDialogOpen} card={selectedCard} />
 
         <TopUpDialog
           open={isTopUpDialogOpen}
           onOpenChange={setIsTopUpDialogOpen}
-          onSuccess={() => {
-            toast.success(t("payment.success.initiated"));
-            setIsTopUpDialogOpen(false);
-          }}
+          onSuccess={() => toast.success(t("payment.success.initiated"))}
         />
 
-        <AlertDialog
-          open={isDeleteDialogOpen}
-          onOpenChange={setIsDeleteDialogOpen}
-        >
+        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>
@@ -309,18 +218,14 @@ export default function CreditsCardsPage() {
                 })}
               </AlertDialogDescription>
             </AlertDialogHeader>
+
             <AlertDialogFooter>
               <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
               <AlertDialogAction
                 onClick={confirmDeleteCard}
-                disabled={removeCardMutation.isPending}
-                className="bg-red-600 hover:bg-red-700"
+                className="bg-red-600"
               >
-                {removeCardMutation.isPending ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  t("common.delete")
-                )}
+                {t("common.delete")}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

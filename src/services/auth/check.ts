@@ -41,7 +41,7 @@ export class AuthCheck {
 			queryFn: () => AuthCheck.getDoctorProfile(),
 			staleTime: 1000 * 60 * 60,
 			gcTime: 1000 * 60 * 60,
-			enabled: isDoctor
+			enabled: isDoctor,
 		});
 	}
 

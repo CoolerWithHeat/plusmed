@@ -23,7 +23,7 @@ export interface ConfirmationStepProps {
 	cards?: UserCard[];
 	onContinue?: () => void;
 	onCancel?: () => void;
-	isBooking?: boolean;	
+	isBooking?: boolean;
 }
 
 export function ConfirmationStep({
@@ -46,7 +46,7 @@ export function ConfirmationStep({
 	const selectedTariff = consultationPlans?.find(
 		(plan) => String(plan.id) === selectedPlan,
 	);
-	
+
 	const consultationDuration = selectedTariff?.duration || selectedDuration || 0;
 	const totalCost =
 		selectedTariff?.price && selectedTariff.price > 0

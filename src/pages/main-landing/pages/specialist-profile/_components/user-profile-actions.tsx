@@ -11,12 +11,14 @@ import { useDialogStore } from "../_store/dialog-store";
 import CallDialog from "./call-dialog";
 
 interface UserProfileActionsProps {
+	doctorId?: string;
 	onShare?: () => void;
 	onMessage?: () => void;
 	onBookAppointment?: () => void;
 }
 
 export default function UserProfileActions({
+	doctorId,
 	onShare,
 	onMessage,
 	onBookAppointment,
@@ -29,7 +31,7 @@ export default function UserProfileActions({
 		auth: { isAuthenticated },
 	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
-	
+
 	const handleShare = () => {
 		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
 		copyToClipboard(fullUrl, "landing-parts.doctor-profile.link-copied");
@@ -41,7 +43,11 @@ export default function UserProfileActions({
 			setShowAuthModal(true);
 			return;
 		}
-		navigate("/dashboard/messages");
+		if (doctorId) {
+			navigate(`/dashboard/messages?doctorId=${doctorId}`);
+		} else {
+			navigate("/dashboard/messages");
+		}
 		onMessage?.();
 	};
 

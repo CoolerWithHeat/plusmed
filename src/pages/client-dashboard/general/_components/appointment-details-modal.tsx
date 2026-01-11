@@ -10,7 +10,7 @@ import {
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
-import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
+import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import type { IPatient } from "@/types/_authenticated/patient";
 import {
@@ -128,7 +128,7 @@ export const AppointmentDetailsModal: React.FC<
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t(
                       "dashboard.make-appointment.appointmentId",
-                      "Appointment ID"
+                      "Appointment ID",
                     )}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -175,20 +175,19 @@ export const AppointmentDetailsModal: React.FC<
                   >
                     {t(
                       `dashboard.make-appointment.statuses.${appointment.status}`,
-                      appointment.status
+                      appointment.status,
                     )}
                   </Badge>
                 </div>
               </div>
 
-              {/* Appointment Type */}
               <div className="flex items-start gap-3">
                 <FileText className="w-5 h-5 text-muted-foreground mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t(
                       "dashboard.make-appointment.appointmentType",
-                      "Appointment Type"
+                      "Appointment Type",
                     )}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -197,14 +196,13 @@ export const AppointmentDetailsModal: React.FC<
                 </div>
               </div>
 
-              {/* Patient Name */}
               <div className="flex items-start gap-3">
                 <User className="w-5 h-5 text-muted-foreground mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t(
                       "dashboard.make-appointment.patientName",
-                      "Patient Name"
+                      "Patient Name",
                     )}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -213,7 +211,6 @@ export const AppointmentDetailsModal: React.FC<
                 </div>
               </div>
 
-              {/* Created Date */}
               {appointment.createdDate && (
                 <div className="flex items-start gap-3">
                   <Calendar className="w-5 h-5 text-muted-foreground mt-0.5" />
@@ -221,7 +218,7 @@ export const AppointmentDetailsModal: React.FC<
                     <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       {t(
                         "dashboard.make-appointment.createdDate",
-                        "Created Date"
+                        "Created Date",
                       )}
                     </p>
                     <p className="text-sm text-gray-600 dark:text-gray-400">

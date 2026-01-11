@@ -45,7 +45,7 @@ export default function PatientsPage() {
 		() => data?.appointmentResponses || [],
 		[data],
 	);
-	
+
 	const navigation = useNavigate();
 
 	const total = allPatients.length;

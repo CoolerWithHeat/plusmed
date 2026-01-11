@@ -52,7 +52,7 @@ export function formatToYYYYMMDD(date: string | Date): string {
 }
 
 export const toIso = (d: Date | string) =>
-  typeof d === "string" ? new Date(d).toISOString() : d.toISOString();
+	typeof d === "string" ? new Date(d).toISOString() : d.toISOString();
 
 /**
  * Parses a date string from DD.MM.YYYY format to Date object
@@ -98,4 +98,3 @@ export function toIsoWithoutMs(date: Date | string): string {
 	// Format: yyyy-MM-ddTHH:mm:ss
 	return format(d, "yyyy-MM-dd'T'HH:mm:ss");
 }
-

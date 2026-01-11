@@ -128,7 +128,6 @@ export function ExpertCard({
 						e.stopPropagation();
 						if (!expertInfo?.id) return;
 						actions?.onChat(expertInfo?.id);
-						actions?.onChat(expertInfo?.id);
 					}}
 					disabled={user?.id === expertInfo?.id}
 					className="flex items-center justify-center hover:text-primary hover:bg-background h-9 gap-2 bg-background rounded-lg border text-primary text-sm"

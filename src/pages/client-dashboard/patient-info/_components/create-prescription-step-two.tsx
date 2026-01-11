@@ -1,5 +1,13 @@
 // src/pages/client-dashboard/patient-info/_components/create-prescription-step-two.tsx
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
+import { Pencil, Trash2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import z from "zod";
 import { Button } from "@/components";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Input } from "@/components/ui/input";
@@ -30,24 +38,16 @@ import {
 	parseDDMMYYYY,
 	toIsoWithoutMs,
 } from "@/utils/date-format";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Controller, FormProvider, useForm, useWatch } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import z from "zod";
 import {
 	DurationTypeEnum,
 	frequencyHelpers,
 	normalizeUnit,
 	PeriodicityEnum,
-	prescriptionSchema,
 	type PrescriptionFormData,
+	prescriptionSchema,
 } from "../prescription-schema";
 import type { BaseData } from "./create-prescription-dialog";
 import { DrugSearchInput } from "./drug-search-input";
-import { Pencil, Trash2 } from "lucide-react";
 
 export default function CreatePrescriptionStepTwo({
 	baseData,
@@ -98,7 +98,7 @@ export default function CreatePrescriptionStepTwo({
 
 	const selectedDrug = useWatch({ control, name: "drugName" });
 	const [drugList, setDrugList] = useState<DrugPrescription[]>([]);
-	
+
 	const [highlightIndex, setHighlightIndex] = useState<number | null>(null);
 
 	const { mutateAsync: createPrescription, isPending: isCreatingPrescription } =
@@ -337,7 +337,6 @@ export default function CreatePrescriptionStepTwo({
 			}
 
 			if (isEditMode && prescription) {
-
 				const payload: EditPrescriptionRequest = {
 					appointmentPrescriptionId: prescription.id,
 					drugPrescriptions: drugList,
@@ -350,7 +349,6 @@ export default function CreatePrescriptionStepTwo({
 						onClose();
 					},
 				});
-
 			} else {
 				// Step 1: Create the prescription (plan)
 				const createRequest: CreatePrescriptionRequest = {
@@ -440,7 +438,6 @@ export default function CreatePrescriptionStepTwo({
 		if (editingIndex === null) return;
 
 		try {
-
 			const isValid = await form.trigger();
 
 			if (!isValid) {
