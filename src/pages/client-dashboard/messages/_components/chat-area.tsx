@@ -253,7 +253,9 @@ export function ChatArea({
               );
 
               if (deletedIds.length > 0) {
-                deletedIds.forEach((id) => removeMessage(id));
+                for (const id of deletedIds) {
+                  removeMessage(id);
+                }
               } else {
                 setMessages(newMessages);
               }
