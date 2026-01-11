@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { useStompSocket, type SocketSubscription } from "@/hooks/socket/use-general-socket";
 import { useMessangerStore } from "@/stores/messanger-store";
 import { useAuthStore } from "@/stores/auth-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
@@ -30,7 +30,9 @@ export function ChatArea({
   const dateRef = useRef<Record<string, HTMLDivElement | null>>({});
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
-  const subscriptionRef = useRef<{ unsubscribe: () => void } | null>(null);
+  const subscriptionRef = useRef<SocketSubscription | null>(null);
+  const hasMarkedAsReadRef = useRef<Set<number>>(new Set());
+  const messagesRef = useRef<MessageType[]>([]);
 
   const confirm = useConfirm();
   const { client, connected, subscribe } = useStompSocket();
@@ -56,7 +58,6 @@ export function ChatArea({
       .join("")
       .slice(0, 2) || "??";
 
-  // Helper function to format time
   const formatMessageTime = useCallback((dateString: string) => {
     try {
       const date = new Date(dateString);
@@ -89,7 +90,6 @@ export function ChatArea({
           cachedData.messages.filter((item) => item.chatId !== chatId);
         }
 
-        // Send delete request to server
         const deleteMessage = JSON.stringify({
           id: chatId,
           chatStatus: "DELETED",
@@ -100,13 +100,11 @@ export function ChatArea({
           body: deleteMessage,
         });
 
-        // Update chat list for both users
         client.publish({
           destination: "/chat/list",
           body: JSON.stringify({ page: 1, size: 30 }),
         });
 
-        // Request updated message list to trigger real-time sync
         const messageListPayload = JSON.stringify({
           toUserId,
           page: 1,
@@ -118,7 +116,6 @@ export function ChatArea({
           body: messageListPayload,
         });
 
-        // Remove from local state immediately
         removeMessage(chatId);
         setStatus("DELETE");
         toast.success("Message deleted");
@@ -152,9 +149,15 @@ export function ChatArea({
     onReadLastMessage(messagesData);
   };
 
-  const onReadLastMessage = (list: MessageType[]) => {
-    if (!connected) return;
+  // Keep messagesRef in sync with messagesData
+  useEffect(() => {
+    messagesRef.current = messagesData;
+  }, [messagesData]);
+
+  const onReadLastMessage = useCallback((list: MessageType[]) => {
+    if (!client?.connected) return;
     const lastMessage = list[list.length - 1];
+    if (!lastMessage) return;
     if (lastMessage?.fromUserId === conversationItem?.id) return;
 
     const readMessage = { ...lastMessage, status: "READ" };
@@ -168,20 +171,67 @@ export function ChatArea({
     client?.publish({ destination: `/addOrReadMessage`, body: messageContent });
     updateMessage(readMessage);
     setStatus("READ");
-  };
+  }, [client, conversationItem?.id, updateMessage, setStatus]);
 
-  // Subscribe to real-time messages
+  useEffect(() => {
+    if (!connected || !conversationItem?.id || !client) return;
+    if (!messagesData || messagesData.length === 0) return;
+
+    if (
+      conversationItem.count > 0 &&
+      !hasMarkedAsReadRef.current.has(conversationItem.id)
+    ) {
+      const lastUnreadMessage = messagesData
+        .slice()
+        .reverse()
+        .find((msg) => msg.fromUserId === conversationItem.id);
+
+      if (lastUnreadMessage) {
+        hasMarkedAsReadRef.current.add(conversationItem.id);
+
+        const messageContent = JSON.stringify({
+          id: lastUnreadMessage.chatId,
+          chatStatus: "READ",
+          type: conversationItem.type,
+        });
+
+        client.publish({
+          destination: "/addOrReadMessage",
+          body: messageContent,
+        });
+
+        client.publish({
+          destination: "/chat/list",
+          body: JSON.stringify({ page: 1, size: 30 }),
+        });
+      }
+    }
+
+    if (
+      conversationItem.count === 0 &&
+      hasMarkedAsReadRef.current.has(conversationItem.id)
+    ) {
+      hasMarkedAsReadRef.current.delete(conversationItem.id);
+    }
+  }, [
+    connected,
+    conversationItem?.id,
+    conversationItem?.count,
+    messagesData,
+    client,
+    conversationItem?.type,
+  ]);
+
   useEffect(() => {
     if (!connected || !conversationItem?.id || !user?.id) return;
 
-    // Unsubscribe from previous conversation
+    // Cleanup previous subscription
     if (subscriptionRef.current) {
       subscriptionRef.current.unsubscribe();
       subscriptionRef.current = null;
     }
 
     try {
-      // Subscribe using pattern: /topic/message/list/currentUserId/otherUserId
       const subscription = subscribe(
         `/topic/message/list/${user.id}/${conversationItem.id}`,
         (message) => {
@@ -190,36 +240,30 @@ export function ChatArea({
 
             if (response?.object && Array.isArray(response.object)) {
               const newMessages = response.object as MessageType[];
-
-              // Check if this is a deletion by comparing with current messages
+              // Use ref to get current messages without adding to dependencies
               const currentMessageIds = new Set(
-                messagesData.map((msg) => msg.chatId)
+                messagesRef.current.map((msg) => msg.chatId)
               );
               const newMessageIds = new Set(
                 newMessages.map((msg) => msg.chatId)
               );
 
-              // Find deleted messages
               const deletedIds = Array.from(currentMessageIds).filter(
                 (id) => !newMessageIds.has(id)
               );
 
-              // If messages were deleted, remove them locally
               if (deletedIds.length > 0) {
                 deletedIds.forEach((id) => removeMessage(id));
-                console.log("Messages deleted in real-time:", deletedIds);
               } else {
-                // Otherwise, update the full message list
                 setMessages(newMessages);
               }
 
-              // Mark the last message as read if it's from the other user
               const lastMessage = newMessages[newMessages.length - 1];
               if (
                 lastMessage &&
                 lastMessage.fromUserId === conversationItem.id
               ) {
-                setTimeout(() => onReadLastMessage(newMessages), 500);
+                setTimeout(() => onReadLastMessage(newMessages), 100);
               }
             }
           } catch (error) {
@@ -228,7 +272,7 @@ export function ChatArea({
         }
       );
 
-      subscriptionRef.current = subscription || null;
+      subscriptionRef.current = subscription;
     } catch (error) {
       console.error("Error subscribing to messages:", error);
     }
@@ -239,16 +283,7 @@ export function ChatArea({
         subscriptionRef.current = null;
       }
     };
-  }, [
-    connected,
-    conversationItem?.id,
-    user?.id,
-    subscribe,
-    setMessages,
-    removeMessage,
-    messagesData,
-    onReadLastMessage,
-  ]);
+  }, [connected, conversationItem?.id, user?.id, subscribe, setMessages, removeMessage, onReadLastMessage]);
 
   useEffect(() => {
     if (!bottomRef.current) return;
