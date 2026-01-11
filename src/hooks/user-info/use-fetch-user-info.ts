@@ -3,7 +3,7 @@ import { AuthCheck } from "../../services/auth/check";
 import { TempRegisteredUserStorage } from "../../services/auth/registration/temp-registered-user.storage";
 import { useAuthStore } from "../../stores/auth-store";
 
-const { useGetDoctorProfile, useRegistrationPatient } = new AuthCheck();
+const { useRegistrationPatient } = new AuthCheck();
 const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 
 export function useFetchUserInfo() {
@@ -64,14 +64,14 @@ export function useFetchUserInfo() {
 					gender: patientProfile.data.gender,
 					profileImageUrl: patientProfile.data.profileImageUrl,
 					mobileNumber: user?.mobileNumber || loginInfo?.mobileNumber,
-					role: user?.role, 
+					role: user?.role,
 					speciality: user?.speciality
 				});
 			}
 		}
 	}, [patientProfile, isPatient]);
 
-	
+
 	return {
 		isLoading,
 		patientProfile: isPatient ? patientProfile : null,
