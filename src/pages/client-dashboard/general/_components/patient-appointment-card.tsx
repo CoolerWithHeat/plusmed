@@ -1,8 +1,8 @@
-import { Button, Card } from "@/components";
-import type { IPatient } from "@/types/_authenticated/patient";
 import { Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { Button, Card } from "@/components";
+import type { IPatient } from "@/types/_authenticated/patient";
 import { cn } from "../../../../lib/utils";
 import { AppointmentStatus } from "../../make-appointment/_enums/appointment-status";
 

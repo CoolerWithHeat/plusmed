@@ -10,7 +10,7 @@ export interface ApiResponse<T> {
 	totalElements?: number;
 }
 
-export interface MyPrescription<T>{
+export interface MyPrescription<T> {
 	totalSize: number;
 	data: IPrescription[];
 }

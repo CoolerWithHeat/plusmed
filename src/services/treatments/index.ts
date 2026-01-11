@@ -1,10 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import type {
 	Alphabet,
+	TreatmentDetailsResponse,
 	TreatmentLink,
 	TreatmentSlugInfo,
 	TreatmentsList,
-	TreatmentDetailsResponse,
 } from "@/types/treatments";
 import { apiConfig } from "../axios";
 
@@ -15,7 +15,6 @@ export type {
 	TreatmentLink,
 	TreatmentDetailsResponse,
 };
-
 
 const getLanguageHeaders = () => {
 	const language = localStorage.getItem("language") || "uz-UZ";
@@ -30,7 +29,6 @@ interface TreatmentParams {
 }
 
 export class TreatmentsService {
-	
 	public static async getTreatmentsAlphabetList(): Promise<Array<Alphabet>> {
 		const response = await apiConfig.get("/treatment/getTreatmentAlphabet", {
 			headers: getLanguageHeaders(),
@@ -43,11 +41,10 @@ export class TreatmentsService {
 		return useQuery<Array<Alphabet>>({
 			queryKey: ["treatment-alphabet-list", language],
 			queryFn: () => TreatmentsService.getTreatmentsAlphabetList(),
-			staleTime: 5 * 60 * 1000, 
+			staleTime: 5 * 60 * 1000,
 		});
 	}
 
-	
 	public static async fetchTreatmentsList(): Promise<Array<TreatmentsList>> {
 		const response = await apiConfig.get("/treatment/list", {
 			headers: getLanguageHeaders(),
@@ -63,7 +60,6 @@ export class TreatmentsService {
 			staleTime: 5 * 60 * 1000, // Cache for 5 minutes
 		});
 	}
-
 
 	public static async fetchTreatmentsByAlphabet(
 		params: TreatmentParams,
@@ -85,7 +81,6 @@ export class TreatmentsService {
 		});
 	}
 
-	
 	public static async fetchTreatmentSlugList(): Promise<TreatmentSlugInfo[]> {
 		const response = await apiConfig.get<TreatmentSlugInfo[]>(
 			"/treatment/getTreatmentSlugList",
@@ -99,11 +94,10 @@ export class TreatmentsService {
 		return useQuery({
 			queryKey: ["treatment-slug-list", language],
 			queryFn: () => TreatmentsService.fetchTreatmentSlugList(),
-			staleTime: 10 * 60 * 1000, 
+			staleTime: 10 * 60 * 1000,
 		});
 	}
 
-	
 	public static async fetchTreatmentInfo(params: TreatmentParams) {
 		const response = await apiConfig.get("/treatment/getTreatment", {
 			params: { treatment: params.treatment },
@@ -122,7 +116,6 @@ export class TreatmentsService {
 		});
 	}
 
-	
 	public static async fetchSymptomByThreatment(params: TreatmentParams) {
 		const response = await apiConfig.get("/treatment/get", {
 			params: { treatment: params.category },

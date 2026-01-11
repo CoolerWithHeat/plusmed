@@ -7,11 +7,14 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import type {
+	Appointment,
+	IAppointment,
+} from "@/types/_authenticated/appointment";
+import type { IPrescription } from "@/types/_authenticated/patient";
 import CreatePrescriptionStepOne from "./create-prescription-step-one";
 import CreatePrescriptionStepTwo from "./create-prescription-step-two";
 import CreatePrescriptionStepZero from "./create-prescription-step-zero";
-import type { Appointment, IAppointment } from "@/types/_authenticated/appointment";
-import type { IPrescription } from "@/types/_authenticated/patient";
 
 interface Props {
 	open: boolean;
@@ -25,8 +28,6 @@ export type BaseData = {
 	consultationDate: Date;
 	diagnosis: string;
 };
-
-
 
 // Helper function to convert IAppointment to our local Appointment type
 const convertIAppointmentToAppointment = (
@@ -69,7 +70,7 @@ export default function CreatePrescriptionDialog({
 		useState<Appointment | null>(null);
 
 	const { t } = useTranslation();
-	
+
 	// Reset state when dialog is closed
 	useEffect(() => {
 		if (!open) {
@@ -84,13 +85,13 @@ export default function CreatePrescriptionDialog({
 		if (open && prescription) {
 			// For edit mode, go directly to step 2 with existing data
 			setStep(2);
-			
+
 			// Set base data from prescription
 			setBaseData({
 				consultationDate: new Date(selectedAppointment?.date || Date.now()),
 				diagnosis: prescription.plan || "",
 			});
-			
+
 			// Set selected appointment if available
 			if (prescription.appointmentId) {
 				const mockAppointment: Appointment = {

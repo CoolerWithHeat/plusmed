@@ -1,3 +1,8 @@
+import { format } from "date-fns";
+import { CalendarClock, CalendarX } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -6,11 +11,6 @@ import { AuthCheck } from "@/services/auth/check";
 import { DoctorsAPI } from "@/services/doctors";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
-import { format } from "date-fns";
-import { CalendarClock, CalendarX } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import LeaderDoctorsSection from "./_components/leader-doctors-section";
 
 const { useFetchLeaders } = new DoctorsAPI();
@@ -24,7 +24,7 @@ export const DoctorGeneral = () => {
 
 	const { t } = useTranslation();
 	const navigate = useNavigate();
-	const isDoctor = user?.role === 'doctor'
+	const isDoctor = user?.role === "doctor";
 
 	const { data: doctorInfo } = useGetDoctorProfile(isDoctor);
 

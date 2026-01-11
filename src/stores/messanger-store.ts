@@ -1,5 +1,5 @@
-import type { MessageType } from "@/types/_authenticated/messenger/message";
 import { create } from "zustand";
+import type { MessageType } from "@/types/_authenticated/messenger/message";
 
 interface MessangerState {
 	messages: MessageType[];
@@ -14,7 +14,6 @@ interface MessangerState {
 
 	replyId: number | null;
 	setReplyId: (chatId: number | null) => void;
-
 }
 
 export const useMessangerStore = create<MessangerState>((set) => ({
@@ -44,7 +43,6 @@ export const useMessangerStore = create<MessangerState>((set) => ({
 	setReplyMessage: (message) => set(() => ({ replyMessage: message })),
 
 	clearReplyMessage: () => set({ replyMessage: null }),
-
 
 	setReplyId: (chatId) => set({ replyId: chatId }),
 }));

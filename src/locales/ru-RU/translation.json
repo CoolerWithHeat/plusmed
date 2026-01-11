@@ -1194,11 +1194,11 @@
 		"region": "Регион",
 		"select-region": "Выберите регион",
 		"general": {
-			"view_all":"",
-			"appointments":"Встречи",
-			"no_appointments":"Нет встреч",
-			"no_appointments_for_date":"На выбранную дату встречи нет",
-			"no_appointments_description":"Попробуйте изменить фильтры или поисковый запрос.",
+			"view_all": "",
+			"appointments": "Встречи",
+			"no_appointments": "Нет встреч",
+			"no_appointments_for_date": "На выбранную дату встречи нет",
+			"no_appointments_description": "Попробуйте изменить фильтры или поисковый запрос.",
 			"hello": "Здравствуйте",
 			"height": "Рост",
 			"weight": "Вес",
@@ -1678,7 +1678,7 @@
 			"insuranceNumberRequired": "Номер страховки обязателен",
 			"cardNameRequired": "Название карты обязательно",
 			"cardNumberInvalid": "Неверный номер карты",
-			"cardNumberRequired":"Требуется номер карты",
+			"cardNumberRequired": "Требуется номер карты",
 			"expiryDateInvalid": "Неверный срок действия",
 			"mfoRequired": "МФО обязателен",
 			"transitAccountRequired": "Транзитный счет обязателен",
@@ -2061,7 +2061,7 @@
 			}
 		}
 	},
-	"validation":{
-		"required":"Обязательное поле"
+	"validation": {
+		"required": "Обязательное поле"
 	}
 }

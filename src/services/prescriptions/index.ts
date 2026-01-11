@@ -1,5 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ApiResponse, MyPrescription } from "@/api-response";
+import type { IPrescription } from "@/types/_authenticated/patient";
 import type {
 	CreatePrescriptionRequest,
 	CreatePrescriptionResponse,
@@ -7,7 +8,6 @@ import type {
 	EditPrescriptionResponse,
 } from "@/types/_authenticated/prescriptions";
 import { apiConfig } from "../axios";
-import type { IPrescription } from "@/types/_authenticated/patient";
 
 export interface IPrescriptionParams {
 	page?: number;
@@ -147,7 +147,7 @@ export class PrescriptionsApi {
 			EditPrescriptionRequest
 		>({
 			mutationKey: ["edit-prescription"],
-			mutationFn: (data: EditPrescriptionRequest) =>				
+			mutationFn: (data: EditPrescriptionRequest) =>
 				PrescriptionsApi.editPrescription(data),
 		});
 	}

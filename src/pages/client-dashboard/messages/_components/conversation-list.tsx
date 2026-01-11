@@ -90,7 +90,7 @@ export function ConversationList({
 	};
 
 	return (
-		<div className="relative flex flex-col h-full bg-card border-r border-border ">
+		<div className="relative flex flex-col h-full bg-card border-r border-border">
 			<div className={"relative block"}>
 				<div className="p-4 pt-5">
 					<div className="flex items-center justify-between">
