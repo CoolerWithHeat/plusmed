@@ -1194,6 +1194,11 @@
 		"region": "Регион",
 		"select-region": "Выберите регион",
 		"general": {
+			"view_all":"",
+			"appointments":"Встречи",
+			"no_appointments":"Нет встреч",
+			"no_appointments_for_date":"На выбранную дату встречи нет",
+			"no_appointments_description":"Попробуйте изменить фильтры или поисковый запрос.",
 			"hello": "Здравствуйте",
 			"height": "Рост",
 			"weight": "Вес",
@@ -1636,6 +1641,7 @@
 	"creditCards": {
 		"manageCards": "Управляйте своими платежными картами",
 		"topUp": "Пополнить",
+		"insufficientFunds": "Недостаточно средств",
 		"onlineConsultation": "Онлайн консультация",
 		"cardNumberCopied": "Номер карты скопирован!",
 		"addNewCard": "Добавить новую карту",
@@ -2054,5 +2060,8 @@
 				"goBack": "Назад"
 			}
 		}
+	},
+	"validation":{
+		"required":"Обязательное поле"
 	}
 }

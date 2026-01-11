@@ -33,7 +33,6 @@ export function SpecialtySelectionStep({
 	setSelectedDuration,
 }: SpecialtySelectionStepProps) {
 	const { t } = useTranslation();
-
 	return (
 		<>
 			{/* Specialty Selection */}

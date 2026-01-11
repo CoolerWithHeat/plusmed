@@ -182,16 +182,3 @@ export class TreatmentsService {
 		});
 	}
 }
-
-
-export const getDoctorsByTreatments = async (lang = 'ru', data) => {
-  const headers = {
-    language: lang,
-  };
-
-
-return apiConfig.get('/treatment/getDoctorList', {
-  params: data,
-  headers: headers,
-}).then(response => response.data);
-};

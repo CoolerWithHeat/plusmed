@@ -24,7 +24,6 @@ import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import AlphabetList from "../_components/alphabet-list";
 import SpecialtyLinks from "../_components/specialty-links";
-import { useQueryClient } from "@tanstack/react-query";
 
 const treatmentsService = new TreatmentsService();
 
@@ -39,7 +38,6 @@ export default function TreatmentDetails() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [totalElements, setTotalElements] = useState(0);
   const [isLoadingDoctors, setIsLoadingDoctors] = useState(false);
-  const queryClient = useQueryClient();
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [isCallSpecialtiesOpen, setIsCallSpecialtiesOpen] =
     useState<boolean>(false);

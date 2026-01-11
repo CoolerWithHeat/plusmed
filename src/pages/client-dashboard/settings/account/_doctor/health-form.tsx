@@ -34,7 +34,7 @@ export function DoctorHealthForm() {
   const { mutateAsync } = useUpdateDoctorProfile();
 
   const form = useForm<HealthFormValues>({
-    resolver: zodResolver(healthFormSchema),
+    resolver: zodResolver(healthFormSchema(t)),
     defaultValues: {
       height: user?.vitals?.height ? Number(user?.vitals?.height) : undefined,
       weight: user?.vitals?.weight ? Number(user?.vitals?.weight) : undefined,

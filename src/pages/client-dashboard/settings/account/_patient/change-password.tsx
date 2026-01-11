@@ -50,7 +50,6 @@ export default function ChangePasswordForm() {
   const otpIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const {
     mutateAsync: changePasswordAsync,
-    isPending: isChangePasswordPending,
   } = useChangePassword();
 
   const {
