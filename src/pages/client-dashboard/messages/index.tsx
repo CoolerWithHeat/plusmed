@@ -3,11 +3,13 @@ import PageWrapper from "@/components/common/page-wrapper";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/_authenticated/messages";
+import { DoctorsAPI } from "@/services/doctors";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useStompSocket, type SocketSubscription } from "@/hooks/socket/use-general-socket";
+import { formatDateDDMMYYYY } from "@/utils/date-format";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { ChatVisibility } from "../../../enums/chat-enum";
@@ -18,6 +20,7 @@ import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 
 const { useGetChatList, useGetMessages } = new MessagesService();
+const { useFetchDoctorInfo } = new DoctorsAPI();
 
 function ConversationSkeleton() {
   return (
@@ -44,7 +47,7 @@ export default function MessagesPage() {
   const [searchParams] = useSearchParams();
   const doctorIdFromUrl = searchParams.get("doctorId");
   const { connected, subscribe } = useStompSocket();
-
+  
   const containerRef = useRef<HTMLDivElement | null>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const chatListSubscriptionRef = useRef<SocketSubscription | null>(
@@ -64,12 +67,54 @@ export default function MessagesPage() {
     return data.pages.flatMap((page) => page.data.object);
   }, [data]);
 
+  // Fetch doctor info when doctorId is in URL but not in conversations
+  const shouldFetchDoctor = useMemo(() => {
+    if (!doctorIdFromUrl) return false;
+    const exists = conversations.find((c) => String(c.id) === doctorIdFromUrl);
+    return !exists;
+  }, [doctorIdFromUrl, conversations]);
+
+  const { data: doctorData } = useFetchDoctorInfo({
+    id: shouldFetchDoctor && doctorIdFromUrl ? doctorIdFromUrl : "",
+    date: formatDateDDMMYYYY(new Date()),
+  });
+
   const selectedChat = useMemo<ConversationItem | null>(() => {
     if (!activeConversationId) return null;
-    return (
-      conversations.find((c) => String(c.id) === activeConversationId) || null
+
+    // First, try to find in existing conversations
+    const existingConversation = conversations.find(
+      (c) => String(c.id) === activeConversationId
     );
-  }, [activeConversationId, conversations]);
+
+    if (existingConversation) return existingConversation;
+
+    // If not found but we have doctor data from URL, create a temporary conversation
+    if (doctorIdFromUrl && doctorData?.data) {
+      const doctor = doctorData.data;
+      return {
+        id: doctor.id,
+        name: doctor.fullName || "",
+        imageUrl: doctor.profileImageUrl || null,
+        count: 0,
+        lastSeen: null,
+        lastConversationTime: new Date().toISOString(),
+        isOnline: doctor.isOnline || null,
+        fee: doctor.fee || null,
+        speciality: doctor.speciality?.[0] || null,
+        status: null,
+        lastText: "",
+        type: "PRIVATE",
+        roleName: "DOCTOR",
+        isEnoughMoney: true,
+        isChatActive: true,
+        age: doctor.age || 0,
+        messages: [],
+      } as ConversationItem;
+    }
+
+    return null;
+  }, [activeConversationId, conversations, doctorIdFromUrl, doctorData]);
 
   const { setMessages } = useMessangerStore();
 
@@ -209,7 +254,7 @@ export default function MessagesPage() {
         {/* EMPTY STATE */}
         {!isLoading && conversations.length === 0 && (
           <div className="flex h-full items-center justify-center text-muted-foreground">
-            No conversations yet
+            {t("dashboard.messages.noConversations")}
           </div>
         )}
       </div>
@@ -224,7 +269,7 @@ export default function MessagesPage() {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-muted-foreground">
-            Select a conversation
+            {t("dashboard.messages.selectConversation")}
           </div>
         )}
       </div>

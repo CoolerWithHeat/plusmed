@@ -34,16 +34,16 @@ export const ChatActions = ({
 	const chatActions = [
 		{
 			label: "cash_to_chat",
-			title: "Pay for chat",
-			description: "Continue conversation with payment",
+			title: t("dashboard.messages.payForChat"),
+			description: t("dashboard.messages.payForChatDescription"),
 			icon: CircleDollarSign,
 			isDisabled: false,
 			variant: "default" as const,
 		},
 		{
 			label: "spam",
-			title: t("Spam"),
-			description: t("Mark this user as spam"),
+			title: t("dashboard.messages.spam"),
+			description: t("dashboard.messages.markAsSpam"),
 			icon: BanIcon,
 			isDisabled: false,
 			variant: "destructive" as const,
@@ -58,8 +58,8 @@ export const ChatActions = ({
 		// Handle action logic here
 		if (actionLabel === "spam") {
 			confirm({
-				title: t("Spam"),
-				body: t("Mark this user as spam"),
+				title: t("dashboard.messages.spam"),
+				body: t("dashboard.messages.markAsSpam"),
 				actionButton: t("common.delete"),
 				cancelButton: t("common.back"),
 				cancelActionDisabled: false,
@@ -91,7 +91,7 @@ export const ChatActions = ({
 					variant="ghost"
 					size="icon"
 					className="h-9 w-9 rounded-full hover:bg-muted/50 transition-all duration-200"
-					aria-label="Chat actions"
+					aria-label={t("dashboard.messages.chatActions")}
 				>
 					<EllipsisVertical className="size-5 text-muted-foreground" />
 				</Button>
@@ -109,7 +109,7 @@ export const ChatActions = ({
 						{t("common.actions")}
 					</h3>
 					<p className="text-xs text-muted-foreground mt-0.5">
-						Manage chat and user settings
+						{t("dashboard.messages.manageChat")}
 					</p>
 				</div>
 
@@ -203,7 +203,7 @@ export const ChatActions = ({
 				<div className="px-4 py-3 border-t border-border bg-muted/20">
 					<div className="flex items-center gap-2 text-xs text-muted-foreground">
 						<Shield className="size-4" />
-						<span>Your safety is important to us</span>
+						<span>{t("dashboard.messages.safetyMessage")}</span>
 					</div>
 				</div>
 			</PopoverContent>

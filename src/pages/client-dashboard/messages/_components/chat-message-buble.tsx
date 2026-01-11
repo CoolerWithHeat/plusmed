@@ -170,7 +170,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
       switch (messageType) {
         case "MESSAGE":
           return (
-            <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
+            <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
               {content}
 
               {/* Timestamp and read status - hidden during edit */}
@@ -193,7 +193,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                   </span>
                 </div>
               )}
-            </p>
+            </div>
           );
         case "SYSTEM":
         case "NOTIFICATION":
@@ -231,7 +231,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
           );
         default:
           return (
-            <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
+            <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
               {content}
 
               {/* Timestamp and read status - hidden during edit */}
@@ -260,7 +260,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                     ))}
                 </div>
               )}
-            </p>
+            </div>
           );
       }
     };

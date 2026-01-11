@@ -11,12 +11,14 @@ import { useDialogStore } from "../_store/dialog-store";
 import CallDialog from "./call-dialog";
 
 interface UserProfileActionsProps {
+	doctorId?: string;
 	onShare?: () => void;
 	onMessage?: () => void;
 	onBookAppointment?: () => void;
 }
 
 export default function UserProfileActions({
+	doctorId,
 	onShare,
 	onMessage,
 	onBookAppointment,
@@ -41,7 +43,11 @@ export default function UserProfileActions({
 			setShowAuthModal(true);
 			return;
 		}
-		navigate("/dashboard/messages");
+		if (doctorId) {
+			navigate(`/dashboard/messages?doctorId=${doctorId}`);
+		} else {
+			navigate("/dashboard/messages");
+		}
 		onMessage?.();
 	};
 

@@ -256,7 +256,7 @@ export default function CreditsCardsPage() {
             <button
               type="button"
               onClick={() => setIsAddCardDialogOpen(true)}
-              className="group relative aspect-[358/220] rounded-3xl border-2 border-dashed border-gray-300 hover:border-primary transition-colors duration-300 flex flex-col items-center justify-center gap-4 bg-gray-50/50 hover:bg-gray-100/50"
+              className="group relative rounded-3xl border-2 border-dashed border-gray-300 hover:border-primary transition-colors duration-300 flex flex-col items-center justify-center gap-4 bg-gray-50/50 hover:bg-gray-100/50"
             >
               <div className="w-12 h-12 rounded-full bg-primary/10 group-hover:bg-primary/20 flex items-center justify-center transition-colors">
                 <Plus />

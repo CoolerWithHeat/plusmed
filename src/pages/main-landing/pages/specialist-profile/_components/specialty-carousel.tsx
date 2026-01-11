@@ -31,7 +31,8 @@ export function SpecialtyCarousel({
 	onSelectSpecialty,
 	setCarouselApi,
 }: SpecialtyCarouselProps) {
-	
+	const hasMoreThan3 = specialties.length > 3;
+
 	if (isLoading) {
 		return (
 			<div className="flex gap-2 overflow-hidden">
@@ -102,16 +103,20 @@ export function SpecialtyCarousel({
 				))}
 			</CarouselContent>
 
-			<CarouselPrevious
-				iconSize={24}
-				variant={"customizable"}
-				className="left-2 md:-left-6 w-10 h-10 p-0 bg-[hsl(348,81%,94%)] dark:bg-[hsl(348,81%,15%)] hover:dark:bg-[hsl(348,81%,20%)] shadow-none hover:shadow-none rounded-full py-5"
-			/>
-			<CarouselNext
-				iconSize={24}
-				variant={"customizable"}
-				className="right-0 w-10 h-10 p-0 md:-right-2 bg-[hsl(348,81%,94%)] dark:bg-[hsl(348,81%,15%)] hover:dark:bg-[hsl(348,81%,20%)] shadow-none hover:shadow-none rounded-full py-5"
-			/>
+			{hasMoreThan3 && (
+				<>
+					<CarouselPrevious
+						iconSize={24}
+						variant={"customizable"}
+						className="-left-4 md:-left-5 w-10 h-10 bg-[hsl(348,81%,94%)] dark:bg-[hsl(348,81%,15%)] hover:dark:bg-[hsl(348,81%,20%)] shadow-md hover:shadow-lg rounded-full border-0"
+					/>
+					<CarouselNext
+						iconSize={24}
+						variant={"customizable"}
+						className="-right-4 md:-right-5 w-10 h-10 bg-[hsl(348,81%,94%)] dark:bg-[hsl(348,81%,15%)] hover:dark:bg-[hsl(348,81%,20%)] shadow-md hover:shadow-lg rounded-full border-0"
+					/>
+				</>
+			)}
 		</Carousel>
 	);
 }
