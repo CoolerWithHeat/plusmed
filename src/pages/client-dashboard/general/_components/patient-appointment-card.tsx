@@ -11,6 +11,7 @@ interface PatientAppointmentCardProps {
   className?: string;
   onReschedule: () => void;
   onCancel: () => void;
+  onClick?: () => void;
 }
 
 export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
@@ -18,6 +19,7 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
   className = "",
   onCancel,
   onReschedule,
+  onClick,
 }) => {
   const { t } = useTranslation();
 
@@ -47,10 +49,11 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
 
   return (
     <Card
+      onClick={onClick}
       className={cn(
         "border border-gray-200 dark:border-gray-600 rounded-xl p-4 flex flex-col h-full transition-all cursor-pointer",
         className,
-        appointment.status === AppointmentStatus.CANCELED && "opacity-80",
+        appointment.status === AppointmentStatus.CANCELED && "opacity-80"
       )}
     >
       {/* Header - Doctor Info */}
@@ -103,12 +106,12 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
           </span>
           <span
             className={`text-sm px-2 py-1 rounded ${getStatusColor(
-              appointment.status,
+              appointment.status
             )}`}
           >
             {t(
               `dashboard.make-appointment.statuses.${appointment.status}`,
-              appointment.status,
+              appointment.status
             )}
           </span>
         </div>
@@ -145,15 +148,29 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
         {appointment?.status === AppointmentStatus?.PENDING && (
           <div className="flex items-center justify-between">
             <Button
-              onClick={onCancel}
+              onClick={(e) => {
+                e.stopPropagation();
+                onCancel();
+              }}
               variant="outline"
               className="border-destructive text-destructive hover:text-red-500 hover:border-red-500 hover:opacity-95"
             >
-              {t("dashboard.make-appointment.cancel-appointment")}
+              {t(
+                "dashboard.make-appointment.cancel-appointment",
+                "Cancel Appointment"
+              )}
             </Button>
 
-            <Button onClick={onReschedule}>
-              {t("dashboard.make-appointment.reschedule-appointment")}
+            <Button
+              onClick={(e) => {
+                e.stopPropagation();
+                onReschedule();
+              }}
+            >
+              {t(
+                "dashboard.make-appointment.reschedule-appointment",
+                "Reschedule"
+              )}
             </Button>
           </div>
         )}
