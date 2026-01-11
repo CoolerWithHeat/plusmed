@@ -8,14 +8,14 @@ import PageWrapper from "@/components/common/page-wrapper";
 import { TopUpDialog } from "@/components/common/transfer-money-modal";
 import { DynamicBreadcrumbs } from "@/components/dynamic-breadcrumb";
 import {
-	AlertDialog,
-	AlertDialogAction,
-	AlertDialogCancel,
-	AlertDialogContent,
-	AlertDialogDescription,
-	AlertDialogFooter,
-	AlertDialogHeader,
-	AlertDialogTitle,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
 import { type CreditCard, CreditCardsAPI } from "@/services/credit-cards";
@@ -72,10 +72,7 @@ export default function CreditsCardsPage() {
     }
   };
 
-  function onTopUp(
-    e: MouseEvent<HTMLButtonElement>,
-    card: CreditCard,
-  ) {
+  function onTopUp(e: MouseEvent<HTMLButtonElement>, card: CreditCard) {
     e.preventDefault();
     e.stopPropagation();
     setSelectedCard(card);
@@ -109,7 +106,6 @@ export default function CreditsCardsPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
             {cards.map((card) => {
               const imageURL = getCardsImagePath(card.image);
 
@@ -135,7 +131,7 @@ export default function CreditsCardsPage() {
                       <div className="flex justify-between">
                         <div>
                           <button
-						  	type="button"
+                            type="button"
                             onClick={(e) => onTopUp(e, card)}
                             className="bg-yellow-400 hover:bg-yellow-500 text-gray-900 px-4 py-2 rounded-lg font-semibold text-sm"
                           >
@@ -151,8 +147,8 @@ export default function CreditsCardsPage() {
                               e.stopPropagation();
                               handleEditCard(card);
                             }}
-							type="button"
-                            className="p-2 bg-gray-500/20 rounded-lg"
+                            type="button"
+                            className="p-2 bg-gray-500/20 rounded-lg hover:bg-gray-500/40 w-10 h-10 flex items-center justify-center"
                           >
                             <Pencil2Icon className="w-6 h-6" />
                           </button>
@@ -162,8 +158,8 @@ export default function CreditsCardsPage() {
                               e.stopPropagation();
                               handleDeleteCard(card);
                             }}
-							type="button"
-                            className="p-2 bg-red-500 rounded-lg"
+                            type="button"
+                            className="p-2 bg-red-500 rounded-lg hover:bg-red-600 w-10 h-10 flex items-center justify-center"
                           >
                             <Trash2 className="w-5 h-5 text-white" />
                           </button>
@@ -173,11 +169,13 @@ export default function CreditsCardsPage() {
                       {card.balance !== null && (
                         <div className="text-3xl font-semibold">
                           {card.balance.toLocaleString()}{" "}
-                          <span className="text-lg">
-                            {t("creditCards.currency")}
-                          </span>
+                          <span className="text-lg">UZS</span>
                         </div>
                       )}
+
+                      <div className="text-lg font-semibold">
+                        {card?.number}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -186,7 +184,7 @@ export default function CreditsCardsPage() {
 
             {/* Add new card */}
             <button
-				type="button"
+              type="button"
               onClick={() => setIsAddCardDialogOpen(true)}
               className="aspect-[358/200] rounded-3xl border-2 border-dashed border-gray-300 hover:border-primary flex flex-col items-center justify-center gap-4"
             >
@@ -196,9 +194,20 @@ export default function CreditsCardsPage() {
           </div>
         )}
 
-        <AddCardDialog open={isAddCardDialogOpen} onOpenChange={setIsAddCardDialogOpen} />
-        <EditCardDialog open={isEditCardDialogOpen} onOpenChange={setIsEditCardDialogOpen} card={selectedCard} />
-        <VerifyCardDialog open={isVerifyCardDialogOpen} onOpenChange={setIsVerifyCardDialogOpen} card={selectedCard} />
+        <AddCardDialog
+          open={isAddCardDialogOpen}
+          onOpenChange={setIsAddCardDialogOpen}
+        />
+        <EditCardDialog
+          open={isEditCardDialogOpen}
+          onOpenChange={setIsEditCardDialogOpen}
+          card={selectedCard}
+        />
+        <VerifyCardDialog
+          open={isVerifyCardDialogOpen}
+          onOpenChange={setIsVerifyCardDialogOpen}
+          card={selectedCard}
+        />
 
         <TopUpDialog
           open={isTopUpDialogOpen}
@@ -206,7 +215,10 @@ export default function CreditsCardsPage() {
           onSuccess={() => toast.success(t("payment.success.initiated"))}
         />
 
-        <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialog
+          open={isDeleteDialogOpen}
+          onOpenChange={setIsDeleteDialogOpen}
+        >
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>
