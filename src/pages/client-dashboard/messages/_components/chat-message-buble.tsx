@@ -1,3 +1,16 @@
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Slider } from "@/components/ui/slider";
+import { Textarea } from "@/components/ui/textarea";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
+import { cn } from "@/lib/utils";
+import { useMessangerStore } from "@/stores/messanger-store";
 import {
   Check,
   CheckCheck,
@@ -14,19 +27,6 @@ import {
 import { forwardRef, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Slider } from "@/components/ui/slider";
-import { Textarea } from "@/components/ui/textarea";
-import { useStompSocket } from "@/hooks/socket/use-general-socket";
-import { cn } from "@/lib/utils";
-import { useMessangerStore } from "@/stores/messanger-store";
 import { useAuthStore } from "../../../../stores/auth-store";
 import type { MessageType } from "../../../../types/_authenticated/messenger/message";
 
@@ -92,8 +92,6 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
       }
     };
 
-    const { setStatus } = useMessangerStore();
-
     const handleReply = useCallback(() => {
       setReplyMessage(message);
     }, []);
@@ -141,7 +139,6 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
         toast.error("Failed to update message");
         console.error("Error updating message:", error);
       } finally {
-        setStatus("UPDATE");
         setIsSaving(false);
       }
     };
@@ -177,7 +174,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
               {!isEditing && (
                 <div
                   className={cn(
-                    "flex items-center justify-end gap-1 mt-1 px-1"
+                    "flex items-center justify-end gap-1 mt-1 px-1",
                     // isSent ? "flex-row-reverse" : "justify-start",
                   )}
                 >
@@ -186,7 +183,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                       "text-xs text-primary-foreground",
                       isSent
                         ? "text-primary-foreground"
-                        : "text-muted-foreground"
+                        : "text-muted-foreground",
                     )}
                   >
                     {time}
@@ -206,7 +203,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                 <div
                   className={cn(
                     "flex items-center gap-1 mt-1 px-1",
-                    isSent ? "flex-row-reverse" : "justify-start"
+                    isSent ? "flex-row-reverse" : "justify-start",
                   )}
                 >
                   <span
@@ -214,7 +211,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                       "text-xs text-primary-foreground",
                       isSent
                         ? "text-primary-foreground"
-                        : "text-muted-foreground"
+                        : "text-muted-foreground",
                     )}
                   >
                     {time}
@@ -239,7 +236,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                 <div
                   className={cn(
                     "flex items-center gap-1 mt-1 px-1",
-                    isSent ? "flex-row-reverse" : "justify-start"
+                    isSent ? "flex-row-reverse" : "justify-start",
                   )}
                 >
                   <span
@@ -247,7 +244,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                       "text-xs text-primary-foreground",
                       isSent
                         ? "text-primary-foreground"
-                        : "text-muted-foreground"
+                        : "text-muted-foreground",
                     )}
                   >
                     {time}
@@ -325,7 +322,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
           "group flex flex-col max-w-full md:max-w-[100%] animate-fade-in relative p-1",
           isSent ? "items-end ml-auto" : "items-start mr-auto",
           replyId === message.chatId ? "bg-red-500/15" : "null",
-          "transition-all duration-150 delay-150"
+          "transition-all duration-150 delay-150",
         )}
         onMouseEnter={() => !isEditing && setShowActions(true)}
         onMouseLeave={() => !isEditing && setShowActions(false)}
@@ -343,7 +340,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                       size="icon"
                       className={cn(
                         "h-6 w-6 rounded-full opacity-0 transition-opacity hover:bg-accent",
-                        showActions && "opacity-100"
+                        showActions && "opacity-100",
                       )}
                     >
                       <MoreVertical className="h-3.5 w-3.5 text-muted-foreground" />
@@ -371,8 +368,8 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                   isEditing
                     ? "bg-background border border-input shadow-sm w-full"
                     : isSent
-                    ? "bg-primary text-primary-foreground rounded-br-xs"
-                    : "bg-muted text-foreground rounded-bl-xs"
+                      ? "bg-primary text-primary-foreground rounded-br-xs"
+                      : "bg-muted text-foreground rounded-bl-xs",
                 )}
               >
                 {isEditing ? (
@@ -385,7 +382,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                           "p-2 rounded-lg w-full cursor-pointer mb-2 border-l-4",
                           isSent
                             ? "bg-white/15 border-white/40"
-                            : "bg-muted/50 border-primary/60"
+                            : "bg-muted/50 border-primary/60",
                         )}
                         onClick={() =>
                           onScrollToExactlyMessage({
@@ -397,7 +394,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                           <div
                             className={cn(
                               "font-semibold text-xs mb-1",
-                              isSent ? "text-white" : "text-primary"
+                              isSent ? "text-white" : "text-primary",
                             )}
                           >
                             {message.replyFullName}
@@ -415,7 +412,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                       <div
                         className={cn(
                           "grid gap-2 mt-3",
-                          images.length > 1 && "grid-cols-2"
+                          images.length > 1 && "grid-cols-2",
                         )}
                       >
                         {images.map((img, idx) => (
@@ -440,7 +437,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                             "h-8 w-8 rounded-full flex items-center justify-center shrink-0 transition-colors",
                             isSent
                               ? "bg-primary-foreground/20 hover:bg-primary-foreground/30"
-                              : "bg-primary/20 hover:bg-primary/30"
+                              : "bg-primary/20 hover:bg-primary/30",
                           )}
                         >
                           {isPlaying ? (
@@ -449,7 +446,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                                 "h-4 w-4",
                                 isSent
                                   ? "text-primary-foreground"
-                                  : "text-primary"
+                                  : "text-primary",
                               )}
                             />
                           ) : (
@@ -458,7 +455,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                                 "h-4 w-4 ml-0.5",
                                 isSent
                                   ? "text-primary-foreground"
-                                  : "text-primary"
+                                  : "text-primary",
                               )}
                             />
                           )}
@@ -473,7 +470,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                               "w-full",
                               isSent
                                 ? "[&_[role=slider]]:bg-primary-foreground [&_.bg-primary]:bg-primary-foreground"
-                                : ""
+                                : "",
                             )}
                           />
                         </div>
@@ -482,7 +479,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                             "text-xs shrink-0",
                             isSent
                               ? "text-primary-foreground/80"
-                              : "text-muted-foreground"
+                              : "text-muted-foreground",
                           )}
                         >
                           {audioDuration}
@@ -504,7 +501,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
                   size="icon"
                   className={cn(
                     "h-6 w-6 rounded-full opacity-0 transition-opacity hover:bg-accent",
-                    showActions && "opacity-100"
+                    showActions && "opacity-100",
                   )}
                 >
                   <MoreVertical className="h-3.5 w-3.5 text-muted-foreground" />
@@ -546,5 +543,5 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
         </div>
       </div>
     );
-  }
+  },
 );

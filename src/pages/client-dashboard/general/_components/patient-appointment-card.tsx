@@ -1,22 +1,23 @@
-import { Card } from "@/components";
+import { Button, Card } from "@/components";
 import type { IPatient } from "@/types/_authenticated/patient";
 import { Star } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { AppointmentActions } from "./appointment-actions";
+import { cn } from "../../../../lib/utils";
+import { AppointmentStatus } from "../../make-appointment/_enums/appointment-status";
 
 interface PatientAppointmentCardProps {
   appointment: IPatient;
-  onClick?: () => void;
   className?: string;
-  showActions?: boolean;
+  onReschedule: () => void;
+  onCancel: () => void;
 }
 
 export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
   appointment,
   className = "",
-  onClick,
-  showActions = true,
+  onCancel,
+  onReschedule,
 }) => {
   const { t } = useTranslation();
 
@@ -46,10 +47,11 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
 
   return (
     <Card
-      onClick={onClick}
-      className={`border border-gray-200 dark:border-gray-600 rounded-xl p-4 flex flex-col h-full transition-all cursor-pointer ${className} ${
-        appointment.status === "CANCELED" ? "opacity-80" : ""
-      }`}
+      className={cn(
+        "border border-gray-200 dark:border-gray-600 rounded-xl p-4 flex flex-col h-full transition-all cursor-pointer",
+        className,
+        appointment.status === AppointmentStatus.CANCELED && "opacity-80",
+      )}
     >
       {/* Header - Doctor Info */}
       <div className="flex items-center gap-3 pb-3 border-b">
@@ -101,12 +103,12 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
           </span>
           <span
             className={`text-sm px-2 py-1 rounded ${getStatusColor(
-              appointment.status
+              appointment.status,
             )}`}
           >
             {t(
               `dashboard.make-appointment.statuses.${appointment.status}`,
-              appointment.status
+              appointment.status,
             )}
           </span>
         </div>
@@ -126,24 +128,35 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
         )}
 
         {/* Cancellation Info */}
-        {appointment.status === "CANCELED" && appointment.cancelledBy && (
-          <div className="pt-2 border-t">
-            <div className="flex items-start gap-2">
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">
-                {t("dashboard.make-appointment.cancelledBy", "Cancelled By")}:
-              </span>
-              <span className="text-sm text-gray-600 dark:text-gray-400 flex-1 break-words">
-                {appointment.cancelledBy}
-              </span>
+        {appointment.status === AppointmentStatus.CANCELED &&
+          appointment.cancelledBy && (
+            <div className="pt-2 border-t">
+              <div className="flex items-start gap-2">
+                <span className="text-sm font-medium text-gray-700 dark:text-gray-300 whitespace-nowrap">
+                  {t("dashboard.make-appointment.cancelledBy", "Cancelled By")}:
+                </span>
+                <span className="text-sm text-gray-600 dark:text-gray-400 flex-1 break-words">
+                  {appointment.cancelledBy}
+                </span>
+              </div>
             </div>
+          )}
+
+        {appointment?.status === AppointmentStatus?.PENDING && (
+          <div className="flex items-center justify-between">
+            <Button
+              onClick={onCancel}
+              variant="outline"
+              className="border-destructive text-destructive hover:text-red-500 hover:border-red-500 hover:opacity-95"
+            >
+              {t("dashboard.make-appointment.cancel-appointment")}
+            </Button>
+
+            <Button onClick={onReschedule}>
+              {t("dashboard.make-appointment.reschedule-appointment")}
+            </Button>
           </div>
         )}
-
-        {/* Action Buttons */}
-        <AppointmentActions
-          appointment={appointment}
-          showActions={showActions}
-        />
       </div>
     </Card>
   );

@@ -64,14 +64,14 @@ export function useFetchUserInfo() {
 					gender: patientProfile.data.gender,
 					profileImageUrl: patientProfile.data.profileImageUrl,
 					mobileNumber: user?.mobileNumber || loginInfo?.mobileNumber,
-					role: user?.role, 
+					role: user?.role,
 					speciality: user?.speciality
 				});
 			}
 		}
 	}, [patientProfile, isPatient]);
 
-	
+
 	return {
 		isLoading,
 		patientProfile: isPatient ? patientProfile : null,

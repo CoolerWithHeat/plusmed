@@ -1,14 +1,17 @@
-import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import { toast } from "sonner";
 import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { useStompSocket, type SocketSubscription } from "@/hooks/socket/use-general-socket";
-import { useMessangerStore } from "@/stores/messanger-store";
+import {
+  useStompSocket,
+  type SocketSubscription,
+} from "@/hooks/socket/use-general-socket";
 import { useAuthStore } from "@/stores/auth-store";
+import { useMessangerStore } from "@/stores/messanger-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { toast } from "sonner";
 import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { groupMessagesByDate } from "../helper/group-messages-by-date";
 import { ChatActions } from "./chat-actions";
@@ -42,13 +45,13 @@ export function ChatArea({
 
   const {
     messages: messagesData,
-    setStatus,
     removeMessage,
     replyMessage,
     clearReplyMessage,
     updateMessage,
     setReplyId,
     setMessages,
+    addMessage,
   } = useMessangerStore();
 
   const initials =
@@ -78,7 +81,6 @@ export function ChatArea({
         actionButton: "Delete",
         cancelButton: "Cancel",
       }).then(async () => {
-        // ❗ STOMP GUARD
         if (!client || !client.connected) {
           console.warn("STOMP is not connected");
           return;
@@ -117,11 +119,10 @@ export function ChatArea({
         });
 
         removeMessage(chatId);
-        setStatus("DELETE");
         toast.success("Message deleted");
       });
     },
-    [client, removeMessage, setStatus, confirm]
+    [client, removeMessage, confirm],
   );
 
   const onSendMessage = (message: string) => {
@@ -147,6 +148,21 @@ export function ChatArea({
     });
     clearReplyMessage();
     onReadLastMessage(messagesData);
+    addMessage({
+      chatId: Date.now(),
+      fromUserId: user?.id as number,
+      toUserId: conversationItem.id,
+      message,
+      chatStatus: "SENT",
+      type: conversationItem.type,
+      replyId: replyMessage?.chatId || null,
+      fromFullName: user?.fullName || "",
+      fromProfileImage: user?.profileImageUrl || "",
+      role: user?.role || "",
+      toFullName: conversationItem.name,
+      toProfileImage: conversationItem.profileImageUrl,
+      createdDate: new Date().toISOString(),
+    });
   };
 
   // Keep messagesRef in sync with messagesData
@@ -154,24 +170,29 @@ export function ChatArea({
     messagesRef.current = messagesData;
   }, [messagesData]);
 
-  const onReadLastMessage = useCallback((list: MessageType[]) => {
-    if (!client?.connected) return;
-    const lastMessage = list[list.length - 1];
-    if (!lastMessage) return;
-    if (lastMessage?.fromUserId === conversationItem?.id) return;
+  const onReadLastMessage = useCallback(
+    (list: MessageType[]) => {
+      if (!client?.connected) return;
+      const lastMessage = list[list.length - 1];
+      if (!lastMessage) return;
+      if (lastMessage?.fromUserId === conversationItem?.id) return;
 
-    const readMessage = { ...lastMessage, status: "READ" };
+      const readMessage = { ...lastMessage, status: "READ" };
 
-    const messageContent = JSON.stringify({
-      id: readMessage?.chatId,
-      chatStatus: readMessage?.status,
-      type: readMessage?.type,
-    });
+      const messageContent = JSON.stringify({
+        id: readMessage?.chatId,
+        chatStatus: readMessage?.status,
+        type: readMessage?.type,
+      });
 
-    client?.publish({ destination: `/addOrReadMessage`, body: messageContent });
-    updateMessage(readMessage);
-    setStatus("READ");
-  }, [client, conversationItem?.id, updateMessage, setStatus]);
+      client?.publish({
+        destination: `/addOrReadMessage`,
+        body: messageContent,
+      });
+      updateMessage(readMessage);
+    },
+    [client, conversationItem?.id, updateMessage],
+  );
 
   useEffect(() => {
     if (!connected || !conversationItem?.id || !client) return;
@@ -242,14 +263,14 @@ export function ChatArea({
               const newMessages = response.object as MessageType[];
               // Use ref to get current messages without adding to dependencies
               const currentMessageIds = new Set(
-                messagesRef.current.map((msg) => msg.chatId)
+                messagesRef.current.map((msg) => msg.chatId),
               );
               const newMessageIds = new Set(
-                newMessages.map((msg) => msg.chatId)
+                newMessages.map((msg) => msg.chatId),
               );
 
               const deletedIds = Array.from(currentMessageIds).filter(
-                (id) => !newMessageIds.has(id)
+                (id) => !newMessageIds.has(id),
               );
 
               if (deletedIds.length > 0) {
@@ -271,7 +292,7 @@ export function ChatArea({
           } catch (error) {
             console.error("Error parsing message:", error);
           }
-        }
+        },
       );
 
       subscriptionRef.current = subscription;
@@ -285,7 +306,15 @@ export function ChatArea({
         subscriptionRef.current = null;
       }
     };
-  }, [connected, conversationItem?.id, user?.id, subscribe, setMessages, removeMessage, onReadLastMessage]);
+  }, [
+    connected,
+    conversationItem?.id,
+    user?.id,
+    subscribe,
+    setMessages,
+    removeMessage,
+    onReadLastMessage,
+  ]);
 
   useEffect(() => {
     if (!bottomRef.current) return;
@@ -324,7 +353,7 @@ export function ChatArea({
       });
       setReplyId(chatId);
     },
-    [setReplyId]
+    [setReplyId],
   );
 
   return (

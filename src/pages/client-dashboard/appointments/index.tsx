@@ -14,7 +14,9 @@ import { AxiosError } from "axios";
 import { CalendarX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { AppointmentFilterPanel } from "./_components/filter-panel";
+import UpdateAppointmentModal from "./_components/update-appointment";
 
 const { useGetFilteredAppointmentsInfinite } = new AppointmentApi();
 
@@ -25,6 +27,12 @@ export default function AppointmentsPage() {
   const [selectedAppointment, setSelectedAppointment] =
     useState<IPatient | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [appointmentToUpdate, setAppointmentToUpdate] =
+    useState<IPatient | null>(null);
+  const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
+
+  const { mutateAsync: cancelAppointment } =
+    new AppointmentApi().useCancelAppointment();
 
   const { queryParams } = useQueryParamUtils();
 
@@ -36,7 +44,7 @@ export default function AppointmentsPage() {
         ? formatToYYYYMMDD(new Date(queryParams.date))
         : undefined,
     }),
-    [queryParams]
+    [queryParams],
   );
 
   const {
@@ -46,6 +54,7 @@ export default function AppointmentsPage() {
     isFetchingNextPage,
     isLoading,
     error,
+    refetch,
   } = useGetFilteredAppointmentsInfinite(filters);
 
   useEffect(() => {
@@ -62,7 +71,7 @@ export default function AppointmentsPage() {
         root: null,
         rootMargin: "250px",
         threshold: 0,
-      }
+      },
     );
 
     observer.observe(loadMoreRef.current);
@@ -78,6 +87,49 @@ export default function AppointmentsPage() {
   if ((error as unknown as AxiosError) instanceof AxiosError) {
     throw new Error("An error occurred while fetching appointments!");
   }
+
+  const handleCancelAppointment = async (appointmentId: number) => {
+    if (
+      !window.confirm(
+        t(
+          "dashboard.appointments.delete_confirm",
+          "Are you sure you want to delete this appointment?",
+        ),
+      )
+    ) {
+      return;
+    }
+
+    try {
+      await cancelAppointment(appointmentId);
+      toast.success(
+        t(
+          "dashboard.appointments.delete_success",
+          "Appointment deleted successfully",
+        ),
+      );
+
+      // Refresh appointments
+      refetch();
+    } catch (error) {
+      console.error("Error deleting appointment:", error);
+      toast.error(
+        t(
+          "dashboard.appointments.delete_error",
+          "Failed to delete appointment",
+        ),
+      );
+    }
+  };
+
+  const rescheduleAppointment = (appointment: IPatient) => {
+    setAppointmentToUpdate(appointment);
+    setIsUpdateModalOpen(true);
+  };
+
+  const handleUpdateSuccess = () => {
+    refetch();
+  };
 
   return (
     <PageWrapper className="relative space-y-4">
@@ -100,11 +152,11 @@ export default function AppointmentsPage() {
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4"
+            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4",
           )}
         >
           {!isLoading && appointments.length === 0 ? (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3">
+            <div className="col-span-1 md:col-span-2">
               <EmptyPlaceholder>
                 <EmptyPlaceholder.Icon
                   icon={<CalendarX className="size-8" />}
@@ -112,13 +164,13 @@ export default function AppointmentsPage() {
                 <EmptyPlaceholder.Title>
                   {t(
                     "dashboard.general.no_appointments",
-                    "No appointments found"
+                    "No appointments found",
                   )}
                 </EmptyPlaceholder.Title>
                 <EmptyPlaceholder.Description>
                   {t(
                     "dashboard.general.no_appointments_description",
-                    "Try adjusting your filters or search query"
+                    "Try adjusting your filters or search query",
                   )}
                 </EmptyPlaceholder.Description>
               </EmptyPlaceholder>
@@ -128,17 +180,17 @@ export default function AppointmentsPage() {
               <div key={appointment.appointmentId}>
                 <PatientAppointmentCard
                   appointment={appointment}
-                  onClick={() => {
-                    setSelectedAppointment(appointment);
-                    setIsModalOpen(true);
-                  }}
+                  onReschedule={() => rescheduleAppointment(appointment)}
+                  onCancel={() =>
+                    handleCancelAppointment(appointment.appointmentId)
+                  }
                 />
               </div>
             ))
           )}
           {isLoading && (
-            <div className="col-span-1 md:col-span-2 lg:col-span-3">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="col-span-1 md:col-span-2">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {[...Array(4)].map((_, idx) => (
                   <div key={idx} className="space-y-3">
                     <Skeleton className="h-56 w-full rounded-xl" />
@@ -147,10 +199,7 @@ export default function AppointmentsPage() {
               </div>
             </div>
           )}
-          <div
-            ref={loadMoreRef}
-            className="col-span-1 md:col-span-2 lg:col-span-3 h-10"
-          />
+          <div ref={loadMoreRef} className="col-span-1 md:col-span-2 h-10" />
         </div>
       </div>
 
@@ -161,6 +210,16 @@ export default function AppointmentsPage() {
           setIsModalOpen(false);
           setSelectedAppointment(null);
         }}
+      />
+
+      <UpdateAppointmentModal
+        appointment={appointmentToUpdate}
+        open={isUpdateModalOpen}
+        onClose={() => {
+          setIsUpdateModalOpen(false);
+          setAppointmentToUpdate(null);
+        }}
+        onSuccess={handleUpdateSuccess}
       />
     </PageWrapper>
   );
