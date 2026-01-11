@@ -1233,7 +1233,9 @@
 			"unknownDoctor": "Unknown Doctor",
 			"unknown": "Unknown",
 			"reason": "Reason",
-			"reschedule": "Reschedule"
+			"reschedule": "Reschedule",
+			"createdDate": "Created Date",
+			"cancel-appointment": "Cancel appointment"
 		},
 		"linkedDevices": {
 			"all": {

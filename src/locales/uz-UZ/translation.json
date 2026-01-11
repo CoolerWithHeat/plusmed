@@ -1233,7 +1233,9 @@
 			"unknownDoctor": "Noma'lum shifokor",
 			"unknown": "Noma'lum",
 			"reason": "Sabab",
-			"reschedule": "Qayta rejalashtirish"
+			"reschedule": "Qayta rejalashtirish",
+			"createdDate": "Yaratilgan sana",
+			"cancel-appointment": "Uchrashuvni bekor qilish"
 		},
 		"linkedDevices": {
 			"all": {

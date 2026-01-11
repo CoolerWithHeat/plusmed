@@ -1233,7 +1233,9 @@
 			"unknownDoctor": "Неизвестный врач",
 			"unknown": "Неизвестный",
 			"reason": "Причина",
-			"reschedule": "Перенести"
+			"reschedule": "Перенести",
+			"createdDate": "Дата создания",
+			"cancel-appointment": "Отменить прием"
 		},
 		"linkedDevices": {
 			"all": {
