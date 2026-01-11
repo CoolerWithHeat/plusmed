@@ -1,15 +1,16 @@
-import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"; // useState import qo'shildi
-import { toast } from "sonner";
 import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Skeleton } from "@/components/ui/skeleton"; // Skeleton import qo'shildi
+import { Skeleton } from "@/components/ui/skeleton";
 import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { useSocket } from "@/hooks/socket/use-general-socket"; // useSocket import
+import { useSocket } from "@/hooks/socket/use-general-socket";
 import { useAuthStore } from "@/stores/auth-store";
 import { useMessangerStore } from "@/stores/messanger-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
+import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
 import { groupMessagesByDate } from "../helper/group-messages-by-date";
 import { ChatActions } from "./chat-actions";
@@ -36,7 +37,7 @@ export function ChatArea({
 	const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
 	const messagesRef = useRef<MessageType[]>([]);
 	const [isLoading, setIsLoading] = useState(true); // Local loading state
-
+	const {t } = useTranslation()
 	const confirm = useConfirm();
 	const { socket, isConnected: socketConnected } = useSocket(); // useSocket hook
 	const {
@@ -240,8 +241,8 @@ export function ChatArea({
 	}, [messagesData]);
 
 	const groupedMessages = useMemo(() => {
-		return groupMessagesByDate(messagesData ?? []);
-	}, [messagesData]);
+		return groupMessagesByDate(messagesData ?? [], t);
+	}, [messagesData, t]);
 
 	const scrollToExactlyDate = (date: string) => {
 		const el = dateRef.current[date];
