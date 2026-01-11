@@ -1,7 +1,7 @@
-import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
-import { useEffect, useRef, useState, useCallback } from "react";
-import SockJS from "sockjs-client";
 import { getAuthToken } from "@/utils/token-service";
+import { Client, type IMessage, type StompSubscription } from "@stomp/stompjs";
+import { useCallback, useEffect, useRef, useState } from "react";
+import SockJS from "sockjs-client";
 
 type PendingPublish = {
 	destination: string;
@@ -37,6 +37,8 @@ export function useStompSocket() {
 	useEffect(() => {
 		if (!token) return;
 
+
+
 		const client = new Client({
 			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
 
@@ -44,7 +46,7 @@ export function useStompSocket() {
 				Authorization: `Bearer ${token}`,
 			},
 
-			reconnectDelay: 3000,
+			reconnectDelay: 300,
 			heartbeatIncoming: 10000,
 			heartbeatOutgoing: 10000,
 
@@ -52,13 +54,11 @@ export function useStompSocket() {
 				console.log("STOMP CONNECTED");
 				setConnected(true);
 
-				// 🔁 RESUBSCRIBE - recreate active subscriptions
 				savedSubscriptions.current.forEach((sub) => {
 					const stompSub = client.subscribe(sub.destination, sub.callback, sub.headers);
 					activeSubscriptions.current.set(sub.id, stompSub);
 				});
 
-				// 📤 FLUSH PUBLISH QUEUE
 				pendingPublishes.current.forEach((msg) => {
 					client.publish(msg);
 				});
@@ -69,7 +69,6 @@ export function useStompSocket() {
 			onDisconnect: () => {
 				console.warn("STOMP DISCONNECTED");
 				setConnected(false);
-				// Clear active subscriptions on disconnect (they will be re-created on reconnect)
 				activeSubscriptions.current.clear();
 			},
 
@@ -96,7 +95,6 @@ export function useStompSocket() {
 		};
 	}, [token]);
 
-	// 📤 SAFE PUBLISH
 	const publish = useCallback((
 		destination: string,
 		body: unknown,
@@ -105,7 +103,6 @@ export function useStompSocket() {
 		const payload = typeof body === "string" ? body : JSON.stringify(body);
 
 		if (!clientRef.current?.connected) {
-			// 🧺 QUEUE
 			pendingPublishes.current.push({
 				destination,
 				body: payload,
@@ -121,7 +118,6 @@ export function useStompSocket() {
 		});
 	}, []);
 
-	// 📥 SAFE SUBSCRIBE - Returns subscription object with unsubscribe
 	const subscribe = useCallback((
 		destination: string,
 		callback: (msg: IMessage) => void,
@@ -161,4 +157,71 @@ export function useStompSocket() {
 		publish,
 		subscribe,
 	};
+}
+
+interface UseSocketReturn {
+	socket: Client | null;
+	isConnected: boolean;
+}
+
+export function useSocket(): UseSocketReturn {
+	const [socket, setSocket] = useState<Client | null>(null);
+	const [isConnected, setIsConnected] = useState<boolean>(false);
+	const socketRef = useRef<Client | null>(null);
+
+	useEffect(() => {
+		const token = getAuthToken();
+
+		if (!token) {
+			return; // Don't attempt connection without token
+		}
+
+		const stompClient = new Client({
+			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
+			connectHeaders: {
+				Authorization: `Bearer ${token}`,
+			},
+			reconnectDelay: 300,
+			debug: (str: string) => {
+				if (import.meta.env.DEV) {
+					console.log(str);
+				}
+			},
+			onConnect: () => {
+				console.log('Connected to WebSocket');
+				setSocket(stompClient);
+				setIsConnected(true);
+			},
+			onDisconnect: () => {
+				console.log('Disconnected from WebSocket');
+				setIsConnected(false);
+				setSocket(null);
+			},
+			onStompError: (frame: IMessage) => {
+				console.error('STOMP error:', frame.headers['message'], frame.body);
+				setIsConnected(false);
+				setSocket(null);
+			},
+			onWebSocketError: (event: Event) => {
+				console.error('WebSocket error:', event);
+				setIsConnected(false);
+				setSocket(null);
+			},
+		});
+
+		// Activate the client
+		stompClient.activate();
+		socketRef.current = stompClient;
+
+		// Cleanup function
+		return () => {
+			if (socketRef.current?.active) {
+				socketRef.current.deactivate();
+			}
+			setSocket(null);
+			setIsConnected(false);
+		};
+	}, []);
+
+	return { socket, isConnected };
 }

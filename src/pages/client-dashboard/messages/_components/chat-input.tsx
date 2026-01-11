@@ -15,6 +15,7 @@ import { ReplyPreview } from "./reply-viewer";
 
 interface ChatInputProps {
 	onSendMessage?: (message: string) => void;
+	disabled: boolean;
 }
 
 export function ChatInput({ onSendMessage }: ChatInputProps) {

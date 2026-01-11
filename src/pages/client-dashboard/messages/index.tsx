@@ -1,23 +1,24 @@
 import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
+import { useSocket } from "@/hooks/socket/use-general-socket";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/_authenticated/messages";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
-import { useQueryClient } from "@tanstack/react-query";
-import { useStompSocket, type SocketSubscription } from "@/hooks/socket/use-general-socket";
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
-import type { ChatVisibility } from "../../../enums/chat-enum";
+import { getCachedMessages } from "../../../db/db-instance";
 import { AuthService } from "../../../services/auth/log-in";
 import { useAuthStore } from "../../../stores/auth-store";
 import { useMessangerStore } from "../../../stores/messanger-store";
+import type { MessageType } from "../../../types/_authenticated/messenger/message";
 import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
+import { setChatMessages } from "./_hooks/use-get-selected-chat-messages";
 
-const { useGetChatList, useGetMessages } = new MessagesService();
+const { useGetChatList } = new MessagesService();
 
 function ConversationSkeleton() {
   return (
@@ -37,19 +38,21 @@ export default function MessagesPage() {
   const { t } = useTranslation();
   const { addQueryParams } = useQueryParamUtils();
   const loggedUser = getLoggedInUser();
-  const queryClient = useQueryClient();
+  const [messageLoading, setMessageLoading] = useState(false);
+
+  const messageSubscriptionRef = useRef<any>(null);
+
   const {
     auth: { user },
   } = useAuthStore();
   const [searchParams] = useSearchParams();
   const doctorIdFromUrl = searchParams.get("doctorId");
-  const { connected, subscribe } = useStompSocket();
+
+  // 关键修复: 正确解构 useSocket 的返回值
+  const { socket, isConnected } = useSocket();
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const chatListSubscriptionRef = useRef<SocketSubscription | null>(
-    null
-  );
 
   const [activeConversationId, setActiveConversationId] = useState<
     string | null
@@ -73,12 +76,6 @@ export default function MessagesPage() {
 
   const { setMessages } = useMessangerStore();
 
-  const { data: messages, isLoading: isLoadingMessages } = useGetMessages({
-    type: selectedChat?.type as ChatVisibility,
-    toUserId: selectedChat?.id || loggedUser?.id || (user?.id as number),
-    size: 15,
-  });
-
   useEffect(() => {
     if (!doctorIdFromUrl) return;
 
@@ -90,12 +87,27 @@ export default function MessagesPage() {
   }, [doctorIdFromUrl, conversations]);
 
   const onSelectConversation = useCallback(
-    (conversation: ConversationItem) => {
+    async (conversation: ConversationItem) => {
       const id = String(conversation.id);
       setActiveConversationId(id);
       addQueryParams({ doctorId: id });
+
+      const { messages } = await getCachedMessages(conversation);
+
+      const data = JSON.stringify({ page: 1, size: 30 });
+      // @ts-ignore
+      socket?.send(`/chat/list`, {}, data);
+      setMessages(messages as Array<MessageType>);
+      const messageContent = JSON.stringify({
+        toUserId: conversation.id,
+        page: 1,
+        size: 100,
+        type: conversation.type,
+      });
+      // @ts-ignore
+      socket?.send(`/message/list`, {}, messageContent);
     },
-    [addQueryParams]
+    [addQueryParams],
   );
 
   useEffect(() => {
@@ -110,7 +122,7 @@ export default function MessagesPage() {
       {
         root: containerRef.current,
         rootMargin: "120px",
-      }
+      },
     );
 
     observer.observe(loadMoreRef.current);
@@ -118,47 +130,56 @@ export default function MessagesPage() {
     return () => observer.disconnect();
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
+  // 关键修复: 添加 socket 连接检查
   useEffect(() => {
-    if (!messages?.data) return;
-    setMessages(messages.data?.object);
-  }, [messages, setMessages]);
+    if (selectedChat && socket && isConnected) {
+      const userId = user?.id || loggedUser?.id;
 
-  useEffect(() => {
-    if (!connected || !user?.id) return;
+      // 先取消之前的订阅
+      if (messageSubscriptionRef.current) {
+        messageSubscriptionRef.current.unsubscribe();
+      }
 
-    if (chatListSubscriptionRef.current) {
-      chatListSubscriptionRef.current.unsubscribe();
-      chatListSubscriptionRef.current = null;
-    }
+      messageSubscriptionRef.current = socket.subscribe(
+        `/topic/message/list/${userId}/${selectedChat?.id}`,
+        (messages) => {
+          const chatMessages = JSON.parse(messages.body);
+          const chat = { ...selectedChat, ...chatMessages };
 
-    try {
-      const subscription = subscribe(
-        `/topic/chat/list/${user.id}`,
-        (message) => {
-          try {
-            const response = JSON.parse(message.body);
+          setMessageLoading(false);
 
-            if (response?.object || response?.data) {
-              queryClient.invalidateQueries({ queryKey: ["get-chat-list"] });
-            }
-          } catch (error) {
-            console.error("Error parsing chat list update:", error);
+          if (selectedChat?.count > 0) {
+            const lastMessage =
+              chatMessages.object[chatMessages.object.length - 1];
+
+            const data = JSON.stringify({ page: 1, size: 30 });
+            // @ts-ignore
+            socket.send(`/chat/list`, {}, data);
+
+            const messageContent = JSON.stringify({
+              id: lastMessage?.chatId,
+              chatStatus: "READ",
+              type: selectedChat?.type,
+            });
+            // @ts-ignore
+            socket.send(`/addOrReadMessage`, {}, messageContent);
           }
-        }
-      );
 
-      chatListSubscriptionRef.current = subscription || null;
-    } catch (error) {
-      console.error("Error subscribing to chat list:", error);
+          setChatMessages(chat).then((messages) => {
+            setMessages(messages);
+          });
+        },
+      );
     }
 
+    // 清理函数
     return () => {
-      if (chatListSubscriptionRef.current) {
-        chatListSubscriptionRef.current.unsubscribe();
-        chatListSubscriptionRef.current = null;
+      if (messageSubscriptionRef.current) {
+        messageSubscriptionRef.current.unsubscribe();
+        messageSubscriptionRef.current = null;
       }
     };
-  }, [connected, user?.id, subscribe, queryClient]);
+  }, [selectedChat, socket]);
 
   return (
     <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
@@ -166,7 +187,7 @@ export default function MessagesPage() {
         ref={containerRef}
         className={cn(
           "w-full md:max-w-96 h-full overflow-y-auto transition-all",
-          isOpenChatList ? "max-w-full" : "max-w-0"
+          isOpenChatList ? "max-w-full" : "max-w-0",
         )}
       >
         {isLoading && conversations.length === 0 && (
@@ -220,7 +241,8 @@ export default function MessagesPage() {
             conversationItem={selectedChat}
             isOpenChatList={isOpenChatList}
             setOpenChatList={() => setOpenChatList((p) => !p)}
-            isLoading={isLoadingMessages}
+            isLoading={messageLoading} // 使用实际的loading状态
+            isSocketConnected={isConnected} // 传递socket连接状态
           />
         ) : (
           <div className="flex h-full items-center justify-center text-muted-foreground">
