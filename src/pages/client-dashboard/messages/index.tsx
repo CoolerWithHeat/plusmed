@@ -1,17 +1,3 @@
-<<<<<<< HEAD
-import { Card, Skeleton, Tabs, TabsList, TabsTrigger } from "@/components";
-import PageWrapper from "@/components/common/page-wrapper";
-import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
-import { cn } from "@/lib/utils";
-import { MessagesService } from "@/services/_authenticated/messages";
-import { DoctorsAPI } from "@/services/doctors";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
-import { useQueryClient } from "@tanstack/react-query";
-import { useStompSocket, type SocketSubscription } from "@/hooks/socket/use-general-socket";
-import { formatDateDDMMYYYY } from "@/utils/date-format";
-=======
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -21,7 +7,6 @@ import { useSocket } from "@/hooks/socket/use-general-socket";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
 import { cn } from "@/lib/utils";
 import { MessagesService } from "@/services/_authenticated/messages";
->>>>>>> fc1787568762c348d6eed9087f7c75ea9540188c
 
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import { getCachedMessages } from "../../../db/db-instance";
@@ -33,12 +18,7 @@ import { ChatArea } from "./_components/chat-area";
 import { ConversationList } from "./_components/conversation-list";
 import { setChatMessages } from "./_hooks/use-get-selected-chat-messages";
 
-<<<<<<< HEAD
-const { useGetChatList, useGetMessages } = new MessagesService();
-const { useFetchDoctorInfo } = new DoctorsAPI();
-=======
 const { useGetChatList } = new MessagesService();
->>>>>>> fc1787568762c348d6eed9087f7c75ea9540188c
 
 function ConversationSkeleton() {
 	return (
@@ -55,31 +35,12 @@ function ConversationSkeleton() {
 const { getLoggedInUser } = new AuthService();
 
 export default function MessagesPage() {
-<<<<<<< HEAD
-  const { t } = useTranslation();
-  const { addQueryParams } = useQueryParamUtils();
-  const loggedUser = getLoggedInUser();
-  const queryClient = useQueryClient();
-  const {
-    auth: { user },
-  } = useAuthStore();
-  const [searchParams] = useSearchParams();
-  const doctorIdFromUrl = searchParams.get("doctorId");
-  const { connected, subscribe } = useStompSocket();
-  
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  const chatListSubscriptionRef = useRef<SocketSubscription | null>(
-    null
-  );
-=======
 	const { t } = useTranslation();
 	const { addQueryParams } = useQueryParamUtils();
 	const loggedUser = getLoggedInUser();
 	const [messageLoading, setMessageLoading] = useState(false);
 
 	const messageSubscriptionRef = useRef<any>(null);
->>>>>>> fc1787568762c348d6eed9087f7c75ea9540188c
 
 	const {
 		auth: { user },
@@ -93,61 +54,10 @@ export default function MessagesPage() {
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const loadMoreRef = useRef<HTMLDivElement | null>(null);
 
-<<<<<<< HEAD
-  // Fetch doctor info when doctorId is in URL but not in conversations
-  const shouldFetchDoctor = useMemo(() => {
-    if (!doctorIdFromUrl) return false;
-    const exists = conversations.find((c) => String(c.id) === doctorIdFromUrl);
-    return !exists;
-  }, [doctorIdFromUrl, conversations]);
-
-  const { data: doctorData } = useFetchDoctorInfo({
-    id: shouldFetchDoctor && doctorIdFromUrl ? doctorIdFromUrl : "",
-    date: formatDateDDMMYYYY(new Date()),
-  });
-
-  const selectedChat = useMemo<ConversationItem | null>(() => {
-    if (!activeConversationId) return null;
-
-    // First, try to find in existing conversations
-    const existingConversation = conversations.find(
-      (c) => String(c.id) === activeConversationId
-    );
-
-    if (existingConversation) return existingConversation;
-
-    // If not found but we have doctor data from URL, create a temporary conversation
-    if (doctorIdFromUrl && doctorData?.data) {
-      const doctor = doctorData.data;
-      return {
-        id: doctor.id,
-        name: doctor.fullName || "",
-        imageUrl: doctor.profileImageUrl || null,
-        count: 0,
-        lastSeen: null,
-        lastConversationTime: new Date().toISOString(),
-        isOnline: doctor.isOnline || null,
-        fee: doctor.fee || null,
-        speciality: doctor.speciality?.[0] || null,
-        status: null,
-        lastText: "",
-        type: "PRIVATE",
-        roleName: "DOCTOR",
-        isEnoughMoney: true,
-        isChatActive: true,
-        age: doctor.age || 0,
-        messages: [],
-      } as ConversationItem;
-    }
-
-    return null;
-  }, [activeConversationId, conversations, doctorIdFromUrl, doctorData]);
-=======
 	const [activeConversationId, setActiveConversationId] = useState<
 		string | null
 	>(doctorIdFromUrl);
 	const [isOpenChatList, setOpenChatList] = useState(false);
->>>>>>> fc1787568762c348d6eed9087f7c75ea9540188c
 
 	const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
 		useGetChatList({ size: 15 });
@@ -261,32 +171,6 @@ export default function MessagesPage() {
 			);
 		}
 
-<<<<<<< HEAD
-        {/* EMPTY STATE */}
-        {!isLoading && conversations.length === 0 && (
-          <div className="flex h-full items-center justify-center text-muted-foreground">
-            {t("dashboard.messages.noConversations")}
-          </div>
-        )}
-      </div>
-
-      <div className="flex-1 min-w-0 h-full">
-        {selectedChat ? (
-          <ChatArea
-            conversationItem={selectedChat}
-            isOpenChatList={isOpenChatList}
-            setOpenChatList={() => setOpenChatList((p) => !p)}
-            isLoading={isLoadingMessages}
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center text-muted-foreground">
-            {t("dashboard.messages.selectConversation")}
-          </div>
-        )}
-      </div>
-    </PageWrapper>
-  );
-=======
 		// 清理函数
 		return () => {
 			if (messageSubscriptionRef.current) {
@@ -367,5 +251,4 @@ export default function MessagesPage() {
 			</div>
 		</PageWrapper>
 	);
->>>>>>> fc1787568762c348d6eed9087f7c75ea9540188c
 }
