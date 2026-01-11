@@ -51,7 +51,6 @@ export function useTimeSlotAvailability({
 	const currentHour = now.getHours();
 	const currentMinute = now.getMinutes();
 
-	console.log(availabilityInfo?.availableTimeSlots, "availabilityInfo");
 
 	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || [])
 		.filter((timeSlot: string) => {

@@ -1194,6 +1194,11 @@
 		"region": "Hudud",
 		"select-region": "Hududni tanlang",
 		"general": {
+			"view_all":"Barchasini ko'rish",
+			"appointments":"Uchrashuvlar",
+			"no_appointments":"Uchrashuvlar yo'q",
+			"no_appointments_for_date":"Tanlangan sana uchun uchrashuvlar yo'q",
+			"no_appointments_description":"Filtrlarni yoki qidiruv soʻrovini oʻzgartirishga harakat qiling",
 			"hello": "Salom",
 			"height": "Bo‘y",
 			"weight": "Vazn",
@@ -1636,6 +1641,7 @@
 	"creditCards": {
 		"manageCards": "To'lov kartalaringizni boshqaring",
 		"topUp": "To'ldirish",
+		"insufficientFunds": "Mablag' yetarli emas",
 		"onlineConsultation": "Onlayn konsultatsiya",
 		"cardNumberCopied": "Karta raqami nusxalandi!",
 		"addNewCard": "Yangi karta qo'shish",
@@ -2054,5 +2060,8 @@
 				"goBack": "Orqaga"
 			}
 		}
+	},
+	"validation":{
+		"required":"To'ldirilishi shart"
 	}
 }

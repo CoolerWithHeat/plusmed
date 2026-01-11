@@ -111,13 +111,13 @@ export default function AppointmentsPage() {
                 />
                 <EmptyPlaceholder.Title>
                   {t(
-                    "dashboard.appointments.no_appointments",
+                    "dashboard.general.no_appointments",
                     "No appointments found"
                   )}
                 </EmptyPlaceholder.Title>
                 <EmptyPlaceholder.Description>
                   {t(
-                    "dashboard.appointments.no_appointments_description",
+                    "dashboard.general.no_appointments_description",
                     "Try adjusting your filters or search query"
                   )}
                 </EmptyPlaceholder.Description>
