@@ -13,7 +13,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
   } = useAuthStore();
 
   return (
-    <div className="relative flex bg-accent h-screen">
+    <div className="relative flex bg-accent h-[calc(100vh-2px)] overflow-hidden">
       <div className="m-1">
         <PageSidebar />
       </div>

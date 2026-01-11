@@ -65,6 +65,7 @@ export default function LinkedDevices() {
 								key={device?.id}
 								{...device}
 								onDelete={handleDelete}
+								isActive={window?.navigator?.userAgent === device.userAgent}
 							/>
 						))}
 					</div>
@@ -82,6 +83,7 @@ export default function LinkedDevices() {
 
 interface RegisteredDeviceCardProps extends IDevice {
 	onDelete?: (id: number) => void;
+	isActive?: boolean;
 }
 
 function RegisteredDeviceCard({
@@ -91,7 +93,9 @@ function RegisteredDeviceCard({
 	browser,
 	clientOS,
 	onDelete,
+	isActive,
 }: RegisteredDeviceCardProps) {
+	const { t } = useTranslation();
 	const formatDate = (date: string) => {
 		const dateObj = new Date(date);
 		return dateObj.toLocaleDateString("en-US", {
@@ -108,12 +112,20 @@ function RegisteredDeviceCard({
 			<div className="flex items-center gap-3 flex-1 min-w-0">
 				<Monitor className="h-4 w-4 text-muted-foreground shrink-0" />
 				<div className="flex flex-col gap-0.5 min-w-0">
-					<p className="text-sm font-medium truncate">{browser}</p>
+					<p className="flex items-center gap-2 text-sm font-medium truncate">
+						{browser}
+						{isActive && (
+							<span className="inline-flex items-center gap-1 rounded-full bg-green-500/10 px-1.5 py-0.5 text-[10px] font-medium text-green-600">
+								● {t("Current")}
+							</span>
+						)}
+					</p>{" "}
 					<div className="flex items-center gap-3 text-xs text-muted-foreground">
 						<span className="flex items-center gap-1">
 							<Globe className="h-3 w-3" />
 							<span className="font-mono">{ip}</span>
 						</span>
+						{clientOS && <span>{clientOS}</span>}{" "}
 						{clientOS && <span>{clientOS}</span>}
 					</div>
 				</div>

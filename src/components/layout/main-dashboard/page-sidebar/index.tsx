@@ -33,7 +33,7 @@ const PageSidebarComponent: FC<SidebarProps> = ({ className }) => {
 	const sidebarNavigationItems = sidebarData(t);
 	const sidebarFilteredByRole = checkingRoutesByRoute(
 		sidebarNavigationItems,
-		user?.role,
+		user?.role || "guest",
 	);
 
 	const { setShareUserInfo, shareUserInfo } = useQrShare();

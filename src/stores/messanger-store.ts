@@ -1,16 +1,12 @@
-import { create } from "zustand";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
+import { create } from "zustand";
 
 interface MessangerState {
-	status: "SEND" | "DELETE" | "GET" | "UPDATE" | "READ";
-	setStatus: (status: "SEND" | "DELETE" | "GET" | "UPDATE" | "READ") => void;
-
 	messages: MessageType[];
 	setMessages: (messages: MessageType[]) => void;
-	addMessage: (message: MessageType) => void;
+	addMessage: (message: Partial<MessageType>) => void;
 	updateMessage: (message: MessageType) => void;
-	removeMessage: (messageId: number) => void;
-	clearMessages: () => void;
+	removeMessage: (chatId: number) => void;
 
 	replyMessage: MessageType | null;
 	setReplyMessage: (message: MessageType) => void;
@@ -18,10 +14,10 @@ interface MessangerState {
 
 	replyId: number | null;
 	setReplyId: (chatId: number | null) => void;
+
 }
 
 export const useMessangerStore = create<MessangerState>((set) => ({
-	status: "GET",
 	messages: [],
 	replyMessage: null,
 	replyId: null,
@@ -30,7 +26,7 @@ export const useMessangerStore = create<MessangerState>((set) => ({
 
 	addMessage: (message) =>
 		set((state) => ({
-			messages: [...state.messages, message],
+			messages: [...state.messages, message as MessageType],
 		})),
 
 	updateMessage: (message) =>
@@ -40,17 +36,15 @@ export const useMessangerStore = create<MessangerState>((set) => ({
 			),
 		})),
 
-	removeMessage: (messageId) =>
+	removeMessage: (chatId) =>
 		set((state) => ({
-			messages: state.messages.filter((msg) => msg.chatId !== messageId),
+			messages: state.messages.filter((msg) => msg.chatId !== chatId),
 		})),
 
 	setReplyMessage: (message) => set(() => ({ replyMessage: message })),
 
-	clearMessages: () => set({ messages: [] }),
 	clearReplyMessage: () => set({ replyMessage: null }),
 
-	setStatus: (status) => set({ status }),
 
 	setReplyId: (chatId) => set({ replyId: chatId }),
 }));

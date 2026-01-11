@@ -106,6 +106,13 @@ export default function AppointmentDialog({
 	const appointmentTimeSlot = appointmentDialogTimeSlot;
 	const [selectedDuration, setSelectedDuration] = useState<number>(10);
 
+	// Auto-select first plan when consultation plans load
+	useEffect(() => {
+		if (consultationPlans.length > 0 && !selectedPlan) {
+			setSelectedPlan(String(consultationPlans[0].id));
+		}
+	}, [consultationPlans, selectedPlan]);
+
 	const [selectedSpecialtyId, setSelectedSpecialtyId] = useState<number | null>(
 		null,
 	);
@@ -132,7 +139,15 @@ export default function AppointmentDialog({
 		useGetTopSpecialities({
 			platform: ClientFetcherEnum.web,
 		});
-	const specialties = specialtiesData?.data || [];
+	const allSpecialties = specialtiesData?.data || [];
+
+	// Filter specialties based on doctor's specialty codes
+	const specialties = useMemo(() => {
+		if (!selectedDoctor?.specialityCodes?.length) return allSpecialties;
+		return allSpecialties.filter((specialty) =>
+			selectedDoctor.specialityCodes.includes(specialty.code),
+		);
+	}, [allSpecialties, selectedDoctor?.specialityCodes]);
 
 	useEffect(() => {
 		if (appointmentDialogDate) {

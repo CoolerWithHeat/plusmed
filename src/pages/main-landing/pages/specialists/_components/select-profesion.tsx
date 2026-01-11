@@ -26,13 +26,15 @@ export const SelectProfession = ({
 	const { t } = useTranslation();
 	const { data: doctorSpecialities, isLoading } = useGetDoctorSpecialities();
 
-	// Use value prop if provided, otherwise fall back to defaultValue
-	const currentValue = value || defaultValue || "";
+	const currentValue = value
+		? decodeURIComponent(value)
+		: defaultValue
+			? decodeURIComponent(defaultValue)
+			: "";
 
 	return (
 		<Select
 			onValueChange={onValueChange}
-			defaultValue={defaultValue}
 			value={currentValue}
 			disabled={isLoading}
 		>

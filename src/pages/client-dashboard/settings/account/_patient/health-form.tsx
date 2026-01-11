@@ -7,18 +7,18 @@ import { toast } from "sonner";
 import { Card, CardContent, CardTitle } from "@/components";
 import { Button } from "@/components/ui/button";
 import {
-	Form,
-	FormField,
-	FormItem,
-	FormLabel,
-	FormMessage,
+  Form,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-
 import { SettingsService } from "@/services/_authenticated/settings";
 import { AuthService } from "@/services/auth/log-in";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
-import { type HealthFormValues, healthFormSchema } from "../health-schema";
+import { NumberInput } from "../../../../../components/ui/number-input";
+import {  healthFormSchema, type HealthFormValues } from "../health-schema";
 
 const { useUpdatePatientInfo } = new SettingsService();
 const { setLoggedInUser } = new AuthService();
@@ -26,127 +26,156 @@ const { setLoggedInUser } = new AuthService();
 const { getUserInfo } = new TempRegisteredUserStorage();
 
 export function PatientHealthForm() {
-	const user = getUserInfo();
+  const user = getUserInfo();
 
-	const { t } = useTranslation();
-	const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useTranslation();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-	const { mutateAsync } = useUpdatePatientInfo();
+  const { mutateAsync } = useUpdatePatientInfo();
 
-	const form = useForm<HealthFormValues>({
-		resolver: zodResolver(healthFormSchema),
-		defaultValues: {
-			height: user?.vitals?.height || "",
-			weight: user?.vitals?.weight || "",
-			heartRate: user?.vitals?.heartRate || "",
-			bloodPressure: user?.vitals?.bloodPressure || "",
-		},
-		mode: "onSubmit",
-	});
+  const form = useForm<HealthFormValues>({
+    resolver: zodResolver(healthFormSchema(t)),
+    defaultValues: {
+      height: user?.vitals?.height ? Number(user?.vitals?.height) : undefined,
+      weight: user?.vitals?.weight ? Number(user?.vitals?.weight) : undefined,
+      heartRate: user?.vitals?.heartRate
+        ? Number(user?.vitals?.heartRate)
+        : undefined,
+      bloodPressure: user?.vitals?.bloodPressure,
+    },
+    mode: "onSubmit",
+  });
 
-	const onSubmit = (values: HealthFormValues) => {
-		setIsSubmitting(true);
-		const oldUser = { ...user };
-		delete oldUser.role;
-		mutateAsync(
-			{
-				vitals: { ...values },
-			},
-			{
-				onSuccess: (res) => {
-					toast.success(res.message);
-					delete res.message;
-					setLoggedInUser({ ...user, ...res });
-				},
-				onError: (err) => {
-					toast.error(err.message);
-				},
-				onSettled: () => {
-					setIsSubmitting(false);
-				},
-			},
-		);
-	};
+  const onSubmit = (values: HealthFormValues) => {
+    setIsSubmitting(true);
+    mutateAsync(
+      {
+        vitals: {
+          height: values.height?.toString(),
+          weight: values.weight?.toString(),
+          heartRate: values.heartRate?.toString(),
+          bloodPressure: values.bloodPressure,
+        },
+      },
+      {
+        onSuccess: (res) => {
+          setLoggedInUser({ ...user, ...res.data, vitals: values });
+          toast.success(t("auth.success"));
+        },
+        onError: (err) => {
+          toast.error(err.message);
+        },
+        onSettled: () => {
+          setIsSubmitting(false);
+        },
+      },
+    );
+  };
 
-	return (
-		<Card className="border">
-			<CardContent>
-				<CardTitle className="text-lg font-semibold mb-6">
-					{t("dashboard.linkedDevices.account.healthForm.title")}
-				</CardTitle>
+  return (
+    <Card className="border">
+      <CardContent>
+        <CardTitle className="text-lg font-semibold mb-6">
+          {t("dashboard.linkedDevices.account.healthForm.title")}
+        </CardTitle>
 
-				<Form {...form}>
-					<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-						<div className="grid grid-cols-2 gap-6">
-							<FormField
-								control={form.control}
-								name="height"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>
-											{t("dashboard.linkedDevices.account.healthForm.heightLabel")}
-										</FormLabel>
-										<Input {...field} placeholder="186 sm" />
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <div className="grid grid-cols-2 gap-6">
+              <FormField
+                control={form.control}
+                name="height"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      {t(
+                        "dashboard.linkedDevices.account.healthForm.heightLabel",
+                      )}
+                    </FormLabel>
+                    <NumberInput
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      placeholder="186 sm"
+                      suffix="sm"
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-							<FormField
-								control={form.control}
-								name="weight"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>
-											{t("dashboard.linkedDevices.account.healthForm.weightLabel")}
-										</FormLabel>
-										<Input {...field} placeholder="102 kg" />
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
+              <FormField
+                control={form.control}
+                name="weight"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      {t(
+                        "dashboard.linkedDevices.account.healthForm.weightLabel",
+                      )}
+                    </FormLabel>
+                    <NumberInput
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      suffix="kg"
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-							<FormField
-								control={form.control}
-								name="heartRate"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>
-											{t("dashboard.linkedDevices.account.healthForm.heartRateLabel")}
-										</FormLabel>
-										<Input {...field} placeholder="120 p/m" />
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
+              <FormField
+                control={form.control}
+                name="heartRate"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      {t(
+                        "dashboard.linkedDevices.account.healthForm.heartRateLabel",
+                      )}
+                    </FormLabel>
+                    <NumberInput
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      suffix="p/m"
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-							<FormField
-								control={form.control}
-								name="bloodPressure"
-								render={({ field }) => (
-									<FormItem>
-										<FormLabel>
-											{t("dashboard.linkedDevices.account.healthForm.bloodPressureLabel")}
-										</FormLabel>
-										<Input {...field} placeholder="120/80" />
-										<FormMessage />
-									</FormItem>
-								)}
-							/>
-						</div>
+              <FormField
+                control={form.control}
+                name="bloodPressure"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>
+                      {t(
+                        "dashboard.linkedDevices.account.healthForm.bloodPressureLabel",
+                      )}
+                    </FormLabel>
+                    <Input
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="120/80"
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
-						<div className="pt-4">
-							<Button
-								type="submit"
-								disabled={isSubmitting}
-								className="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-lg font-semibold"
-							>
-								{t("dashboard.linkedDevices.account.healthForm.saveButton")}
-							</Button>
-						</div>
-					</form>
-				</Form>
-			</CardContent>
-		</Card>
-	);
+            <div className="pt-4">
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="bg-red-500 hover:bg-red-600 text-white px-8 py-2 rounded-lg font-semibold"
+              >
+                {t("dashboard.linkedDevices.account.healthForm.saveButton")}
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
+  );
 }

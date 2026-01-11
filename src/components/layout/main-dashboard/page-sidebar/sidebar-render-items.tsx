@@ -40,7 +40,13 @@ function RenderItemsComponent({ sidebarRoutes }: Props) {
 	return (
 		<nav className="flex flex-col gap-1">
 			{sidebarRoutes.map((menuItem) => {
-				const isActive = location.pathname.includes(menuItem.path);
+				// Special case: treat /dashboard/appointments as part of /dashboard/general
+				const isAppointmentsOnGeneralPath =
+					location.pathname.includes("/dashboard/appointments") &&
+					menuItem.path === "/dashboard/general";
+
+				const isActive =
+					location.pathname.includes(menuItem.path) || isAppointmentsOnGeneralPath;
 				const isOpen = openItems[menuItem.id || 0] || isChildActive(menuItem);
 				const IconComponent = menuItem.icon;
 

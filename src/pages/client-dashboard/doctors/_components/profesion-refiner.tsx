@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { SpecialitiesAPI } from "@/services/specialities";
 
@@ -16,13 +17,34 @@ export const ProfesionRefiner = ({
 }: SelectProfessionProps) => {
 	const { data: doctorSpecialities } = useGetDoctorSpecialities();
 
-	// Use value prop if provided, otherwise fall back to defaultValue
 	const currentValue = value || defaultValue || "";
+
+	const sortedSpecialties = useMemo(() => {
+		if (!doctorSpecialities?.data || doctorSpecialities.data.length === 0)
+			return [];
+
+		const decodedSelected = currentValue ? decodeURIComponent(currentValue) : "";
+
+		if (!decodedSelected) return doctorSpecialities.data;
+
+		const selectedIndex = doctorSpecialities.data.findIndex(
+			(spec) => spec.value === decodedSelected,
+		);
+
+		if (selectedIndex === -1) return doctorSpecialities.data;
+
+		const selected = doctorSpecialities.data[selectedIndex];
+		const rest = doctorSpecialities.data.filter(
+			(_, idx) => idx !== selectedIndex,
+		);
+
+		return [selected, ...rest];
+	}, [doctorSpecialities?.data, currentValue]);
 
 	return (
 		<div className="inline-flex flex-row items-center flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-			{doctorSpecialities?.data?.length &&
-				doctorSpecialities?.data?.map((specialist) => (
+			{sortedSpecialties?.length &&
+				sortedSpecialties?.map((specialist) => (
 					<div key={specialist.label} className="mr-2">
 						<button
 							type="button"

@@ -9,11 +9,12 @@ export function useClipboard() {
 	const { t } = useTranslation();
 
 	useEffect(() => {
-		if (isCopied) {
-			setTimeout(() => {
-				setIsCopied(false);
-			}, MAIN_COPY_HOOK_DURATION);
-		}
+		if (!isCopied) return;
+		const interval = setTimeout(() => {
+			setIsCopied(false);
+		}, MAIN_COPY_HOOK_DURATION);
+
+		return () => clearInterval(interval);
 	}, [isCopied]);
 
 	const copyToClipboard = useCallback(
@@ -21,7 +22,7 @@ export function useClipboard() {
 			if (navigator.clipboard && window.isSecureContext) {
 				try {
 					await navigator.clipboard.writeText(text);
-					setIsCopied(true);
+					setIsCopied(true);					
 					toast.success(t(message));
 				} catch (err) {
 					console.error("Clipboard write error:", err);

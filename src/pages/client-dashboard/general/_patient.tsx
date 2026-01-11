@@ -1,111 +1,187 @@
-import { useEffect } from "react";
+import { CalendarX } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { TimeSlotSelection } from "@/pages/main-landing/pages/specialist-profile/_components/time-slot-selection";
-import { useTimeSlotAvailability } from "@/pages/main-landing/pages/specialist-profile/_components/use-time-slot-availability";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import { RatePagination } from "@/components/ui/rate-pagination";
+import { Skeleton } from "@/components/ui/skeleton";
+import { usePagination } from "@/hooks/pagination/use-pagination";
 import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
+import { formatToYYYYMMDD } from "@/utils/date-format";
 import DoctorCarousel from "./_components/leader-doctors-section";
-import PatientsSection from "./_components/patients-sections";
+import { PatientAppointmentCard } from "./_components/patient-appointment-card";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
-	new DoctorsAPI();
+  new DoctorsAPI();
 const { useGetPatientAppointment } = new AppointmentApi();
 
 export const PatientGeneral = () => {
-	const { t } = useTranslation();
-	const navigate = useNavigate();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { page } = usePagination();
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
-	const {
-		data: favoriteDoctors,
-		isLoading: isLoadingFavorites,
-		isFetched: isFavoritesFetched,
-	} = useFetchFavouriteDoctors();
+  const pageSize = 4;
 
-	const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
-		useFetchLeaders(10, 1, true);
+  const {
+    data: favoriteDoctors,
+    isLoading: isLoadingFavorites,
+    isFetched: isFavoritesFetched,
+  } = useFetchFavouriteDoctors();
 
-	const hasFavoriteDoctors =
-		isFavoritesFetched &&
-		Array.isArray(favoriteDoctors) &&
-		favoriteDoctors.length > 0;
+  const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
+    useFetchLeaders(10, 1, true);
 
-	const leaderDoctors: Doctor[] =
-		leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
-			? leaderDoctorsData.object
-			: [];
+  const hasFavoriteDoctors =
+    isFavoritesFetched &&
+    Array.isArray(favoriteDoctors) &&
+    favoriteDoctors.length > 0;
 
-	const displayDoctors: Doctor[] = hasFavoriteDoctors
-		? favoriteDoctors
-		: leaderDoctors;
-	const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
+  const leaderDoctors: Doctor[] =
+    leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
+      ? leaderDoctorsData.object
+      : [];
 
-	const { data: myDoctors } = useGetMyDoctors();
+  const displayDoctors: Doctor[] = hasFavoriteDoctors
+    ? favoriteDoctors
+    : leaderDoctors;
+  const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
 
-	const {
-		selectedDate,
-		selectedTimeSlot,
-		setSelectedTimeSlot,
-		timeSlots,
-		onSelectDate,
-	} = useTimeSlotAvailability({ doctorId: `${5559}` });
+  const { data: myDoctors } = useGetMyDoctors();
 
-	const { data, mutateAsync } = useGetPatientAppointment();
+  const {
+    data,
+    mutateAsync,
+    isPending: isLoadingData,
+  } = useGetPatientAppointment();
 
-	useEffect(() => {
-		mutateAsync({ page: "1", size: "10" });
-	}, []);
+  useEffect(() => {
+    const formattedDate = formatToYYYYMMDD(selectedDate);
+    mutateAsync({
+      page: String(page),
+      size: String(pageSize),
+      status: formattedDate,
+    });
+  }, [selectedDate, page, pageSize, mutateAsync]);
 
-	return (
-		<>
-			<div className="space-y-4">
-				<h2 className="text-xl font-semibold font-montserrat">
-					{t("navigationLinks.appointment")}
-				</h2>
-				<TimeSlotSelection
-					selectedDate={selectedDate}
-					onSelectDate={onSelectDate}
-					timeSlots={timeSlots}
-					selectedTimeSlot={selectedTimeSlot}
-					setSelectedTimeSlot={setSelectedTimeSlot}
-				/>
-			</div>
-			{data?.totalSize ? (
-				<div className="space-y-4">
-					<h2 className="text-xl font-semibold font-montserrat">
-						{t("navigationLinks.my-patients")}
-					</h2>
-					<PatientsSection
-						data={data.appointmentResponses}
-						isLoading={isLoadingLeaders}
-					/>
-				</div>
-			) : null}
+  const appointments = useMemo(() => {
+    if (!data?.appointmentResponses) return [];
+    return data.appointmentResponses;
+  }, [data]);
 
-			{myDoctors?.data?.length > 0 && (
-				<div className="space-y-4">
-					<h2 className="text-xl font-semibold font-montserrat">
-						{t("dashboard.general.doctors")}
-					</h2>
-					<DoctorCarousel
-						doctors={myDoctors?.data}
-						isLoading={isDoctorsLoading}
-						onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
-					/>
-				</div>
-			)}
+  const totalCount = data?.totalSize || 0;
+  const totalPages = data?.totalPages || 1;
 
-			<div className="space-y-4">
-				<h2 className="text-xl font-semibold font-montserrat">
-					{t("dashboard.general.leader_doctors")}
-				</h2>
-				<DoctorCarousel
-					doctors={displayDoctors}
-					isLoading={isDoctorsLoading}
-					onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
-				/>
-			</div>
-		</>
-	);
+  // Only show loading skeleton on initial load, not on page changes
+  const showLoadingSkeleton = !data && isLoadingData;
+
+  return (
+    <>
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold font-montserrat">
+          {t("navigationLinks.appointment")}
+        </h2>
+        <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
+          {/* Calendar on the left */}
+          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              disabled={{ before: new Date() }}
+              onSelect={(date) => {
+                if (date) {
+                  setSelectedDate(date);
+                }
+              }}
+              className="rounded-xl border border-gray-200 dark:border-gray-600 shadow-sm p-3 inline-block"
+            />
+          </div>
+
+          {/* Appointments on the right */}
+          <div className="flex-1 w-full">
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-semibold font-montserrat">
+                  {t("dashboard.general.appointments")}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {selectedDate.toLocaleDateString(undefined, {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </p>
+              </div>
+              <Button
+                onClick={() => navigate("/dashboard/appointments")}
+                variant="outline"
+                className="!bg-transparent text-primary font-semibold text-sm hover:text-red-600"
+              >
+                {t("dashboard.general.view_all", "View All")}
+              </Button>
+            </div>
+
+            {showLoadingSkeleton ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {[...Array(pageSize)].map((_, idx) => (
+                  <div key={idx} className="space-y-3">
+                    <Skeleton className="h-56 w-full rounded-xl" />
+                  </div>
+                ))}
+              </div>
+            ) : appointments.length > 0 ? (
+              <>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+                  {appointments.map((appointment: any) => (
+                    <PatientAppointmentCard
+                      key={appointment.appointmentId}
+                      appointment={appointment}
+                    />
+                  ))}
+                </div>
+                {totalPages > 1 && <RatePagination total={totalCount} />}
+              </>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-12 text-center">
+                <CalendarX className="w-12 h-12 text-muted-foreground mb-3" />
+                <h4 className="text-lg font-semibold mb-2">
+                  {t("dashboard.general.no_appointments")}
+                </h4>
+                <p className="text-sm text-muted-foreground">
+                  {t("dashboard.general.no_appointments_for_date")}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {myDoctors?.data?.length > 0 && (
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold font-montserrat">
+            {t("dashboard.general.doctors")}
+          </h2>
+          <DoctorCarousel
+            doctors={myDoctors?.data}
+            isLoading={isDoctorsLoading}
+            onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
+          />
+        </div>
+      )}
+
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold font-montserrat">
+          {t("dashboard.general.leader_doctors")}
+        </h2>
+        <DoctorCarousel
+          doctors={displayDoctors}
+          isLoading={isDoctorsLoading}
+          onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
+        />
+      </div>
+    </>
+  );
 };

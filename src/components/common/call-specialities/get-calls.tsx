@@ -57,6 +57,7 @@ export default function GetDoctorCalls() {
 					if (response.incomingCall) {
 						setIsCalling(true);
 					}
+
 					break;
 				case CallTypes.declineCall:
 					endCall();
@@ -92,6 +93,7 @@ export default function GetDoctorCalls() {
 		const doctorSubscription = client.subscribe(doctorTopic, (message) => {
 			try {
 				const response = JSON.parse(message.body) as StartCallResponse;
+
 				handleDoctorMessage(response);
 			} catch (error) {
 				console.error("Error parsing doctor message:", error);

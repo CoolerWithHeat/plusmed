@@ -1,13 +1,13 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import type { ApiResponse } from "@/api-response";
+import type { ApiResponse, MyPrescription } from "@/api-response";
 import type {
 	CreatePrescriptionRequest,
 	CreatePrescriptionResponse,
 	EditPrescriptionRequest,
 	EditPrescriptionResponse,
-	IPrescription,
 } from "@/types/_authenticated/prescriptions";
 import { apiConfig } from "../axios";
+import type { IPrescription } from "@/types/_authenticated/patient";
 
 export interface IPrescriptionParams {
 	page?: number;
@@ -19,7 +19,7 @@ export interface IPrescriptionParams {
 export class PrescriptionsApi {
 	public static async getDoctorPrescriptions(
 		params: IPrescriptionParams,
-	): Promise<ApiResponse<IPrescription[]>> {
+	): Promise<MyPrescription<IPrescription[]>> {
 		const response = await apiConfig.get(
 			"/doctor/getPrescriptionsCreatedByDoctor",
 			{
@@ -31,7 +31,7 @@ export class PrescriptionsApi {
 	}
 
 	public useGetDoctorPrescriptions(params: IPrescriptionParams) {
-		return useQuery<ApiResponse<IPrescription[]>>({
+		return useQuery<MyPrescription<IPrescription[]>>({
 			queryKey: ["doctor-prescription", params],
 			queryFn: () => PrescriptionsApi.getDoctorPrescriptions(params),
 		});
@@ -39,7 +39,7 @@ export class PrescriptionsApi {
 
 	public static async getPatientPrescriptions(
 		params: IPrescriptionParams,
-	): Promise<ApiResponse<IPrescription[]>> {
+	): Promise<MyPrescription<IPrescription[]>> {
 		const response = await apiConfig.get("/common/getPatientPrescriptionList", {
 			params: { ...params },
 		});
@@ -48,7 +48,7 @@ export class PrescriptionsApi {
 	}
 
 	public useGetPatientPrescriptions(params: IPrescriptionParams) {
-		return useQuery<ApiResponse<IPrescription[]>>({
+		return useQuery<MyPrescription<IPrescription[]>>({
 			queryKey: ["patient-prescription"],
 			queryFn: () => PrescriptionsApi.getPatientPrescriptions(params),
 		});
@@ -75,8 +75,29 @@ export class PrescriptionsApi {
 	public static async createPrescription(
 		data: CreatePrescriptionRequest,
 	): Promise<ApiResponse<CreatePrescriptionResponse>> {
-		const response = await apiConfig.post("/doctor/createPrescription", data);
-		return response.data;
+		console.log("=== createPrescription API Call ===");
+		console.log("Request data:", data);
+		console.log("Request data stringified:", JSON.stringify(data));
+		console.log(
+			"appointmentId:",
+			data.appointmentId,
+			"type:",
+			typeof data.appointmentId,
+		);
+		console.log("patientId:", data.patientId, "type:", typeof data.patientId);
+		console.log("plan:", data.plan, "type:", typeof data.plan);
+
+		try {
+			const response = await apiConfig.post("/doctor/createPrescription", data);
+			console.log("=== createPrescription Success ===");
+			console.log("Response data:", response.data);
+			return response.data;
+		} catch (error: any) {
+			console.log("=== createPrescription Error ===");
+			console.log("Error response data:", error.response?.data);
+			console.log("Error config data sent:", error.config?.data);
+			throw error;
+		}
 	}
 
 	public useCreatePrescription() {
@@ -97,11 +118,26 @@ export class PrescriptionsApi {
 	public static async editPrescription(
 		data: EditPrescriptionRequest,
 	): Promise<ApiResponse<EditPrescriptionResponse>> {
-		const response = await apiConfig.post(
-			"/common/createDrugsPrescription2",
-			data,
-		);
-		return response.data;
+		console.log("=== editPrescription API Call ===");
+		console.log("Request data:", data);
+		console.log("Request data stringified:", JSON.stringify(data, null, 2));
+		console.log("drugPrescriptions:", data.drugPrescriptions);
+		console.log("drugPrescriptions type:", typeof data.drugPrescriptions);
+
+		try {
+			const response = await apiConfig.post(
+				"/common/createDrugsPrescription2",
+				data,
+			);
+			console.log("=== editPrescription Success ===");
+			console.log("Response data:", response.data);
+			return response.data;
+		} catch (error: any) {
+			console.log("=== editPrescription Error ===");
+			console.log("Error response data:", error.response?.data);
+			console.log("Error config data sent:", error.config?.data);
+			throw error;
+		}
 	}
 
 	public useEditPrescription() {
@@ -111,7 +147,7 @@ export class PrescriptionsApi {
 			EditPrescriptionRequest
 		>({
 			mutationKey: ["edit-prescription"],
-			mutationFn: (data: EditPrescriptionRequest) =>
+			mutationFn: (data: EditPrescriptionRequest) =>				
 				PrescriptionsApi.editPrescription(data),
 		});
 	}

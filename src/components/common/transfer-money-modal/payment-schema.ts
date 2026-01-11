@@ -14,11 +14,8 @@ export enum paymentMethods {
 export const MINIMUM_AMOUNT = 49999;
 export const topUpFormSchema = (t: TFunction) =>
 	z.object({
-		amount: z.number().min(
-			MINIMUM_AMOUNT + 1,
-			t("payment.errors.minimumAmount", {
-				amount: "50,000",
-			}) || "Minimum amount is 50,000 UZS",
+		amount: z.number().positive(
+			t("payment.errors.enterAmount") || "Please enter an amount",
 		),
 		paymentMethod: z.nativeEnum(paymentMethods, {
 			error:

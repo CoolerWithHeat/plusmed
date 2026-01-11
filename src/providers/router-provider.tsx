@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import ScrollToTop from "@/components/scroll-to-top";
 import NotFoundError from "@/pages/errors/not-found-error";
 import { ErrorBoundaryLayout } from "@/providers/error-boundary-layout";
@@ -8,8 +8,10 @@ import { applicationRoutes } from "@/routes/routes";
 import { useAuthStore } from "@/stores/auth-store";
 import { renderRoutes } from "@/utils/auth/route-renderer";
 import { checkingRoutesByRoute } from "@/utils/checking-route-by-role";
+import { FullScreenLoader } from "../components/loader";
 import type { UserRole } from "../config/configure-route";
 import { ClientFetcherEnum } from "../enums/client-fetcher-type";
+import { useFetchUserInfo } from "../hooks/user-info/use-fetch-user-info";
 import { AuthCheck } from "../services/auth/check";
 
 const { useCheck } = new AuthCheck();
@@ -20,6 +22,7 @@ export function RouterProvider() {
 	} = useAuthStore();
 
 	const { mutateAsync: checkDeviceStatus } = useCheck();
+	const { isLoading } = useFetchUserInfo();
 
 	useEffect(() => {
 		if (accessToken) {
@@ -38,8 +41,12 @@ export function RouterProvider() {
 		return renderRoutes(accessByRole);
 	}, [user, applicationRoutes]);
 
+	if (isLoading) {
+		return <FullScreenLoader />;
+	}
+
 	return (
-		<Router>
+		<>
 			<ScrollToTop />
 			<Routes>
 				<Route element={<ErrorBoundaryLayout />}>
@@ -49,6 +56,6 @@ export function RouterProvider() {
 					</Route>
 				</Route>
 			</Routes>
-		</Router>
+		</>
 	);
 }

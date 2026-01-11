@@ -1,3 +1,4 @@
+// create-prescription-step-one.tsx
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -6,16 +7,37 @@ import { z } from "zod";
 import { Button } from "@/components";
 import { DatePicker } from "@/components/ui/date-picker/date-picker";
 import { Textarea } from "@/components/ui/textarea";
+import { formatDateLocal } from "@/utils/date-format";
+
+// Define types
+type BaseData = {
+	consultationDate: Date;
+	diagnosis: string;
+};
+
+type Appointment = {
+	appointmentId: number;
+	date: Date;
+	doctorName: string;
+	complaint?: string;
+	reason?: string;
+};
+
+interface Props {
+	initialData?: BaseData;
+	appointmentData?: Appointment | null;
+	onCancel: () => void;
+	onBack?: () => void;
+	onContinue: (data: BaseData) => void;
+}
 
 export default function CreatePrescriptionStepOne({
 	initialData,
+	appointmentData,
 	onContinue,
 	onCancel,
-}: {
-	initialData?: any;
-	onContinue: (data: any) => void;
-	onCancel: () => void;
-}) {
+	onBack,
+}: Props) {
 	const { t } = useTranslation();
 
 	const prescriptionStepOneSchema = useMemo(
@@ -41,20 +63,52 @@ export default function CreatePrescriptionStepOne({
 	} = useForm<Inputs>({
 		resolver: zodResolver(prescriptionStepOneSchema),
 		defaultValues: initialData ?? {
-			consultationDate: undefined as any,
-			diagnosis: "",
+			consultationDate: appointmentData?.date || new Date(),
+			diagnosis: appointmentData?.complaint || "",
 		},
 	});
 
-	// IMPORTANT: when parent provides new initialData (e.g., on "back"), reset the form
+	// Reset form when initialData or appointmentData changes
 	useEffect(() => {
+		const defaultValues = {
+			consultationDate: appointmentData?.date || new Date(),
+			diagnosis: appointmentData?.complaint || "",
+		};
+
 		if (initialData) {
 			reset(initialData);
+		} else {
+			reset(defaultValues);
 		}
-	}, [initialData, reset]);
+	}, [initialData, appointmentData, reset]);
 
 	return (
 		<form onSubmit={handleSubmit(onContinue)} className="space-y-5 py-6">
+			{/* Show appointment info if available */}
+			{appointmentData && (
+				<div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg mb-4">
+					<h3 className="font-medium mb-2">
+						{t("dashboard.prescriptions.selected-appointment")}
+					</h3>
+					<div className="text-sm text-muted-foreground space-y-1">
+						<div>
+							{`${t("dashboard.prescriptions.date")}: `}{" "}
+							{formatDateLocal(appointmentData.date)}
+						</div>
+						<div>
+							{`${t("dashboard.prescriptions.doctor")}: `}{" "}
+							{appointmentData.doctorName || "-"}
+						</div>
+						{appointmentData.complaint && (
+							<div>
+								{`${t("dashboard.prescriptions.complaint")}:`}{" "}
+								{appointmentData.complaint}
+							</div>
+						)}
+					</div>
+				</div>
+			)}
+
 			{/* Consultation Date */}
 			<div className="space-y-2">
 				<label className="text-sm font-medium">
@@ -66,7 +120,7 @@ export default function CreatePrescriptionStepOne({
 					name="consultationDate"
 					render={({ field }) => (
 						<DatePicker
-							className="w-full shadow-none rounded-xl border-gray-200 dark:border-gray-600"
+							className="w-full rounded-xl border-gray-200 dark:border-gray-600"
 							selected={field.value}
 							variant="secondary"
 							onSelect={(date) => field.onChange(date || undefined)}
@@ -92,6 +146,7 @@ export default function CreatePrescriptionStepOne({
 						<Textarea
 							className="w-full min-h-[100px]"
 							value={field.value}
+							resize="none"
 							onChange={field.onChange}
 							placeholder={t("dashboard.prescriptions.diagnosis-placeholder")}
 						/>
@@ -102,12 +157,24 @@ export default function CreatePrescriptionStepOne({
 				)}
 			</div>
 
-			<Button
-				type="submit"
-				className="w-full bg-red-600 hover:bg-red-700 rounded-xl py-6"
-			>
-				{t("common.continue")}
-			</Button>
+			<div className="flex gap-2">
+				{onBack && (
+					<Button
+						type="button"
+						variant="outline"
+						className="flex-1 py-6"
+						onClick={onBack}
+					>
+						{t("common.back")}
+					</Button>
+				)}
+				<Button
+					type="submit"
+					className="flex-1 bg-red-600 hover:bg-red-700 rounded-xl py-6"
+				>
+					{t("common.continue")}
+				</Button>
+			</div>
 
 			<button
 				type="button"

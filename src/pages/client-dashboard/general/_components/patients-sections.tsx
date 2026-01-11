@@ -47,7 +47,12 @@ export default function PatientsSection({
 							className="select-none basis-full md:basis-1/2 lg:basis-1/3 pl-2 my-2"
 						>
 							<AppointmentCard
-								appointment={{ ...patient, doctorName: user?.fullName }}
+								appointment={{
+									...patient,
+									doctorName: user?.fullName,
+									complaint: "",
+									status: patient.status as any,
+								}}
 								onClick={() => navigate(`/dashboard/my-patients/${patient.patientId}`)}
 							/>
 						</CarouselItem>

@@ -23,7 +23,6 @@ interface ConversationItemProps {
 	isMuted?: boolean;
 	isOnline?: boolean;
 	typing?: boolean;
-	lastSeen?: Date;
 	onClick?: () => void;
 }
 
@@ -39,7 +38,6 @@ export function ConversationItem({
 	isMuted = false,
 	isOnline = false,
 	typing = false,
-	lastSeen,
 	onClick,
 }: ConversationItemProps) {
 	const initials = name
@@ -76,21 +74,15 @@ export function ConversationItem({
 		<div
 			onClick={onClick}
 			className={cn(
-				"flex items-center gap-3 p-3 cursor-pointer transition-all duration-200",
+				"flex items-center relative gap-3 p-3 cursor-pointer transition-all duration-200",
 				"hover:bg-accent/50 active:bg-accent/70 dark:hover:bg-zinc-900/50 dark:active:bg-zinc-900/70",
 				isActive && "bg-accent dark:bg-zinc-800 dark:border dark:border-zinc-700",
 				isPinned && "border-l-4 border-l-primary",
 			)}
 		>
 			{isOnline && (
-				<div className="absolute left-10 top-10 z-10">
+				<div className="absolute left-[54px] top-[45px] z-10">
 					<div className="h-3 w-3 rounded-full bg-green-500 border-2 border-background" />
-				</div>
-			)}
-
-			{lastSeen && (
-				<div className="absolute left-10 top-10 z-10">
-					<div className="h-3 w-3 rounded-full bg-blue-500 border-2 border-background" />
 				</div>
 			)}
 

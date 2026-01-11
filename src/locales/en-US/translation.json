@@ -3,7 +3,6 @@
 		"title": "Sign out",
 		"description": "Are you sure you want to sign out? You will need to sign in again to access your account."
 	},
-
 	"call": {
 		"startCall": "Start Call",
 		"video-call": "Video Call",
@@ -19,7 +18,6 @@
 		"dragHeaderToMove": "Drag the header to move this window",
 		"clickXButtonToCancelCall": "Click red button to cancel the call"
 	},
-
 	"time-slot-management": {
 		"title": "Manage Time Slots",
 		"doctor": "Doctor",
@@ -73,7 +71,6 @@
 			"sms-notification": "We will inform you of the result of your request via SMS"
 		}
 	},
-
 	"share": {
 		"title": "Share App",
 		"description": "Share this app with your friends and colleagues",
@@ -123,10 +120,9 @@
 			"copyFailed": "Failed to copy to clipboard"
 		}
 	},
-
 	"navigationLinks": {
 		"home": "Home",
-		"doctors": "My doctors",
+		"doctors": "Doctors",
 		"pharmacies": "Pharmacies",
 		"clinics": "Clinics",
 		"medicines": "Medicines",
@@ -150,125 +146,6 @@
 		"home": "Home",
 		"symptoms": "Symptoms",
 		"treatments": "Treatments"
-	},
-
-	"general-roles": {
-		"admin": "Admin",
-		"doctor": "Doctor",
-		"patient": "Patient",
-		"guest": "Guest",
-		"main_doctor": "Main Doctor",
-		"main_nurse": "Main Nurse",
-		"merchant_manager": "Merchant Manager",
-		"accountant": "Accountant",
-		"monitoring": "Monitoring",
-		"security": "Security"
-	},
-
-	"common": {
-		"clear": "Clear",
-		"no-results": "No results found",
-		"actions": "Actions",
-		"loading": "Loading...",
-		"patient-not-found": "Patient not found",
-		"cancel": "Cancel",
-		"delete": "Delete",
-		"back": "Back",
-		"unknown-doctor": "Unknown Doctor",
-		"continue": "Continue",
-		"confirm": "Confirm",
-		"close": "Close",
-		"ok": "Ok",
-		"age": "age",
-		"signOut": "Sign out",
-		"user": "User",
-		"copied": "Copied to clipboard",
-		"processing": "Processing...",
-		"yes": "Yes",
-		"no": "No",
-		"openMenu": "Open menu",
-		"navigationMenu": "Navigation menu",
-		"navigationDescription": "You can navigate here by clicking on the links",
-		"more": "More",
-		"no-additional-notes": "Additional note if any",
-		"dataTable": {
-			"selected": "selected",
-			"clearSelection": "Clear selection",
-			"bulkActionsAvailable": "Bulk actions toolbar is available",
-			"asc": "Asc",
-			"desc": "Desc",
-			"hide": "Hide",
-			"noResults": "No results found.",
-			"clearFilters": "Clear filters",
-			"page": "Page",
-			"of": "of",
-			"rowsPerPage": "Rows per page",
-			"goToFirstPage": "Go to first page",
-			"goToPreviousPage": "Go to previous page",
-			"goToPage": "Go to page",
-			"goToNextPage": "Go to next page",
-			"goToLastPage": "Go to last page",
-			"filter": "Filter...",
-			"reset": "Reset",
-			"view": "View",
-			"toggleColumns": "Toggle columns"
-		},
-		"search": {
-			"clearSearch": "Clear Search",
-			"clinicPlaceholder": "Search..."
-		},
-		"months": {
-			"jan": "Jan",
-			"feb": "Feb",
-			"mar": "Mar",
-			"apr": "Apr",
-			"may": "May",
-			"jun": "Jun",
-			"jul": "Jul",
-			"aug": "Aug",
-			"sep": "Sep",
-			"oct": "Oct",
-			"nov": "Nov",
-			"dec": "Dec"
-		},
-		"days": {
-			"sun": "Sun",
-			"mon": "Mon",
-			"tue": "Tue",
-			"wed": "Wed",
-			"thu": "Thu",
-			"fri": "Fri",
-			"sat": "Sat"
-		},
-		"filter": {
-			"filterDrawerTitle": "Filters",
-			"specialistsRefiner": "Specialists refiner drawer",
-			"byRating": "By rating",
-			"byPrice": "By price",
-			"byExperience": "Experience",
-			"selectExperience": "Select experience",
-			"byReview": "By review",
-			"consultationPrice": "Consultation Price (1 min / UZS)",
-			"consultationType": "Consultation type",
-			"offline": "Offline",
-			"online": "Online",
-			"doctorRating": "Doctor rating",
-			"clearAll": "Clear all",
-			"clearSelection": "Clear selection",
-			"apply": "Apply",
-			"noYetExprience": "No yet experience"
-		},
-		"year": "year",
-		"empty-clinics": {
-			"title": "No clinics found",
-			"description": "There are currently no clinics matching your search. Please try again later."
-		},
-		"emptyStates": {
-			"news": {
-				"title": "No news available",
-				"description": "There are currently no news articles to display. Please check back later."
-			}
-		}
 	},
 	"chatAssistant": {
 		"title": "Plusmed assistant",
@@ -406,6 +283,18 @@
 		"ratingView": "Raiting View",
 		"default": "Default"
 	},
+	"general-roles": {
+		"admin": "Admin",
+		"doctor": "Doctor",
+		"patient": "Patient",
+		"guest": "Guest",
+		"main_doctor": "Main Doctor",
+		"main_nurse": "Main Nurse",
+		"merchant_manager": "Merchant Manager",
+		"accountant": "Accountant",
+		"monitoring": "Monitoring",
+		"security": "Security"
+	},
 	"tasks": {
 		"updateStatus": "Update status",
 		"updatePriority": "Update priority",
@@ -463,6 +352,126 @@
 		"login": "Log In",
 		"sign-up": "Sign up"
 	},
+	"common": {
+		"total": "Total:",
+		"noResultsFound": "No results found",
+		"tryAdjustingFilters": "Try adjusting filters",
+		"selectDate": "Select date",
+		"from": "From",
+		"to": "To",
+		"all": "All",
+		"filters": "Filters",
+		"edit": "Edit",
+		"save-changes": "Save changes",
+		"show-more": "Show more",
+		"clear": "Clear",
+		"no-results": "No results found",
+		"currency": "UZS",
+		"loading": "Loading...",
+		"unknown-doctor": "Unknown doctor",
+		"patient-not-found": "Patient not found",
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"back": "Back",
+		"continue": "Continue",
+		"confirm": "Confirm",
+		"close": "Close",
+		"ok": "OK",
+		"signOut": "Sign out",
+		"user": "User",
+		"leader": "Leader",
+		"actions": "Actions",
+		"age": "age",
+		"copied": "Copied to clipboard",
+		"processing": "Processing...",
+		"yes": "Yes",
+		"no": "No",
+		"openMenu": "Open menu",
+		"navigationMenu": "Navigation menu",
+		"navigationDescription": "You can navigate here by clicking on the links",
+		"more": "More",
+		"no-additional-notes": "Additional note if any",
+		"please-select-another-date": "Please select another date",
+		"dataTable": {
+			"selected": "selected",
+			"clearSelection": "Clear selection",
+			"bulkActionsAvailable": "Bulk actions toolbar is available",
+			"asc": "Ascending",
+			"desc": "Descending",
+			"hide": "Hide",
+			"noResults": "No results found.",
+			"clearFilters": "Clear filters",
+			"page": "Page",
+			"of": "of",
+			"rowsPerPage": "Rows per page",
+			"goToFirstPage": "Go to first page",
+			"goToPreviousPage": "Go to previous page",
+			"goToPage": "Go to page",
+			"goToNextPage": "Go to next page",
+			"goToLastPage": "Go to last page",
+			"filter": "Filter...",
+			"reset": "Reset",
+			"view": "View",
+			"toggleColumns": "Toggle columns"
+		},
+		"months": {
+			"jan": "Jan",
+			"feb": "Feb",
+			"mar": "Mar",
+			"apr": "Apr",
+			"may": "May",
+			"jun": "Jun",
+			"jul": "Jul",
+			"aug": "Aug",
+			"sep": "Sep",
+			"oct": "Oct",
+			"nov": "Nov",
+			"dec": "Dec"
+		},
+		"days": {
+			"sun": "Sun",
+			"mon": "Mon",
+			"tue": "Tue",
+			"wed": "Wed",
+			"thu": "Thu",
+			"fri": "Fri",
+			"sat": "Sat"
+		},
+		"search": {
+			"clinicPlaceholder": "Search...",
+			"clearSearch": "Clear search"
+		},
+		"filter": {
+			"filterDrawerTitle": "Filters",
+			"specialistsRefiner": "Specialists filter",
+			"byRating": "By rating",
+			"byPrice": "By price",
+			"byExperience": "Experience",
+			"selectExperience": "Select experience",
+			"SelectExperience": "Select experience",
+			"byReview": "By review",
+			"consultationPrice": "Consultation price (1 minute / UZS)",
+			"consultationType": "Consultation type",
+			"offline": "Offline",
+			"online": "Online",
+			"doctorRating": "Doctor rating",
+			"clearAll": "Clear all",
+			"clearSelection": "Clear selection",
+			"apply": "Apply",
+			"noYetExprience": "No experience yet"
+		},
+		"empty-clinics": {
+			"title": "No clinics found",
+			"description": "There are currently no clinics matching your search. Please try again later."
+		},
+		"year": "year",
+		"emptyStates": {
+			"news": {
+				"title": "No news available",
+				"description": "There are currently no news articles to display. Please check back later."
+			}
+		}
+	},
 	"layout": {
 		"footer": {
 			"technical-support": "Technical Support",
@@ -493,6 +502,9 @@
 		}
 	},
 	"landing-parts": {
+		"clinics": {
+			"title": "All Clinics"
+		},
 		"hero": {
 			"title": "Modern Medicine in Your Hands",
 			"description": "Connect directly with specialists via online video calls. Communicate face to face just like a traditional appointment.",
@@ -572,12 +584,6 @@
 			"work-hours": "Work Hours",
 			"phone-number": "Phone Number"
 		},
-		"expert-card": {
-			"direction": "Specialization:",
-			"experience": "Experience:",
-			"chat": "Chat",
-			"call": "Call"
-		},
 		"clinics-details": {
 			"address": "Address",
 			"updated": "Updated",
@@ -587,7 +593,17 @@
 			"work-hours": "Work Hours",
 			"phone-number": "Phone Number"
 		},
+		"expert-card": {
+			"direction": "Specialization:",
+			"experience": "Experience:",
+			"chat": "Chat",
+			"call": "Call"
+		},
 		"doctor-profile": {
+			"no-card-selected": "Please select a payment card",
+			"no-tariff-selected": "Please select a consultation plan",
+			"booking-success": "Successfully booked an appointment!",
+			"booking-error": "Error booking appointment. Please try again.",
 			"male": "Male",
 			"female": "Female",
 			"specialization": "Specialization:",
@@ -664,7 +680,46 @@
 				"question": "Is PlusMed a clinic?",
 				"answer": "No, it's an online platform that delivers medical services and doctor consultations remotely via chat or video communication."
 			},
-
+			"onlineConsultation": {
+				"question": "What is online medical consultation?",
+				"description": "Online medical consultation is a new service that can be downloaded to your phone through Play Market or AppStore.",
+				"details": "Using the PlusMed app, you can get online video consultations with doctors from clinics in Uzbekistan and foreign countries without leaving your home!",
+				"doctorProcess": "If you feel unwell, the doctor will ask about your illness and provide specific recommendations: what tests to take, which specialist to contact, what to prepare before visiting a doctor.",
+				"documents": "If you have previous examination results or other medical documents, the doctor will review them and provide assistance."
+			},
+			"howToGetConsultation": {
+				"question": "How to get an online consultation from a doctor?",
+				"methods": {
+					"instant": {
+						"title": "Method 1: Immediately available doctor",
+						"steps": "Select the desired doctor from those currently online → click the icon on their profile → click the 'Call' button → the video call will start."
+					},
+					"appointment": {
+						"title": "Method 2: By scheduling an appointment",
+						"steps": "Go to the desired doctor's profile → select a convenient day/time → briefly describe your problem → click 'Submit'. If the doctor confirms, you will receive an SMS and the video call will occur at the scheduled time."
+					}
+				}
+			},
+			"doctorsInfo": {
+				"question": "What doctors participate and provide consultations in the program?",
+				"answer": "PlusMed works with experienced doctors from clinics in Uzbekistan and foreign countries. All doctors have passed selection stages and completed training courses on remote consultations."
+			},
+			"pricing": {
+				"question": "How much does an online consultation through PlusMed cost and how is payment made?",
+				"minutePrice": "Each doctor's profile shows the price per minute of consultation.",
+				"paymentMethod": "You top up your PlusMed online discount card via PayMe, Click, or Paynet and pay according to the duration of your conversation with the doctor.",
+				"importantNote": "If you make payment not through the PlusMed discount card, but through your personal card — the system will automatically charge you for 10 minutes."
+			},
+			"availability": {
+				"question": "In which regions does the platform operate?",
+				"answer": "You can contact from any corner of the world, as long as you have internet connection and payment capability."
+			}
+		},
+		"faq-details": {
+			"aboutPlusMed": {
+				"question": "Is PlusMed a clinic?",
+				"answer": "No, it's an online platform that delivers medical services and doctor consultations remotely via chat or video communication."
+			},
 			"onlineConsultation": {
 				"question": "What is online medical consultation?",
 				"description": "Online medical consultation is a new service that can be downloaded to your phone through Play Market or AppStore.",
@@ -709,7 +764,7 @@
 						"title": "OFFER for medical professionals of Uzbekistan",
 						"purpose": "For processing personal data to conclude a cooperation agreement...",
 						"legalStatus": "This document is an offer made by the PLUSMED system...",
-						"companyInfo": "TeleDoctor LLC...",
+						"companyInfo": "UNITX LLC...",
 						"publicationInfo": "Familiarization is done by publishing on the website www.plusmed.uz",
 						"lawReference": "The agreement is developed according to the Law of the Republic of Uzbekistan 'On Personal Data'.",
 						"acceptanceDefinition": "Registration and provision of data is considered full and unconditional acceptance."
@@ -779,8 +834,8 @@
 				"introduction": {
 					"readCarefully": "Please carefully read the text of this offer. If you disagree with any provision, you are advised to refrain from using the services offered in the PlusMed system.",
 					"agreementTitle": "Agreement for paid use of PlusMed service to receive advisory medical services — PUBLIC OFFER",
-					"legalStatus": "This document is a public offer with appropriate legal force, regulating the rules for using the PlusMed service, represented by TeleDoctor LLC, addressed to an unlimited number of persons, regarding the intention to conclude an Agreement for the provision of advisory medical services through the PlusMed service under the conditions described below.",
-					"parties": "The parties to the Agreement are TeleDoctor LLC and an individual seeking consultation/direction/conclusion for health problem resolution, either in their own interests or in the interests of a third party (hereinafter 'Patient').",
+					"legalStatus": "This document is a public offer with appropriate legal force, regulating the rules for using the PlusMed service, represented by UNITX LLC, addressed to an unlimited number of persons, regarding the intention to conclude an Agreement for the provision of advisory medical services through the PlusMed service under the conditions described below.",
+					"parties": "The parties to the Agreement are UNITX LLC and an individual seeking consultation/direction/conclusion for health problem resolution, either in their own interests or in the interests of a third party (hereinafter 'Patient').",
 					"publication": "User familiarization with the offer is carried out by posting the current version on the Website at: www.plusmed.uz",
 					"acceptance": "Full and unconditional acceptance of the terms of this Offer is considered to be the User's actions: registration on the Website, marking consent to the terms of this offer including the company's privacy policy. In case of consultation with a specialist — prepayment for PlusMed Services.",
 					"conclusion": "The Agreement is considered concluded if the parties have reached agreement on all essential terms of the contract. The Agreement is concluded with each user in case of applying for PlusMed Services."
@@ -825,7 +880,7 @@
 				},
 				"pricing": {
 					"title": "5. Cost and Payment Procedure",
-					"cost": "The cost of services is indicated for each doctor in their profile. Payment is made cashless to the account of TeleDoctor LLC. The service is considered paid after funds are credited."
+					"cost": "The cost of services is indicated for each doctor in their profile. Payment is made cashless to the account of UNITX LLC. The service is considered paid after funds are credited."
 				},
 				"rightsAndDuties": {
 					"title": "6. Rights and Obligations of the Parties",
@@ -853,9 +908,9 @@
 			},
 			"privacyPolicy": {
 				"breadcrumb": "Privacy Policy",
-				"title": "PRIVACY POLICY OF TELEDOCTOR LLC",
+				"title": "PRIVACY POLICY OF UNITX LLC",
 				"intro": {
-					"paragraph1": "This Privacy Policy establishes the specifics of the procedure for collecting and processing data of individuals - users of the internet platform and mobile application \"PLUSMED\" (hereinafter - the Application) and the Website www.plusmed.uz (hereinafter - the Website) of TeleDoctor LLC (hereinafter - the Operator).",
+					"paragraph1": "This Privacy Policy establishes the specifics of the procedure for collecting and processing data of individuals - users of the internet platform and mobile application \"PLUSMED\" (hereinafter - the Application) and the Website www.plusmed.uz (hereinafter - the Website) of UNITX LLC (hereinafter - the Operator).",
 					"paragraph2": "This document (the \"Policy\") is an integral part of the Public Offer for the use of the Service/Website. This Policy applies exclusively to information that was obtained by the Operator as a result of users' use of the Service/Website.",
 					"paragraph3": "When using the Service/Website, the user fully accepts the terms of this Policy and expresses their voluntary consent to the processing of personal data as described below in this Policy. If the User disagrees with this Policy, the user has the right to refuse to use the Service/Website.",
 					"paragraph4": "The Operator of the Service/Website has the right to unilaterally make changes to this Policy, informing the user about this by publishing the specified changes in the Application or in the information messages (notifications) of the Application no later than 30 days."
@@ -1117,6 +1172,7 @@
 			"specialties-title": "Doctor Specialties",
 			"doctors": "Doctors",
 			"no-doctors": "No doctors found",
+			"no-doctors-description": "You don't have any doctors yet or no doctors match your search criteria",
 			"loading": "Loading..."
 		},
 		"symptom": {
@@ -1138,16 +1194,25 @@
 		"region": "Region",
 		"select-region": "Select region",
 		"general": {
+			"appointments": "Appointments",
+			"no_appointments": "No Appointments",
+			"no_appointments_for_date": "There is no meeting on the selected date",
+			"no_appointments_description": "Try adjusting your filters or search query",
 			"hello": "Hello",
 			"height": "Height",
 			"weight": "Weight",
 			"heart": "Heart rate",
+			"view_all": "View All",
 			"blood-pressure": "Blood pressure",
 			"balans": "Balans",
 			"recharge": "Recharge the account",
 			"quick": "Quick Access",
 			"doctors": "My doctors",
 			"leader_doctors": "Leader doctors",
+			"available_doctors": "Available Doctors",
+			"no_doctors_available": "No doctors available",
+			"try_different_date": "Please try selecting a different date",
+			"from": "From",
 			"bmi": {
 				"underweight": "Underweight",
 				"normal": "Normal",
@@ -1254,9 +1319,6 @@
 				},
 				"submit": "Update preferences"
 			},
-			"messages": {
-				"conversations": "Conversations"
-			},
 			"account": {
 				"title": "Account",
 				"desc": "Update your account settings. Set your preferred language and timezone.",
@@ -1287,7 +1349,24 @@
 					"bloodPressurePlaceholder": "56",
 					"saveButton": "Save"
 				}
+			},
+			"messages": {
+				"conversations": "Conversations"
+			},
+			"gender": {
+				"man": "Male",
+				"women": "Woman"
 			}
+		},
+		"feedbacks": {
+			"patient_name": "Patient Name",
+			"doctor_name": "Doctor Name",
+			"rating": "Rating",
+			"feedback_text": "Feedback",
+			"created_date": "Created Date",
+			"empty_title": "No comments found.",
+			"empty_description": "You don't have any comments yet.",
+			"public_feedbacks": "Public Feedbacks"
 		},
 		"paymentHistory": {
 			"patient": "Patient",
@@ -1309,7 +1388,11 @@
 			"allTypes": "All types",
 			"allStatuses": "All statuses",
 			"deposit": "Deposit",
+			"withdrawalType": "Withdrawal",
 			"payment": "Payment",
+			"success": "Successful",
+			"pending": "Pending",
+			"failed": "Failed",
 			"events": {
 				"REFUND": "Refund",
 				"PAYMENT": "Payment",
@@ -1349,6 +1432,7 @@
 			}
 		},
 		"myPatients": {
+			"patientName": "Patient Name",
 			"patient": "Patient",
 			"age": "Age",
 			"phone": "Phone",
@@ -1379,10 +1463,42 @@
 				"WAITING": "Waiting",
 				"REJECTED": "Rejected",
 				"CANCELLED": "Cancelled",
-				"IN_PROGRESS": "In Progress"
+				"IN_PROGRESS": "In Progress",
+				"EXPIRED": "Expired",
+				"MISSED": "Missed"
 			}
 		},
 		"prescriptions": {
+			"edit-drug": "Edit Drug",
+			"search": "Search...",
+			"updated-success": "Prescription updated successfully!",
+			"edit-prescription": "Edit Prescription",
+			"full-prescription": "Prescription Details",
+			"added_duplicate": "This medication has already been added",
+			"added_success": "Medication added successfully!",
+			"add-drug": "Add Medication",
+			"added-drugs": "Added Medications",
+			"add-at-least-one-drug": "Add at least one medication",
+			"no-medications": "No medications added",
+			"no-medications-desc": "No medications have been added to this prescription",
+			"duration-help": "maximum 30 days",
+			"times-per-day": "Frequency per Day",
+			"date": "Date",
+			"times": "times",
+			"complaint": "Complaint",
+			"selected-appointment": "Selected Appointment",
+			"appointments": "Appointments",
+			"rejected": "Rejected",
+			"cancelled": "Cancelled",
+			"completed": "Completed",
+			"pending": "Pending",
+			"unknown": "Unknown",
+			"approved": "Approved",
+			"select-appointment-message": "Select an appointment to create a prescription:",
+			"no-appointments": "No appointments found",
+			"no-appointments-description": "No appointments found for this status",
+			"type": "Type:",
+			"choose-appointment": "Choose Appointment",
 			"morning": "Morning",
 			"afternoon": "Afternoon",
 			"evening": "Evening",
@@ -1483,16 +1599,6 @@
 				}
 			}
 		},
-		"feedbacks": {
-			"patient_name": "Patient Name",
-			"doctor_name": "Doctor Name",
-			"rating": "Rating",
-			"feedback_text": "Feedback",
-			"created_date": "Created Date",
-			"empty_title": "No comments found.",
-			"empty_description": "You don't have any comments yet.",
-			"public_feedbacks": "Public Feedbacks"
-		},
 		"myDoctors": {
 			"no-doctors": "No doctors found",
 			"no-doctors-description": "You don't have any doctors yet or no doctors match your search criteria"
@@ -1503,6 +1609,7 @@
 			"addDocument": "Add Document",
 			"onlyDocumentAcceptFilesCanUpload": "Only images and PDF files accepted",
 			"title": "My Documents",
+			"add": "Add",
 			"reset": "Reset",
 			"document": "Document",
 			"documentName_column": "Document Name",
@@ -1534,6 +1641,7 @@
 	"creditCards": {
 		"manageCards": "Manage your payment cards",
 		"topUp": "Top Up",
+		"insufficientFunds": "Insufficient Funds",
 		"onlineConsultation": "Online consultation",
 		"cardNumberCopied": "Card number copied!",
 		"addNewCard": "Add New Card",
@@ -1570,6 +1678,7 @@
 			"insuranceNumberRequired": "Insurance number is required",
 			"cardNameRequired": "Card name is required",
 			"cardNumberInvalid": "Invalid card number",
+			"cardNumberRequired": "Card number is required",
 			"expiryDateInvalid": "Invalid expiry date",
 			"mfoRequired": "MFO is required",
 			"transitAccountRequired": "Transit account is required",
@@ -1649,6 +1758,7 @@
 		}
 	},
 	"auth": {
+		"success": "Successfully",
 		"modal": {
 			"description": "Please login or register to get an online consultation",
 			"login": "Login"
@@ -1727,176 +1837,231 @@
 			"require_otp": "Verification code is required",
 			"otp_min_length": "Verification code must be at least 4 characters"
 		},
-		"validators": {
-			"requiredPhone": "Phone number not entered"
-		}
-	},
-	"company-registration": {
-		"title": "Company Registration",
-		"companyType": {
-			"label": "Select company type",
-			"placeholder": "Select company type",
-			"clinics": "Clinics",
-			"pharmacies": "Pharmacies"
-		},
-		"companyName": {
-			"label": "Company",
-			"placeholder": "Company Name"
-		},
-		"heading": {
-			"label": "Heading / Slogan",
-			"placeholder": "Write a headline / slogan"
-		},
-		"website": {
-			"label": "Website Address",
-			"placeholder": "example.com"
-		},
-		"officeAddress": {
-			"label": "Office Address",
-			"placeholder": "Write a office Address"
-		},
-		"businessHours": {
-			"title": "Business Hours",
-			"from": "From",
-			"to": "To",
-			"error": "Opening time must be before closing time"
-		},
-		"phoneNumber": {
-			"label": "Phone Number"
-		},
-		"email": {
-			"label": "Enter your email",
-			"description": "Email will be used for account notifications and communications"
-		},
-		"legalInfo": {
-			"title": "Legal Information",
-			"inn": "INN (Tax Identification Number)",
-			"ogrn": "OGRN (Primary State Registration Number)",
-			"legalName": "Legal Name",
-			"placeholderLegalName": "e.g., ООО \"Company Name\"",
-			"placeholderINN": "NNNNXXXXXXXXCC",
-			"placeholderOGRN": "1147847423899"
-		},
-		"button": {
-			"UploadCer": "Upload Certificates",
-			"UploadLogo": "Upload Logo"
-		},
-		"description": {
-			"label": "Description",
-			"placeholder": "Provide a brief description of your company, products, and services"
-		},
-		"terms": {
-			"agreeStart": "I agree to ",
-			"agreeFinish": "the processing of personal data"
-		},
-		"actions": {
-			"submit": "Create Company Profile",
-			"submitting": "Creating..."
-		},
-		"messages": {
-			"success": "Company profile created successfully!",
-			"error": "Failed to create company profile. Please try again"
-		},
-		"error": {
-			"companyTypeRequired": "Company type is required",
-			"companyNameMin": "Company name must be at least 2 characters",
-			"headingOptional": "Heading",
-			"websiteInvalid": "Please enter a valid URL",
-			"officeAddressMin": "Office address must be at least 5 characters",
-			"phoneInvalid": "Phone number is invalid",
-			"emailInvalid": "Please enter a valid email address",
-			"innMin": "INN must be at least 10 digits",
-			"innMax": "INN must not exceed 12 digits",
-			"ogrnMin": "OGRN must be at least 13 digits",
-			"legalNameMin": "Legal name must be at least 2 characters",
-			"descriptionMin": "Description must be at least 20 characters",
-			"acceptTermsRequired": "You must accept the terms and conditions"
-		}
-	},
-	"contacts-page": {
-		"breadcrumb": {
-			"home": "Home",
-			"contacts": "Contacts"
-		},
-		"title": "Contacts",
-		"support-center": {
-			"title": "Support Center",
-			"description": "Open daily from 9:00 AM to 6:00 PM. Helps with organizing and paying for online consultations on the website, and answers questions about medicines and services"
-		},
-		"info": {
-			"address": {
-				"title": "Address",
-				"value": "Uzbekistan, Tashkent city, Yashnobod district, Sarbon street 1A. Landmark: GARNET Hotel"
+		"changePassword": {
+			"changePassword": "Change Password",
+			"cancel": "Cancel",
+			"submit": "Submit",
+			"saving": "Saving...",
+			"sending": "Sending...",
+			"hide": "Hide",
+			"show": "Show",
+			"resend": "Resend",
+			"expired": "Expired",
+			"strong": "Strong",
+			"good": "Good",
+			"fair": "Fair",
+			"weak": "Weak",
+			"veryWeak": "Very Weak",
+			"strength": "Strength",
+			"matches": "matches",
+			"doesNotMatch": "does not match",
+			"newPassword": "New Password",
+			"confirmPassword": "Confirm New Password",
+			"verificationOTP": "Verification OTP",
+			"generateOTP": "Generate OTP",
+			"otpSent": "OTP Sent",
+			"otpInstructions": "A 6-digit OTP will be sent to your registered email. Valid for 2 minutes.",
+			"expiresIn": "Expires in",
+			"validation": {
+				"passwordRequired": "Password is required",
+				"passwordMinLength": "Password must be at least {{min}} characters",
+				"passwordUppercase": "Password must contain at least one uppercase letter",
+				"passwordLowercase": "Password must contain at least one lowercase letter",
+				"passwordNumber": "Password must contain at least one number",
+				"passwordSpecialChar": "Password must contain at least one special character",
+				"confirmPasswordRequired": "Please confirm your password",
+				"passwordsMatch": "Passwords must match",
+				"passwordsDontMatch": "Passwords don't match",
+				"otpRequired": "OTP is required",
+				"otpLength": "OTP must be {{length}} digits"
 			},
-			"phone": {
-				"title": "Phone Number"
+			"messages": {
+				"passwordChanged": "Password changed successfully!",
+				"otpGenerated": "Your OTP is {{otp}} (valid for 2 minutes)",
+				"otpExpired": "Your OTP has expired. Please generate a new one.",
+				"failedToChange": "Failed to change password. Please try again.",
+				"passwordsMatch": "Passwords match",
+				"passwordsDoNotMatch": "Passwords do not match"
+			},
+			"dialog": {
+				"title": "Change Password",
+				"description": "Update your password. An OTP will be sent to your registered email."
+			}
+		},
+		"validators": {
+			"requiredPhone": "Phone number not entered",
+			"requiredOtpCode": "Verification code is required"
+		},
+		"company-registration": {
+			"title": "Company Registration",
+			"companyType": {
+				"label": "Select company type",
+				"placeholder": "Select company type",
+				"clinics": "Clinics",
+				"pharmacies": "Pharmacies"
+			},
+			"companyName": {
+				"label": "Company",
+				"placeholder": "Company Name"
+			},
+			"heading": {
+				"label": "Heading / Slogan",
+				"placeholder": "Write a headline / slogan"
+			},
+			"website": {
+				"label": "Website Address",
+				"placeholder": "example.com"
+			},
+			"officeAddress": {
+				"label": "Office Address",
+				"placeholder": "Write a office Address"
+			},
+			"businessHours": {
+				"title": "Business Hours",
+				"from": "From",
+				"to": "To",
+				"error": "Opening time must be before closing time"
+			},
+			"phoneNumber": {
+				"label": "Phone Number"
 			},
 			"email": {
-				"title": "Email"
+				"label": "Enter your email",
+				"description": "Email will be used for account notifications and communications"
 			},
-			"working-hours": {
-				"title": "Working Hours",
-				"value": "Monday-Friday, 09:00-18:00"
+			"legalInfo": {
+				"title": "Legal Information",
+				"inn": "INN (Tax Identification Number)",
+				"ogrn": "OGRN (Primary State Registration Number)",
+				"legalName": "Legal Name",
+				"placeholderLegalName": "e.g., ООО \"Company Name\"",
+				"placeholderINN": "NNNNXXXXXXXXCC",
+				"placeholderOGRN": "1147847423899"
 			},
-			"company": {
-				"title": "Information about \"TeleDoctor\" LLC",
-				"account": "Account: 20208 000 0 05400719 001",
-				"bank": "Bank: \"Milliy bank\" Olmazor branch",
-				"mfo-inn": "MFO: 00876 INN: 308561903",
-				"oked": "OKED: 86900"
+			"button": {
+				"UploadCer": "Upload Certificates",
+				"UploadLogo": "Upload Logo"
+			},
+			"description": {
+				"label": "Description",
+				"placeholder": "Provide a brief description of your company, products, and services"
+			},
+			"terms": {
+				"agreeStart": "I agree to ",
+				"agreeFinish": "the processing of personal data"
+			},
+			"actions": {
+				"submit": "Create Company Profile",
+				"submitting": "Creating..."
+			},
+			"messages": {
+				"success": "Company profile created successfully!",
+				"error": "Failed to create company profile. Please try again"
+			},
+			"error": {
+				"companyTypeRequired": "Company type is required",
+				"companyNameMin": "Company name must be at least 2 characters",
+				"headingOptional": "Heading",
+				"websiteInvalid": "Please enter a valid URL",
+				"officeAddressMin": "Office address must be at least 5 characters",
+				"phoneInvalid": "Phone number is invalid",
+				"emailInvalid": "Please enter a valid email address",
+				"innMin": "INN must be at least 10 digits",
+				"innMax": "INN must not exceed 12 digits",
+				"ogrnMin": "OGRN must be at least 13 digits",
+				"legalNameMin": "Legal name must be at least 2 characters",
+				"descriptionMin": "Description must be at least 20 characters",
+				"acceptTermsRequired": "You must accept the terms and conditions"
+			}
+		},
+		"contacts-page": {
+			"breadcrumb": {
+				"home": "Home",
+				"contacts": "Contacts"
+			},
+			"title": "Contacts",
+			"support-center": {
+				"title": "Support Center",
+				"description": "Open daily from 9:00 AM to 6:00 PM. Helps with organizing and paying for online consultations on the website, and answers questions about medicines and services"
+			},
+			"info": {
+				"address": {
+					"title": "Address",
+					"value": "Uzbekistan, Tashkent city, Yashnobod district, Sarbon street 1A. Landmark: GARNET Hotel"
+				},
+				"phone": {
+					"title": "Phone Number"
+				},
+				"email": {
+					"title": "Email"
+				},
+				"working-hours": {
+					"title": "Working Hours",
+					"value": "Monday-Friday, 09:00-18:00"
+				},
+				"company": {
+					"title": "Information about \"UNITX\" LLC",
+					"account": "Account: 20208 000 0 05400719 001",
+					"bank": "Bank: \"Milliy bank\" Olmazor branch",
+					"mfo-inn": "MFO: 00876 INN: 308561903",
+					"oked": "OKED: 86900"
+				}
+			}
+		},
+		"errors": {
+			"browser-check-support": {
+				"browser_not_support_media": "Your browser does not support media devices.",
+				"browser_not_support_getUserMedia": "Browser does not support getUserMedia API.",
+				"no_audio_or_video_input_devices": "No audio or video input devices found.",
+				"no_camera_or_microphone": "No camera or microphone found. Please connect a device and try again.",
+				"permission_denied": "Permission denied. Please allow camera and microphone access to use video calls.",
+				"camera_or_microphone_in_use": "Camera or microphone is already in use by another application.",
+				"cannot_satisfy_video_constraints": "Cannot satisfy the requested video constraints. Please adjust your camera settings and try again.",
+				"failed_to_load_chatbot_messages": "Failed to load chatbot messages.",
+				"cannot_send_message": "Cannot send message: not connected or missing data",
+				"failed_to_send_message": "Failed to send message:",
+				"failed_to_parse_chatbot_message": "Failed to parse chatbot message:",
+				"failed_to_subscribe_to_chatbot_messages": "Failed to subscribe to chatbot messages:"
+			},
+			"notFound": {
+				"title": "Page not found",
+				"description": "The page you are looking for does not exist.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"something_went_wrong": "Something went wrong",
+			"unauthorized": {
+				"title": "Unauthorized Access",
+				"description": "You do not have permission to access this page.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"maintenance": {
+				"title": "Maintenance Mode",
+				"description": "The website is currently in maintenance mode. Please try again later.",
+				"learnMore": "Learn more"
+			},
+			"general": {
+				"title": "Something went wrong",
+				"description": "Something went wrong. Please try again or contact support.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"forbidden": {
+				"title": "Forbidden Access",
+				"description": "You do not have permission to access this page.",
+				"goBack": "Go back",
+				"backToHome": "Back to home"
+			},
+			"coming_soon": {
+				"title": "Coming Soon",
+				"description": "This feature will be available soon.",
+				"stay-tuned": "Stay tuned for updates",
+				"goBack": "Go back"
 			}
 		}
 	},
-	"errors": {
-		"browser-check-support":{
-			"browser_not_support_media": "Your browser does not support media devices.",
-			"browser_not_support_getUserMedia": "Browser does not support getUserMedia API.",
-			"no_audio_or_video_input_devices": "No audio or video input devices found.",
-			"no_camera_or_microphone": "No camera or microphone found. Please connect a device and try again.",
-			"permission_denied": "Permission denied. Please allow camera and microphone access to use video calls.",
-			"camera_or_microphone_in_use": "Camera or microphone is already in use by another application.",
-			"cannot_satisfy_video_constraints": "Cannot satisfy the requested video constraints. Please adjust your camera settings and try again.",
-			"failed_to_load_chatbot_messages": "Failed to load chatbot messages.",
-			"cannot_send_message": "Cannot send message: not connected or missing data",
-			"failed_to_send_message": "Failed to send message:",
-			"failed_to_parse_chatbot_message": "Failed to parse chatbot message:",
-			"failed_to_subscribe_to_chatbot_messages": "Failed to subscribe to chatbot messages:"
-		},
-		"notFound": {
-			"title": "Page not found",
-			"description": "The page you are looking for does not exist.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
-		},
-		"something_went_wrong": "Something went wrong",
-		"unauthorized": {
-			"title": "Unauthorized Access",
-			"description": "You do not have permission to access this page.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
-		},
-		"maintenance": {
-			"title": "Maintenance Mode",
-			"description": "The website is currently in maintenance mode. Please try again later.",
-			"learnMore": "Learn more"
-		},
-		"general":{
-			"title": "Something went wrong",
-			"description": "Something went wrong. Please try again or contact support.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
-		},
-		"forbidden": {
-			"title": "Forbidden Access",
-			"description": "You do not have permission to access this page.",
-			"goBack": "Go back",
-			"backToHome": "Back to home"
-		},
-		"coming_soon": {
-			"title": "Coming Soon",
-			"description": "This feature will be available soon.",
-			"stay-tuned": "Stay tuned for updates",
-			"goBack": "Go back"
-		}
+	"validation": {
+		"required": "Required"
 	}
 }

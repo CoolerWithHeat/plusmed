@@ -1,5 +1,5 @@
 const locales = ["uz-UZ", "ru-RU", "en-US"];
-const defaultLocale: ILocales = "ru-RU";
+const defaultLocale: ILocales = "uz-UZ";
 
 export const i18nConfig = {
 	defaultLocale,

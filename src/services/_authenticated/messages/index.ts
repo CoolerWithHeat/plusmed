@@ -1,13 +1,14 @@
 import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
-import type { ChatForPayEnum } from "@/enums/chat-enum";
+import { useMemo } from "react";
+import type { ChatForPayEnum, ChatVisibility } from "@/enums/chat-enum";
 import { apiConfig } from "@/services/axios";
 import type { ChatMessage } from "@/types/_authenticated/chat";
 import type { ApiResponse } from "../../../api-response";
 import type { IChatResult } from "../../../types/_authenticated/messenger/chat";
 
 interface IMessageResponse {
-	toUserId: string;
-	type: "PUBLIC" | "PRIVATE" | "GROUP";
+	toUserId: number;
+	type: ChatVisibility;
 	page?: number;
 	size: number;
 }
@@ -44,8 +45,7 @@ export class MessagesService {
 		return useQuery({
 			queryKey: ["get-messages", params],
 			queryFn: () => MessagesService.getAllMessages(params),
-			refetchInterval: 1000,
-			refetchIntervalInBackground: true,
+			enabled: !!params?.toUserId,
 		});
 	}
 
@@ -57,11 +57,13 @@ export class MessagesService {
 	}
 
 	public useGetChatList(params: Omit<IChatListParams, "page">) {
+		const stableParams = useMemo(() => params, [JSON.stringify(params)]);
+
 		return useInfiniteQuery<IChatResult>({
-			queryKey: ["get-chat-list", params],
+			queryKey: ["get-chat-list", stableParams], // Stable queryKey
 			queryFn: ({ pageParam }) => {
 				return MessagesService.getChatList({
-					...params,
+					...stableParams,
 					page: pageParam as number,
 				});
 			},
@@ -76,6 +78,8 @@ export class MessagesService {
 				return null;
 			},
 			initialPageParam: 1,
+			staleTime: 5 * 60 * 1000, // 5 daqiqa staleTime qo'shing
+			gcTime: 10 * 60 * 1000, // 10 daqiqa garbage collection time
 		});
 	}
 

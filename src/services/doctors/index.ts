@@ -189,6 +189,7 @@ export class DoctorsAPI {
 		return useQuery({
 			queryKey: ["doctor-availability", { params }],
 			queryFn: () => DoctorsAPI.getDoctorAvailability(params),
+			enabled: !!params.doctorId,
 		});
 	}
 

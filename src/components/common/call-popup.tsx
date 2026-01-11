@@ -1,138 +1,139 @@
 import { PhoneIcon, VideoIcon, XIcon } from "lucide-react";
 import {
-  type MouseEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
+	type MouseEvent,
+	useCallback,
+	useEffect,
+	useRef,
+	useState,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { CallTypes } from "../../enums/call-types";
 import { useStompSocket } from "../../hooks/socket/use-general-socket";
 import { cn } from "../../lib/utils";
 import type { Doctor } from "../../types/doctor";
 import { Button } from "../ui/button";
 import { useCallStartStore } from "./call-specialities/call-store";
-import { useTranslation } from "react-i18next";
 
 interface Props {
-  doctorInfo: Doctor;
-  onClose: () => void;
-  onStartCall?: () => void;
+	doctorInfo: Doctor;
+	onClose: () => void;
+	onStartCall?: () => void;
 }
 
 export default function CallPopup({ doctorInfo, onClose, onStartCall }: Props) {
-  const modalRef = useRef<HTMLDivElement>(null);
-  const [callStarted, setCallStarted] = useState(false);
-  const { currentCall, isCalling } = useCallStartStore();
+	const modalRef = useRef<HTMLDivElement>(null);
+	const [callStarted, setCallStarted] = useState(false);
+	const { currentCall, isCalling } = useCallStartStore();
 
-  const {t} = useTranslation()
+	const { t } = useTranslation();
 
-  const dragState = useRef({
-    isDragging: false,
-    startX: 0,
-    startY: 0,
-    translateX: 0,
-    translateY: 0,
-  });
+	const dragState = useRef({
+		isDragging: false,
+		startX: 0,
+		startY: 0,
+		translateX: 0,
+		translateY: 0,
+	});
 
-  const { client } = useStompSocket();
+	const { client } = useStompSocket();
 
-  const doctorImage = doctorInfo?.profileImageUrl || "/placeholder-doctor.png";
+	const doctorImage = doctorInfo?.profileImageUrl || "/placeholder-doctor.png";
 
-  // Initial position (top-right)
-  useEffect(() => {
-    const updatePosition = () => {
-      if (modalRef.current) {
-        const x = window.innerWidth - modalRef.current.offsetWidth - 20;
-        const y = 20;
+	// Initial position (top-right)
+	useEffect(() => {
+		const updatePosition = () => {
+			if (modalRef.current) {
+				const x = window.innerWidth - modalRef.current.offsetWidth - 20;
+				const y = 20;
 
-        modalRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        dragState.current.translateX = x;
-        dragState.current.translateY = y;
-      }
-    };
+				modalRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+				dragState.current.translateX = x;
+				dragState.current.translateY = y;
+			}
+		};
 
-    updatePosition();
-    window.addEventListener("resize", updatePosition);
-    return () => window.removeEventListener("resize", updatePosition);
-  }, []);
+		updatePosition();
+		window.addEventListener("resize", updatePosition);
+		return () => window.removeEventListener("resize", updatePosition);
+	}, []);
 
-  const handleMouseDown = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest("[data-draggable]")) {
-      e.preventDefault();
+	const handleMouseDown = useCallback((e: MouseEvent<HTMLDivElement>) => {
+		if ((e.target as HTMLElement).closest("[data-draggable]")) {
+			e.preventDefault();
 
-      dragState.current = {
-        ...dragState.current,
-        isDragging: true,
-        startX: e.clientX - dragState.current.translateX,
-        startY: e.clientY - dragState.current.translateY,
-      };
+			dragState.current = {
+				...dragState.current,
+				isDragging: true,
+				startX: e.clientX - dragState.current.translateX,
+				startY: e.clientY - dragState.current.translateY,
+			};
 
-      // Add global mouse listeners
-      document.addEventListener("mousemove", handleMouseMove as any);
-      document.addEventListener("mouseup", handleMouseUp);
-    }
-  }, []);
+			// Add global mouse listeners
+			document.addEventListener("mousemove", handleMouseMove as any);
+			document.addEventListener("mouseup", handleMouseUp);
+		}
+	}, []);
 
-  const handleMouseMove = useCallback((e: MouseEvent) => {
-    if (!dragState.current.isDragging || !modalRef.current) return;
+	const handleMouseMove = useCallback((e: MouseEvent) => {
+		if (!dragState.current.isDragging || !modalRef.current) return;
 
-    const translateX = e.clientX - dragState.current.startX;
-    const translateY = e.clientY - dragState.current.startY;
+		const translateX = e.clientX - dragState.current.startX;
+		const translateY = e.clientY - dragState.current.startY;
 
-    // Use translate3d for GPU acceleration
-    modalRef.current.style.transform = `translate3d(${translateX}px, ${translateY}px, 0)`;
+		// Use translate3d for GPU acceleration
+		modalRef.current.style.transform = `translate3d(${translateX}px, ${translateY}px, 0)`;
 
-    dragState.current.translateX = translateX;
-    dragState.current.translateY = translateY;
-  }, []);
+		dragState.current.translateX = translateX;
+		dragState.current.translateY = translateY;
+	}, []);
 
-  const handleMouseUp = useCallback(() => {
-    if (dragState.current.isDragging) {
-      dragState.current.isDragging = false;
+	const handleMouseUp = useCallback(() => {
+		if (dragState.current.isDragging) {
+			dragState.current.isDragging = false;
 
-      // Remove global listeners
-      document.removeEventListener("mousemove", handleMouseMove as any);
-      document.removeEventListener("mouseup", handleMouseUp as any);
-    }
-  }, []);
+			// Remove global listeners
+			document.removeEventListener("mousemove", handleMouseMove as any);
+			document.removeEventListener("mouseup", handleMouseUp as any);
+		}
+	}, []);
 
-  // Clean up
-  useEffect(() => {
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove as any);
-      document.removeEventListener("mouseup", handleMouseUp as any);
-    };
-  }, []);
+	// Clean up
+	useEffect(() => {
+		return () => {
+			document.removeEventListener("mousemove", handleMouseMove as any);
+			document.removeEventListener("mouseup", handleMouseUp as any);
+		};
+	}, []);
 
-  const handleStartCall = () => {
-    setCallStarted(true);
-    console.log("in come call clicked", onStartCall);
+	const handleStartCall = () => {
+		setCallStarted(true);
+		console.log("in come call clicked", onStartCall);
+		console.log(currentCall);
 
-    if (onStartCall) onStartCall();
-  };
+		if (onStartCall) onStartCall();
+	};
 
-  const handleEndCall = () => {
-    setCallStarted(false);
-    onDeclineCall();
-  };
+	const handleEndCall = () => {
+		setCallStarted(false);
+		onDeclineCall();
+	};
 
-  const onDeclineCall = () => {
-    const content = JSON.stringify({
-      action: CallTypes.declineCall,
-      patientId: currentCall?.patientId,
-      doctorId: currentCall?.doctorId,
-      appointmentId: currentCall?.appointmentId,
-      callId: currentCall?.callId,
-    });
+	const onDeclineCall = () => {
+		const content = JSON.stringify({
+			action: CallTypes.declineCall,
+			patientId: currentCall?.patientId,
+			doctorId: currentCall?.doctorId,
+			appointmentId: currentCall?.appointmentId,
+			callId: currentCall?.callId,
+		});
 
-    client?.publish({
-      destination: `/encounter`,
-      body: content,
-    });
+		client?.publish({
+			destination: `/encounter`,
+			body: content,
+		});
 
-    onClose();
-  };
+		onClose();
+	};
 
 	return (
 		<div

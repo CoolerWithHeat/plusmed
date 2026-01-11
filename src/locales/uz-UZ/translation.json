@@ -353,8 +353,20 @@
 		"sign-up": "Roʻyxatdan oʻtish"
 	},
 	"common": {
+		"total": "Jami:",
+		"noResultsFound": "Natija topilmadi",
+		"tryAdjustingFilters": "Boshqa filter bilan urinib ko‘ring",
+		"selectDate": "Sanani tanlang",
+		"from": "Dan",
+		"to": "Gacha",
+		"all": "Barchasi",
+		"filters": "Filterlar",
+		"edit": "Tahrirlash",
+		"save-changes": "O'zgarishlarni saqlash",
+		"show-more": "Ko'proq ko'rsatish",
 		"clear": "Tozalash",
 		"no-results": "Natija topilmadi",
+		"currency": "UZS",
 		"loading": "Yuklanmoqda...",
 		"unknown-doctor": "Noma'lum shifokor",
 		"patient-not-found": "Bemor topilmadi",
@@ -548,6 +560,46 @@
 				"answer": "Dunyoning istalgan burchagidan murojaat qilishingiz mumkin, buning uchun internetga ulanish va to‘lov imkoniyati bo‘lishi kifoya."
 			}
 		},
+		"faq-details": {
+			"aboutPlusMed": {
+				"question": "PlusMed bu klinikami?",
+				"answer": "Yo'q, bu internet orqali – chat yoki videomuloqot orqali tibbiy xizmatlar va shifokorlar maslahatlarini masofadan yetkazib berish uchun platforma."
+			},
+			"onlineConsultation": {
+				"question": "Onlayn tibbiy konsultatsiya nima?",
+				"description": "Onlayn tibbiy konsultatsiya - bu Play Market yoki AppStore orqali telefoningizga yuklab olinadigan yangi xizmat.",
+				"details": "PlusMed ilovasidan foydalanib, uyingizdan chiqmasdan turib, O'zbekiston va xorijiy mamlakatlardagi klinika shifokorlarining onlayn videokonsultatsiyasini olishingiz mumkin!",
+				"doctorProcess": "Agar o'zingizni yomon his qilsangiz, shifokor kasallik haqida so'raydi va aniq tavsiyalar beradi: qanday analizlar topshirish, qaysi mutaxassis bilan bog'lanish, shifokorga tashrif buyurishdan oldin nimalarga tayyorlash kerak.",
+				"documents": "Agar qo'lingizda oldingi tekshiruv natijalari yoki boshqa tibbiy hujjatlar bo'lsa, shifokor ko'rib chiqib yordam beradi."
+			},
+			"howToGetConsultation": {
+				"question": "Shifokordan qanday qilib onlayn konsultatsiya olish mumkin?",
+				"methods": {
+					"instant": {
+						"title": "1-usul: Darhol onlayn bo'lgan shifokor",
+						"steps": "Onlayn turgan shifokorlardan keraklisini tanlaysiz → profilidagi ikonkani bosasiz → 'Chaqiruv' tugmasini bosasiz → videoqo'ng'iroq boshlanadi."
+					},
+					"appointment": {
+						"title": "2-usul: Vaqt belgilash orqali",
+						"steps": "Kerakli shifokor profiliga kirasiz → qulay kun/vaqtni tanlaysiz → qisqacha muammoingizni yozasiz → 'Yuborish' tugmasini bosasiz. Shifokor tasdiqlasa, sizga SMS keladi va belgilangan vaqtda videoqo'ng'iroq bo'ladi."
+					}
+				}
+			},
+			"doctorsInfo": {
+				"question": "Dasturda qanday shifokorlar qatnashadi va maslahat beradi?",
+				"answer": "PlusMed O'zbekiston va chet davlatlaridagi klinikalarning tajribali shifokorlari bilan ishlaydi. Barcha shifokorlar saralash bosqichlari va masofaviy konsultatsiya bo'yicha o'quv kursidan o'tgan."
+			},
+			"pricing": {
+				"question": "PlusMed orqali onlayn konsultatsiya narxi qancha va to'lov qanday amalga oshiriladi?",
+				"minutePrice": "Har bir shifokor profilida konsultatsiyaning 1 daqiqa narxi ko'rsatilgan.",
+				"paymentMethod": "PlusMed onlayn diskont kartasini PayMe, Click yoki Paynet orqali to'ldirib, shifokor bilan suhbat davomiyligiga qarab to'lov qilasiz.",
+				"importantNote": "Agar to'lovni PlusMed diskont kartasi orqali emas, balki shaxsiy kartangiz orqali qilsangiz — tizim sizdan avtomatik tarzda 10 daqiqa uchun to'lov oladi."
+			},
+			"availability": {
+				"question": "Platforma qaysi hududlarda ishlaydi?",
+				"answer": "Dunyoning istalgan burchagidan murojaat qilishingiz mumkin, buning uchun internetga ulanish va to'lov imkoniyati bo'lishi kifoya."
+			}
+		},
 		"terms-of-use": {
 			"doctors-offer": {
 				"offer": {
@@ -557,7 +609,7 @@
 						"title": "O'zbekiston tibbiyot xodimlari uchun OFERTA",
 						"purpose": "Hamkorlik shartnomasini tuzish maqsadida shaxsiy ma'lumotlarni qayta ishlashga...",
 						"legalStatus": "Ushbu hujjat PLUSMED tizimi tomonidan berilgan ofertadir...",
-						"companyInfo": "«TeleDoctor» MChJ...",
+						"companyInfo": "«UNITX» MChJ...",
 						"publicationInfo": "Tanishish www.plusmed.uz veb-saytida joylashtirish orqali amalga oshiriladi.",
 						"lawReference": "Shartnoma O'zbekiston Respublikasining «Shaxsiy ma'lumotlar to‘g‘risida»gi Qonuniga muvofiq ishlab chiqilgan.",
 						"acceptanceDefinition": "Ro'yxatdan o'tish va ma'lumotlarni taqdim etish to'liq va shartsiz qabul qilish hisoblanadi."
@@ -627,8 +679,8 @@
 				"introduction": {
 					"readCarefully": "Ushbu oferta matnini diqqat bilan o'qishingiz so'raladi, agar biron-bir bandiga rozi bo'lmasangiz, PlusMed tizimida taklif etilayotgan xizmatlardan foydalanishdan voz kechishingiz tavsiya etiladi.",
 					"agreementTitle": "Tavsiya xarakteridagi tibbiy xizmatlarni olish uchun PlusMed xizmatidan pullik foydalanish shartnomasi — O F E R T A",
-					"legalStatus": "Ushbu hujjat tegishli yuridik kuchga ega bo'lgan ommaviy oferta bo'lib, PlusMed xizmatidan foydalanish qoidalarini tartibga soladi, TeleDoctor MChJ nomidan, cheksiz shaxslarga, keyinroq tavsiflangan shartlarda PlusMed xizmati orqali tavsiya xarakteridagi tibbiy xizmatlarni ko'rsatish uchun Shartnoma tuzish niyati to'g'risida.",
-					"parties": "Shartnoma tomonlari TeleDoctor MChJ va sog'liq muammosini hal qilish uchun yo'nalish/maslahat/xulosaga murojaat qilgan jismoniy shaxs, o'z manfaatlari yoki uchinchi shaxs manfaatlarida (keyingi o'rinlarda «Bemor»).",
+					"legalStatus": "Ushbu hujjat tegishli yuridik kuchga ega bo'lgan ommaviy oferta bo'lib, PlusMed xizmatidan foydalanish qoidalarini tartibga soladi, UNITX MChJ nomidan, cheksiz shaxslarga, keyinroq tavsiflangan shartlarda PlusMed xizmati orqali tavsiya xarakteridagi tibbiy xizmatlarni ko'rsatish uchun Shartnoma tuzish niyati to'g'risida.",
+					"parties": "Shartnoma tomonlari UNITX MChJ va sog'liq muammosini hal qilish uchun yo'nalish/maslahat/xulosaga murojaat qilgan jismoniy shaxs, o'z manfaatlari yoki uchinchi shaxs manfaatlarida (keyingi o'rinlarda «Bemor»).",
 					"publication": "Foydalanuvchini oferta bilan tanishtirilishi uning amaldagi versiyasini Saytda joylashtirish orqali amalga oshiriladi: www.plusmed.uz",
 					"acceptance": "Ushbu Oferta shartlarini to'liq va so'zsiz qabul qilish Foydalanuvchi tomonidan quyidagi harakatlarni amalga oshirish hisoblanadi: Saytda ro'yxatdan o'tish, kompaniyaning maxfiylik siyosati bilan birga ushbu oferta shartlariga rozilik belgilarini qo'yish. Mutaxassis bilan maslahatlashish holatida — PlusMed Xizmatlari uchun oldindan to'lov kiritish.",
 					"conclusion": "Shartnoma tomonlar o'rtasida shartnomaning barcha muhim shartlari bo'yicha kelishuvga erishilgan taqdirda tuzilgan hisoblanadi. Shartnoma PlusMed Xizmatlariga murojaat qilgan taqdirda har bir foydalanuvchi bilan tuziladi."
@@ -673,7 +725,7 @@
 				},
 				"pricing": {
 					"title": "5. Narx va to'lov tartibi",
-					"cost": "Xizmatlar narxi har bir shifokorning profilida ko'rsatilgan. To'lov TeleDoctor MChJ hisobiga naqdsiz amalga oshiriladi. Xizmat mablag'lar hisobga tushgandan keyin to'langan hisoblanadi."
+					"cost": "Xizmatlar narxi har bir shifokorning profilida ko'rsatilgan. To'lov UNITX MChJ hisobiga naqdsiz amalga oshiriladi. Xizmat mablag'lar hisobga tushgandan keyin to'langan hisoblanadi."
 				},
 				"rightsAndDuties": {
 					"title": "6. Tomonlarning huquq va majburiyatlari",
@@ -701,9 +753,9 @@
 			},
 			"privacyPolicy": {
 				"breadcrumb": "Maxfiylik siyosati",
-				"title": "\"TELEDOCTOR\" MChJ KOMPANIYASINING MAXFIYLIK SIYOSATI",
+				"title": "\"UNITX\" MChJ KOMPANIYASINING MAXFIYLIK SIYOSATI",
 				"intro": {
-					"paragraph1": "Ushbu Maxfiylik siyosati internet-platforma va mobil ilova \"PLUSMED\" (keyingi o'rinlarda - Ilova) va www.plusmed.uz sayti (keyingi o'rinlarda - Sayt) foydalanuvchilari - jismoniy shaxslarning ma'lumotlarini to'plash va qayta ishlash tartibining xususiyatlarini belgilaydi. Kompaniya \"TeleDoctor\" MChJ (keyingi o'rinlarda - Operator).",
+					"paragraph1": "Ushbu Maxfiylik siyosati internet-platforma va mobil ilova \"PLUSMED\" (keyingi o'rinlarda - Ilova) va www.plusmed.uz sayti (keyingi o'rinlarda - Sayt) foydalanuvchilari - jismoniy shaxslarning ma'lumotlarini to'plash va qayta ishlash tartibining xususiyatlarini belgilaydi. Kompaniya \"UNITX\" MChJ (keyingi o'rinlarda - Operator).",
 					"paragraph2": "Ushbu hujjat (\"Siyosat\") Xizmat/Saytdan foydalanish bo'yicha ommaviy taklifning ajralmas qismidir. Ushbu Siyosat faqat Operator tomonidan foydalanuvchilarning Xizmat/Saytdan foydalanishi natijasida olingan ma'lumotlarga nisbatan qo'llaniladi.",
 					"paragraph3": "Xizmat/Saytdan foydalanganda, foydalanuvchi ushbu Siyosat shartlarini to'liq qabul qiladi va shaxsiy ma'lumotlarni ushbu Siyosatda quyida tavsiflanganidek qayta ishlashga o'zining ixtiyoriy roziligini bildiradi. Foydalanuvchi ushbu Siyosat bilan rozi bo'lmagan taqdirda, foydalanuvchi Xizmat/Saytdan foydalanishdan voz kechish huquqiga ega.",
 					"paragraph4": "Xizmat/Sayt operatori bir tomonlama tartibda ushbu Siyosatga o'zgartirishlar kiritish huquqiga ega bo'lib, bu haqda foydalanuvchini Ilovada yoki Ilovaning axborot xabarlarida (bildirishnomalarida) ko'rsatilgan o'zgarishlarni e'lon qilish orqali 30 kundan kechiktirmay xabardor qiladi."
@@ -1120,6 +1172,7 @@
 			"specialties-title": "Shifokor mutaxassisliklari",
 			"doctors": "Shifokorlar",
 			"no-doctors": "Shifokorlar topilmadi",
+			"no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi",
 			"loading": "Yuklanmoqda..."
 		},
 		"symptom": {
@@ -1141,6 +1194,11 @@
 		"region": "Hudud",
 		"select-region": "Hududni tanlang",
 		"general": {
+			"view_all":"Barchasini ko'rish",
+			"appointments":"Uchrashuvlar",
+			"no_appointments":"Uchrashuvlar yo'q",
+			"no_appointments_for_date":"Tanlangan sana uchun uchrashuvlar yo'q",
+			"no_appointments_description":"Filtrlarni yoki qidiruv soʻrovini oʻzgartirishga harakat qiling",
 			"hello": "Salom",
 			"height": "Bo‘y",
 			"weight": "Vazn",
@@ -1148,9 +1206,13 @@
 			"blood-pressure": "Qon bosimi",
 			"balans": "Balans",
 			"recharge": "Hisobni to‘ldirish",
-			"quick": "Tezkor o‘tish",
+			"quick": "Tezkor o'tish",
 			"doctors": "Mening shifokorlarim",
 			"leader_doctors": "Yetakchi shifokorlar",
+			"available_doctors": "Mavjud shifokorlar",
+			"no_doctors_available": "Mavjud shifokorlar yo'q",
+			"try_different_date": "Iltimos, boshqa sanani tanlashga harakat qiling",
+			"from": "Dan",
 			"bmi": {
 				"underweight": "Ortiqcha yengil",
 				"normal": "Normal",
@@ -1251,8 +1313,9 @@
 				"theme": {
 					"label": "Mavzu",
 					"description": "Boshqaruv paneli uchun mavzuni tanlang.",
-					"light": "Yorug‘",
-					"dark": "Qorong‘i"
+					"light": "Yorug'",
+					"dark": "Qorong'i",
+					"system": "Tizim"
 				},
 				"submit": "Sozlamalarni yangilash"
 			},
@@ -1369,6 +1432,7 @@
 			}
 		},
 		"myPatients": {
+			"patientName": "Bemor ismi",
 			"patient": "Bemor",
 			"age": "Yosh",
 			"phone": "Telefon",
@@ -1399,48 +1463,43 @@
 				"WAITING": "Kutish",
 				"REJECTED": "Rad etilgan",
 				"CANCELLED": "Bekor qilingan",
-				"IN_PROGRESS": "Jarayonda"
+				"IN_PROGRESS": "Jarayonda",
+				"EXPIRED": "Muddati o'tgan",
+				"MISSED": "O'tkazib yuborilgan"
 			}
 		},
-		"myDoctors": {
-			"no-doctors": "Shifokorlar topilmadi",
-			"no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi"
-		},
-		"myDocuments": {
-			"documentName": "Hujjat nomi",
-			"enter_document_name": "Hujjat nomini kiriting",
-			"addDocument": "Hujjat qo'shish",
-			"onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
-			"title": "Mening hujjatlarim",
-			"add": "Qo'shish",
-			"reset": "Tozalash",
-			"document": "Hujjat",
-			"documentName_column": "Hujjat nomi",
-			"documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
-			"documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
-			"fileAccepted": "Fayl muvaffaqiyatli olindi.",
-			"fileError": "Fayl olishda xatolik yuz berdi.",
-			"documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
-			"doctorNotFound": "Shifokor topilmadi",
-			"confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
-			"confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
-		},
-		"messages": {
-			"conversations": "Suhbatlar",
-			"searchPlaceholder": "Xabarlarni qidirish...",
-			"noConversations": "Hali suhbatlar yo'q",
-			"typeMessage": "Xabar yozing...",
-			"all": "Barchasi",
-			"unread": "O'qilmaganlar",
-			"send": "Yuborish",
-			"no_conversations": "Suhbatlar mavjud emas"
-		},
-		"visits": {
-			"title": "Tashriflar",
-			"noVisits": "Hali tashriflar yo'q",
-			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
-		},
 		"prescriptions": {
+			"edit-drug": "Tahrirlash",
+			"search": "Qidirish...",
+			"updated-success": "Retsep muvaffaqiyatli yangilandi!",
+			"edit-prescription": "Retsepni o'zgartirish",
+			"full-prescription": "Retsep tafsilotlari",
+			"added_duplicate": "Bu dori allaqachon qo'shilgan",
+			"added_success": "Dori muvaffaqiyatli qo'shildi!",
+			"add-drug": "Dori Qo'shish",
+			"added-drugs": "Qo'shilgan Dorilar",
+			"add-at-least-one-drug": "Kamida bitta dori qo'shing",
+			"no-medications": "dori-darmon qo'shilmagan",
+			"no-medications-desc": "Ushbu retseptga hech qanday dori qo'shilmagan",
+			"duration-help": "maksimal 30 kun",
+			"times-per-day": "Kunlik Chastota",
+			"date": "Sana",
+			"times": "marta",
+			"doctor": "Shifokor",
+			"complaint": "shikoyat",
+			"selected-appointment": "Tanlangan Uchrashuv",
+			"appointments": "Uchrashuvlar",
+			"rejected": "Rad etilgan",
+			"cancelled": "Bekor qilingan",
+			"completed": "Tugallangan",
+			"pending": "Kutilmoqda",
+			"unknown": "Noma'lum",
+			"approved": "Tasdiqlangan",
+			"select-appointment-message": "Retsept yaratish uchun uchrashuvni tanlang:",
+			"no-appointments": "Qabullar topilmadi",
+			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi",
+			"type": "Turi:",
+			"choose-appointment": "Uchrashuvni Tanlang",
 			"morning": "Ertalab",
 			"save_error": "Retseptni saqlashda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
 			"save_success": "Retsept muvaffaqiyatli saqlandi!",
@@ -1490,7 +1549,6 @@
 			"new": "Yangi retsept",
 			"noPrescriptions": "Hali retseptlar yo'q",
 			"noPrescriptionsDescription": "Sizda hali retseptlar mavjud emas",
-			"doctor": "Doktor Klaus Xayss",
 			"diagnosisTitle": "Tashxis",
 			"diagnosisDesc": "Qabulga yozuv muvaffaqiyatli bekor qilindi",
 			"medicine": "Paratsetamol",
@@ -1540,11 +1598,50 @@
 					"diagnosis": "Diagnostikani kiriting"
 				}
 			}
+		},
+		"myDoctors": {
+			"no-doctors": "Shifokorlar topilmadi",
+			"no-doctors-description": "Hozircha sizning shifokorlaringiz yo'q yoki qidiruv natijasiga mos keluvchi shifokorlar topilmadi"
+		},
+		"myDocuments": {
+			"documentName": "Hujjat nomi",
+			"enter_document_name": "Hujjat nomini kiriting",
+			"addDocument": "Hujjat qo'shish",
+			"onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
+			"title": "Mening hujjatlarim",
+			"add": "Qo'shish",
+			"reset": "Tozalash",
+			"document": "Hujjat",
+			"documentName_column": "Hujjat nomi",
+			"documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
+			"documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+			"fileAccepted": "Fayl muvaffaqiyatli olindi.",
+			"fileError": "Fayl olishda xatolik yuz berdi.",
+			"documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
+			"doctorNotFound": "Shifokor topilmadi",
+			"confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
+			"confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
+		},
+		"messages": {
+			"conversations": "Suhbatlar",
+			"searchPlaceholder": "Xabarlarni qidirish...",
+			"noConversations": "Hali suhbatlar yo'q",
+			"typeMessage": "Xabar yozing...",
+			"all": "Barchasi",
+			"unread": "O'qilmaganlar",
+			"send": "Yuborish",
+			"no_conversations": "Suhbatlar mavjud emas"
+		},
+		"visits": {
+			"title": "Tashriflar",
+			"noVisits": "Hali tashriflar yo'q",
+			"noVisitsDescription": "Sizda hali tashriflar tarixi yo'q"
 		}
 	},
 	"creditCards": {
 		"manageCards": "To'lov kartalaringizni boshqaring",
 		"topUp": "To'ldirish",
+		"insufficientFunds": "Mablag' yetarli emas",
 		"onlineConsultation": "Onlayn konsultatsiya",
 		"cardNumberCopied": "Karta raqami nusxalandi!",
 		"addNewCard": "Yangi karta qo'shish",
@@ -1580,6 +1677,7 @@
 		"errors": {
 			"insuranceNumberRequired": "Sug'urta raqami kiritilishi shart",
 			"cardNameRequired": "Karta nomi kiritilishi shart",
+			"cardNumberRequired": "Karta raqami kiritilishi shart",
 			"cardNumberInvalid": "Karta raqami noto'g'ri",
 			"expiryDateInvalid": "Yaroqlilik muddati noto'g'ri",
 			"mfoRequired": "MFO kiritilishi shart",
@@ -1659,89 +1757,8 @@
 			"initiated": "To'lov muvaffaqiyatli boshlandi"
 		}
 	},
-	"company-registration": {
-		"title": "Kompaniyani ro‘yxatdan o‘tkazish",
-		"companyType": {
-			"label": "Kompaniya turini tanlang",
-			"placeholder": "Kompaniya turini tanlang",
-			"clinics": "Klinikalar",
-			"pharmacies": "Dorixonalar"
-		},
-		"companyName": {
-			"label": "Kompaniya ",
-			"placeholder": "Kompaniya nomi"
-		},
-		"heading": {
-			"label": "Sarlavha / Shior",
-			"placeholder": "Sarlavha / Shior yozing"
-		},
-		"website": {
-			"label": "Veb-sayt manzili",
-			"placeholder": "example.com"
-		},
-		"officeAddress": {
-			"label": "Ofis manzili",
-			"placeholder": "Ofis manzilini yozing "
-		},
-		"businessHours": {
-			"title": "Ish vaqti",
-			"from": "Dan",
-			"to": "Gacha",
-			"error": "Ochilish vaqti yopilish vaqtidan oldin bo‘lishi kerak"
-		},
-		"phoneNumber": {
-			"label": "Telefon raqami"
-		},
-		"email": {
-			"label": "Elektron pochtani kiriting",
-			"description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
-		},
-		"legalInfo": {
-			"title": "Yuridik ma’lumotlar",
-			"inn": "INN (Soliq identifikatsiya raqami)",
-			"ogrn": "OGRN (Davlat ro‘yxatidan o‘tish raqami)",
-			"legalName": "Yuridik nomi",
-			"placeholderLegalName": "e.g., ООО \"Companya nomi\"",
-			"placeholderINN": "NNNNXXXXXXXXCC",
-			"placeholderOGRN": "1147847423899"
-		},
-		"button": {
-			"UploadCer": "Sertifikatlarni yuklash",
-			"UploadLogo": "Logotip yuklash"
-		},
-		"description": {
-			"label": "Tavsif",
-			"placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma’lumot bering"
-		},
-		"terms": {
-			"agreeStart": "Shaxsiy ma’lumotlarni ",
-			"agreeFinish": "qayta ishlatishga roziman"
-		},
-		"actions": {
-			"submit": "Kompaniya profilini yaratish",
-			"submitting": "Yaratilmoqda..."
-		},
-		"messages": {
-			"success": "Kompaniya profili muvaffaqiyatli yaratildi!",
-			"error": "Kompaniya profilini yaratib bo‘lmadi. Iltimos, qayta urinib ko‘ring"
-		},
-		"error": {
-			"companyTypeRequired": "Kompaniya turi majburiy",
-			"companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo‘lishi kerak",
-			"headingOptional": "Sarlavha",
-			"websiteInvalid": "Iltimos, to‘g‘ri URL kiriting",
-			"officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo‘lishi kerak",
-			"phoneInvalid": "Telefon raqam noto‘g‘ri",
-			"emailInvalid": "Iltimos, to‘g‘ri email manzil kiriting",
-			"innMin": "INN kamida 10 ta raqamdan iborat bo‘lishi kerak",
-			"innMax": "INN 12 ta raqamdan oshmasligi kerak",
-			"ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo‘lishi kerak",
-			"legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo‘lishi kerak",
-			"descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo‘lishi kerak",
-			"acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
-		}
-	},
 	"auth": {
+		"success": "Muvaffaqiyatli",
 		"modal": {
 			"description": "Iltimos, onlayn konsultatsiya olish uchun tizimga kiring yoki ro'yxatdan o'ting",
 			"login": "Kirish"
@@ -1820,95 +1837,231 @@
 			"require_otp": "Tasdiqlash kodi talab qilinadi",
 			"otp_min_length": "Tasdiqlash kodi kamida 4 ta belgidan iborat bo'lishi kerak"
 		},
+		"changePassword": {
+			"changePassword": "Parolni o'zgartirish",
+			"cancel": "Bekor qilish",
+			"submit": "Yuborish",
+			"saving": "Saqlanmoqda...",
+			"sending": "Yuborilmoqda...",
+			"hide": "Yashirish",
+			"show": "Ko'rsatish",
+			"resend": "Qayta yuborish",
+			"expired": "Muddati tugagan",
+			"strong": "Kuchli",
+			"good": "Yaxshi",
+			"fair": "O'rtacha",
+			"weak": "Zaif",
+			"veryWeak": "Juda zaif",
+			"strength": "Kuchlilik",
+			"matches": "mos keladi",
+			"doesNotMatch": "mos kelmaydi",
+			"newPassword": "Yangi parol",
+			"confirmPassword": "Yangi parolni tasdiqlash",
+			"verificationOTP": "Tasdiqlash OTPsi",
+			"generateOTP": "OTP olish",
+			"otpSent": "OTP yuborildi",
+			"otpInstructions": "6 raqamli OTP sizning ro'yxatdan o'tgan emailingizga yuboriladi. 2 daqiqa amal qiladi.",
+			"expiresIn": "Muddati tugashi",
+			"validation": {
+				"passwordRequired": "Parol talab qilinadi",
+				"passwordMinLength": "Parol kamida {{min}} belgidan iborat bo'lishi kerak",
+				"passwordUppercase": "Parol kamida bitta katta harfni o'z ichiga olishi kerak",
+				"passwordLowercase": "Parol kamida bitta kichik harfni o'z ichiga olishi kerak",
+				"passwordNumber": "Parol kamida bitta raqamni o'z ichiga olishi kerak",
+				"passwordSpecialChar": "Parol kamida bitta maxsus belgini o'z ichiga olishi kerak",
+				"confirmPasswordRequired": "Iltimos, parolni tasdiqlang",
+				"passwordsMatch": "Parollar mos kelishi kerak",
+				"passwordsDontMatch": "Parollar mos kelmaydi",
+				"otpRequired": "OTP talab qilinadi",
+				"otpLength": "OTP {{length}} raqamdan iborat bo'lishi kerak"
+			},
+			"messages": {
+				"passwordChanged": "Parol muvaffaqiyatli o'zgartirildi!",
+				"otpGenerated": "Sizning OTPingiz: {{otp}} (2 daqiqa amal qiladi)",
+				"otpExpired": "OTP muddati tugadi. Iltimos, yangisini oling.",
+				"failedToChange": "Parolni o'zgartirish muvaffaqiyatsiz. Iltimos, qayta urinib ko'ring.",
+				"passwordsMatch": "Parollar mos keladi",
+				"passwordsDoNotMatch": "Parollar mos kelmaydi"
+			},
+			"dialog": {
+				"title": "Parolni o'zgartirish",
+				"description": "Parolingizni yangilang. OTP sizning ro'yxatdan o'tgan emailingizga yuboriladi."
+			}
+		},
 		"validators": {
 			"requiredPhone": "Telefon raqam kiritilmagan.",
 			"requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
-		}
-	},
-	"contacts-page": {
-		"breadcrumb": {
-			"home": "Bosh sahifa",
-			"contacts": "Aloqa"
 		},
-		"title": "Aloqa",
-		"support-center": {
-			"title": "Aloqa markazi",
-			"description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
-		},
-		"info": {
-			"address": {
-				"title": "Manzil",
-				"value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+		"company-registration": {
+			"title": "Kompaniyani ro'yxatdan o'tkazish",
+			"companyType": {
+				"label": "Kompaniya turini tanlang",
+				"placeholder": "Kompaniya turini tanlang",
+				"clinics": "Klinikalar",
+				"pharmacies": "Dorixonalar"
 			},
-			"phone": {
-				"title": "Telefon raqam"
+			"companyName": {
+				"label": "Kompaniya",
+				"placeholder": "Kompaniya nomi"
+			},
+			"heading": {
+				"label": "Sarlavha / Shior",
+				"placeholder": "Sarlavha / Shior yozing"
+			},
+			"website": {
+				"label": "Veb-sayt manzili",
+				"placeholder": "example.com"
+			},
+			"officeAddress": {
+				"label": "Ofis manzili",
+				"placeholder": "Ofis manzilini yozing"
+			},
+			"businessHours": {
+				"title": "Ish vaqti",
+				"from": "Dan",
+				"to": "Gacha",
+				"error": "Ochilish vaqti yopilish vaqtidan oldin bo'lishi kerak"
+			},
+			"phoneNumber": {
+				"label": "Telefon raqami"
 			},
 			"email": {
-				"title": "Elektron pochta"
+				"label": "Elektron pochtani kiriting",
+				"description": "Elektron pochta bildirishnomalar va aloqa uchun ishlatiladi"
 			},
-			"working-hours": {
-				"title": "Ish vaqti",
-				"value": "Dushanba-Juma, 09:00-18:00"
+			"legalInfo": {
+				"title": "Yuridik ma'lumotlar",
+				"inn": "INN (Soliq identifikatsiya raqami)",
+				"ogrn": "OGRN (Davlat ro'yxatidan o'tish raqami)",
+				"legalName": "Yuridik nomi",
+				"placeholderLegalName": "e.g., ООО \"Kompaniya nomi\"",
+				"placeholderINN": "NNNNXXXXXXXXCC",
+				"placeholderOGRN": "1147847423899"
 			},
-			"company": {
-				"title": "\"TeleDoctor\" MChJ haqida ma'lumot",
-				"account": "Hisob raqam: 20208 000 0 05400719 001",
-				"bank": "Bank: \"Milliy bank\" Olmazor filiali",
-				"mfo-inn": "MFO: 00876 INN: 308561903",
-				"oked": "OKED: 86900"
+			"button": {
+				"UploadCer": "Sertifikatlarni yuklash",
+				"UploadLogo": "Logotip yuklash"
+			},
+			"description": {
+				"label": "Tavsif",
+				"placeholder": "Kompaniyangiz, mahsulotlaringiz va xizmatlaringiz haqida qisqacha ma'lumot bering"
+			},
+			"terms": {
+				"agreeStart": "Shaxsiy ma'lumotlarni ",
+				"agreeFinish": "qayta ishlatishga roziman"
+			},
+			"actions": {
+				"submit": "Kompaniya profilini yaratish",
+				"submitting": "Yaratilmoqda..."
+			},
+			"messages": {
+				"success": "Kompaniya profili muvaffaqiyatli yaratildi!",
+				"error": "Kompaniya profilini yaratib bo'lmadi. Iltimos, qayta urinib ko'ring"
+			},
+			"error": {
+				"companyTypeRequired": "Kompaniya turi majburiy",
+				"companyNameMin": "Kompaniya nomi kamida 2 ta belgidan iborat bo'lishi kerak",
+				"headingOptional": "Sarlavha",
+				"websiteInvalid": "Iltimos, to'g'ri URL kiriting",
+				"officeAddressMin": "Ofis manzili kamida 5 ta belgidan iborat bo'lishi kerak",
+				"phoneInvalid": "Telefon raqam noto'g'ri",
+				"emailInvalid": "Iltimos, to'g'ri email manzil kiriting",
+				"innMin": "INN kamida 10 ta raqamdan iborat bo'lishi kerak",
+				"innMax": "INN 12 ta raqamdan oshmasligi kerak",
+				"ogrnMin": "OGRN kamida 13 ta raqamdan iborat bo'lishi kerak",
+				"legalNameMin": "Yuridik nom kamida 2 ta belgidan iborat bo'lishi kerak",
+				"descriptionMin": "Tavsif kamida 20 ta belgidan iborat bo'lishi kerak",
+				"acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
+			}
+		},
+		"contacts-page": {
+			"breadcrumb": {
+				"home": "Bosh sahifa",
+				"contacts": "Aloqa"
+			},
+			"title": "Aloqa",
+			"support-center": {
+				"title": "Aloqa markazi",
+				"description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
+			},
+			"info": {
+				"address": {
+					"title": "Manzil",
+					"value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+				},
+				"phone": {
+					"title": "Telefon raqam"
+				},
+				"email": {
+					"title": "Elektron pochta"
+				},
+				"working-hours": {
+					"title": "Ish vaqti",
+					"value": "Dushanba-Juma, 09:00-18:00"
+				},
+				"company": {
+					"title": "\"UNITX\" MChJ haqida ma'lumot",
+					"account": "Hisob raqam: 20208 000 0 05400719 001",
+					"bank": "Bank: \"Milliy bank\" Olmazor filiali",
+					"mfo-inn": "MFO: 00876 INN: 308561903",
+					"oked": "OKED: 86900"
+				}
+			}
+		},
+		"errors": {
+			"browser-check-support": {
+				"browser_not_support_media": "Browser bu media usullarini qo'llab-quvvatlamaydi.",
+				"browser_not_support_getUserMedia": "Browser getUserMedia API ni qo'llab-quvvatlamaydi.",
+				"no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
+				"no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
+				"permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
+				"camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
+				"cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
+				"failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
+				"cannot_send_message": "Xabarni yubib bo'lmadi.",
+				"failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
+				"failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
+				"failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
+			},
+			"notFound": {
+				"title": "Sahifa topilmadi",
+				"description": "Siz qidirayotgan sahifa mavjud emas.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"something_went_wrong": "Nimadir noto'g'ri ketdi",
+			"unauthorized": {
+				"title": "Ruxsat berilmagan",
+				"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"maintenance": {
+				"title": "Texnik xizmat ko'rsatish rejimida",
+				"description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
+				"learnMore": "Batafsil ma'lumot olish"
+			},
+			"general": {
+				"title": "Xatolik yuz berdi",
+				"description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"forbidden": {
+				"title": "Ta'qiqlangan",
+				"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+				"goBack": "Orqaga",
+				"backToHome": "Bosh sahifaga"
+			},
+			"coming_soon": {
+				"title": "Tez orada",
+				"description": "Bu xususiyat tez orada mavjud bo'ladi.",
+				"stay-tuned": "Yangiliklardan xabardor bo'ling",
+				"goBack": "Orqaga"
 			}
 		}
 	},
-	"errors": {
-		"browser-check-support":{
-			"browser_not_support_media": "Browser bu media usullarini qo‘llab-quvvatlamaydi.",
-			"browser_not_support_getUserMedia": "Browser getUserMedia API ni qo‘llab-quvvatlamaydi.",
-			"no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
-			"no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
-			"permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
-			"camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
-			"cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
-			"failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
-			"cannot_send_message": "Xabarni yubib bo'lmadi.",
-			"failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
-			"failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
-			"failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
-		},
-		"notFound": {
-			"title": "Sahifa topilmadi",
-			"description": "Siz qidirayotgan sahifa mavjud emas.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
-		},
-		"something_went_wrong": "Nimadir noto'g'ri ketdi",
-		"unauthorized": {
-			"title": "Ruxsat berilmagan",
-			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
-		},
-		"maintenance": {
-			"title": "Texnik xizmat ko'rsatish rejimida",
-			"description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
-			"learnMore": "Batafsil ma'lumot olish"
-		},
-		"general":{
-			"title": "Xatolik yuz berdi",
-			"description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
-		},
-		"forbidden": {
-			"title": "Ta'qiqlangan",
-			"description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
-			"goBack": "Orqaga",
-			"backToHome": "Bosh sahifaga"
-		},
-		"coming_soon": {
-			"title": "Tez orada",
-			"description": "Bu xususiyat tez orada mavjud bo'ladi.",
-			"stay-tuned": "Yangiliklardan xabardor bo'ling",
-			"goBack": "Orqaga"
-		}
+	"validation":{
+		"required":"To'ldirilishi shart"
 	}
 }

@@ -15,7 +15,7 @@ export default function Carousels({
 	specialists,
 	isLoading,
 	navPosition = "sides",
-	onClick = () => {},
+	onClick,
 }: {
 	specialists: Array<ISpecialities>;
 	isLoading: boolean;
@@ -29,7 +29,7 @@ export default function Carousels({
 		return (
 			<div className="relative">
 				<div className="flex gap-2 md:gap-4 overflow-hidden">
-					{[...Array(9)].map((_, idx) => (
+					{[...Array(10)].map((_, idx) => (
 						<div
 							key={idx}
 							className="w-[120px] h-[120px] rounded-3xl bg-gray-200 animate-pulse"
@@ -64,13 +64,12 @@ export default function Carousels({
 						>
 							<Card
 								onClick={() => {
-									if (onClick) {
+									if (onClick && typeof onClick === "function") {
 										onClick(specialty.code);
 									} else {
-										navigate({
-											pathname: "/specialists",
-											search: `?profession=${specialty.code}`,
-										});
+										navigate(
+											`/specialists?profession=${encodeURIComponent(specialty.code)}`,
+										);
 									}
 								}}
 								className="w-[120px] h-[125px] rounded-xl border border-gray-100 hover:drop-shadow-[0_1px_9px_hsla(0,0%,0%,0.05)] bg-background transition-all duration-300 cursor-pointer group py-4 dark:border-gray-600"

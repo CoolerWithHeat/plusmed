@@ -11,4 +11,5 @@ export enum StatusCodeEnum {
 	successfully_edited = "successfully_edited",
 	successfully_found = "successfully_found",
 	ready_to_call_success = "ready_to_call_success",
+	code_has_been_expired = "CODE_HAS_EXPIRED",
 }

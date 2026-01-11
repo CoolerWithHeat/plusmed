@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { H3 } from "@/components/typography";
 import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
 import { SpecialitiesAPI } from "@/services/specialities";
@@ -9,6 +10,7 @@ const { useGetTopSpecialities } = new SpecialitiesAPI();
 
 const SymptomsCarousel = () => {
 	const { t } = useTranslation();
+	const navigate = useNavigate();
 
 	const { data: specialists, isLoading } = useGetTopSpecialities({
 		platform: ClientFetcherEnum.web,
@@ -23,6 +25,9 @@ const SymptomsCarousel = () => {
 				<Carousels
 					specialists={specialists?.data as Array<ISpecialities>}
 					isLoading={isLoading}
+					onClick={(specialtyCode) => {
+						navigate(`/specialists?profession=${specialtyCode}`);
+					}}
 				/>
 			</div>
 		</section>

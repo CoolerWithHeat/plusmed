@@ -3,6 +3,8 @@
  * Based on the existing prescription implementation
  */
 
+import type { IPrescription } from "./patient";
+
 // ============================================================================
 // Base Types
 // ============================================================================
@@ -37,6 +39,8 @@ export interface DrugPrescription {
 	number_of_take_times: number;
 	/** Periodicity of intake: 1 for every day, otherwise interval in days */
 	take_periodicity: number;
+	/** Mark drug as deleted (for edit operations) */
+	deleted?: boolean | null;
 }
 
 /**
@@ -77,32 +81,6 @@ export interface EditPrescriptionRequest {
 	appointmentPrescriptionId: number;
 	/** Single drug prescription or array of drug prescriptions */
 	drugPrescriptions: DrugPrescription | DrugPrescription[];
-}
-
-// ============================================================================
-// Response Types (from API)
-// ============================================================================
-
-/**
- * Complete prescription information as returned from the API
- */
-export interface IPrescription {
-	/** Unique identifier for the prescription */
-	id: number;
-	/** Treatment plan or diagnosis */
-	plan: string;
-	/** Name of the patient */
-	patientName: string;
-	/** Name of the doctor */
-	doctorName: string;
-	/** Date when the prescription was created */
-	createdDate: string;
-	/** Array of drug prescriptions */
-	patientDrugPrescriptions?: DrugPrescription[];
-	/** ID of the patient (optional) */
-	patientId?: number;
-	/** ID of the related appointment (optional) */
-	appointmentId?: number | null;
 }
 
 /**

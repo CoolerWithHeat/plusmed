@@ -17,7 +17,7 @@ export default function CarouselComponent({
 				opts={{
 					align: "start",
 					loop: true,
-					slidesToScroll: 2,
+					slidesToScroll: 1,
 				}}
 			>
 				{children}

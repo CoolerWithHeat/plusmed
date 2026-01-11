@@ -7,8 +7,8 @@ export function groupMessagesByDate(messages: MessageType[]) {
 			new Date(a.createdDate).getTime() - new Date(b.createdDate).getTime(),
 	);
 
+	const today = formatDateLocal(new Date());
 	const grouped: Record<string, MessageType[]> = {};
-
 	sorted.forEach((msg) => {
 		const date = formatDateLocal(msg.createdDate);
 
@@ -20,7 +20,7 @@ export function groupMessagesByDate(messages: MessageType[]) {
 	});
 
 	return Object.entries(grouped).map(([date, content]) => ({
-		date,
+		date: date === today ? "today" : date,
 		content,
 	}));
 }

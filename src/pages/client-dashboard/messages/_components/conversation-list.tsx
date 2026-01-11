@@ -162,9 +162,6 @@ export function ConversationList({
 							isActive={activeId === String(conversation.id)}
 							onClick={() => onSelect?.(conversation)}
 							isOnline={conversation?.isOnline ?? false}
-							lastSeen={
-								conversation?.lastSeen ? new Date(conversation.lastSeen) : undefined
-							}
 							isPinned={false}
 							isMuted={false}
 							typing={false}

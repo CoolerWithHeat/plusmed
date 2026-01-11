@@ -1,84 +1,145 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { EmptyPlaceholder } from "@/components/empty-placeholder";
+import { capitalize } from "@/utils/capitalize-word";
+import { Button } from "@/components";
+import PrescriptionDetailsDialog from "./prescription-details-dialog";
+import { Pencil, Trash2 } from "lucide-react";
 import type { IPrescription } from "@/types/_authenticated/patient";
 
 interface PrescriptionCardProps {
 	prescription: IPrescription;
+	onEdit?: (prescription: IPrescription) => void;
+	onDelete?: (id: number) => void;
+	patientName?: string;
 }
 
 export default function PrescriptionCard({
 	prescription,
+	onDelete,
+	onEdit,
+	patientName,
 }: PrescriptionCardProps) {
 	const { t } = useTranslation();
+	const [open, setOpen] = useState(false);
+
+	const drugs = prescription.patientDrugPrescriptions ?? [];
+	const firstDrug = drugs[0];
+	const hasMoreDrugs = drugs.length > 1;
 
 	return (
-		<div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 space-y-3">
-			<h3 className="text-base font-semibold text-gray-900 dark:text-white">
-				{`Dr. ${prescription.doctorName || t("common.unknown-doctor")}`}
-			</h3>
-
-			{/* Diagnosis */}
-			<div className="space-y-1">
-				<p className="text-sm font-semibold text-primary">
-					{t("dashboard.prescriptions.diagnosisTitle")}
-				</p>
-				<p className="text-xs text-gray-500 dark:text-gray-400">
-					{prescription.plan || t("common.no-additional-notes")}
-				</p>
-			</div>
-
-			{/* Medications */}
-			{prescription.patientDrugPrescriptions &&
-				prescription.patientDrugPrescriptions.length > 0 && (
-					<div className="space-y-2 border-t border-gray-100 dark:border-gray-700 pt-2">
-						{prescription.patientDrugPrescriptions.map((drug, idx) => (
-							<div
-								key={idx}
-								className="space-y-2 border-t border-gray-100 dark:border-gray-700 pt-2"
+		<>
+			<div className="relative bg-gray-50 dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-xl p-4 flex flex-col h-full">
+				{/* Header section */}
+				<div className="flex-1">
+					{onEdit && onDelete && (
+						<div className="absolute top-3 right-3 flex flex-col gap-1 opacity-70 hover:opacity-100">
+							<Button
+								size="icon"
+								variant="ghost"
+								onClick={() => onEdit?.(prescription)}
 							>
-								{/* Drug Name */}
-								<p className="font-semibold text-gray-900 dark:text-white">
-									{drug.drugName}
-								</p>
+								<Pencil className="w-4 h-4" />
+							</Button>
+							<Button
+								size="icon"
+								variant="ghost"
+								className="text-red-500 hover:text-red-600"
+								onClick={() => onDelete?.(prescription.id)}
+							>
+								<Trash2 className="w-4 h-4" />
+							</Button>
+						</div>
+					)}
 
-								{/* Drug Details */}
-								<div className="space-y-1 text-sm">
-									{drug.dosage && (
-										<div className="flex justify-between">
-											<span className="text-gray-600 dark:text-gray-400">
-												{t("dashboard.prescriptions.quantity")}:
-											</span>
-											<span className="text-gray-900 dark:text-white">{drug.dosage}</span>
-										</div>
-									)}
-									{drug.duration && (
-										<div className="flex justify-between">
-											<span className="text-gray-600 dark:text-gray-400">
-												{t("dashboard.prescriptions.refills")}:
-											</span>
-											<span className="text-gray-900 dark:text-white">
-												{drug.duration}
-											</span>
-										</div>
-									)}
+					<div className="pr-10">
+						<h3
+							className="text-base font-semibold text-gray-900 dark:text-white truncate"
+							title={
+								prescription.doctorName
+									? `Dr. ${prescription.doctorName}`
+									: "No doctor name"
+							}
+						>
+							{`Dr. ${prescription.doctorName || "-"}`}
+						</h3>
+
+						{patientName && (
+							<h5 className="text-base font-semibold text-gray-600 dark:text-white truncate">
+								{capitalize(patientName)}
+							</h5>
+						)}
+
+						<div className="space-y-1 mt-2">
+							<p className="text-sm font-semibold text-primary">
+								{capitalize(prescription.plan)}
+							</p>
+							<p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2">
+								{prescription.additional_notes || "-"}
+							</p>
+						</div>
+					</div>
+
+					{/* Content section - Takes remaining space */}
+					<div className="mt-3">
+						{firstDrug ? (
+							<div className="space-y-3 border-t-2 pt-3">
+								<p className="font-semibold">{firstDrug.drug_name}</p>
+								<div className="grid grid-cols-2 text-sm gap-y-1">
+									<span>{t("dashboard.prescriptions.duration")}:</span>
+									<span className="font-semibold">
+										{firstDrug.course_duration} {t("dashboard.prescriptions.days")}
+									</span>
+									<span>{t("dashboard.prescriptions.date")}:</span>
+									<span className="font-semibold">{firstDrug.start_date}</span>
+									<span>{t("dashboard.prescriptions.times-per-day")}:</span>
+									<span className="font-semibold">{firstDrug.number_of_take_times}</span>
 								</div>
-
-								{/* Regime/Frequency */}
-								{drug.frequency && (
-									<div className="space-y-1">
-										<p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-											{t("dashboard.prescriptions.regime")}
-										</p>
-										<div className="text-sm text-gray-600 dark:text-gray-400 space-y-0.5">
-											{drug.frequency.split(",").map((time, timeIdx) => (
-												<p key={timeIdx}>{time.trim()}</p>
-											))}
-										</div>
+								<div>
+									<p className="text-sm font-medium">
+										{t("dashboard.prescriptions.regime")}
+									</p>
+									<div className="text-sm font-semibold">
+										{firstDrug.take_times.map((t, i) => (
+											<p key={i}>
+												{t.take_time} — {t.drug_dose}
+												{t.dose_unit}
+											</p>
+										))}
 									</div>
-								)}
+								</div>
 							</div>
-						))}
+						) : (
+							<div className="border-t-2 pt-3 flex items-center justify-center h-[100px]">
+								<EmptyPlaceholder className="border-none bg-transparent p-0 h-auto">
+									<EmptyPlaceholder.Description className="text-sm text-center">
+										{t("dashboard.prescriptions.no-medications-desc")}
+									</EmptyPlaceholder.Description>
+								</EmptyPlaceholder>
+							</div>
+						)}
+					</div>
+				</div>
+
+				{/* Footer - Show more button */}
+				{hasMoreDrugs && (
+					<div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
+						<Button
+							variant="ghost"
+							className="w-full bg-muted hover:bg-gray-300 rounded-lg"
+							onClick={() => setOpen(true)}
+						>
+							{t("common.show-more")}
+						</Button>
 					</div>
 				)}
-		</div>
+			</div>
+
+			<PrescriptionDetailsDialog
+				open={open}
+				onClose={() => setOpen(false)}
+				prescription={prescription}
+			/>
+		</>
 	);
 }
