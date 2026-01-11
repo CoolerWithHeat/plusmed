@@ -2,6 +2,8 @@ import { CalendarX } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { RatePagination } from "@/components/ui/rate-pagination";
@@ -11,179 +13,267 @@ import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
+import RescheduleAppointmentModal from "../appointments/_components/reschedule-appointment-modal";
 import DoctorCarousel from "./_components/leader-doctors-section";
 import { PatientAppointmentCard } from "./_components/patient-appointment-card";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
-	new DoctorsAPI();
-const { useGetPatientAppointment } = new AppointmentApi();
+  new DoctorsAPI();
+const { useGetPatientAppointment, useCancelAppointment } = new AppointmentApi();
 
 export const PatientGeneral = () => {
-	const { t } = useTranslation();
-	const navigate = useNavigate();
-	const { page } = usePagination();
-	const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { page } = usePagination();
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [appointmentToReschedule, setAppointmentToReschedule] = useState<
+    any | null
+  >(null);
+  const [isRescheduleModalOpen, setIsRescheduleModalOpen] = useState(false);
+  const [appointmentToCancel, setAppointmentToCancel] = useState<any | null>(
+    null
+  );
+  const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false);
+  const [isCancelling, setIsCancelling] = useState(false);
 
-	const pageSize = 4;
+  const pageSize = 4;
 
-	const {
-		data: favoriteDoctors,
-		isLoading: isLoadingFavorites,
-		isFetched: isFavoritesFetched,
-	} = useFetchFavouriteDoctors();
+  const {
+    data: favoriteDoctors,
+    isLoading: isLoadingFavorites,
+    isFetched: isFavoritesFetched,
+  } = useFetchFavouriteDoctors();
 
-	const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
-		useFetchLeaders(10, 1, true);
+  const { data: leaderDoctorsData, isLoading: isLoadingLeaders } =
+    useFetchLeaders(10, 1, true);
 
-	const hasFavoriteDoctors =
-		isFavoritesFetched &&
-		Array.isArray(favoriteDoctors) &&
-		favoriteDoctors.length > 0;
+  const hasFavoriteDoctors =
+    isFavoritesFetched &&
+    Array.isArray(favoriteDoctors) &&
+    favoriteDoctors.length > 0;
 
-	const leaderDoctors: Doctor[] =
-		leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
-			? leaderDoctorsData.object
-			: [];
+  const leaderDoctors: Doctor[] =
+    leaderDoctorsData?.object && Array.isArray(leaderDoctorsData.object)
+      ? leaderDoctorsData.object
+      : [];
 
-	const displayDoctors: Doctor[] = hasFavoriteDoctors
-		? favoriteDoctors
-		: leaderDoctors;
-	const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
+  const displayDoctors: Doctor[] = hasFavoriteDoctors
+    ? favoriteDoctors
+    : leaderDoctors;
+  const isDoctorsLoading = isLoadingFavorites || isLoadingLeaders;
 
-	const { data: myDoctors } = useGetMyDoctors();
+  const { data: myDoctors } = useGetMyDoctors();
 
-	const {
-		data,
-		mutateAsync,
-		isPending: isLoadingData,
-	} = useGetPatientAppointment();
+  const {
+    data,
+    mutateAsync,
+    isPending: isLoadingData,
+  } = useGetPatientAppointment();
 
-	useEffect(() => {
-		const formattedDate = formatToYYYYMMDD(selectedDate);
-		mutateAsync({
-			page: String(page),
-			size: String(pageSize),
-			status: formattedDate,
-		});
-	}, [selectedDate, page, pageSize, mutateAsync]);
+  const { mutateAsync: cancelAppointment } = useCancelAppointment();
 
-	const appointments = useMemo(() => {
-		if (!data?.appointmentResponses) return [];
-		return data.appointmentResponses;
-	}, [data]);
+  useEffect(() => {
+    const formattedDate = formatToYYYYMMDD(selectedDate);
+    mutateAsync({
+      page: String(page),
+      size: String(pageSize),
+      status: formattedDate,
+    });
+  }, [selectedDate, page, pageSize, mutateAsync]);
 
-	const totalCount = data?.totalSize || 0;
-	const totalPages = data?.totalPages || 1;
+  const appointments = useMemo(() => {
+    if (!data?.appointmentResponses) return [];
+    return data.appointmentResponses;
+  }, [data]);
 
-	// Only show loading skeleton on initial load, not on page changes
-	const showLoadingSkeleton = !data && isLoadingData;
+  const totalCount = data?.totalSize || 0;
+  const totalPages = data?.totalPages || 1;
 
-	return (
-		<>
-			<div className="space-y-4">
-				<h2 className="text-xl font-semibold font-montserrat">
-					{t("navigationLinks.appointment")}
-				</h2>
-				<div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
-					{/* Calendar on the left */}
-					<div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
-						<Calendar
-							mode="single"
-							selected={selectedDate}
-							disabled={{ before: new Date() }}
-							onSelect={(date) => {
-								if (date) {
-									setSelectedDate(date);
-								}
-							}}
-							className="rounded-xl border border-gray-200 dark:border-gray-600 shadow-sm p-3 inline-block"
-						/>
-					</div>
+  // Only show loading skeleton on initial load, not on page changes
+  const showLoadingSkeleton = !data && isLoadingData;
 
-					{/* Appointments on the right */}
-					<div className="flex-1 w-full">
-						<div className="mb-4 flex items-center justify-between">
-							<div>
-								<h3 className="text-lg font-semibold font-montserrat">
-									{t("dashboard.general.appointments")}
-								</h3>
-								<p className="text-sm text-muted-foreground mt-1">
-									{selectedDate.toLocaleDateString(undefined, {
-										year: "numeric",
-										month: "long",
-										day: "numeric",
-									})}
-								</p>
-							</div>
-							<Button
-								onClick={() => navigate("/dashboard/appointments")}
-								variant="outline"
-								className="!bg-transparent text-primary font-semibold text-sm hover:text-red-600"
-							>
-								{t("dashboard.general.view_all", "View All")}
-							</Button>
-						</div>
+  const handleCancelAppointment = (appointment: any) => {
+    setAppointmentToCancel(appointment);
+    setIsCancelDialogOpen(true);
+  };
 
-						{showLoadingSkeleton ? (
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-								{[...Array(pageSize)].map((_, idx) => (
-									<div key={idx} className="space-y-3">
-										<Skeleton className="h-56 w-full rounded-xl" />
-									</div>
-								))}
-							</div>
-						) : appointments.length > 0 ? (
-							<>
-								<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
-									{appointments.map((appointment: any) => (
-										<PatientAppointmentCard
-											key={appointment.appointmentId}
-											appointment={appointment}
-											onReschedule={() => {}}
-											onCancel={() => {}}
-										/>
-									))}
-								</div>
-								{totalPages > 1 && <RatePagination total={totalCount} />}
-							</>
-						) : (
-							<div className="flex flex-col items-center justify-center py-12 text-center">
-								<CalendarX className="w-12 h-12 text-muted-foreground mb-3" />
-								<h4 className="text-lg font-semibold mb-2">
-									{t("dashboard.general.no_appointments")}
-								</h4>
-								<p className="text-sm text-muted-foreground">
-									{t("dashboard.general.no_appointments_for_date")}
-								</p>
-							</div>
-						)}
-					</div>
-				</div>
-			</div>
+  const confirmCancelAppointment = async () => {
+    if (!appointmentToCancel) return;
 
-			{myDoctors?.data?.length > 0 && (
-				<div className="space-y-4">
-					<h2 className="text-xl font-semibold font-montserrat">
-						{t("dashboard.general.doctors")}
-					</h2>
-					<DoctorCarousel
-						doctors={myDoctors?.data}
-						isLoading={isDoctorsLoading}
-						onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
-					/>
-				</div>
-			)}
+    try {
+      setIsCancelling(true);
+      await cancelAppointment(appointmentToCancel.appointmentId);
+      toast.success(
+        t(
+          "dashboard.appointments.delete_success",
+          "Appointment cancelled successfully"
+        )
+      );
 
-			<div className="space-y-4">
-				<h2 className="text-xl font-semibold font-montserrat">
-					{t("dashboard.general.leader_doctors")}
-				</h2>
-				<DoctorCarousel
-					doctors={displayDoctors}
-					isLoading={isDoctorsLoading}
-					onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
-				/>
-			</div>
-		</>
-	);
+      // Close dialog and refresh appointments
+      setIsCancelDialogOpen(false);
+      setAppointmentToCancel(null);
+      mutateAsync({
+        page: String(page),
+        size: String(pageSize),
+        status: formatToYYYYMMDD(selectedDate),
+      });
+    } catch (error) {
+      console.error("Error cancelling appointment:", error);
+      toast.error(
+        t("dashboard.appointments.delete_error", "Failed to cancel appointment")
+      );
+    } finally {
+      setIsCancelling(false);
+    }
+  };
+
+  return (
+    <>
+      <RescheduleAppointmentModal
+        appointment={appointmentToReschedule}
+        open={isRescheduleModalOpen}
+        onClose={() => {
+          setIsRescheduleModalOpen(false);
+          setAppointmentToReschedule(null);
+        }}
+        onSuccess={() => {
+          mutateAsync({
+            page: String(page),
+            size: String(pageSize),
+            status: formatToYYYYMMDD(selectedDate),
+          });
+        }}
+      />
+
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold font-montserrat">
+          {t("navigationLinks.appointment")}
+        </h2>
+        <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
+          {/* Calendar on the left */}
+          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
+            <Calendar
+              mode="single"
+              selected={selectedDate}
+              disabled={{ before: new Date() }}
+              onSelect={(date) => {
+                if (date) {
+                  setSelectedDate(date);
+                }
+              }}
+              className="rounded-xl border border-gray-200 dark:border-gray-600 shadow-sm p-3 inline-block"
+            />
+          </div>
+
+          {/* Appointments on the right */}
+          <div className="flex-1 w-full">
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-semibold font-montserrat">
+                  {t("dashboard.general.appointments")}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {selectedDate.toLocaleDateString(undefined, {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </p>
+              </div>
+              <Button
+                onClick={() => navigate("/dashboard/appointments")}
+                variant="outline"
+                className="!bg-transparent text-primary font-semibold text-sm hover:text-red-600"
+              >
+                {t("dashboard.general.view_all", "View All")}
+              </Button>
+            </div>
+
+            {showLoadingSkeleton ? (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {[...Array(pageSize)].map((_, idx) => (
+                  <div key={idx} className="space-y-3">
+                    <Skeleton className="h-56 w-full rounded-xl" />
+                  </div>
+                ))}
+              </div>
+            ) : appointments.length > 0 ? (
+              <>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-4">
+                  {appointments.map((appointment: any) => (
+                    <PatientAppointmentCard
+                      key={appointment.appointmentId}
+                      appointment={appointment}
+                      onReschedule={() => {
+                        setAppointmentToReschedule(appointment);
+                        setIsRescheduleModalOpen(true);
+                      }}
+                      onCancel={() => handleCancelAppointment(appointment)}
+                    />
+                  ))}
+                </div>
+                {totalPages > 1 && <RatePagination total={totalCount} />}
+              </>
+            ) : (
+              <div className="flex flex-col items-center justify-center py-12 text-center">
+                <CalendarX className="w-12 h-12 text-muted-foreground mb-3" />
+                <h4 className="text-lg font-semibold mb-2">
+                  {t("dashboard.general.no_appointments")}
+                </h4>
+                <p className="text-sm text-muted-foreground">
+                  {t("dashboard.general.no_appointments_for_date")}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {myDoctors?.data?.length > 0 && (
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold font-montserrat">
+            {t("dashboard.general.doctors")}
+          </h2>
+          <DoctorCarousel
+            doctors={myDoctors?.data}
+            isLoading={isDoctorsLoading}
+            onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
+          />
+        </div>
+      )}
+
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold font-montserrat">
+          {t("dashboard.general.leader_doctors")}
+        </h2>
+        <DoctorCarousel
+          doctors={displayDoctors}
+          isLoading={isDoctorsLoading}
+          onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
+        />
+      </div>
+
+      <ConfirmDialog
+        open={isCancelDialogOpen}
+        onOpenChange={setIsCancelDialogOpen}
+        title={t(
+          "dashboard.appointments.cancel_appointment_title",
+          "Cancel Appointment"
+        )}
+        desc={t(
+          "dashboard.appointments.cancel_appointment_description",
+          "Are you sure you want to cancel this appointment? This action cannot be undone."
+        )}
+        cancelBtnText={t("common.cancel", "Cancel")}
+        confirmText={t(
+          "dashboard.appointments.confirm_cancel",
+          "Yes, Cancel Appointment"
+        )}
+        destructive={true}
+        isLoading={isCancelling}
+        handleConfirm={confirmCancelAppointment}
+      />
+    </>
+  );
 };
