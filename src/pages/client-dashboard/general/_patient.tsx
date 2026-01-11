@@ -153,9 +153,9 @@ export const PatientGeneral = () => {
         <h2 className="text-xl font-semibold font-montserrat">
           {t("navigationLinks.appointment")}
         </h2>
-        <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
+        <div className="flex flex-col-reverse lg:flex-row gap-6 bg-background rounded-2xl p-4 items-start justify-start">
           {/* Calendar on the left */}
-          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
+          <div className="flex h-[300px] lg:w-max w-full justify-center lg:justify-start flex-shrink-0">
             <Calendar
               mode="single"
               selected={selectedDate}
