@@ -5,8 +5,8 @@ import {
   useStompSocket,
   type SocketSubscription,
 } from "@/hooks/socket/use-general-socket";
-import { useMessangerStore } from "@/stores/messanger-store";
 import { useAuthStore } from "@/stores/auth-store";
+import { useMessangerStore } from "@/stores/messanger-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
@@ -45,13 +45,13 @@ export function ChatArea({
 
   const {
     messages: messagesData,
-    setStatus,
     removeMessage,
     replyMessage,
     clearReplyMessage,
     updateMessage,
     setReplyId,
     setMessages,
+    addMessage,
   } = useMessangerStore();
 
   const initials =
@@ -81,7 +81,6 @@ export function ChatArea({
         actionButton: "Delete",
         cancelButton: "Cancel",
       }).then(async () => {
-        // ❗ STOMP GUARD
         if (!client || !client.connected) {
           console.warn("STOMP is not connected");
           return;
@@ -120,11 +119,10 @@ export function ChatArea({
         });
 
         removeMessage(chatId);
-        setStatus("DELETE");
         toast.success("Message deleted");
       });
     },
-    [client, removeMessage, setStatus, confirm],
+    [client, removeMessage, confirm],
   );
 
   const onSendMessage = (message: string) => {
@@ -150,6 +148,21 @@ export function ChatArea({
     });
     clearReplyMessage();
     onReadLastMessage(messagesData);
+    addMessage({
+      chatId: Date.now(),
+      fromUserId: user?.id as number,
+      toUserId: conversationItem.id,
+      message,
+      chatStatus: "SENT",
+      type: conversationItem.type,
+      replyId: replyMessage?.chatId || null,
+      fromFullName: user?.fullName || "",
+      fromProfileImage: user?.profileImageUrl || "",
+      role: user?.role || "",
+      toFullName: conversationItem.name,
+      toProfileImage: conversationItem.profileImageUrl,
+      createdDate: new Date().toISOString(),
+    });
   };
 
   // Keep messagesRef in sync with messagesData
@@ -177,9 +190,8 @@ export function ChatArea({
         body: messageContent,
       });
       updateMessage(readMessage);
-      setStatus("READ");
     },
-    [client, conversationItem?.id, updateMessage, setStatus],
+    [client, conversationItem?.id, updateMessage],
   );
 
   useEffect(() => {

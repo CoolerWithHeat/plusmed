@@ -16,6 +16,7 @@ export interface ConversationItem {
 	isChatActive: boolean;
 	age: number;
 	messages: Array<IMessage>;
+	profileImageUrl: string | null;
 }
 
 type IMessage = {
