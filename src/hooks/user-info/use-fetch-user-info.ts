@@ -3,7 +3,7 @@ import { AuthCheck } from "../../services/auth/check";
 import { TempRegisteredUserStorage } from "../../services/auth/registration/temp-registered-user.storage";
 import { useAuthStore } from "../../stores/auth-store";
 
-const { useGetDoctorProfile, useRegistrationPatient } = new AuthCheck();
+const { useRegistrationPatient } = new AuthCheck();
 const { saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 
 export function useFetchUserInfo() {
