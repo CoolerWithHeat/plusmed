@@ -51,7 +51,6 @@ export function useTimeSlotAvailability({
 	const currentHour = now.getHours();
 	const currentMinute = now.getMinutes();
 
-
 	const timeSlots: TimeSlot[] = (availabilityInfo?.availableTimeSlots || [])
 		.filter((timeSlot: string) => {
 			// Only filter past slots if the selected date is TODAY

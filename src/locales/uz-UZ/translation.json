@@ -1194,11 +1194,11 @@
 		"region": "Hudud",
 		"select-region": "Hududni tanlang",
 		"general": {
-			"view_all":"Barchasini ko'rish",
-			"appointments":"Uchrashuvlar",
-			"no_appointments":"Uchrashuvlar yo'q",
-			"no_appointments_for_date":"Tanlangan sana uchun uchrashuvlar yo'q",
-			"no_appointments_description":"Filtrlarni yoki qidiruv soʻrovini oʻzgartirishga harakat qiling",
+			"view_all": "Barchasini ko'rish",
+			"appointments": "Uchrashuvlar",
+			"no_appointments": "Uchrashuvlar yo'q",
+			"no_appointments_for_date": "Tanlangan sana uchun uchrashuvlar yo'q",
+			"no_appointments_description": "Filtrlarni yoki qidiruv soʻrovini oʻzgartirishga harakat qiling",
 			"hello": "Salom",
 			"height": "Bo‘y",
 			"weight": "Vazn",
@@ -2073,7 +2073,7 @@
 			}
 		}
 	},
-	"validation":{
-		"required":"To'ldirilishi shart"
+	"validation": {
+		"required": "To'ldirilishi shart"
 	}
 }

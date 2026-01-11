@@ -2,6 +2,8 @@ import { CalendarX } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { RatePagination } from "@/components/ui/rate-pagination";
@@ -11,18 +13,28 @@ import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
+import RescheduleAppointmentModal from "../appointments/_components/reschedule-appointment-modal";
 import DoctorCarousel from "./_components/leader-doctors-section";
 import { PatientAppointmentCard } from "./_components/patient-appointment-card";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
   new DoctorsAPI();
-const { useGetPatientAppointment } = new AppointmentApi();
+const { useGetPatientAppointment, useCancelAppointment } = new AppointmentApi();
 
 export const PatientGeneral = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [appointmentToReschedule, setAppointmentToReschedule] = useState<
+    any | null
+  >(null);
+  const [isRescheduleModalOpen, setIsRescheduleModalOpen] = useState(false);
+  const [appointmentToCancel, setAppointmentToCancel] = useState<any | null>(
+    null
+  );
+  const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false);
+  const [isCancelling, setIsCancelling] = useState(false);
 
   const pageSize = 4;
 
@@ -58,6 +70,8 @@ export const PatientGeneral = () => {
     isPending: isLoadingData,
   } = useGetPatientAppointment();
 
+  const { mutateAsync: cancelAppointment } = useCancelAppointment();
+
   useEffect(() => {
     const formattedDate = formatToYYYYMMDD(selectedDate);
     mutateAsync({
@@ -78,8 +92,60 @@ export const PatientGeneral = () => {
   // Only show loading skeleton on initial load, not on page changes
   const showLoadingSkeleton = !data && isLoadingData;
 
+  const handleCancelAppointment = (appointment: any) => {
+    setAppointmentToCancel(appointment);
+    setIsCancelDialogOpen(true);
+  };
+
+  const confirmCancelAppointment = async () => {
+    if (!appointmentToCancel) return;
+
+    try {
+      setIsCancelling(true);
+      await cancelAppointment(appointmentToCancel.appointmentId);
+      toast.success(
+        t(
+          "dashboard.appointments.delete_success",
+          "Appointment cancelled successfully"
+        )
+      );
+
+      // Close dialog and refresh appointments
+      setIsCancelDialogOpen(false);
+      setAppointmentToCancel(null);
+      mutateAsync({
+        page: String(page),
+        size: String(pageSize),
+        status: formatToYYYYMMDD(selectedDate),
+      });
+    } catch (error) {
+      console.error("Error cancelling appointment:", error);
+      toast.error(
+        t("dashboard.appointments.delete_error", "Failed to cancel appointment")
+      );
+    } finally {
+      setIsCancelling(false);
+    }
+  };
+
   return (
     <>
+      <RescheduleAppointmentModal
+        appointment={appointmentToReschedule}
+        open={isRescheduleModalOpen}
+        onClose={() => {
+          setIsRescheduleModalOpen(false);
+          setAppointmentToReschedule(null);
+        }}
+        onSuccess={() => {
+          mutateAsync({
+            page: String(page),
+            size: String(pageSize),
+            status: formatToYYYYMMDD(selectedDate),
+          });
+        }}
+      />
+
       <div className="space-y-4">
         <h2 className="text-xl font-semibold font-montserrat">
           {t("navigationLinks.appointment")}
@@ -139,6 +205,11 @@ export const PatientGeneral = () => {
                     <PatientAppointmentCard
                       key={appointment.appointmentId}
                       appointment={appointment}
+                      onReschedule={() => {
+                        setAppointmentToReschedule(appointment);
+                        setIsRescheduleModalOpen(true);
+                      }}
+                      onCancel={() => handleCancelAppointment(appointment)}
                     />
                   ))}
                 </div>
@@ -182,6 +253,27 @@ export const PatientGeneral = () => {
           onClick={(id: number) => navigate(`/dashboard/doctors/${id}`)}
         />
       </div>
+
+      <ConfirmDialog
+        open={isCancelDialogOpen}
+        onOpenChange={setIsCancelDialogOpen}
+        title={t(
+          "dashboard.appointments.cancel_appointment_title",
+          "Cancel Appointment"
+        )}
+        desc={t(
+          "dashboard.appointments.cancel_appointment_description",
+          "Are you sure you want to cancel this appointment? This action cannot be undone."
+        )}
+        cancelBtnText={t("common.cancel", "Cancel")}
+        confirmText={t(
+          "dashboard.appointments.confirm_cancel",
+          "Yes, Cancel Appointment"
+        )}
+        destructive={true}
+        isLoading={isCancelling}
+        handleConfirm={confirmCancelAppointment}
+      />
     </>
   );
 };

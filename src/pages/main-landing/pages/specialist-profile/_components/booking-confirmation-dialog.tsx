@@ -105,7 +105,7 @@ export default function BookingConfirmationDialog({
 
 	const isNextDisabled =
 		currentStep === "select-specialty" && !selectedSpecialtyId;
-	
+
 	const renderSelectSpecialtyStep = () => (
 		<div className="px-5 pb-4">
 			<h4 className="text-base font-semibold font-montserrat text-[#000D24] mb-3">

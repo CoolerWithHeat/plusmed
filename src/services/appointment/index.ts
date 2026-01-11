@@ -16,7 +16,11 @@ export interface IAppointmentFilterParams {
 }
 
 export class AppointmentApi {
-	public static async getPatientsAppointment(params: IAppointmentParams) {
+	// TODO: Add response type information
+
+	public static async getPatientsAppointment(
+		params: IAppointmentParams,
+	): Promise<any> {
 		let url = "/patient/total-appointment-list";
 		if (params.status) {
 			url = `/patient/appointment-list/${params.status}`;
@@ -79,7 +83,6 @@ export class AppointmentApi {
 		});
 	}
 
-	// Cancel appointment (patient)
 	public static async cancelAppointment(appointmentId: number) {
 		const response = await apiConfig.delete(
 			`/patient/appointment/${appointmentId}`,
@@ -87,7 +90,6 @@ export class AppointmentApi {
 		return response.data;
 	}
 
-	// Leave feedback (patient)
 	public static async leaveFeedback(params: {
 		appointmentId: number;
 		rating: number;
@@ -100,7 +102,6 @@ export class AppointmentApi {
 		return response.data;
 	}
 
-	// Reschedule appointment (patient)
 	public static async rescheduleAppointment(params: {
 		appointmentId: number;
 		doctorId: number;
@@ -114,7 +115,6 @@ export class AppointmentApi {
 		return response.data;
 	}
 
-	// Hook for cancel appointment
 	public useCancelAppointment() {
 		return useMutation({
 			mutationKey: ["cancel-appointment"],
@@ -122,8 +122,6 @@ export class AppointmentApi {
 				AppointmentApi.cancelAppointment(appointmentId),
 		});
 	}
-
-	// Hook for leave feedback
 	public useLeaveFeedback() {
 		return useMutation({
 			mutationKey: ["leave-feedback"],

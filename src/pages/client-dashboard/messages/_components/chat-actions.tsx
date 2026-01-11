@@ -55,7 +55,6 @@ export const ChatActions = ({
 	const confirm = useConfirm();
 
 	const handleActionClick = (actionLabel: string) => {
-		// Handle action logic here
 		if (actionLabel === "spam") {
 			confirm({
 				title: t("dashboard.messages.spam"),

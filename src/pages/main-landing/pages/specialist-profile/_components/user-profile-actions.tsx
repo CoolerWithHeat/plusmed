@@ -31,7 +31,7 @@ export default function UserProfileActions({
 		auth: { isAuthenticated },
 	} = useAuthStore();
 	const [showAuthModal, setShowAuthModal] = useState(false);
-	
+
 	const handleShare = () => {
 		const fullUrl = `${window.location.origin}${location.pathname}${location.search}`;
 		copyToClipboard(fullUrl, "landing-parts.doctor-profile.link-copied");

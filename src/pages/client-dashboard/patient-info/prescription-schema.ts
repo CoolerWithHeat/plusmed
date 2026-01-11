@@ -79,21 +79,32 @@ export type PrescriptionFormData = z.infer<
 export const frequencyHelpers = {
 	fromNumber: (num: number | undefined): FrequencyType => {
 		switch (num) {
-			case 1: return "1x";
-			case 2: return "2x";
-			case 3: return "3x";
-			case 4: return "4x";
-			case 5: return "5x";
-			default: return "1x";
+			case 1:
+				return "1x";
+			case 2:
+				return "2x";
+			case 3:
+				return "3x";
+			case 4:
+				return "4x";
+			case 5:
+				return "5x";
+			default:
+				return "1x";
 		}
 	},
 	toNumber: (freq: FrequencyType): number => {
 		switch (freq) {
-			case "1x": return 1;
-			case "2x": return 2;
-			case "3x": return 3;
-			case "4x": return 4;
-			case "5x": return 5;
+			case "1x":
+				return 1;
+			case "2x":
+				return 2;
+			case "3x":
+				return 3;
+			case "4x":
+				return 4;
+			case "5x":
+				return 5;
 		}
 	},
 };
@@ -105,10 +116,9 @@ export const unitHelpers = {
 };
 
 export const normalizeUnit = (unit?: string): "mg" | "ml" | undefined => {
-  if (unit === "mg" || unit === "ml") return unit;
-  return undefined;
+	if (unit === "mg" || unit === "ml") return unit;
+	return undefined;
 };
-
 
 // Optional: Create a default values object for form initialization
 export const defaultPrescriptionValues: PrescriptionFormData = {
