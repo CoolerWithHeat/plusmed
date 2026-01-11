@@ -241,8 +241,8 @@ export default function MessagesPage() {
             conversationItem={selectedChat}
             isOpenChatList={isOpenChatList}
             setOpenChatList={() => setOpenChatList((p) => !p)}
-            isLoading={messageLoading} // 使用实际的loading状态
-            isSocketConnected={isConnected} // 传递socket连接状态
+            isLoading={messageLoading}
+            isSocketConnected={isConnected}
           />
         ) : (
           <div className="flex h-full items-center justify-center text-muted-foreground">
