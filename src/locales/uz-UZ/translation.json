@@ -989,8 +989,8 @@
 			"all-specialists": "Barcha mutaxassislar",
 			"profession": "Kasb",
 			"profession-selector": "Kasb turini tanlang",
-			"no-doctors-search": "Qidiruv mezoningizga mos keladigan shifokor topilmadi.",
-			"no-doctors-search-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
+			"no-doctors": "Qidiruv mezoningizga mos keladigan shifokor topilmadi.",
+			"no-doctors-description": "Turli xil kalit so'zlardan foydalanishga harakat qiling yoki qidiruvingizni tozalang",
 			"search-doctor": "Shifokor qidirish"
 		},
 		"pharmacies": {
@@ -1234,8 +1234,35 @@
 			"unknown": "Noma'lum",
 			"reason": "Sabab",
 			"reschedule": "Qayta rejalashtirish",
+			"timeSlot": "Vaqt oralig'i",
+			"status": "Holat",
+			"appointmentType": "Qabul turi",
+			"appointmentId": "Qabul ID",
+			"patientName": "Bemor ismi",
+			"date": "Sana",
 			"createdDate": "Yaratilgan sana",
-			"cancel-appointment": "Uchrashuvni bekor qilish"
+			"callCount": "Qo'ng'iroqlar soni",
+			"statuses": {
+				"PENDING": "Kutilmoqda",
+				"REJECTED": "Rad etilgan",
+				"APPROVED": "Tasdiqlangan",
+				"CANCELED": "Bekor qilingan",
+				"CANCELLED": "Bekor qilingan",
+				"COMPLETE": "Tugallangan",
+				"COMPLETED": "Tugallangan",
+				"END_CALL": "Qo'ng'iroq tugadi",
+				"MISSED": "O'tkazib yuborilgan",
+				"EXPIRED": "Muddati o'tgan",
+				"WAITING": "Kutish",
+				"IN_PROGRESS": "Jarayonda"
+			},
+			"types": {
+				"ONLINE": "Onlayn",
+				"OFFLINE": "Oflayn",
+				"HOME_VISIT": "Uyga tashrif"
+			},
+			"cancel-appointment": "Qabulni Bekor Qilish",
+			"cancelledBy": "Kim tomonidan bekor qilingan"
 		},
 		"linkedDevices": {
 			"all": {
@@ -1633,7 +1660,10 @@
 			"conversations": "Suhbatlar",
 			"searchPlaceholder": "Xabarlarni qidirish...",
 			"noConversations": "Hali suhbatlar yo'q",
-			"selectConversation": "Suhbatni tanlang",
+			"selectConversation":"Suhbatni tanlang",
+			"no_messages_yet":"Hali xabar yo'q",
+			"no_unread_messages":"O'qilmagan xabarlar yo'q",
+			"start_conversation":"Xabar yuborish orqali suhbatni boshlang",
 			"typeMessage": "Xabar yozing...",
 			"all": "Barchasi",
 			"unread": "O'qilmaganlar",

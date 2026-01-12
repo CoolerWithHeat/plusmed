@@ -2,6 +2,7 @@ import { AxiosError } from "axios";
 import { CalendarX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import PageWrapper from "@/components/common/page-wrapper";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -23,6 +24,7 @@ const { useGetFilteredAppointmentsInfinite } = new AppointmentApi();
 
 export default function AppointmentsPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const location = window.location;
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [selectedAppointment, setSelectedAppointment] =
@@ -111,12 +113,10 @@ export default function AppointmentsPage() {
         ),
       );
 
-      // Close dialog and refresh appointments
       setIsCancelDialogOpen(false);
       setAppointmentToCancel(null);
       refetch();
     } catch (error) {
-      console.error("Error cancelling appointment:", error);
       toast.error(
         t(
           "dashboard.appointments.delete_error",
@@ -192,6 +192,11 @@ export default function AppointmentsPage() {
                   }}
                   onReschedule={() => rescheduleAppointment(appointment)}
                   onCancel={() => handleCancelAppointment(appointment)}
+                  onChat={() =>
+                    navigate(
+                      `/dashboard/messages?doctorId=${appointment.doctorId}`,
+                    )
+                  }
                 />
               </div>
             ))

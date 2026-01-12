@@ -47,10 +47,10 @@ export async function handleVerifyOtpSubmitUtil(
 		if (res.statusName === "user_logged_in") {
 			setAuthToken(res?.data?.token as string);
 			setAccessToken(res?.data?.token as string);
-			const tempRegistredUser = new TempRegisteredUserStorage().tempRegisteredUser;
+			const tempRegisteredUser = new TempRegisteredUserStorage().tempRegisteredUser;
 			saveUserInfo({
 				...res?.data,
-				role: !tempRegistredUser?.isPatient ? "doctor" : "patient",
+				role: !tempRegisteredUser?.isPatient ? "doctor" : "patient",
 			});
 			clear();
 			toast.success(res.message || "Successfully login!");
