@@ -22,10 +22,31 @@ const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
 const { useGetPatientAppointment, useCancelAppointment } = new AppointmentApi();
 
 export const PatientGeneral = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { page } = usePagination();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+
+  const formatDate = (date: Date) => {
+    const language = i18n.language;
+
+    if (language === "uz-UZ") {
+      const months = [
+        "Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun",
+        "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"
+      ];
+      const day = date.getDate();
+      const month = months[date.getMonth()];
+      const year = date.getFullYear();
+      return `${day}-${month}, ${year}`;
+    }
+
+    return date.toLocaleDateString(language, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
   const [appointmentToReschedule, setAppointmentToReschedule] = useState<
     any | null
   >(null);
@@ -185,11 +206,7 @@ export const PatientGeneral = () => {
                   {t("dashboard.general.appointments")}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {selectedDate.toLocaleDateString(undefined, {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                  {formatDate(selectedDate)}
                 </p>
               </div>
               <Button
