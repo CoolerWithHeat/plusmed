@@ -45,6 +45,9 @@ export function useStompSocket() {
 	useEffect(() => {
 		if (!token) return;
 
+
+				console.log('socket url salom', import.meta.env.VITE_SOCKET_URL);
+
 		const client = new Client({
 			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
 				transports: ['websocket', 'xhr-streaming', 'xhr-polling']
@@ -102,7 +105,6 @@ brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
 				setConnected(false);
 				activeSubscriptions.current.clear();
 
-				// Agar token yo'q bo'lsa yoki auth failed bo'lsa, reconnect qilma
 				if (closeEvent.code === 4001 || closeEvent.code === 4002) {
 					console.error("Authentication failed, stopping reconnection attempts");
 					client.deactivate();
@@ -226,6 +228,9 @@ export function useSocket(): UseSocketReturn {
 		if (socketRef.current?.active) {
 			socketRef.current.deactivate();
 		}
+
+		console.log('socket url salom', import.meta.env.VITE_SOCKET_URL);
+		
 
 		const stompClient = new Client({
 			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
