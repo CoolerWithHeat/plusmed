@@ -8,7 +8,7 @@ import { useMessangerStore } from "@/stores/messanger-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
@@ -29,17 +29,16 @@ export default function ChatArea({
   conversationItem,
   isOpenChatList,
   setOpenChatList,
-  isLoading: propLoading, // Prop loading
-  isSocketConnected, // Socket connection status
+  isLoading,
+  isSocketConnected,
 }: ChatAreaProps) {
   const dateRef = useRef<Record<string, HTMLDivElement | null>>({});
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
   const messagesRef = useRef<MessageType[]>([]);
-  const [isLoading, setIsLoading] = useState(true); // Local loading state
   const { t } = useTranslation();
   const confirm = useConfirm();
-  const { socket, isConnected: socketConnected } = useSocket(); // useSocket hook
+  const { socket, isConnected: socketConnected } = useSocket();
   const {
     auth: { user },
   } = useAuthStore();
@@ -57,18 +56,6 @@ export default function ChatArea({
   const isConnected =
     isSocketConnected !== undefined ? isSocketConnected : socketConnected;
   const client = socket;
-
-  // Initial loading holati
-  useEffect(() => {
-    if (propLoading !== undefined) {
-      setIsLoading(propLoading);
-    } else {
-      const timer = setTimeout(() => {
-        setIsLoading(false);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [propLoading]);
 
   useEffect(() => {
     if (!isConnected) {
@@ -433,15 +420,6 @@ export default function ChatArea({
           )}
         </div>
         <ChatActions conversationItem={conversationItem} />
-      </div>
-
-      <div className="px-4 py-1 bg-green-50 border-b border-green-200 dark:bg-green-900 dark:border-green-800">
-        <div className="flex items-center justify-center gap-2">
-          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-          <span className="text-xs text-green-700 dark:text-green-200">
-            Connected
-          </span>
-        </div>
       </div>
 
       <div className="flex-1 overflow-y-auto" ref={bottomRef}>
