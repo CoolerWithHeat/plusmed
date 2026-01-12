@@ -15,6 +15,7 @@ interface PatientAppointmentCardProps {
   onReschedule: () => void;
   onCancel: () => void;
   onClick?: () => void;
+  onChat?: () => void;
 }
 
 export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
@@ -23,6 +24,7 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
   onCancel,
   onReschedule,
   onClick,
+  onChat,
 }) => {
   const { t } = useTranslation();
   return (
@@ -30,7 +32,7 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
       onClick={onClick}
       className={cn(
         "border border-gray-200 rounded-2xl p-4 flex flex-col h-full transition-all cursor-pointer bg-white",
-        className,
+        className
       )}
     >
       <div className="flex items-center gap-4 pb-4 border-b border-gray-200">
@@ -72,39 +74,43 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
           <button
             onClick={(e) => {
               e.stopPropagation();
+              onChat?.();
             }}
             type="button"
             className="w-14 h-14 rounded-full bg-[rgba(233,13,51,0.1)] flex items-center justify-center hover:bg-[rgba(233,13,51,0.2)] transition-colors"
-            aria-label="More options"
+            aria-label="Chat with doctor"
           >
             <MessageCircleMore className="w-5 h-5 text-destructive" />
           </button>
         </div>
       </div>
+      {(appointment.status === AppointmentStatus.PENDING ||
+        appointment.status === AppointmentStatus.APPROVED ||
+        appointment.status === AppointmentStatus.UPCOMING ||
+        appointment.status === AppointmentStatus.WAITING) && (
+        <div className="flex gap-3 mt-4">
+          <Button
+            onClick={(e) => {
+              e.stopPropagation();
+              onCancel();
+            }}
+            variant="outline"
+            className="flex-1 border-red-600 capitalize text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-xl h-11"
+          >
+            {t("dashboard.make-appointment.cancel-appointment")}
+          </Button>
 
-      {/* Action Buttons */}
-      <div className="flex gap-3 mt-4">
-        <Button
-          onClick={(e) => {
-            e.stopPropagation();
-            onCancel();
-          }}
-          variant="outline"
-          className="flex-1 border-red-600 capitalize text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-xl h-11"
-        >
-          {t("dashboard.make-appointment.cancel-appointment")}
-        </Button>
-
-        <Button
-          onClick={(e) => {
-            e.stopPropagation();
-            onReschedule();
-          }}
-          className="flex-1 bg-red-600 capitalize text-sm hover:bg-red-700 text-white rounded-xl h-11"
-        >
-          {t("dashboard.make-appointment.reschedule")}
-        </Button>
-      </div>
+          <Button
+            onClick={(e) => {
+              e.stopPropagation();
+              onReschedule();
+            }}
+            className="flex-1 bg-red-600 capitalize text-sm hover:bg-red-700 text-white rounded-xl h-11"
+          >
+            {t("dashboard.make-appointment.reschedule")}
+          </Button>
+        </div>
+      )}
     </Card>
   );
 };
