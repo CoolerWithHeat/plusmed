@@ -12,15 +12,20 @@ import { DoctorsAPI } from "@/services/doctors";
 import { useAuthStore } from "@/stores/auth-store";
 import type { Doctor } from "@/types/doctor";
 import LeaderDoctorsSection from "./_components/leader-doctors-section";
+import { AuthService } from "@/services/auth/log-in";
 
 const { useFetchLeaders } = new DoctorsAPI();
 const availabilityService = new DoctorAvailabilityService();
-const { useGetDoctorProfile } = new AuthCheck();
+const { useGetDoctorProfile,  } = new AuthCheck();
+const { getLoggedInUser } = new AuthService();
+
+
 
 export const DoctorGeneral = () => {
 	const {
 		auth: { user, setUser },
 	} = useAuthStore();
+	const loggedUser = getLoggedInUser();
 
 	const { t } = useTranslation();
 	const navigate = useNavigate();
@@ -32,10 +37,11 @@ export const DoctorGeneral = () => {
 		if (doctorInfo) {
 			setUser({
 				...user,
-				id: doctorInfo.data.id,
+				id: doctorInfo.data.id || loggedUser?.id,
 			});
 		}
 	}, [doctorInfo]);
+	
 
 	const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 
