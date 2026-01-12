@@ -1,8 +1,3 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { toast } from "sonner";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components";
 import PageWrapper from "@/components/common/page-wrapper";
 import { Button } from "@/components/ui/button";
@@ -19,17 +14,23 @@ import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-reg
 import { useAuthStore } from "@/stores/auth-store";
 import { handleVerifyOtpSubmitUtil } from "@/utils/auth";
 import { setAuthToken } from "@/utils/token-service";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { type IOtpValidationSchema, verifyOtpSchema } from "./otp/schema";
 
 const { useVerifyOtp, useResetOtp } = new VerifyOtpService();
-const { clear, saveUserInfo } = new TempRegisteredUserStorage();
+const { clear, saveUserInfo, getUserInfo } = new TempRegisteredUserStorage();
 
 const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const {
-		auth: { setAccessToken },
+		auth: { setAccessToken, user },
 	} = useAuthStore();
+	const loginedUser = getUserInfo();
 
 	const { timeLeft, isExpired, restart } = useVerifycationExpired(150);
 
@@ -46,7 +47,7 @@ const VerfyOtp = () => {
 		localStorage.getItem("tempRegistredUser") &&
 		JSON.parse(localStorage.getItem("tempRegistredUser") as string);
 
-	const mobileNumber = tempRegisterData?.mobilePhoneNumber;
+	const mobileNumber = tempRegisterData?.mobilePhoneNumber || loginedUser?.mobileNumber || user?.mobileNumber;
 
 	async function onVerifyOtpSubmit(values: IOtpValidationSchema) {
 		await handleVerifyOtpSubmitUtil(values, {
@@ -71,11 +72,14 @@ const VerfyOtp = () => {
 					onError: (error) => {
 						console.log(error);
 					},
+					onSuccess: () => {
+						restart();
+						toast.success(t("auth.verfy_otp.code_resent"));
+					}
 				},
 			);
 
-			restart();
-			toast.success(t("auth.verfy_otp.code_resent"));
+
 		} catch {
 			toast.error(t("auth.verfy_otp.resend_failed"));
 		}
