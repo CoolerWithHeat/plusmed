@@ -64,7 +64,7 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
           <img
             className="w-12 h-12 rounded-full object-cover border"
             src={appointment.doctorImage || "/api/placeholder/48/48"}
-            alt={appointment.doctorName || "Doctor"}
+            alt={appointment.doctorName?.slice(0, 1) || "D"}
           />
         </div>
         <div className="flex-1 min-w-0">

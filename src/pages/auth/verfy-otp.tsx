@@ -28,7 +28,7 @@ const VerfyOtp = () => {
 	const navigate = useNavigate();
 	const { t } = useTranslation();
 	const {
-		auth: { setAccessToken, user },
+		auth: { setAccessToken, user, setUser },
 	} = useAuthStore();
 	const loginedUser = getUserInfo();
 
@@ -58,6 +58,7 @@ const VerfyOtp = () => {
 			setAccessToken,
 			saveUserInfo,
 			clear,
+			setUser
 		});
 	}
 
