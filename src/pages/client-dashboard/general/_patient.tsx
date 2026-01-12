@@ -52,7 +52,7 @@ export const PatientGeneral = () => {
   >(null);
   const [isRescheduleModalOpen, setIsRescheduleModalOpen] = useState(false);
   const [appointmentToCancel, setAppointmentToCancel] = useState<any | null>(
-    null,
+    null
   );
   const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
@@ -132,8 +132,8 @@ export const PatientGeneral = () => {
       toast.success(
         t(
           "dashboard.appointments.delete_success",
-          "Appointment cancelled successfully",
-        ),
+          "Appointment cancelled successfully"
+        )
       );
 
       // Close dialog and refresh appointments
@@ -150,10 +150,7 @@ export const PatientGeneral = () => {
         error
       );
       toast.error(
-        t(
-          "dashboard.appointments.delete_error",
-          "Failed to cancel appointment",
-        ),
+        t("dashboard.appointments.delete_error", "Failed to cancel appointment")
       );
     } finally {
       setIsCancelling(false);
@@ -238,6 +235,11 @@ export const PatientGeneral = () => {
                         setIsRescheduleModalOpen(true);
                       }}
                       onCancel={() => handleCancelAppointment(appointment)}
+                      onChat={() =>
+                        navigate(
+                          `/dashboard/messages?doctorId=${appointment.doctorId}`
+                        )
+                      }
                     />
                   ))}
                 </div>
@@ -287,16 +289,16 @@ export const PatientGeneral = () => {
         onOpenChange={setIsCancelDialogOpen}
         title={t(
           "dashboard.appointments.cancel_appointment_title",
-          "Cancel Appointment",
+          "Cancel Appointment"
         )}
         desc={t(
           "dashboard.appointments.cancel_appointment_description",
-          "Are you sure you want to cancel this appointment? This action cannot be undone.",
+          "Are you sure you want to cancel this appointment? This action cannot be undone."
         )}
         cancelBtnText={t("common.cancel", "Cancel")}
         confirmText={t(
           "dashboard.appointments.confirm_cancel",
-          "Yes, Cancel Appointment",
+          "Yes, Cancel Appointment"
         )}
         destructive={true}
         isLoading={isCancelling}
