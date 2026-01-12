@@ -1,7 +1,12 @@
 import vector from "@/assets/vector-half.svg";
 import { Button } from "@/components";
 import { H1 } from "@/components/typography";
-import { Dialog, DialogContent, DialogDescription, DialogHeader } from '@/components/ui/dialog';
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+} from "@/components/ui/dialog";
 import {
 	Form,
 	FormControl,
@@ -10,12 +15,22 @@ import {
 	FormLabel,
 	FormMessage,
 } from "@/components/ui/form";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import {
+	InputOTP,
+	InputOTPGroup,
+	InputOTPSlot,
+} from "@/components/ui/input-otp";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { createOtpExpireTime, useVerifycationExpired } from "@/hooks/use-verification-expired";
+import {
+	createOtpExpireTime,
+	useVerifycationExpired,
+} from "@/hooks/use-verification-expired";
 import { cn } from "@/lib/utils";
 import { authSchema, type AuthSchemaType } from "@/pages/auth/login/schema";
-import { verifyOtpSchema, type IOtpValidationSchema } from "@/pages/auth/otp/schema";
+import {
+	verifyOtpSchema,
+	type IOtpValidationSchema,
+} from "@/pages/auth/otp/schema";
 import { AuthService } from "@/services/auth/log-in";
 import { VerifyOtpService } from "@/services/auth/otp";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
@@ -45,7 +60,6 @@ const styles = {
 		"border border-primary rounded-full bg-primary uppercase h-16 font-montserrat px-10 font-medium",
 };
 
-
 const { usePatientLogin, useCheckPhoneNumber, useDoctorLogin } =
 	new AuthService();
 const { useVerifyOtp, useResetOtp } = new VerifyOtpService();
@@ -56,20 +70,17 @@ const Hero = () => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const [open, setOpen] = useState<boolean>(false);
-		const [modalType, setModalType] = useState<"login_modal" | "verify_modal">(
+	const [modalType, setModalType] = useState<"login_modal" | "verify_modal">(
 		"login_modal",
 	);
 
-
-
-		const { timeLeft, isExpired, restart,  } = useVerifycationExpired(150);
-
+	const { timeLeft, isExpired, restart } = useVerifycationExpired(150); // 1.5 minutes
 
 	const {
-		auth: { isAuthenticated,setAccessToken },
+		auth: { isAuthenticated, setAccessToken },
 	} = useAuthStore();
-		const loginSchemaInstance = authSchema(t);
-	
+
+	const loginSchemaInstance = authSchema(t);
 
 	const translations = {
 		title: t("landing-parts.hero.title"),
@@ -78,23 +89,22 @@ const Hero = () => {
 	};
 
 	const loginForm = useForm<AuthSchemaType>({
-			mode: "onSubmit",
-			resolver: zodResolver(loginSchemaInstance),
-		});
-	
-		const verifyOtpForm = useForm<IOtpValidationSchema>({
-			mode: "onSubmit",
-			resolver: zodResolver(verifyOtpSchema(t)),
-		});
+		mode: "onSubmit",
+		resolver: zodResolver(loginSchemaInstance),
+	});
 
-			const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
+	const verifyOtpForm = useForm<IOtpValidationSchema>({
+		mode: "onSubmit",
+		resolver: zodResolver(verifyOtpSchema(t)),
+	});
+
+	const { mutateAsync: patientLoginMutation, isPending } = usePatientLogin();
 	const { mutateAsync: doctorLoginMutation } = useDoctorLogin();
 	const { mutateAsync: checkPhoneNumber, isPending: checkPhoneNumberPending } =
 		useCheckPhoneNumber();
-			const { mutateAsync: resetOtpMutateAsync } = useResetOtp();
+	const { mutateAsync: resetOtpMutateAsync } = useResetOtp();
 
-	const { mutateAsync } = useVerifyOtp();
-
+	const { mutateAsync, isPending: isVerifyOtpPending} = useVerifyOtp();
 
 	function onBookCall() {
 		if (!isAuthenticated) {
@@ -118,7 +128,6 @@ const Hero = () => {
 		}
 	}
 
-
 	const [descriptionStart, descriptionEnd] = t("auth.verfy_otp.text", {
 		returnObjects: true,
 	}) as string[];
@@ -127,10 +136,7 @@ const Hero = () => {
 		localStorage.getItem("tempRegistredUser") &&
 		JSON.parse(localStorage.getItem("tempRegistredUser") as string);
 
-
-		const mobileNumber = tempRegisterData?.mobilePhoneNumber;
-
-
+	const mobileNumber = tempRegisterData?.mobilePhoneNumber;
 
 	async function onLoginSubmit(values: AuthSchemaType) {
 		await handleLoginSubmitUtil(values, {
@@ -144,21 +150,19 @@ const Hero = () => {
 		});
 	}
 
-		function onVerifyOtpSubmit(values: IOtpValidationSchema) {
-			handleVerifyOtpSubmitUtil(values, {
-				mutateAsync,
-				mobileNumber,
-				navigate,
-				setAuthToken,
-				setAccessToken,
-				saveUserInfo,
-				clear,
-			});
-		}
-	
+	function onVerifyOtpSubmit(values: IOtpValidationSchema) {
+		handleVerifyOtpSubmitUtil(values, {
+			mutateAsync,
+			mobileNumber,
+			navigate,
+			setAuthToken,
+			setAccessToken,
+			saveUserInfo,
+			clear,
+		});
+	}
+
 	const isLoading = checkPhoneNumberPending || isPending;
-
-
 
 	return (
 		<AuthModalProvider>
@@ -203,123 +207,127 @@ const Hero = () => {
 				</div>
 			</div>
 			<Dialog open={open} onOpenChange={() => setOpen(false)}>
-			{modalType === "login_modal" && (
-				<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-background">
-					<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
-						<DialogDescription className="text-center text-gray-600 text-base leading-relaxed">
-							{t("auth.modal.description")}
-						</DialogDescription>
-					</DialogHeader>
-					<div className="px-8 pb-8 space-y-4">
-						<Form {...loginForm}>
-							<form
-								onSubmit={loginForm.handleSubmit(onLoginSubmit)}
-								className="space-y-2"
-							>
-								<FormField
-									name="mobileNumber"
-									control={loginForm.control}
-									render={({ field }) => (
-										<FormItem>
-											<FormLabel className="font-sans font-semibold text-foreground">
-												{t("auth.login.inputPhone")}
-											</FormLabel>
-											<FormControl>
-												<PhoneInput
-													variant="outline"
+				{modalType === "login_modal" && (
+					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-background">
+						<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
+							<DialogDescription className="text-center text-gray-600 text-base leading-relaxed">
+								{t("auth.modal.description")}
+							</DialogDescription>
+						</DialogHeader>
+						<div className="px-8 pb-8 space-y-4">
+							<Form {...loginForm}>
+								<form
+									onSubmit={loginForm.handleSubmit(onLoginSubmit)}
+									className="space-y-2"
+								>
+									<FormField
+										name="mobileNumber"
+										control={loginForm.control}
+										render={({ field }) => (
+											<FormItem>
+												<FormLabel className="font-sans font-semibold text-foreground">
+													{t("auth.login.inputPhone")}
+												</FormLabel>
+												<FormControl>
+													<PhoneInput
+														variant="outline"
+														value={field.value}
+														onChange={field.onChange}
+													/>
+												</FormControl>
+												<FormMessage />
+											</FormItem>
+										)}
+									/>
+									<Button
+										type="submit"
+										size={"xl"}
+										className="w-full rounded-xl text-base font-semibold  !mt-6 "
+										disabled={isLoading}
+										isLoading={isLoading}
+									>
+										{t("auth.login.loginButton")}
+									</Button>
+								</form>
+							</Form>
+						</div>
+					</DialogContent>
+				)}
+				{modalType === "verify_modal" && (
+					<DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-background">
+						<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
+							<DialogDescription className="text-center text-gray-600 text-base leading-relaxed space-y-2">
+								<h3 className="text-xl font-semibold leading-6">
+									{t("auth.verfy_otp.title")}
+								</h3>
+								<p className="text-xs font-medium text-foreground">
+									{descriptionStart}{" "}
+									<span className="text-primary">
+										{mobileNumber.replace(mobileNumber.slice(0, 9), "***")}
+									</span>{" "}
+									{descriptionEnd}
+								</p>
+							</DialogDescription>
+						</DialogHeader>
+
+						<div className="px-8 pb-8 space-y-4">
+							<Form {...verifyOtpForm}>
+								<form onSubmit={verifyOtpForm.handleSubmit(onVerifyOtpSubmit)}>
+									<FormField
+										control={verifyOtpForm.control}
+										name="otp"
+										render={({ field }) => (
+											<FormItem className="flex flex-col items-center">
+												<InputOTP
+													maxLength={6}
 													value={field.value}
 													onChange={field.onChange}
-												/>
-											</FormControl>
-											<FormMessage />
-										</FormItem>
-									)}
-								/>
-								<Button
-									type="submit"
-									size={"xl"}
-									className="w-full rounded-xl text-base font-semibold  !mt-6 "
-									disabled={isLoading}
-									isLoading={isLoading}
-								>
-									{t("auth.login.loginButton")}
-								</Button>
-							</form>
-						</Form>
-					</div>
-				</DialogContent>
-			)}
-			{modalType === 'verify_modal' && <DialogContent className="sm:max-w-[440px] p-0 gap-0 bg-background">
-					<DialogHeader className="px-8 pt-8 pb-6 space-y-3">
-						<DialogDescription className="text-center text-gray-600 text-base leading-relaxed space-y-2">
-							<h3 className="text-xl font-semibold leading-6">
-								{t("auth.verfy_otp.title")}
-							</h3>
-							<p className="text-xs font-medium text-foreground">
-								{descriptionStart}{" "}
-								<span className="text-primary">
-									{mobileNumber.replace(mobileNumber.slice(0, 9), "***")}
-								</span>{" "}
-								{descriptionEnd}
-							</p>
-						</DialogDescription>
-					</DialogHeader>
+												>
+													<InputOTPGroup className="space-x-1">
+														<InputOTPSlot index={0} className="rounded-md border-l" />
+														<InputOTPSlot index={1} className="rounded-md border-l" />
+														<InputOTPSlot index={2} className="rounded-md border-l" />
+														<InputOTPSlot index={3} className="rounded-md border-l" />
+														<InputOTPSlot index={4} className="rounded-md border-l" />
+														<InputOTPSlot index={5} className="rounded-md border-l" />
+													</InputOTPGroup>
+												</InputOTP>
 
-					<div className="px-8 pb-8 space-y-4">
-						<Form {...verifyOtpForm}>
-							<form onSubmit={verifyOtpForm.handleSubmit(onVerifyOtpSubmit)}>
-								<FormField
-									control={verifyOtpForm.control}
-									name="otp"
-									render={({ field }) => (
-										<FormItem className="flex flex-col items-center">
-											<InputOTP
-												maxLength={6}
-												value={field.value}
-												onChange={field.onChange}
-											>
-												<InputOTPGroup className="space-x-1">
-													<InputOTPSlot index={0} className="rounded-md border-l" />
-													<InputOTPSlot index={1} className="rounded-md border-l" />
-													<InputOTPSlot index={2} className="rounded-md border-l" />
-													<InputOTPSlot index={3} className="rounded-md border-l" />
-													<InputOTPSlot index={4} className="rounded-md border-l" />
-													<InputOTPSlot index={5} className="rounded-md border-l" />
-												</InputOTPGroup>
-											</InputOTP>
-
-											<FormMessage className="text-sm font-medium" />
-										</FormItem>
-									)}
-								/>
-								<p className="text-center text-sm">
-									{t("auth.verfy_otp.expatriateTime")} <strong>{timeLeft}</strong>
-								</p>
-								<div className="space-y-2 !mt-5">
-									<Button
-										size={"xl"}
-										className="w-full rounded-xl text-base font-semibold "
-										disabled={isExpired}
-									>
-										{t("auth.verfy_otp.verify_button")}
-									</Button>
-									{isExpired && (
+												<FormMessage className="text-sm font-medium" />
+											</FormItem>
+										)}
+									/>
+									<p className="text-center text-sm">
+										{t("auth.verfy_otp.expatriateTime")} <strong>{timeLeft}</strong>
+									</p>
+									<div className="space-y-2 !mt-5">
 										<Button
 											size={"xl"}
 											className="w-full rounded-xl text-base font-semibold "
-											variant={"ghost"}
-											onClick={() => onResetOtpSubmit()}
-											type={"button"}
+											disabled={isExpired}
 										>
-											{t("auth.verfy_otp.resend_code")}
+											{t("auth.verfy_otp.verify_button")}
 										</Button>
-									)}
-								</div>
-							</form>
-						</Form>
-					</div>
-				</DialogContent>}
-		</Dialog>
+										{isExpired && (
+											<Button
+												size={"xl"}
+												className="w-full rounded-xl text-base font-semibold "
+												variant={"ghost"}
+												disabled={isVerifyOtpPending}
+												isLoading={isVerifyOtpPending}
+												onClick={() => onResetOtpSubmit()}
+												type={"button"}
+											>
+												{t("auth.verfy_otp.resend_code")}
+											</Button>
+										)}
+									</div>
+								</form>
+							</Form>
+						</div>
+					</DialogContent>
+				)}
+			</Dialog>
 		</AuthModalProvider>
 	);
 };
