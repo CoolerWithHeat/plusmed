@@ -9,14 +9,12 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import type { IPatient } from "@/types/_authenticated/patient";
-import {
-	formatDateLocal,
-	formatDateLocalWithTime24,
-} from "@/utils/date-format";
+import { useLocale } from "@/hooks/use-locale";
 
 interface AppointmentDetailsModalProps {
 	appointment: IPatient | null;
@@ -28,8 +26,21 @@ export const AppointmentDetailsModal: React.FC<
 	AppointmentDetailsModalProps
 > = ({ appointment, open, onClose }) => {
 	const { t } = useTranslation();
+	const { currentLocale } = useLocale();
 
 	if (!appointment) return null;
+
+	const formatDateLocal = (dateInput: string | Date): string => {
+		if (!dateInput) return "";
+		const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+		return format(date, "dd.MM.yyyy", { locale: currentLocale });
+	};
+
+	const formatDateLocalWithTime24 = (dateInput: string | Date): string => {
+		if (!dateInput) return "";
+		const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+		return format(date, "dd.MM.yyyy HH:mm", { locale: currentLocale });
+	};
 
 	const getStatusColor = (status: string) => {
 		switch (status) {

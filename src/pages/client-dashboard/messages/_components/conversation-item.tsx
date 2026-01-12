@@ -10,6 +10,7 @@ import { Check, CheckCheck, VolumeX } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
 
 interface ConversationItemProps {
 	name: string;
@@ -40,6 +41,7 @@ export function ConversationItem({
 	typing = false,
 	onClick,
 }: ConversationItemProps) {
+	const { t } = useTranslation();
 	const initials = name
 		.split(" ")
 		.map((n) => n[0])
@@ -52,7 +54,7 @@ export function ConversationItem({
 		if (isToday(date)) {
 			return format(date, "HH:mm");
 		} else if (isYesterday(date)) {
-			return "Yesterday";
+			return t("dashboard.paymentHistory.yesterday");
 		} else if (isThisWeek(date)) {
 			return format(date, "EEE");
 		} else if (isThisYear(date)) {

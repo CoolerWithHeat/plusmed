@@ -12,14 +12,14 @@ export function ComingSoon() {
 			<div className="m-auto flex h-full w-full flex-col items-center justify-center gap-6">
 				<Telescope size={40} />
 				<h1 className="text-2xl leading-tight font-bold">
-					{t("errors.coming_soon.title")}
+					{t("auth.errors.coming_soon.title")}
 				</h1>
 				<p className="text-muted-foreground text-center text-sm">
-					{t("errors.coming_soon.description")} <br />
-					{t("errors.coming_soon.stay-tuned")}
+					{t("auth.errors.coming_soon.description")} <br />
+					{t("auth.errors.coming_soon.stay-tuned")}
 				</p>
 				<Button variant="outline" onClick={() => navigate(-1)}>
-					{t("errors.coming_soon.goBack")}
+					{t("auth.errors.coming_soon.goBack")}
 				</Button>
 			</div>
 		</div>

@@ -566,8 +566,8 @@
 			"profession": "Profession",
 			"profession-selector": "Select profession type",
 			"search-doctor": "Search doctor",
-			"no-doctors-search": "No doctors found for your search",
-			"no-doctors-search-description": "Try using different keywords or clear your search"
+			"no-doctors": "No doctors found for your search",
+			"no-doctors-description": "Try using different keywords or clear your search"
 		},
 		"pharmacies": {
 			"title": "All pharmacies",
@@ -1233,7 +1233,36 @@
 			"unknownDoctor": "Unknown Doctor",
 			"unknown": "Unknown",
 			"reason": "Reason",
-			"reschedule": "Reschedule"
+			"reschedule": "Reschedule",
+			"timeSlot": "Time Slot",
+			"status": "Status",
+			"appointmentType": "Appointment Type",
+			"appointmentId": "Appointment ID",
+			"patientName": "Patient Name",
+			"date": "Date",
+			"createdDate": "Created Date",
+			"callCount": "Call Count",
+			"statuses": {
+				"PENDING": "Pending",
+				"REJECTED": "Rejected",
+				"APPROVED": "Approved",
+				"CANCELED": "Canceled",
+				"CANCELLED": "Cancelled",
+				"COMPLETE": "Complete",
+				"COMPLETED": "Completed",
+				"END_CALL": "Call Ended",
+				"MISSED": "Missed",
+				"EXPIRED": "Expired",
+				"WAITING": "Waiting",
+				"IN_PROGRESS": "In Progress"
+			},
+			"types": {
+				"ONLINE": "Online",
+				"OFFLINE": "Offline",
+				"HOME_VISIT": "Home Visit"
+			},
+			"cancel-appointment": "Cancel Appointment",
+			"cancelledBy": "Cancelled By"
 		},
 		"linkedDevices": {
 			"all": {
@@ -1627,6 +1656,9 @@
 			"searchPlaceholder": "Search messages...",
 			"noConversations": "No conversations yet",
 			"selectConversation":"Select a conversation",
+			"no_messages_yet":"No messages yet",
+			"no_unread_messages":"No unread messages",
+			"start_conversation":"Start the conversation by sending a message",
 			"typeMessage": "Type message...",
 			"send": "Send",
 			"no_conversations": "No conversations available",
