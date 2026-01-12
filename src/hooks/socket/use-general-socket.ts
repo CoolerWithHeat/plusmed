@@ -197,7 +197,6 @@ export function useSocket(): UseSocketReturn {
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
-			reconnectDelay: 300,
 			debug: (str: string) => {
 				if (import.meta.env.DEV) {
 					console.log(str);

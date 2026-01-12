@@ -84,10 +84,14 @@ export class AppointmentApi {
 	}
 
 	public static async cancelAppointment(appointmentId: number) {
-		const response = await apiConfig.delete(
-			`/patient/appointment/${appointmentId}`,
-		);
-		return response.data;
+		try {
+			const response = await apiConfig.delete(
+				`/patient/appointment/${appointmentId}`,
+			);
+			return response.data;
+		} catch (error) {
+			throw error;
+		}
 	}
 
 	public static async leaveFeedback(params: {

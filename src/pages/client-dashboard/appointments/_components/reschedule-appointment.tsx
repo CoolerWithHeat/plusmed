@@ -1,5 +1,4 @@
 import { Button } from "@/components";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { EmptyPlaceholder } from "@/components/empty-placeholder";
 import {
 	Carousel,
@@ -8,20 +7,21 @@ import {
 	CarouselNext,
 	CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import { CAROUSEL_NAV_BUTTON_CLASSES } from "@/pages/main-landing/pages/specialist-profile/_components/appointment-dialog.constants";
-import { useTimeSlotAvailability } from "@/pages/main-landing/pages/specialist-profile/_components/use-time-slot-availability";
-import { generateAvailableDates } from "@/pages/main-landing/pages/specialist-profile/_components/appointment-dialog.utils";
 import {
 	formatMonthShort,
 	formatDayShort,
+	generateAvailableDates,
 } from "@/pages/main-landing/pages/specialist-profile/_components/appointment-dialog.utils";
+import { useTimeSlotAvailability } from "@/pages/main-landing/pages/specialist-profile/_components/use-time-slot-availability";
 import { AppointmentApi } from "@/services/appointment";
 import type { IPatient } from "@/types/_authenticated/patient";
-import { Star, CalendarX, X } from "lucide-react";
+import { CalendarX, Star, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 
 interface RescheduleAppointmentModalProps {
 	appointment: IPatient | null;

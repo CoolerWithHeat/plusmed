@@ -13,7 +13,7 @@ import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
-import RescheduleAppointmentModal from "../appointments/_components/reschedule-appointment-modal";
+import RescheduleAppointmentModal from "../appointments/_components/reschedule-appointment";
 import DoctorCarousel from "./_components/leader-doctors-section";
 import { PatientAppointmentCard } from "./_components/patient-appointment-card";
 
@@ -52,7 +52,7 @@ export const PatientGeneral = () => {
   >(null);
   const [isRescheduleModalOpen, setIsRescheduleModalOpen] = useState(false);
   const [appointmentToCancel, setAppointmentToCancel] = useState<any | null>(
-    null
+    null,
   );
   const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
@@ -121,14 +121,19 @@ export const PatientGeneral = () => {
   const confirmCancelAppointment = async () => {
     if (!appointmentToCancel) return;
 
+    console.log("🚀 Bekor qilish boshlandi (Dashboard):", appointmentToCancel);
     try {
       setIsCancelling(true);
-      await cancelAppointment(appointmentToCancel.appointmentId);
+      const result = await cancelAppointment(appointmentToCancel.appointmentId);
+      console.log(
+        "✅ Muvaffaqiyatli bekor qilindi (Dashboard), natija:",
+        result
+      );
       toast.success(
         t(
           "dashboard.appointments.delete_success",
-          "Appointment cancelled successfully"
-        )
+          "Appointment cancelled successfully",
+        ),
       );
 
       // Close dialog and refresh appointments
@@ -140,9 +145,15 @@ export const PatientGeneral = () => {
         status: formatToYYYYMMDD(selectedDate),
       });
     } catch (error) {
-      console.error("Error cancelling appointment:", error);
+      console.error(
+        "❌ Appointment bekor qilishda xatolik (Dashboard):",
+        error
+      );
       toast.error(
-        t("dashboard.appointments.delete_error", "Failed to cancel appointment")
+        t(
+          "dashboard.appointments.delete_error",
+          "Failed to cancel appointment",
+        ),
       );
     } finally {
       setIsCancelling(false);
@@ -171,9 +182,9 @@ export const PatientGeneral = () => {
         <h2 className="text-xl font-semibold font-montserrat">
           {t("navigationLinks.appointment")}
         </h2>
-        <div className="flex flex-col lg:flex-row gap-6 bg-background rounded-2xl p-4">
+        <div className="flex flex-col-reverse lg:flex-row gap-6 bg-background rounded-2xl p-4 items-start justify-start">
           {/* Calendar on the left */}
-          <div className="flex h-[300px] justify-center lg:justify-start flex-shrink-0">
+          <div className="flex h-[300px] lg:w-max w-full justify-center lg:justify-start flex-shrink-0">
             <Calendar
               mode="single"
               selected={selectedDate}
@@ -276,16 +287,16 @@ export const PatientGeneral = () => {
         onOpenChange={setIsCancelDialogOpen}
         title={t(
           "dashboard.appointments.cancel_appointment_title",
-          "Cancel Appointment"
+          "Cancel Appointment",
         )}
         desc={t(
           "dashboard.appointments.cancel_appointment_description",
-          "Are you sure you want to cancel this appointment? This action cannot be undone."
+          "Are you sure you want to cancel this appointment? This action cannot be undone.",
         )}
         cancelBtnText={t("common.cancel", "Cancel")}
         confirmText={t(
           "dashboard.appointments.confirm_cancel",
-          "Yes, Cancel Appointment"
+          "Yes, Cancel Appointment",
         )}
         destructive={true}
         isLoading={isCancelling}

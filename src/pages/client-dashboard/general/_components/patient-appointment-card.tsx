@@ -1,10 +1,12 @@
-import { Star } from "lucide-react";
-import type React from "react";
-import { useTranslation } from "react-i18next";
 import { Button, Card } from "@/components";
 import type { IPatient } from "@/types/_authenticated/patient";
+import type React from "react";
+import { useTranslation } from "react-i18next";
 import { cn } from "../../../../lib/utils";
-import { AppointmentStatus } from "../../make-appointment/_enums/appointment-status";
+import {
+  AppointmentStatus,
+} from "../../make-appointment/_enums/appointment-status";
+import { Star } from "lucide-react";
 
 interface PatientAppointmentCardProps {
 	appointment: IPatient;
@@ -173,3 +175,5 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
 		</Card>
 	);
 };
+
+export default PatientAppointmentCard;

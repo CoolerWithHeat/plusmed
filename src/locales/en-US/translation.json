@@ -1500,6 +1500,11 @@
 		"prescriptions": {
 			"edit-drug": "Edit Drug",
 			"search": "Search...",
+			"in_progress": "In Progress",
+			"missed": "Missed",
+			"expired": "Expired",
+			"upcoming": "Upcoming",
+			"waiting": "Waiting",
 			"updated-success": "Prescription updated successfully!",
 			"edit-prescription": "Edit Prescription",
 			"full-prescription": "Prescription Details",
