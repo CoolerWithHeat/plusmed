@@ -7,6 +7,7 @@ import type {
 } from "@/services/auth/otp";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { StatusCodeEnum } from "../../enums/status-code";
+import { queryClient } from "@/providers/global-provider";
 
 interface VerifyOtpDeps {
 	mutateAsync: (data: IVerifyOtpParams) => Promise<IVerifyOtpResponse>;
@@ -53,8 +54,11 @@ export async function handleVerifyOtpSubmitUtil(
 				role: !tempRegisteredUser?.isPatient ? "doctor" : "patient",
 			});
 			clear();
+			queryClient?.invalidateQueries({ queryKey: ['user-info'] });
+			queryClient.invalidateQueries({ queryKey: ['register-patient'] });
 			toast.success(res.message || "Successfully login!");
 			navigate("/dashboard/general");
+
 			return true;
 		}
 

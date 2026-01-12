@@ -46,12 +46,13 @@ export function useStompSocket() {
 		if (!token) return;
 
 		const client = new Client({
-			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
-
+			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
+				transports: ['websocket', 'xhr-streaming', 'xhr-polling']
+			}),
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
-
+brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
 			// Exponential backoff retry strategy
 			reconnectDelay: 5000, // 5 seconds base delay
 
@@ -222,17 +223,18 @@ export function useSocket(): UseSocketReturn {
 			return null;
 		}
 
-		// Avvalgi socket bo'lsa, tozalash
 		if (socketRef.current?.active) {
 			socketRef.current.deactivate();
 		}
 
 		const stompClient = new Client({
-			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
+			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
+				transports: ['websocket', 'xhr-streaming', 'xhr-polling']
+			}),
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
-
+			brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
 			// Exponential backoff retry strategy
 			reconnectDelay: 5000,
 
