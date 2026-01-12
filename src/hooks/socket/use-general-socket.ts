@@ -45,9 +45,6 @@ export function useStompSocket() {
 	useEffect(() => {
 		if (!token) return;
 
-
-				console.log('socket url salom', import.meta.env.VITE_SOCKET_URL);
-
 		const client = new Client({
 			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
 				transports: ['websocket', 'xhr-streaming', 'xhr-polling']
@@ -55,9 +52,9 @@ export function useStompSocket() {
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
-brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
+			brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
 			// Exponential backoff retry strategy
-			reconnectDelay: 5000, // 5 seconds base delay
+			reconnectDelay: 300, // 5 seconds base delay
 
 			beforeConnect: () => {
 				if (reconnectAttemptsRef.current >= maxReconnectAttempts) {
@@ -228,9 +225,6 @@ export function useSocket(): UseSocketReturn {
 		if (socketRef.current?.active) {
 			socketRef.current.deactivate();
 		}
-
-		console.log('socket url salom', import.meta.env.VITE_SOCKET_URL);
-		
 
 		const stompClient = new Client({
 			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
