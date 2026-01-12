@@ -1,4 +1,4 @@
-﻿{
+{
 	"signOutDialog": {
 		"title": "Выход",
 		"description": "Вы уверены, что хотите выйти? Вам нужно будет снова войти, чтобы получить доступ к своему аккаунту."
@@ -566,8 +566,8 @@
 			"profession": "Профессия",
 			"profession-selector": "Выберите тип профессии",
 			"search-doctor": "Поиск врача",
-			"no-doctors-search": "Врачи не найдены по вашему запросу",
-			"no-doctors-search-description": "Попробуйте использовать другие ключевые слова или очистите поиск"
+			"no-doctors": "Врачи не найдены по вашему запросу",
+			"no-doctors-description": "Попробуйте использовать другие ключевые слова или очистите поиск"
 		},
 		"pharmacies": {
 			"title": "Все аптеки",
@@ -1234,8 +1234,35 @@
 			"unknown": "Неизвестный",
 			"reason": "Причина",
 			"reschedule": "Перенести",
+			"timeSlot": "Временной интервал",
+			"status": "Статус",
+			"appointmentType": "Тип приёма",
+			"appointmentId": "ID приёма",
+			"patientName": "Имя пациента",
+			"date": "Дата",
 			"createdDate": "Дата создания",
-			"cancel-appointment": "Отменить прием"
+			"callCount": "Количество звонков",
+			"statuses": {
+				"PENDING": "Ожидается",
+				"REJECTED": "Отклонён",
+				"APPROVED": "Одобрен",
+				"CANCELED": "Отменён",
+				"CANCELLED": "Отменён",
+				"COMPLETE": "Завершён",
+				"COMPLETED": "Завершён",
+				"END_CALL": "Звонок завершён",
+				"MISSED": "Пропущен",
+				"EXPIRED": "Истёк",
+				"WAITING": "Ожидание",
+				"IN_PROGRESS": "В процессе"
+			},
+			"types": {
+				"ONLINE": "Онлайн",
+				"OFFLINE": "Оффлайн",
+				"HOME_VISIT": "Визит на дом"
+			},
+			"cancel-appointment": "Отменить прием",
+			"cancelledBy": "Отменено"
 		},
 		"linkedDevices": {
 			"all": {
@@ -1633,7 +1660,10 @@
 			"conversations": "Переписки",
 			"searchPlaceholder": "Поиск сообщений...",
 			"noConversations": "Пока нет переписок",
-			"selectConversation": "Выберите разговор",
+			"selectConversation":"Выберите разговор",
+			"no_messages_yet":"Сообщений пока нет.",
+			"no_unread_messages":"Непрочитанных сообщений нет.",
+			"start_conversation":"Начните разговор, отправив сообщение.",
 			"typeMessage": "Введите сообщение...",
 			"send": "Отправить",
 			"no_conversations": "Переписок пока нет",
