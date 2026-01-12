@@ -100,9 +100,14 @@ export const PatientGeneral = () => {
   const confirmCancelAppointment = async () => {
     if (!appointmentToCancel) return;
 
+    console.log("🚀 Bekor qilish boshlandi (Dashboard):", appointmentToCancel);
     try {
       setIsCancelling(true);
-      await cancelAppointment(appointmentToCancel.appointmentId);
+      const result = await cancelAppointment(appointmentToCancel.appointmentId);
+      console.log(
+        "✅ Muvaffaqiyatli bekor qilindi (Dashboard), natija:",
+        result
+      );
       toast.success(
         t(
           "dashboard.appointments.delete_success",
@@ -119,7 +124,10 @@ export const PatientGeneral = () => {
         status: formatToYYYYMMDD(selectedDate),
       });
     } catch (error) {
-      console.error("Error cancelling appointment:", error);
+      console.error(
+        "❌ Appointment bekor qilishda xatolik (Dashboard):",
+        error
+      );
       toast.error(
         t("dashboard.appointments.delete_error", "Failed to cancel appointment")
       );
