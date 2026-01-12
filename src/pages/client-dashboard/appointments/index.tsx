@@ -103,7 +103,7 @@ export default function AppointmentsPage() {
 
     try {
       setIsCancelling(true);
-      await cancelAppointment(appointmentToCancel.appointmentId);
+      const result = await cancelAppointment(appointmentToCancel.appointmentId);
       toast.success(
         t(
           "dashboard.appointments.delete_success",
@@ -111,12 +111,10 @@ export default function AppointmentsPage() {
         ),
       );
 
-      // Close dialog and refresh appointments
       setIsCancelDialogOpen(false);
       setAppointmentToCancel(null);
       refetch();
     } catch (error) {
-      console.error("Error cancelling appointment:", error);
       toast.error(
         t(
           "dashboard.appointments.delete_error",
