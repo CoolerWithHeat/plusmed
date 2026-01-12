@@ -1233,7 +1233,9 @@
 			"unknownDoctor": "Unknown Doctor",
 			"unknown": "Unknown",
 			"reason": "Reason",
-			"reschedule": "Reschedule"
+			"reschedule": "Reschedule",
+			"createdDate": "Created Date",
+			"cancel-appointment": "Cancel appointment"
 		},
 		"linkedDevices": {
 			"all": {
@@ -1471,6 +1473,11 @@
 		"prescriptions": {
 			"edit-drug": "Edit Drug",
 			"search": "Search...",
+			"in_progress": "In Progress",
+			"missed": "Missed",
+			"expired": "Expired",
+			"upcoming": "Upcoming",
+			"waiting": "Waiting",
 			"updated-success": "Prescription updated successfully!",
 			"edit-prescription": "Edit Prescription",
 			"full-prescription": "Prescription Details",
@@ -1626,11 +1633,23 @@
 			"conversations": "Conversations",
 			"searchPlaceholder": "Search messages...",
 			"noConversations": "No conversations yet",
+			"selectConversation": "Select a conversation",
 			"typeMessage": "Type message...",
 			"send": "Send",
 			"no_conversations": "No conversations available",
 			"all": "All messages",
-			"unread": "Unread"
+			"unread": "Unread",
+			"deleteMessage": "Delete Message",
+			"deleteMessageConfirm": "Are you sure you want to delete this message?",
+			"delete": "Delete",
+			"messageDeleted": "Message deleted",
+			"payForChat": "Pay for chat",
+			"payForChatDescription": "Continue conversation with payment",
+			"spam": "Spam",
+			"markAsSpam": "Mark this user as spam",
+			"chatActions": "Chat actions",
+			"manageChat": "Manage chat and user settings",
+			"safetyMessage": "Your safety is important to us"
 		},
 		"visits": {
 			"title": "Visits",

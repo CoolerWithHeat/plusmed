@@ -149,7 +149,7 @@ export default function UserProfile({
 							</div>
 						</div>
 
-						<UserProfileActions />
+						<UserProfileActions doctorId={doctorId} />
 					</div>
 				</div>
 

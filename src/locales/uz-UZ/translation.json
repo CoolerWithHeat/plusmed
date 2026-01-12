@@ -1233,7 +1233,9 @@
 			"unknownDoctor": "Noma'lum shifokor",
 			"unknown": "Noma'lum",
 			"reason": "Sabab",
-			"reschedule": "Qayta rejalashtirish"
+			"reschedule": "Qayta rejalashtirish",
+			"createdDate": "Yaratilgan sana",
+			"cancel-appointment": "Uchrashuvni bekor qilish"
 		},
 		"linkedDevices": {
 			"all": {
@@ -1495,6 +1497,11 @@
 			"pending": "Kutilmoqda",
 			"unknown": "Noma'lum",
 			"approved": "Tasdiqlangan",
+			"in_progress": "Jarayonda",
+			"missed": "O‘tkazib yuborilgan",
+			"expired": "Muddati o'tgan",
+			"upcoming": "Kutilayotgan",
+			"waiting": "Kutish",
 			"select-appointment-message": "Retsept yaratish uchun uchrashuvni tanlang:",
 			"no-appointments": "Qabullar topilmadi",
 			"no-appointments-description": "Ushbu holat uchun qabullar topilmadi",
@@ -1626,11 +1633,23 @@
 			"conversations": "Suhbatlar",
 			"searchPlaceholder": "Xabarlarni qidirish...",
 			"noConversations": "Hali suhbatlar yo'q",
+			"selectConversation": "Suhbatni tanlang",
 			"typeMessage": "Xabar yozing...",
 			"all": "Barchasi",
 			"unread": "O'qilmaganlar",
 			"send": "Yuborish",
-			"no_conversations": "Suhbatlar mavjud emas"
+			"no_conversations": "Suhbatlar mavjud emas",
+			"deleteMessage": "Xabarni o'chirish",
+			"deleteMessageConfirm": "Haqiqatan ham bu xabarni o'chirmoqchimisiz?",
+			"delete": "O'chirish",
+			"messageDeleted": "Xabar o'chirildi",
+			"payForChat": "Suhbat uchun to'lash",
+			"payForChatDescription": "To'lov bilan suhbatni davom ettirish",
+			"spam": "Spam",
+			"markAsSpam": "Bu foydalanuvchini spam sifatida belgilash",
+			"chatActions": "Suhbat harakatlari",
+			"manageChat": "Suhbat va foydalanuvchi sozlamalarini boshqarish",
+			"safetyMessage": "Sizning xavfsizligingiz biz uchun muhim"
 		},
 		"visits": {
 			"title": "Tashriflar",

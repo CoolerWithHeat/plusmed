@@ -54,14 +54,16 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 	const [isTimerRunning, setIsTimerRunning] = useState(false);
 	const [otpCode, setOtpCode] = useState("");
 
+	const isDoctor = auth.user?.role?.includes(GlobalRoleEnum.DOCTOR);
+
 	const form = useForm<CardFormData>({
-		resolver: zodResolver(createCardFormSchema(t)),
+		resolver: zodResolver(createCardFormSchema(t, isDoctor)),
 		defaultValues: {
 			cardName: "",
 			cardNumber: "",
-			expiryDate: "",
-			mfo: "",
-			transitAccount: "",
+			// expiryDate: "",
+			// mfo: "",
+			// transitAccount: "",
 			isInsurance: false,
 			insuranceNumber: "",
 		},
@@ -159,7 +161,7 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 					expireDate: data.expiryDate.replace("/", ""),
 					cardName: data.cardName,
 					image: imageFilename,
-					mfo: data.mfo,
+					mfo: data.mfo as string,
 					tranzit: data.transitAccount as string,
 				});
 
@@ -388,37 +390,43 @@ export function AddCardDialog({ open, onOpenChange }: AddCardDialogProps) {
 										</div>
 									</div>
 
-									<div className="space-y-1">
-										<Label htmlFor="mfo" className="text-xs">
-											{t("creditCards.mfo")}
-										</Label>
-										<Input
-											id="mfo"
-											{...register("mfo")}
-											placeholder={t("creditCards.mfoPlaceholder")}
-											className={cn("h-9", errors.mfo && "border-red-500")}
-										/>
-										{errors.mfo && (
-											<p className="text-xs text-red-500">{errors.mfo.message}</p>
-										)}
-									</div>
+									{isDoctor && (
+										<>
+											<div className="space-y-1">
+												<Label htmlFor="mfo" className="text-xs">
+													{t("creditCards.mfo")}
+													{isDoctor && <span className="text-red-500 ml-1">*</span>}
+												</Label>
+												<Input
+													id="mfo"
+													{...register("mfo")}
+													placeholder={t("creditCards.mfoPlaceholder")}
+													className={cn("h-9", errors.mfo && "border-red-500")}
+												/>
+												{errors.mfo && (
+													<p className="text-xs text-red-500">{errors.mfo.message}</p>
+												)}
+											</div>
 
-									<div className="space-y-1">
-										<Label htmlFor="transitAccount" className="text-xs">
-											{t("creditCards.transitAccount")}
-										</Label>
-										<Input
-											id="transitAccount"
-											{...register("transitAccount")}
-											placeholder={t("creditCards.transitAccountPlaceholder")}
-											className={cn("h-9", errors.transitAccount && "border-red-500")}
-										/>
-										{errors.transitAccount && (
-											<p className="text-xs text-red-500">
-												{errors.transitAccount.message}
-											</p>
-										)}
-									</div>
+											<div className="space-y-1">
+												<Label htmlFor="transitAccount" className="text-xs">
+													{t("creditCards.transitAccount")}
+													{isDoctor && <span className="text-red-500 ml-1">*</span>}
+												</Label>
+												<Input
+													id="transitAccount"
+													{...register("transitAccount")}
+													placeholder={t("creditCards.transitAccountPlaceholder")}
+													className={cn("h-9", errors.transitAccount && "border-red-500")}
+												/>
+												{errors.transitAccount && (
+													<p className="text-xs text-red-500">
+														{errors.transitAccount.message}
+													</p>
+												)}
+											</div>
+										</>
+									)}
 								</>
 							)}
 						</div>

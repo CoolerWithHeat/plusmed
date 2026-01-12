@@ -1194,7 +1194,7 @@
 		"region": "Регион",
 		"select-region": "Выберите регион",
 		"general": {
-			"view_all": "",
+			"view_all": "Просмотреть все записи на прием",
 			"appointments": "Встречи",
 			"no_appointments": "Нет встреч",
 			"no_appointments_for_date": "На выбранную дату встречи нет",
@@ -1233,7 +1233,9 @@
 			"unknownDoctor": "Неизвестный врач",
 			"unknown": "Неизвестный",
 			"reason": "Причина",
-			"reschedule": "Перенести"
+			"reschedule": "Перенести",
+			"createdDate": "Дата создания",
+			"cancel-appointment": "Отменить прием"
 		},
 		"linkedDevices": {
 			"all": {
@@ -1469,6 +1471,11 @@
 			}
 		},
 		"prescriptions": {
+			"in_progress": "В процессе",
+			"missed": "Пропущено",
+			"expired": "Просрочено",
+			"upcoming": "Предстоящее",
+			"waiting": "Ожидание",
 			"edit-drug": "Редактировать",
 			"search": "Поиск...",
 			"updated-success": "Рецепт успешно обновлен!",
@@ -1626,11 +1633,23 @@
 			"conversations": "Переписки",
 			"searchPlaceholder": "Поиск сообщений...",
 			"noConversations": "Пока нет переписок",
+			"selectConversation": "Выберите разговор",
 			"typeMessage": "Введите сообщение...",
 			"send": "Отправить",
 			"no_conversations": "Переписок пока нет",
 			"all": "Все",
-			"unread": "Непрочитанные"
+			"unread": "Непрочитанные",
+			"deleteMessage": "Удалить сообщение",
+			"deleteMessageConfirm": "Вы уверены, что хотите удалить это сообщение?",
+			"delete": "Удалить",
+			"messageDeleted": "Сообщение удалено",
+			"payForChat": "Оплатить чат",
+			"payForChatDescription": "Продолжить разговор с оплатой",
+			"spam": "Спам",
+			"markAsSpam": "Отметить этого пользователя как спам",
+			"chatActions": "Действия с чатом",
+			"manageChat": "Управление чатом и настройками пользователя",
+			"safetyMessage": "Ваша безопасность важна для нас"
 		},
 		"visits": {
 			"title": "Визиты",
@@ -1860,7 +1879,7 @@
 			"verificationOTP": "Проверочный OTP",
 			"generateOTP": "Получить OTP",
 			"otpSent": "OTP отправлен",
-			"otpInstructions": "6-значный OTP будет отправлен на вашу зарегистрированную электронную почту. Действителен в течение 2 минут.",
+			"otpInstructions": "6-значный OTP будет отправлен на вашу зарегистрированную номер телефона Действителен в течение 2 минут.",
 			"expiresIn": "Истекает через",
 			"validation": {
 				"passwordRequired": "Пароль обязателен",
@@ -1885,7 +1904,7 @@
 			},
 			"dialog": {
 				"title": "Изменить пароль",
-				"description": "Обновите свой пароль. OTP будет отправлен на вашу зарегистрированную электронную почту."
+				"description": "Обновите свой пароль. OTP будет отправлен на вашу зарегистрированную номер телефона"
 			}
 		},
 		"validators": {

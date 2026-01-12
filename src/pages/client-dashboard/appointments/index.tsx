@@ -17,7 +17,7 @@ import { AppointmentApi } from "@/services/appointment";
 import type { IPatient } from "@/types/_authenticated/patient";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import { AppointmentFilterPanel } from "./_components/filter-panel";
-import RescheduleAppointmentModal from "./_components/reschedule-appointment-modal";
+import RescheduleAppointmentModal from "./_components/reschedule-appointment";
 
 const { useGetFilteredAppointmentsInfinite } = new AppointmentApi();
 
@@ -49,7 +49,7 @@ export default function AppointmentsPage() {
         ? formatToYYYYMMDD(new Date(queryParams.date))
         : undefined,
     }),
-    [queryParams]
+    [queryParams],
   );
 
   const {
@@ -76,7 +76,7 @@ export default function AppointmentsPage() {
         root: null,
         rootMargin: "250px",
         threshold: 0,
-      }
+      },
     );
 
     observer.observe(loadMoreRef.current);
@@ -107,8 +107,8 @@ export default function AppointmentsPage() {
       toast.success(
         t(
           "dashboard.appointments.delete_success",
-          "Appointment cancelled successfully"
-        )
+          "Appointment cancelled successfully",
+        ),
       );
 
       setIsCancelDialogOpen(false);
@@ -116,7 +116,10 @@ export default function AppointmentsPage() {
       refetch();
     } catch (error) {
       toast.error(
-        t("dashboard.appointments.delete_error", "Failed to cancel appointment")
+        t(
+          "dashboard.appointments.delete_error",
+          "Failed to cancel appointment",
+        ),
       );
     } finally {
       setIsCancelling(false);
@@ -153,7 +156,7 @@ export default function AppointmentsPage() {
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4"
+            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4",
           )}
         >
           {!isLoading && appointments.length === 0 ? (
@@ -165,13 +168,13 @@ export default function AppointmentsPage() {
                 <EmptyPlaceholder.Title>
                   {t(
                     "dashboard.general.no_appointments",
-                    "No appointments found"
+                    "No appointments found",
                   )}
                 </EmptyPlaceholder.Title>
                 <EmptyPlaceholder.Description>
                   {t(
                     "dashboard.general.no_appointments_description",
-                    "Try adjusting your filters or search query"
+                    "Try adjusting your filters or search query",
                   )}
                 </EmptyPlaceholder.Description>
               </EmptyPlaceholder>
@@ -230,16 +233,16 @@ export default function AppointmentsPage() {
         onOpenChange={setIsCancelDialogOpen}
         title={t(
           "dashboard.appointments.cancel_appointment_title",
-          "Cancel Appointment"
+          "Cancel Appointment",
         )}
         desc={t(
           "dashboard.appointments.cancel_appointment_description",
-          "Are you sure you want to cancel this appointment? This action cannot be undone."
+          "Are you sure you want to cancel this appointment? This action cannot be undone.",
         )}
         cancelBtnText={t("common.cancel", "Cancel")}
         confirmText={t(
           "dashboard.appointments.confirm_cancel",
-          "Yes, Cancel Appointment"
+          "Yes, Cancel Appointment",
         )}
         destructive={true}
         isLoading={isCancelling}
