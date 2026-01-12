@@ -46,8 +46,8 @@ export default function UserDialogram({
 	userInfo,
 	variant = "default",
 }: UserDialogramProps) {
-	const { t } = useTranslation();
-
+	const { t } = useTranslation();	
+	
 	const bmiValue = calculateBMI(userInfo?.height, userInfo?.weight);
 	const bmiCategory = bmiValue ? getBMICategory(bmiValue) : null;
 

@@ -2,6 +2,7 @@ import { AxiosError } from "axios";
 import { CalendarX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import PageWrapper from "@/components/common/page-wrapper";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -23,6 +24,7 @@ const { useGetFilteredAppointmentsInfinite } = new AppointmentApi();
 
 export default function AppointmentsPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const location = window.location;
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [selectedAppointment, setSelectedAppointment] =
@@ -49,7 +51,7 @@ export default function AppointmentsPage() {
         ? formatToYYYYMMDD(new Date(queryParams.date))
         : undefined,
     }),
-    [queryParams],
+    [queryParams]
   );
 
   const {
@@ -76,7 +78,7 @@ export default function AppointmentsPage() {
         root: null,
         rootMargin: "250px",
         threshold: 0,
-      },
+      }
     );
 
     observer.observe(loadMoreRef.current);
@@ -103,25 +105,20 @@ export default function AppointmentsPage() {
 
     try {
       setIsCancelling(true);
-      await cancelAppointment(appointmentToCancel.appointmentId);
+      const result = await cancelAppointment(appointmentToCancel.appointmentId);
       toast.success(
         t(
           "dashboard.appointments.delete_success",
-          "Appointment cancelled successfully",
-        ),
+          "Appointment cancelled successfully"
+        )
       );
 
-      // Close dialog and refresh appointments
       setIsCancelDialogOpen(false);
       setAppointmentToCancel(null);
       refetch();
     } catch (error) {
-      console.error("Error cancelling appointment:", error);
       toast.error(
-        t(
-          "dashboard.appointments.delete_error",
-          "Failed to cancel appointment",
-        ),
+        t("dashboard.appointments.delete_error", "Failed to cancel appointment")
       );
     } finally {
       setIsCancelling(false);
@@ -158,7 +155,7 @@ export default function AppointmentsPage() {
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4",
+            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4"
           )}
         >
           {!isLoading && appointments.length === 0 ? (
@@ -170,13 +167,13 @@ export default function AppointmentsPage() {
                 <EmptyPlaceholder.Title>
                   {t(
                     "dashboard.general.no_appointments",
-                    "No appointments found",
+                    "No appointments found"
                   )}
                 </EmptyPlaceholder.Title>
                 <EmptyPlaceholder.Description>
                   {t(
                     "dashboard.general.no_appointments_description",
-                    "Try adjusting your filters or search query",
+                    "Try adjusting your filters or search query"
                   )}
                 </EmptyPlaceholder.Description>
               </EmptyPlaceholder>
@@ -192,6 +189,11 @@ export default function AppointmentsPage() {
                   }}
                   onReschedule={() => rescheduleAppointment(appointment)}
                   onCancel={() => handleCancelAppointment(appointment)}
+                  onChat={() =>
+                    navigate(
+                      `/dashboard/messages?doctorId=${appointment.doctorId}`
+                    )
+                  }
                 />
               </div>
             ))
@@ -235,16 +237,16 @@ export default function AppointmentsPage() {
         onOpenChange={setIsCancelDialogOpen}
         title={t(
           "dashboard.appointments.cancel_appointment_title",
-          "Cancel Appointment",
+          "Cancel Appointment"
         )}
         desc={t(
           "dashboard.appointments.cancel_appointment_description",
-          "Are you sure you want to cancel this appointment? This action cannot be undone.",
+          "Are you sure you want to cancel this appointment? This action cannot be undone."
         )}
         cancelBtnText={t("common.cancel", "Cancel")}
         confirmText={t(
           "dashboard.appointments.confirm_cancel",
-          "Yes, Cancel Appointment",
+          "Yes, Cancel Appointment"
         )}
         destructive={true}
         isLoading={isCancelling}

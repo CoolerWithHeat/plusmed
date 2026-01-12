@@ -36,7 +36,7 @@ export default function ChatArea({
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
   const messagesRef = useRef<MessageType[]>([]);
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const confirm = useConfirm();
   const { socket, isConnected: socketConnected } = useSocket();
   const {
@@ -70,30 +70,41 @@ export default function ChatArea({
       .join("")
       .slice(0, 2) || "??";
 
-  const formatMessageTime = useCallback((dateString: string) => {
-    try {
-      const date = new Date(dateString);
-      return date.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    } catch {
-      return dateString;
-    }
-  }, []);
+  const formatMessageTime = useCallback(
+    (dateString: string) => {
+      try {
+        const date = new Date(dateString);
+        return date.toLocaleTimeString(i18n.language, {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      } catch {
+        return dateString;
+      }
+    },
+    [i18n.language],
+  );
 
   const onDelete = useCallback(
     (chatId: number, toUserId: number) => {
       if (!isConnected || !client) {
-        toast.error("Not connected to server. Please try again.");
+        toast.error(
+          t(
+            "dashboard.messages.not_connected",
+            "Not connected to server. Please try again.",
+          ),
+        );
         return;
       }
 
       confirm({
-        title: "Delete Message",
-        body: "Are you sure you want to delete this message?",
-        actionButton: "Delete",
-        cancelButton: "Cancel",
+        title: t("dashboard.messages.delete_message_title", "Delete Message"),
+        body: t(
+          "dashboard.messages.delete_message_body",
+          "Are you sure you want to delete this message?",
+        ),
+        actionButton: t("common.delete", "Delete"),
+        cancelButton: t("common.cancel", "Cancel"),
       })
         .then(async () => {
           const cachedData = await hasCachedChat(chatId);
@@ -129,18 +140,25 @@ export default function ChatArea({
           });
 
           removeMessage(chatId);
-          toast.success("Message deleted");
+          toast.success(
+            t("dashboard.messages.message_deleted", "Message deleted"),
+          );
         })
         .catch(() => {});
     },
-    [client, removeMessage, confirm, isConnected],
+    [client, removeMessage, confirm, isConnected, t],
   );
 
   const onSendMessage = (message: string) => {
     if (!message.trim()) return;
 
     if (!isConnected || !client) {
-      toast.error("Not connected to server. Please try again.");
+      toast.error(
+        t(
+          "dashboard.messages.not_connected",
+          "Not connected to server. Please try again.",
+        ),
+      );
       return;
     }
 
@@ -327,7 +345,7 @@ export default function ChatArea({
             )}
           </div>
           <div className="px-3 py-1 text-xs bg-amber-100 text-amber-800 rounded-full">
-            Connecting...
+            {t("dashboard.messages.connecting", "Connecting...")}
           </div>
         </div>
 
@@ -350,10 +368,13 @@ export default function ChatArea({
               </svg>
             </div>
             <h3 className="text-lg font-semibold text-amber-800 mb-2">
-              Connection Lost
+              {t("dashboard.messages.connection_lost", "Connection Lost")}
             </h3>
             <p className="text-amber-600 mb-4">
-              Trying to reconnect to chat server...
+              {t(
+                "dashboard.messages.reconnecting_message",
+                "Trying to reconnect to chat server...",
+              )}
             </p>
             <div className="flex justify-center">
               <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-amber-600"></div>
@@ -366,7 +387,10 @@ export default function ChatArea({
           <div className="relative opacity-50">
             <div className="flex items-center gap-2 px-4 py-3 bg-muted rounded-full">
               <div className="flex-1 text-muted-foreground">
-                Reconnecting to server...
+                {t(
+                  "dashboard.messages.reconnecting_server",
+                  "Reconnecting to server...",
+                )}
               </div>
               <Skeleton className="h-8 w-8 rounded-full" />
             </div>
@@ -420,6 +444,15 @@ export default function ChatArea({
           )}
         </div>
         <ChatActions conversationItem={conversationItem} />
+      </div>
+
+      <div className="px-4 py-1 bg-green-50 border-b border-green-200 dark:bg-green-900 dark:border-green-800">
+        <div className="flex items-center justify-center gap-2">
+          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+          <span className="text-xs text-green-700 dark:text-green-200">
+            {t("call.connected", "Connected")}
+          </span>
+        </div>
       </div>
 
       <div className="flex-1 overflow-y-auto" ref={bottomRef}>
@@ -485,10 +518,10 @@ export default function ChatArea({
                   </svg>
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">
-                  No messages yet
+                  {t("dashboard.messages.no_messages_yet")}
                 </h3>
                 <p className="text-muted-foreground">
-                  Start the conversation by sending a message
+                  {t("dashboard.messages.start_conversation")}
                 </p>
               </div>
             </div>
