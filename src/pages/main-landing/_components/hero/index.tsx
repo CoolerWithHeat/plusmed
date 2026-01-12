@@ -42,7 +42,6 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { AuthModalProvider } from "../../../../providers/auth/auth-modal-provider";
 import { useAuthStore } from "../../../../stores/auth-store";
 import HeroStats from "./hero-stats";
 
@@ -77,7 +76,7 @@ const Hero = () => {
 	const { timeLeft, isExpired, restart } = useVerifycationExpired(150); // 1.5 minutes
 
 	const {
-		auth: { isAuthenticated, setAccessToken },
+		auth: { isAuthenticated, setAccessToken, setUser },
 	} = useAuthStore();
 
 	const loginSchemaInstance = authSchema(t);
@@ -159,6 +158,7 @@ const Hero = () => {
 			setAccessToken,
 			saveUserInfo,
 			clear,
+			setUser
 		});
 	}
 

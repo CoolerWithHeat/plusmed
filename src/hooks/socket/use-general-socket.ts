@@ -52,9 +52,9 @@ export function useStompSocket() {
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
-brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
+			brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
 			// Exponential backoff retry strategy
-			reconnectDelay: 5000, // 5 seconds base delay
+			reconnectDelay: 300, // 5 seconds base delay
 
 			beforeConnect: () => {
 				if (reconnectAttemptsRef.current >= maxReconnectAttempts) {
@@ -102,7 +102,6 @@ brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
 				setConnected(false);
 				activeSubscriptions.current.clear();
 
-				// Agar token yo'q bo'lsa yoki auth failed bo'lsa, reconnect qilma
 				if (closeEvent.code === 4001 || closeEvent.code === 4002) {
 					console.error("Authentication failed, stopping reconnection attempts");
 					client.deactivate();

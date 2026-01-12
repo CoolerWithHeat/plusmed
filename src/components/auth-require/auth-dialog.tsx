@@ -53,7 +53,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 		"login_modal",
 	);
 	const {
-		auth: { setAccessToken },
+		auth: { setAccessToken, setUser },
 	} = useAuthStore();
 
 	const { timeLeft, isExpired, restart } = useVerifycationExpired(150);
@@ -111,6 +111,7 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
 			setAccessToken,
 			saveUserInfo,
 			clear,
+			setUser
 		});
 	}
 
