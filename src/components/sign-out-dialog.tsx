@@ -26,11 +26,6 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
 		// Clear all auth tokens
 		removeAuthToken();
 		removeRefreshToken();
-
-		// Clear user info from localStorage
-		localStorage.removeItem("logined_user");
-		localStorage.removeItem("tempRegistredUser");
-
 		// Navigate to login page
 		navigate("/auth/login", { replace: true });
 

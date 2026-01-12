@@ -104,7 +104,7 @@ const Hero = () => {
 		useCheckPhoneNumber();
 	const { mutateAsync: resetOtpMutateAsync } = useResetOtp();
 
-	const { mutateAsync, isPending: isVerifyOtpPending} = useVerifyOtp();
+	const { mutateAsync, isPending: isVerifyOtpPending } = useVerifyOtp();
 
 	function onBookCall() {
 		if (!isAuthenticated) {
@@ -165,7 +165,7 @@ const Hero = () => {
 	const isLoading = checkPhoneNumberPending || isPending;
 
 	return (
-		<AuthModalProvider>
+		<>
 			<div className={cn(styles.container, "xl:h-[850px]")}>
 				<img
 					src={vector}
@@ -328,7 +328,7 @@ const Hero = () => {
 					</DialogContent>
 				)}
 			</Dialog>
-		</AuthModalProvider>
+		</>
 	);
 };
 

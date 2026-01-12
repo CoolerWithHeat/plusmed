@@ -39,9 +39,17 @@ export function RouterProvider() {
 	 */
 
 	const filteredRoutes = useMemo(() => {
+		if (!user)  {
+			const publicRoutes = checkingRoutesByRoute(
+				applicationRoutes,
+				"guest"
+			);
+			return renderRoutes(publicRoutes);
+		}
+
 		const accessByRole = checkingRoutesByRoute(
 			applicationRoutes,
-			user?.role as UserRole,
+			user?.role as UserRole || "guest",
 		);
 		return renderRoutes(accessByRole);
 	}, [user, applicationRoutes]);

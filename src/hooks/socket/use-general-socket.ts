@@ -223,7 +223,6 @@ export function useSocket(): UseSocketReturn {
 			return null;
 		}
 
-		// Avvalgi socket bo'lsa, tozalash
 		if (socketRef.current?.active) {
 			socketRef.current.deactivate();
 		}

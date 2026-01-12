@@ -57,7 +57,7 @@ export async function handleVerifyOtpSubmitUtil(
 			queryClient?.invalidateQueries({ queryKey: ['user-info'] });
 			queryClient.invalidateQueries({ queryKey: ['register-patient'] });
 			toast.success(res.message || "Successfully login!");
-			navigate("/");
+			navigate("/dashboard/general");
 
 			return true;
 		}
