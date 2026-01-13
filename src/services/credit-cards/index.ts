@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "../axios";
+import { getAuthToken } from "../../utils/token-service";
 
 export interface AddCardParams {
 	cardNumber: string;
@@ -226,6 +227,7 @@ export class CreditCardsAPI {
 			queryFn: () => CreditCardsAPI.getCardsList(),
 			queryKey: creditCardsKeys.list(),
 			staleTime: 0, // Always fetch fresh data
+			enabled: !!getAuthToken()
 		});
 	}
 }

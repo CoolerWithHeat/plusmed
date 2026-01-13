@@ -63,7 +63,9 @@ export const useAuthStore = create<AuthState>()((set) => {
 				set((state) => ({
 					auth: {
 						...state.auth,
-						user: null,
+						user: {
+							role: 'guest'
+						},
 						accessToken: null,
 						isAuthenticated: false,
 						isDeviceDeleted: false,

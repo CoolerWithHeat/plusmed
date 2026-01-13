@@ -16,7 +16,6 @@ export interface IAppointmentFilterParams {
 }
 
 export class AppointmentApi {
-	// TODO: Add response type information
 
 	public static async getPatientsAppointment(
 		params: IAppointmentParams,

@@ -7,6 +7,7 @@ import { getAuthToken, getRefreshToken } from "@/utils/token-service";
 
 export const apiConfig = axios.create({
 	baseURL: getBaseUrl(),
+	timeout: 5000,
 });
 
 export function getBaseUrl() {

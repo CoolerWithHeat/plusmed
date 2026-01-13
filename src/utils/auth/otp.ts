@@ -7,6 +7,8 @@ import type {
 } from "@/services/auth/otp";
 import { TempRegisteredUserStorage } from "@/services/auth/registration/temp-registered-user.storage";
 import { StatusCodeEnum } from "../../enums/status-code";
+import { queryClient } from "@/providers/global-provider";
+import type { UserInfo } from "@/types/auth-user";
 
 interface VerifyOtpDeps {
 	mutateAsync: (data: IVerifyOtpParams) => Promise<IVerifyOtpResponse>;
@@ -16,6 +18,7 @@ interface VerifyOtpDeps {
 	setAccessToken: (t: string) => void;
 	saveUserInfo: (d: VerifiedOtpResponse) => void;
 	clear: () => void;
+	setUser: (user: UserInfo | null) => void
 }
 
 export async function handleVerifyOtpSubmitUtil(
@@ -30,6 +33,7 @@ export async function handleVerifyOtpSubmitUtil(
 		setAccessToken,
 		saveUserInfo,
 		clear,
+		setUser
 	} = deps;
 
 	try {
@@ -53,8 +57,14 @@ export async function handleVerifyOtpSubmitUtil(
 				role: !tempRegistredUser?.isPatient ? "doctor" : "patient",
 			});
 			clear();
+			queryClient?.invalidateQueries({ queryKey: ['user-info'] });
+			queryClient.invalidateQueries({ queryKey: ['register-patient'] });
 			toast.success(res.message || "Successfully login!");
 			navigate("/dashboard/general");
+			setUser({
+				...res?.data,
+				role: !tempRegisteredUser?.isPatient ? "doctor" : "patient",
+			} as UserInfo);
 			return true;
 		}
 

@@ -122,7 +122,7 @@
 	},
 	"navigationLinks": {
 		"home": "Bosh sahifa",
-		"doctors": "Mening shifokorlar",
+		"doctors": "Shifokorlar",
 		"pharmacies": "Dorixonalar",
 		"clinics": "Klinikalar",
 		"medicines": "Dorilar",
@@ -1207,7 +1207,7 @@
 			"balans": "Balans",
 			"recharge": "Hisobni to‘ldirish",
 			"quick": "Tezkor o'tish",
-			"doctors": "Mening shifokorlarim",
+			"doctors": "Shifokorlar",
 			"leader_doctors": "Yetakchi shifokorlar",
 			"available_doctors": "Mavjud shifokorlar",
 			"no_doctors_available": "Mavjud shifokorlar yo'q",

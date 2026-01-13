@@ -15,6 +15,7 @@ interface PatientAppointmentCardProps {
   onReschedule: () => void;
   onCancel: () => void;
   onClick?: () => void;
+  onChat?: () => void | Promise<void>;
 }
 
 export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
@@ -23,6 +24,7 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
   onCancel,
   onReschedule,
   onClick,
+  onChat,
 }) => {
   const { t } = useTranslation();
   return (
@@ -72,6 +74,7 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
           <button
             onClick={(e) => {
               e.stopPropagation();
+              onChat?.();
             }}
             type="button"
             className="w-14 h-14 rounded-full bg-[rgba(233,13,51,0.1)] flex items-center justify-center hover:bg-[rgba(233,13,51,0.2)] transition-colors"

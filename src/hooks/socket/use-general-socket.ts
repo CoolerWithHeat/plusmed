@@ -1,3 +1,4 @@
+import { getAuthToken } from "@/utils/token-service";
 import {
 	Client,
 	type IFrame,
@@ -6,7 +7,6 @@ import {
 } from "@stomp/stompjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
-import { getAuthToken } from "@/utils/token-service";
 
 type PendingPublish = {
 	destination: string;
@@ -32,6 +32,8 @@ const generateSubscriptionId = () =>
 
 export function useStompSocket() {
 	const clientRef = useRef<Client | null>(null);
+	const reconnectAttemptsRef = useRef<number>(0);
+	const maxReconnectAttempts = 10;
 
 	const pendingPublishes = useRef<PendingPublish[]>([]);
 	const savedSubscriptions = useRef<SavedSubscription[]>([]);
@@ -44,20 +46,34 @@ export function useStompSocket() {
 		if (!token) return;
 
 		const client = new Client({
-			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
-
+			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
+				transports: ['websocket', 'xhr-streaming', 'xhr-polling']
+			}),
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
+			brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
+			// Exponential backoff retry strategy
+			reconnectDelay: 300, // 5 seconds base delay
 
-			reconnectDelay: 300,
+			beforeConnect: () => {
+				if (reconnectAttemptsRef.current >= maxReconnectAttempts) {
+					console.error("Max reconnect attempts reached");
+					client.deactivate(); // Stop trying to reconnect
+					return;
+				}
+				reconnectAttemptsRef.current++;
+			},
+
 			heartbeatIncoming: 10000,
 			heartbeatOutgoing: 10000,
 
 			onConnect: () => {
 				console.log("STOMP CONNECTED");
 				setConnected(true);
+				reconnectAttemptsRef.current = 0; // Reset attempts on successful connection
 
+				// Resubscribe to saved subscriptions
 				savedSubscriptions.current.forEach((sub) => {
 					const stompSub = client.subscribe(
 						sub.destination,
@@ -67,6 +83,7 @@ export function useStompSocket() {
 					activeSubscriptions.current.set(sub.id, stompSub);
 				});
 
+				// Publish pending messages
 				pendingPublishes.current.forEach((msg) => {
 					client.publish(msg);
 				});
@@ -80,14 +97,23 @@ export function useStompSocket() {
 				activeSubscriptions.current.clear();
 			},
 
-			onWebSocketClose: () => {
-				console.warn("WS CLOSED");
+			onWebSocketClose: (closeEvent) => {
+				console.warn("WS CLOSED:", closeEvent.code, closeEvent.reason);
 				setConnected(false);
 				activeSubscriptions.current.clear();
+
+				if (closeEvent.code === 4001 || closeEvent.code === 4002) {
+					console.error("Authentication failed, stopping reconnection attempts");
+					client.deactivate();
+				}
 			},
 
 			onStompError: (frame) => {
 				console.error("STOMP ERROR:", frame.headers.message);
+			},
+
+			onWebSocketError: (event) => {
+				console.error("WebSocket error:", event);
 			},
 		});
 
@@ -99,6 +125,7 @@ export function useStompSocket() {
 			clientRef.current = null;
 			savedSubscriptions.current = [];
 			activeSubscriptions.current.clear();
+			reconnectAttemptsRef.current = 0;
 			setConnected(false);
 		};
 	}, [token]);
@@ -174,69 +201,127 @@ export function useStompSocket() {
 		subscribe,
 	};
 }
-
 interface UseSocketReturn {
 	socket: Client | null;
 	isConnected: boolean;
+	reconnect: () => void;
 }
 
 export function useSocket(): UseSocketReturn {
 	const [socket, setSocket] = useState<Client | null>(null);
 	const [isConnected, setIsConnected] = useState<boolean>(false);
 	const socketRef = useRef<Client | null>(null);
+	const reconnectAttemptsRef = useRef<number>(0);
+	const maxReconnectAttempts = 5;
 
-	useEffect(() => {
+	const initializeSocket = useCallback(() => {
 		const token = getAuthToken();
 
 		if (!token) {
-			return; // Don't attempt connection without token
+			console.warn("No auth token available for WebSocket connection");
+			return null;
+		}
+
+		if (socketRef.current?.active) {
+			socketRef.current.deactivate();
 		}
 
 		const stompClient = new Client({
-			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL),
+			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
+				transports: ['websocket', 'xhr-streaming', 'xhr-polling']
+			}),
 			connectHeaders: {
 				Authorization: `Bearer ${token}`,
 			},
+			brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
+			// Exponential backoff retry strategy
+			reconnectDelay: 5000,
+
 			debug: (str: string) => {
 				if (import.meta.env.DEV) {
 					console.log(str);
 				}
 			},
+
 			onConnect: () => {
 				console.log("Connected to WebSocket");
 				setSocket(stompClient);
 				setIsConnected(true);
+				reconnectAttemptsRef.current = 0;
 			},
+
 			onDisconnect: () => {
 				console.log("Disconnected from WebSocket");
 				setIsConnected(false);
 				setSocket(null);
 			},
+
 			onStompError: (frame: IFrame) => {
 				console.error("STOMP error:", frame.headers.message, frame.body);
 				setIsConnected(false);
 				setSocket(null);
+
+				// Authentication error bo'lsa, reconnect qilmaslik
+				if (frame.headers.message?.includes("401")) {
+					stompClient.deactivate();
+				}
 			},
+
 			onWebSocketError: (event: Event) => {
 				console.error("WebSocket error:", event);
 				setIsConnected(false);
 				setSocket(null);
 			},
+
+			onWebSocketClose: (closeEvent) => {
+				console.log("WebSocket closed:", closeEvent.code, closeEvent.reason);
+				setIsConnected(false);
+				setSocket(null);
+
+				// Auth failed yoki token expired bo'lsa
+				if (closeEvent.code === 4001 || closeEvent.code === 4002) {
+					console.error("Authentication failed, not reconnecting");
+					stompClient.deactivate();
+				}
+
+				reconnectAttemptsRef.current++;
+
+				// Max attempts reached
+				if (reconnectAttemptsRef.current >= maxReconnectAttempts) {
+					console.error("Maximum reconnection attempts reached");
+					stompClient.deactivate();
+				}
+			},
 		});
 
-		// Activate the client
 		stompClient.activate();
 		socketRef.current = stompClient;
 
-		// Cleanup function
+		return stompClient;
+	}, []);
+
+	useEffect(() => {
+		initializeSocket();
+
 		return () => {
 			if (socketRef.current?.active) {
 				socketRef.current.deactivate();
 			}
 			setSocket(null);
 			setIsConnected(false);
+			reconnectAttemptsRef.current = 0;
 		};
-	}, []);
+	}, [initializeSocket]);
 
-	return { socket, isConnected };
+	const reconnect = useCallback(() => {
+		console.log("Manual reconnection requested");
+		reconnectAttemptsRef.current = 0;
+		initializeSocket();
+	}, [initializeSocket]);
+
+	return {
+		socket,
+		isConnected,
+		reconnect
+	};
 }

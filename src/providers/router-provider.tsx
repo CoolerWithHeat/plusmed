@@ -33,10 +33,23 @@ export function RouterProvider() {
 		}
 	}, [user, accessToken]);
 
+	/**
+	 * 404 not found, when route is not found in the applicationRoutes 
+	 * or user does not have access to the route based on their role.
+	 */
+
 	const filteredRoutes = useMemo(() => {
+		if (!user)  {
+			const publicRoutes = checkingRoutesByRoute(
+				applicationRoutes,
+				"guest"
+			);
+			return renderRoutes(publicRoutes);
+		}
+
 		const accessByRole = checkingRoutesByRoute(
 			applicationRoutes,
-			user?.role as UserRole,
+			user?.role as UserRole || "guest",
 		);
 		return renderRoutes(accessByRole);
 	}, [user, applicationRoutes]);

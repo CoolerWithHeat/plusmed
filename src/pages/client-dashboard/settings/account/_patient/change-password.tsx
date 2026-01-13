@@ -1,9 +1,3 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -13,6 +7,13 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { VerifyOtpService } from "@/services/auth/otp";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { z } from "zod";
 import { SettingsService } from "../../../../../services/_authenticated/settings";
 import { useAuthStore } from "../../../../../stores/auth-store";
 
@@ -20,11 +21,7 @@ const changePasswordSchema = z
 	.object({
 		newPassword: z
 			.string()
-			.min(8, "passwordMinLength")
-			.regex(/[A-Z]/, "passwordUppercase")
-			.regex(/[a-z]/, "passwordLowercase")
-			.regex(/[0-9]/, "passwordNumber")
-			.regex(/[^A-Za-z0-9]/, "passwordSpecialChar"),
+			.min(8, "passwordMinLength"),
 		confirmPassword: z.string().min(1, "confirmPasswordRequired"),
 		otp: z.string().length(6, "otpLength"),
 	})
@@ -36,6 +33,7 @@ const changePasswordSchema = z
 type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
 
 const { useChangePassword } = new SettingsService();
+const {useGetConfirmCode} = new VerifyOtpService();
 
 export default function ChangePasswordForm() {
 	const { t } = useTranslation();
@@ -49,11 +47,11 @@ export default function ChangePasswordForm() {
 	const [otpSent, setOtpSent] = useState(false);
 	const otpIntervalRef = useRef<NodeJS.Timeout | null>(null);
 	const { mutateAsync: changePasswordAsync } = useChangePassword();
+	const { mutateAsync: getConfirmCodeAsync, isPending: isGettingConfirmCode} = useGetConfirmCode();
 
 	const {
 		auth: { user },
 	} = useAuthStore();
-
 	const {
 		register,
 		handleSubmit,
@@ -68,6 +66,7 @@ export default function ChangePasswordForm() {
 			confirmPassword: "",
 			otp: "",
 		},
+		mode: 'onChange'
 	});
 
 	// Custom error message translator
@@ -106,12 +105,25 @@ export default function ChangePasswordForm() {
 		setTimeout(() => {
 			setOtpSent(true);
 			setIsGeneratingOTP(false);
-			setValue("otp", otp);
-
+			
 			const expiryTime = Date.now() + 2 * 60 * 1000;
 			setOtpExpiryTime(expiryTime);
+			
+			
+			getConfirmCodeAsync(user?.mobileNumber as string, {
+				onSuccess: (res) => {
+					console.log(res);
+					setValue("otp", res?.data);
+					// OTP sent successfully
+					toast(t("auth.changePassword.messages.otpGenerated", { otp }));
+				},
+				onError: (err) => {
+					console.error(err);
+					toast.error(t("auth.changePassword.messages.failedToGenerateOTP"));
+				},
+			});
 
-			toast(t("auth.changePassword.messages.otpGenerated", { otp }));
+			
 		}, 1000);
 	};
 
@@ -363,7 +375,7 @@ export default function ChangePasswordForm() {
 										})}
 										{...register("otp")}
 										className={errors.otp ? "border-red-500" : ""}
-										disabled={!otpSent}
+										disabled={!otpSent || isGettingConfirmCode}
 									/>
 									<Button
 										type="button"
@@ -372,6 +384,7 @@ export default function ChangePasswordForm() {
 											isGeneratingOTP ||
 											((otpSent && otpExpiryTime && Date.now() < otpExpiryTime) as boolean)
 										}
+										isLoading={isGettingConfirmCode}
 										variant={otpSent ? "outline" : "default"}
 									>
 										{isGeneratingOTP ? (
