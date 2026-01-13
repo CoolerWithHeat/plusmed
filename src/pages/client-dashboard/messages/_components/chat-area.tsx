@@ -8,7 +8,7 @@ import { useMessangerStore } from "@/stores/messanger-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
 import type { MessageType } from "@/types/_authenticated/messenger/message";
 import { PanelLeftOpen, PanelRightOpen } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { hasCachedChat } from "../_hooks/use-get-selected-chat-messages";
@@ -29,19 +29,20 @@ export default function ChatArea({
   conversationItem,
   isOpenChatList,
   setOpenChatList,
-  isLoading,
-  isSocketConnected,
+  isLoading: propLoading, // Prop loading
+  isSocketConnected, // Socket connection status
 }: ChatAreaProps) {
-  const dateRef = useRef<Record<string, HTMLDivElement | null>>({});
-  const bottomRef = useRef<HTMLDivElement | null>(null);
-  const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
-  const messagesRef = useRef<MessageType[]>([]);
-  const { t, i18n } = useTranslation();
-  const confirm = useConfirm();
-  const { socket, isConnected: socketConnected } = useSocket();
-  const {
-    auth: { user },
-  } = useAuthStore();
+	const dateRef = useRef<Record<string, HTMLDivElement | null>>({});
+	const bottomRef = useRef<HTMLDivElement | null>(null);
+	const messageRef = useRef<Record<string, HTMLDivElement | null>>({});
+	const messagesRef = useRef<MessageType[]>([]);
+	const [isLoading, setIsLoading] = useState(true); // Local loading state
+	const { t, i18n } = useTranslation();
+	const confirm = useConfirm();
+	const { socket, isConnected: socketConnected } = useSocket(); // useSocket hook
+	const {
+		auth: { user },
+	} = useAuthStore();
 
   const {
     messages: messagesData,
@@ -57,6 +58,18 @@ export default function ChatArea({
     isSocketConnected !== undefined ? isSocketConnected : socketConnected;
   const client = socket;
 
+  // Initial loading holati
+  useEffect(() => {
+    if (propLoading !== undefined) {
+      setIsLoading(propLoading);
+    } else {
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [propLoading]);
+
   useEffect(() => {
     if (!isConnected) {
       console.log("Socket not connected, retrying...");
@@ -70,44 +83,33 @@ export default function ChatArea({
       .join("")
       .slice(0, 2) || "??";
 
-  const formatMessageTime = useCallback(
-    (dateString: string) => {
-      try {
-        const date = new Date(dateString);
-        return date.toLocaleTimeString(i18n.language, {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-      } catch {
-        return dateString;
-      }
-    },
-    [i18n.language],
-  );
+	const formatMessageTime = useCallback((dateString: string) => {
+		try {
+			const date = new Date(dateString);
+			return date.toLocaleTimeString(i18n.language, {
+				hour: "2-digit",
+				minute: "2-digit",
+			});
+		} catch {
+			return dateString;
+		}
+	}, [i18n.language]);
 
-  const onDelete = useCallback(
-    (chatId: number, toUserId: number) => {
-      if (!isConnected || !client) {
-        toast.error(
-          t(
-            "dashboard.messages.not_connected",
-            "Not connected to server. Please try again.",
-          ),
-        );
-        return;
-      }
+	const onDelete = useCallback(
+		(chatId: number, toUserId: number) => {
+			if (!isConnected || !client) {
+				toast.error(t("dashboard.messages.not_connected", "Not connected to server. Please try again."));
+				return;
+			}
 
-      confirm({
-        title: t("dashboard.messages.delete_message_title", "Delete Message"),
-        body: t(
-          "dashboard.messages.delete_message_body",
-          "Are you sure you want to delete this message?",
-        ),
-        actionButton: t("common.delete", "Delete"),
-        cancelButton: t("common.cancel", "Cancel"),
-      })
-        .then(async () => {
-          const cachedData = await hasCachedChat(chatId);
+			confirm({
+				title: t("dashboard.messages.delete_message_title", "Delete Message"),
+				body: t("dashboard.messages.delete_message_body", "Are you sure you want to delete this message?"),
+				actionButton: t("common.delete", "Delete"),
+				cancelButton: t("common.cancel", "Cancel"),
+			})
+				.then(async () => {
+					const cachedData = await hasCachedChat(chatId);
 
           if (cachedData?.messages) {
             cachedData.messages.filter((item) => item.chatId !== chatId);
@@ -139,28 +141,21 @@ export default function ChatArea({
             body: messageListPayload,
           });
 
-          removeMessage(chatId);
-          toast.success(
-            t("dashboard.messages.message_deleted", "Message deleted"),
-          );
-        })
-        .catch(() => {});
-    },
-    [client, removeMessage, confirm, isConnected, t],
-  );
+					removeMessage(chatId);
+					toast.success(t("dashboard.messages.message_deleted", "Message deleted"));
+				})
+				.catch(() => {});
+		},
+		[client, removeMessage, confirm, isConnected, t],
+	);
 
   const onSendMessage = (message: string) => {
     if (!message.trim()) return;
 
-    if (!isConnected || !client) {
-      toast.error(
-        t(
-          "dashboard.messages.not_connected",
-          "Not connected to server. Please try again.",
-        ),
-      );
-      return;
-    }
+		if (!isConnected || !client) {
+			toast.error(t("dashboard.messages.not_connected", "Not connected to server. Please try again."));
+			return;
+		}
 
     const payload = {
       toUserId: conversationItem.id,
@@ -307,98 +302,90 @@ export default function ChatArea({
     </div>
   );
 
-  // Socket not connected UI
-  if (!isConnected) {
-    return (
-      <div className="flex flex-col h-full bg-background">
-        {/* Header */}
-        <div className="flex items-center gap-3 p-4 bg-card border-b border-border shrink-0">
-          <Button
-            role="button"
-            className="block md:hidden p-2"
-            variant={"ghost"}
-            onClick={() => setOpenChatList()}
-          >
-            {isOpenChatList ? (
-              <PanelLeftOpen size={20} className="text-foreground" />
-            ) : (
-              <PanelRightOpen size={20} className="text-foreground" />
-            )}
-          </Button>
-          <Avatar className="h-12 w-12 shrink-0 shadow-soft border border-border">
-            <AvatarImage
-              src={conversationItem?.imageUrl as string}
-              alt={conversationItem.name}
-            />
-            <AvatarFallback className="font-medium bg-muted">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <h2 className="font-semibold text-foreground">
-              {conversationItem.name}
-            </h2>
-            {conversationItem?.status && (
-              <span className="text-xs text-muted-foreground">
-                {conversationItem.status}
-              </span>
-            )}
-          </div>
-          <div className="px-3 py-1 text-xs bg-amber-100 text-amber-800 rounded-full">
-            {t("dashboard.messages.connecting", "Connecting...")}
-          </div>
-        </div>
+	// Socket not connected UI
+	if (!isConnected) {
+		return (
+			<div className="flex flex-col h-full bg-background">
+				{/* Header */}
+				<div className="flex items-center gap-3 p-4 bg-card border-b border-border shrink-0">
+					<Button
+						role="button"
+						className="block md:hidden p-2"
+						variant={"ghost"}
+						onClick={() => setOpenChatList()}
+					>
+						{isOpenChatList ? (
+							<PanelLeftOpen size={20} className="text-foreground" />
+						) : (
+							<PanelRightOpen size={20} className="text-foreground" />
+						)}
+					</Button>
+					<Avatar className="h-12 w-12 shrink-0 shadow-soft border border-border">
+						<AvatarImage
+							src={conversationItem?.imageUrl as string}
+							alt={conversationItem.name}
+						/>
+						<AvatarFallback className="font-medium bg-muted">
+							{initials}
+						</AvatarFallback>
+					</Avatar>
+					<div className="flex-1">
+						<h2 className="font-semibold text-foreground">{conversationItem.name}</h2>
+						{conversationItem?.status && (
+							<span className="text-xs text-muted-foreground">
+								{conversationItem.status}
+							</span>
+						)}
+					</div>
+					<div className="px-3 py-1 text-xs bg-amber-100 text-amber-800 rounded-full">
+						{t("dashboard.messages.connecting", "Connecting...")}
+					</div>
+				</div>
 
-        {/* Connection warning */}
-        <div className="flex-1 flex items-center justify-center">
-          <div className="text-center p-8">
-            <div className="inline-block p-4 bg-amber-100 rounded-full mb-4">
-              <svg
-                className="w-12 h-12 text-amber-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                />
-              </svg>
-            </div>
-            <h3 className="text-lg font-semibold text-amber-800 mb-2">
-              {t("dashboard.messages.connection_lost", "Connection Lost")}
-            </h3>
-            <p className="text-amber-600 mb-4">
-              {t(
-                "dashboard.messages.reconnecting_message",
-                "Trying to reconnect to chat server...",
-              )}
-            </p>
-            <div className="flex justify-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-amber-600"></div>
-            </div>
-          </div>
-        </div>
+				{/* Connection warning */}
+				<div className="flex-1 flex items-center justify-center">
+					<div className="text-center p-8">
+						<div className="inline-block p-4 bg-amber-100 rounded-full mb-4">
+							<svg
+								className="w-12 h-12 text-amber-600"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth={2}
+									d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+								/>
+							</svg>
+						</div>
+						<h3 className="text-lg font-semibold text-amber-800 mb-2">
+							{t("dashboard.messages.connection_lost", "Connection Lost")}
+						</h3>
+						<p className="text-amber-600 mb-4">
+							{t("dashboard.messages.reconnecting_message", "Trying to reconnect to chat server...")}
+						</p>
+						<div className="flex justify-center">
+							<div className="animate-spin rounded-full h-8 w-8 border-b-2 border-amber-600"></div>
+						</div>
+					</div>
+				</div>
 
-        {/* Disabled input */}
-        <div className="shrink-0 p-4 border-t border-border">
-          <div className="relative opacity-50">
-            <div className="flex items-center gap-2 px-4 py-3 bg-muted rounded-full">
-              <div className="flex-1 text-muted-foreground">
-                {t(
-                  "dashboard.messages.reconnecting_server",
-                  "Reconnecting to server...",
-                )}
-              </div>
-              <Skeleton className="h-8 w-8 rounded-full" />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+				{/* Disabled input */}
+				<div className="shrink-0 p-4 border-t border-border">
+					<div className="relative opacity-50">
+						<div className="flex items-center gap-2 px-4 py-3 bg-muted rounded-full">
+							<div className="flex-1 text-muted-foreground">
+								{t("dashboard.messages.reconnecting_server", "Reconnecting to server...")}
+							</div>
+							<Skeleton className="h-8 w-8 rounded-full" />
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
 
   if (isLoading) {
     return (
@@ -446,14 +433,14 @@ export default function ChatArea({
         <ChatActions conversationItem={conversationItem} />
       </div>
 
-      <div className="px-4 py-1 bg-green-50 border-b border-green-200 dark:bg-green-900 dark:border-green-800">
-        <div className="flex items-center justify-center gap-2">
-          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-          <span className="text-xs text-green-700 dark:text-green-200">
-            {t("call.connected", "Connected")}
-          </span>
-        </div>
-      </div>
+			<div className="px-4 py-1 bg-green-50 border-b border-green-200 dark:bg-green-900 dark:border-green-800">
+				<div className="flex items-center justify-center gap-2">
+					<div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+					<span className="text-xs text-green-700 dark:text-green-200">
+						{t("call.connected", "Connected")}
+					</span>
+				</div>
+			</div>
 
       <div className="flex-1 overflow-y-auto" ref={bottomRef}>
         <div className="h-full py-5">
@@ -476,58 +463,58 @@ export default function ChatArea({
                   </button>
                 </div>
 
-                <div className="w-full space-y-2">
-                  {message?.content.map((message) => (
-                    <MessageBubble
-                      ref={(el) => {
-                        if (el) messageRef.current[message.chatId] = el;
-                      }}
-                      key={message.chatId}
-                      content={message.message}
-                      time={formatMessageTime(message.createdDate)}
-                      isRead={message.status === "READ"}
-                      images={message.documentUrl ? [message.documentUrl] : []}
-                      messageType={message.messageType}
-                      onDelete={onDelete}
-                      id={message.chatId}
-                      fromUserId={message.fromUserId}
-                      toUserId={message.toUserId}
-                      message={message}
-                      onScrollToExactlyMessage={onScrollToExactlyMessage}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="flex flex-col items-center justify-center h-full">
-              <div className="text-center p-8">
-                <div className="inline-block p-4 bg-muted rounded-full mb-4">
-                  <svg
-                    className="w-12 h-12 text-muted-foreground"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                    />
-                  </svg>
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {t("dashboard.messages.no_messages_yet")}
-                </h3>
-                <p className="text-muted-foreground">
-                  {t("dashboard.messages.start_conversation")}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+								<div className="w-full space-y-2">
+									{message?.content.map((message) => (
+										<MessageBubble
+											ref={(el) => {
+												if (el) messageRef.current[message.chatId] = el;
+											}}
+											key={message.chatId}
+											content={message.message}
+											time={formatMessageTime(message.createdDate)}
+											isRead={message.status === "READ"}
+											images={message.documentUrl ? [message.documentUrl] : []}
+											messageType={message.messageType}
+											onDelete={onDelete}
+											id={message.chatId}
+											fromUserId={message.fromUserId}
+											toUserId={message.toUserId}
+											message={message}
+											onScrollToExactlyMessage={onScrollToExactlyMessage}
+										/>
+									))}
+								</div>
+							</div>
+						))
+					) : (
+						<div className="flex flex-col items-center justify-center h-full">
+							<div className="text-center p-8">
+								<div className="inline-block p-4 bg-muted rounded-full mb-4">
+									<svg
+										className="w-12 h-12 text-muted-foreground"
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+									>
+										<path
+											strokeLinecap="round"
+											strokeLinejoin="round"
+											strokeWidth={2}
+											d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+										/>
+									</svg>
+								</div>
+								<h3 className="text-lg font-semibold text-foreground mb-2">
+									{t("dashboard.messages.no_messages_yet")}
+								</h3>
+								<p className="text-muted-foreground">
+									{t("dashboard.messages.start_conversation")}
+								</p>
+							</div>
+						</div>
+					)}
+				</div>
+			</div>
 
       <div className="shrink-0">
         <ChatInput onSendMessage={onSendMessage} disabled={!isConnected} />

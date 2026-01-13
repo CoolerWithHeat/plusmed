@@ -51,10 +51,10 @@ export async function handleVerifyOtpSubmitUtil(
 		if (res.statusName === "user_logged_in") {
 			setAuthToken(res?.data?.token as string);
 			setAccessToken(res?.data?.token as string);
-			const tempRegisteredUser = new TempRegisteredUserStorage().tempRegisteredUser;
+			const tempRegistredUser = new TempRegisteredUserStorage().tempRegisteredUser;
 			saveUserInfo({
 				...res?.data,
-				role: !tempRegisteredUser?.isPatient ? "doctor" : "patient",
+				role: !tempRegistredUser?.isPatient ? "doctor" : "patient",
 			});
 			clear();
 			queryClient?.invalidateQueries({ queryKey: ['user-info'] });
