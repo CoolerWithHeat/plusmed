@@ -32,8 +32,18 @@ export const PatientGeneral = () => {
 
     if (language === "uz-UZ") {
       const months = [
-        "Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun",
-        "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"
+        "Yanvar",
+        "Fevral",
+        "Mart",
+        "Aprel",
+        "May",
+        "Iyun",
+        "Iyul",
+        "Avgust",
+        "Sentabr",
+        "Oktabr",
+        "Noyabr",
+        "Dekabr",
       ];
       const day = date.getDate();
       const month = months[date.getMonth()];
@@ -209,7 +219,7 @@ export const PatientGeneral = () => {
               <Button
                 onClick={() => navigate("/dashboard/appointments")}
                 variant="outline"
-                className="!bg-transparent text-primary font-semibold text-sm hover:text-red-600"
+                className="!bg-primary text-white font-semibold text-sm hover:text-white"
               >
                 {t("dashboard.general.view_all", "View All")}
               </Button>
