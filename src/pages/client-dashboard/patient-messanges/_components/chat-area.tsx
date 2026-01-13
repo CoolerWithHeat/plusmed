@@ -2,7 +2,7 @@ import { Button } from "@/components";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { useSocket } from "@/hooks/socket/use-general-socket";
+import { useStompSocket } from "@/hooks/socket/use-general-socket";
 import { useAuthStore } from "@/stores/auth-store";
 import { useMessangerStore } from "@/stores/messanger-store";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
@@ -38,7 +38,7 @@ export default function ChatArea({
   const messagesRef = useRef<MessageType[]>([]);
   const { t, i18n } = useTranslation();
   const confirm = useConfirm();
-  const { socket, isConnected: socketConnected } = useSocket();
+  const { client, connected } = useStompSocket(); // Use Stomp socket from context
   const {
     auth: { user },
   } = useAuthStore();
@@ -53,9 +53,9 @@ export default function ChatArea({
     addMessage,
   } = useMessangerStore();
 
+  // Use the socket connection status from props if provided
   const isConnected =
-    isSocketConnected !== undefined ? isSocketConnected : socketConnected;
-  const client = socket;
+    isSocketConnected !== undefined ? isSocketConnected : connected;
 
   useEffect(() => {
     if (!isConnected) {
@@ -82,7 +82,7 @@ export default function ChatArea({
         return dateString;
       }
     },
-    [i18n.language],
+    [i18n.language]
   );
 
   const onDelete = useCallback(
@@ -91,8 +91,8 @@ export default function ChatArea({
         toast.error(
           t(
             "dashboard.messages.not_connected",
-            "Not connected to server. Please try again.",
-          ),
+            "Not connected to server. Please try again."
+          )
         );
         return;
       }
@@ -101,7 +101,7 @@ export default function ChatArea({
         title: t("dashboard.messages.delete_message_title", "Delete Message"),
         body: t(
           "dashboard.messages.delete_message_body",
-          "Are you sure you want to delete this message?",
+          "Are you sure you want to delete this message?"
         ),
         actionButton: t("common.delete", "Delete"),
         cancelButton: t("common.cancel", "Cancel"),
@@ -141,12 +141,12 @@ export default function ChatArea({
 
           removeMessage(chatId);
           toast.success(
-            t("dashboard.messages.message_deleted", "Message deleted"),
+            t("dashboard.messages.message_deleted", "Message deleted")
           );
         })
         .catch(() => {});
     },
-    [client, removeMessage, confirm, isConnected, t],
+    [client, removeMessage, confirm, isConnected, t]
   );
 
   const onSendMessage = (message: string) => {
@@ -156,8 +156,8 @@ export default function ChatArea({
       toast.error(
         t(
           "dashboard.messages.not_connected",
-          "Not connected to server. Please try again.",
-        ),
+          "Not connected to server. Please try again."
+        )
       );
       return;
     }
@@ -227,7 +227,7 @@ export default function ChatArea({
 
       updateMessage(readMessage);
     },
-    [client, conversationItem?.id, updateMessage, isConnected],
+    [client, conversationItem?.id, updateMessage, isConnected]
   );
 
   // Auto-scroll to bottom
@@ -273,7 +273,7 @@ export default function ChatArea({
       });
       setReplyId(chatId);
     },
-    [setReplyId],
+    [setReplyId]
   );
 
   const renderSkeletons = () => (
@@ -291,10 +291,14 @@ export default function ChatArea({
       {Array.from({ length: 5 }).map((_, i) => (
         <div key={i} className="px-4">
           <div
-            className={`flex ${i % 2 === 0 ? "justify-start" : "justify-end"} mb-4`}
+            className={`flex ${
+              i % 2 === 0 ? "justify-start" : "justify-end"
+            } mb-4`}
           >
             <div
-              className={`max-w-[70%] ${i % 2 === 0 ? "" : "flex flex-col items-end"}`}
+              className={`max-w-[70%] ${
+                i % 2 === 0 ? "" : "flex flex-col items-end"
+              }`}
             >
               <Skeleton className="h-8 w-32 mb-1" />
               <Skeleton
@@ -373,7 +377,7 @@ export default function ChatArea({
             <p className="text-amber-600 mb-4">
               {t(
                 "dashboard.messages.reconnecting_message",
-                "Trying to reconnect to chat server...",
+                "Trying to reconnect to chat server..."
               )}
             </p>
             <div className="flex justify-center">
@@ -389,7 +393,7 @@ export default function ChatArea({
               <div className="flex-1 text-muted-foreground">
                 {t(
                   "dashboard.messages.reconnecting_server",
-                  "Reconnecting to server...",
+                  "Reconnecting to server..."
                 )}
               </div>
               <Skeleton className="h-8 w-8 rounded-full" />
