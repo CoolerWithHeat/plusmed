@@ -86,28 +86,30 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
       </div>
 
       {/* Action Buttons */}
-      <div className="flex gap-3 mt-4">
-        <Button
-          onClick={(e) => {
-            e.stopPropagation();
-            onCancel();
-          }}
-          variant="outline"
-          className="flex-1 border-red-600 capitalize text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-xl h-11"
-        >
-          {t("dashboard.make-appointment.cancel-appointment")}
-        </Button>
+      {appointment.status === AppointmentStatus.PENDING && (
+        <div className="flex gap-3 mt-4">
+          <Button
+            onClick={(e) => {
+              e.stopPropagation();
+              onCancel();
+            }}
+            variant="outline"
+            className="flex-1 border-red-600 capitalize text-sm text-red-600 hover:bg-red-50 hover:text-red-700 rounded-xl h-11"
+          >
+            {t("dashboard.make-appointment.cancel-appointment")}
+          </Button>
 
-        <Button
-          onClick={(e) => {
-            e.stopPropagation();
-            onReschedule();
-          }}
-          className="flex-1 bg-red-600 capitalize text-sm hover:bg-red-700 text-white rounded-xl h-11"
-        >
-          {t("dashboard.make-appointment.reschedule")}
-        </Button>
-      </div>
+          <Button
+            onClick={(e) => {
+              e.stopPropagation();
+              onReschedule();
+            }}
+            className="flex-1 bg-red-600 capitalize text-sm hover:bg-red-700 text-white rounded-xl h-11"
+          >
+            {t("dashboard.make-appointment.reschedule")}
+          </Button>
+        </div>
+      )}
     </Card>
   );
 };
