@@ -20,7 +20,7 @@ interface RatePaginationProps {
   readonly defaultPageSize?: string;
 }
 
-const DEFAULT_DATA_PER_PAGE = ["9", "18", "27"];
+const DEFAULT_DATA_PER_PAGE = ["12", "24", "48"];
 
 export const RatePagination: React.FC<RatePaginationProps> = ({
   total = 10,

@@ -1,8 +1,9 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
 import {
-	getAcceptLangHeader,
-	getHeaderLanguage,
+    getAcceptLangHeader,
+    getHeaderLanguage,
 } from "@/utils/get-accept-language";
+import { performLogout } from "@/utils/logout";
 import { getAuthToken, getRefreshToken } from "@/utils/token-service";
 
 export const apiConfig = axios.create({
@@ -55,12 +56,18 @@ apiConfig.interceptors.response.use(undefined, async (error) => {
 
 	const refreshToken = getRefreshToken();
 
-	if (
-		error.response.status === 401 &&
-		refreshToken &&
-		error.config.retryCount < 1
-	) {
-		error.config.retryCount++;
+	// Handle 401 Unauthorized errors
+	if (error.response?.status === 401) {
+		// If no refresh token exists or we already retried, logout the user
+		if (!refreshToken || error.config.retryCount >= 1) {
+			performLogout();
+			return Promise.reject(error);
+		}
+
+		// Increment retry count for refresh token attempt
+		if (error.config.retryCount < 1) {
+			error.config.retryCount++;
+		}
 	}
 
 	return Promise.reject(error);
