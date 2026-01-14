@@ -41,6 +41,7 @@ export default function MessagesPage() {
   const [messageLoading, setMessageLoading] = useState(false);
 
   const messageSubscriptionRef = useRef<any>(null);
+  const lastRequestedChatIdRef = useRef<string | null>(null);
 
   const {
     auth: { user },
@@ -58,6 +59,13 @@ export default function MessagesPage() {
     string | null
   >(doctorIdFromUrl);
   const [isOpenChatList, setOpenChatList] = useState(false);
+
+  // Reset tracking when conversation changes
+  useEffect(() => {
+    if (activeConversationId) {
+      lastRequestedChatIdRef.current = activeConversationId;
+    }
+  }, [activeConversationId]);
 
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isLoading } =
     useGetChatList({ size: 15 });
@@ -89,25 +97,49 @@ export default function MessagesPage() {
   const onSelectConversation = useCallback(
     async (conversation: ConversationItem) => {
       const id = String(conversation.id);
+
+      // Prevent duplicate requests for the same chat if it's already active
+      if (
+        activeConversationId === id &&
+        lastRequestedChatIdRef.current === id
+      ) {
+        return;
+      }
+
       setActiveConversationId(id);
       addQueryParams({ doctorId: id });
+      lastRequestedChatIdRef.current = id;
+
+      // Set loading state when selecting conversation
+      setMessageLoading(true);
 
       const { messages } = await getCachedMessages(conversation);
-
-      const data = JSON.stringify({ page: 1, size: 30 });
-      // @ts-expect-error
-      socket?.send(`/chat/list`, {}, data);
       setMessages(messages as Array<MessageType>);
-      const messageContent = JSON.stringify({
-        toUserId: conversation.id,
-        page: 1,
-        size: 100,
-        type: conversation.type,
-      });
-      // @ts-expect-error
-      socket?.send(`/message/list`, {}, messageContent);
+
+      // Only send requests if socket is connected
+      if (socket && isConnected) {
+        const data = JSON.stringify({ page: 1, size: 30 });
+        socket.publish({
+          destination: "/chat/list",
+          body: data,
+        });
+
+        const messageContent = JSON.stringify({
+          toUserId: conversation.id,
+          page: 1,
+          size: 100,
+          type: conversation.type,
+        });
+        socket.publish({
+          destination: "/message/list",
+          body: messageContent,
+        });
+      } else {
+        // If socket not connected, stop loading after showing cached messages
+        setMessageLoading(false);
+      }
     },
-    [addQueryParams],
+    [addQueryParams, socket, isConnected, setMessages, activeConversationId]
   );
 
   useEffect(() => {
@@ -122,7 +154,7 @@ export default function MessagesPage() {
       {
         root: containerRef.current,
         rootMargin: "120px",
-      },
+      }
     );
 
     observer.observe(loadMoreRef.current);
@@ -131,53 +163,90 @@ export default function MessagesPage() {
   }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   useEffect(() => {
+    // Clean up previous subscription first
+    if (messageSubscriptionRef.current) {
+      messageSubscriptionRef.current.unsubscribe();
+      messageSubscriptionRef.current = null;
+    }
+
+    // Only subscribe if we have all required conditions
     if (selectedChat && socket && isConnected) {
       const userId = user?.id || loggedUser?.id;
 
-      if (messageSubscriptionRef.current) {
-        messageSubscriptionRef.current.unsubscribe();
-      }
+      // Add a small delay to prevent race conditions with multiple rapid selections
+      const timeoutId = setTimeout(() => {
+        // Double-check the chat is still selected
+        if (String(selectedChat.id) !== lastRequestedChatIdRef.current) {
+          return;
+        }
 
-      messageSubscriptionRef.current = socket.subscribe(
-        `/topic/message/list/${userId}/${selectedChat?.id}`,
-        (messages) => {
-          const chatMessages = JSON.parse(messages.body);
-          const chat = { ...selectedChat, ...chatMessages };
+        // Request fresh messages when subscribing
+        const messageContent = JSON.stringify({
+          toUserId: selectedChat.id,
+          page: 1,
+          size: 100,
+          type: selectedChat.type,
+        });
+        socket.publish({
+          destination: "/message/list",
+          body: messageContent,
+        });
 
-          setMessageLoading(false);
+        messageSubscriptionRef.current = socket.subscribe(
+          `/topic/message/list/${userId}/${selectedChat?.id}`,
+          (messages) => {
+            const chatMessages = JSON.parse(messages.body);
+            const chat = { ...selectedChat, ...chatMessages };
 
-          if (selectedChat?.count > 0) {
-            const lastMessage =
-              chatMessages.object[chatMessages.object.length - 1];
+            setMessageLoading(false);
 
-            const data = JSON.stringify({ page: 1, size: 30 });
-            // @ts-expect-error
-            socket.send(`/chat/list`, {}, data);
+            if (selectedChat?.count > 0) {
+              const lastMessage =
+                chatMessages.object[chatMessages.object.length - 1];
 
-            const messageContent = JSON.stringify({
-              id: lastMessage?.chatId,
-              chatStatus: "READ",
-              type: selectedChat?.type,
+              const data = JSON.stringify({ page: 1, size: 30 });
+              socket.publish({
+                destination: "/chat/list",
+                body: data,
+              });
+
+              const messageContent = JSON.stringify({
+                id: lastMessage?.chatId,
+                chatStatus: "READ",
+                type: selectedChat?.type,
+              });
+              socket.publish({
+                destination: "/addOrReadMessage",
+                body: messageContent,
+              });
+            }
+
+            setChatMessages(chat).then((messages) => {
+              setMessages(messages);
             });
-            // @ts-expect-error
-            socket.send(`/addOrReadMessage`, {}, messageContent);
           }
+        );
+      }, 100); // 100ms delay to debounce rapid selections
 
-          setChatMessages(chat).then((messages) => {
-            setMessages(messages);
-          });
-        },
-      );
+      return () => {
+        clearTimeout(timeoutId);
+        if (messageSubscriptionRef.current) {
+          messageSubscriptionRef.current.unsubscribe();
+          messageSubscriptionRef.current = null;
+        }
+      };
+    } else if (!isConnected && selectedChat) {
+      // If socket is not connected but we have a selected chat, stop loading
+      setMessageLoading(false);
     }
-
-    // 清理函数
-    return () => {
-      if (messageSubscriptionRef.current) {
-        messageSubscriptionRef.current.unsubscribe();
-        messageSubscriptionRef.current = null;
-      }
-    };
-  }, [selectedChat, socket]);
+  }, [
+    selectedChat,
+    socket,
+    isConnected,
+    user?.id,
+    loggedUser?.id,
+    setMessages,
+  ]);
 
   return (
     <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
@@ -185,7 +254,7 @@ export default function MessagesPage() {
         ref={containerRef}
         className={cn(
           "w-full md:max-w-96 h-full overflow-y-auto transition-all",
-          isOpenChatList ? "max-w-full" : "max-w-0",
+          isOpenChatList ? "max-w-full" : "max-w-0"
         )}
       >
         {isLoading && conversations.length === 0 && (

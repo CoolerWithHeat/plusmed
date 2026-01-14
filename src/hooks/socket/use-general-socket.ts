@@ -54,7 +54,7 @@ export function useStompSocket() {
 			},
 			brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
 			// Exponential backoff retry strategy
-			reconnectDelay: 300, // 5 seconds base delay
+			reconnectDelay: 5000, // 5 seconds base delay
 
 			beforeConnect: () => {
 				if (reconnectAttemptsRef.current >= maxReconnectAttempts) {
@@ -212,19 +212,23 @@ export function useSocket(): UseSocketReturn {
 	const [isConnected, setIsConnected] = useState<boolean>(false);
 	const socketRef = useRef<Client | null>(null);
 	const reconnectAttemptsRef = useRef<number>(0);
+	const isInitializingRef = useRef<boolean>(false);
 	const maxReconnectAttempts = 5;
 
-	const initializeSocket = useCallback(() => {
+	useEffect(() => {
+		// Prevent multiple initializations
+		if (isInitializingRef.current || socketRef.current?.active) {
+			return;
+		}
+
 		const token = getAuthToken();
 
 		if (!token) {
 			console.warn("No auth token available for WebSocket connection");
-			return null;
+			return;
 		}
 
-		if (socketRef.current?.active) {
-			socketRef.current.deactivate();
-		}
+		isInitializingRef.current = true;
 
 		const stompClient = new Client({
 			webSocketFactory: () => new SockJS(import.meta.env.VITE_SOCKET_URL, null, {
@@ -234,9 +238,10 @@ export function useSocket(): UseSocketReturn {
 				Authorization: `Bearer ${token}`,
 			},
 			brokerURL: import.meta.env.VITE_SOCKET_URL.replace(/^http/, 'ws'),
-			// Exponential backoff retry strategy
-			reconnectDelay: 5000,
-
+			// Increase reconnect delay to prevent too many requests
+			reconnectDelay: 10000, // 10 seconds
+			
+			// Disable automatic reconnection - we'll handle it manually
 			debug: (str: string) => {
 				if (import.meta.env.DEV) {
 					console.log(str);
@@ -248,20 +253,23 @@ export function useSocket(): UseSocketReturn {
 				setSocket(stompClient);
 				setIsConnected(true);
 				reconnectAttemptsRef.current = 0;
+				isInitializingRef.current = false;
 			},
 
 			onDisconnect: () => {
 				console.log("Disconnected from WebSocket");
 				setIsConnected(false);
 				setSocket(null);
+				isInitializingRef.current = false;
 			},
 
 			onStompError: (frame: IFrame) => {
 				console.error("STOMP error:", frame.headers.message, frame.body);
 				setIsConnected(false);
 				setSocket(null);
+				isInitializingRef.current = false;
 
-				// Authentication error bo'lsa, reconnect qilmaslik
+				// Authentication error - don't reconnect
 				if (frame.headers.message?.includes("401")) {
 					stompClient.deactivate();
 				}
@@ -271,17 +279,20 @@ export function useSocket(): UseSocketReturn {
 				console.error("WebSocket error:", event);
 				setIsConnected(false);
 				setSocket(null);
+				isInitializingRef.current = false;
 			},
 
 			onWebSocketClose: (closeEvent) => {
 				console.log("WebSocket closed:", closeEvent.code, closeEvent.reason);
 				setIsConnected(false);
 				setSocket(null);
+				isInitializingRef.current = false;
 
-				// Auth failed yoki token expired bo'lsa
+				// Auth failed or token expired
 				if (closeEvent.code === 4001 || closeEvent.code === 4002) {
 					console.error("Authentication failed, not reconnecting");
 					stompClient.deactivate();
+					return;
 				}
 
 				reconnectAttemptsRef.current++;
@@ -297,27 +308,34 @@ export function useSocket(): UseSocketReturn {
 		stompClient.activate();
 		socketRef.current = stompClient;
 
-		return stompClient;
-	}, []);
-
-	useEffect(() => {
-		initializeSocket();
-
 		return () => {
 			if (socketRef.current?.active) {
 				socketRef.current.deactivate();
 			}
+			socketRef.current = null;
 			setSocket(null);
 			setIsConnected(false);
 			reconnectAttemptsRef.current = 0;
+			isInitializingRef.current = false;
 		};
-	}, [initializeSocket]);
+	}, []); // Empty deps - only run once on mount
 
 	const reconnect = useCallback(() => {
 		console.log("Manual reconnection requested");
+		
+		// Deactivate existing connection first
+		if (socketRef.current?.active) {
+			socketRef.current.deactivate();
+		}
+		
+		socketRef.current = null;
 		reconnectAttemptsRef.current = 0;
-		initializeSocket();
-	}, [initializeSocket]);
+		isInitializingRef.current = false;
+		
+		// Force re-render to trigger useEffect
+		setSocket(null);
+		setIsConnected(false);
+	}, []);
 
 	return {
 		socket,

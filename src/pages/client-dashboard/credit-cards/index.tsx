@@ -114,7 +114,7 @@ export default function CreditsCardsPage() {
                   key={card.id}
                   className={cn(
                     "relative group",
-                    !card.verify && "cursor-pointer",
+                    !card.verify && "cursor-pointer"
                   )}
                   onClick={() => {
                     if (!card.verify) handleVerifyCard(card);
@@ -176,6 +176,11 @@ export default function CreditsCardsPage() {
                       <div className="text-lg font-semibold">
                         {card?.number}
                       </div>
+                      {!card.verify && (
+                        <div className="text-xs bg-yellow-500/20 text-yellow-300 px-3 py-1.5 rounded-md font-medium">
+                          {t("creditCards.pendingVerification")}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

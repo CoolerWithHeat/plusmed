@@ -35,7 +35,13 @@ export const PatientAppointmentCard: React.FC<PatientAppointmentCardProps> = ({
         className
       )}
     >
-      <div className="flex items-center gap-4 pb-4 border-b border-gray-200">
+      <div
+        className={cn(
+          "flex items-center gap-4 pb-4",
+          appointment.status === AppointmentStatus.PENDING &&
+            "border-b border-gray-200"
+        )}
+      >
         <div className="flex-shrink-0">
           <img
             className="w-24 h-24 rounded-lg object-cover"

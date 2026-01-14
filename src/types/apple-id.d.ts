@@ -9,14 +9,16 @@ declare global {
 	}
 }
 
-interface AppleAuthInit {
+export interface AppleAuthInit {
 	clientId: string;
 	scope?: string;
 	redirectURI?: string;
 	usePopup?: boolean;
+	state?: string;
+	nonce?: string;
 }
 
-interface AppleAuthResponse {
+export interface AppleAuthResponse {
 	authorization: {
 		id_token: string;
 		code: string;
@@ -31,4 +33,6 @@ interface AppleAuthResponse {
 	};
 }
 
-export type { AppleAuthInit, AppleAuthResponse };
+export interface AppleAuthError {
+	error: string;
+}
