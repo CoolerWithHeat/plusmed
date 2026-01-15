@@ -365,6 +365,8 @@
     "save-changes": "Save changes",
     "show-more": "Show more",
     "clear": "Clear",
+    "clearAll": "Clear All",
+    "maxSelectionsReached": "Maximum 3 selections. Deselect one to choose another.",
     "no-results": "No results found",
     "currency": "UZS",
     "loading": "Loading...",
