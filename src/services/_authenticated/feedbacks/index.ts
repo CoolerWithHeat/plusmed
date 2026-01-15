@@ -3,18 +3,31 @@ import type { ApiResponse } from "@/api-response";
 import { apiConfig } from "@/services/axios";
 import type { IFeedback } from "@/types/_authenticated/feedbacks";
 
-interface IFetchFeedbacks {
-	doctorId: number;
+interface IFetchPatientFeedbacks {
 	size: string;
 	page: string;
 	isPublic?: boolean;
 	rating?: number;
 }
 
+interface IFetchDoctorFeedbacks extends IFetchPatientFeedbacks {
+	doctorId: number;
+}
+
 export class FeedbacksService {
-	public static async fetchFeedbacks(params: IFetchFeedbacks): Promise<
+	public static async fetchPatientFeedbacks(params: IFetchPatientFeedbacks): Promise<
 		ApiResponse<{
-			count: 0;
+			count: number;
+			feedbacks: IFeedback[];
+		}>
+	> {
+		const response = await apiConfig.post("/patient/getFeedbackQuestions", params);
+		return response.data;
+	}
+
+	public static async fetchDoctorFeedbacks(params: IFetchDoctorFeedbacks): Promise<
+		ApiResponse<{
+			count: number;
 			feedbacks: IFeedback[];
 		}>
 	> {
@@ -24,9 +37,17 @@ export class FeedbacksService {
 
 	public useFetchPatientFeedbacks() {
 		return useMutation({
-			mutationFn: (params: IFetchFeedbacks) =>
-				FeedbacksService.fetchFeedbacks(params),
+			mutationFn: (params: IFetchPatientFeedbacks) =>
+				FeedbacksService.fetchPatientFeedbacks(params),
 			mutationKey: ["patient-feedbacks"],
+		});
+	}
+
+	public useFetchDoctorFeedbacks() {
+		return useMutation({
+			mutationFn: (params: IFetchDoctorFeedbacks) =>
+				FeedbacksService.fetchDoctorFeedbacks(params),
+			mutationKey: ["doctor-feedbacks"],
 		});
 	}
 }

@@ -51,7 +51,7 @@ export default function AppointmentsPage() {
         ? formatToYYYYMMDD(new Date(queryParams.date))
         : undefined,
     }),
-    [queryParams],
+    [queryParams]
   );
 
   const {
@@ -78,7 +78,7 @@ export default function AppointmentsPage() {
         root: null,
         rootMargin: "250px",
         threshold: 0,
-      },
+      }
     );
 
     observer.observe(loadMoreRef.current);
@@ -109,8 +109,8 @@ export default function AppointmentsPage() {
       toast.success(
         t(
           "dashboard.appointments.delete_success",
-          "Appointment cancelled successfully",
-        ),
+          "Appointment cancelled successfully"
+        )
       );
 
       setIsCancelDialogOpen(false);
@@ -118,10 +118,7 @@ export default function AppointmentsPage() {
       refetch();
     } catch (error) {
       toast.error(
-        t(
-          "dashboard.appointments.delete_error",
-          "Failed to cancel appointment",
-        ),
+        t("dashboard.appointments.delete_error", "Failed to cancel appointment")
       );
     } finally {
       setIsCancelling(false);
@@ -158,7 +155,7 @@ export default function AppointmentsPage() {
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4",
+            "grid grid-cols-1 md:grid-cols-2 gap-6 mt-4"
           )}
         >
           {!isLoading && appointments.length === 0 ? (
@@ -170,13 +167,13 @@ export default function AppointmentsPage() {
                 <EmptyPlaceholder.Title>
                   {t(
                     "dashboard.general.no_appointments",
-                    "No appointments found",
+                    "No appointments found"
                   )}
                 </EmptyPlaceholder.Title>
                 <EmptyPlaceholder.Description>
                   {t(
                     "dashboard.general.no_appointments_description",
-                    "Try adjusting your filters or search query",
+                    "Try adjusting your filters or search query"
                   )}
                 </EmptyPlaceholder.Description>
               </EmptyPlaceholder>
@@ -194,7 +191,7 @@ export default function AppointmentsPage() {
                   onCancel={() => handleCancelAppointment(appointment)}
                   onChat={() =>
                     navigate(
-                      `/dashboard/messages?doctorId=${appointment.doctorId}`,
+                      `/dashboard/messages?doctorId=${appointment.doctorId}`
                     )
                   }
                 />
@@ -202,15 +199,29 @@ export default function AppointmentsPage() {
             ))
           )}
           {isLoading && (
-            <div className="col-span-1 md:col-span-2">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {[...Array(4)].map((_, idx) => (
-                  <div key={idx} className="space-y-3">
-                    <Skeleton className="h-56 w-full rounded-xl" />
+            <>
+              {[...Array(4)].map((_, idx) => (
+                <div
+                  key={idx}
+                  className="border border-gray-200 rounded-2xl p-4 bg-white"
+                >
+                  <div className="flex items-center gap-4">
+                    {/* Doctor Image Skeleton */}
+                    <Skeleton className="w-24 h-24 rounded-lg flex-shrink-0" />
+
+                    {/* Doctor Details Skeleton */}
+                    <div className="flex-1 min-w-0 space-y-2">
+                      <Skeleton className="h-6 w-3/4" />
+                      <Skeleton className="h-4 w-1/2" />
+                      <Skeleton className="h-4 w-1/3" />
+                    </div>
+
+                    {/* Action Button Skeleton */}
+                    <Skeleton className="w-14 h-14 rounded-full flex-shrink-0" />
                   </div>
-                ))}
-              </div>
-            </div>
+                </div>
+              ))}
+            </>
           )}
           <div ref={loadMoreRef} className="col-span-1 md:col-span-2 h-10" />
         </div>
@@ -240,16 +251,16 @@ export default function AppointmentsPage() {
         onOpenChange={setIsCancelDialogOpen}
         title={t(
           "dashboard.appointments.cancel_appointment_title",
-          "Cancel Appointment",
+          "Cancel Appointment"
         )}
         desc={t(
           "dashboard.appointments.cancel_appointment_description",
-          "Are you sure you want to cancel this appointment? This action cannot be undone.",
+          "Are you sure you want to cancel this appointment? This action cannot be undone."
         )}
         cancelBtnText={t("common.cancel", "Cancel")}
         confirmText={t(
           "dashboard.appointments.confirm_cancel",
-          "Yes, Cancel Appointment",
+          "Yes, Cancel Appointment"
         )}
         destructive={true}
         isLoading={isCancelling}

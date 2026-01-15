@@ -365,6 +365,8 @@
     "save-changes": "Save changes",
     "show-more": "Show more",
     "clear": "Clear",
+    "clearAll": "Clear All",
+    "maxSelectionsReached": "Maximum 3 selections. Deselect one to choose another.",
     "no-results": "No results found",
     "currency": "UZS",
     "loading": "Loading...",
@@ -381,6 +383,8 @@
     "user": "User",
     "leader": "Leader",
     "actions": "Actions",
+    "view": "View",
+    "download": "Download",
     "age": "age",
     "copied": "Copied to clipboard",
     "processing": "Processing...",
@@ -1264,6 +1268,29 @@
       "cancel-appointment": "Cancel Appointment",
       "cancelledBy": "Cancelled By"
     },
+    "appointments": {
+      "all_statuses": "All Statuses",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "canceled": "Canceled",
+      "missed": "Missed",
+      "expired": "Expired",
+      "rejected": "Rejected",
+      "status": "Status",
+      "select_status": "Select status",
+      "date": "Date",
+      "delete_success": "Appointment cancelled successfully",
+      "delete_error": "Failed to cancel appointment",
+      "cancel_appointment_title": "Cancel Appointment",
+      "cancel_appointment_description": "Are you sure you want to cancel this appointment? This action cannot be undone.",
+      "confirm_cancel": "Yes, Cancel Appointment",
+      "approve_confirm_title": "Approve Appointment",
+      "approve_confirm_message": "Are you sure you want to approve this appointment?",
+      "approve_success": "Appointment approved successfully",
+      "reject_confirm_title": "Reject Appointment",
+      "reject_confirm_message": "Are you sure you want to reject this appointment?",
+      "reject_success": "Appointment rejected successfully"
+    },
     "linkedDevices": {
       "all": {
         "titleAccount": "Account",
@@ -1657,9 +1684,13 @@
       "fileAccepted": "File successfully accepted.",
       "fileError": "Error accepting file.",
       "documentDeletedSuccess": "Document successfully deleted.",
+      "documentDeletedError": "Error deleting document.",
       "doctorNotFound": "Doctor not found",
       "confirmRemoveTitle": "Confirm document deletion.",
-      "confirmRemoveBody": "Are you sure you want to delete this document?"
+      "confirmRemoveBody": "Are you sure you want to delete this document?",
+      "empty_title": "No documents found",
+      "empty_description": "You haven't uploaded any documents yet. Click the button above to add your first document.",
+      "untitled": "Untitled Document"
     },
     "messages": {
       "conversations": "Conversations",

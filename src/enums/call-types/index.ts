@@ -7,6 +7,8 @@ export enum CallTypes {
 	continueCall = "CONTINUE_CALL",
 	arrivedCall = "ARRIVED_CALL",
 	joinedJitsi = "JOINED_JITSI",
+	DIRECT_CALL = "DIRECT_CALL",
+	INDIRECT_CALL = "INDIRECT_CALL",
 }
 
 export enum CallProviders {

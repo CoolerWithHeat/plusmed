@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
   Card,
@@ -23,6 +24,7 @@ export default function Carousels({
   navPosition?: "sides" | "top-right";
   onClick?: (specialtyCode: string) => void;
 }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   if (isLoading) {
@@ -36,6 +38,14 @@ export default function Carousels({
             />
           ))}
         </div>
+      </div>
+    );
+  }
+
+  if (!specialists || specialists.length === 0) {
+    return (
+      <div className="text-center py-12 text-gray-500 dark:text-gray-400">
+        <p>{t("common.noDataFound")}</p>
       </div>
     );
   }

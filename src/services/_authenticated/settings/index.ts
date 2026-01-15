@@ -2,8 +2,8 @@ import { useMutation } from "@tanstack/react-query";
 import type { StatusCodeEnum } from "@/enums/status-code";
 import { apiConfig } from "@/services/axios";
 import type {
-	IVitals,
-	UpdateUserChangeParams,
+    IVitals,
+    UpdateUserChangeParams,
 } from "@/types/_authenticated/settings";
 import type { UserInfo } from "@/types/auth-user";
 
@@ -123,6 +123,32 @@ export class SettingsService {
 			mutationKey: ["forget-password"],
 			mutationFn: (params: IForgetPasswordParams) =>
 				SettingsService.forgetPassword(params),
+		});
+	}
+
+	// Get vitals list
+	public static async getVitalList() {
+		const response = await apiConfig.get("/patient/getVitalList");
+		return response.data;
+	}
+
+	public useGetVitalList() {
+		return useMutation({
+			mutationKey: ["get-vital-list"],
+			mutationFn: () => SettingsService.getVitalList(),
+		});
+	}
+
+	// Get patient vitals
+	public static async getVitals() {
+		const response = await apiConfig.get("/patient/getVitals");
+		return response.data;
+	}
+
+	public useGetVitals() {
+		return useMutation({
+			mutationKey: ["get-vitals"],
+			mutationFn: () => SettingsService.getVitals(),
 		});
 	}
 }
