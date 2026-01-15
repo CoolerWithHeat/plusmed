@@ -365,6 +365,8 @@
     "save-changes": "O'zgarishlarni saqlash",
     "show-more": "Ko'proq ko'rsatish",
     "clear": "Tozalash",
+    "clearAll": "Hammasini tozalash",
+    "maxSelectionsReached": "Maksimal 3 ta tanlash. Boshqasini tanlash uchun birini olib tashlang.",
     "no-results": "Natija topilmadi",
     "currency": "UZS",
     "loading": "Yuklanmoqda...",

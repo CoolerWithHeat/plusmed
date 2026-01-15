@@ -1,6 +1,9 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import LanguageRuSvg from "@/assets/svg/language-ru.svg";
+import LanguageUseSvg from "@/assets/svg/language-use.svg";
+import LanguageUzbSvg from "@/assets/svg/language-uzb.svg";
 import { i18nConfig, localeMap } from "@/config/i18n-config";
 import { LANGUAGES } from "@/constants/locale";
 import { cn } from "@/lib/utils";
@@ -13,7 +16,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "..";
-import { FlagComponent } from "../ui/phone-input";
 
 const languageChangeListeners = new Set<() => void>();
 
@@ -27,6 +29,12 @@ export const useLanguageChange = (callback: () => void) => {
 };
 
 const { useChangeLanguage } = new SettingsService();
+
+const flagMap: Record<string, string> = {
+  "uz-UZ": LanguageUzbSvg,
+  "en-US": LanguageUseSvg,
+  "ru-RU": LanguageRuSvg,
+};
 
 export const LanguageSelector = ({
   className,
@@ -80,29 +88,19 @@ export const LanguageSelector = ({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        asChild
-        className={cn(
-          `flex gap-1 w-12 h-8 rounded-md cursor-pointer 
-     items-center justify-center border 
-     transition-all duration-200 ease-in-out
-     hover:bg-primary/10 dark:hover:bg-primary/20
-     border-border dark:border-border-dark
-     bg-background dark:bg-background-dark
-     hover:shadow-sm dark:hover:shadow-md`,
-          className
-        )}
-      >
-        <div className="flex items-center justify-center">
-          <FlagComponent
-            className="w-7 h-7 rounded-lg shadow-sm"
-            country={selectedLanguage?.countryCode}
-            countryName={selectedLanguage?.label}
-          />
+      <DropdownMenuTrigger asChild className={cn("cursor-pointer", className)}>
+        <div className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200">
+          <div className="flex items-center justify-center w-7 h-7 rounded-full overflow-hidden">
+            <img
+              src={flagMap[currentLanguage] || flagMap["uz-UZ"]}
+              alt={selectedLanguage?.label}
+              className="w-full h-full object-cover rounded-full"
+            />
+          </div>
         </div>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        className="min-w-24 rounded-md border shadow-lg dark:shadow-xl"
+        className="min-w-32 rounded-md border shadow-lg dark:shadow-xl"
         align="center"
         sideOffset={5}
       >
@@ -111,7 +109,7 @@ export const LanguageSelector = ({
             <DropdownMenuItem
               key={lang.countryCode}
               className={cn(
-                "flex w-full focus:text-primary cursor-pointer rounded-sm items-center justify-start outline-none",
+                "flex w-full focus:text-primary cursor-pointer rounded-sm items-center justify-start gap-2 outline-none",
                 "px-3 py-2",
                 "hover:bg-accent dark:hover:bg-accent-dark",
                 "transition-colors duration-150",
@@ -122,6 +120,11 @@ export const LanguageSelector = ({
               )}
               onClick={() => handleChangeLanguage(lang.value)}
             >
+              <img
+                src={flagMap[lang.value]}
+                alt={lang.label}
+                className="w-5 h-5 rounded-full object-cover"
+              />
               <p className="text-sm font-medium">{t(lang.label)}</p>
             </DropdownMenuItem>
           ))}
