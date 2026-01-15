@@ -1266,6 +1266,29 @@
       "cancel-appointment": "Отменить прием",
       "cancelledBy": "Отменено"
     },
+    "appointments": {
+      "all_statuses": "Все статусы",
+      "scheduled": "Запланировано",
+      "completed": "Завершено",
+      "canceled": "Отменено",
+      "missed": "Пропущено",
+      "expired": "Истекло",
+      "rejected": "Отклонено",
+      "status": "Статус",
+      "select_status": "Выберите статус",
+      "date": "Дата",
+      "delete_success": "Прием успешно отменен",
+      "delete_error": "Не удалось отменить прием",
+      "cancel_appointment_title": "Отменить прием",
+      "cancel_appointment_description": "Вы уверены, что хотите отменить этот прием? Это действие нельзя отменить.",
+      "confirm_cancel": "Да, отменить прием",
+      "approve_confirm_title": "Подтвердить прием",
+      "approve_confirm_message": "Вы уверены, что хотите подтвердить этот прием?",
+      "approve_success": "Прием успешно подтвержден",
+      "reject_confirm_title": "Отклонить прием",
+      "reject_confirm_message": "Вы уверены, что хотите отклонить этот прием?",
+      "reject_success": "Прием успешно отклонен"
+    },
     "linkedDevices": {
       "all": {
         "titleAccount": "Аккаунт",

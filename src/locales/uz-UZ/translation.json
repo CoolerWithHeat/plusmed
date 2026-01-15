@@ -1266,6 +1266,29 @@
       "cancel-appointment": "Qabulni Bekor Qilish",
       "cancelledBy": "Kim tomonidan bekor qilingan"
     },
+    "appointments": {
+      "all_statuses": "Barcha holatlar",
+      "scheduled": "Rejalashtirilgan",
+      "completed": "Tugallangan",
+      "canceled": "Bekor qilingan",
+      "missed": "O'tkazib yuborilgan",
+      "expired": "Muddati o'tgan",
+      "rejected": "Rad etilgan",
+      "status": "Holat",
+      "select_status": "Holatni tanlang",
+      "date": "Sana",
+      "delete_success": "Qabul muvaffaqiyatli bekor qilindi",
+      "delete_error": "Qabulni bekor qilishda xatolik yuz berdi",
+      "cancel_appointment_title": "Qabulni bekor qilish",
+      "cancel_appointment_description": "Ushbu qabulni bekor qilmoqchimisiz? Bu amalni bekor qilib bo'lmaydi.",
+      "confirm_cancel": "Ha, Qabulni Bekor Qilish",
+      "approve_confirm_title": "Qabulni tasdiqlash",
+      "approve_confirm_message": "Ushbu qabulni tasdiqlamoqchimisiz?",
+      "approve_success": "Qabul muvaffaqiyatli tasdiqlandi",
+      "reject_confirm_title": "Qabulni rad etish",
+      "reject_confirm_message": "Ushbu qabulni rad etmoqchimisiz?",
+      "reject_success": "Qabul muvaffaqiyatli rad etildi"
+    },
     "linkedDevices": {
       "all": {
         "titleAccount": "Hisob",

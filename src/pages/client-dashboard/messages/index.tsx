@@ -49,7 +49,6 @@ export default function MessagesPage() {
   const [searchParams] = useSearchParams();
   const doctorIdFromUrl = searchParams.get("doctorId");
 
-  // 关键修复: 正确解构 useSocket 的返回值
   const { socket, isConnected } = useSocket();
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -60,7 +59,6 @@ export default function MessagesPage() {
   >(doctorIdFromUrl);
   const [isOpenChatList, setOpenChatList] = useState(false);
 
-  // Reset tracking when conversation changes
   useEffect(() => {
     if (activeConversationId) {
       lastRequestedChatIdRef.current = activeConversationId;
@@ -141,6 +139,26 @@ export default function MessagesPage() {
     },
     [addQueryParams, socket, isConnected, setMessages, activeConversationId]
   );
+
+  useEffect(() => {
+    if (!activeConversationId && conversations.length > 0 && !doctorIdFromUrl) {
+      const sortedConversations = [...conversations].sort((a, b) => {
+        const aTime = new Date(a.lastConversationTime).getTime();
+        const bTime = new Date(b.lastConversationTime).getTime();
+        return bTime - aTime;
+      });
+
+      const mostRecent = sortedConversations[0];
+      if (mostRecent) {
+        onSelectConversation(mostRecent);
+      }
+    }
+  }, [
+    conversations,
+    activeConversationId,
+    doctorIdFromUrl,
+    onSelectConversation,
+  ]);
 
   useEffect(() => {
     if (!loadMoreRef.current || !containerRef.current || !hasNextPage) return;
@@ -249,11 +267,11 @@ export default function MessagesPage() {
   ]);
 
   return (
-    <PageWrapper className="flex h-[calc(100vh-6rem)] overflow-hidden rounded-lg bg-background">
+    <PageWrapper className="flex h-[calc(100vh-6rem)] rounded-lg bg-background">
       <div
         ref={containerRef}
         className={cn(
-          "w-full md:max-w-96 h-full overflow-y-auto transition-all",
+          "w-full md:max-w-96 h-full overflow-y-auto transition-all border-r rounded-sm border-border",
           isOpenChatList ? "max-w-full" : "max-w-0"
         )}
       >

@@ -1266,6 +1266,29 @@
       "cancel-appointment": "Cancel Appointment",
       "cancelledBy": "Cancelled By"
     },
+    "appointments": {
+      "all_statuses": "All Statuses",
+      "scheduled": "Scheduled",
+      "completed": "Completed",
+      "canceled": "Canceled",
+      "missed": "Missed",
+      "expired": "Expired",
+      "rejected": "Rejected",
+      "status": "Status",
+      "select_status": "Select status",
+      "date": "Date",
+      "delete_success": "Appointment cancelled successfully",
+      "delete_error": "Failed to cancel appointment",
+      "cancel_appointment_title": "Cancel Appointment",
+      "cancel_appointment_description": "Are you sure you want to cancel this appointment? This action cannot be undone.",
+      "confirm_cancel": "Yes, Cancel Appointment",
+      "approve_confirm_title": "Approve Appointment",
+      "approve_confirm_message": "Are you sure you want to approve this appointment?",
+      "approve_success": "Appointment approved successfully",
+      "reject_confirm_title": "Reject Appointment",
+      "reject_confirm_message": "Are you sure you want to reject this appointment?",
+      "reject_success": "Appointment rejected successfully"
+    },
     "linkedDevices": {
       "all": {
         "titleAccount": "Account",
