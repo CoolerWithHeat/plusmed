@@ -3,13 +3,14 @@ import {
   Calendar,
   Clock,
   FileText,
+  MinusIcon,
   Star,
   User,
   X,
 } from "lucide-react";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { format } from "date-fns";
+import { format, isValid } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogClose, DialogContent } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
@@ -25,46 +26,46 @@ interface AppointmentDetailsModalProps {
 export const AppointmentDetailsModal: React.FC<
   AppointmentDetailsModalProps
 > = ({ appointment, open, onClose }) => {
-	const { t } = useTranslation();
-	const { currentLocale } = useLocale();
+  const { t } = useTranslation();
+  const { currentLocale } = useLocale();
 
   if (!appointment) return null;
 
-	const formatDateLocal = (dateInput: string | Date): string => {
-		if (!dateInput) return "";
-		const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
-		return format(date, "dd.MM.yyyy", { locale: currentLocale });
-	};
+  const formatDateLocal = (dateInput: string | Date): string => {
+    if (!dateInput) return "";
+    const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+    return format(date, "dd.MM.yyyy", { locale: currentLocale });
+  };
 
-	const formatDateLocalWithTime24 = (dateInput: string | Date): string => {
-		if (!dateInput) return "";
-		const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
-		return format(date, "dd.MM.yyyy HH:mm", { locale: currentLocale });
-	};
+  const formatDateLocalWithTime24 = (dateInput: string | Date): string => {
+    if (!dateInput) return "";
+    const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+    return format(date, "dd.MM.yyyy HH:mm", { locale: currentLocale });
+  };
 
-	const getStatusColor = (status: string) => {
-		switch (status) {
-			case "CANCELED":
-			case "CANCELLED":
-				return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
-			case "MISSED":
-				return "bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300";
-			case "EXPIRED":
-				return "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300";
-			case "REJECTED":
-				return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
-			case "COMPLETED":
-			case "END_CALL":
-				return "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
-			case "PENDING":
-			case "WAITING":
-				return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300";
-			case "IN_PROGRESS":
-				return "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300";
-			default:
-				return "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300";
-		}
-	};
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "CANCELED":
+      case "CANCELLED":
+        return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
+      case "MISSED":
+        return "bg-orange-100 text-orange-700 dark:bg-orange-900 dark:text-orange-300";
+      case "EXPIRED":
+        return "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300";
+      case "REJECTED":
+        return "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300";
+      case "COMPLETED":
+      case "END_CALL":
+        return "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
+      case "PENDING":
+      case "WAITING":
+        return "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300";
+      case "IN_PROGRESS":
+        return "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300";
+      default:
+        return "bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300";
+    }
+  };
 
   const getAppointmentTypeLabel = (type: string) => {
     return t(`dashboard.make-appointment.types.${type}`, type);
@@ -139,7 +140,7 @@ export const AppointmentDetailsModal: React.FC<
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t(
                       "dashboard.make-appointment.appointmentId",
-                      "Appointment ID",
+                      "Appointment ID"
                     )}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -155,9 +156,13 @@ export const AppointmentDetailsModal: React.FC<
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t("dashboard.make-appointment.date", "Date")}
                   </p>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    {formatDateLocal(appointment.date)}
-                  </p>
+                  {isValid(appointment.date) ? (
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      {formatDateLocal(appointment.date)}
+                    </p>
+                  ) : (
+                    <MinusIcon />
+                  )}
                 </div>
               </div>
 
@@ -186,7 +191,7 @@ export const AppointmentDetailsModal: React.FC<
                   >
                     {t(
                       `dashboard.make-appointment.statuses.${appointment.status}`,
-                      appointment.status,
+                      appointment.status
                     )}
                   </Badge>
                 </div>
@@ -198,7 +203,7 @@ export const AppointmentDetailsModal: React.FC<
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t(
                       "dashboard.make-appointment.appointmentType",
-                      "Appointment Type",
+                      "Appointment Type"
                     )}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -213,7 +218,7 @@ export const AppointmentDetailsModal: React.FC<
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t(
                       "dashboard.make-appointment.patientName",
-                      "Patient Name",
+                      "Patient Name"
                     )}
                   </p>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -229,7 +234,7 @@ export const AppointmentDetailsModal: React.FC<
                     <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       {t(
                         "dashboard.make-appointment.createdDate",
-                        "Created Date",
+                        "Created Date"
                       )}
                     </p>
                     <p className="text-sm text-gray-600 dark:text-gray-400">

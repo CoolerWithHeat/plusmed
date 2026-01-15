@@ -383,6 +383,8 @@
     "user": "Foydalanuvchi",
     "leader": "Lider",
     "actions": "Amallar",
+    "view": "Ko'rish",
+    "download": "Yuklab olish",
     "age": "yosh",
     "copied": "Buferga nusxalandi",
     "processing": "Qayta ishlanmoqda...",
@@ -1680,9 +1682,13 @@
       "fileAccepted": "Fayl muvaffaqiyatli olindi.",
       "fileError": "Fayl olishda xatolik yuz berdi.",
       "documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
+      "documentDeletedError": "Hujjatni o'chirishda xatolik yuz berdi.",
       "doctorNotFound": "Shifokor topilmadi",
       "confirmRemoveTitle": "Hujjatni o'chirishni tasdiqlang",
-      "confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?"
+      "confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?",
+      "empty_title": "Hujjatlar topilmadi",
+      "empty_description": "Siz hali hech qanday hujjat yuklamadingiz. Birinchi hujjatingizni qo'shish uchun yuqoridagi tugmani bosing.",
+      "untitled": "Nomsiz hujjat"
     },
     "messages": {
       "conversations": "Suhbatlar",
