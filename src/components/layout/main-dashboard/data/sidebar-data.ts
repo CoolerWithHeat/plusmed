@@ -1,10 +1,10 @@
 import { CalendarIcon } from "@radix-ui/react-icons";
 import type { TFunction } from "i18next";
 import {
-	HistoryIcon,
-	MessageCircleIcon,
-	MessageSquareMore,
-	Settings,
+    HistoryIcon,
+    MessageCircleIcon,
+    MessageSquareMore,
+    Settings,
 } from "lucide-react";
 import Balance from "@/components/icons/dashboard/balance";
 import DoctorIcon from "@/components/icons/dashboard/doctor";
@@ -77,7 +77,7 @@ export const sidebarData = (t: TFunction): BaseNavItem[] => {
 			path: "/dashboard/documents",
 			icon: DocumentsIcon,
 			id: "documents",
-			roles: ["admin", "doctor"],
+			roles: ["admin", "doctor", "patient"],
 		},
 		{
 			title: t("navigationLinks.payment-history"),

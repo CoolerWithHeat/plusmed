@@ -383,6 +383,8 @@
     "user": "User",
     "leader": "Leader",
     "actions": "Actions",
+    "view": "View",
+    "download": "Download",
     "age": "age",
     "copied": "Copied to clipboard",
     "processing": "Processing...",
@@ -1682,9 +1684,13 @@
       "fileAccepted": "File successfully accepted.",
       "fileError": "Error accepting file.",
       "documentDeletedSuccess": "Document successfully deleted.",
+      "documentDeletedError": "Error deleting document.",
       "doctorNotFound": "Doctor not found",
       "confirmRemoveTitle": "Confirm document deletion.",
-      "confirmRemoveBody": "Are you sure you want to delete this document?"
+      "confirmRemoveBody": "Are you sure you want to delete this document?",
+      "empty_title": "No documents found",
+      "empty_description": "You haven't uploaded any documents yet. Click the button above to add your first document.",
+      "untitled": "Untitled Document"
     },
     "messages": {
       "conversations": "Conversations",
