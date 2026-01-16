@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -21,7 +21,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { NumberInput } from "../../../../../components/ui/number-input";
 import { type HealthFormValues, healthFormSchema } from "../health-schema";
 
-const { useUpdatePatientInfo } = new SettingsService();
+const { useUpdatePatientInfo, useGetVitals } = new SettingsService();
 const { setLoggedInUser } = new AuthService();
 
 const { getUserInfo } = new TempRegisteredUserStorage();
@@ -33,6 +33,7 @@ export function PatientHealthForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { mutateAsync } = useUpdatePatientInfo();
+  const { mutateAsync: getVitals } = useGetVitals();
   const {
     auth: { setUser },
   } = useAuthStore();
@@ -49,6 +50,30 @@ export function PatientHealthForm() {
     },
     mode: "onSubmit",
   });
+
+  useEffect(() => {
+    const fetchVitals = async () => {
+      try {
+        const response = await getVitals(undefined);
+        if (response?.data) {
+          const vitalsData = response.data;
+          form.reset({
+            height: vitalsData.height ? Number(vitalsData.height) : undefined,
+            weight: vitalsData.weight ? Number(vitalsData.weight) : undefined,
+            heartRate: vitalsData.heartRate
+              ? Number(vitalsData.heartRate)
+              : undefined,
+            bloodPressure: vitalsData.bloodPressure,
+          });
+        }
+      } catch (error) {
+        console.error("Failed to fetch vitals:", error);
+      }
+    };
+
+    fetchVitals();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onSubmit = (values: HealthFormValues) => {
     setIsSubmitting(true);
