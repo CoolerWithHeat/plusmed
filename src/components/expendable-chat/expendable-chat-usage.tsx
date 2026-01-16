@@ -14,8 +14,7 @@ import {
   ExpandableChatHeader,
 } from "./expendable-chat";
 
-const ASSISTANT_AVATAR =
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&q=80&crop=faces&fit=crop";
+const ASSISTANT_AVATAR = "https://api.plusmed.uz/images/doctor_images/5882.png";
 
 export function ExpandableChatUsage() {
   const { t } = useTranslation();

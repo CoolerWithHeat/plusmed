@@ -7,7 +7,6 @@ import { ConfirmDialog } from "@/components/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { RatePagination } from "@/components/ui/rate-pagination";
-import { Skeleton } from "@/components/ui/skeleton";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { AppointmentApi } from "@/services/appointment";
 import { DoctorsAPI } from "@/services/doctors";
@@ -15,6 +14,7 @@ import type { Doctor } from "@/types/doctor";
 import { formatToYYYYMMDD } from "@/utils/date-format";
 import RescheduleAppointmentModal from "../appointments/_components/reschedule-appointment";
 import DoctorCarousel from "./_components/leader-doctors-section";
+import { AppointmentCardSkeleton } from "./_components/appointment-card-skeleton";
 import { PatientAppointmentCard } from "./_components/patient-appointment-card";
 
 const { useFetchFavouriteDoctors, useFetchLeaders, useGetMyDoctors } =
@@ -228,9 +228,7 @@ export const PatientGeneral = () => {
             {showLoadingSkeleton ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {[...Array(pageSize)].map((_, idx) => (
-                  <div key={idx} className="space-y-3">
-                    <Skeleton className="h-56 w-full rounded-xl" />
-                  </div>
+                  <AppointmentCardSkeleton key={idx} />
                 ))}
               </div>
             ) : appointments.length > 0 ? (

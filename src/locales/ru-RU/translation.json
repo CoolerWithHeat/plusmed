@@ -148,7 +148,7 @@
     "treatments": "Лечения"
   },
   "chatAssistant": {
-    "title": "Ассистент Plusmed",
+    "title": "Plusmed Assistant",
     "greeting": "Здравствуйте! Чем я могу вам помочь сегодня?",
     "userQuestion": "У меня есть вопрос о библиотеке компонентов.",
     "aiResponse": "Конечно! Я буду рад помочь. Что бы вы хотели узнать?",

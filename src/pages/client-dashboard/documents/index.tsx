@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Download, Eye, FileXCorner, Plus, Trash2 } from "lucide-react";
+import { Eye, FileXCorner, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -326,7 +326,7 @@ export default function Documents() {
           <>
             {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-                {[...Array(6)].map((_, idx) => (
+                {[...Array(16)].map((_, idx) => (
                   <Card key={idx} className="overflow-hidden">
                     <Skeleton className="h-20 w-full" />
                     <div className="p-2 space-y-2">
@@ -358,44 +358,32 @@ export default function Documents() {
                           />
                         )}
                       </div>
-                      <div className="p-2 space-y-2">
+                      <div className="px-2 space-y-2">
                         <h3 className="font-medium text-sm truncate">
                           {doc.documentName ||
                             t("dashboard.myDocuments.untitled")}
                         </h3>
                         <div className="flex gap-2">
                           <DocumentPreviewDrawer
-                            document={
-                              {
-                                fileUrl: doc.fileUrl,
-                                documentName: doc.documentName || doc.name,
-                                imageThumbnailUrl: doc.imageThumbnailUrl,
-                                description: doc.description,
-                              } as any
-                            }
+                            document={{
+                              patientDocumentId: doc.patientDocumentId,
+                              fileUrl: doc.fileUrl,
+                              documentName: doc.documentName || doc.name,
+                              imageThumbnailUrl: doc.imageThumbnailUrl,
+                              description: doc.description,
+                              name: doc.name,
+                            }}
+                            isPatientDocument={true}
                             trigger={
                               <Button
                                 variant="outline"
                                 size="sm"
                                 className="flex-1"
                               >
-                                <Eye className="size-3.5" />
+                                <Eye className="size-5" />
                               </Button>
                             }
                           />
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="flex-1"
-                            onClick={() =>
-                              handleDownload(
-                                doc.fileUrl || "",
-                                doc.documentName || "document"
-                              )
-                            }
-                          >
-                            <Download className="size-3.5" />
-                          </Button>
                           <Button
                             variant="destructive"
                             size="sm"
@@ -404,7 +392,7 @@ export default function Documents() {
                               handleDelete(doc.patientDocumentId || 0)
                             }
                           >
-                            <Trash2 className="size-3.5" />
+                            <Trash2 className="size-5" />
                           </Button>
                         </div>
                       </div>

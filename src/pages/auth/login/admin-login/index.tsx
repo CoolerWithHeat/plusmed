@@ -23,12 +23,16 @@ import { PhoneInput } from "../../../../components/ui/phone-input";
 import { GlobalRoleEnum } from "../../../../enums/roles";
 import { AuthService } from "../../../../services/auth/log-in";
 import { type AdminAuthSchemaType, adminAuthSchema } from "../schema";
+import { ClientFetcherEnum } from "@/enums/client-fetcher-type";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 const { useAdminLogin } = new AuthService();
 
 export default function AdminLoginPage() {
 	const { t } = useTranslation();
 	const schema = adminAuthSchema(t);
+	const navigate = useNavigate();
 
 	const form = useForm<AdminAuthSchemaType>({
 		resolver: zodResolver(schema),
@@ -39,13 +43,21 @@ export default function AdminLoginPage() {
 		},
 	});
 
-	const { mutate: adminLogin, isPending } = useAdminLogin();
+	const { mutateAsync: adminLogin, isPending } = useAdminLogin();
 
 	function onSubmit(values: AdminAuthSchemaType) {
 		adminLogin({
 			mobileNumber: values.mobileNumber,
 			password: values.password,
-			role: values.role!,
+			roleName: values.role!,
+			platform: ClientFetcherEnum.web,
+		}, {
+			onSuccess: () => {
+				navigate("/admin/verify-otp?mobileNumber=" + values.mobileNumber);
+			},
+			onError: () => {
+				toast.error("Invalid credentials");
+			}
 		});
 	}
 

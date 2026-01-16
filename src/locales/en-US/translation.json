@@ -148,7 +148,7 @@
     "treatments": "Treatments"
   },
   "chatAssistant": {
-    "title": "Plusmed assistant",
+    "title": "Plusmed Assistant",
     "greeting": "Hello! How can I help you today?",
     "userQuestion": "I have a question about the component library.",
     "aiResponse": "Sure! I'd be happy to help. What would you like to know?",
