@@ -2,14 +2,16 @@ import { useMutation } from "@tanstack/react-query";
 import type { UserInfo } from "@/types/auth-user";
 import type { GlobalRoleEnum } from "../../../enums/roles";
 import { apiConfig } from "../../axios";
+import type { ClientFetcherEnum } from "@/enums/client-fetcher-type";
 
 export interface ILoginParams {
 	mobileNumber: string;
 }
 
 interface IAdminLoginParams extends ILoginParams {
-	role: GlobalRoleEnum;
+	roleName: GlobalRoleEnum;
 	password: string;
+	platform: ClientFetcherEnum
 }
 
 export interface LoginResponse {
