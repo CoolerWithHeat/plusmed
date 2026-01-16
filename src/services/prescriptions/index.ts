@@ -30,10 +30,11 @@ export class PrescriptionsApi {
 		return response.data;
 	}
 
-	public useGetDoctorPrescriptions(params: IPrescriptionParams) {
+	public useGetDoctorPrescriptions(params: IPrescriptionParams, isPatient?: boolean) {
 		return useQuery<MyPrescription<IPrescription[]>>({
 			queryKey: ["doctor-prescription", params],
 			queryFn: () => PrescriptionsApi.getDoctorPrescriptions(params),
+			enabled: !isPatient,
 		});
 	}
 
