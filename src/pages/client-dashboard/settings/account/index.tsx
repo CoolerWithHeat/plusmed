@@ -1,6 +1,7 @@
-import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/stores/auth-store";
+import { useTranslation } from "react-i18next";
 import { ContentSection } from "../_components/content-section";
+import PermentlyRemoveAccount from "../_components/permently-remove-account";
 import { DoctorAccountForm } from "./_doctor/account-form";
 import { DoctorHealthForm } from "./_doctor/health-form";
 import { PatientAccountForm } from "./_patient/account-form";
@@ -27,6 +28,7 @@ export default function SettingsAccount() {
 					<>
 						<PatientAccountForm />
 						<PatientHealthForm />
+						<PermentlyRemoveAccount />
 					</>
 				)}
 			</div>
