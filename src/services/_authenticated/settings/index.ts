@@ -2,8 +2,8 @@ import { useMutation } from "@tanstack/react-query";
 import type { StatusCodeEnum } from "@/enums/status-code";
 import { apiConfig } from "@/services/axios";
 import type {
-    IVitals,
-    UpdateUserChangeParams,
+	IVitals,
+	UpdateUserChangeParams,
 } from "@/types/_authenticated/settings";
 import type { UserInfo } from "@/types/auth-user";
 
@@ -140,15 +140,16 @@ export class SettingsService {
 	}
 
 	// Get patient vitals
-	public static async getVitals() {
-		const response = await apiConfig.get("/patient/getVitals");
+	public static async getVitals(memberId?: number) {
+		const params = memberId ? { memberId } : {};
+		const response = await apiConfig.get("/patient/getVitals", { params });
 		return response.data;
 	}
 
 	public useGetVitals() {
 		return useMutation({
 			mutationKey: ["get-vitals"],
-			mutationFn: () => SettingsService.getVitals(),
+			mutationFn: (memberId?: number) => SettingsService.getVitals(memberId),
 		});
 	}
 }

@@ -148,7 +148,7 @@
     "treatments": "Muolajalar"
   },
   "chatAssistant": {
-    "title": "Plusmed yordamchisi",
+    "title": "Plusmed Assistant",
     "greeting": "Salom! Bugun sizga qanday yordam bera olaman?",
     "userQuestion": "Komponent kutubxonasi haqida savolim bor.",
     "aiResponse": "Albatta! Men sizga yordam berishdan xursandman. Nima haqida bilmoqchisiz?",
