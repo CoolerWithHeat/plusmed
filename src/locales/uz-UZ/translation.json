@@ -1311,7 +1311,26 @@
         "deleteAria": "Qurilmani o‘chirish",
         "deleteAllTitle": "Boshqa barcha qurilmalarni o'chirish",
         "deleteAllBody": "Joriy qurilmadan tashqari barcha qurilmalarni o'chirmoqchi ekaningizga,ishonchingiz komilmi? Bu amalni bekor qilib bo'lmaydi.",
-        "dashboard.linkedDevices.devices.deleteAllOthers": "Ulanishgan qurilmalarni o'chirish"
+        "deleteAllOthers": "Boshqa barcha qurilmalarni o'chirish",
+        "deleteAllSuccess": "Boshqa barcha qurilmalar muvaffaqiyatli o'chirildi",
+        "noOtherDevices": "O'chirish uchun boshqa qurilmalar yo'q",
+        "deleteAccount": {
+          "title": "Hisobni butunlay o'chirish",
+          "description": "Hisobingizni butunlay o'chirib tashlash bu qaytarib bo'lmaydigan jarayondir. Barcha ma'lumotlaringiz butunlay yo'q qilinadi.",
+          "button": "Hisobni o'chirish",
+          "confirmTitle": "Hisobni o'chirishni tasdiqlash",
+          "confirmDescription": "Hisobingizni o'chirish uchun tasdiqlash kodini olasiz. Bu amalni bekor qilib bo'lmaydi va barcha ma'lumotlaringiz butunlay yo'q qilinadi.",
+          "otpTitle": "Tasdiqlash kodini kiriting",
+          "otpDescription": "Telefon raqamingizga yuborilgan 6 xonali kodni kiriting.",
+          "sendOtp": "Kod yuborish",
+          "confirm": "Hisobni o'chirish",
+          "cancel": "Bekor qilish",
+          "otpSent": "Tasdiqlash kodi yuborildi",
+          "otpError": "Kod yuborishda xatolik yuz berdi",
+          "success": "Hisobingiz muvaffaqiyatli o'chirildi",
+          "confirmError": "Hisobni o'chirishda xatolik yuz berdi",
+          "invalidOtp": "Iltimos, to'liq 6 xonali kodni kiriting"
+        }
       },
       "displayForm": {
         "sidebar": "Yon panel",
