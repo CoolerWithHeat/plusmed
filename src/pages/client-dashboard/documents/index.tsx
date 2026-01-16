@@ -365,14 +365,15 @@ export default function Documents() {
                         </h3>
                         <div className="flex gap-2">
                           <DocumentPreviewDrawer
-                            document={
-                              {
-                                fileUrl: doc.fileUrl,
-                                documentName: doc.documentName || doc.name,
-                                imageThumbnailUrl: doc.imageThumbnailUrl,
-                                description: doc.description,
-                              } as any
-                            }
+                            document={{
+                              patientDocumentId: doc.patientDocumentId,
+                              fileUrl: doc.fileUrl,
+                              documentName: doc.documentName || doc.name,
+                              imageThumbnailUrl: doc.imageThumbnailUrl,
+                              description: doc.description,
+                              name: doc.name,
+                            }}
+                            isPatientDocument={true}
                             trigger={
                               <Button
                                 variant="outline"

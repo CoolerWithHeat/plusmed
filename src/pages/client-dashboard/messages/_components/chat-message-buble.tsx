@@ -313,7 +313,7 @@ export const MessageBubble = forwardRef<HTMLDivElement, MessageBubbleProps>(
     return (
       <div
         className={cn(
-          "group flex flex-col max-w-full md:max-w-[100%] animate-fade-in relative p-1",
+          "group flex flex-col max-w-full md:max-w-[80%] animate-fade-in relative p-1",
           isSent ? "items-end ml-auto" : "items-start mr-auto",
           replyId === message.chatId ? "bg-red-500/15" : "null",
           "transition-all duration-150 delay-150"
