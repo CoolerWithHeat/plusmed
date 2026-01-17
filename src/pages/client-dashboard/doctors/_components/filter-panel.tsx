@@ -1,12 +1,12 @@
-import { Search } from "lucide-react";
-import { useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { useQueryParamUtils } from "@/hooks/use-query-param-utils";
+import { Search } from "lucide-react";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { ProfesionRefiner } from "./profesion-refiner";
 import { RefinerDrawer } from "./refiner";
 
