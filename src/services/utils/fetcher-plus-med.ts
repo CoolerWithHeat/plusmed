@@ -1,13 +1,13 @@
 import type { AxiosError, AxiosRequestConfig } from "axios";
 import axios from "axios";
-import { apiConfig } from "../axios";
+import { apiConfigOrval } from "../axios";
 
 export const fetcherPlusMed = <T>(
 	config: AxiosRequestConfig,
 	options?: AxiosRequestConfig,
 ): Promise<T> => {
 	const source = axios.CancelToken.source();
-	const promise = apiConfig({
+	const promise = apiConfigOrval({
 		...config,
 		...options,
 		cancelToken: source.token,

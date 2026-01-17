@@ -7,6 +7,11 @@ import { performLogout } from "@/utils/logout";
 import { getAuthToken, getRefreshToken } from "@/utils/token-service";
 
 export const apiConfig = axios.create({
+	baseURL: 'https://api.plusmed.uz',
+	timeout: 5000,
+});
+
+export const apiConfigOrval = axios.create({
 	baseURL: getBaseUrl(),
 	timeout: 5000,
 });

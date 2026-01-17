@@ -17,8 +17,9 @@ import { useAuthStore } from "@/stores/auth-store";
 import type { IFeedback } from "@/types/_authenticated/feedbacks";
 import { formatDateLocal } from "@/utils/date-format";
 import { RefinerDrawer } from "./_components/refiner";
+import { useGetFeedbackQuestionsUsingGET } from "@/services/generated/query-hooks-plus-med";
 
-const { useFetchPatientFeedbacks, useFetchDoctorFeedbacks } =
+const {  useFetchDoctorFeedbacks } =
   new FeedbacksService();
 
 export default function Feedbacks() {
@@ -38,9 +39,12 @@ export default function Feedbacks() {
   // Use appropriate API based on role
   const {
     data: patientData,
-    mutateAsync: mutatePatient,
-    isPending: isPatientPending,
-  } = useFetchPatientFeedbacks();
+    isLoading: isPatientPending,
+  } = useGetFeedbackQuestionsUsingGET({
+    query: {
+      enabled: isPatient,
+    }
+  });
 
   const {
     data: doctorData,
@@ -61,21 +65,21 @@ export default function Feedbacks() {
       rating: queryParams.rating ? Number(queryParams.rating) : undefined,
     };
 
-    if (isPatient) {
-      mutatePatient(baseParams);
-    } else {
+    if (!isPatient) {
       // For doctors, include doctorId
       mutateDoctor({
         ...baseParams,
         doctorId: user?.id as number,
       });
-    }
+    } 
   }, [page, take, queryParams, isPatient, user?.id]);
 
   useEffect(() => {
     if (data) {
-      setFeedbacksData(data.data.feedbacks);
-      setTotal(data.data.count);
+      // setFeedbacksData(data.data.feedbacks);
+      // setTotal(data.data.count);
+      console.log(data);
+      
     }
   }, [data]);
 
