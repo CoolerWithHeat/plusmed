@@ -2005,6 +2005,60 @@
       "requiredPhone": "Telefon raqam kiritilmagan.",
       "requiredOtpCode": "Tasdiqlash kodi talab qilinadi"
     },
+
+    "errors": {
+      "browser-check-support": {
+        "browser_not_support_media": "Browser bu media usullarini qo'llab-quvvatlamaydi.",
+        "browser_not_support_getUserMedia": "Browser getUserMedia API ni qo'llab-quvvatlamaydi.",
+        "no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
+        "no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
+        "permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
+        "camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
+        "cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
+        "failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
+        "cannot_send_message": "Xabarni yubib bo'lmadi.",
+        "failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
+        "failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
+        "failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
+      },
+      "notFound": {
+        "title": "Sahifa topilmadi",
+        "description": "Siz qidirayotgan sahifa mavjud emas.",
+        "goBack": "Orqaga",
+        "backToHome": "Bosh sahifaga"
+      },
+      "something_went_wrong": "Nimadir noto'g'ri ketdi",
+      "unauthorized": {
+        "title": "Ruxsat berilmagan",
+        "description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+        "goBack": "Orqaga",
+        "backToHome": "Bosh sahifaga"
+      },
+      "maintenance": {
+        "title": "Texnik xizmat ko'rsatish rejimida",
+        "description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
+        "learnMore": "Batafsil ma'lumot olish"
+      },
+      "general": {
+        "title": "Xatolik yuz berdi",
+        "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
+        "goBack": "Orqaga",
+        "backToHome": "Bosh sahifaga"
+      },
+      "forbidden": {
+        "title": "Ta'qiqlangan",
+        "description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
+        "goBack": "Orqaga",
+        "backToHome": "Bosh sahifaga"
+      },
+      "coming_soon": {
+        "title": "Tez orada",
+        "description": "Bu xususiyat tez orada mavjud bo'ladi.",
+        "stay-tuned": "Yangiliklardan xabardor bo'ling",
+        "goBack": "Orqaga"
+      }
+    }
+  },
     "company-registration": {
       "title": "Kompaniyani ro'yxatdan o'tkazish",
       "companyType": {
@@ -2087,93 +2141,40 @@
         "acceptTermsRequired": "Shartlar va qoidalarga rozilik bildirishingiz kerak"
       }
     },
-    "contacts-page": {
-      "breadcrumb": {
-        "home": "Bosh sahifa",
-        "contacts": "Aloqa"
-      },
-      "title": "Aloqa",
-      "support-center": {
-        "title": "Aloqa markazi",
-        "description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
-      },
-      "info": {
-        "address": {
-          "title": "Manzil",
-          "value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+          "contacts-page": {
+          "breadcrumb": {
+            "home": "Bosh sahifa",
+            "contacts": "Aloqa"
+          },
+          "title": "Aloqa",
+          "support-center": {
+            "title": "Aloqa markazi",
+            "description": "Har kuni 9:00 dan 18:00 gacha ochiq. Veb-saytda onlayn konsultatsiyalarni tashkil qilish va to'lashga yordam beradi, dorilar va xizmatlar haqidagi savollarga javob beradi"
+          },
+          "info": {
+            "address": {
+              "title": "Manzil",
+              "value": "O'zbekiston, Toshkent shahri, Yashnobod tumani, Sarbon ko'chasi 1A. Mo'ljal: GARNET mehmonxonasi"
+            },
+            "phone": {
+              "title": "Telefon raqam"
+            },
+            "email": {
+              "title": "Elektron pochta"
+            },
+            "working-hours": {
+              "title": "Ish vaqti",
+              "value": "Dushanba-Juma, 09:00-18:00"
+            },
+            "company": {
+              "title": "\"UNITX\" MChJ haqida ma'lumot",
+              "account": "Hisob raqam: 20208 000 0 05400719 001",
+              "bank": "Bank: \"Milliy bank\" Olmazor filiali",
+              "mfo-inn": "MFO: 00876 INN: 308561903",
+              "oked": "OKED: 86900"
+            }
+          }
         },
-        "phone": {
-          "title": "Telefon raqam"
-        },
-        "email": {
-          "title": "Elektron pochta"
-        },
-        "working-hours": {
-          "title": "Ish vaqti",
-          "value": "Dushanba-Juma, 09:00-18:00"
-        },
-        "company": {
-          "title": "\"UNITX\" MChJ haqida ma'lumot",
-          "account": "Hisob raqam: 20208 000 0 05400719 001",
-          "bank": "Bank: \"Milliy bank\" Olmazor filiali",
-          "mfo-inn": "MFO: 00876 INN: 308561903",
-          "oked": "OKED: 86900"
-        }
-      }
-    },
-    "errors": {
-      "browser-check-support": {
-        "browser_not_support_media": "Browser bu media usullarini qo'llab-quvvatlamaydi.",
-        "browser_not_support_getUserMedia": "Browser getUserMedia API ni qo'llab-quvvatlamaydi.",
-        "no_audio_or_video_input_devices": "Audio yoki video kirish qurilmalari topilmadi.",
-        "no_camera_or_microphone": "Kamera yoki mikrofon topilmadi. Iltimos, qurilma ulang va qayta urinib ko'ring.",
-        "permission_denied": "Ruxsat berilmagan. Kamera va mikrofondan foydalanish uchun ruxsat bering.",
-        "camera_or_microphone_in_use": "Kamera yoki mikrofon boshqa ilovada allaqachon foydalanilmoqda.",
-        "cannot_satisfy_video_constraints": "So'ralgan video chegaralarni qanoatlantirib bo'lmadi. Iltimos, kamerangiz sozlamalarini o'zgartiring va qayta urinib ko'ring.",
-        "failed_to_load_chatbot_messages": "Chatbot xabarlarini yuklash muvaffaqiyatsiz bo'ldi.",
-        "cannot_send_message": "Xabarni yubib bo'lmadi.",
-        "failed_to_send_message": "Xabarni yubishda xatolik yuz berdi:",
-        "failed_to_parse_chatbot_message": "Chatbot xabarini tahlil qilishda xatolik yuz berdi:",
-        "failed_to_subscribe_to_chatbot_messages": "Chatbot xabarlariga obuna bo'lishda xatolik yuz berdi:"
-      },
-      "notFound": {
-        "title": "Sahifa topilmadi",
-        "description": "Siz qidirayotgan sahifa mavjud emas.",
-        "goBack": "Orqaga",
-        "backToHome": "Bosh sahifaga"
-      },
-      "something_went_wrong": "Nimadir noto'g'ri ketdi",
-      "unauthorized": {
-        "title": "Ruxsat berilmagan",
-        "description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
-        "goBack": "Orqaga",
-        "backToHome": "Bosh sahifaga"
-      },
-      "maintenance": {
-        "title": "Texnik xizmat ko'rsatish rejimida",
-        "description": "Veb-sayt hozirda texnik xizmat ko'rsatish rejimida. Iltimos, keyinroq qayta urinib ko'ring.",
-        "learnMore": "Batafsil ma'lumot olish"
-      },
-      "general": {
-        "title": "Xatolik yuz berdi",
-        "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring yoki qo'llab-quvvatlash xizmatiga murojaat qiling.",
-        "goBack": "Orqaga",
-        "backToHome": "Bosh sahifaga"
-      },
-      "forbidden": {
-        "title": "Ta'qiqlangan",
-        "description": "Siz ushbu sahifaga kirish huquqiga ega emassiz.",
-        "goBack": "Orqaga",
-        "backToHome": "Bosh sahifaga"
-      },
-      "coming_soon": {
-        "title": "Tez orada",
-        "description": "Bu xususiyat tez orada mavjud bo'ladi.",
-        "stay-tuned": "Yangiliklardan xabardor bo'ling",
-        "goBack": "Orqaga"
-      }
-    }
-  },
   "validation": {
     "required": "To'ldirilishi shart"
   }
