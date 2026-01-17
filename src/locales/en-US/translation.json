@@ -373,6 +373,7 @@
     "unknown-doctor": "Unknown doctor",
     "patient-not-found": "Patient not found",
     "cancel": "Cancel",
+    "save": "Save",
     "delete": "Delete",
     "back": "Back",
     "continue": "Continue",
@@ -1712,7 +1713,12 @@
       "confirmRemoveBody": "Are you sure you want to delete this document?",
       "empty_title": "No documents found",
       "empty_description": "You haven't uploaded any documents yet. Click the button above to add your first document.",
-      "untitled": "Untitled Document"
+      "untitled": "Untitled Document",
+      "editDocumentName": "Edit Document Name",
+      "documentNameUpdatedSuccess": "Document name successfully updated.",
+      "documentNameUpdatedError": "Error updating document name. Please try again!",
+      "documentIdMissing": "Document ID is missing.",
+      "noPreview": "No preview"
     },
     "messages": {
       "conversations": "Conversations",
