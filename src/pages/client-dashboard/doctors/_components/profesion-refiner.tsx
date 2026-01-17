@@ -76,6 +76,7 @@ export const ProfesionRefiner = ({
 
       <div className="relative flex items-center group">
         <button
+          type="button"
           onClick={() => handleScroll("left")}
           className="absolute left-0 z-20 bg-[#FFF1F2] text-[#E11D48] hover:bg-[#FFE4E6] h-10 w-10 rounded-full flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity shadow-sm border-none"
         >
@@ -117,10 +118,10 @@ export const ProfesionRefiner = ({
             </div>
           ))}
         </div>
-
         <button
+          type="button"
           onClick={() => handleScroll("right")}
-          className="absolute right-[10px] z-20 bg-[#FFF1F2] text-[#E11D48] hover:bg-[#FFE4E6] h-10 w-10 rounded-full flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity shadow-sm border-none"
+          className="absolute right-[15px] z-20 bg-[#FFF1F2] text-[#E11D48] hover:bg-[#FFE4E6] h-10 w-10 rounded-full flex items-center justify-center opacity-90 hover:opacity-100 transition-opacity shadow-sm border-none"
         >
           <ChevronRight className="size-5" />
         </button>
