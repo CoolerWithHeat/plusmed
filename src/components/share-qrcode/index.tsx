@@ -70,10 +70,9 @@ export function QRCodeShare({
 	const [shareUrl, setShareUrl] = useState<string>("");
 	const [isCopying, setIsCopying] = useState(false);
 	const [activeTab, setActiveTab] = useState("qr");
-	console.log(open);
 
 	const getShareData = () => {
-		const baseUrl = import.meta.env.VITE_HOST || "https://plusmed.uz";
+		const baseUrl = 'https://xmed.uz';
 
 		if (userId) {
 			return {

@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, FileXCorner, Plus, Trash2 } from "lucide-react";
+import { FileXCorner, Plus } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -40,7 +40,11 @@ import { initialPaginationParams } from "@/constants/pagination";
 import { usePagination } from "@/hooks/pagination/use-pagination";
 import { queryClient } from "@/providers/global-provider";
 import { useAuthStore } from "@/stores/auth-store";
-import { DocumentsApi, type IDocument } from "@/services/documents";
+import {
+  DocumentsApi,
+  type IDocument,
+  type IPatientDocument,
+} from "@/services/documents";
 import { H2 } from "../../../components/typography";
 import {
   DocumentSchema,
@@ -48,7 +52,8 @@ import {
 } from "../doctor-info/_components/schema";
 import { useDocumentDataTableColumns } from "./_components/data-table-columns";
 import { RatePagination } from "@/components/ui/rate-pagination";
-import { DocumentPreviewDrawer } from "./_components/doc-view-drawer";
+import { DocumentCard } from "./_components/document-card";
+import { EditDocumentNameModal } from "./_components/edit-document-name-modal";
 
 const {
   useDoctorDocuments,
@@ -62,20 +67,24 @@ interface ICreateDocumentCredenzaProps {
   open: boolean;
   setOpen: (state: boolean) => void;
   isPatient?: boolean;
+  documentToEdit?: IPatientDocument | null;
 }
 
 const CreateDocumentCredenza = ({
   open,
   setOpen,
   isPatient = false,
+  documentToEdit = null,
 }: ICreateDocumentCredenzaProps) => {
   const { t } = useTranslation();
   const [files, setFiles] = useState<File[] | undefined>(undefined);
 
+  const isEditMode = !!documentToEdit;
+
   const form = useForm<IDocumentSchema>({
     resolver: zodResolver(DocumentSchema(t)),
     defaultValues: {
-      documentName: "",
+      documentName: documentToEdit?.documentName || documentToEdit?.name || "",
       file: undefined,
     },
     mode: "onChange",
@@ -98,12 +107,22 @@ const CreateDocumentCredenza = ({
 
   const onSubmit = (values: IDocumentSchema) => {
     const uploadFn = isPatient
-      ? uploadPatient({ file: values.file, name: values.documentName })
+      ? uploadPatient({
+          file: values.file,
+          name: values.documentName,
+          patientDocumentId: isEditMode
+            ? documentToEdit?.patientDocumentId
+            : undefined,
+        })
       : uploadDoctor({ name: values.documentName, file: values.file });
 
     uploadFn
       .then(() => {
-        toast.success(t("dashboard.myDocuments.documentAddedSuccess"));
+        toast.success(
+          isEditMode
+            ? t("dashboard.myDocuments.documentUpdatedSuccess")
+            : t("dashboard.myDocuments.documentAddedSuccess"),
+        );
         queryClient.invalidateQueries({
           queryKey: isPatient ? ["patient-documents"] : ["doctor-documents"],
         });
@@ -113,7 +132,11 @@ const CreateDocumentCredenza = ({
       })
       .catch((err) => {
         console.log(err);
-        toast.error(t("dashboard.myDocuments.documentAddedError"));
+        toast.error(
+          isEditMode
+            ? t("dashboard.myDocuments.documentUpdatedError")
+            : t("dashboard.myDocuments.documentAddedError"),
+        );
       });
   };
 
@@ -129,7 +152,9 @@ const CreateDocumentCredenza = ({
     >
       <CredenzaContent className="w-full md:max-w-lg h-[calc(100vh-4rem)] md:h-full">
         <h3 className="text-lg font-semibold mb-3">
-          {t("dashboard.myDocuments.addDocument")}
+          {isEditMode
+            ? t("dashboard.myDocuments.editDocument")
+            : t("dashboard.myDocuments.addDocument")}
         </h3>
         <div className="relative h-full">
           <Form {...form}>
@@ -148,7 +173,7 @@ const CreateDocumentCredenza = ({
                     <Input
                       {...field}
                       placeholder={t(
-                        "dashboard.myDocuments.enter_document_name"
+                        "dashboard.myDocuments.enter_document_name",
                       )}
                     />
                     <FormMessage />
@@ -175,7 +200,7 @@ const CreateDocumentCredenza = ({
                       onDrop={(acceptedFiles, fileRejection) => {
                         if (acceptedFiles.length) {
                           toast.success(
-                            t("dashboard.myDocuments.fileAccepted")
+                            t("dashboard.myDocuments.fileAccepted"),
                           );
                           handleDrop(acceptedFiles);
                           field.onChange(acceptedFiles[0]);
@@ -204,7 +229,7 @@ const CreateDocumentCredenza = ({
                     </div>
                     <FormDescription className="text-sm">
                       {t(
-                        "dashboard.myDocuments.onlyDocumentAcceptFilesCanUpload"
+                        "dashboard.myDocuments.onlyDocumentAcceptFilesCanUpload",
                       )}
                     </FormDescription>
                     <FormMessage />
@@ -226,7 +251,9 @@ const CreateDocumentCredenza = ({
                   isLoading={isPending}
                   type="submit"
                 >
-                  {t("dashboard.myDocuments.addDocument")}
+                  {isEditMode
+                    ? t("dashboard.myDocuments.updateDocument")
+                    : t("dashboard.myDocuments.addDocument")}
                 </Button>
               </div>
             </form>
@@ -242,6 +269,12 @@ export default function Documents() {
   const [open, setOpen] = useState<boolean>(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [documentToDelete, setDocumentToDelete] = useState<number | null>(null);
+  const [documentToEdit, setDocumentToEdit] = useState<IPatientDocument | null>(
+    null,
+  );
+  const [isEditNameModalOpen, setIsEditNameModalOpen] = useState(false);
+  const [documentToEditName, setDocumentToEditName] =
+    useState<IPatientDocument | null>(null);
   const {
     auth: { user },
   } = useAuthStore();
@@ -250,9 +283,8 @@ export default function Documents() {
   const isPatient = user?.role === "patient";
 
   // Doctor queries - only fetch if user is NOT a patient
-  const { data: doctorData, isLoading: isDoctorLoading } = useDoctorDocuments(
-    !isPatient
-  );
+  const { data: doctorData, isLoading: isDoctorLoading } =
+    useDoctorDocuments(!isPatient);
 
   // Patient queries - only fetch if user IS a patient
   const { data: patientData, isLoading: isPatientLoading } =
@@ -275,6 +307,16 @@ export default function Documents() {
     setIsDeleteDialogOpen(true);
   };
 
+  const handleEdit = (doc: IPatientDocument) => {
+    setDocumentToEditName(doc);
+    setIsEditNameModalOpen(true);
+  };
+
+  const handleCloseDialog = () => {
+    setOpen(false);
+    setDocumentToEdit(null);
+  };
+
   const confirmDelete = async () => {
     if (documentToDelete === null) return;
 
@@ -290,15 +332,6 @@ export default function Documents() {
       setIsDeleteDialogOpen(false);
       setDocumentToDelete(null);
     }
-  };
-
-  const handleDownload = (url: string, name: string) => {
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = name;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
   };
 
   return (
@@ -340,63 +373,12 @@ export default function Documents() {
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
                   {patientDocuments.map((doc) => (
-                    <Card
+                    <DocumentCard
                       key={doc.patientDocumentId}
-                      className="overflow-hidden transition-shadow"
-                    >
-                      <div className="h-20 bg-muted flex items-center justify-center overflow-hidden">
-                        {doc.imageThumbnailUrl ? (
-                          <img
-                            src={doc.imageThumbnailUrl}
-                            alt={doc.documentName || "Document"}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <FileXCorner
-                            size={36}
-                            className="text-muted-foreground"
-                          />
-                        )}
-                      </div>
-                      <div className="px-2 space-y-2">
-                        <h3 className="font-medium text-sm truncate">
-                          {doc.documentName ||
-                            t("dashboard.myDocuments.untitled")}
-                        </h3>
-                        <div className="flex gap-2">
-                          <DocumentPreviewDrawer
-                            document={{
-                              patientDocumentId: doc.patientDocumentId,
-                              fileUrl: doc.fileUrl,
-                              documentName: doc.documentName || doc.name,
-                              imageThumbnailUrl: doc.imageThumbnailUrl,
-                              description: doc.description,
-                              name: doc.name,
-                            }}
-                            isPatientDocument={true}
-                            trigger={
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                className="flex-1"
-                              >
-                                <Eye className="size-5" />
-                              </Button>
-                            }
-                          />
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            className="flex-1"
-                            onClick={() =>
-                              handleDelete(doc.patientDocumentId || 0)
-                            }
-                          >
-                            <Trash2 className="size-5" />
-                          </Button>
-                        </div>
-                      </div>
-                    </Card>
+                      document={doc}
+                      onEdit={handleEdit}
+                      onDelete={handleDelete}
+                    />
                   ))}
                 </div>
                 <RatePagination total={totalElements} />
@@ -442,8 +424,15 @@ export default function Documents() {
       </div>
       <CreateDocumentCredenza
         open={open}
-        setOpen={setOpen}
+        setOpen={handleCloseDialog}
         isPatient={isPatient}
+        documentToEdit={documentToEdit}
+      />
+
+      <EditDocumentNameModal
+        open={isEditNameModalOpen}
+        setOpen={setIsEditNameModalOpen}
+        document={documentToEditName}
       />
 
       <AlertDialog

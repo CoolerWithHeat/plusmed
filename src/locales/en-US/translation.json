@@ -373,6 +373,7 @@
     "unknown-doctor": "Unknown doctor",
     "patient-not-found": "Patient not found",
     "cancel": "Cancel",
+    "save": "Save",
     "delete": "Delete",
     "back": "Back",
     "continue": "Continue",
@@ -1313,7 +1314,24 @@
         "deleteAllTitle": "Delete All Other Devices",
         "deleteAllBody": "Are you sure you want to delete all devices except the current one? This action cannot be undone.",
         "deleteAllSuccess": "All other devices deleted successfully",
-        "noOtherDevices": "No other devices to delete"
+        "noOtherDevices": "No other devices to delete",
+        "deleteAccount": {
+          "title": "Permanently Delete Account",
+          "description": "Permanently deleting your account is irreversible. All your data will be permanently deleted.",
+          "button": "Delete Account",
+          "confirmTitle": "Confirm Account Deletion",
+          "confirmDescription": "You will receive a confirmation code to delete your account. This action cannot be undone and all your data will be permanently deleted.",
+          "otpTitle": "Enter Confirmation Code",
+          "otpDescription": "Please enter the 6-digit code sent to your phone number.",
+          "sendOtp": "Send Code",
+          "confirm": "Delete Account",
+          "cancel": "Cancel",
+          "otpSent": "Confirmation code sent",
+          "otpError": "Failed to send code",
+          "success": "Your account has been successfully deleted",
+          "confirmError": "Failed to delete account",
+          "invalidOtp": "Please enter the complete 6-digit code"
+        }
       },
       "displayForm": {
         "sidebar": "Sidebar",
@@ -1464,6 +1482,7 @@
         "COMPLETE": "Completed",
         "PENDING": "Pending",
         "FAILED": "Failed",
+        "CANCELED": "Canceled",
         "CANCELLED": "Cancelled"
       },
       "dateRange": "Date Range",
@@ -1673,6 +1692,8 @@
       "documentName": "Document Name",
       "enter_document_name": "Enter document name",
       "addDocument": "Add Document",
+      "editDocument": "Edit Document",
+      "updateDocument": "Update Document",
       "onlyDocumentAcceptFilesCanUpload": "Only images and PDF files accepted",
       "title": "My Documents",
       "add": "Add",
@@ -1681,6 +1702,8 @@
       "documentName_column": "Document Name",
       "documentAddedSuccess": "Document successfully added.",
       "documentAddedError": "Error uploading document. Please try again!",
+      "documentUpdatedSuccess": "Document successfully updated.",
+      "documentUpdatedError": "Error updating document. Please try again!",
       "fileAccepted": "File successfully accepted.",
       "fileError": "Error accepting file.",
       "documentDeletedSuccess": "Document successfully deleted.",
@@ -1690,7 +1713,12 @@
       "confirmRemoveBody": "Are you sure you want to delete this document?",
       "empty_title": "No documents found",
       "empty_description": "You haven't uploaded any documents yet. Click the button above to add your first document.",
-      "untitled": "Untitled Document"
+      "untitled": "Untitled Document",
+      "editDocumentName": "Edit Document Name",
+      "documentNameUpdatedSuccess": "Document name successfully updated.",
+      "documentNameUpdatedError": "Error updating document name. Please try again!",
+      "documentIdMissing": "Document ID is missing.",
+      "noPreview": "No preview"
     },
     "messages": {
       "conversations": "Conversations",

@@ -373,6 +373,7 @@
     "unknown-doctor": "Noma'lum shifokor",
     "patient-not-found": "Bemor topilmadi",
     "cancel": "Bekor qilish",
+    "save": "Saqlash",
     "delete": "O'chirish",
     "back": "Orqaga",
     "continue": "Davom etish",
@@ -1311,7 +1312,26 @@
         "deleteAria": "Qurilmani o‘chirish",
         "deleteAllTitle": "Boshqa barcha qurilmalarni o'chirish",
         "deleteAllBody": "Joriy qurilmadan tashqari barcha qurilmalarni o'chirmoqchi ekaningizga,ishonchingiz komilmi? Bu amalni bekor qilib bo'lmaydi.",
-        "dashboard.linkedDevices.devices.deleteAllOthers": "Ulanishgan qurilmalarni o'chirish"
+        "deleteAllOthers": "Boshqa barcha qurilmalarni o'chirish",
+        "deleteAllSuccess": "Boshqa barcha qurilmalar muvaffaqiyatli o'chirildi",
+        "noOtherDevices": "O'chirish uchun boshqa qurilmalar yo'q",
+        "deleteAccount": {
+          "title": "Hisobni butunlay o'chirish",
+          "description": "Hisobingizni butunlay o'chirib tashlash bu qaytarib bo'lmaydigan jarayondir. Barcha ma'lumotlaringiz butunlay yo'q qilinadi.",
+          "button": "Hisobni o'chirish",
+          "confirmTitle": "Hisobni o'chirishni tasdiqlash",
+          "confirmDescription": "Hisobingizni o'chirish uchun tasdiqlash kodini olasiz. Bu amalni bekor qilib bo'lmaydi va barcha ma'lumotlaringiz butunlay yo'q qilinadi.",
+          "otpTitle": "Tasdiqlash kodini kiriting",
+          "otpDescription": "Telefon raqamingizga yuborilgan 6 xonali kodni kiriting.",
+          "sendOtp": "Kod yuborish",
+          "confirm": "Hisobni o'chirish",
+          "cancel": "Bekor qilish",
+          "otpSent": "Tasdiqlash kodi yuborildi",
+          "otpError": "Kod yuborishda xatolik yuz berdi",
+          "success": "Hisobingiz muvaffaqiyatli o'chirildi",
+          "confirmError": "Hisobni o'chirishda xatolik yuz berdi",
+          "invalidOtp": "Iltimos, to'liq 6 xonali kodni kiriting"
+        }
       },
       "displayForm": {
         "sidebar": "Yon panel",
@@ -1462,6 +1482,7 @@
         "COMPLETE": "Bajarildi",
         "PENDING": "Kutilmoqda",
         "FAILED": "Muvaffaqiyatsiz",
+        "CANCELED": "Bekor qilindi",
         "CANCELLED": "Bekor qilindi"
       },
       "dateRange": "Vaqt oralig'i",
@@ -1671,6 +1692,8 @@
       "documentName": "Hujjat nomi",
       "enter_document_name": "Hujjat nomini kiriting",
       "addDocument": "Hujjat qo'shish",
+      "editDocument": "Hujjatni tahrirlash",
+      "updateDocument": "Hujjatni yangilash",
       "onlyDocumentAcceptFilesCanUpload": "Faqat rasmlar va PDF fayllar qabul qilinadi",
       "title": "Mening hujjatlarim",
       "add": "Qo'shish",
@@ -1679,6 +1702,8 @@
       "documentName_column": "Hujjat nomi",
       "documentAddedSuccess": "Hujjat muvaffaqiyatli qo'shildi.",
       "documentAddedError": "Hujjat yuklashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+      "documentUpdatedSuccess": "Hujjat muvaffaqiyatli yangilandi.",
+      "documentUpdatedError": "Hujjatni yangilashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
       "fileAccepted": "Fayl muvaffaqiyatli olindi.",
       "fileError": "Fayl olishda xatolik yuz berdi.",
       "documentDeletedSuccess": "Hujjat muvaffaqiyatli o'chirildi.",
@@ -1688,7 +1713,12 @@
       "confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?",
       "empty_title": "Hujjatlar topilmadi",
       "empty_description": "Siz hali hech qanday hujjat yuklamadingiz. Birinchi hujjatingizni qo'shish uchun yuqoridagi tugmani bosing.",
-      "untitled": "Nomsiz hujjat"
+      "untitled": "Nomsiz hujjat",
+      "editDocumentName": "Hujjat nomini tahrirlash",
+      "documentNameUpdatedSuccess": "Hujjat nomi muvaffaqiyatli yangilandi.",
+      "documentNameUpdatedError": "Hujjat nomini yangilashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+      "documentIdMissing": "Hujjat identifikatori mavjud emas.",
+      "noPreview": "Ko'rinish yo'q"
     },
     "messages": {
       "conversations": "Suhbatlar",
