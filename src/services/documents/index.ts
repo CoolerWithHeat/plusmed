@@ -158,6 +158,26 @@ export class DocumentsApi {
 		return response.data;
 	}
 
+	public static async updatePatientDocumentName(data: {
+		patientDocumentId: number;
+		name: string;
+	}): Promise<any> {
+		const formData = new FormData();
+		formData.append("patientDocumentId", data.patientDocumentId.toString());
+		formData.append("name", data.name);
+
+		const response = await apiConfig.post(
+			"/patient/createAndUpdatePatientDocuments",
+			formData,
+			{
+				headers: {
+					"Content-Type": "multipart/form-data",
+				},
+			},
+		);
+		return response.data;
+	}
+
 	public static async deleteDocument(documentId: number) {
 		const response = await apiConfig.delete(
 			`/common/deleteDocument/${documentId}`,
@@ -242,6 +262,14 @@ export class DocumentsApi {
 				fileType?: string;
 				patientDocumentId?: number;
 			}) => DocumentsApi.uploadPatientDocument(data),
+		});
+	}
+
+	public useUpdatePatientDocumentName() {
+		return useMutation({
+			mutationKey: ["update-patient-document-name"],
+			mutationFn: (data: { patientDocumentId: number; name: string }) =>
+				DocumentsApi.updatePatientDocumentName(data),
 		});
 	}
 
