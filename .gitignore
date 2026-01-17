@@ -29,3 +29,6 @@ build
 
 # claude
 .claude
+
+# Temporary files
+*.tmp
