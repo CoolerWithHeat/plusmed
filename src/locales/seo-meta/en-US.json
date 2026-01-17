@@ -1,0 +1,160 @@
+{
+  "auth": {
+    "login": {
+      "title": "Admin Login",
+      "description": "Admin panel login page for accessing the management system",
+      "keywords": "admin, login, management, dashboard, system",
+      "og_title": "Admin Login",
+      "og_description": "Access the admin panel to manage your system",
+      "twitter_title": "Admin Login",
+      "twitter_description": "Secure admin login portal"
+    },
+    "verify_otp": {
+      "title": "OTP Verification",
+      "description": "Verify OTP code to complete admin panel login",
+      "keywords": "otp, verification, code, security, login",
+      "og_title": "OTP Verification",
+      "og_description": "Enter verification code to access the system"
+    },
+    "register": {
+      "title": "Admin Registration",
+      "description": "New admin registration page in the system",
+      "keywords": "registration, new admin, create account",
+      "og_title": "Admin Registration",
+      "og_description": "Create new admin account"
+    },
+    "forgot_password": {
+      "title": "Password Recovery",
+      "description": "Recover access to your admin account",
+      "keywords": "password recovery, reset password, access",
+      "og_title": "Admin Password Recovery",
+      "og_description": "Recover access to admin panel"
+    }
+  },
+  "dashboard": {
+    "admin": {
+      "title": "Admin Panel - Dashboard",
+      "description": "Main admin system management dashboard",
+      "keywords": "admin panel, dashboard, statistics, management",
+      "og_title": "Admin Panel Dashboard",
+      "og_description": "Overview of the system and content management"
+    },
+    "doctor": {
+      "title": "Doctor Panel",
+      "description": "Management panel for main doctor",
+      "keywords": "doctor, medical panel, patients, treatment"
+    },
+    "nurse": {
+      "title": "Nurse Panel",
+      "description": "Management panel for head nurse",
+      "keywords": "nurse, care, patients, monitoring"
+    },
+    "security": {
+      "title": "Security Panel",
+      "description": "Monitoring panel for security personnel",
+      "keywords": "security, monitoring, access, security control"
+    }
+  },
+  "users": {
+    "list": {
+      "title": "Users List",
+      "description": "Manage and view all users in the system",
+      "keywords": "users, list, management, data"
+    },
+    "create": {
+      "title": "Create New User",
+      "description": "Create new user account in the system",
+      "keywords": "new user, create, add, account"
+    },
+    "edit": {
+      "title": "Edit User",
+      "description": "Update and edit user information",
+      "keywords": "edit, update, user information"
+    }
+  },
+  "patients": {
+    "list": {
+      "title": "Patients List",
+      "description": "Manage and monitor all patients",
+      "keywords": "patients, list, medical records, treatment"
+    },
+    "details": {
+      "title": "Patient Details",
+      "description": "Complete medical information and history of patient",
+      "keywords": "patient details, medical history, treatment plan"
+    },
+    "medical_records": {
+      "title": "Medical Records",
+      "description": "Patients' medical records and doctor notes",
+      "keywords": "medical records, doctor notes, diagnosis"
+    }
+  },
+  "appointments": {
+    "list": {
+      "title": "Appointments List",
+      "description": "Manage and view all appointments schedule",
+      "keywords": "appointments, schedule, meetings, medical consultation"
+    },
+    "calendar": {
+      "title": "Appointments Calendar",
+      "description": "View and manage appointments in calendar format",
+      "keywords": "calendar, schedule, daily appointments, monthly plan"
+    },
+    "schedule": {
+      "title": "Doctor Schedule",
+      "description": "Manage doctors' work schedules",
+      "keywords": "doctor schedule, working hours, consultation hours"
+    }
+  },
+  "reports": {
+    "financial": {
+      "title": "Financial Reports",
+      "description": "Financial indicators and reports of the system",
+      "keywords": "financial reports, income, expenses, statistics"
+    },
+    "medical": {
+      "title": "Medical Reports",
+      "description": "Medical statistics and treatment results reports",
+      "keywords": "medical reports, statistics, treatment outcomes"
+    },
+    "analytics": {
+      "title": "Analytics Dashboard",
+      "description": "Analyze and visualize system data",
+      "keywords": "analytics, data analysis, charts, statistics"
+    }
+  },
+  "settings": {
+    "general": {
+      "title": "General Settings",
+      "description": "Manage general system settings",
+      "keywords": "settings, configuration, system parameters"
+    },
+    "profile": {
+      "title": "Profile Settings",
+      "description": "Edit personal profile information",
+      "keywords": "profile, personal information, account settings"
+    },
+    "roles": {
+      "title": "Roles and Permissions",
+      "description": "Manage user roles and their permissions",
+      "keywords": "roles, permissions, rights, user levels"
+    }
+  },
+  "common": {
+    "not_found": {
+      "title": "Page Not Found",
+      "description": "The requested page does not exist or has been removed",
+      "keywords": "404, page not found, error"
+    },
+    "error": {
+      "title": "An Error Occurred",
+      "description": "An error occurred in the system, please try again later",
+      "keywords": "error, technical issue, system error"
+    },
+    "maintenance": {
+      "title": "Maintenance Mode",
+      "description": "System is under maintenance, please try again later",
+      "keywords": "maintenance, repair, temporarily unavailable"
+    }
+  }
+}

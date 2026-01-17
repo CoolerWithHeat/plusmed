@@ -1,0 +1,160 @@
+{
+  "auth": {
+    "login": {
+      "title": "Admin Tizimiga Kirish",
+      "description": "Admin paneliga kirish sahifasi, tizimni boshqarish uchun",
+      "keywords": "admin, kirish, boshqaruv, dashboard, tizim",
+      "og_title": "Admin Tizimiga Kirish",
+      "og_description": "Tizimni boshqarish uchun admin paneliga kirish",
+      "twitter_title": "Admin Kirish",
+      "twitter_description": "Xavfsiz admin kirish portali"
+    },
+    "verify_otp": {
+      "title": "OTP Tasdiqlash",
+      "description": "Admin paneliga kirishni yakunlash uchun OTP kodini tasdiqlang",
+      "keywords": "otp, tasdiqlash, kod, xavfsizlik, kirish",
+      "og_title": "OTP Tasdiqlash",
+      "og_description": "Tizimga kirish uchun tasdiqlash kodini kiriting"
+    },
+    "register": {
+      "title": "Admin Ro'yxatdan O'tish",
+      "description": "Tizimda yangi admin ro'yxatdan o'tkazish sahifasi",
+      "keywords": "ro'yxatdan o'tish, yangi admin, hisob yaratish",
+      "og_title": "Admin Ro'yxatdan O'tish",
+      "og_description": "Yangi admin hisobini yaratish"
+    },
+    "forgot_password": {
+      "title": "Parolni Tiklash",
+      "description": "Admin hisobingizga kirishni tiklashing",
+      "keywords": "parolni tiklash, parolni qayta o'rnatish, kirish",
+      "og_title": "Admin Parolni Tiklash",
+      "og_description": "Admin paneliga kirishni tiklash"
+    }
+  },
+  "dashboard": {
+    "admin": {
+      "title": "Admin Panel - Bosh Sahifa",
+      "description": "Admin tizimini boshqarish asosiy paneli",
+      "keywords": "admin panel, dashboard, statistikalar, boshqaruv",
+      "og_title": "Admin Panel Bosh Sahifasi",
+      "og_description": "Tizimni ko'rish va kontentni boshqarish"
+    },
+    "doctor": {
+      "title": "Shifokor Paneli",
+      "description": "Bosh shifokor uchun boshqaruv paneli",
+      "keywords": "shifokor, tibbiy panel, bemorlar, davolash"
+    },
+    "nurse": {
+      "title": "Hamshira Paneli",
+      "description": "Bosh hamshira uchun boshqaruv paneli",
+      "keywords": "hamshira, parvarish, bemorlar, monitoring"
+    },
+    "security": {
+      "title": "Xavfsizlik Paneli",
+      "description": "Xavfsizlik xodimi uchun monitoring paneli",
+      "keywords": "xavfsizlik, monitoring, kirishlar, xavfsizlik nazorati"
+    }
+  },
+  "users": {
+    "list": {
+      "title": "Foydalanuvchilar Ro'yxati",
+      "description": "Barcha foydalanuvchilarni boshqarish va ko'rish",
+      "keywords": "foydalanuvchilar, ro'yxat, boshqarish, ma'lumotlar"
+    },
+    "create": {
+      "title": "Yangi Foydalanuvchi Yaratish",
+      "description": "Tizimda yangi foydalanuvchi hisobi yaratish",
+      "keywords": "yangi foydalanuvchi, yaratish, qo'shish, hisob"
+    },
+    "edit": {
+      "title": "Foydalanuvchini Tahrirlash",
+      "description": "Foydalanuvchi ma'lumotlarini yangilash va tahrirlash",
+      "keywords": "tahrirlash, yangilash, foydalanuvchi ma'lumotlari"
+    }
+  },
+  "patients": {
+    "list": {
+      "title": "Bemorlar Ro'yxati",
+      "description": "Barcha bemorlarni boshqarish va monitoring qilish",
+      "keywords": "bemorlar, ro'yxat, tibbiy yozuvlar, davolanish"
+    },
+    "details": {
+      "title": "Bemor Tafsilotlari",
+      "description": "Bemorning to'liq tibbiy ma'lumotlari va tarixi",
+      "keywords": "bemor ma'lumotlari, tibbiy tarix, davolanish rejasi"
+    },
+    "medical_records": {
+      "title": "Tibbiy Yozuvlar",
+      "description": "Bemorlarning tibbiy yozuvlari va shifokor qaydlari",
+      "keywords": "tibbiy yozuvlar, shifokor qaydlari, diagnostika"
+    }
+  },
+  "appointments": {
+    "list": {
+      "title": "Navbatlar Ro'yxati",
+      "description": "Barcha navbatlarni boshqarish va jadvalni ko'rish",
+      "keywords": "navbatlar, jadval, uchrashuvlar, tibbiy qabul"
+    },
+    "calendar": {
+      "title": "Navbatlar Kalendari",
+      "description": "Navbatlarni kalendar formatida ko'rish va boshqarish",
+      "keywords": "kalendar, jadval, kunlik navbatlar, oylik reja"
+    },
+    "schedule": {
+      "title": "Shifokor Jadvali",
+      "description": "Shifokorlarning ish jadvallarini boshqarish",
+      "keywords": "shifokor jadvali, ish vaqtlari, qabul soatlari"
+    }
+  },
+  "reports": {
+    "financial": {
+      "title": "Moliyaviy Hisobotlar",
+      "description": "Tizimning moliyaviy ko'rsatkichlari va hisobotlari",
+      "keywords": "moliyaviy hisobotlar, daromadlar, xarajatlar, statistika"
+    },
+    "medical": {
+      "title": "Tibbiy Hisobotlar",
+      "description": "Tibbiy statistikalar va davolash natijalari hisobotlari",
+      "keywords": "tibbiy hisobotlar, statistika, davolash natijalari"
+    },
+    "analytics": {
+      "title": "Analitika Panel",
+      "description": "Tizim ma'lumotlarini tahlil qilish va vizualizatsiya",
+      "keywords": "analitika, ma'lumotlar tahlili, diagrammalar, statistikalar"
+    }
+  },
+  "settings": {
+    "general": {
+      "title": "Umumiy Sozlamalar",
+      "description": "Tizimning umumiy sozlamalarini boshqarish",
+      "keywords": "sozlamalar, konfiguratsiya, tizim parametrlari"
+    },
+    "profile": {
+      "title": "Profil Sozlamalari",
+      "description": "Shaxsiy profil ma'lumotlarini tahrirlash",
+      "keywords": "profil, shaxsiy ma'lumotlar, hisob sozlamalari"
+    },
+    "roles": {
+      "title": "Rollar va Ruxsatlar",
+      "description": "Foydalanuvchi rollari va ularning ruxsatlarini boshqarish",
+      "keywords": "rollar, ruxsatlar, huquqlar, foydalanuvchi darajalari"
+    }
+  },
+  "common": {
+    "not_found": {
+      "title": "Sahifa Topilmadi",
+      "description": "So'ralgan sahifa mavjud emas yoki o'chirilgan",
+      "keywords": "404, sahifa topilmadi, xato"
+    },
+    "error": {
+      "title": "Xatolik Yuz Berdi",
+      "description": "Tizimda xatolik yuz berdi, keyinroq urinib ko'ring",
+      "keywords": "xato, texnik muammo, tizim xatosi"
+    },
+    "maintenance": {
+      "title": "Texnik Xizmat Ko'rsatish",
+      "description": "Tizim texnik xizmat ko'rsatish rejimida, keyinroq urinib ko'ring",
+      "keywords": "texnik xizmat, ta'mirlash, vaqtinchalik ishlamaydi"
+    }
+  }
+}

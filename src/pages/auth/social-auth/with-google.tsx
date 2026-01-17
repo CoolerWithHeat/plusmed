@@ -50,8 +50,8 @@ const WithGoogle = () => {
 								toast?.success(res?.message);
 								setAuthToken(res?.data?.token);
 								setUser({ ...res?.data, role: 'patient' });
-								saveUserInfo(res?.data);
-							} 
+								saveUserInfo({ ...res?.data, role: 'patient' });
+							}
 						},
 						onError: (error) => {
 							toast?.error(error?.message || "Google login failed");
