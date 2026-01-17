@@ -1,23 +1,19 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { AxiosError } from "axios";
-import { Globe, Monitor, Trash2, UserX } from "lucide-react";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { Button, Card } from "@/components";
 import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
 import { DevicesService } from "@/services/_authenticated/devices";
 import type { IDevice } from "@/types/_authenticated/devices";
+import { useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
+import { Globe, Monitor, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import { ContentSection } from "../_components/content-section";
-import { DeleteAccountDialog } from "./_components/delete-account-dialog";
 
 const { useFetchDevices, useDeleteTrustedDevice } = new DevicesService();
 export default function LinkedDevices() {
   const { data: devices, isLoading } = useFetchDevices();
   const { mutateAsync: deleteDevice, isPending } = useDeleteTrustedDevice();
   const queryClient = useQueryClient();
-  const [isDeleteAccountDialogOpen, setIsDeleteAccountDialogOpen] =
-    useState(false);
 
   const confirm = useConfirm();
   const { t } = useTranslation();
@@ -55,7 +51,7 @@ export default function LinkedDevices() {
   const handleDeleteAllOthers = () => {
     const currentUserAgent = window?.navigator?.userAgent;
     const otherDevices = devicesArray.filter(
-      (device) => device.userAgent !== currentUserAgent
+      (device) => device.userAgent !== currentUserAgent,
     );
 
     if (otherDevices.length === 0) {
@@ -103,7 +99,7 @@ export default function LinkedDevices() {
 
   const hasOtherDevices =
     devicesArray.filter(
-      (device) => device.userAgent !== window?.navigator?.userAgent
+      (device) => device.userAgent !== window?.navigator?.userAgent,
     ).length > 0;
 
   return (
@@ -146,32 +142,6 @@ export default function LinkedDevices() {
           </div>
         )}
       </Card>
-
-      {/* Delete Account Section */}
-      <div className="mt-8 pt-8 border-t">
-        <div className="space-y-4">
-          <div>
-            <h3 className="text-lg font-semibold text-destructive flex items-center gap-2">
-              <UserX className="h-5 w-5" />
-              {t("dashboard.linkedDevices.devices.deleteAccount.title")}
-            </h3>
-            <p className="text-sm text-muted-foreground mt-1">
-              {t("dashboard.linkedDevices.devices.deleteAccount.description")}
-            </p>
-          </div>
-          <Button
-            variant="destructive"
-            onClick={() => setIsDeleteAccountDialogOpen(true)}
-          >
-            {t("dashboard.linkedDevices.devices.deleteAccount.button")}
-          </Button>
-        </div>
-      </div>
-
-      <DeleteAccountDialog
-        open={isDeleteAccountDialogOpen}
-        onOpenChange={setIsDeleteAccountDialogOpen}
-      />
     </ContentSection>
   );
 }
