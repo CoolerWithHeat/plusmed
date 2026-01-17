@@ -21,7 +21,7 @@ export function RouterProvider() {
 		auth: { accessToken, user },
 	} = useAuthStore();
 
-	const { mutateAsync: checkDeviceStatus } = useCheck();
+	const { mutateAsync: checkDeviceStatus, isPending } = useCheck();
 	const { isLoading } = useFetchUserInfo();
 
 	useEffect(() => {
@@ -54,7 +54,7 @@ export function RouterProvider() {
 		return renderRoutes(accessByRole);
 	}, [user, applicationRoutes]);
 
-	if (isLoading) {
+	if (isLoading || isPending) {
 		return <FullScreenLoader />;
 	}
 

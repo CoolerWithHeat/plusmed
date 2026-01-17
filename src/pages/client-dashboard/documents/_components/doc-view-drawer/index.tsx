@@ -40,7 +40,6 @@ export const DocumentPreviewDrawer = ({
   useEffect(() => {
     if (isOpen && isPatientDocument && !actualFileUrl && !fetchError) {
       const patientDoc = document as IPatientDocument;
-      console.log("Fetching patient document:", patientDoc);
 
       getPatientDocument({
         patientDocumentId: patientDoc.patientDocumentId,
@@ -123,7 +122,7 @@ export const DocumentPreviewDrawer = ({
           </div>
         ) : isPdf ? (
           <GlobalPdfViewer
-            fileUrl={fileUrl}
+            fileUrl={document?.fileUrl as string}
             initialPage={1}
             containerClass="p-1 sm:w-11/12 h-screen mx-auto"
           />

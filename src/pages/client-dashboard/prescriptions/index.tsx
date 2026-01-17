@@ -42,15 +42,16 @@ export default function PrescriptionsPage() {
 	const [fromDate, setFromDate] = useState<Date | undefined>(undefined);
 	const [toDate, setToDate] = useState<Date | undefined>(undefined);
 
+
 	const params = {
 		page: Number(page || initialPaginationParams.page),
 		offset: Number(take || initialPaginationParams.pageSize),
 	};
 
-	const patientQuery = useGetPatientPrescriptions(params);
-	const doctorQuery = useGetDoctorPrescriptions(params);
-
 	const isPatient = user?.role === "patient";
+	const patientQuery = useGetPatientPrescriptions(params);
+	
+	const doctorQuery = useGetDoctorPrescriptions(params, isPatient as boolean);
 
 	const { data, isLoading } = isPatient ? patientQuery : doctorQuery;
 

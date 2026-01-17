@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { Helmet } from "react-helmet-async"; // ✅ React Helmet import qilish
 import {
 	Form,
 	FormControl,
@@ -75,96 +76,145 @@ export default function AdminLoginPage() {
 	];
 
 	return (
-		<PageWrapper className="max-w-350 mx-auto p-0 flex flex-col space-y-3 mt-20 xl:mt-0">
-			<Form {...form}>
-				<h3 className="text-lg font-bold">{t("auth.login.title")}</h3>
-				<p className="text-sm font-semibold text-foreground">
-					{t("auth.login.text")}
-				</p>
-				<form
-					onSubmit={form.handleSubmit(onSubmit)}
-					className="flex flex-col gap-3"
-				>
-					<FormField
-						name="mobileNumber"
-						control={form.control}
-						render={({ field }) => (
-							<FormItem>
-								<FormLabel className="font-sans font-semibold text-foreground">
-									{t("auth.login.inputPhone")}
-								</FormLabel>
-								<FormControl>
-									<PhoneInput
-										variant="outline"
-										value={field.value}
-										onChange={field.onChange}
-									/>
-								</FormControl>
-								<FormMessage />
-							</FormItem>
-						)}
-					/>
+		<>
+			<Helmet>
+				<title>{t("auth.login.title", "Admin Login")}</title>
+				<meta 
+					name="description" 
+					content={t("auth.login.description", "Admin panel login page for accessing the management system")} 
+				/>
+				<meta 
+					name="keywords" 
+					content={t("auth.login.keywords", "admin, login, management, dashboard, system")} 
+				/>
+				
+				<meta 
+					property="og:title" 
+					content={t("auth.login.og_title", "Admin Login")} 
+				/>
+				<meta 
+					property="og:description" 
+					content={t("auth.login.og_description", "Access the admin panel to manage your system")} 
+				/>
+				<meta 
+					property="og:type" 
+					content="website" 
+				/>
+				
+				<meta 
+					name="twitter:title" 
+					content={t("auth.login.twitter_title", "Admin Login")} 
+				/>
+				<meta 
+					name="twitter:description" 
+					content={t("auth.login.twitter_description", "Secure admin login portal")} 
+				/>
+				<meta 
+					name="twitter:card" 
+					content="summary" 
+				/>
+				
+				<meta 
+					name="robots" 
+					content="noindex, nofollow"
+				/>
+				<meta 
+					name="viewport" 
+					content="width=device-width, initial-scale=1.0" 
+				/>
+			</Helmet>
 
-					<FormField
-						control={form.control}
-						name="password"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.register_by_doctor.password")}
-								</FormLabel>
-								<FormControl>
-									<PasswordInput
-										placeholder={t("auth.login.inputPlaceholder")}
-										className="w-full"
-										{...field}
-									/>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-
-					<FormField
-						control={form.control}
-						name="role"
-						render={({ field }) => (
-							<FormItem className="w-full">
-								<FormLabel className="font-semibold text-sm font-sans">
-									{t("auth.login.role")}
-								</FormLabel>
-								<FormControl>
-									<Select onValueChange={field.onChange} defaultValue={field.value}>
-										<SelectTrigger className="w-full">
-											<SelectValue
-												className="w-full"
-												placeholder={t("auth.login.selectRole")}
-											/>
-										</SelectTrigger>
-										<SelectContent>
-											{roleOptions.map((option) => (
-												<SelectItem key={option.value} value={option.value}>
-													{option.label}
-												</SelectItem>
-											))}
-										</SelectContent>
-									</Select>
-								</FormControl>
-								<FormMessage className="text-xs" />
-							</FormItem>
-						)}
-					/>
-					<Button
-						type="submit"
-						size={"xl"}
-						className="w-full rounded-xl text-base font-semibold  !mt-6 "
-						disabled={isPending}
-						isLoading={isPending}
+			<PageWrapper className="max-w-350 mx-auto p-0 flex flex-col space-y-3 mt-20 xl:mt-0">
+				<Form {...form}>
+					<h3 className="text-lg font-bold">{t("auth.login.title")}</h3>
+					<p className="text-sm font-semibold text-foreground">
+						{t("auth.login.text")}
+					</p>
+					<form
+						onSubmit={form.handleSubmit(onSubmit)}
+						className="flex flex-col gap-3"
 					>
-						{t("auth.login.loginButton")}
-					</Button>
-				</form>
-			</Form>
-		</PageWrapper>
+						<FormField
+							name="mobileNumber"
+							control={form.control}
+							render={({ field }) => (
+								<FormItem>
+									<FormLabel className="font-sans font-semibold text-foreground">
+										{t("auth.login.inputPhone")}
+									</FormLabel>
+									<FormControl>
+										<PhoneInput
+											variant="outline"
+											value={field.value}
+											onChange={field.onChange}
+										/>
+									</FormControl>
+									<FormMessage />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="password"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.register_by_doctor.password")}
+									</FormLabel>
+									<FormControl>
+										<PasswordInput
+											placeholder={t("auth.login.inputPlaceholder")}
+											className="w-full"
+											{...field}
+										/>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+
+						<FormField
+							control={form.control}
+							name="role"
+							render={({ field }) => (
+								<FormItem className="w-full">
+									<FormLabel className="font-semibold text-sm font-sans">
+										{t("auth.login.role")}
+									</FormLabel>
+									<FormControl>
+										<Select onValueChange={field.onChange} defaultValue={field.value}>
+											<SelectTrigger className="w-full">
+												<SelectValue
+													className="w-full"
+													placeholder={t("auth.login.selectRole")}
+												/>
+											</SelectTrigger>
+											<SelectContent>
+												{roleOptions.map((option) => (
+													<SelectItem key={option.value} value={option.value}>
+														{option.label}
+													</SelectItem>
+												))}
+											</SelectContent>
+										</Select>
+									</FormControl>
+									<FormMessage className="text-xs" />
+								</FormItem>
+							)}
+						/>
+						<Button
+							type="submit"
+							size={"xl"}
+							className="w-full rounded-xl text-base font-semibold  !mt-6 "
+							disabled={isPending}
+							isLoading={isPending}
+						>
+							{t("auth.login.loginButton")}
+						</Button>
+					</form>
+				</Form>
+			</PageWrapper>
+		</>
 	);
 }

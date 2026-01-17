@@ -45,4 +45,9 @@ export class TempRegisteredUserStorage {
 		if (typeof window === "undefined") return;
 		localStorage.removeItem(STORAGE_KEY);
 	}
+
+	removeUserInfo(): void {
+		if (typeof window === "undefined") return;
+		localStorage.setItem("logined_user", JSON.stringify({}));
+	}
 }
