@@ -373,6 +373,7 @@
     "unknown-doctor": "Noma'lum shifokor",
     "patient-not-found": "Bemor topilmadi",
     "cancel": "Bekor qilish",
+    "save": "Saqlash",
     "delete": "O'chirish",
     "back": "Orqaga",
     "continue": "Davom etish",
@@ -1712,7 +1713,12 @@
       "confirmRemoveBody": "Haqiqatan ham bu hujjatni o'chirmoqchimisiz?",
       "empty_title": "Hujjatlar topilmadi",
       "empty_description": "Siz hali hech qanday hujjat yuklamadingiz. Birinchi hujjatingizni qo'shish uchun yuqoridagi tugmani bosing.",
-      "untitled": "Nomsiz hujjat"
+      "untitled": "Nomsiz hujjat",
+      "editDocumentName": "Hujjat nomini tahrirlash",
+      "documentNameUpdatedSuccess": "Hujjat nomi muvaffaqiyatli yangilandi.",
+      "documentNameUpdatedError": "Hujjat nomini yangilashda xatolik yuz berdi. Iltimos qaytadan urinib ko'ring!",
+      "documentIdMissing": "Hujjat identifikatori mavjud emas.",
+      "noPreview": "Ko'rinish yo'q"
     },
     "messages": {
       "conversations": "Suhbatlar",

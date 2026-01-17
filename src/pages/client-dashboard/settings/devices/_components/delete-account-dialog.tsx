@@ -48,7 +48,7 @@ export function DeleteAccountDialog({
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error(
         error.response?.data?.message ||
-        t("dashboard.linkedDevices.devices.deleteAccount.otpError")
+          t("dashboard.linkedDevices.devices.deleteAccount.otpError"),
       );
     },
   });
@@ -64,7 +64,7 @@ export function DeleteAccountDialog({
     onError: (error: AxiosError<{ message: string }>) => {
       toast.error(
         error.response?.data?.message ||
-        t("dashboard.linkedDevices.devices.deleteAccount.confirmError")
+          t("dashboard.linkedDevices.devices.deleteAccount.confirmError"),
       );
     },
   });
@@ -86,7 +86,7 @@ export function DeleteAccountDialog({
       confirmDeletion(otp);
     } else {
       toast.error(
-        t("dashboard.linkedDevices.devices.deleteAccount.invalidOtp")
+        t("dashboard.linkedDevices.devices.deleteAccount.invalidOtp"),
       );
     }
   };
@@ -103,11 +103,11 @@ export function DeleteAccountDialog({
           <AlertDialogDescription>
             {step === "confirm"
               ? t(
-                "dashboard.linkedDevices.devices.deleteAccount.confirmDescription"
-              )
+                  "dashboard.linkedDevices.devices.deleteAccount.confirmDescription",
+                )
               : t(
-                "dashboard.linkedDevices.devices.deleteAccount.otpDescription"
-              )}
+                  "dashboard.linkedDevices.devices.deleteAccount.otpDescription",
+                )}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
