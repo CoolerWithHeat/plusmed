@@ -102,10 +102,13 @@ export const ChatActions = ({
 				collisionPadding={16}
 			>
 				{/* Header */}
-				<div className="px-4 py-2 border-b border-border bg-muted/30">
+				<div className="px-4 py-3 border-b border-border bg-muted/30">
 					<h3 className="font-semibold text-sm text-foreground">
 						{t("common.actions")}
 					</h3>
+					<p className="text-xs text-muted-foreground mt-0.5">
+						{t("dashboard.messages.manageChat")}
+					</p>
 				</div>
 
 				{/* Actions List */}
