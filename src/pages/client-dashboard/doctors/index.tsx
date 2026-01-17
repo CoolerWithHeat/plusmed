@@ -1,8 +1,3 @@
-import { AxiosError } from "axios";
-import { Stethoscope } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import CallSpecialties from "@/components/common/call-specialities";
 import { ExpertCard } from "@/components/common/experts-card";
 import PageWrapper from "@/components/common/page-wrapper";
@@ -16,6 +11,11 @@ import { ExpertCardLoadingGrid } from "@/pages/main-landing/pages/specialists/_c
 import { DoctorsAPI } from "@/services/doctors";
 import type { Doctor } from "@/types/doctor";
 import { formatDateDDMMYYYY } from "@/utils/date-format";
+import { AxiosError } from "axios";
+import { Stethoscope } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { SpecialistFilterPanel } from "./_components/filter-panel";
 
 const { useFetchDoctorsByFilterInfiniteScroll } = new DoctorsAPI();
@@ -29,7 +29,7 @@ export default function DoctorsPage() {
   const [debouncedSearchQuery, cancelDebouncedSearch] = useDebouncedValue(
     searchQuery,
     500,
-    { leading: false }
+    { leading: false },
   );
 
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
@@ -60,8 +60,8 @@ export default function DoctorsPage() {
         queryParams.consultation === "online"
           ? true
           : queryParams.consultation === "offline"
-          ? false
-          : null,
+            ? false
+            : null,
       minFee: 0,
       maxFee: null,
       experience: 0,
@@ -70,7 +70,7 @@ export default function DoctorsPage() {
       date: formatDateDDMMYYYY(new Date()),
       speciality: selectedProfessions.length === 1 ? selectedProfessions : [],
     }),
-    [debouncedSearchQuery, queryParams, selectedProfessions]
+    [debouncedSearchQuery, queryParams, selectedProfessions],
   );
 
   const {
@@ -96,7 +96,7 @@ export default function DoctorsPage() {
         root: null,
         rootMargin: "250px",
         threshold: 0,
-      }
+      },
     );
 
     observer.observe(loadMoreRef.current);
@@ -127,8 +127,8 @@ export default function DoctorsPage() {
           (profession) =>
             code.toLowerCase() === profession.toLowerCase() ||
             code.toLowerCase().includes(profession.toLowerCase()) ||
-            profession.toLowerCase().includes(code.toLowerCase())
-        )
+            profession.toLowerCase().includes(code.toLowerCase()),
+        ),
       );
     });
   }, [allDoctors, selectedProfessions]);
@@ -166,7 +166,7 @@ export default function DoctorsPage() {
           id="page__main__"
           className={cn(
             "sticky top-0 left-0 w-full",
-            "grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4"
+            "grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4 mt-4",
           )}
         >
           {!isLoading && doctors.length === 0 ? (
