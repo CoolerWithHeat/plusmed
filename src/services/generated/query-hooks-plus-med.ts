@@ -14192,7 +14192,7 @@ export const useCreateDrugsPrescription2UsingPOST = <TError = void,
  * @summary getDecrypt
  */
 export const getDecryptUsingGET = (
-    availabilityRequest: AvailabilityRequest,
+    _availabilityRequest: AvailabilityRequest,
  options?: SecondParameter<typeof fetcherPlusMed>,signal?: AbortSignal
 ) => {
       
@@ -14763,7 +14763,7 @@ export const useForgotpasswordUsingPOST = <TError = void,
  * @summary getAppVersion
  */
 export const getAppVersionUsingGET = (
-    appVersionRequest: AppVersionRequest,
+    _appVersionRequest: AppVersionRequest,
  options?: SecondParameter<typeof fetcherPlusMed>,signal?: AbortSignal
 ) => {
       
@@ -41346,7 +41346,7 @@ export function useGetTreatmentsByAlphabetUsingGET<TData = Awaited<ReturnType<ty
  * @summary getDoctorsByTreatmentSymptom
  */
 export const getDoctorsByTreatmentSymptomUsingGET = (
-    symptomDoctorRequest: SymptomDoctorRequest,
+    _symptomDoctorRequest: SymptomDoctorRequest,
  options?: SecondParameter<typeof fetcherPlusMed>,signal?: AbortSignal
 ) => {
       
