@@ -1,13 +1,4 @@
 import {
-	BanIcon,
-	CircleDollarSign,
-	EllipsisVertical,
-	Shield,
-} from "lucide-react";
-import { useCallback } from "react";
-import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
-import {
 	Button,
 	Dialog,
 	DialogContent,
@@ -21,6 +12,14 @@ import { cn } from "@/lib/utils";
 import { ConfirmationStep } from "@/pages/main-landing/pages/specialist-profile/_components/appointment-steps";
 import { MessagesService } from "@/services/_authenticated/messages";
 import type { ConversationItem } from "@/types/_authenticated/messenger/chat";
+import {
+	BanIcon,
+	CircleDollarSign,
+	EllipsisVertical
+} from "lucide-react";
+import { useCallback } from "react";
+import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
 const { useSpam } = new MessagesService();
 
@@ -130,14 +129,6 @@ export const ChatActions = ({
 											type="button"
 											disabled={action.isDisabled}
 										>
-											<div
-												className={cn(
-													"p-2 rounded-md",
-													action.variant === "default" && "bg-primary/10 text-primary",
-												)}
-											>
-												<action.icon className="size-4" />
-											</div>
 											<div className="flex-1 text-left">
 												<span className={cn("text-sm font-medium block")}>
 													{action.title}
@@ -172,14 +163,6 @@ export const ChatActions = ({
 											onClick={() => handleActionClick(action.label)}
 											disabled={action.isDisabled}
 										>
-											<div
-												className={cn(
-													"p-2 rounded-md",
-													action.variant === "default" && "bg-primary/10 text-primary",
-												)}
-											>
-												<action.icon className="size-4" />
-											</div>
 											<div className="flex-1 text-left">
 												<span className={cn("text-sm font-medium block")}>
 													{action.title}
@@ -197,13 +180,6 @@ export const ChatActions = ({
 
 						return null;
 					})}
-				</div>
-
-				<div className="px-4 py-3 border-t border-border bg-muted/20">
-					<div className="flex items-center gap-2 text-xs text-muted-foreground">
-						<Shield className="size-4" />
-						<span>{t("dashboard.messages.safetyMessage")}</span>
-					</div>
 				</div>
 			</PopoverContent>
 		</Popover>

@@ -1,13 +1,13 @@
+import { Button, Card } from "@/components";
+import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
+import { DevicesService } from "@/services/_authenticated/devices";
+import type { IDevice } from "@/types/_authenticated/devices";
 import { useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { Globe, Monitor, Trash2, UserX } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { Button, Card } from "@/components";
-import { useConfirm } from "@/contexts/confirm-modal/confirm-provider";
-import { DevicesService } from "@/services/_authenticated/devices";
-import type { IDevice } from "@/types/_authenticated/devices";
 import { ContentSection } from "../_components/content-section";
 import { DeleteAccountDialog } from "./_components/delete-account-dialog";
 
@@ -55,7 +55,7 @@ export default function LinkedDevices() {
   const handleDeleteAllOthers = () => {
     const currentUserAgent = window?.navigator?.userAgent;
     const otherDevices = devicesArray.filter(
-      (device) => device.userAgent !== currentUserAgent
+      (device) => device.userAgent !== currentUserAgent,
     );
 
     if (otherDevices.length === 0) {
@@ -103,7 +103,7 @@ export default function LinkedDevices() {
 
   const hasOtherDevices =
     devicesArray.filter(
-      (device) => device.userAgent !== window?.navigator?.userAgent
+      (device) => device.userAgent !== window?.navigator?.userAgent,
     ).length > 0;
 
   return (

@@ -144,7 +144,6 @@ export const applicationRoutes: RouteConfig[] = [
 		element: <Unauthorized />,
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "none",
-
 		requiresAuth: false,
 	},
 	{
@@ -231,6 +230,8 @@ export const applicationRoutes: RouteConfig[] = [
 		element: <ClinicsDetails />,
 		roles: ["guest", "admin", "doctor", "patient"],
 		layout: "main-landing",
+		requiresAuth: false,
+
 	},
 	{
 		path: "/treatments",
