@@ -138,6 +138,7 @@ export const applicationRoutes: RouteConfig[] = [
 		roles: ["admin", "doctor", "patient", "guest"],
 		layout: "none",
 		requiresAuth: false,
+
 	},
 	{
 		path: "/error/401",

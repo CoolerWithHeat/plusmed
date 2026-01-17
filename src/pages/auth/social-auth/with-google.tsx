@@ -13,7 +13,7 @@ const { saveUserInfo } = new TempRegisteredUserStorage();;
 const WithGoogle = () => {
 	const { mutateAsync } = useLoginWithGoogleProvider();
 	const navigate = useNavigate();
-	const { auth: { setUser, user } } = useAuthStore();
+	const { auth: { setUser } } = useAuthStore();
 
 	return (
 		<div className="google-auth-wrapper" style={{
